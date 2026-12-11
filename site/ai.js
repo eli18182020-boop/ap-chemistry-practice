@@ -97,14 +97,12 @@
     })
     return Object.keys(out.parts).length ? out : null
   }
-  function persist(s) { if (App.S.session === s) App.saveSession(0); else App.saveAttempt(s) }
-
-  /** Shows Claude's suggested marks under each part. */
-  function showGrade(s, id, boxes, onApply) {
-    var f = App.S.B.frq[id], data = s.frqAi && s.frqAi[id]
-    if (!data) return
+  /** Shows Claude's suggested marks under each part. rec: an App.frqRec record (a test session or an FRQ-tab work). */
+  function showGradeRec(rec, id, boxes, onApply) {
+    var f = App.S.B.frq[id], data = rec.ai()
+    if (!data || !f) return
     f.parts.forEach(function (p) {
-      var box = boxes[p.label], d = data.parts[p.label]
+      var box = boxes[p.label], d = data.parts && data.parts[p.label]
       if (!box) return
       UI.clear(box)
       if (!d) { box.hidden = true; return }
@@ -115,32 +113,36 @@
         h('div', { class: 'who' }, UI.icon('spark', 14), 'Claude’s read: ' + got + ' of ' + p.points + (unsure ? ' (could not judge all of it)' : '')),
         h('div', { class: 'ai-text', text: d.comment || 'No comment.' }),
         h('div', { class: 'row' }, UI.btn('Use these marks', { cls: 'btn-sm', onclick: function () {
-          var sc = s.frqScore[id] = s.frqScore[id] || {}
+          var sc = rec.score() || {}
           f.parts.forEach(function (q) { if (!Array.isArray(sc[q.label])) sc[q.label] = q.rubric.map(function () { return false }) })
           d.marks.forEach(function (v, k) { if (v !== null) sc[p.label][k] = v })
+          rec.setScore(sc)
           if (onApply) onApply()
         } }), h('span', { class: 'fine', text: 'A suggestion, not a ruling. The guideline decides.' }))))
     })
   }
-  function grade(s, id, boxes, button, onApply) {
+  /** Asks Claude to read the answers in rec against the scoring guideline, keeps its suggestion (rec.setAi + rec.persist) and shows it. */
+  function gradeRec(rec, id, boxes, button, onApply) {
     var sample = App.S.sample, f = App.S.B.frq[id]
     if (!sample || !f) return
     var first = f.parts[0].label
     button.disabled = true
     Object.keys(boxes).forEach(function (k) { boxes[k].hidden = k !== first; UI.clear(boxes[k]) })
     boxes[first].appendChild(h('div', { class: 'ai-box' }, h('div', { class: 'who' }, UI.icon('spark', 14), 'Claude'), h('div', { class: 'ai-text', text: 'Reading your answers against the scoring guideline…' })))
-    var prompt = gradePrompt(f, s.frqText[id], s.frqNum[id])
+    var prompt = gradePrompt(f, rec.text(), rec.num())
     Promise.resolve().then(function () { return typeof sample.json === 'function' ? sample.json(prompt) : sample(prompt).then(function (r) { return r.text }) }).then(function (val) {
       var parsed = normalize(val, f)
       if (!parsed) throw new Error('unreadable')
-      s.frqAi = s.frqAi || {}
-      s.frqAi[id] = parsed
-      persist(s)
-      showGrade(s, id, boxes, onApply)
+      rec.setAi(parsed)
+      rec.persist()
+      showGradeRec(rec, id, boxes, onApply)
     }).catch(function (e) {
       UI.clear(boxes[first]).appendChild(h('div', { class: 'ai-box' }, h('div', { class: 'who' }, UI.icon('spark', 14), 'Claude'), h('div', { class: 'ai-text', text: failText(e) })))
     }).then(function () { button.disabled = false })
   }
+  // The original session-based calls, kept for anything that still uses them.
+  function showGrade(s, id, boxes, onApply) { return showGradeRec(App.frqRec.fromSession(s, id), id, boxes, onApply) }
+  function grade(s, id, boxes, button, onApply) { return gradeRec(App.frqRec.fromSession(s, id), id, boxes, button, onApply) }
 
   /** Streams a study plan into `box`. */
   function coach(prompt, box, button) {
@@ -156,5 +158,5 @@
       .then(function () { button.disabled = false })
   }
 
-  App.AI = { openAsk: openAsk, grade: grade, showGrade: showGrade, coach: coach, plain: plain }
+  App.AI = { openAsk: openAsk, grade: grade, showGrade: showGrade, gradeRec: gradeRec, showGradeRec: showGradeRec, coach: coach, plain: plain }
 })(window)

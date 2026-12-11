@@ -11,6 +11,7 @@
   var LS = 'apchem-final.'
   var mode = 'loading' // loading | db | local | memory
   var col = null, pending = {}, writing = {}, timers = {}, listeners = [], lastError = null, mem = {}
+  var unsure = {} // documents opened with load() whose database read did not answer for certain: kept locally until a later load merges them
 
   function lsGet(k) { try { var v = g.localStorage.getItem(LS + k); return v ? JSON.parse(v) : null } catch (e) { return null } }
   function lsSet(k, v) { try { if (v === null) g.localStorage.removeItem(LS + k); else g.localStorage.setItem(LS + k, JSON.stringify(v)); return true } catch (e) { return false } }
@@ -76,6 +77,7 @@
     delete pending[name]
     if (mode === 'local') { if (!lsSet(name, value) && value !== null) { lastError = new Error('This browser could not save (storage is full or blocked).'); notify() } return }
     if (mode !== 'db' || !col) return
+    if (unsure[name] && value !== null) { lsSet(name, value); return } // never overwrite a database copy that could not be read (deleting is still allowed)
     writing[name] = true
     var p
     try { p = value === null ? col.doc(name).delete() : col.doc(name).set({ json: JSON.stringify(value), at: Date.now() }) } catch (e) { p = Promise.reject(e) }
@@ -101,6 +103,32 @@
     if (mode !== 'db' || !col) return Promise.resolve(null)
     return withTimeout(col.doc(name).get(), 10000).then(function (snap) { return snap.exists ? parse(snap) : lsGet(name) }).catch(function () { return lsGet(name) })
   }
+  /** Opens one more document on demand that the page will keep saving (free-response work), with the same rules as open():
+      a database read is trusted only when it answers for certain; a copy left in this browser by a failed write or an earlier
+      uncertain read is merged in with opts.merge(name, stored, local) and synced. When the read is not certain, later saves of
+      this document stay in this browser (they never overwrite the database copy) until a later load() merges them.
+      Resolves { value (or null), sure }. Never rejects. */
+  function load(name, opts) {
+    opts = opts || {}
+    if (name in mem && mem[name] !== null && !unsure[name]) return Promise.resolve({ value: mem[name], sure: true })
+    if (mode === 'local') { var lv = lsGet(name); if (lv !== null) mem[name] = lv; return Promise.resolve({ value: lv, sure: true }) }
+    if (mode === 'memory') return Promise.resolve({ value: name in mem ? mem[name] : null, sure: true })
+    if (mode !== 'db' || !col) return Promise.resolve({ value: null, sure: false })
+    return withTimeout(getSure(col.doc(name), 2), 10000).then(function (snap) {
+      var stored = snap.exists ? parse(snap) : null, loc = lsGet(name), v = stored
+      var current = name in mem && mem[name] !== null ? mem[name] : null // saved this visit while the database could not be read
+      delete unsure[name]
+      if (current !== null) loc = loc === null ? current : (opts.merge ? opts.merge(name, loc, current) : current)
+      if (loc !== null) { v = stored === null ? loc : opts.merge ? opts.merge(name, stored, loc) : stored; save(name, v) } // on success the local copy is removed
+      else mem[name] = v
+      return { value: v, sure: true }
+    }).catch(function (e) {
+      unsure[name] = true; lastError = e; notify()
+      var loc = name in mem && mem[name] !== null ? mem[name] : lsGet(name)
+      if (loc !== null) mem[name] = loc
+      return { value: loc, sure: false }
+    })
+  }
 
-  g.Store = { open: open, save: save, read: read, flushAll: flushAll, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) } }
+  g.Store = { open: open, save: save, read: read, load: load, flushAll: flushAll, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) } }
 })(typeof window !== 'undefined' ? window : globalThis)

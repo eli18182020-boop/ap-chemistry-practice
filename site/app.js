@@ -20,13 +20,23 @@
   // ---------- saved progress ----------
   function normalizeState(st) {
     if (!st || typeof st !== 'object') st = Engine.emptyState()
-    ;['seen', 'frqSeen', 'topics', 'prefs'].forEach(function (k) { if (!st[k] || typeof st[k] !== 'object') st[k] = {} })
+    ;['seen', 'frqSeen', 'topics', 'prefs', 'frqLog', 'frqDraft'].forEach(function (k) { if (!st[k] || typeof st[k] !== 'object' || Array.isArray(st[k])) st[k] = {} })
     if (!Array.isArray(st.history)) st.history = []
     if (!Array.isArray(st.kept)) st.kept = []
     st.seq = st.seq || 1
     st.v = 1
+    // added with the Adaptive, FRQ, Study guide and Results tabs; older saves do not have them
+    st.adaptive = Engine.normalizeAdaptive(st.adaptive)
+    Object.keys(st.frqLog).forEach(function (id) {
+      var l = st.frqLog[id]
+      l = Array.isArray(l) ? l.filter(function (e) { return e && typeof e.at === 'number' && typeof e.pts === 'number' && typeof e.max === 'number' }) : []
+      l.forEach(function (e) { if (!Array.isArray(e.perPart)) e.perPart = [] })
+      if (l.length) st.frqLog[id] = l.slice(-Engine.FRQ_LOG_CAP); else delete st.frqLog[id]
+    })
+    Object.keys(st.frqDraft).forEach(function (id) { if (typeof st.frqDraft[id] !== 'number') delete st.frqDraft[id] })
     return st
   }
+  App.normalizeState = normalizeState
   /** Combines the stored record with one from a visit that could not reach the database. */
   function mergeDoc(name, stored, local) {
     if (!stored) return local
@@ -44,8 +54,21 @@
     b.kept.forEach(function (id) { if (a.kept.indexOf(id) < 0) a.kept.push(id) })
     a.seq = Math.max(a.seq, b.seq)
     Object.keys(b.prefs).forEach(function (k) { a.prefs[k] = b.prefs[k] })
+    // Adaptive: the side with more answers is kept whole (with any keys a tab added), plus topics only the other side has.
+    var big = b.adaptive.n > a.adaptive.n ? b.adaptive : a.adaptive, small = big === a.adaptive ? b.adaptive : a.adaptive
+    Object.keys(small.tp).forEach(function (t) { if (!big.tp[t]) big.tp[t] = small.tp[t] })
+    a.adaptive = big
+    // Free-response attempt log: union by time, newest last, capped.
+    Object.keys(b.frqLog).forEach(function (id) {
+      var l = (a.frqLog[id] || []).slice(), at = {}
+      l.forEach(function (e) { at[e.at] = 1 })
+      b.frqLog[id].forEach(function (e) { if (!at[e.at]) l.push(e) })
+      a.frqLog[id] = l.sort(function (x, y) { return x.at - y.at }).slice(-Engine.FRQ_LOG_CAP)
+    })
+    Object.keys(b.frqDraft).forEach(function (id) { a.frqDraft[id] = Math.max(a.frqDraft[id] || 0, b.frqDraft[id]) })
     return a
   }
+  App.mergeDoc = mergeDoc
   /** A saved test or attempt is usable only if every question in it still exists in the bank. */
   function usable(s) {
     if (!s || !Array.isArray(s.items) || !Array.isArray(s.frqs)) return false
@@ -65,15 +88,147 @@
     App.saveState()
   }
 
+  // ---------- events the tabs can listen to ----------
+  var handlers = {}
+  /** App.on(event, fn). Events: 'reset' (after Reset progress; drop anything cached), 'finish' (a test was scored; fn(session)),
+      'record' (App.recordOne or App.recordFrq saved a practice answer; fn(info)). */
+  App.on = function (ev, fn) { (handlers[ev] = handlers[ev] || []).push(fn) }
+  App.emit = function (ev, data) { (handlers[ev] || []).forEach(function (fn) { try { fn(data) } catch (e) { if (g.console) console.error(e) } }) }
+
+  // ---------- practice outside a test: answers count toward progress without a history entry ----------
+  /** Records one multiple-choice answer from a practice tab (Engine.recordOne) and saves. Returns { key, ok, topic, secs } or null. */
+  App.recordOne = function (item, pos, secs) {
+    var r = Engine.recordOne(S.state, item, pos, undefined, secs)
+    if (r) { App.saveState(); App.emit('record', r) }
+    return r
+  }
+  /** Records a self-scored free-response question from the FRQ tab (Engine.recordFrq: frqSeen, topic statistics, attempt log) and saves.
+      marks: { label: [bool per rubric line] } or null for an attempt that was not scored. Returns { entry, fr } or null. */
+  App.recordFrq = function (id, marks) {
+    var r = Engine.recordFrq(S.state, id, marks)
+    if (r) { App.saveState(); App.emit('record', { frq: id, entry: r.entry }) }
+    return r
+  }
+
+  // ---------- free-response work: one document per question, "frqw-<id>", read when the question opens ----------
+  var FRQW = 'frqw-', works = {}, workLoads = {}, workSure = {}
+  function emptyWork(id) { return { v: 1, id: id, text: {}, num: {}, sketch: {}, score: null, shown: false, ai: null, updated: 0 } }
+  function normWork(w, id) {
+    if (!w || typeof w !== 'object' || Array.isArray(w)) w = emptyWork(id)
+    w.v = 1; w.id = id
+    ;['text', 'num', 'sketch'].forEach(function (k) { if (!w[k] || typeof w[k] !== 'object' || Array.isArray(w[k])) w[k] = {} })
+    if (!w.score || typeof w.score !== 'object' || Array.isArray(w.score)) w.score = null
+    if (!w.ai || typeof w.ai !== 'object') w.ai = null
+    w.shown = !!w.shown
+    w.updated = +w.updated || 0
+    return w
+  }
+  function workHasContent(w) {
+    return ['text', 'num'].some(function (k) { return Object.keys(w[k]).some(function (l) { return String(w[k][l] === undefined || w[k][l] === null ? '' : w[k][l]).trim() }) }) ||
+      Object.keys(w.sketch).some(function (p) { return Array.isArray(w.sketch[p]) && w.sketch[p].length })
+  }
+  /** Combines a stored copy with one kept in this browser: the newer copy wins, and answers only the older copy has are kept. */
+  function mergeWork(name, stored, local) {
+    var id = name.slice(FRQW.length), a = normWork(stored, id), b = normWork(local, id), base = b.updated >= a.updated ? b : a, other = base === a ? b : a
+    ;['text', 'num', 'sketch'].forEach(function (k) {
+      Object.keys(other[k]).forEach(function (l) { var v = base[k][l]; if (v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length)) base[k][l] = other[k][l] })
+    })
+    if (!base.score && other.score) base.score = other.score
+    if (!base.ai && other.ai) base.ai = other.ai
+    return base
+  }
+  /** Typed answers, numeric entries, sketches, rubric ticks and Claude's second opinion for one free-response question.
+      work = { v, id, text: { label: string }, num: { label: string }, sketch: { padId: [[ 'x,y', ... ], ...] }, score: { label: [bool] } | null,
+      shown: bool (scoring guide open), ai: (Claude's suggested marks) | null, updated: ms }. Saved through Store like every other document
+      (database, else this browser, else memory). Keep using the object App.frqWork.get(id) returns; load() and save() update it in place. */
+  App.frqWork = {
+    PREFIX: FRQW,
+    /** Resolves the work for id (an empty work when there is none). Reads the document once per visit; retries a read that was not certain. */
+    load: function (id) {
+      if (works[id] && workSure[id]) return Promise.resolve(works[id])
+      if (workLoads[id]) return workLoads[id]
+      workLoads[id] = Store.load(FRQW + id, { merge: mergeWork }).then(function (r) {
+        delete workLoads[id]
+        var w = normWork(r.value, id), cur = works[id]
+        if (cur) { var m = mergeWork(FRQW + id, w, cur); Object.keys(m).forEach(function (k) { cur[k] = m[k] }); w = cur } // typed while an earlier read was not certain
+        works[id] = w
+        workSure[id] = r.sure
+        return w
+      })
+      return workLoads[id]
+    },
+    /** The loaded work, or null before load() has resolved. */
+    get: function (id) { return works[id] || null },
+    /** False when the database could not be read for certain: saves then stay on this device until a later load merges them. */
+    sure: function (id) { return !!workSure[id] },
+    /** Saves the work after delay ms (default 1500; 0 = now). Also keeps state.frqDraft in step (a draft = something typed or sketched). */
+    save: function (id, delay) {
+      var w = works[id]
+      if (!w) return
+      w.updated = Date.now()
+      Store.save(FRQW + id, w, delay === undefined ? 1500 : delay)
+      var has = workHasContent(w), d = S.state.frqDraft
+      if (has && !d[id]) { d[id] = Date.now(); App.saveState() } else if (!has && d[id]) { delete d[id]; App.saveState() }
+    },
+    /** Empties the work (deletes the document). Call get(id) again afterwards: it returns a new empty object. */
+    clear: function (id) {
+      works[id] = emptyWork(id)
+      Store.save(FRQW + id, null)
+      if (S.state.frqDraft[id]) { delete S.state.frqDraft[id]; App.saveState() }
+      return works[id]
+    },
+    /** True when a draft is saved for id (from state.frqDraft, so it works before the document is loaded). */
+    hasDraft: function (id) { return !!S.state.frqDraft[id] },
+    hasContent: function (id) { return !!works[id] && workHasContent(works[id]) },
+    /** The answer record that App.render.frqScore and App.render.aiGrade take for this work; persist() saves it now. */
+    rec: function (id) { var w = works[id]; return w ? App.frqRec.fromWork(w, function () { App.frqWork.save(id, 0) }) : null },
+    flush: function () { Store.flushAll() },
+    merge: mergeWork, empty: emptyWork
+  }
+  App.on('reset', function () { works = {}; workLoads = {}; workSure = {} })
+
+  // ---------- small shared pieces for the tabs ----------
+  /** A chip for a topic status row from Engine.topicLevels (label text plus colour, so colour is never the only signal). */
+  App.statusChip = function (row) { return h('span', { class: 'chip ' + (row.cls || ''), text: row.label }) }
+  /** The page header used on every screen. Returns { el, h1 }. */
+  App.hero = function (eyebrow, title, lede) {
+    var h1 = h('h1', { text: title })
+    return { el: h('header', { class: 'hero' }, eyebrow ? h('p', { class: 'eyebrow', text: eyebrow }) : null, h1, lede ? h('p', { class: 'lede', text: lede }) : null), h1: h1 }
+  }
+
   // ---------- routing ----------
+  /** Turns a hash (without '#') into { name, arg }. Sub-routes: unit-<n> → topics {unit}; frq-<id> → frq {id};
+      adaptive-<topic> → adaptive {topic}; adaptive-u<n> → adaptive {unit}; guide-u<n> → guide {unit}; guide-<topic> → guide {topic}.
+      An id the bank does not have gives arg.unknown = the text after the dash (the view shows its main page and may say so). */
+  function parseHash(hash) {
+    var name = hash || 'home', arg = {}, m = /^unit-([1-6])$/.exec(name), B = S.B || { frq: {}, topic: {} }
+    if (m) return { name: 'topics', arg: { unit: +m[1] } }
+    m = /^(frq|adaptive|guide)-(.+)$/.exec(name)
+    if (m) {
+      var v = m[1], rest = m[2], u = /^u([1-6])$/.exec(rest)
+      name = v
+      if (v === 'frq' && B.frq[rest]) arg.id = rest
+      else if (v !== 'frq' && u) arg.unit = +u[1]
+      else if (v !== 'frq' && B.topic[rest]) { arg.topic = rest; if (v === 'guide') arg.unit = B.topic[rest].unit }
+      else arg.unknown = rest
+    }
+    return { name: name, arg: arg }
+  }
+  App.parseHash = parseHash
   function route() {
     if (!S.ready) return
-    var name = (location.hash || '#home').slice(1), arg = {}
-    var m = /^unit-([1-6])$/.exec(name)
-    if (m) { name = 'topics'; arg.unit = +m[1] }
+    var r = parseHash((location.hash || '#home').slice(1)), name = r.name, arg = r.arg
     if (!App.views[name]) name = 'home'
     if (name === 'exam' && !S.session) name = S.last ? 'results' : 'home'
     show(name, arg)
+  }
+  /** Which top-nav link is marked current for each view (views not listed mark the link with their own name). */
+  App.NAV_OF = { build: 'home', results: 'overview' }
+  function revealNav(a) {
+    var nav = a && a.parentNode
+    if (!nav || nav.scrollWidth <= nav.clientWidth + 1) return
+    var left = a.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft // centre the current link in the scrolling row
+    nav.scrollLeft = Math.max(0, Math.min(nav.scrollWidth - nav.clientWidth, left - (nav.clientWidth - a.offsetWidth) / 2))
   }
   function show(name, arg) {
     if (S.cleanup) { var c = S.cleanup; S.cleanup = null; try { c() } catch (e) {} }
@@ -81,11 +236,13 @@
     S.arg = arg || {}
     UI.clear(root)
     document.body.setAttribute('data-view', name)
+    var navName = App.NAV_OF[name] || name, cur = null
     Array.prototype.forEach.call(document.querySelectorAll('.top-nav a'), function (a) {
-      var on = a.getAttribute('href') === '#' + (name === 'build' ? 'home' : name)
-      if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current')
+      var on = a.getAttribute('href') === '#' + navName
+      if (on) { a.setAttribute('aria-current', 'page'); cur = a } else a.removeAttribute('aria-current')
     })
     App.views[name](root, S.arg)
+    revealNav(cur)
     if (!S.arg.keepScroll) g.scrollTo(0, 0)
   }
   App.go = function (name) { if (location.hash === '#' + name) route(); else location.hash = name }
@@ -101,9 +258,12 @@
       answers: {}, times: {}, flags: {}, elim: {}, checked: {}, frqText: {}, frqNum: {}, frqScore: {},
       stage: 'intro', pos: 0, fpos: 0, el: { mcq: 0, frq: 0 }, started: Date.now(), updated: Date.now() }
   }
+  /** Builds a test without opening it. Generator numbers advance state.seq, which is saved so the next build gets new numbers. */
   App.build = function (config) {
     var seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0
-    return Engine.buildExam(config, S.state, seed)
+    var exam = Engine.buildExam(config, S.state, seed)
+    if ((exam.seq || 1) > (S.state.seq || 1)) { S.state.seq = exam.seq; App.saveState() }
+    return exam
   }
   /** Builds a test from a configuration and opens it. Asks first when another test is in progress. */
   App.start = function (config) {
@@ -436,7 +596,7 @@
   // ---------- history ----------
   App.views.history = function (el) {
     var st = S.state, page = h('div', { class: 'page fade-in' })
-    page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Progress' }), h('h1', { text: 'Your results' }),
+    page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Progress' }), h('h1', { text: 'Your progress' }),
       h('p', { class: 'lede', text: st.history.length ? 'Every test and quiz you have finished. The most recent attempts can be reopened for a full review.' : 'Nothing here yet. Finish a test and it will show up with a full review.' })))
     if (st.history.length) {
       var an = Engine.analyze(st, null)
@@ -452,19 +612,23 @@
     page.appendChild(App.footer())
     el.appendChild(page)
   }
+  /** Asks, then erases results, mastery, seen questions, adaptive progress, free-response work and kept attempts (preferences stay). */
   function resetAll() {
     UI.confirm('Reset all progress?', 'This erases your results, your mastery levels and the record of which questions you have seen. It cannot be undone.', 'Reset', true).then(function (yes) {
       if (!yes) return
       ;(S.state.kept || []).forEach(function (id) { Store.save('att-' + id, null) })
+      Object.keys(S.B.frq).concat(Object.keys(S.state.frqDraft || {})).forEach(function (id, i, all) { if (all.indexOf(id) === i) Store.save(App.frqWork.PREFIX + id, null) })
       var prefs = S.state.prefs
       S.state = normalizeState(null)
       S.state.prefs = prefs || {}
       S.last = null
       Store.save('state', S.state)
+      App.emit('reset')
       UI.toast('Progress reset.')
       App.rerender()
     })
   }
+  App.resetAll = resetAll
   /** A labelled bar list: rows = [{label, sub, frac (0–1 or null), text, note}] */
   App.unitBars = function (rows) {
     return h('table', { class: 'bars' }, h('tbody', null, rows.map(function (r) {
@@ -491,6 +655,7 @@
     Store.save('state', S.state)
     S.last = s
     S.session = null
+    App.emit('finish', s)
     App.go('results')
   }
   /** Saves a finished attempt again (free-response scores can be entered later from the results). */

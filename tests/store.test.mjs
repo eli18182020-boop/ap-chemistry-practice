@@ -17,7 +17,7 @@ function fakeDb(data, b = {}) {
   const log = { sets: [], dels: [], gets: 0 }
   let misses = b.cacheMiss || 0
   const db = { collection: p => ({ doc: n => ({
-    get: () => { log.gets++; if (b.hang) return new Promise(() => {}); const key = p + '/' + n; const has = key in data
+    get: () => { log.gets++; if (b.hang) return new Promise(() => {}); if (b.failGets) return Promise.reject(new Error('offline')); const key = p + '/' + n; const has = key in data
       if (!has && misses > 0) { misses--; return Promise.resolve({ exists: false, data: () => undefined, metadata: { fromCache: true } }) }
       return Promise.resolve({ exists: has, data: () => has ? Object.freeze({ ...data[key] }) : undefined, metadata: { fromCache: false } }) },
     set: v => { if (b.failWrites) return Promise.reject(new Error('offline')); log.sets.push(n); data[p + '/' + n] = v; return Promise.resolve() },
@@ -33,6 +33,7 @@ function load(ls, claude) {
   return win.Store
 }
 const merge = (n, stored, local) => ({ merged: true, stored, local })
+const mergeText = (n, stored, local) => ({ text: Object.assign({}, stored.text, local.text) })
 
 // 1. no platform: local mode, round trip
 {
@@ -120,6 +121,49 @@ const merge = (n, stored, local) => ({ merged: true, stored, local })
   for (let i = 0; i < 5; i++) S.save('state', { i })
   await tick(10)
   ok(JSON.parse(data['data/users/u1/state'].json).i === 4 && f.log.sets.length <= 2, 'rapid saves collapse to at most two writes; last value wins')
+}
+// 7b. load(): documents opened on demand (free-response work) follow the same rules as open()
+{
+  // local mode
+  const ls = fakeLs({ 'apchem-final.frqw-a': JSON.stringify({ text: { x: 'old' } }) })
+  let S = load(ls); await S.open(['state'])
+  let r = await S.load('frqw-a', { merge: mergeText })
+  ok(r.sure && r.value.text.x === 'old', 'load in local mode reads this browser')
+  S.save('frqw-a', { text: { x: 'new' } }, 0)
+  ok(JSON.parse(ls.m.get('apchem-final.frqw-a')).text.x === 'new' && (await S.load('frqw-a')).value.text.x === 'new', 'load after a save in this visit gives the saved value')
+  // database: a certain read, then saves go to the database only
+  const data = { 'data/users/u1/frqw-b': { json: JSON.stringify({ text: { a: 'db' } }), at: 1 } }, f = fakeDb(data), ls2 = fakeLs()
+  S = load(ls2, f.claude); await S.open(['state'])
+  r = await S.load('frqw-b', { merge: mergeText })
+  ok(r.sure && r.value.text.a === 'db', 'load in database mode reads the stored copy')
+  S.save('frqw-b', { text: { a: 'db', b: 'typed' } }); await tick(5)
+  ok(JSON.parse(data['data/users/u1/frqw-b'].json).text.b === 'typed' && ls2.m.size === 0, 'saves after a certain load go to the database only')
+  ok((await S.load('frqw-missing')).value === null, 'loading a missing document gives null')
+  // the database read fails: saves stay in this browser and never overwrite the stored copy; the next load merges them
+  const data3 = { 'data/users/u1/frqw-c': { json: JSON.stringify({ text: { a: 'kept in db' } }), at: 1 } }, ls3 = fakeLs()
+  let f3 = fakeDb(data3, { failGets: true })
+  S = load(ls3, f3.claude)
+  await S.open([]) // nothing to read at boot, so the database mode starts
+  ok(S.mode() === 'db', 'database mode with no boot documents')
+  r = await S.load('frqw-c', { merge: mergeText })
+  ok(!r.sure && r.value === null, 'a failed read is reported as not sure')
+  S.save('frqw-c', { text: { b: 'typed offline' } }); await tick(5)
+  ok(JSON.parse(data3['data/users/u1/frqw-c'].json).text.a === 'kept in db' && f3.log.sets.length === 0 && ls3.m.has('apchem-final.frqw-c'), 'after a failed read, saves stay in this browser and the database copy is untouched')
+  f3 = fakeDb(data3); S = load(ls3, f3.claude); await S.open([])
+  r = await S.load('frqw-c', { merge: mergeText }); await tick(5)
+  ok(r.sure && r.value.text.a === 'kept in db' && r.value.text.b === 'typed offline', 'the next certain load merges the browser copy with the stored one')
+  ok(JSON.parse(data3['data/users/u1/frqw-c'].json).text.b === 'typed offline' && !ls3.m.has('apchem-final.frqw-c'), 'the merged copy is synced and the browser copy removed')
+  // retry in the same visit once the database answers
+  const data4 = { 'data/users/u1/frqw-d': { json: JSON.stringify({ text: { a: 'db' } }), at: 1 } }, ls4 = fakeLs()
+  const flaky = fakeDb(data4, { failGets: true })
+  S = load(ls4, flaky.claude); await S.open([])
+  await S.load('frqw-d', { merge: mergeText })
+  S.save('frqw-d', { text: { c: 'now' } }); await tick(5)
+  ok(!('text' in JSON.parse(data4['data/users/u1/frqw-d'].json) && JSON.parse(data4['data/users/u1/frqw-d'].json).text.c), 'unsure document is not written to the database')
+  // memory mode
+  const Sm = load(fakeLs({}, true)); await Sm.open(['state'])
+  Sm.save('frqw-e', { text: { a: 1 } })
+  ok((await Sm.load('frqw-e')).value.text.a === 1, 'memory mode: load serves what this visit saved')
 }
 // 8. a database that never answers falls back after the timeout (slow test)
 if (process.argv.includes('--slow')) {

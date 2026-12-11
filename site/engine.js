@@ -37,7 +37,9 @@
   function gens(topic) { return g.Gen ? g.Gen.forTopic(topic) : [] }
 
   // ---------- what the student has done so far ----------
-  function emptyState() { return { v: 1, seen: {}, frqSeen: {}, topics: {}, history: [], seq: 1, prefs: {} } }
+  /** The long-term record. adaptive: the Adaptive tab (see emptyAdaptive); frqLog: { frqId: [attempt] } (see logFrq);
+      frqDraft: { frqId: time a draft was started } for free-response work kept in its own "frqw-<id>" document. */
+  function emptyState() { return { v: 1, seen: {}, frqSeen: {}, topics: {}, history: [], seq: 1, prefs: {}, adaptive: emptyAdaptive(), frqLog: {}, frqDraft: {} } }
   /** Recent-weighted mastery of a topic, 0–1, or null when it has never been attempted. */
   function mastery(ts) {
     if (!ts || !ts.recent || !ts.recent.length) return null
@@ -129,7 +131,7 @@
     var allowed = B.topics.filter(function (t) { return config.units.indexOf(t.unit) >= 0 && (!config.topics || config.topics.indexOf(t.id) >= 0) })
     var stats = {}, q = {}, n = config.nMcq
     topicStats(state).forEach(function (s) { stats[s.id] = s })
-    if (!allowed.length) return q
+    if (!allowed.length || !(n > 0)) return q // no multiple choice asked for (free response only)
     function score(t) { return need(stats[t.id]) + (HIGH_YIELD.indexOf(t.id) >= 0 ? 0.15 : 0) + r() * 0.25 }
     if (n >= allowed.length) {
       allowed.forEach(function (t) { q[t.id] = 1 })
@@ -198,6 +200,7 @@
 
   function pickFrqs(config, state, r) {
     var nLong = config.long || 0, nShort = config.short || 0, out = []
+    if (config.frqIds) return config.frqIds.filter(function (id, i) { return B.frq[id] && config.frqIds.indexOf(id) === i }) // these exact questions, in this order
     if (!nLong && !nShort) return out
     function fresh(f) { var s = state.frqSeen[f.id]; return s ? s.n : 0 }
     var wantTopics = config.frqTopics || null
@@ -232,7 +235,8 @@
   }
   function unitFrqCount(state, u) { var n = 0; (B.frqByUnit[u] || []).forEach(function (f) { if (state.frqSeen[f.id]) n += state.frqSeen[f.id].n }); return n }
 
-  /** Builds an exam. config: { kind, title, units, topics?, nMcq, long, short, difficulty, order, mode, timed, focus?, ids?, convDrill? } */
+  /** Builds an exam. config: { kind, title, units, topics?, nMcq, long, short, difficulty, order, mode, timed, focus?, ids?, convDrill?, frqIds? }
+      nMcq 0 (or missing) gives no multiple choice; frqIds picks exactly those free-response questions. */
   function buildExam(config, state, seed) {
     var r = rng(seed === undefined ? Date.now() : seed), ctx = makeCtx(state, config, r), quota
     config = Object.assign({ units: [1, 2, 3, 4, 5, 6], difficulty: 'standard', order: 'mixed', mode: 'exam', timed: true, long: 0, short: 0 }, config)
@@ -298,16 +302,10 @@
       tally(res.byUnit, it.unit, ok); tally(res.byTopic, it.topic, ok); tally(res.bySkill, q.skill, ok); tally(res.byDiff, q.difficulty, ok)
     })
     session.frqs.forEach(function (id) {
-      var f = B.frq[id], sc = (session.frqScore || {})[id], pts = 0, done = !!sc && f.parts.every(function (p) { return Array.isArray(sc[p.label]) }), parts = {}
-      f.parts.forEach(function (p) {
-        var marks = (sc && sc[p.label]) || [], got = 0
-        p.rubric.forEach(function (rb, k) { if (marks[k]) got += rb.pts })
-        parts[p.label] = { pts: got, max: p.points, topic: p.topic }
-        pts += got
-      })
-      res.frq.per[id] = { pts: pts, max: frqMax(f), scored: done, parts: parts, unit: f.unit }
-      res.frq.max += frqMax(f)
-      if (done) { res.frq.pts += pts; res.frq.scored++ }
+      var f = B.frq[id], fr = frqPoints(f, (session.frqScore || {})[id])
+      res.frq.per[id] = fr
+      res.frq.max += fr.max
+      if (fr.scored) { res.frq.pts += fr.pts; res.frq.scored++ }
     })
     res.mcq.pct = res.mcq.n ? res.mcq.correct / res.mcq.n : null
     var scoredMax = 0
@@ -321,6 +319,91 @@
   }
   /** A rough AP-scale reading of a composite percentage (cut scores differ every year). */
   function apBand(p) { if (p === null || p === undefined) return null; return p >= 0.72 ? 5 : p >= 0.58 ? 4 : p >= 0.42 ? 3 : p >= 0.27 ? 2 : 1 }
+  /** Points for one free-response question from its rubric marks { label: [bool per rubric line] }.
+      Returns { pts, max, scored (every part has marks), parts: { label: { pts, max, topic } }, perPart: [pts in part order], unit }. */
+  function frqPoints(f, marks) {
+    var parts = {}, perPart = [], pts = 0, done = !!marks && f.parts.every(function (p) { return Array.isArray(marks[p.label]) })
+    f.parts.forEach(function (p) {
+      var m = (marks && marks[p.label]) || [], got = 0
+      p.rubric.forEach(function (rb, k) { if (m[k]) got += rb.pts })
+      parts[p.label] = { pts: got, max: p.points, topic: p.topic }
+      perPart.push(got)
+      pts += got
+    })
+    return { pts: pts, max: frqMax(f), scored: done, parts: parts, perPart: perPart, unit: f.unit }
+  }
+
+  // ---------- recording (shared by tests and the practice tabs) ----------
+  /** One multiple-choice answer into state.seen and the topic statistics. Returns the seen key.
+      orig: the chosen choice as an index into the question's own choices (perm-independent), or null/-1 for blank or "show me".
+      A bank question answered wrong keeps it as seen[id].la (-1 = blank) until it is answered right, so a results page can say
+      which wrong answer was chosen and why it is wrong (question(…).rationales[la]). */
+  function recordAnswer(state, it, ok, day, orig) {
+    var key = it.gen ? 'g.' + it.gen : it.id, s = state.seen[key] || (state.seen[key] = { n: 0, c: 0 })
+    s.n++; if (ok) s.c++; s.last = day; s.lastOk = ok
+    if (!it.gen) { if (ok) delete s.la; else s.la = typeof orig === 'number' && orig >= 0 ? orig : -1 }
+    var ts = state.topics[it.topic] || (state.topics[it.topic] = { a: 0, c: 0, recent: [] })
+    if (!Array.isArray(ts.recent)) ts.recent = []
+    ts.a++; if (ok) ts.c++; else ts.lastMiss = day
+    ts.last = day
+    ts.recent.push(ok ? 1 : 0); if (ts.recent.length > 8) ts.recent.shift()
+    return key
+  }
+  /** A free-response question was attempted. */
+  function markFrqSeen(state, id, day) { var s = state.frqSeen[id] || (state.frqSeen[id] = { n: 0 }); s.n++; s.last = day; return s }
+  /** Folds the points of one scored free-response question (fr from frqPoints) into frqSeen and the topic statistics. */
+  function foldFrqScore(state, id, fr, day) {
+    var s = state.frqSeen[id] || (state.frqSeen[id] = { n: 1 })
+    s.pts = fr.pts; s.max = fr.max
+    Object.keys(fr.parts).forEach(function (label) {
+      var p = fr.parts[label], ts = state.topics[p.topic] || (state.topics[p.topic] = { a: 0, c: 0, recent: [] })
+      if (!Array.isArray(ts.recent)) ts.recent = []
+      ts.fa = (ts.fa || 0) + p.max; ts.fc = (ts.fc || 0) + p.pts
+      // A free-response part counts toward mastery like one question: right when it earned every point.
+      ts.recent.push(p.pts === p.max ? 1 : p.pts > 0 ? 0.5 : 0); if (ts.recent.length > 8) ts.recent.shift()
+      if (p.pts < p.max) ts.lastMiss = day
+      ts.last = day
+    })
+  }
+  var FRQ_LOG_CAP = 10
+  /** Appends a scored attempt to state.frqLog[id] (newest last, at most 10). att: the test attempt id when it came from a test. */
+  function logFrq(state, id, fr, now, att) {
+    var log = state.frqLog || (state.frqLog = {}), list = log[id] || (log[id] = [])
+    var e = { at: now, pts: fr.pts, max: fr.max, perPart: fr.perPart.slice() }
+    if (att) e.att = att
+    list.push(e)
+    if (list.length > FRQ_LOG_CAP) list.splice(0, list.length - FRQ_LOG_CAP)
+    return e
+  }
+  /** Records one multiple-choice answer given outside a test (a practice tab): state.seen and the topic statistics change
+      exactly as for a test answer, but no history entry is added and the test in progress is not touched.
+      pos: the displayed choice (0–3), -1 for "show me the answer" (counts as a miss), null/undefined for not answered (nothing recorded).
+      ok: optional; worked out from the item when omitted. Returns { key, ok, topic, secs } or null. */
+  function recordOne(state, item, pos, ok, secs, now) {
+    if (pos === undefined || pos === null || !item) return null
+    var q = question(item)
+    if (!q) return null
+    if (ok === undefined || ok === null) ok = pos >= 0 && item.perm[pos] === q.answer
+    var key = recordAnswer(state, item, !!ok, Math.floor((now || Date.now()) / DAY), pos >= 0 ? item.perm[pos] : -1)
+    return { key: key, ok: !!ok, topic: item.topic, secs: secs || 0 }
+  }
+  /** Records a free-response question done outside a test (the FRQ tab), the same way a test does: frqSeen (n, last, pts,
+      max), the topic statistics of each part, and one entry in state.frqLog[id]. No history entry.
+      marks: { label: [bool per rubric line] } (a part without marks counts 0), or null to record an attempt that was not scored.
+      Returns { entry (the log entry, or null), fr (see frqPoints) } or null for an unknown id. */
+  function recordFrq(state, id, marks, now) {
+    var f = B.frq[id]
+    if (!f) return null
+    now = now || Date.now()
+    var day = Math.floor(now / DAY)
+    markFrqSeen(state, id, day)
+    if (!marks) return { entry: null, fr: null }
+    var full = {}
+    f.parts.forEach(function (p) { full[p.label] = p.rubric.map(function (r, k) { return !!(marks[p.label] && marks[p.label][k]) }) })
+    var fr = frqPoints(f, full)
+    foldFrqScore(state, id, fr, day)
+    return { entry: logFrq(state, id, fr, now), fr: fr }
+  }
 
   /** Folds a finished session into the long-term record. Returns the history entry. */
   function record(state, session, res, now) {
@@ -329,14 +412,9 @@
     session.items.forEach(function (it, i) {
       var p = res.per[i]
       if (p.blank && session.mode !== 'exam') return // an unanswered study question was simply not attempted
-      var key = it.gen ? 'g.' + it.gen : it.id, s = state.seen[key] || (state.seen[key] = { n: 0, c: 0 })
-      s.n++; if (p.ok) s.c++; s.last = day; s.lastOk = p.ok
-      var ts = state.topics[it.topic] || (state.topics[it.topic] = { a: 0, c: 0, recent: [] })
-      ts.a++; if (p.ok) ts.c++; else ts.lastMiss = day
-      ts.last = day
-      ts.recent.push(p.ok ? 1 : 0); if (ts.recent.length > 8) ts.recent.shift()
+      recordAnswer(state, it, p.ok, day, p.chosen)
     })
-    session.frqs.forEach(function (id) { var s = state.frqSeen[id] || (state.frqSeen[id] = { n: 0 }); s.n++; s.last = day })
+    session.frqs.forEach(function (id) { markFrqSeen(state, id, day) })
     foldFrq(state, session, res, now)
     state.seq = Math.max(state.seq || 1, session.seq || 1) + 1
     var entry = { id: session.id, at: now, kind: session.kind, title: session.title, mode: session.mode, n: res.mcq.n, c: res.mcq.correct, fp: res.frq.pts, fm: res.frq.scoredMax, fn: res.frq.n, pct: res.pct, ap: res.ap, secs: res.secs,
@@ -349,21 +427,16 @@
   /** Adds the free-response points that have been scored since the last call (scores can be entered later from the
       results page) and refreshes the history entry of this attempt. */
   function foldFrq(state, session, res, now) {
-    var day = Math.floor((now || Date.now()) / DAY)
+    now = now || Date.now()
+    var day = Math.floor(now / DAY)
     session.frqFolded = session.frqFolded || {}
     session.frqs.forEach(function (id) {
-      var fr = res.frq.per[id], s = state.frqSeen[id] || (state.frqSeen[id] = { n: 1 })
+      var fr = res.frq.per[id]
+      if (!state.frqSeen[id]) state.frqSeen[id] = { n: 1 }
       if (!fr.scored || session.frqFolded[id]) return
       session.frqFolded[id] = true
-      s.pts = fr.pts; s.max = fr.max
-      Object.keys(fr.parts).forEach(function (label) {
-        var p = fr.parts[label], ts = state.topics[p.topic] || (state.topics[p.topic] = { a: 0, c: 0, recent: [] })
-        ts.fa = (ts.fa || 0) + p.max; ts.fc = (ts.fc || 0) + p.pts
-        // A free-response part counts toward mastery like one question: right when it earned every point.
-        ts.recent.push(p.pts === p.max ? 1 : p.pts > 0 ? 0.5 : 0); if (ts.recent.length > 8) ts.recent.shift()
-        if (p.pts < p.max) ts.lastMiss = day
-        ts.last = day
-      })
+      foldFrqScore(state, id, fr, day)
+      logFrq(state, id, fr, now, session.id) // the per-question attempt log also shows free response scored in a test
     })
     state.history.forEach(function (e) { if (e.id === session.id) { e.fp = res.frq.pts; e.fm = res.frq.scoredMax; e.pct = res.pct; e.ap = res.ap } })
   }
@@ -426,6 +499,293 @@
   function uniq(a) { return a.filter(function (x, i) { return a.indexOf(x) === i }) }
   function sum(list) { return list.reduce(function (t, s) { return t + s.priority }, 0) }
 
+  // ---------- topic status for the practice tabs ----------
+  /** The topic of a state.seen key: a bank id, or 'g.<generator>' (also accepts 'g.<generator>.<seed>'). */
+  function seenTopic(key) {
+    if (B.q[key]) return B.q[key].topic
+    var m = /^g\.([^.]+)/.exec(String(key))
+    if (m && g.Gen) { var d = g.Gen.get(m[1]); return d ? d.topic : null }
+    return null
+  }
+  /** The state.seen key of a question id: 'g.<gen>.<seed>' → 'g.<gen>'; a bank id stays as it is. */
+  function seenKey(id) { var m = /^g\.([^.]+)/.exec(String(id)); return m ? 'g.' + m[1] : String(id) }
+  /** Per topic, each question counted once by its latest answer: { topic: { n, ok, miss: [seen keys answered wrong last time] } } */
+  function latestByTopic(state) {
+    var out = {}
+    Object.keys(state.seen).forEach(function (k) {
+      var s = state.seen[k], t
+      if (!s || !s.n || !(t = seenTopic(k))) return
+      var r = out[t] || (out[t] = { n: 0, ok: 0, miss: [] })
+      r.n++
+      if (s.lastOk) r.ok++; else r.miss.push(k)
+    })
+    return out
+  }
+  var STATUS = { strong: { label: 'Strong', cls: 'chip-good' }, solid: { label: 'Mostly solid', cls: 'chip-good' }, shaky: { label: 'Shaky', cls: 'chip-warn' },
+    needs: { label: 'Needs work', cls: 'chip-bad' }, few: { label: 'Not enough answers yet', cls: '' } }
+  /** 100% Strong, 80%+ Mostly solid, 50%+ Shaky, below Needs work; under 2 answers: not enough answers yet. */
+  function statusOf(n, ok) { if (!(n >= 2)) return 'few'; var p = ok / n; return p === 1 ? 'strong' : p >= 0.8 ? 'solid' : p >= 0.5 ? 'shaky' : 'needs' }
+  /** One row per topic in course order: topicStats fields plus n (questions answered), ok (right on the latest try), pct (or null),
+      miss (seen keys whose latest answer was wrong), status ('strong'|'solid'|'shaky'|'needs'|'few'), label and cls (chip class). */
+  function topicLevels(state) {
+    var lat = latestByTopic(state)
+    return topicStats(state).map(function (st) {
+      var l = lat[st.id] || { n: 0, ok: 0, miss: [] }, k = statusOf(l.n, l.ok)
+      st.n = l.n; st.ok = l.ok; st.pct = l.n ? l.ok / l.n : null; st.miss = l.miss; st.status = k; st.label = STATUS[k].label; st.cls = STATUS[k].cls
+      return st
+    })
+  }
+
+  // ---------- one question at a time (practice outside a test) ----------
+  /** Rebuilds an item from a stored id: a bank id, 'g.<gen>.<seed>' (the same numbers again) or 'g.<gen>' (new numbers; advances
+      state.seq). opts: { perm: [saved order], shuffle: true (new order for a bank question) }. Returns null when the id no longer exists. */
+  function itemFor(id, state, opts) {
+    opts = opts || {}
+    var q = B.q[id], perm = [0, 1, 2, 3]
+    if (opts.perm && opts.perm.length === 4 && opts.perm.slice().sort().join('') === '0123') perm = opts.perm.slice()
+    if (q) {
+      if (!opts.perm && opts.shuffle && !q.ordered) perm = shuffle(perm, rng((Date.now() ^ (Math.random() * 4294967296)) >>> 0))
+      var it = { id: q.id, topic: q.topic, unit: q.unit, perm: perm }
+      if (q.set && B.sets[q.set]) it.set = q.set
+      return it
+    }
+    var m = /^g\.([^.]+)(?:\.(\d+))?$/.exec(String(id))
+    if (!m || !g.Gen || !g.Gen.get(m[1])) return null
+    var seed = m[2] !== undefined ? +m[2] : (state.seq = (state.seq || 1) + 1) * 7919 + Math.floor(Math.random() * 7919)
+    var gq = g.Gen.make(m[1], seed)
+    return { id: gq.id, gen: m[1], seed: seed, topic: gq.topic, unit: unitOf(gq.topic), perm: perm, q: gq }
+  }
+  /** A compact copy of an item for saving ({ id, perm } plus set, repeat, focus when present); unpackItem rebuilds it. */
+  function packItem(it) { var p = { id: it.id, perm: it.perm.slice() }; ['set', 'repeat', 'focus'].forEach(function (k) { if (it[k]) p[k] = it[k] }); return p }
+  function unpackItem(p, state) {
+    if (!p || !p.id) return null
+    var it = itemFor(p.id, state, { perm: p.perm })
+    if (it) { if (p.repeat) it.repeat = p.repeat; if (p.focus) it.focus = p.focus }
+    return it
+  }
+  /** One question for practice outside a test, in the same shape as a test item (renderQuestion and renderExplain take it).
+      opts: { topic (default: the topic that needs it most), level (1–3 target difficulty, default 2), exclude: [ids shown recently,
+      oldest first; 'g.<gen>.<seed>' or 'g.<gen>' also keeps that generator out], preferUnseen (default true), allowGen (default true),
+      allowSets (default false: standalone questions only), genShare (default 0.25), style ('ap' leaves out class-style questions), seed }.
+      Never returns an excluded question while another exists; when everything is excluded, the one excluded longest ago comes back.
+      A set question has item.set; Engine.bank().sets[item.set] is its shared stimulus, which renderQuestion draws by itself.
+      A question borrowed from another topic that also tests this one has item.focus = the topic asked for.
+      Uses state.seq for generator seeds and advances it, so save the state afterwards. Returns null only when nothing fits. */
+  function pickOne(state, opts) {
+    opts = opts || {}
+    var r = rng(opts.seed !== undefined ? opts.seed : (Math.random() * 4294967296) >>> 0)
+    var topic = opts.topic
+    if (!topic || !B.topic[topic]) { // the topic that needs it most, with a little randomness
+      topic = topicStats(state).map(function (s) { return { id: s.id, k: need(s) + r() * 0.3 } }).sort(function (a, b) { return b.k - a.k })[0].id
+    }
+    var level = opts.level >= 1 && opts.level <= 3 ? opts.level : 2, preferUnseen = opts.preferUnseen !== false
+    var ex = {}, exGen = {}
+    ;(opts.exclude || []).forEach(function (id, i) { ex[id] = i + 1; var m = /^g\.([^.]+)/.exec(String(id)); if (m) exGen[m[1]] = Math.max(exGen[m[1]] || 0, i + 1) })
+    function bankScore(q) {
+      var s = state.seen[q.id], tierN = !preferUnseen ? 0 : !s || !s.n ? 0 : s.lastOk === false ? 1 : 2
+      return (ex[q.id] ? 1e4 + ex[q.id] * 1000 : 0) + tierN * 100 + Math.abs((q.difficulty || 2) - level) * 10 + r() * 5
+    }
+    var pool = (B.byTopic[topic] || []).filter(function (q) { return (opts.allowSets || !q.set) && (opts.style !== 'ap' || q.style !== 'class') })
+    var ranked = pool.map(function (q) { return { q: q, s: bankScore(q) } }).sort(function (a, b) { return a.s - b.s })
+    var best = ranked[0] || null
+    var gl = opts.allowGen === false || !g.Gen ? [] : gens(topic)
+    if (gl.length) {
+      var freshBank = best && best.s < 100 // an unseen, not excluded bank question is available
+      var useGen = !best || best.s >= 1000 || !freshBank || r() < (opts.genShare === undefined ? 0.25 : opts.genShare)
+      if (useGen) {
+        var gr = gl.map(function (d) { var s = state.seen['g.' + d.id]; return { d: d, s: (exGen[d.id] ? 1e4 + exGen[d.id] * 1000 : 0) + (s ? Math.min(5, s.n) * 20 : 0) + Math.abs((d.difficulty || 2) - level) * 10 + r() * 5 } }).sort(function (a, b) { return a.s - b.s })
+        // a generator that was shown just now only wins over a bank question that was also shown just now
+        if (!best || gr[0].s < 1000 || best.s >= 1000) {
+          var d = gr[0].d, seed = (state.seq = (state.seq || 1) + 1) * 7919 + Math.floor(r() * 7919), gq = g.Gen.make(d.id, seed)
+          return { id: gq.id, gen: d.id, seed: seed, topic: gq.topic, unit: unitOf(gq.topic), perm: [0, 1, 2, 3], q: gq }
+        }
+      }
+    }
+    if ((!best || best.s >= 1000) && opts.allowAlso !== false) { // nothing new under this topic: a question from another topic that also tests it
+      var alt = (B.also[topic] || []).filter(function (q) { return !q.set && !ex[q.id] && (opts.style !== 'ap' || q.style !== 'class') })
+      if (alt.length) {
+        var a = alt.map(function (q) { return { q: q, s: bankScore(q) } }).sort(function (x, y) { return x.s - y.s })[0]
+        var ai = bankItem({ state: state, r: r }, a.q)
+        ai.focus = topic
+        return ai
+      }
+    }
+    if (!best) return null
+    var it = bankItem({ state: state, r: r }, best.q)
+    if (best.q.set) it.set = best.q.set
+    return it
+  }
+
+  // ---------- adaptive practice: per-topic streaks, levels and a queue of missed questions ----------
+  var ADAPT = { need: 3, missCap: 40, idsCap: 8 }
+  /** state.adaptive: { v, n (answers given in the tab, the clock for dueAt), ok (right), scope (last scope), wk (sticky weak list),
+      tp: { topic: { streak, level 1–3, lastAsked (n when last asked, -1 never), mastered, askedIds [recent ids, ≤8], n, c, best } },
+      miss: [{ id (bank id, 'g.<gen>.<seed>' or 'g.<gen>'), topic, dueAt (n), stage 0|1, src? ('t' = missed outside the tab) }] (≤40) }.
+      Other keys a tab adds inside state.adaptive are kept as they are. */
+  function emptyAdaptive() { return { v: 1, n: 0, ok: 0, scope: 'all', tp: {}, miss: [] } }
+  function int(x, d) { x = Math.floor(+x); return isFinite(x) ? x : d }
+  /** Repairs a saved adaptive record (old or damaged saves). Needs no bank, so it can run before the bank loads. */
+  function normalizeAdaptive(a) {
+    if (!a || typeof a !== 'object' || Array.isArray(a)) a = emptyAdaptive()
+    a.v = 1
+    a.n = Math.max(0, int(a.n, 0)); a.ok = Math.max(0, Math.min(a.n, int(a.ok, 0)))
+    if (typeof a.scope !== 'string' || !a.scope) a.scope = 'all'
+    if (a.wk !== undefined && !Array.isArray(a.wk)) delete a.wk
+    if (Array.isArray(a.wk)) a.wk = a.wk.filter(function (t) { return typeof t === 'string' }).slice(0, 80)
+    if (!a.tp || typeof a.tp !== 'object' || Array.isArray(a.tp)) a.tp = {}
+    Object.keys(a.tp).forEach(function (t) {
+      var r = a.tp[t]
+      if (!r || typeof r !== 'object') { delete a.tp[t]; return }
+      r.streak = Math.max(0, int(r.streak, 0)); r.level = Math.max(1, Math.min(3, int(r.level, 1))); r.lastAsked = int(r.lastAsked, -1)
+      r.mastered = !!r.mastered; r.n = Math.max(0, int(r.n, 0)); r.c = Math.max(0, Math.min(r.n, int(r.c, 0))); r.best = Math.max(r.streak, int(r.best, 0))
+      r.askedIds = Array.isArray(r.askedIds) ? r.askedIds.filter(function (x) { return typeof x === 'string' }).slice(-ADAPT.idsCap) : []
+    })
+    a.miss = (Array.isArray(a.miss) ? a.miss : []).filter(function (e) { return e && typeof e.id === 'string' && typeof e.topic === 'string' }).map(function (e) {
+      var o = { id: e.id, topic: e.topic, dueAt: int(e.dueAt, 0), stage: e.stage >= 1 ? 1 : 0 }
+      if (e.src === 't') o.src = 't'
+      return o
+    }).slice(-ADAPT.missCap)
+    return a
+  }
+  function adaptState(state) { return state.adaptive && state.adaptive.tp ? state.adaptive : (state.adaptive = normalizeAdaptive(state.adaptive)) }
+  /** The adaptive record of a topic, created on first use. The starting level is 2 when the student already has 3+ answers there
+      with 80%+ right on the latest try, otherwise 1. */
+  function adaptTopic(state, t) {
+    var A = adaptState(state), rec = A.tp[t]
+    if (!rec) {
+      var l = latestByTopic(state)[t]
+      rec = A.tp[t] = { streak: 0, level: l && l.n >= 3 && l.ok / l.n >= 0.8 ? 2 : 1, lastAsked: -1, mastered: false, askedIds: [], n: 0, c: 0, best: 0 }
+    }
+    return rec
+  }
+  function isRightNow(state, id) { var s = state.seen[seenKey(id)]; return !!(s && s.lastOk === true) }
+  /** True when the topic has a missed question in the queue that has not been answered right since. */
+  function adaptOwed(state, t) { return adaptState(state).miss.some(function (e) { return e.topic === t && !isRightNow(state, e.id) }) }
+  function capMiss(A) { while (A.miss.length > ADAPT.missCap) { var i = A.miss.findIndex(function (e) { return e.src === 't' }); A.miss.splice(i < 0 ? 0 : i, 1) } }
+  function exists(id) { if (B.q[id]) return true; var m = /^g\.([^.]+)/.exec(String(id)); return !!(m && g.Gen && g.Gen.get(m[1])) }
+  /** The topics in a scope: 'all', 'u<unit>', 'weak' (topics with a question whose latest answer is wrong; a topic stays until it is
+      mastered) or one topic id. Returns { list, note } where note is '' | 'no-weak' (nothing is wrong right now) | 'no-results'
+      (nothing answered yet); both notes fall back to every topic. Updates state.adaptive.wk for the weak scope. */
+  function adaptList(state, scope) {
+    var A = adaptState(state), all = B.topics.map(function (t) { return t.id }), m = /^u(\d+)$/.exec(scope || '')
+    if (m) { var u = all.filter(function (t) { return B.topic[t].unit === +m[1] }); return { list: u.length ? u : all, note: '' } }
+    if (scope === 'weak') {
+      var lat = latestByTopic(state), old = Array.isArray(A.wk) ? A.wk : []
+      A.wk = all.filter(function (t) { return (lat[t] && lat[t].miss.length) || (old.indexOf(t) >= 0 && !(A.tp[t] && A.tp[t].mastered)) })
+      if (!A.wk.length) return { list: all, note: Object.keys(state.seen).length ? 'no-weak' : 'no-results' }
+      return { list: A.wk.slice(), note: '' }
+    }
+    if (scope && B.topic[scope]) return { list: [scope], note: '' }
+    return { list: all, note: '' }
+  }
+  /** Brings misses from tests and other tabs into the queue: a question whose latest answer is wrong comes back (one right answer
+      clears it, staggered 2 apart) and reopens its topic; queued test misses that have since been answered right drop off. Run it
+      each time the tab opens. Returns the number of questions added or moved up. */
+  function adaptSync(state) {
+    var A = adaptState(state), seen = state.seen, k = 0
+    function reopen(t) { var T = A.tp[t]; if (T) { T.streak = 0; T.mastered = false } }
+    A.miss = A.miss.filter(function (e) { return exists(e.id) && !(e.src === 't' && isRightNow(state, e.id)) })
+    A.miss.forEach(function (e) { // waiting for its second check here, then missed somewhere else
+      var s = seen[seenKey(e.id)]
+      if (e.src === 't' || e.stage < 1 || !s || s.lastOk !== false) return
+      e.src = 't'; e.dueAt = A.n + 1 + 2 * k++; reopen(e.topic)
+    })
+    var have = {}
+    A.miss.forEach(function (e) { have[e.id] = 1; have[seenKey(e.id)] = 1 })
+    Object.keys(seen).forEach(function (key) {
+      var s = seen[key], t
+      if (!s || s.lastOk !== false || have[key] || A.miss.length >= ADAPT.missCap || !(t = seenTopic(key))) return
+      A.miss.push({ id: key, topic: t, dueAt: A.n + 1 + 2 * k++, stage: 1, src: 't' }); reopen(t)
+    })
+    Object.keys(A.tp).forEach(function (t) { if (A.tp[t].mastered && adaptOwed(state, t)) A.tp[t].mastered = false })
+    return k
+  }
+  function topicOrder(t) { for (var i = 0; i < B.topics.length; i++) if (B.topics[i].id === t) return i; return 999 }
+  /** The next topic: not mastered (any, with free), not the one just asked when there is a choice, least recently asked first,
+      then lowest accuracy (untried counts as 60%), then course order. */
+  function adaptPickTopic(state, list, free, prev) {
+    var A = adaptState(state), lat = latestByTopic(state)
+    var open = list.filter(function (t) { return free || !(A.tp[t] && A.tp[t].mastered) })
+    if (!open.length) return null
+    var cand = open.length > 1 ? open.filter(function (t) { return t !== prev }) : open
+    function last(t) { return A.tp[t] ? A.tp[t].lastAsked : -1 }
+    function acc(t) { var l = lat[t]; return l && l.n ? l.ok / l.n : 0.6 }
+    return cand.slice().sort(function (a, b) { return last(a) - last(b) || acc(a) - acc(b) || topicOrder(a) - topicOrder(b) })[0]
+  }
+  /** What to ask next. opts: { list (topic ids, default all), free (keep practising mastered topics), prev (topic just asked),
+      lastId (item id just asked), lastOk, allowSets, allowGen, seed }.
+      Returns { kind: 'repeat', entry, topic, item } (item.repeat = entry id) | { kind: 'fresh', topic, item } | { kind: 'done' }.
+      item.focus is the topic being practised. Order: a due repeat from another topic; the owed repeat of a topic that already has
+      3 in a row; with no open topic (or the same topic again) the earliest repeat; otherwise a fresh question at the topic's level. */
+  function adaptNext(state, opts) {
+    opts = opts || {}
+    var A = adaptState(state), list = opts.list && opts.list.length ? opts.list : B.topics.map(function (t) { return t.id }), prev = opts.prev || null, last = opts.lastId || null
+    function inList(e) { return list.indexOf(e.topic) >= 0 }
+    for (var guard = 0; guard < 60; guard++) {
+      var mine = A.miss.filter(function (e) { return e.id !== last && inList(e) }).sort(function (a, b) { return a.dueAt - b.dueAt })
+      var t = adaptPickTopic(state, list, opts.free, prev), T = t ? A.tp[t] : null
+      var pool = t ? mine.filter(function (e) { return e.dueAt <= A.n }) : mine
+      var rp = pool.filter(function (e) { return e.topic !== prev })[0] || null
+      if (!rp && T && !T.mastered && T.streak >= ADAPT.need) rp = mine.filter(function (e) { return e.topic === t && !isRightNow(state, e.id) })[0] || null
+      if (!rp && (!t || t === prev)) rp = pool[0] || null
+      if (!rp && !t) {
+        var j = A.miss.findIndex(function (e) { return e.id === last && inList(e) }) // only the question just answered is left
+        if (j >= 0) { if (opts.lastOk) A.miss.splice(j, 1); else rp = A.miss[j] }
+      }
+      if (rp) {
+        var it = itemFor(rp.id, state, { shuffle: true })
+        if (!it) { A.miss.splice(A.miss.indexOf(rp), 1); continue }
+        it.repeat = rp.id; it.focus = rp.topic
+        return { kind: 'repeat', entry: rp, topic: rp.topic, item: it }
+      }
+      if (!t) return { kind: 'done' }
+      var rec = adaptTopic(state, t), held = A.miss.map(function (e) { return e.id })
+      var item = pickOne(state, { topic: t, level: rec.level, exclude: rec.askedIds.concat(held, last ? [last] : []), allowSets: !!opts.allowSets, allowGen: opts.allowGen !== false, seed: opts.seed })
+      if (!item) return { kind: 'done', empty: t }
+      item.focus = item.focus || t
+      return { kind: 'fresh', topic: t, item: item }
+    }
+    return { kind: 'done' }
+  }
+  /** Records an answer given in the Adaptive tab: recordOne (state.seen, topic statistics; no history) plus the streak, level,
+      mastery and miss queue of the topic being practised (opts.topic, else item.focus, else item.topic).
+      pos: displayed choice, -1 = shown the answer (a miss). opts: { list, free (to decide whether a repeat needs a second check), ok, secs, now }.
+      Fresh right: streak +1, level +1 (max 3). Wrong: streak 0, level −1 (min 1), the question is queued again 3 answers later.
+      Repeat right: first time it comes back again 8 answers later (stage 1), second time (or a test miss) it leaves the queue.
+      A topic is mastered at 3 fresh right in a row with no missed question still owed; a miss un-masters it.
+      Returns { ok, repeat, cleared, justMastered, mastered, streak, level, need: 3, owed, topic, key } or null when pos is empty. */
+  function adaptRecord(state, item, pos, opts) {
+    opts = opts || {}
+    var A = adaptState(state), t = opts.topic || item.focus || item.topic, T = adaptTopic(state, t)
+    var r1 = recordOne(state, item, pos, opts.ok, opts.secs, opts.now)
+    if (!r1) return null
+    var ok = r1.ok, rid = item.repeat || item.id, ri = A.miss.findIndex(function (e) { return e.id === rid }), rep = ri >= 0
+    A.n++; T.n++; T.lastAsked = A.n
+    if (ok) { A.ok++; T.c++ }
+    T.askedIds = T.askedIds.filter(function (x) { return x !== item.id }).concat([item.id]).slice(-ADAPT.idsCap)
+    var cleared = false, justMastered = false
+    if (ok && rep) {
+      if (!T.mastered && T.streak >= ADAPT.need && !adaptOwed(state, t)) { T.mastered = true; justMastered = true }
+      var e = A.miss[ri], list = opts.list
+      var more = !list || opts.free || list.some(function (x) { return !(A.tp[x] && A.tp[x].mastered) }) || A.miss.some(function (x) { return x !== e && list.indexOf(x.topic) >= 0 })
+      if (e.stage >= 1 || !more) { A.miss.splice(ri, 1); cleared = true } else { e.stage = 1; e.dueAt = A.n + 8 }
+    } else if (ok) {
+      T.streak++; T.level = Math.min(3, T.level + 1)
+      if (!T.mastered && T.streak >= ADAPT.need && !adaptOwed(state, t)) { T.mastered = true; justMastered = true }
+    } else {
+      T.streak = 0; T.mastered = false; T.level = Math.max(1, T.level - 1)
+      if (rep) { A.miss[ri].stage = 0; A.miss[ri].dueAt = A.n + 3; delete A.miss[ri].src } else { A.miss.push({ id: item.id, topic: t, dueAt: A.n + 3, stage: 0 }); capMiss(A) }
+    }
+    T.best = Math.max(T.best || 0, T.streak)
+    return { ok: ok, repeat: rep, cleared: cleared, justMastered: justMastered, mastered: T.mastered, streak: T.streak, level: T.level, need: ADAPT.need, owed: adaptOwed(state, t), topic: t, key: r1.key }
+  }
+
   g.Engine = { init: init, bank: function () { return B }, PRESETS: PRESETS, SKILLS: SKILLS, emptyState: emptyState, buildExam: buildExam, question: question, keyPos: keyPos, score: score, record: record, foldFrq: foldFrq,
-    analyze: analyze, recommend: recommend, topicStats: topicStats, mastery: mastery, apBand: apBand, rng: rng, shuffle: shuffle }
+    analyze: analyze, recommend: recommend, topicStats: topicStats, mastery: mastery, apBand: apBand, rng: rng, shuffle: shuffle,
+    // practice outside a test (the Adaptive, FRQ, Study guide and Results tabs)
+    pickOne: pickOne, recordOne: recordOne, itemFor: itemFor, packItem: packItem, unpackItem: unpackItem,
+    frqPoints: frqPoints, recordFrq: recordFrq, FRQ_LOG_CAP: FRQ_LOG_CAP,
+    topicLevels: topicLevels, latestByTopic: latestByTopic, statusOf: statusOf, STATUS: STATUS, seenTopic: seenTopic, seenKey: seenKey,
+    emptyAdaptive: emptyAdaptive, normalizeAdaptive: normalizeAdaptive, ADAPT: ADAPT, adaptTopic: adaptTopic, adaptList: adaptList, adaptSync: adaptSync,
+    adaptNext: adaptNext, adaptRecord: adaptRecord, adaptOwed: adaptOwed }
 })(typeof window !== 'undefined' ? window : globalThis)

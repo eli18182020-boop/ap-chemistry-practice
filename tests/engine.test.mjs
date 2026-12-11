@@ -115,6 +115,184 @@ ok(re.items.every((it, i) => it.gen ? missed[i].startsWith('g.' + it.gen) : it.i
 ok(JSON.stringify(Engine.buildExam(full, Engine.emptyState(), 123)) === JSON.stringify(Engine.buildExam(full, Engine.emptyState(), 123)), 'same seed gives a different exam')
 // 5. state stays small
 console.log(`state size after 5 exams: ${(JSON.stringify(state).length / 1024).toFixed(1)} KB; history ${state.history.length}`)
+
+// 6. free response only: nMcq 0 gives no multiple choice (also Build your own with "None"); frqIds picks exact questions
+{
+  const a = Engine.buildExam({ units: [1, 2, 3, 4, 5, 6], nMcq: 0, long: 1 }, Engine.emptyState(), 11)
+  ok(a.items.length === 0 && a.frqs.length === 1, `nMcq 0 + 1 long: ${a.items.length} MC, ${a.frqs.length} FRQ`)
+  const b = Engine.buildExam({ units: [5], nMcq: 0, short: 1 }, Engine.emptyState(), 12)
+  ok(b.items.length === 0 && b.frqs.length === 1 && B.frq[b.frqs[0]].unit === 5, `unit 5, nMcq 0 + 1 short: ${b.items.length} MC, ${b.frqs.join()}`)
+  const c = Engine.buildExam({ kind: 'custom', units: [3, 4], nMcq: 0, long: 1, short: 2, style: 'class', genShare: 0.18 }, state, 13)
+  ok(c.items.length === 0 && c.frqs.length === 3, 'build-your-own with None: free response only')
+  const d = Engine.buildExam({ kind: 'frq', nMcq: 0, frqIds: ['u3-frq2', 'nope', 'u3-frq2'], mode: 'exam', timed: true }, state, 14)
+  ok(d.items.length === 0 && d.frqs.join() === 'u3-frq2' && d.minutes.frq === 9, 'frqIds gives exactly that question: ' + d.frqs.join())
+  const e = Engine.buildExam({ units: [1, 2, 3, 4, 5, 6], nMcq: 15 }, Engine.emptyState(), 15)
+  ok(e.items.length === 15, 'nMcq 15 still gives 15')
+}
+
+// 7. recordOne records exactly like a test answer, without a history entry
+{
+  const ex = Engine.buildExam({ units: [1, 2, 3, 4, 5, 6], nMcq: 30 }, Engine.emptyState(), 21)
+  const s = answer(ex, skill, Engine.rng(5)), now = Date.UTC(2026, 11, 1, 12)
+  s.mode = 'exam'
+  const sa = Engine.emptyState(), sb = Engine.emptyState(), res = Engine.score(s)
+  Engine.record(sa, s, res, now)
+  ex.items.forEach((it, i) => { const a = s.answers[i]; Engine.recordOne(sb, it, a === undefined ? -1 : a, undefined, 30, now) }) // exam mode: a blank counts as a miss
+  ok(JSON.stringify(sa.seen) === JSON.stringify(sb.seen), 'recordOne: state.seen matches a recorded test')
+  ok(JSON.stringify(Object.keys(sa.topics).sort().map(t => [t, sa.topics[t].a, sa.topics[t].c, sa.topics[t].recent.join('')])) === JSON.stringify(Object.keys(sb.topics).sort().map(t => [t, sb.topics[t].a, sb.topics[t].c, sb.topics[t].recent.join('')])), 'recordOne: topic statistics match a recorded test')
+  ok(sb.history.length === 0 && sa.history.length === 1, 'recordOne adds no history entry')
+  ok(Engine.recordOne(sb, ex.items[0], null) === null && Engine.recordOne(sb, ex.items[0], undefined) === null, 'recordOne records nothing for an unanswered question')
+  const r1 = Engine.recordOne(sb, ex.items[0], Engine.keyPos(ex.items[0]))
+  ok(r1.ok === true && r1.topic === ex.items[0].topic, 'recordOne works out right or wrong from the item')
+  ok(Engine.recordOne(sb, ex.items[0], -1).ok === false, 'show me the answer (-1) counts as a miss')
+  { // the wrong answer chosen is kept (as an index into the question's own choices) until the question is answered right
+    const it = ex.items.find(x => !x.gen), k = Engine.keyPos(it), wrong = (k + 1) % 4
+    Engine.recordOne(sb, it, wrong)
+    ok(sb.seen[it.id].la === it.perm[wrong] && sb.seen[it.id].lastOk === false, 'a wrong answer keeps the choice made (seen.la)')
+    Engine.recordOne(sb, it, -1)
+    ok(sb.seen[it.id].la === -1, 'show me the answer keeps la = -1')
+    Engine.recordOne(sb, it, k)
+    ok(!('la' in sb.seen[it.id]), 'a right answer clears la')
+    const sc = Engine.emptyState(), ses = { id: 'x', kind: 'custom', title: 't', mode: 'exam', items: [it], frqs: [], answers: { 0: wrong }, times: {}, frqScore: {} }
+    Engine.record(sc, ses, Engine.score(ses), now)
+    ok(sc.seen[it.id].la === it.perm[wrong], 'a test miss keeps the choice made too')
+  }
+}
+
+// 8. pickOne: one question at a time
+{
+  const st = Engine.emptyState()
+  let seq0 = st.seq, shown = []
+  for (let i = 0; i < 40; i++) {
+    const it = Engine.pickOne(st, { topic: '6.4', level: 2, exclude: shown.slice(-6), seed: 100 + i })
+    ok(!!it && Engine.question(it) && it.perm.length === 4, 'pickOne returns an item')
+    ok(!shown.slice(-6).includes(it.id) && !(it.gen && shown.slice(-6).some(x => x.startsWith('g.' + it.gen + '.'))), `pickOne #${i} repeated a recently shown question or generator (${it.id})`)
+    ok(!it.set, 'pickOne without allowSets gave a set question')
+    ok((it.focus || it.topic) === '6.4' || (Engine.question(it).also || []).includes('6.4'), 'pickOne stayed on the topic')
+    shown.push(it.id)
+    Engine.recordOne(st, it, i % 3 ? Engine.keyPos(it) : (Engine.keyPos(it) + 1) % 4)
+  }
+  ok(st.seq > seq0, 'pickOne advances state.seq when it uses a generator')
+  const genIds = shown.filter(x => x.startsWith('g.'))
+  ok(genIds.length >= 4 && new Set(genIds).size === genIds.length, `generated questions get new numbers each time (${genIds.length} generated, ${new Set(genIds).size} distinct)`)
+  // unseen first, closest difficulty
+  const fresh = Engine.emptyState(), firsts = []
+  for (let i = 0; i < 30; i++) { const it = Engine.pickOne(fresh, { topic: '3.1', level: 3, allowGen: false, seed: i }); firsts.push(Engine.question(it).difficulty) }
+  ok(firsts.filter(d => d === 3).length >= 25, 'level 3 prefers difficulty-3 questions (' + firsts.join('') + ')')
+  const st2 = Engine.emptyState(), pool = B.byTopic['3.1'].filter(q => !q.set)
+  pool.slice(0, pool.length - 1).forEach(q => Engine.recordOne(st2, { id: q.id, topic: q.topic, unit: q.unit, perm: [0, 1, 2, 3] }, q.answer))
+  ok(Engine.pickOne(st2, { topic: '3.1', allowGen: false, seed: 3 }).id === pool[pool.length - 1].id, 'the one unseen question comes first')
+  // a thin topic with everything excluded: the oldest excluded one comes back
+  const thin = B.byTopic['3.11'].filter(q => !q.set).map(q => q.id)
+  const back = Engine.pickOne(Engine.emptyState(), { topic: '3.11', exclude: thin, allowGen: false, allowAlso: false, seed: 1 })
+  ok(back && back.id === thin[0], `everything excluded: the one excluded longest ago (${thin[0]}) comes back, got ${back && back.id}`)
+  const alsoQ = Engine.pickOne(Engine.emptyState(), { topic: '3.11', exclude: thin, allowGen: false, seed: 1 })
+  ok(alsoQ && (alsoQ.focus === '3.11' || thin.includes(alsoQ.id)), 'everything excluded: a question from another topic that also tests it, marked with focus')
+  // sets
+  const setTopic = B.topics.find(t => B.byTopic[t.id].filter(q => q.set).length >= 3).id
+  let gotSet = null
+  for (let i = 0; i < 40 && !gotSet; i++) { const it = Engine.pickOne(Engine.emptyState(), { topic: setTopic, allowSets: true, allowGen: false, seed: i }); if (it.set) gotSet = it }
+  ok(gotSet && B.sets[gotSet.set] && B.setQs[gotSet.set].includes(gotSet.id), 'allowSets can return a set question with its stimulus id (' + setTopic + ')')
+  for (let i = 0; i < 40; i++) ok(!Engine.pickOne(Engine.emptyState(), { topic: setTopic, allowSets: false, seed: i }).set, 'allowSets false never returns a set question')
+  ok(!!Engine.pickOne(Engine.emptyState(), {}), 'pickOne without a topic picks one')
+  // itemFor and pack/unpack
+  const g1 = shown.find(x => x.startsWith('g.')), again = Engine.itemFor(g1, st)
+  ok(again && again.id === g1 && JSON.stringify(again.q.choices) === JSON.stringify(Engine.itemFor(g1, st).q.choices), 'itemFor rebuilds a generated question with the same numbers')
+  const seqBefore = st.seq, newer = Engine.itemFor('g.' + g1.split('.')[1], st)
+  ok(newer && newer.id !== g1 && st.seq === seqBefore + 1, "itemFor('g.<gen>') gives new numbers and advances state.seq")
+  ok(Engine.itemFor('nope', st) === null && Engine.itemFor('g.nope.5', st) === null, 'itemFor gives null for an id that no longer exists')
+  const pk = Engine.packItem(Object.assign(Engine.itemFor(pool[0].id, st, { perm: [3, 2, 1, 0] }), { focus: '3.1' }))
+  const un = Engine.unpackItem(JSON.parse(JSON.stringify(pk)), st)
+  ok(un.id === pool[0].id && un.perm.join('') === '3210' && un.focus === '3.1', 'packItem/unpackItem round-trip')
+}
+
+// 9. topic status labels
+{
+  ok(Engine.statusOf(0, 0) === 'few' && Engine.statusOf(1, 1) === 'few' && Engine.statusOf(2, 2) === 'strong' && Engine.statusOf(5, 4) === 'solid' && Engine.statusOf(4, 2) === 'shaky' && Engine.statusOf(3, 1) === 'needs', 'status thresholds: 100% / 80% / 50% / below, under 2 answers not enough')
+  const rows = Engine.topicLevels(state)
+  ok(rows.length === B.topics.length && rows.every(r => typeof r.label === 'string' && 'pct' in r && Array.isArray(r.miss)), 'topicLevels gives one row per topic')
+  ok(rows.some(r => r.status !== 'few') && rows.filter(r => r.status === 'few').every(r => r.n < 2), 'topicLevels labels topics from the latest answers')
+  const lab = Engine.STATUS
+  ok(lab.strong.label === 'Strong' && lab.solid.label === 'Mostly solid' && lab.shaky.label === 'Shaky' && lab.needs.label === 'Needs work' && lab.few.label === 'Not enough answers yet', 'status labels')
+}
+
+// 10. free response outside a test: frqSeen, topic statistics and the attempt log; tests log their free response too
+{
+  const st = Engine.emptyState(), f = B.frq['u1-frq2'], marks = {}
+  f.parts.forEach((p, i) => { marks[p.label] = p.rubric.map(() => i % 2 === 0) })
+  const r = Engine.recordFrq(st, 'u1-frq2', marks, Date.UTC(2026, 11, 2))
+  const want = f.parts.reduce((t, p, i) => t + (i % 2 === 0 ? p.points : 0), 0)
+  ok(r.entry.pts === want && r.entry.max === f.points && r.entry.perPart.length === f.parts.length, 'recordFrq logs points per part')
+  ok(st.frqSeen['u1-frq2'].n === 1 && st.frqSeen['u1-frq2'].pts === want && st.frqSeen['u1-frq2'].max === f.points, 'recordFrq updates frqSeen like a test')
+  ok(f.parts.every(p => st.topics[p.topic] && st.topics[p.topic].fa >= p.points && st.topics[p.topic].recent.length), 'recordFrq updates topic statistics from each part')
+  ok(st.history.length === 0, 'recordFrq adds no history entry')
+  for (let i = 0; i < 14; i++) Engine.recordFrq(st, 'u1-frq2', marks, Date.UTC(2026, 11, 3) + i)
+  ok(st.frqLog['u1-frq2'].length === Engine.FRQ_LOG_CAP && st.frqSeen['u1-frq2'].n === 15, 'the attempt log keeps the last 10')
+  ok(Engine.recordFrq(st, 'u1-frq3', null).entry === null && st.frqSeen['u1-frq3'].n === 1 && !st.frqLog['u1-frq3'], 'an unscored attempt counts as seen with no log entry')
+  ok(Engine.recordFrq(st, 'nope', marks) === null, 'unknown FRQ id')
+  const logged = Object.values(state.frqLog || {}).reduce((t, l) => t + l.length, 0)
+  ok(logged >= 25 && Object.values(state.frqLog).every(l => l.every(e => e.att && e.perPart)), `free response scored in tests is in the log too (${logged} entries)`)
+}
+
+// 11. adaptive practice
+{
+  const st = Engine.emptyState(), A = st.adaptive
+  ok(A && A.n === 0 && Array.isArray(A.miss), 'empty state has adaptive progress')
+  // one topic, all right: mastered after three fresh questions
+  let res, last = null, guard = 0
+  do {
+    const nx = Engine.adaptNext(st, { list: ['6.4'], prev: last && last.topic, lastId: last && last.item.id })
+    if (nx.kind === 'done') break
+    res = Engine.adaptRecord(st, nx.item, Engine.keyPos(nx.item))
+    last = nx
+  } while (!res.mastered && ++guard < 10)
+  ok(res.mastered && A.tp['6.4'].streak === 3 && A.n === 3 && A.tp['6.4'].level === 3, `three right in a row masters a topic (streak ${A.tp['6.4'].streak}, n ${A.n})`)
+  ok(Engine.adaptNext(st, { list: ['6.4'] }).kind === 'done', 'nothing left once every topic in the set is mastered')
+  ok(Engine.adaptNext(st, { list: ['6.4'], free: true }).kind === 'fresh', 'keep practising brings mastered topics back')
+  // a miss: streak resets, the question returns 3 answers later, and the topic needs it right to be mastered
+  const st2 = Engine.emptyState(), list = ['1.1', '2.1', '3.1', '4.2']
+  let prev = null, lastId = null, missedId = null, missedAt = 0, cameBack = 0
+  for (let i = 0; i < 40; i++) {
+    const nx = Engine.adaptNext(st2, { list, prev, lastId })
+    if (nx.kind === 'done') break
+    const wrong = i === 0
+    const r2 = Engine.adaptRecord(st2, nx.item, wrong ? (Engine.keyPos(nx.item) + 1) % 4 : Engine.keyPos(nx.item), { list })
+    if (wrong) { missedId = nx.item.id; missedAt = st2.adaptive.n; ok(r2.streak === 0 && !r2.ok && st2.adaptive.miss.length === 1 && st2.adaptive.miss[0].dueAt === missedAt + 3, 'a miss resets the streak and queues the question 3 answers later') }
+    if (nx.kind === 'repeat' && nx.entry.id === missedId) { cameBack++; ok(nx.item.repeat === missedId && st2.adaptive.n >= missedAt + 3, 'the missed question comes back once it is due') }
+    prev = nx.topic; lastId = nx.item.id
+  }
+  ok(cameBack === 2, `a missed question comes back twice (3 later, then 8 later) before it leaves the queue (${cameBack})`)
+  ok(list.every(t => st2.adaptive.tp[t].mastered), 'every topic ends mastered when the answers are right')
+  ok(st2.history.length === 0 && Object.keys(st2.seen).length >= 12, 'adaptive answers count in state.seen without history entries')
+  // misses from tests come into the queue and reopen the topic
+  const st3 = JSON.parse(JSON.stringify(state)); st3.adaptive = Engine.emptyAdaptive()
+  const t0 = Object.keys(st3.seen).find(k => st3.seen[k].lastOk === false && Engine.seenTopic(k))
+  st3.adaptive.tp[Engine.seenTopic(t0)] = { streak: 3, level: 3, lastAsked: 0, mastered: true, askedIds: [], n: 3, c: 3, best: 3 }
+  const added = Engine.adaptSync(st3)
+  ok(added > 0 && st3.adaptive.miss.some(e => e.id === t0 && e.src === 't' && e.stage === 1) && !st3.adaptive.tp[Engine.seenTopic(t0)].mastered, `adaptSync queues test misses and reopens their topics (${added} added)`)
+  ok(st3.adaptive.miss.length <= Engine.ADAPT.missCap, 'the miss queue is capped')
+  st3.seen[t0].lastOk = true; Engine.adaptSync(st3)
+  ok(!st3.adaptive.miss.some(e => e.id === t0), 'a queued test miss answered right elsewhere drops off')
+  const wl = Engine.adaptList(st3, 'weak')
+  ok(wl.list.length > 0 && wl.note === '', 'weak scope lists topics with a wrong latest answer')
+  ok(Engine.adaptList(Engine.emptyState(), 'weak').note === 'no-results' && Engine.adaptList(st3, 'u3').list.every(t => t.startsWith('3.')) && Engine.adaptList(st3, '5.4').list.join() === '5.4', 'scopes: no results yet, one unit, one topic')
+  // normalizing old or damaged saves
+  const bad = Engine.normalizeAdaptive({ n: '7', ok: 99, tp: { '1.1': { streak: -2, level: 9, askedIds: 'x' }, '1.2': null }, miss: [{ id: 'u1a-01', topic: '1.1', stage: 4 }, { nope: 1 }], scope: 5 })
+  ok(bad.n === 7 && bad.ok === 7 && bad.tp['1.1'].level === 3 && bad.tp['1.1'].streak === 0 && Array.isArray(bad.tp['1.1'].askedIds) && !bad.tp['1.2'] && bad.miss.length === 1 && bad.miss[0].stage === 1 && bad.scope === 'all', 'normalizeAdaptive repairs a damaged record')
+  ok(JSON.stringify(Engine.normalizeAdaptive(null)) === JSON.stringify(Engine.emptyAdaptive()), 'normalizeAdaptive(null) is empty')
+  // size of a realistic adaptive record: 400 answers over every topic, about 70% right, after five full tests
+  const st4 = JSON.parse(JSON.stringify(state)); st4.adaptive = Engine.emptyAdaptive(); Engine.adaptSync(st4)
+  const rr = Engine.rng(77); let p4 = null, l4 = null
+  for (let i = 0; i < 400; i++) {
+    const nx = Engine.adaptNext(st4, { prev: p4, lastId: l4, free: true, allowSets: true })
+    if (nx.kind === 'done') break
+    Engine.adaptRecord(st4, nx.item, rr() < 0.7 ? Engine.keyPos(nx.item) : (Engine.keyPos(nx.item) + 2) % 4)
+    p4 = nx.topic; l4 = nx.item.id
+  }
+  const kb = JSON.stringify(st4.adaptive).length / 1024
+  console.log(`adaptive record after ${st4.adaptive.n} answers on ${Object.keys(st4.adaptive.tp).length} topics: ${kb.toFixed(1)} KB (queue ${st4.adaptive.miss.length}); whole state ${(JSON.stringify(st4).length / 1024).toFixed(1)} KB`)
+  ok(kb < 16, 'adaptive record stays small')
+}
 const an = Engine.analyze(state, null)
 console.log('unit mastery: ' + an.units.map(u => `U${u.unit} ${u.mastery === null ? '-' : (u.mastery * 100).toFixed(0) + '%'}`).join('  '))
 console.log(fails ? `\n${fails} check(s) FAILED` : '\nAll engine checks passed.')

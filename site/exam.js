@@ -108,93 +108,161 @@
     return Object.keys(t).some(function (k) { return String(t[k]).trim() }) || Object.keys(n).some(function (k) { return String(n[k]).trim() })
   }
   App.frqHasText = frqHasText
-  function frqHead(f, n, total) {
-    return h('div', { class: 'q-head' }, h('h2', { class: 'q-num', text: 'Free response ' + n + (total ? ' of ' + total : '') }),
+  /** The heading row of a free-response question: "Free response n of total" (or o.title when n is not given) and its chips. */
+  function frqHead(f, n, total, title) {
+    return h('div', { class: 'q-head' }, h('h2', { class: 'q-num', text: n ? 'Free response ' + n + (total ? ' of ' + total : '') : (title || f.title) }),
       h('span', { class: 'chip', text: (f.kind === 'long' ? 'Long' : 'Short') + ' · ' + f.points + ' points' }), h('span', { class: 'chip', text: 'Unit ' + f.unit }))
   }
   function autosize(ta) { ta.style.height = 'auto'; ta.style.height = Math.min(520, Math.max(96, ta.scrollHeight + 2)) + 'px' }
+  function partHead(p) { return h('div', { class: 'frq-part-head' }, h('span', { class: 'frq-label', text: p.label }), h('span', { class: 'chip', text: p.points + (p.points === 1 ? ' point' : ' points') })) }
 
-  /** A free-response question with answer boxes. o: { frq, n, total, text, num, onText(label, v), onNum(label, v) } */
+  /** One part of a free-response question with its answer box (and a final-answer field when the part is numeric).
+      o: { text, num, onText(label, v), onNum(label, v), placeholder?, extra? (a node added under the answer box, e.g. a sketch pad) }.
+      Returns the <section class="frq-part">. */
+  function frqPart(f, p, o) {
+    var id = 'ans-' + f.id + '-' + p.label.replace(/[^a-z0-9]/gi, '')
+    var ta = h('textarea', { id: id, rows: 4, 'aria-label': 'Your answer to part ' + p.label, placeholder: o.placeholder || 'Type your answer and your reasoning. If the part asks for a drawing, sketch it on paper and describe it here.',
+      oninput: function () { autosize(ta); if (o.onText) o.onText(p.label, ta.value) } })
+    ta.value = (o.text && o.text[p.label]) || ''
+    var numRow = null
+    if (p.numeric) {
+      var inp = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Final numeric answer to part ' + p.label, placeholder: 'e.g. 4.60 or 1.2e-3', oninput: function () { if (o.onNum) o.onNum(p.label, inp.value) } })
+      inp.value = (o.num && o.num[p.label]) || ''
+      numRow = h('div', { class: 'frq-num' }, h('span', { text: 'Final answer' }), inp, p.numeric.unit ? h('span', { class: 'read', rich: p.numeric.unit }) : null)
+    }
+    setTimeout(function () { autosize(ta) }, 0)
+    return h('section', { class: 'frq-part' }, partHead(p),
+      h('div', { class: 'read', rich: p.prompt }),
+      p.figures && p.figures.length ? Fig.renderAll(p.figures) : null,
+      h('div', { class: 'frq-answer' }, ta, numRow, o.extra || null))
+  }
+
+  /** A free-response question with answer boxes. o: { frq, n, total, title?, text, num, onText(label, v), onNum(label, v), placeholder?, extra?(part) → node } */
   App.renderFrq = function (o) {
     var f = o.frq, wrap = h('div', { class: 'q' })
-    wrap.appendChild(frqHead(f, o.n, o.total))
+    wrap.appendChild(frqHead(f, o.n, o.total, o.title))
     wrap.appendChild(h('div', { class: 'read', rich: f.intro }))
     if (f.figures && f.figures.length) wrap.appendChild(Fig.renderAll(f.figures))
-    f.parts.forEach(function (p) {
-      var id = 'ans-' + f.id + '-' + p.label.replace(/[^a-z0-9]/gi, '')
-      var ta = h('textarea', { id: id, rows: 4, 'aria-label': 'Your answer to part ' + p.label, placeholder: 'Type your answer and your reasoning. If the part asks for a drawing, sketch it on paper and describe it here.',
-        oninput: function () { autosize(ta); o.onText(p.label, ta.value) } })
-      ta.value = (o.text && o.text[p.label]) || ''
-      var numRow = null
-      if (p.numeric) {
-        var inp = h('input', { type: 'text', inputmode: 'decimal', autocomplete: 'off', 'aria-label': 'Final numeric answer to part ' + p.label, placeholder: 'e.g. 4.60 or 1.2e-3', oninput: function () { o.onNum(p.label, inp.value) } })
-        inp.value = (o.num && o.num[p.label]) || ''
-        numRow = h('div', { class: 'frq-num' }, h('span', { text: 'Final answer' }), inp, p.numeric.unit ? h('span', { class: 'read', rich: p.numeric.unit }) : null)
-      }
-      wrap.appendChild(h('section', { class: 'frq-part' },
-        h('div', { class: 'frq-part-head' }, h('span', { class: 'frq-label', text: p.label }), h('span', { class: 'chip', text: p.points + (p.points === 1 ? ' point' : ' points') })),
-        h('div', { class: 'read', rich: p.prompt }),
-        p.figures && p.figures.length ? Fig.renderAll(p.figures) : null,
-        h('div', { class: 'frq-answer' }, ta, numRow)))
-      setTimeout(function () { autosize(ta) }, 0)
-    })
+    f.parts.forEach(function (p) { wrap.appendChild(frqPart(f, p, { text: o.text, num: o.num, onText: o.onText, onNum: o.onNum, placeholder: o.placeholder, extra: o.extra ? o.extra(p) : null })) })
     return wrap
   }
 
-  /** A scoring card for one free-response question. o: { session, id, n, onChange() } */
-  App.renderFrqScore = function (o) {
-    var s = o.session, f = S().B.frq[o.id], text = s.frqText[o.id] || {}, num = s.frqNum[o.id] || {}
-    var chip = h('span', { class: 'chip' }), card = h('section', { class: 'card frq-score', 'aria-label': 'Scoring for free response ' + o.n }), boxes = []
-    function included() { return !!s.frqScore[o.id] }
-    function include(on) {
-      if (on) { var sc = s.frqScore[o.id] = s.frqScore[o.id] || {}; f.parts.forEach(function (p) { if (!Array.isArray(sc[p.label])) sc[p.label] = p.rubric.map(function () { return false }) }) }
-      else delete s.frqScore[o.id]
+  /** The line under a typed final answer saying whether it matches (chip with icon and words), or null when nothing was typed. */
+  function numLine(p, typed) {
+    if (!p.numeric || !String(typed === undefined || typed === null ? '' : typed).trim()) return null
+    var chk = numCheck(p.numeric, typed)
+    return h('p', { class: 'row' }, h('span', { class: 'chip ' + (chk === 'ok' ? 'chip-good' : chk === 'sign' ? 'chip-warn' : 'chip-bad') }, UI.icon(chk === 'ok' ? 'check' : 'x', 13),
+      chk === 'ok' ? 'Final answer matches' : chk === 'sign' ? 'Right size, wrong sign' : 'Final answer does not match'),
+      h('span', { class: 'fine' }, 'You entered ' + String(typed).trim() + ' ', p.numeric.unit ? h('span', { rich: p.numeric.unit }) : null))
+  }
+  /** The model answer of a part as a disclosure (open unless open === false). */
+  function modelAnswer(p, open) {
+    return h('details', { class: 'disclose', open: open !== false }, h('summary', { text: 'Model answer' }), h('div', { class: 'disclose-body' }, h('div', { class: 'ex-text', rich: p.model }), p.modelFigures && p.modelFigures.length ? Fig.renderAll(p.modelFigures) : null))
+  }
+  /** The common errors of a part as a closed disclosure, or null when the part has none. */
+  function commonErrors(p) {
+    return p.errors ? h('details', { class: 'disclose' }, h('summary', { text: 'Common errors on this part' }), h('div', { class: 'disclose-body' }, h('div', { class: 'ex-text', rich: p.errors }))) : null
+  }
+
+  /** Where the answers and marks of one free-response question live. A test keeps them in the session; the FRQ tab keeps
+      them in an App.frqWork document. Both give the same interface:
+      { text() → {label: string}, num() → {label: string}, score() → {label: [bool]} | null (null = left out of the score),
+        setScore(v | null), ai() → Claude's suggested marks | null, setAi(v), persist() (save now) } */
+  App.frqRec = {
+    fromSession: function (s, id) {
+      return {
+        text: function () { return s.frqText[id] || {} },
+        num: function () { return s.frqNum[id] || {} },
+        score: function () { return s.frqScore[id] || null },
+        setScore: function (v) { if (v) s.frqScore[id] = v; else delete s.frqScore[id] },
+        ai: function () { return (s.frqAi && s.frqAi[id]) || null },
+        setAi: function (v) { s.frqAi = s.frqAi || {}; s.frqAi[id] = v },
+        persist: function () { if (S().session === s) App.saveSession(0); else App.saveAttempt(s) }
+      }
+    },
+    fromWork: function (w, save) {
+      return {
+        text: function () { return w.text || (w.text = {}) },
+        num: function () { return w.num || (w.num = {}) },
+        score: function () { return w.score || null },
+        setScore: function (v) { w.score = v || null },
+        ai: function () { return w.ai || null },
+        setAi: function (v) { w.ai = v },
+        persist: function () { if (save) save() }
+      }
     }
-    function total() { var sc = s.frqScore[o.id], t = 0; if (sc) f.parts.forEach(function (p) { p.rubric.forEach(function (r, k) { if (sc[p.label] && sc[p.label][k]) t += r.pts }) }); return t }
+  }
+
+  /** A scoring card for one free-response question.
+      o: { id, session | rec (an App.frqRec record), n? (number in the test; without it the heading is the title), onChange(),
+           showQuestion (default true: a disclosure with the question and its data) } */
+  App.renderFrqScore = function (o) {
+    var f = S().B.frq[o.id], rec = o.rec || App.frqRec.fromSession(o.session, o.id), text = rec.text(), num = rec.num()
+    var label = o.n ? 'Free response ' + o.n : f.title
+    var chip = h('span', { class: 'chip' }), card = h('section', { class: 'card frq-score', 'aria-label': 'Scoring for ' + (o.n ? 'free response ' + o.n : f.title) }), boxes = []
+    function included() { return !!rec.score() }
+    function include(on) {
+      if (on) { var sc = rec.score() || {}; f.parts.forEach(function (p) { if (!Array.isArray(sc[p.label])) sc[p.label] = p.rubric.map(function () { return false }) }); rec.setScore(sc) }
+      else rec.setScore(null)
+    }
+    function total() { var sc = rec.score(), t = 0; if (sc) f.parts.forEach(function (p) { p.rubric.forEach(function (r, k) { if (sc[p.label] && sc[p.label][k]) t += r.pts }) }); return t }
     function sync() {
       var on = included()
       chip.className = 'chip ' + (on ? 'chip-accent' : '')
       chip.textContent = on ? total() + ' / ' + f.points + ' points' : 'Left out of your score'
-      boxes.forEach(function (b) { b.cb.disabled = !on; b.cb.checked = on && !!(s.frqScore[o.id][b.label] || [])[b.k] })
+      boxes.forEach(function (b) { b.cb.disabled = !on; b.cb.checked = on && !!(rec.score()[b.label] || [])[b.k] })
       segOn.setAttribute('aria-checked', on ? 'true' : 'false'); segOff.setAttribute('aria-checked', on ? 'false' : 'true')
     }
     function changed() { sync(); if (o.onChange) o.onChange() }
     var segOn = h('button', { type: 'button', class: 'seg-b', role: 'radio', text: 'Score it', onclick: function () { include(true); changed() } })
     var segOff = h('button', { type: 'button', class: 'seg-b', role: 'radio', text: 'Leave it out', onclick: function () { include(false); changed() } })
-    card.appendChild(h('div', { class: 'row' }, h('h3', { style: { flex: '1 1 240px' }, text: 'Free response ' + o.n + ' · ' + f.title }), chip))
+    card.appendChild(h('div', { class: 'row' }, h('h3', { style: { flex: '1 1 240px' }, text: o.n ? label + ' · ' + f.title : label }), chip))
     card.appendChild(h('div', { class: 'row', style: { 'margin-top': '10px' } }, h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Count this question' }, segOn, segOff),
-      UI.btn('Check my answers with Claude', { icon: 'spark', cls: 'btn-sm ai-only', onclick: function (ev) { App.AI.grade(s, o.id, aiBoxes, ev.currentTarget, function () { changed() }) } })))
-    card.appendChild(h('details', { class: 'disclose', style: { 'margin-top': '14px' } }, h('summary', { text: 'The question and its data' }),
+      UI.btn('Check my answers with Claude', { icon: 'spark', cls: 'btn-sm ai-only', onclick: function (ev) { App.AI.gradeRec(rec, o.id, aiBoxes, ev.currentTarget, function () { changed() }) } })))
+    if (o.showQuestion !== false) card.appendChild(h('details', { class: 'disclose', style: { 'margin-top': '14px' } }, h('summary', { text: 'The question and its data' }),
       h('div', { class: 'disclose-body' }, h('div', { class: 'read', rich: f.intro }), f.figures && f.figures.length ? Fig.renderAll(f.figures) : null)))
     var aiBoxes = {}
     f.parts.forEach(function (p) {
-      var mine = String(text[p.label] || '').trim(), chk = p.numeric ? numCheck(p.numeric, num[p.label]) : null
-      var numLine = null
-      if (p.numeric && String(num[p.label] || '').trim()) {
-        numLine = h('p', { class: 'row' }, h('span', { class: 'chip ' + (chk === 'ok' ? 'chip-good' : chk === 'sign' ? 'chip-warn' : 'chip-bad') }, UI.icon(chk === 'ok' ? 'check' : 'x', 13),
-          chk === 'ok' ? 'Final answer matches' : chk === 'sign' ? 'Right size, wrong sign' : 'Final answer does not match'),
-          h('span', { class: 'fine' }, 'You entered ' + String(num[p.label]).trim() + ' ', p.numeric.unit ? h('span', { rich: p.numeric.unit }) : null))
-      }
+      var mine = String(text[p.label] || '').trim()
       var rub = h('ul', { class: 'rubric' }, p.rubric.map(function (r, k) {
-        var cb = h('input', { type: 'checkbox', onchange: function () { include(true); s.frqScore[o.id][p.label][k] = cb.checked; changed() } })
+        var cb = h('input', { type: 'checkbox', onchange: function () { include(true); rec.score()[p.label][k] = cb.checked; changed() } })
         boxes.push({ cb: cb, label: p.label, k: k })
         return h('li', null, h('label', { class: 'check' }, cb, h('span', null, h('span', { class: 'pts', text: r.pts + (r.pts === 1 ? ' point  ' : ' points  ') }), h('span', { class: 'ex-text', rich: r.criterion }))))
       }))
       var ai = aiBoxes[p.label] = h('div', { hidden: true })
-      card.appendChild(h('section', { class: 'frq-part' },
-        h('div', { class: 'frq-part-head' }, h('span', { class: 'frq-label', text: p.label }), h('span', { class: 'chip', text: p.points + (p.points === 1 ? ' point' : ' points') })),
+      card.appendChild(h('section', { class: 'frq-part' }, partHead(p),
         h('div', { class: 'read', rich: p.prompt }),
         p.figures && p.figures.length ? Fig.renderAll(p.figures) : null,
         h('div', { class: 'stack', style: { 'margin-top': '12px' } },
-          h('div', null, h('h4', { class: 'fine', text: 'Your answer' }), h('div', { class: 'yours' + (mine ? '' : ' empty'), text: mine || 'Nothing typed for this part.' }), numLine),
+          h('div', null, h('h4', { class: 'fine', text: 'Your answer' }), h('div', { class: 'yours' + (mine ? '' : ' empty'), text: mine || 'Nothing typed for this part.' }), numLine(p, num[p.label]), o.yours ? o.yours(p) : null),
           h('div', null, h('h4', { class: 'fine', style: { 'margin-bottom': '6px' }, text: 'Scoring guideline: tick each point you earned' }), rub),
           ai,
-          h('details', { class: 'disclose', open: true }, h('summary', { text: 'Model answer' }), h('div', { class: 'disclose-body' }, h('div', { class: 'ex-text', rich: p.model }), p.modelFigures && p.modelFigures.length ? Fig.renderAll(p.modelFigures) : null)),
-          p.errors ? h('details', { class: 'disclose' }, h('summary', { text: 'Common errors on this part' }), h('div', { class: 'disclose-body' }, h('div', { class: 'ex-text', rich: p.errors }))) : null)))
+          modelAnswer(p),
+          commonErrors(p))))
     })
-    if (s.frqAi && s.frqAi[o.id]) App.AI.showGrade(s, o.id, aiBoxes, function () { changed() })
+    if (rec.ai()) App.AI.showGradeRec(rec, o.id, aiBoxes, function () { changed() })
     sync()
     return card
+  }
+
+  /** Reusable pieces for the tabs. See the API notes; none of these change what the test runner does. */
+  App.render = {
+    LETTERS: LETTERS,
+    question: function (o) { return App.renderQuestion(o) },
+    explain: function (o) { return App.renderExplain(o) },
+    frq: function (o) { return App.renderFrq(o) },
+    frqHead: frqHead,
+    frqPart: frqPart,
+    frqScore: function (o) { return App.renderFrqScore(o) },
+    numCheck: numCheck,
+    parseNum: parseNum,
+    numLine: numLine,
+    modelAnswer: modelAnswer,
+    commonErrors: commonErrors,
+    autosize: autosize,
+    /** Claude's second opinion on one free-response record: aiGrade(rec, id, boxes {label: element}, button, onApply). */
+    aiGrade: function (rec, id, boxes, button, onApply) { return App.AI.gradeRec(rec, id, boxes, button, onApply) },
+    aiShow: function (rec, id, boxes, onApply) { return App.AI.showGradeRec(rec, id, boxes, onApply) }
   }
 
   // ---------- the top bar and clock ----------
