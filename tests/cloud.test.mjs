@@ -21,7 +21,7 @@ function load(claude) {
   vm.runInContext(SRC.cloud, win)
   return win.App.Cloud
 }
-/** A fake platform. role: owner | editor | viewer. b: { can (true|false|null|'none'), noAssets, noSample, images, hang, writeFail: [codes...], names } */
+/** A fake platform. role: owner | editor | contributor (interact: writes and uploads, not canEdit) | viewer. b: { can (true|false|null|'none'), noAssets, noSample, images, hang, writeFail: [codes...], names } */
 function platform(role, b = {}) {
   const docs = {}, log = { sets: [], active: 0, maxActive: 0, profiles: [] }
   const uid = b.uid === undefined ? 'u_' + role : b.uid
@@ -37,7 +37,7 @@ function platform(role, b = {}) {
     }
   }
   const db = { doc, collection: c => ({ path: c, doc: n => doc(c + '/' + n), onSnapshot: (n, e) => { log.listen = { next: n, error: e }; return () => {} } }) }
-  const user = { id: async () => uid, isOwner: async () => role === 'owner', canEdit: async () => role !== 'viewer',
+  const user = { id: async () => uid, isOwner: async () => role === 'owner', canEdit: async () => role === 'owner' || role === 'editor',
     profiles: async ids => { log.profiles.push(ids.slice()); const o = {}; ids.forEach(id => { o[id] = { id, name: (b.names || {})[id] || '' } }); return o } }
   if (b.can !== 'none') user.can = async n => (n === 'data.write' ? (b.can === undefined ? role !== 'viewer' : b.can) : null)
   const assetsNs = { upload: async (blob, o) => { log.upload = o; const f = (b.uploadFail || []).shift(); if (f) throw { code: f, message: 'Platform says ' + f }; return { id: 'a'.repeat(32), url: '/_blob/' + 'a'.repeat(32), sizeBytes: blob.size, contentType: o.type } } }
@@ -67,8 +67,12 @@ function platform(role, b = {}) {
   ok(!i.isOwner && i.canEdit && i.canWrite === true && i.canUpload && i.reason === '' && /photos/.test(C.who()), 'Editor: canEdit but not isOwner')
   f = platform('viewer'); C = load(f.claude); i = await C.ready()
   ok(!i.isOwner && !i.canEdit && i.canWrite === false && !i.canUpload && i.reason === 'view-only' && i.db && i.sample && /view-only/.test(C.who()) && !C.mayWrite(), 'Viewer: view-only, no uploads, but Claude still available')
-  f = platform('editor', { can: 'none' }); C = load(f.claude); i = await C.ready()
+  f = platform('contributor', { can: 'none' }); C = load(f.claude); i = await C.ready()
   ok(i.canWrite === null && i.reason === '' && C.mayWrite(), 'can() missing: canWrite null, writing may be tried')
+  f = platform('editor', { can: null }); C = load(f.claude); i = await C.ready()
+  ok(i.canWrite === true && i.reason === '' && C.mayWrite(), 'can() not told for an Editor (outside Editors usually are not): canWrite true, because canEdit is true')
+  f = platform('owner', { can: null }); C = load(f.claude); i = await C.ready()
+  ok(i.canWrite === true && C.mayWrite(), 'can() not told for the owner: canWrite true')
   f = platform('editor', { images: false, noSample: false }); C = load(f.claude); i = await C.ready()
   ok(!i.images && i.imageLimits === null, 'no images in sample.limits(): images false')
   f = platform('editor', { uid: null }); C = load(f.claude); i = await C.ready()
@@ -79,32 +83,54 @@ function platform(role, b = {}) {
 }
 // 3. markReadOnly and refused writes
 {
-  let f = platform('editor', { can: null, writeFail: ['invalid_argument'] }), C = load(f.claude), heard = 0
+  let f = platform('contributor', { can: null, writeFail: ['invalid_argument'] }), C = load(f.claude), heard = 0
   C.on('change', () => heard++)
   await C.ready()
-  const e = await C.save('asks/u_editor/items/a1', { v: 1, text: 'hi' }).then(() => null, e => e)
+  const e = await C.save('asks/u_contributor/items/a1', { v: 1, text: 'hi' }).then(() => null, e => e)
   ok(e && e.code === 'read_only' && C.info().canWrite === false && C.info().reason === 'view-only' && heard === 1, 'can null + a refused write to the own subtree: read_only, canWrite false, one change event')
-  const e2 = await C.save('asks/u_editor/items/a2', { v: 1 }).then(() => null, e => e)
+  const e2 = await C.save('asks/u_contributor/items/a2', { v: 1 }).then(() => null, e => e)
   ok(e2 && e2.code === 'read_only' && f.log.sets.length === 0, 'after that, writes are not even tried')
   C.markReadOnly()
   ok(heard === 1, 'markReadOnly() emits change only once')
   f = platform('editor', { writeFail: ['invalid_argument'] }); C = load(f.claude); heard = 0; C.on('change', () => heard++); await C.ready()
   const e3 = await C.save('review/u_x~a1', { v: 1, status: 'approved', at: 1 }).then(() => null, e => e)
   ok(e3 && e3.code === 'invalid_argument' && C.info().canWrite === true && heard === 0, 'a refused write outside the own subtree does not make the visit read-only')
-  f = platform('editor', { writeFail: ['invalid_argument'] }); C = load(f.claude); await C.ready()
-  const e4 = await C.save('teacher/u_editor/items/b', { v: 1 }).then(() => null, e => e)
-  ok(e4 && e4.code === 'read_only' && C.info().canWrite === false, 'can true + refused own write: also read-only (the platform refused it)')
-  f = platform('editor'); C = load(f.claude); C.markReadOnly(); const i = await C.ready()
+  f = platform('contributor', { writeFail: ['invalid_argument'] }); C = load(f.claude); heard = 0; C.on('change', () => heard++); await C.ready()
+  const e4 = await C.save('teacher/u_contributor/items/b', { v: 1 }).then(() => null, e => e)
+  ok(e4 && e4.code === 'invalid_argument' && C.info().canWrite === true && C.mayWrite() && heard === 0, 'can true + refused own write: reported as an error, never view-only (the platform said this viewer may write)')
+  for (const role of ['owner', 'editor']) {
+    f = platform(role, { can: null, writeFail: ['invalid_argument', 'invalid_argument'] }); C = load(f.claude); heard = 0; C.on('change', () => heard++); await C.ready()
+    const e5 = await C.save('teacher/u_' + role + '/items/b', { v: 1 }).then(() => null, e => e)
+    C.markReadOnly()
+    const e6 = await C.save('asks/u_' + role + '/items/c', { v: 1 }).then(() => null, e => e)
+    ok(e5 && e5.code === 'invalid_argument' && e6 && e6.code === 'invalid_argument' && C.info().canWrite === true && C.info().reason === '' && heard === 0 && C.mayWrite(),
+      role + ' (can not told) + refused own writes and markReadOnly(): errors are reported, but the visit never turns view-only')
+  }
+  f = platform('owner', { can: null }); C = load(f.claude); C.markReadOnly(); let i = await C.ready()
+  ok(i.canWrite === true && i.reason === '', 'markReadOnly() before ready() does nothing for the owner')
+  f = platform('contributor'); C = load(f.claude); C.markReadOnly(); i = await C.ready()
   ok(i.canWrite === false && i.reason === 'view-only', 'markReadOnly() before ready() is applied when ready() resolves')
   // the Store sees a refusal first (not told, then refused): Cloud follows it
-  const f2 = platform('editor', { can: null, writeFail: ['invalid_argument'] })
+  const f2 = platform('contributor', { can: null, writeFail: ['invalid_argument'] })
   const win = { console, Date, Math, JSON, Promise, setTimeout, clearTimeout, Object, Error, TypeError, WeakMap, claude: f2.claude, localStorage: { getItem: () => null, setItem () {}, removeItem () {} } }
   win.window = win; vm.createContext(win); vm.runInContext(SRC.store, win); vm.runInContext(SRC.cloud, win)
   await win.Store.open(['state']); await win.App.Cloud.ready()
   win.Store.save('state', { a: 1 }); await tick(40)
   ok(win.Store.readOnly() && win.App.Cloud.info().canWrite === false, 'a write the progress Store saw refused makes Cloud read-only too')
+  // an Editor who is not told (the usual case for an outside Editor): the Store keeps database mode after a refusal, and so does Cloud
+  const f3 = platform('editor', { can: null, writeFail: ['invalid_argument'] })
+  const w3 = { console, Date, Math, JSON, Promise, setTimeout, clearTimeout, Object, Error, TypeError, WeakMap, claude: f3.claude, localStorage: { getItem: () => null, setItem () {}, removeItem () {} } }
+  w3.window = w3; vm.createContext(w3); vm.runInContext(SRC.store, w3); vm.runInContext(SRC.cloud, w3)
+  await w3.Store.open(['state']); await w3.App.Cloud.ready()
+  w3.Store.save('state', { a: 1 }); await tick(40)
+  ok(w3.Store.mode() === 'db' && !w3.Store.readOnly() && w3.Store.canWrite() === true && w3.App.Cloud.info().canWrite === true, 'Editor not told + a refused progress write: the Store stays in database mode and Cloud stays writable')
 }
 // 4. save(): queue, retry, limits
+{
+  const fb = platform('editor'), Cb = load(fb.claude)
+  const eb = await Cb.save('asks/u_editor/items/big', { v: 1, text: 'é'.repeat(130000) }).then(() => null, e => e)
+  ok(eb && eb.code === 'too_long' && !fb.log.sets.length, 'the 240 KB limit counts UTF-8 bytes: 130 000 accented letters are too long before anything is sent')
+}
 {
   let f = platform('editor', { writeFail: ['unavailable'] }), C = load(f.claude)
   await C.save('asks/u_editor/items/r1', { v: 1 })
@@ -189,6 +215,10 @@ function platform(role, b = {}) {
   ok(e2 && e2.code === 'rate_limited' && /uploads/.test(e2.message) && f.log.upload, 'rate_limited is not retried and gets the uploads sentence')
   f = platform('viewer'); C = load(f.claude)
   ok((await C.upload({ blob, w: 1, h: 1 }).then(() => null, e => e)).code === 'no_assets', 'a viewer cannot upload: no_assets')
+  f = platform('editor'); C = load(f.claude)
+  const e3 = await C.upload({ blob: { size: 10, type: 'text/html' }, w: 1, h: 1 }).then(() => null, e => e)
+  const e4 = await C.upload({ size: 10, type: 'image/svg+xml' }).then(() => null, e => e)
+  ok(e3 && e3.code === 'not_image' && e4 && e4.code === 'not_image' && !f.log.upload, 'upload() sends photos only: HTML or SVG is refused before anything is sent')
   ok((await C.prepImage({ size: 10, type: 'text/plain', name: 'a.txt' }).then(() => null, e => e)).code === 'not_image', 'prepImage: a text file is not a photo')
   ok((await C.prepImage({ size: 26 * 1024 * 1024, type: 'image/png', name: 'a.png' }).then(() => null, e => e)).code === 'too_big', 'prepImage: over 25 MB is refused before decoding')
   ok((await C.prepImage(null).then(() => null, e => e)).code === 'not_image' && (await C.prepImage({ size: 5, type: '', name: 'notes.docx' }).then(() => null, e => e)).code === 'not_image', 'prepImage: nothing, or a file that is not a picture')

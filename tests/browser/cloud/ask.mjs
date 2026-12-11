@@ -7,8 +7,8 @@
 // (saved in this browser, Copy); deleting (with photos) by the asker and by the owner; phone and desktop screenshots, light and dark.
 const J = x => JSON.stringify(x)
 const SEE = {
-  writer: 'You and the person who shared this page can see your questions and photos. Other people can\'t.',
-  viewer: 'Your access is view-only, so your questions are saved on this device only. To show one to the person who shared this page, use Copy and send it to them.'
+  writer: 'You and the page owner can see your questions and photos. Other friends can\'t.',
+  viewer: 'Your access is view-only, so your questions are saved on this device only. To show one to the page owner, use Copy and send it to them.'
 }
 const ASK_KEYS = 'v,text,unit,label,photos,topics,answer,created,updated'
 const ANSWER_KEYS = 'restated,steps,final,check,mistakes,tip,isChemistry'
@@ -299,7 +299,7 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
     ok(o.length === 2 && o[0] === undefined && o[1] === false && await p.locator('main .ask-ans').count() === 1, 'ask: Try again on the same question asks Claude afresh (cache: false), and the answer then shows')
     await p.locator('.ask-again').click()
     // refused and the usage of a code the page does not know
-    for (const [code, re] of [['refused', /would not answer/], ['empty_completion', /did not write an answer/], ['session_expired', /sign-in has expired/], ['brand_new_code', /cut off by a connection problem|went wrong/]]) {
+    for (const [code, re] of [['refused', /would not answer/], ['empty_completion', /did not write an answer/], ['session_expired', /sign-in has expired/], ['brand_new_code', /^Claude could not finish because of a connection problem\. Try again\.$/], ['upstream_error', /^Claude could not finish because of a connection problem/]]) { // not "cut off": it can come before any text
       await p.evaluate(c => window.__mock.failNext('sample', c), code)
       await ask(p, 'Question for ' + code)
       const t = await text(p, '.ask-error')
@@ -501,6 +501,32 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
       ok(over <= 0 && overItem <= 0, role + ' ' + w + 'px' + (dark ? ' dark' : '') + ': no sideways scroll with an answer open' + (role === 'owner' ? ' or on a friend\'s question' : '') + ' (' + over + ', ' + overItem + ')')
       await ctx.close()
     }
+  })
+
+  // ---------- found in review: long words at 320 px, and what the notices promise ----------
+  await step('ask: long words at 320 px, and notices that promise no more than the page does', async () => {
+    const ctx = await H.newContext(browser, { width: 320, height: 800 })
+    const long = 'Period3HonorsAPChemistrySectionB2026Fall' // 40 characters, no space or hyphen: the most the class label takes
+    const e = await openAsk('editor', { context: ctx, width: 320, height: 800, askTopics: ['6.4'], names: { u_editor01: 'MaximilianaBartholomewFeatherstonehaughSmythe' }, tag: 'ask-long' })
+    ok(/People with edit access to this page can still reach saved photos outside this tab/.test(await text(e.page, '.ask-photo-rule')),
+      'ask (editor): the notice says that people with edit access can still reach saved photos, as the Teacher format tab does')
+    await e.page.fill('#ask-label', long)
+    await ask(e.page, 'How much heat is needed to warm 50.0 g of water from 20.0 °C to 40.0 °C?')
+    await e.page.waitForFunction(() => /Saved\./.test((document.querySelector('.ask-save-note') || {}).textContent || ''))
+    ok(await e.page.evaluate(l => document.querySelector('.ask-answer .section-head p').textContent.includes(l), long) && (await H.overflow(e.page)) <= 0,
+      'ask 320px: a 40-character class label with no spaces in the answer\'s heading line does not scroll the page sideways (' + await H.overflow(e.page) + ')')
+    await e.close()
+    const v = await openAsk('viewer', { width: 320, height: 800, tag: 'ask-long-viewer' })
+    ok(!/edit access/.test(await text(v.page, '.ask-photo-rule')), 'ask (viewer): photos are not saved for a viewer, so the notice does not mention saved photos')
+    await v.close()
+    const o = await openAsk('owner', { context: ctx, width: 320, height: 800, names: { u_editor01: 'MaximilianaBartholomewFeatherstonehaughSmythe' }, tag: 'ask-long-owner' })
+    await o.page.waitForFunction(() => document.querySelectorAll('.ask-everyone .ask-row').length >= 1)
+    const r = await o.page.evaluate(() => ({ see: document.querySelector('.ask-see').textContent, note: (document.querySelector('.ask-all-viewonly') || {}).textContent || '', name: document.querySelector('.ask-person-h').textContent }))
+    ok(!/every friend/.test(r.see) && /questions friends save here/.test(r.see), 'ask (owner): the notice no longer promises every friend\'s questions: “' + r.see + '”')
+    ok(/view-only access can't save questions here/.test(r.note) && /Copy/.test(r.note), 'ask (owner): Everyone\'s questions says view-only friends\' questions do not show up, and that they can use Copy')
+    ok(/Featherstonehaugh/.test(r.name) && (await H.overflow(o.page)) <= 0, 'ask (owner) 320px: a long name with no spaces in Everyone\'s questions does not scroll the page sideways (' + await H.overflow(o.page) + ')')
+    await o.page.screenshot({ path: SHOTS + 'ask-owner-320-long.png', fullPage: true })
+    await ctx.close()
   })
 
 }

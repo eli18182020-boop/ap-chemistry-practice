@@ -61,6 +61,7 @@
   }
   /** Plain text for copying: superscripts as ^, subscripts inline. */
   function plain(s) { return String(s || '').replace(/<sup>([\s\S]*?)<\/sup>/g, '^$1').replace(/<sub>([\s\S]*?)<\/sub>/g, '$1').replace(/<\/?su[bp]>/g, '') }
+  function dim(v) { var n = Math.floor(+v) || 0; return n > 0 && n <= 10000 ? n : 0 } // a photo's stored size in pixels (0 = not known)
   function str(s, max) { return typeof s === 'string' ? s.replace(/\r\n?/g, '\n').trim().slice(0, max) : '' }
   /** Topic ids the bank knows, at most 3, no repeats ("6.4: Heat ..." is read as 6.4). */
   function topicIds(list) {
@@ -98,7 +99,7 @@
     if (!d || typeof d !== 'object' || !id || !/^[A-Za-z0-9]{4,40}$/.test(id)) return null
     var r = d.answer ? cleanAnswer(d.answer) : null, unit = Math.floor(+d.unit)
     var photos = (Array.isArray(d.photos) ? d.photos : []).filter(function (p) { return p && C().isId(p.id) }).slice(0, MAX_PHOTOS)
-      .map(function (p) { return { id: p.id, w: Math.max(0, Math.floor(+p.w) || 0), h: Math.max(0, Math.floor(+p.h) || 0), type: typeof p.type === 'string' ? p.type.slice(0, 40) : 'image/jpeg' } })
+      .map(function (p) { return { id: p.id, w: dim(p.w), h: dim(p.h), type: typeof p.type === 'string' ? p.type.slice(0, 40) : 'image/jpeg' } })
     return { id: id, v: 1, text: str(d.text, MAX_TEXT), unit: unit >= 1 && unit <= 6 ? unit : 0, label: str(d.label, MAX_LABEL), photos: photos,
       nPhotos: Math.max(photos.length, Math.min(MAX_PHOTOS, Math.floor(+d.nPhotos) || 0)), topics: topicIds(d.topics), answer: r ? r.answer : null,
       created: +d.created > 0 ? +d.created : 0, updated: +d.updated > 0 ? +d.updated : 0 }
@@ -225,10 +226,10 @@
   function seeText(info) {
     if (info.reason === 'no-claude') return 'Nothing is sent or saved here, because this copy of the page is not open in Claude.'
     if (info.reason === 'signed-out') return 'Sign in to Claude to ask a question. Nothing is saved while you are signed out.'
-    if (info.isOwner && C().mayWrite()) return 'You own this page, so you can see every friend\'s questions below, under Everyone\'s questions. Each friend sees only their own. Your own questions are saved to your account.'
-    if (C().mayWrite()) return 'You and the person who shared this page can see your questions and photos. Other people can\'t.'
+    if (info.isOwner && C().mayWrite()) return 'You own this page, so you can see the questions friends save here, under Everyone\'s questions. Each friend sees only their own. Your own questions are saved to your account.'
+    if (C().mayWrite()) return 'You and the page owner can see your questions and photos. Other friends can\'t.'
     if (info.reason === 'no-db') return 'This view can\'t reach the page\'s saved data, so your questions are saved on this device only. Use Copy to send one to someone.'
-    return 'Your access is view-only, so your questions are saved on this device only. To show one to the person who shared this page, use Copy and send it to them.'
+    return 'Your access is view-only, so your questions are saved on this device only. To show one to the page owner, use Copy and send it to them.'
   }
   function unavailableText(info) {
     if (info.reason === 'no-claude') return 'Claude isn\'t available here, because this copy of the page is not open in Claude. Open the page in Claude to ask a question.'
@@ -358,7 +359,7 @@
       resolves { where: 'shared' | 'local', note } (a sentence for the viewer). */
   function save(item, photos) {
     var info = C().info()
-    if (!C().mayWrite()) return Promise.resolve(keepLocal(item, info.reason === 'no-db' ? 'This view can\'t reach the page\'s saved data, so this question is saved on this device only.' : 'Your access is view-only, so this question is saved on this device only. Use Copy to send it to the person who shared this page.', photos.length))
+    if (!C().mayWrite()) return Promise.resolve(keepLocal(item, info.reason === 'no-db' ? 'This view can\'t reach the page\'s saved data, so this question is saved on this device only.' : 'Your access is view-only, so this question is saved on this device only. Use Copy to send it to the page owner.', photos.length))
     var failed = [], upload = Promise.resolve()
     if (photos.length && info.canUpload) {
       photos.forEach(function (p, i) {
@@ -374,16 +375,43 @@
     }).then(function () {
       item.local = false
       D.own.items[item.id] = item // the listener brings the same document in a moment
-      var note = 'Saved. You and the person who shared this page can see it in Your questions.'
+      var note = 'Saved. You and the page owner can see it in Your questions.'
       if (info.isOwner) note = 'Saved to your account. It is listed in Your questions.'
       if (photos.length && !info.canUpload) note += ' The photos were sent to Claude but not saved, because uploading photos isn\'t available for you here.'
       if (failed.length) note += ' Some photos could not be saved. ' + failed.join(' ')
       return { where: 'shared', note: note }
     }, function (e) {
-      var why = e && e.code === 'read_only' ? 'Your access to this page turned out to be view-only, so this question is saved on this device only. Use Copy to send it to the person who shared this page.'
+      var why = e && e.code === 'read_only' ? 'Your access to this page turned out to be view-only, so this question is saved on this device only. Use Copy to send it to the page owner.'
         : 'This could not be saved to the page, so it is kept on this device for now. ' + (e && e.message ? e.message : C().errorText(e, 'db'))
-      return keepLocal(item, why, photos.length - item.photos.length)
+      // no orphan uploads: the photos this try uploaded are removed again, and the copy kept on this device has none
+      var up = item.photos.map(function (p) { return p.id })
+      item.photos = []
+      return removePhotos(info, up).then(function () { return keepLocal(item, why, photos.length) })
     })
+  }
+  /** Deletes photos by id on a deliberate action (or to undo this visit's own uploads), skipping any id that another question this
+      page has loaded still shows: a question's photo list is written by its sender, so it may name someone else's photo. Resolves the
+      number that could not be removed. */
+  function removePhotos(info, ids, keepFrom) {
+    var assets = info && info.assets, failed = 0, chain = Promise.resolve(), used = Object.create(null)
+    ;(ids || []).forEach(function (id) { if (C().isId(id)) used[id] = 0 })
+    allLoaded().forEach(function (it) { if (!(keepFrom && it.id === keepFrom.id && it.uid === keepFrom.uid)) it.photos.forEach(function (p) { if (p.id in used) used[p.id]++ }) })
+    var list = Object.keys(used).filter(function (id) { return !used[id] })
+    if (!list.length) return Promise.resolve(0)
+    if (!assets || typeof assets.delete !== 'function') return Promise.resolve(list.length)
+    list.forEach(function (id) {
+      chain = chain.then(function () { return C().withTimeout(Promise.resolve().then(function () { return assets.delete(id) }), C().T.write).then(noop, function () { failed++ }) })
+    })
+    return chain.then(function () { return failed })
+  }
+  /** Every question this page has loaded (own, kept on this device, and for the owner everyone's), each tagged with its person's uid. */
+  function allLoaded() {
+    var info = C().info(), me = info && info.uid, out = []
+    Object.keys(D.own.items).forEach(function (k) { out.push({ id: k, uid: me, photos: D.own.items[k].photos }) })
+    localItems().forEach(function (it) { out.push({ id: it.id, uid: me, photos: it.photos }) })
+    if (current && current.item) out.push({ id: current.item.id, uid: me, photos: current.item.photos })
+    Object.keys(D.all.people).forEach(function (u) { var p = D.all.people[u]; (p.items || []).forEach(function (it) { out.push({ id: it.id, uid: u, photos: it.photos }) }) })
+    return out
   }
   function keepLocal(item, why, notKept) {
     var ok = localPut(item)
@@ -402,7 +430,7 @@
       localDel(copy.id)
       copy.local = false
       D.own.items[copy.id] = copy
-      if (current && current.id === copy.id) { current.item = copy; current.where = 'shared'; current.note = 'Saved. You and the person who shared this page can see it in Your questions.' }
+      if (current && current.id === copy.id) { current.item = copy; current.where = 'shared'; current.note = 'Saved. You and the page owner can see it in Your questions.' }
       UI.toast('Saved.')
       App.rerender(true)
     }, function (e) { btn.disabled = false; UI.toast(e.message || C().errorText(e, 'db')) })
@@ -636,14 +664,19 @@
     }
 
     function deleteOwn(info, it) {
-      UI.confirm('Delete this question?', it.local ? 'It is removed from this device. This can\'t be undone.' : 'It is removed for you and for the person who shared this page, with its photos. This can\'t be undone.', 'Delete', true).then(function (yes) {
+      UI.confirm('Delete this question?', it.local ? 'It is removed from this device. This can\'t be undone.' : 'It is removed for you and for the page owner, with its photos. This can\'t be undone.', 'Delete', true).then(function (yes) {
         if (!yes) return
+        var ids = it.photos.map(function (p) { return p.id }), me = { id: it.id, uid: info.uid }
         if (current && current.id === it.id) clearCurrent()
-        if (it.local) { localDel(it.id); UI.toast('Question deleted.'); App.go('ask'); return }
+        if (it.local) {
+          localDel(it.id)
+          removePhotos(info, ids, me).then(function () { UI.toast('Question deleted.'); if (alive) App.go('ask') })
+          return
+        }
         C().remove('asks/' + info.uid + '/items/' + it.id).then(function () {
           delete D.own.items[it.id]
           C().touchIndex('asks', ownCount()).catch(noop)
-          return deletePhotos(info, it.photos)
+          return removePhotos(info, ids, me)
         }).then(function (failed) {
           UI.toast(failed ? 'Question deleted, but ' + (failed === 1 ? 'one photo' : failed + ' photos') + ' could not be removed.' : 'Question deleted.')
           if (alive) App.go('ask')
@@ -657,22 +690,12 @@
           var p = D.all.people[uid], left = p && p.items ? p.items.filter(function (x) { return x.id !== it.id }).length : Math.max(0, (p ? p.n : 1) - 1)
           if (p && p.items) p.items = p.items.filter(function (x) { return x.id !== it.id })
           C().save('asks/' + uid, { v: 1, n: left, updated: Date.now() }).catch(noop) // keeps their count right; the owner may write asks/*
-          return deletePhotos(info, it.photos)
+          return removePhotos(info, it.photos.map(function (p) { return p.id }), { id: it.id, uid: uid })
         }).then(function (failed) {
           UI.toast(failed ? 'Question deleted, but ' + (failed === 1 ? 'one photo' : failed + ' photos') + ' could not be removed.' : 'Question deleted.')
           if (alive) App.go('ask')
         }, function (e) { say('That question could not be deleted. ' + (e.message || C().errorText(e, 'db'))) })
       })
-    }
-    /** Deletes a deleted question's photos (only on that deliberate action). Resolves the number that could not be removed. */
-    function deletePhotos(info, photos) {
-      var assets = info.assets, failed = 0, chain = Promise.resolve()
-      if (!photos || !photos.length) return Promise.resolve(0)
-      if (!assets || typeof assets.delete !== 'function') return Promise.resolve(photos.length)
-      photos.forEach(function (p) {
-        chain = chain.then(function () { return C().withTimeout(Promise.resolve().then(function () { return assets.delete(p.id) }), C().T.write).then(noop, function () { failed++ }) })
-      })
-      return chain.then(function () { return failed })
     }
 
     // ----- the main page -----
@@ -685,7 +708,8 @@
           h('li', { class: 'ask-see', text: seeText(info) }),
           h('li', { text: 'Crop out names and grades before you add a photo.' }),
           h('li', { text: 'Don\'t use this during a test or quiz, or for one that other students have not taken yet.' }),
-          photosOk ? h('li', { text: 'Photos are made smaller and their location data is removed before they leave this device.' }) : null))
+          photosOk ? h('li', { class: 'ask-photo-rule', text: 'Photos are made smaller and their location data is removed before they leave this device.' +
+            (info.canUpload && C().mayWrite() ? ' People with edit access to this page can still reach saved photos outside this tab.' : '') }) : null)) // as the Teacher format tab says: Editors can list every upload
       mainBox.appendChild(notice)
 
       // the form
@@ -903,6 +927,7 @@
         swap(allSec, 'all', D.all.state + '|' + D.all.err + '|' + people.map(function (x) { return x.uid + x.name + x.p.state + x.p.err + (x.p.items ? x.p.items.map(function (it) { return it.id + it.updated }).join('.') : x.p.n) }).join(','), function (box) {
           box.appendChild(h('div', { class: 'section-head' }, h('h2', { id: 'ask-h-all', text: 'Everyone\'s questions' }),
             h('p', { text: 'Questions your friends asked. Only you and the person who asked can see each one.' })))
+          box.appendChild(h('p', { class: 'fine ask-all-viewonly', text: 'Friends with view-only access can\'t save questions here, so theirs don\'t show up in this list. They can use Copy to send you one.' }))
           var st = D.all.state
           if (st === 'loading' && !people.length) { box.appendChild(h('p', { class: 'fine ask-state', text: 'Loading your friends\' questions…' })); return }
           if (st === 'slow') box.appendChild(h('p', { class: 'note note-warn ask-state', text: 'Your friends\' questions are taking a long time to load. Check your connection. The rest of the page still works.' }))

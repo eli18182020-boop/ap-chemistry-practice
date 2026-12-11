@@ -17,8 +17,9 @@
        db, user, assets, sample  the namespaces from claude.use(...), or null
        uid                       user.id(), or null
        isOwner, canEdit          user.isOwner(), user.canEdit(). Owner-only tools check isOwner: friends invited as Editors have canEdit too.
-       canWrite                  user.can('data.write'): true | false | null (not told). false when there is no db or no uid.
-                                 Turns false for the rest of the visit after a refused write (see markReadOnly).
+       canWrite                  user.can('data.write'): true | false | null (not told). true when not told for the owner or an Editor
+                                 (isOwner or canEdit). false when there is no db or no uid. For anyone else, turns false for the rest of
+                                 the visit after a refused write (see markReadOnly).
        canUpload                 claude.use('assets') gave a namespace (the owner, Editors, Contributors) and uid is set
        images                    sample.limits() reports images: photos can be sent to Claude
        imageLimits               that limits().images object ({ maxCount, maxInputBytes, mediaTypes }), or null
@@ -31,12 +32,13 @@
    Cloud.mayWrite() → true when this viewer can try to write their own teacher/<uid> and asks/<uid> documents now (db, uid, canWrite not false).
    Cloud.on('change', fn) / Cloud.off('change', fn) → fn(info) after canWrite turns false.
    Cloud.markReadOnly() → canWrite = false for the rest of the visit (reason 'view-only' unless another is set) and emits 'change' once.
-       Cloud.save/remove call it themselves when a well-formed write to the viewer's own subtree is refused (code invalid_argument)
-       while canWrite was null or true; so does a refusal seen by the progress Store (site/store.js).
+       Does nothing for the owner or an Editor. Cloud.save/remove call it themselves when a well-formed write to the viewer's own subtree
+       is refused (code invalid_argument) while canWrite was null; so does a refusal seen by the progress Store (site/store.js). A refusal
+       while canWrite is true (or for the owner or an Editor) is reported as code invalid_argument and changes nothing.
    Cloud.save(path, body) → Promise<void>: set() of a whole document. One write at a time per document (queued per path), 20 s time
        limit, 'unavailable' retried once after a short random delay, nothing else retried. Rejects { code, message, raw, kind: 'db' }
-       where message is a sentence to show; a refused write to the viewer's own subtree rejects code 'read_only'. Bodies must be plain
-       objects under 240 KB (code 'too_long' otherwise). Never call it on load or from a snapshot callback.
+       where message is a sentence to show; a refused write to the viewer's own subtree while canWrite is null rejects code 'read_only'.
+       Bodies must be plain objects under 240 KB in UTF-8 (code 'too_long' otherwise). Never call it on load or from a snapshot callback.
    Cloud.remove(path) → Promise<void>: delete(), same queue and errors.
    Cloud.read(path) → Promise<{ exists, data (a copy, or null), fromCache }>, 10 s time limit; rejects { code, message, raw }.
    Cloud.listen(ref | query, { next(snap), error(err), slow() }) → unsubscribe(). onSnapshot with the platform's loading rules: slow()
@@ -52,7 +54,8 @@
        which also drops EXIF and GPS data. Rejects { code: 'not_image' | 'too_big' (over 25 MB) | 'heic' | 'decode', message }.
        Call Cloud.revoke(previewUrl) when the preview leaves the screen.
    Cloud.revoke(url) → releases an object URL made by prepImage (safe to call twice, or with anything else).
-   Cloud.upload(prep | blob) → Promise<{ id, w, h, type }> (store exactly this in a photos array). Sends the true content type;
+   Cloud.upload(prep | blob) → Promise<{ id, w, h, type }> (store exactly this in a photos array). Photos only (JPEG, PNG, WebP or GIF;
+       anything else rejects 'not_image' before it is sent); sends the true content type;
        45 s time limit; 'store_unavailable' retried once, nothing else. Rejects { code, message, raw, kind: 'assets' }; for
        unsupported_type the message is the platform's own, as it is. Viewers below the upload level get code 'no_assets'.
    Cloud.newId() → a sortable id: the time in base 36 (9 characters) then 6 random base-36 characters (letters and digits only).
@@ -71,7 +74,7 @@
   'use strict'
   var App = g.App = g.App || {}
   var T = { use: 10000, call: 10000, write: 20000, upload: 45000, slow: 10000, image: 30000 }
-  var MAX_FILE = 25 * 1024 * 1024, MAX_BODY = 240000, MAX_LISTEN = 60
+  var MAX_FILE = 25 * 1024 * 1024, MAX_BODY = 240000, MAX_LISTEN = 60, PHOTO_TYPE = /^image\/(jpeg|png|webp|gif)$/
   var readyP = null, info = null, roPending = false, handlers = {}, chains = {}, active = 0, nameCache = {}, urls = {}
   var dims = typeof WeakMap === 'function' ? new WeakMap() : null
 
@@ -145,7 +148,7 @@
     refused: 'Claude would not answer that. Try asking in a different way.',
     empty_completion: 'Claude did not write an answer. Try a shorter or simpler question.',
     invalid_json: 'Claude\'s answer came back in the wrong shape. Try again.',
-    upstream_error: 'Claude\'s answer was cut off by a connection problem. Try again.',
+    upstream_error: 'Claude could not finish because of a connection problem. Try again.', // before or during the answer, and unknown codes
     capability_disabled: 'Claude is not available in this view.',
     capability_removed: 'Claude is not available in this view.',
     transform_error: 'That could not be sent to Claude. Try again.',
@@ -199,9 +202,11 @@
         sample && typeof sample.limits === 'function' ? call(function () { return sample.limits() }) : Promise.resolve(null)]).then(function (r) {
         var uid = typeof r[0] === 'string' && r[0] ? r[0] : null, lim = r[4] && typeof r[4] === 'object' ? r[4] : null
         var can = r[3] === true ? true : r[3] === false ? false : null
+        var trusted = r[1] === true || r[2] === true // the owner and Editors hold every level the tabs write at (outside Editors are usually not told)
+        if (can === null && trusted) can = true
         if (!db || !uid) can = false
-        if (g.Store && g.Store.readOnly && g.Store.readOnly()) can = false // the progress Store already saw a refused write
-        if (roPending) can = false
+        if (!trusted && g.Store && g.Store.readOnly && g.Store.readOnly()) can = false // the progress Store already saw a refused write
+        if (!trusted && roPending) can = false
         var reason = !db && !user ? 'no-db' : !uid ? (user ? 'signed-out' : 'no-db') : !db ? 'no-db' : can === false ? 'view-only' : ''
         return { db: db, user: user, assets: assets, sample: typeof sample === 'function' ? sample : null, uid: uid, isOwner: r[1] === true, canEdit: r[2] === true,
           canWrite: can, canUpload: !!assets && !!uid, images: !!(lim && lim.images), imageLimits: lim && lim.images ? lim.images : null, signedIn: !!uid, reason: reason }
@@ -214,7 +219,7 @@
   }
   function markReadOnly() {
     if (!info) { roPending = true; return }
-    if (info.canWrite === false) return
+    if (info.canWrite === false || info.isOwner || info.canEdit) return // the owner and Editors are never view-only: their refusals are reported as errors
     info.canWrite = false
     if (!info.reason) info.reason = 'view-only'
     emit('change', info)
@@ -261,6 +266,7 @@
     var p = String(path).split('/')
     return !!uid && (((p[0] === 'teacher' || p[0] === 'asks') && p[1] === uid) || (p[0] === 'data' && p[1] === 'users' && p[2] === uid))
   }
+  function utf8Len(s) { var n = 0, c; for (var k = 0; k < s.length; k++) { c = s.charCodeAt(k); n += c < 0x80 ? 1 : c < 0x800 ? 2 : c >= 0xd800 && c <= 0xdbff && k + 1 < s.length ? (k++, 4) : 3 } return n }
   function plainObject(v) { // {} or Object.create(null), from any window
     if (!v || typeof v !== 'object' || Array.isArray(v) || Object.prototype.toString.call(v) !== '[object Object]') return false
     var p = Object.getPrototypeOf(v)
@@ -275,7 +281,7 @@
       var size = 0
       if (body !== null) {
         if (!plainObject(body)) throw fail('bad_body', null, 'db')
-        try { size = JSON.stringify(body).length } catch (e) { throw fail('bad_body', e, 'db') }
+        try { size = utf8Len(JSON.stringify(body)) } catch (e) { throw fail('bad_body', e, 'db') }
         if (size > MAX_BODY) throw fail('too_long', null, 'db')
       }
       var ref
@@ -284,7 +290,8 @@
         return withTimeout(Promise.resolve().then(function () { return op(ref) }), T.write).then(function () {}, function (e) {
           var code = e && e.code ? String(e.code) : 'unavailable'
           if (code === 'unavailable' && left > 0) return wait(400 + Math.floor(Math.random() * 800)).then(function () { return attempt(left - 1) })
-          if (code === 'invalid_argument' && ownPath(path, i.uid) && i.canWrite !== false) { markReadOnly(); throw fail('read_only', e, 'db') }
+          // a refusal says "view-only" only when the platform did not tell (canWrite null) and the viewer is neither the owner nor an Editor
+          if (code === 'invalid_argument' && ownPath(path, i.uid) && i.canWrite === null && !i.isOwner && !i.canEdit) { markReadOnly(); throw fail('read_only', e, 'db') }
           throw fail(code, e, 'db')
         })
       }
@@ -410,6 +417,7 @@
       if (!i.assets) throw fail('no_assets', null, 'assets')
       if (!blob || typeof blob.size !== 'number' || !blob.size) throw fail('invalid_request', null, 'assets')
       var type = blob.type || 'image/jpeg'
+      if (!PHOTO_TYPE.test(type)) throw fail('not_image', null, 'assets') // the tabs upload photos only (prepImage makes JPEG)
       function attempt(left) {
         return withTimeout(Promise.resolve().then(function () { return i.assets.upload(blob, { type: type }) }), T.upload).then(function (r) {
           if (!r || !isId(r.id)) throw fail('upstream_error', null, 'assets')

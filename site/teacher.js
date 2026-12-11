@@ -57,6 +57,7 @@
   // ---------- pure helpers (App.Teacher, used by the tests too) ----------
   function str(v, max) { return typeof v === 'string' ? v.slice(0, max) : '' }
   function num(v) { return typeof v === 'number' && isFinite(v) && v >= 0 ? v : 0 }
+  function dim(v) { var n = Math.round(num(v)); return n <= 10000 ? n : 0 } // a photo's stored size in pixels (0 = not known)
   function isSeg(s) { return typeof s === 'string' && SEG.test(s) && s !== '.' && s !== '..' }
   function topicOk(t, unit) { var B = App.S && App.S.B; return !!(B && typeof t === 'string' && B.topic[t] && (!unit || B.topic[t].unit === unit)) }
   function isPhotoId(id) { return App.Cloud ? App.Cloud.isId(id) : typeof id === 'string' && /^[A-Za-z0-9_\-~][A-Za-z0-9_\-.~]{3,127}$/.test(id) }
@@ -66,7 +67,7 @@
     var unit = Math.floor(+d.unit)
     if (!(unit >= 1 && unit <= 6)) unit = 0
     var photos = (Array.isArray(d.photos) ? d.photos : []).filter(function (p) { return p && typeof p === 'object' && isPhotoId(p.id) }).slice(0, MAX_PHOTOS)
-      .map(function (p) { return { id: p.id, w: Math.round(num(p.w)), h: Math.round(num(p.h)), type: str(p.type, 40) } })
+      .map(function (p) { return { id: p.id, w: dim(p.w), h: dim(p.h), type: str(p.type, 40) } })
     return { uid: uid, id: id, key: uid + '~' + id, unit: unit, topic: topicOk(d.topic, unit) ? d.topic : '', kind: KIND[d.kind] ? d.kind : 'other',
       label: str(d.label, LABEL_MAX).trim(), note: str(d.note, NOTE_MAX), photos: photos, created: num(d.created) || num(d.updated), updated: num(d.updated) }
   }
@@ -199,7 +200,7 @@
     page.appendChild(hero.el)
     var status = h('div', { class: 'teacher-status', role: 'status' })
     var who = h('p', { class: 'fine teacher-who' })
-    var body = h('div', { class: 'teacher-body' })
+    var body = h('div', { class: 'teacher-body' }, h('p', { class: 'fine teacher-loading', text: 'Checking what you can do here…' })) // draw() replaces it
     page.appendChild(status)
     page.appendChild(who)
     page.appendChild(body)
@@ -286,7 +287,7 @@
     // ----- the rules and what happens next -----
     function intro(owner, sender) {
       var privacy = owner ? 'Only you see these photos and notes. Each friend sees only what they sent. Other friends can\'t see any of it.'
-        : 'Only the person who shared this page sees your photos and notes. Other friends can\'t see them.'
+        : 'Only you and the page owner can see your photos and notes. Other friends can\'t see them.'
       var rules = h('section', { class: 'card teacher-rules', 'aria-labelledby': 'teacher-rules-h' },
         h('h2', { id: 'teacher-rules-h', text: 'Before you share' }),
         h('ul', { class: 'teacher-rule-list' },
@@ -301,8 +302,8 @@
         'You approve the ones that show the format well, or mark them “Not used”.',
         'When you are ready, tell Claude in your chat: “' + COPY_LINE + '” Claude updates the class-style format and questions, then marks them “Added to the practice tests”. This page never makes questions from the photos by itself.'
       ] : [
-        sender ? 'You send a photo or a note here.' : 'Friends with edit access send a photo or a note here. Others send their photos to the person who shared this page, who can add them.',
-        'The person who shared this page looks at each one and approves it or marks it “Not used”.' + (sender ? ' You can see its status here.' : ''),
+        sender ? 'You send a photo or a note here.' : 'Friends with edit access send a photo or a note here. Others send their photos to the page owner, who can add them.',
+        'The page owner looks at each one and approves it or marks it “Not used”.' + (sender ? ' You can see its status here.' : ''),
         'Later, they ask Claude to add the approved ones. Claude changes the class-style practice tests to match the format. This page never makes questions from the photos by itself.'
       ]
       var next = h('section', { class: 'card teacher-next', 'aria-labelledby': 'teacher-next-h' },
@@ -313,12 +314,12 @@
     function cantSend(mode) {
       var title = 'You can\'t upload here', lines
       if (mode === 'view-only') lines = ['Your access to this page is view-only, so you can\'t upload photos or notes here.',
-        'Send the photos to the person who shared this page instead, by text or email. They can add them in this tab.',
+        'Send the photos to the page owner instead, by text or email. They can add them in this tab.',
         'The tips below still help: crop out names and grades, and say what the format is.']
       else if (mode === 'signed-out') lines = ['Sign in to Claude to send photos or notes here.',
-        'Or send the photos to the person who shared this page, by text or email. They can add them in this tab.']
+        'Or send the photos to the page owner, by text or email. They can add them in this tab.']
       else if (mode === 'no-db') lines = ['This view can\'t reach the page\'s saved data, so photos can\'t be sent or seen here. Try reloading the page.',
-        'Or send the photos to the person who shared this page, by text or email. They can add them in this tab.']
+        'Or send the photos to the page owner, by text or email. They can add them in this tab.']
       else { title = 'Open this page in Claude'; lines = ['Sending photos works only when this page is open in Claude. Here you can read how this tab works.'] }
       return h('section', { class: 'section teacher-cant', 'aria-labelledby': 'teacher-cant-h' },
         h('div', { class: 'card card-flat teacher-cant-card' }, h('h2', { id: 'teacher-cant-h', text: title }), lines.map(function (t) { return h('p', { text: t }) })))
@@ -626,6 +627,13 @@
       }
       return next()
     }
+    /** The photo ids of it that no other submission on this page shows. A submission's photo list is written by its sender, so it
+        may name someone else's photo; deleting the submission must not delete that one. */
+    function unshared(it) {
+      var used = Object.create(null), lists = V.mode === 'owner' ? Object.keys(V.people).map(function (u) { return V.people[u].items }) : [V.own]
+      lists.forEach(function (items) { Object.keys(items).forEach(function (k) { var x = items[k]; if (x.key !== it.key) x.photos.forEach(function (p) { used[p.id] = 1 }) }) })
+      return it.photos.map(function (p) { return p.id }).filter(function (id, k, all) { return !used[id] && all.indexOf(id) === k })
+    }
     function del(it) {
       if (V.busy[it.key]) return
       var owner = V.mode === 'owner', mine = it.uid === V.info.uid, n = it.photos.length
@@ -636,7 +644,7 @@
         V.busy[it.key] = 'delete'
         sectionMsg('')
         render()
-        deletePhotos(it.photos.map(function (p) { return p.id })).then(function (skipped) {
+        deletePhotos(unshared(it)).then(function (skipped) {
           return C.remove('teacher/' + it.uid + '/items/' + it.id).then(function () {
             var tail = []
             if (owner) tail.push(C.remove('review/' + it.key).then(null, function () {}))
@@ -711,7 +719,7 @@
           h('p', { class: 'hint', id: 'teacher-photos-hint', text: 'JPEG or PNG. Crop out names and grades first. Screenshots work too.' }),
           h('div', { class: 'row' }, addBtn, photoCount), fileIn, photoMsg, prevList, errs.photos)
       } else {
-        photoBlock = note('This view can\'t upload photos, so describe the format in words. You can also send the photos to the person who shared this page, and they can add them here.')
+        photoBlock = note('This view can\'t upload photos, so describe the format in words.' + (owner ? ' Reloading the page may let you add them.' : ' You can also send the photos to the page owner, and they can add them here.'))
       }
       var sendBtn = UI.btn(owner ? 'Add submission' : 'Send for review', { kind: 'primary', cls: 'teacher-send-btn' })
       sendBtn.type = 'submit'

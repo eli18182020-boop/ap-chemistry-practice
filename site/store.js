@@ -10,7 +10,8 @@
      uses this browser from the start. When the platform does not say (null) and a well-formed database write is refused
      (code invalid_argument), the rest of the visit switches to this browser: everything saved so far is copied there and
      listeners are told (the footer changes). Either way the database copy is never overwritten, and a later visit with
-     write access merges the browser copy in, as for a failed write. Owners and Editors (can is true) keep database mode. */
+     write access merges the browser copy in, as for a failed write. Owners and Editors keep database mode: can true, or
+     isOwner()/canEdit() true when can is not told (outside Editors are usually not told), so a refusal is only reported. */
 (function (g) {
   'use strict'
   var LS = 'apchem-final.'
@@ -19,7 +20,7 @@
   var unsure = {} // documents opened with load() whose database read did not answer for certain: kept locally until a later load merges them
   var canWrite = null // what user.can('data.write') said: true | false | null (not told)
   var readOnly = false // true when this visit uses the browser because the viewer may not write to the database
-  var MAX_BODY = 240000 // a stored body larger than this may be refused for its size, so its refusal says nothing about access
+  var MAX_BODY = 240000 // a stored document larger than this (in UTF-8 bytes) may be refused for its size, so its refusal says nothing about access
 
   function lsGet(k) { try { var v = g.localStorage.getItem(LS + k); return v ? JSON.parse(v) : null } catch (e) { return null } }
   function lsSet(k, v) { try { if (v === null) g.localStorage.removeItem(LS + k); else g.localStorage.setItem(LS + k, JSON.stringify(v)); return true } catch (e) { return false } }
@@ -27,12 +28,32 @@
   function notify() { listeners.forEach(function (f) { try { f(mode, lastError) } catch (e) {} }) }
   function withTimeout(p, ms) { return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error('timeout')) }, ms); Promise.resolve(p).then(function (v) { clearTimeout(t); res(v) }, function (e) { clearTimeout(t); rej(e) }) }) }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
-  /** user.can('data.write') as true, false or null (not told, no such method, or an error). */
-  function askCan(user) {
+  /** One user read as true, false or null (no such method, another answer, or an error). */
+  function askUser(user, m, arg) {
     try {
-      if (!user || typeof user.can !== 'function') return Promise.resolve(null)
-      return Promise.resolve(user.can('data.write')).then(function (v) { return v === true ? true : v === false ? false : null }, function () { return null })
+      if (!user || typeof user[m] !== 'function') return Promise.resolve(null)
+      return Promise.resolve(user[m](arg)).then(function (v) { return v === true ? true : v === false ? false : null }, function () { return null })
     } catch (e) { return Promise.resolve(null) }
+  }
+  /** user.can('data.write') as true, false or null (not told). When it is not told, the owner and Editors (isOwner() or canEdit()
+      true) count as true: they hold every level this page writes at, so a refused write is never a sign of view-only access for them. */
+  function askCan(user) {
+    return askUser(user, 'can', 'data.write').then(function (can) {
+      if (can !== null) return can
+      return Promise.all([askUser(user, 'isOwner'), askUser(user, 'canEdit')]).then(function (r) { return r[0] === true || r[1] === true ? true : null })
+    })
+  }
+  /** Bytes of a string in UTF-8 (the platform's size limit counts bytes, not characters). */
+  function utf8Len(s) {
+    var n = 0, c
+    for (var i = 0; i < s.length; i++) {
+      c = s.charCodeAt(i)
+      if (c < 0x80) n += 1
+      else if (c < 0x800) n += 2
+      else if (c >= 0xd800 && c <= 0xdbff && i + 1 < s.length) { n += 4; i++ }
+      else n += 3
+    }
+    return n
   }
   function parse(snap) { var d = snap.data(); return d && typeof d.json === 'string' ? JSON.parse(d.json) : null }
   /** A read is certain when the document was found, or when "not found" did not come from a cache. */
@@ -98,12 +119,13 @@
     if (mode !== 'db' || !col) return
     if (unsure[name] && value !== null) { lsSet(name, value); return } // never overwrite a database copy that could not be read (deleting is still allowed)
     writing[name] = true
-    var p, body = value === null ? '' : JSON.stringify(value)
-    try { p = value === null ? col.doc(name).delete() : col.doc(name).set({ json: body, at: Date.now() }) } catch (e) { p = Promise.reject(e) }
+    var p, body = value === null ? '' : JSON.stringify(value), doc = value === null ? null : { json: body, at: Date.now() }
+    var size = doc ? utf8Len(JSON.stringify(doc)) : 0 // what the platform measures: the stored document (quotes escaped) in bytes
+    try { p = value === null ? col.doc(name).delete() : col.doc(name).set(doc) } catch (e) { p = Promise.reject(e) }
     Promise.resolve(p).then(function () {
       if (mode === 'db') { lastError = null; lsSet(name, null) } else lsSet(name, name in mem ? mem[name] : value) // switched to this browser meanwhile: keep the browser copy current
     }, function (e) {
-      if (mode === 'db' && canWrite === null && e && e.code === 'invalid_argument' && body.length <= MAX_BODY) { toBrowser(); return } // refused: this viewer may not write
+      if (mode === 'db' && canWrite === null && e && e.code === 'invalid_argument' && size <= MAX_BODY) { toBrowser(); return } // refused: this viewer may not write
       if (mode !== 'db') { lsSet(name, name in mem ? mem[name] : value); return }
       lastError = e; lsSet(name, value); notify()
     }).then(function () {

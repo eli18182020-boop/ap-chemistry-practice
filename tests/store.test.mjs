@@ -14,7 +14,8 @@ function fakeLs(init, broken) {
 }
 /** behaviour: {cacheMiss: n (first n reads of a missing doc answer from cache), hang, failWrites, noUser,
     can: true | false | null (what user.can('data.write') answers; leave it out for a user namespace without can()),
-    refuse: true (every write rejects with code invalid_argument, as the platform does for a viewer below the write level)} */
+    refuse: true (every write rejects with code invalid_argument, as the platform does for a viewer below the write level),
+    isOwner, canEdit: what user.isOwner() / user.canEdit() answer (leave out for a user namespace without them)} */
 function fakeDb(data, b = {}) {
   const log = { sets: [], dels: [], gets: 0 }
   let misses = b.cacheMiss || 0
@@ -26,6 +27,8 @@ function fakeDb(data, b = {}) {
     delete: () => { if (b.refuse) { log.refused = (log.refused || 0) + 1; return Promise.reject({ code: 'invalid_argument', message: 'refused' }) } if (b.failWrites) return Promise.reject(new Error('offline')); log.dels.push(n); delete data[p + '/' + n]; return Promise.resolve() } }) }) }
   const user = { id: () => Promise.resolve(b.noUser ? null : 'u1') }
   if ('can' in b) user.can = name => Promise.resolve(name === 'data.write' ? b.can : null)
+  if ('isOwner' in b) user.isOwner = () => Promise.resolve(b.isOwner)
+  if ('canEdit' in b) user.canEdit = () => Promise.resolve(b.canEdit)
   return { log, claude: { use: name => Promise.resolve(name === 'db' ? (b.noDb ? null : db) : name === 'user' ? user : null) } }
 }
 function load(ls, claude) {
@@ -228,6 +231,28 @@ const mergeText = (n, stored, local) => ({ text: Object.assign({}, stored.text, 
   await S.open(['state'])
   S.save('state', { big: 'x'.repeat(250000) }); await tick(5)
   ok(S.mode() === 'db' && !S.readOnly() && ls.m.has('apchem-final.state') && S.error() && S.error().code === 'invalid_argument', 'a refused oversized body is kept locally and reported, without switching modes')
+}
+// 11c. can null for the owner or an Editor (outside Editors are usually not told): a refused write never switches to this browser
+for (const who of [{ isOwner: true, canEdit: true }, { isOwner: false, canEdit: true }]) {
+  const label = who.isOwner ? 'owner' : 'Editor'
+  const ls = fakeLs(), data = { 'data/users/u1/state': { json: JSON.stringify({ old: 'db' }), at: 1 } }
+  const f = fakeDb(data, Object.assign({ can: null, refuse: true }, who)), S = load(ls, f.claude)
+  const r = await S.open(['state'], { merge })
+  ok(r.mode === 'db' && S.canWrite() === true && r.docs.state.old === 'db', label + ' not told: database mode, and the Store counts it as allowed to write')
+  S.save('state', { old: 'db', n: 1 }); await tick(5)
+  S.save('state', { old: 'db', n: 2 }); await tick(5)
+  ok(S.mode() === 'db' && !S.readOnly() && S.error() && S.error().code === 'invalid_argument' && JSON.parse(ls.m.get('apchem-final.state')).n === 2,
+    label + ' not told + refused writes: stays in database mode, keeps a local copy and reports the error')
+  ok(f.log.refused === 2, label + ': one write per save, no retry loop (' + f.log.refused + ' refused writes for 2 saves)')
+}
+// 11d. can null, a body under the size limit in characters but over it in bytes (quotes escaped, accented letters): no switch
+{
+  const ls = fakeLs(), f = fakeDb({}, { can: null, refuse: true }), S = load(ls, f.claude)
+  await S.open(['state'])
+  const big = { a: Array.from({ length: 28000 }, () => '"é"') } // about 224 000 characters, about 420 000 bytes once stored
+  ok(JSON.stringify(big).length < 240000, 'the test body is under 240 000 characters (' + JSON.stringify(big).length + ')')
+  S.save('state', big); await tick(5)
+  ok(S.mode() === 'db' && !S.readOnly() && S.error() && S.error().code === 'invalid_argument', 'a refused body that is over the limit in stored bytes is reported, without switching modes')
 }
 // 8. a database that never answers falls back after the timeout (slow test)
 if (process.argv.includes('--slow')) {

@@ -8,6 +8,10 @@
 .ask .ask-loading { margin-top: 8px; }
 .ask .ask-back { margin-bottom: 14px; }
 .ask .ask-back a { display: inline-flex; align-items: center; gap: 6px; }
+/* a section heading's side text holds a class label or a name typed by someone: let a long word break instead of widening the page */
+.ask .section-head > *, .ask .ask-person-h > * { min-width: 0; overflow-wrap: anywhere; }
+/* the page heading can hold a friend's name ("Question from …"): a long word breaks instead of widening the page */
+.ask .hero h1 { overflow-wrap: anywhere; }
 
 /* who can see what */
 .ask .ask-notice h2 { font-size: 1.05rem; margin-bottom: 8px; }
@@ -95,6 +99,7 @@
 .ask .ask-rows .ask-chips { margin-top: 6px; }
 .ask .ask-state { margin-bottom: 10px; }
 .ask .ask-count { font-weight: 500; margin-bottom: 12px; }
+.ask .ask-all-viewonly { margin: -4px 0 12px; max-width: 70ch; }
 .ask .ask-person + .ask-person { margin-top: 18px; }
 .ask .ask-person-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 1rem; margin-bottom: 8px; }
 

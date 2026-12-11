@@ -86,11 +86,11 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
       ok(rules, 'teacher (' + role + '): the rules are shown in plain words (crop names and grades, no unreleased tests, describe the format, format only, metadata removed, no names stored)')
       if (role === 'owner') ok(r.form && r.photos && r.review && !r.own && /Only you see these photos and notes/.test(r.privacy) && /Other friends can't/.test(r.privacy) && r.order[1] === 'teacher-review',
         'owner: the Review list comes first, then the same form with photos; the notice says only you see them')
-      else if (role === 'editor' || role === 'contributor') ok(r.form && r.photos && r.own && !r.review && /Only the person who shared this page sees your photos and notes/.test(r.privacy) && /Other friends can't see them/.test(r.privacy) && /You send a photo/.test(r.steps),
-        role + ': the form with photos and “Your submissions”, no Review tools; the notice says only the person who shared the page sees them')
-      else if (role === 'viewer') ok(!r.form && !r.own && !r.review && /view-only/.test(r.cant) && /Send the photos to the person who shared this page/.test(r.cant) && r.order[0] === 'teacher-cant' && !/You send a photo/.test(r.steps),
-        'viewer: no form; first an explanation that access is view-only and to send the photos to the person who shared the page, then the rules')
-      else if (role === 'signedout') ok(!r.form && /Sign in to Claude/.test(r.cant) && /send the photos to the person who shared this page/.test(r.cant), 'signed out: no form; sign in, or send the photos to the person who shared the page')
+      else if (role === 'editor' || role === 'contributor') ok(r.form && r.photos && r.own && !r.review && /Only you and the page owner can see your photos and notes/.test(r.privacy) && /Other friends can't see them/.test(r.privacy) && /You send a photo/.test(r.steps),
+        role + ': the form with photos and “Your submissions”, no Review tools; the notice says only they and the page owner see them')
+      else if (role === 'viewer') ok(!r.form && !r.own && !r.review && /view-only/.test(r.cant) && /Send the photos to the page owner/.test(r.cant) && r.order[0] === 'teacher-cant' && !/You send a photo/.test(r.steps),
+        'viewer: no form; first an explanation that access is view-only and to send the photos to the page owner, then the rules')
+      else if (role === 'signedout') ok(!r.form && /Sign in to Claude/.test(r.cant) && /send the photos to the page owner/.test(r.cant), 'signed out: no form; sign in, or send the photos to the page owner')
       else ok(!r.form && /Open this page in Claude/.test(r.cant) && /only when this page is open in Claude/.test(r.cant), 'no window.claude: no form; it says the tab works only in Claude')
       if (role === 'viewer') { // what a view-only friend sees, on a computer and a phone
         await shot(a.page, 'role-viewer-1280')
@@ -453,7 +453,7 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
     await p.waitForFunction(() => document.querySelector('.teacher-cant'), null, { timeout: 6000 })
     const r = await p.evaluate(() => ({ status: document.querySelector('.teacher-status').textContent, form: !!document.querySelector('.teacher-form'), refused: window.__mock.refused,
       items: Object.keys(window.__mock.dump()).filter(k => k.startsWith('teacher/')), focus: document.activeElement.id, cant: document.querySelector('.teacher-cant').textContent }))
-    ok(/view-only, so nothing was sent/.test(r.status) && !r.form && r.refused >= 1 && !r.items.length && r.focus === 'teacher-cant-h' && /Send the photos to the person who shared this page/.test(r.cant),
+    ok(/view-only, so nothing was sent/.test(r.status) && !r.form && r.refused >= 1 && !r.items.length && r.focus === 'teacher-cant-h' && /Send the photos to the page owner/.test(r.cant),
       'the refused write turns the tab view-only: no form, a clear message, focus on the explanation, nothing saved')
     await a.close()
   })
@@ -471,6 +471,26 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
     await o.page.waitForFunction(() => /could not be loaded/.test((document.querySelector('.teacher-review .teacher-list-state') || {}).textContent || ''), null, { timeout: 5000 })
     const t = await o.page.locator('.teacher-review .teacher-list-state').innerText()
     ok(/Too many requests at once/.test(t), 'when the listing fails, the owner gets a short reason: “' + t + '”')
+    await o.close()
+  })
+
+  // ---------- found in review ----------
+  await step('teacher: before access is known, and the owner without uploads', async () => {
+    const o = await openAs('owner', { hash: 'home', tag: 'teacher-review-fix' })
+    const p = o.page
+    // the tab is drawn at once, before App.Cloud.ready() answers (a microtask later here, up to 10 s on a slow platform): it must not be blank
+    const first = await p.evaluate(() => new Promise(r => {
+      window.addEventListener('hashchange', () => r({ loading: (document.querySelector('main .teacher-loading') || {}).textContent || '', body: document.querySelector('main .teacher-body').children.length }), { once: true })
+      location.hash = 'teacher'
+    }))
+    ok(/Checking what you can do here/.test(first.loading) && first.body === 1, 'teacher: until access is known, the tab says it is checking (it was blank before)')
+    await drawn(p)
+    ok(!(await p.locator('main .teacher-loading').count()), 'teacher: the checking line goes away once the tab is drawn')
+    // the owner in a view where uploads are not available: the note must not tell the owner to send photos to the page owner
+    await p.evaluate(() => { const i = App.Cloud.info(); i.assets = null; i.canUpload = false; App.rerender(true) })
+    await p.waitForSelector('main .teacher-send .note')
+    const t = await p.locator('main .teacher-send .note').first().innerText()
+    ok(/can't upload photos, so describe the format in words/.test(t) && !/send the photos to/i.test(t) && !(await p.locator('.teacher-add-photos').count()), 'teacher (owner without uploads): “' + t + '”')
     await o.close()
   })
 }

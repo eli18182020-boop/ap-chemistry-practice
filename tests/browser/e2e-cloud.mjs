@@ -4,7 +4,7 @@
 //        (or E2E_URL=...; SHOTS=<dir> for screenshots).
 // Shared checks live here: App.Cloud for every role and without window.claude, the view-only progress fix in store.js, navigation and
 // routes, the rules as seen through App.Cloud, photos, live updates between pages, the sample stand-in, App.recordAsked.
-// Each tab adds its own checks in tests/browser/cloud/<tab>.mjs, which exports
+// Each tab adds its own checks in tests/browser/cloud/<tab>.mjs (and the privacy and security checks in cloud/security.mjs), which exports
 //   async function run({ browser, URL, SHOTS, ok, step, errors, H, openAs })
 // where H is ./cloud/helpers.mjs and openAs(role, opts) = H.openAs(browser, role, opts) (pages report console errors into errors).
 import { createRequire } from 'module'
@@ -328,7 +328,7 @@ await step('the new tabs on phones, light and dark', async () => {
 })
 
 // ---------- each tab's own checks ----------
-for (const tab of ['ask', 'teacher']) {
+for (const tab of ['ask', 'teacher', 'security']) {
   let mod = null
   try { mod = await import('./cloud/' + tab + '.mjs') } catch (e) { ok(false, 'tests/browser/cloud/' + tab + '.mjs loads: ' + e.message); continue }
   await step(tab + ' tab', () => mod.run({ browser, URL, SHOTS, ok, step, errors, H, openAs }))
