@@ -158,13 +158,15 @@ claude-header, .app-head { display: flex; align-items: center; gap: 6px 14px; fl
 .top-nav a { padding: 7px 11px; border-radius: 8px; text-decoration: none; color: var(--ink-2); font-size: .92rem; font-weight: 500; }
 .top-nav a:hover { color: var(--ink); background: var(--surface-2); }
 .top-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
-/* Seven sections: links never wrap; the current one also gets an underline so colour is not the only sign. */
+/* Nine sections: links never wrap; the current one also gets an underline so colour is not the only sign. */
 .top-nav { min-width: 0; position: relative; }
 .top-nav a { flex: none; white-space: nowrap; }
 .top-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
 .top-nav a[aria-current="page"]:focus-visible { box-shadow: inset 0 -2px 0 var(--accent), var(--ring); }
-/* Below the width where brand, links and theme button fit on one line, the links get their own row that scrolls sideways inside itself. */
-@media (max-width: 960px) {
+/* Below the width where brand, links and theme button fit on one line, the links get their own row that scrolls sideways inside itself.
+   Measured with IBM Plex Sans: brand + nine links + theme button need 1057 px; the breakpoint sits just above, leaving room for a
+   desktop scrollbar (about 17 px) and small font differences. Re-measure when a link is added or renamed. */
+@media (max-width: 1080px) {
   .top-nav { order: 3; flex: 1 1 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 4px; margin: 0 -4px; }
   /* A soft shadow appears at whichever end has more links out of view (the surface-coloured covers scroll with the links and hide it at the ends). */
   .top-nav {

@@ -1,0 +1,76 @@
+// Logic tests for the app shell's DOM-free parts (site/app.js): saved-state repair and merging, App.recordAsked, and the
+// Ask Claude / Teacher format routes. node tests/app.test.mjs
+// app.js is loaded with a minimal document stand-in (its init waits for DOMContentLoaded, which never fires here).
+import fs from 'node:fs'
+import path from 'node:path'
+import vm from 'node:vm'
+import { fileURLToPath } from 'node:url'
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const document = { readyState: 'loading', addEventListener () {}, querySelectorAll () { return [] }, getElementById () { return null } }
+const ctx = { console, Date, Math, JSON, Promise, setTimeout, clearTimeout, document, addEventListener () {}, location: { hash: '' } }
+ctx.window = ctx; ctx.globalThis = ctx
+vm.createContext(ctx)
+const siteFiles = ['rich.js', 'ref.js', 'gen.js', ...fs.readdirSync(path.join(ROOT, 'site')).filter(f => /^gen-u\d[a-z]?\.js$/.test(f)).sort(), 'engine.js', 'store.js', 'cloud.js', 'ui.js', 'app.js']
+for (const f of siteFiles) vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', f), 'utf8'), ctx, { filename: f })
+const { Engine, App, Store } = ctx
+const data = Object.fromEntries(['topics', 'mcq', 'sets', 'frq', 'notes'].map(k => [k, JSON.parse(fs.readFileSync(path.join(ROOT, 'site/data', k + '.json'), 'utf8'))]))
+Engine.init(data)
+App.S.B = Engine.bank()
+let fails = 0, checks = 0
+const ok = (cond, msg) => { checks++; if (!cond) { fails++; console.log('  FAIL: ' + msg) } }
+const J = x => JSON.stringify(x)
+
+// 1. normalizeState: old saves gain an empty asked record; damaged ones are repaired; the rest is untouched
+{
+  const old = App.normalizeState({ v: 1, seen: { 'u1a-01': { n: 1 } }, history: [{ id: 'a1', at: 1 }], seq: 4, prefs: { mode: 'study' } })
+  ok(old.asked && !Object.keys(old.asked).length && old.seen['u1a-01'].n === 1 && old.history.length === 1 && old.seq === 4 && old.prefs.mode === 'study', 'a save from before the Ask tab gains an empty asked record and keeps everything else')
+  const bad = App.normalizeState({ asked: { '6.4': { n: '2', last: 7 }, nope: { n: 1 }, '1.1': 5 } })
+  ok(J(bad.asked) === J({ '6.4': { n: 2, last: 7 } }), 'a damaged asked record is repaired: ' + J(bad.asked))
+  ok(J(App.normalizeState(null).asked) === '{}' && J(App.normalizeState({ asked: [1] }).asked) === '{}', 'no state or a wrong type gives an empty asked record')
+}
+// 2. mergeDoc: the asked record merges by the larger count and the later time; other keys merge as before
+{
+  const stored = App.normalizeState({ asked: { '6.4': { n: 3, last: 100 }, '1.1': { n: 1, last: 5 } }, seq: 2, history: [{ id: 'h1', at: 1 }] })
+  const local = App.normalizeState({ asked: { '6.4': { n: 1, last: 300 }, '3.4': { n: 2, last: 50 } }, seq: 9, history: [{ id: 'h2', at: 2 }] })
+  const m = App.mergeDoc('state', stored, local)
+  ok(J(m.asked) === J({ '6.4': { n: 3, last: 300 }, '1.1': { n: 1, last: 5 }, '3.4': { n: 2, last: 50 } }), 'mergeDoc combines asked records per topic: ' + J(m.asked))
+  ok(m.seq === 9 && m.history.map(e => e.id).join() === 'h1,h2', 'mergeDoc still merges history and seq as before')
+  const m2 = App.mergeDoc('state', { v: 1, history: [] }, { v: 1, history: [], asked: { '2.1': { n: 1, last: 1 } } })
+  ok(m2.asked['2.1'].n === 1, 'a stored copy from before the Ask tab merges with a local one that has asked topics')
+  ok(App.mergeDoc('session', { updated: 1 }, { updated: 2 }).updated === 2, 'other documents merge as before')
+}
+// 3. App.recordAsked: counts known topics, saves, tells listeners; Reset progress (normalizeState(null)) clears it
+{
+  App.S.state = App.normalizeState(null)
+  const heard = []
+  App.on('asked', ids => heard.push(ids.join()))
+  const done = App.recordAsked(['6.4', '9.9', '6.4', '3.4'])
+  ok(J(done) === '["6.4","3.4"]' && App.S.state.asked['6.4'].n === 1 && App.S.state.asked['3.4'].n === 1 && !App.S.state.asked['9.9'], 'App.recordAsked counts each known topic once')
+  ok(heard.join('|') === '6.4,3.4', 'App.recordAsked emits "asked" with the counted ids')
+  App.recordAsked('6.4')
+  ok(App.S.state.asked['6.4'].n === 2 && heard.length === 2, 'a second question on the same topic adds to its count')
+  ok(App.recordAsked(['x']).length === 0 && heard.length === 2, 'nothing to count: no save, no event')
+  const saved = await Store.read('state')
+  ok(saved && saved.asked && saved.asked['6.4'].n === 2, 'App.recordAsked saves the state through Store')
+  const prefs = App.S.state.prefs; App.S.state = App.normalizeState(null); App.S.state.prefs = prefs // what Reset progress does
+  ok(!Object.keys(App.S.state.asked).length, 'resetting progress clears the asked record')
+}
+// 4. routes for the Ask Claude and Teacher format tabs
+{
+  const C = App.Cloud, uid = 'u_kP2M2vA50EH4PBg58voGpQ', id = C.newId()
+  const p = h => J(App.parseHash(h))
+  ok(p('ask') === J({ name: 'ask', arg: {} }) && p('teacher') === J({ name: 'teacher', arg: {} }), '#ask and #teacher open their main pages')
+  ok(p('ask-' + id) === J({ name: 'ask', arg: { id } }) && p('teacher-' + id) === J({ name: 'teacher', arg: { id } }), '#ask-<id> and #teacher-<id> give arg.id')
+  const hsh = C.itemHash('ask', id, uid)
+  ok(/^ask-[0-9a-f]+-[a-z0-9]+$/.test(hsh) && /^[A-Za-z0-9-]+$/.test(hsh), 'itemHash for someone else\'s item uses only letters, digits and hyphens: ' + hsh)
+  ok(p(hsh) === J({ name: 'ask', arg: { id, uid } }), 'the owner\'s link to a friend\'s item parses back to arg.uid and arg.id')
+  ok(p('teacher-' + uid + '~' + id) === J({ name: 'teacher', arg: { id, uid } }), '#teacher-<uid>~<id> is read too')
+  ok(C.itemHash('teacher', id) === 'teacher-' + id && C.itemHash('teacher', id, '') === 'teacher-' + id, 'itemHash without a uid is the plain form')
+  for (const bad of ['x', 'a.b', 'abc', 'a b c d', '../etc', 'zz-' + id, uid + '~', '~' + id, 'u/x~' + id, '..~' + id, 'ab-cd-ef']) {
+    ok(J(App.parseHash('ask-' + bad).arg) === J({ unknown: bad }), '#ask-' + bad + ' falls back with arg.unknown')
+  }
+  ok(J(App.parseHash('teacher-ababab-' + id).arg) === J({ unknown: 'ababab-' + id }), 'a hex part that does not decode to a valid user id falls back with arg.unknown')
+  ok(p('frq-nope') === J({ name: 'frq', arg: { unknown: 'nope' } }) && p('unit-3') === J({ name: 'topics', arg: { unit: 3 } }), 'the other routes are unchanged')
+}
+console.log(fails ? `\n${fails} of ${checks} app check(s) FAILED` : `\nAll ${checks} app checks passed.`)
+process.exit(fails ? 1 : 0)

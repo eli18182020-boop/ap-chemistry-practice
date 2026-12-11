@@ -5,13 +5,21 @@
    - Nothing is written before the first read has answered, so an empty or slow read cannot overwrite real progress.
    - The database is trusted only when every read answered for certain. A timeout, an error, or "nothing found" that
      came from a cache puts this visit in local mode; what it saves locally is merged in on the next visit.
-   - In database mode a local copy exists only for a write that failed. It is merged on the next open and then removed. */
+   - In database mode a local copy exists only for a write that failed. It is merged on the next open and then removed.
+   - A viewer who may not write (the platform says user.can('data.write') is false: Viewers, Commenters and outside visitors)
+     uses this browser from the start. When the platform does not say (null) and a well-formed database write is refused
+     (code invalid_argument), the rest of the visit switches to this browser: everything saved so far is copied there and
+     listeners are told (the footer changes). Either way the database copy is never overwritten, and a later visit with
+     write access merges the browser copy in, as for a failed write. Owners and Editors (can is true) keep database mode. */
 (function (g) {
   'use strict'
   var LS = 'apchem-final.'
   var mode = 'loading' // loading | db | local | memory
   var col = null, pending = {}, writing = {}, timers = {}, listeners = [], lastError = null, mem = {}
   var unsure = {} // documents opened with load() whose database read did not answer for certain: kept locally until a later load merges them
+  var canWrite = null // what user.can('data.write') said: true | false | null (not told)
+  var readOnly = false // true when this visit uses the browser because the viewer may not write to the database
+  var MAX_BODY = 240000 // a stored body larger than this may be refused for its size, so its refusal says nothing about access
 
   function lsGet(k) { try { var v = g.localStorage.getItem(LS + k); return v ? JSON.parse(v) : null } catch (e) { return null } }
   function lsSet(k, v) { try { if (v === null) g.localStorage.removeItem(LS + k); else g.localStorage.setItem(LS + k, JSON.stringify(v)); return true } catch (e) { return false } }
@@ -19,6 +27,13 @@
   function notify() { listeners.forEach(function (f) { try { f(mode, lastError) } catch (e) {} }) }
   function withTimeout(p, ms) { return new Promise(function (res, rej) { var t = setTimeout(function () { rej(new Error('timeout')) }, ms); Promise.resolve(p).then(function (v) { clearTimeout(t); res(v) }, function (e) { clearTimeout(t); rej(e) }) }) }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms) }) }
+  /** user.can('data.write') as true, false or null (not told, no such method, or an error). */
+  function askCan(user) {
+    try {
+      if (!user || typeof user.can !== 'function') return Promise.resolve(null)
+      return Promise.resolve(user.can('data.write')).then(function (v) { return v === true ? true : v === false ? false : null }, function () { return null })
+    } catch (e) { return Promise.resolve(null) }
+  }
   function parse(snap) { var d = snap.data(); return d && typeof d.json === 'string' ? JSON.parse(d.json) : null }
   /** A read is certain when the document was found, or when "not found" did not come from a cache. */
   function certain(snap) { return snap.exists || !(snap.metadata && snap.metadata.fromCache) }
@@ -46,14 +61,18 @@
     var attempt = Promise.all([g.claude.use('db'), g.claude.use('user')]).then(function (ns) {
       var db = ns[0], user = ns[1]
       if (!db || !user) throw new Error('no database in this view')
-      return Promise.resolve(user.id()).then(function (uid) {
+      return Promise.all([user.id(), askCan(user)]).then(function (r) {
+        var uid = r[0]
+        canWrite = r[1]
         if (!uid) throw new Error('not signed in')
+        if (canWrite === false) return { readOnly: true } // view-only: progress lives in this browser from the start
         var c = db.collection('data/users/' + uid)
         return Promise.all(names.map(function (n) { return getSure(c.doc(n), 2) })).then(function (snaps) { return { c: c, snaps: snaps } })
       })
     })
     return withTimeout(attempt, 10000).then(function (r) {
       if (mode !== 'loading') return { docs: docs, mode: mode, merged: [] } // the timeout already answered
+      if (r.readOnly) { readOnly = true; lastError = null; return useLocal() }
       var merged = []
       r.snaps.forEach(function (snap, i) {
         var n = names[i], stored = snap.exists ? parse(snap) : null, loc = local[n]
@@ -79,12 +98,34 @@
     if (mode !== 'db' || !col) return
     if (unsure[name] && value !== null) { lsSet(name, value); return } // never overwrite a database copy that could not be read (deleting is still allowed)
     writing[name] = true
-    var p
-    try { p = value === null ? col.doc(name).delete() : col.doc(name).set({ json: JSON.stringify(value), at: Date.now() }) } catch (e) { p = Promise.reject(e) }
-    Promise.resolve(p).then(function () { lastError = null; lsSet(name, null) }, function (e) { lastError = e; lsSet(name, value); notify() }).then(function () {
+    var p, body = value === null ? '' : JSON.stringify(value)
+    try { p = value === null ? col.doc(name).delete() : col.doc(name).set({ json: body, at: Date.now() }) } catch (e) { p = Promise.reject(e) }
+    Promise.resolve(p).then(function () {
+      if (mode === 'db') { lastError = null; lsSet(name, null) } else lsSet(name, name in mem ? mem[name] : value) // switched to this browser meanwhile: keep the browser copy current
+    }, function (e) {
+      if (mode === 'db' && canWrite === null && e && e.code === 'invalid_argument' && body.length <= MAX_BODY) { toBrowser(); return } // refused: this viewer may not write
+      if (mode !== 'db') { lsSet(name, name in mem ? mem[name] : value); return }
+      lastError = e; lsSet(name, value); notify()
+    }).then(function () {
       writing[name] = false
       if (name in pending) flush(name)
     })
+  }
+  /** The database refused a well-formed write while the platform had not said whether this viewer may write: the rest of the
+      visit saves in this browser. Everything saved this visit is copied there now (the database copy is left as it was). */
+  function toBrowser() {
+    if (mode !== 'db') return
+    var hasLs = lsOk()
+    readOnly = true
+    canWrite = false
+    mode = hasLs ? 'local' : 'memory'
+    col = null
+    lastError = null
+    unsure = {}
+    Object.keys(timers).forEach(function (n) { clearTimeout(timers[n]) })
+    pending = {}
+    if (hasLs) Object.keys(mem).forEach(function (n) { lsSet(n, mem[n]) })
+    notify()
   }
   /** Saves a document (null deletes it). delay: milliseconds to wait for further changes first. */
   function save(name, value, delay) {
@@ -130,5 +171,9 @@
     })
   }
 
-  g.Store = { open: open, save: save, read: read, load: load, flushAll: flushAll, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) } }
+  /** mode(): 'loading' | 'db' | 'local' | 'memory'. readOnly(): true when this visit saves in the browser because the viewer may
+      not write to the database. canWrite(): what the platform said about writing (true | false | null = not told; false after a refusal).
+      onChange(fn): fn(mode, lastError) after the mode changes or a save fails. */
+  g.Store = { open: open, save: save, read: read, load: load, flushAll: flushAll, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) },
+    readOnly: function () { return readOnly }, canWrite: function () { return canWrite } }
 })(typeof window !== 'undefined' ? window : globalThis)

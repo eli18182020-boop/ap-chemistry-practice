@@ -1,0 +1,108 @@
+/* Ask Claude tab (#ask, site/ask.js). Class prefix "ask-". Uses only the theme variables in styles.css, so light and dark both work
+   and no dark-mode values are needed here. Every rule is scoped under .ask (the tab's page) or its own class names. No sideways scroll at 320 px. */
+.ask .ask-status { margin-top: 22px; max-width: 62ch; }
+.ask .ask-status:empty { display: none; }
+.ask .ask-who { margin-top: 10px; max-width: 62ch; }
+.ask .ask-who:empty { display: none; }
+.ask .ask-main { margin-top: 22px; }
+.ask .ask-loading { margin-top: 8px; }
+.ask .ask-back { margin-bottom: 14px; }
+.ask .ask-back a { display: inline-flex; align-items: center; gap: 6px; }
+
+/* who can see what */
+.ask .ask-notice h2 { font-size: 1.05rem; margin-bottom: 8px; }
+.ask .ask-rules { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; font-size: .93rem; max-width: 78ch; }
+.ask .ask-see { font-weight: 500; }
+
+/* the form */
+.ask .ask-form-sec { margin-top: 22px; }
+.ask .ask-form h2 { font-size: 1.15rem; }
+.ask .ask-form .label { font-weight: 600; font-size: .95rem; }
+.ask .ask-form textarea { min-height: 128px; overflow-wrap: anywhere; }
+.ask .ask-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px 18px; }
+.ask .ask-two .field { align-content: start; }
+.ask select { width: 100%; max-width: 100%; min-height: 42px; padding: 8px 34px 8px 11px; border: 1px solid var(--line); border-radius: 8px; background-color: var(--surface); color: var(--ink);
+  appearance: none; -webkit-appearance: none; text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: right 17px center, right 12px center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+.ask select:hover { border-color: var(--ink-2); }
+.ask select:focus-visible { border-color: var(--accent); box-shadow: var(--ring); }
+.ask .ask-file { max-width: 100%; font-size: .9rem; color: var(--ink-2); }
+.ask .ask-file::file-selector-button { font: inherit; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; margin-right: 10px; cursor: pointer; }
+.ask .ask-file:hover::file-selector-button { border-color: var(--ink-2); }
+.ask .ask-file:disabled::file-selector-button { opacity: .5; cursor: not-allowed; }
+.ask .ask-file:focus-visible { box-shadow: var(--ring); }
+.ask .ask-thumbs { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ask .ask-thumbs:empty { display: none; }
+.ask .ask-thumb { display: grid; gap: 6px; justify-items: start; width: 132px; max-width: 100%; }
+.ask .ask-thumb img { width: 132px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); }
+.ask .ask-photo-msg:empty, .ask .ask-form-msg:empty { display: none; }
+.ask .ask-form-msg { color: var(--bad); font-weight: 500; font-size: .93rem; }
+.ask .ask-why[hidden] { display: none; }
+.ask .ask-where { flex: 1 1 200px; }
+
+/* Claude working, errors */
+.ask .ask-run:empty { display: none; }
+.ask .ask-run { margin-top: 16px; }
+.ask .ask-working { display: flex; align-items: center; gap: 12px 16px; flex-wrap: wrap; }
+.ask .ask-working .spinner { margin: 0; flex: none; }
+.ask .ask-working .grow { flex: 1 1 220px; min-width: 0; }
+.ask .ask-working-t { font-weight: 600; }
+.ask .ask-error:focus-visible { box-shadow: var(--ring); }
+
+/* the explanation */
+.ask .ask-answer[hidden] { display: none; }
+.ask .ask-card { display: grid; gap: 16px; min-width: 0; overflow-wrap: anywhere; }
+.ask .ask-card > * + * { margin-top: 0; }
+.ask .ask-h2 { font-size: 1.1rem; }
+.ask .ask-meta { margin: 0; }
+.ask .ask-asked { white-space: pre-line; line-height: 1.55; }
+.ask .ask-yours .disclose-body { display: grid; gap: 12px; }
+.ask .ask-ans { display: grid; gap: 14px; min-width: 0; }
+.ask .ask-caution { margin: 0; }
+.ask .ask-part { display: grid; gap: 6px; }
+.ask .ask-part h3, .ask .ask-part h4, .ask .ask-step-h { font-size: 1rem; }
+.ask .ask-text, .ask .ask-work, .ask .ask-list li { white-space: pre-line; line-height: 1.6; font-family: var(--font-read); font-size: 1.02rem; }
+.ask .ask-list { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
+.ask .ask-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ask .ask-chip { white-space: normal; text-align: left; max-width: 100%; }
+.ask .ask-stepbox { display: grid; gap: 14px; }
+.ask .ask-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.ask .ask-step { border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--surface-2); padding: 12px 14px; display: grid; gap: 6px; min-width: 0; }
+.ask .ask-step-h { display: flex; flex-wrap: wrap; gap: 2px 10px; align-items: baseline; }
+.ask .ask-step-n { font-size: .78rem; letter-spacing: .05em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.ask .ask-step-h:focus-visible { box-shadow: var(--ring); }
+.ask .ask-final { border: 1px solid var(--good); background: var(--good-soft); border-radius: 10px; padding: 12px 14px; }
+.ask .ask-final h3 { color: var(--good); }
+.ask .ask-notchem { margin: 0; }
+.ask .ask-save-note:empty { display: none; }
+.ask .ask-save-note { margin: 0; }
+.ask .ask-open[hidden] { display: none; }
+
+/* practising the topics */
+.ask .ask-target { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 8px; }
+.ask .ask-target h3 { font-size: 1rem; }
+.ask .ask-tlist { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.ask .ask-target .ask-tlist > li { display: grid; gap: 6px; }
+.ask .ask-tname { font-weight: 500; }
+.ask .ask-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.ask .ask-topic-list > li { display: flex; gap: 8px 14px; }
+.ask .ask-topics-go { margin-bottom: 12px; }
+
+/* lists of questions */
+.ask .ask-rows .title { display: block; overflow-wrap: anywhere; }
+.ask .ask-rows .ask-chips { margin-top: 6px; }
+.ask .ask-state { margin-bottom: 10px; }
+.ask .ask-count { font-weight: 500; margin-bottom: 12px; }
+.ask .ask-person + .ask-person { margin-top: 18px; }
+.ask .ask-person-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 1rem; margin-bottom: 8px; }
+
+/* a saved question */
+.ask .ask-photos { display: flex; flex-wrap: wrap; gap: 12px; }
+.ask .ask-photo { margin: 0; max-width: 100%; }
+.ask .ask-photo img { display: block; max-width: min(100%, 520px); width: auto; height: auto; max-height: 520px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); }
+.ask .ask-photo-gone { border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; max-width: 40ch; }
+.ask .ask-item-acts { gap: 8px; }
+
+/* the copy dialog (it mounts outside the page) */
+.ask-copy-text { width: 100%; min-height: 220px; font-size: .9rem; line-height: 1.45; }

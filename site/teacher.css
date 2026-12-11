@@ -1,0 +1,113 @@
+/* Teacher format tab (#teacher, site/teacher.js). Class prefix "teacher-". Uses only the theme variables and components in styles.css
+   (.card, .note, .chip, .seg, .btn, .field), so light and dark both work without colours of their own. Rules are scoped under the page
+   class .teacher, except the photo viewer, which opens in #layers outside the page. No sideways scroll at 320 px. */
+.teacher .teacher-status:not(:empty) { margin-top: 18px; }
+.teacher .teacher-status .note, .teacher .teacher-msg .note, .teacher .teacher-list-state .note, .teacher .teacher-form-msg .note { max-width: 72ch; overflow-wrap: anywhere; }
+.teacher .teacher-who { margin-top: 10px; max-width: 72ch; }
+.teacher .teacher-who:empty { display: none; }
+.teacher .note.teacher-ok { border-color: var(--good); background: var(--good-soft); }
+
+/* the rules and what happens next */
+.teacher .teacher-intro { display: grid; gap: 14px; margin-top: 22px; grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr)); align-items: start; }
+.teacher .teacher-intro .card { display: grid; gap: 12px; min-width: 0; }
+.teacher .teacher-intro h2 { font-size: 1.05rem; }
+.teacher .teacher-rule-list, .teacher .teacher-steps { padding-left: 1.2em; display: grid; gap: 8px; line-height: 1.5; }
+.teacher .teacher-rule-list li::marker { color: var(--accent); }
+.teacher .teacher-privacy { font-weight: 500; }
+.teacher .teacher-cant { margin-top: 22px; }
+.teacher .teacher-cant-card { display: grid; gap: 10px; border-left: 4px solid var(--warn); }
+.teacher .teacher-cant-card p { max-width: 70ch; }
+
+/* the form */
+.teacher .teacher-form { display: grid; gap: 14px; min-width: 0; }
+.teacher .teacher-fs { display: grid; gap: 20px; min-width: 0; }
+.teacher .teacher-fs:disabled { opacity: .75; }
+.teacher .teacher-pair { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); }
+.teacher .field { min-width: 0; align-content: start; }
+.teacher .field, .teacher .teacher-form, .teacher .teacher-fs, .teacher .teacher-card, .teacher .teacher-intro .card { grid-template-columns: minmax(0, 1fr); }
+.teacher .field > .label, .teacher .field > legend { font-weight: 600; font-size: .95rem; }
+.teacher select { width: 100%; max-width: 100%; min-height: 42px; padding: 8px 34px 8px 11px; border: 1px solid var(--line); border-radius: 8px; background-color: var(--surface); color: var(--ink);
+  appearance: none; -webkit-appearance: none; text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: right 17px center, right 12px center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
+.teacher select:hover:not(:disabled) { border-color: var(--ink-2); }
+.teacher select:disabled { opacity: .6; }
+.teacher select:focus-visible { border-color: var(--accent); box-shadow: var(--ring); }
+.teacher [aria-invalid="true"] { border-color: var(--bad); }
+.teacher .teacher-kinds { display: flex; flex-wrap: wrap; gap: 8px; }
+.teacher .teacher-kind { display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 6px 13px 6px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; font-size: .92rem; max-width: 100%; }
+.teacher .teacher-kind:hover { border-color: var(--ink-2); }
+.teacher .teacher-kind input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); flex: none; }
+.teacher .teacher-kind:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+.teacher .teacher-kind:has(input:focus-visible) { box-shadow: var(--ring); }
+.teacher .teacher-kind input:focus-visible { box-shadow: none; }
+.teacher .teacher-kind-set[aria-invalid="true"] .teacher-kind, .teacher .teacher-kinds:has(input[aria-invalid="true"]) .teacher-kind { border-color: var(--bad); }
+.teacher .teacher-err { color: var(--bad); font-size: .88rem; font-weight: 500; }
+.teacher .teacher-err:empty { display: none; }
+.teacher .teacher-counter { justify-self: end; font-variant-numeric: tabular-nums; }
+.teacher .teacher-send-row { gap: 12px; }
+.teacher .teacher-form-msg:empty, .teacher .teacher-photo-msg:empty, .teacher .teacher-msg:empty, .teacher .teacher-list-state:empty { display: none; }
+.teacher .teacher-form-msg:focus { outline: none; }
+.teacher .teacher-form-msg:focus-visible .note { box-shadow: var(--ring); }
+
+/* photo previews in the form, and thumbnails on cards */
+/* min-width 0: an auto-fill grid's smallest width counts every column that would fit its max-width, which pushed phones sideways */
+.teacher .teacher-previews, .teacher .teacher-thumbs { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(88px, 1fr)); width: 100%; max-width: 640px; min-width: 0; }
+.teacher .teacher-previews:empty { display: none; }
+.teacher .teacher-prev { display: grid; gap: 6px; align-content: start; position: relative; min-width: 0; }
+.teacher .teacher-prev img, .teacher .teacher-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); }
+.teacher .teacher-prev .btn { width: 100%; }
+.teacher .teacher-prev-failed img { border: 2px solid var(--bad); }
+.teacher .teacher-prev-flag { position: absolute; left: 4px; top: 4px; right: 4px; padding: 2px 6px; border-radius: 6px; background: var(--bad); color: var(--surface); font-size: .72rem; font-weight: 600; text-align: center; }
+.teacher .teacher-pending { aspect-ratio: 1; display: grid; place-items: center; border: 1px dashed var(--line); border-radius: 8px; font-size: .82rem; color: var(--ink-2); background: var(--surface-2); }
+.teacher .teacher-thumb { display: block; width: 100%; padding: 0; border: 0; background: none; border-radius: 8px; cursor: zoom-in; color: inherit; }
+.teacher .teacher-thumb:hover img { border-color: var(--accent); }
+.teacher .teacher-thumb-gone { aspect-ratio: 1; display: grid; place-items: center; padding: 6px; border: 1px dashed var(--line); background: var(--surface-2); color: var(--ink-2); font-size: .78rem; cursor: default; text-align: center; }
+
+/* lists and cards */
+.teacher .teacher-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.teacher .teacher-list:empty { display: none; }
+.teacher .teacher-msg, .teacher .teacher-list-state { margin-bottom: 14px; }
+.teacher .teacher-card { display: grid; gap: 10px; min-width: 0; }
+.teacher .teacher-card:focus-visible { box-shadow: var(--ring); }
+.teacher .teacher-card-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; }
+.teacher .teacher-card-title { margin-right: auto; min-width: 0; overflow-wrap: anywhere; }
+.teacher .teacher-meta { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.teacher .teacher-meta .chip-clip { display: inline-flex; }
+.teacher .teacher-note { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-read); line-height: 1.55; max-width: 75ch; }
+.teacher .teacher-expl, .teacher .teacher-rnote { max-width: 75ch; overflow-wrap: anywhere; }
+.teacher .teacher-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.teacher .teacher-chip { white-space: normal; text-align: left; }
+.teacher .teacher-chip-wait { border-style: dashed; }
+.teacher .teacher-target, .teacher .teacher-new { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+.teacher .teacher-more:empty { display: none; }
+.teacher .teacher-more { margin-top: 14px; }
+.teacher .teacher-legend { margin-top: 16px; }
+.teacher .teacher-legend-list { list-style: none; padding: 0; display: grid; gap: 8px; font-size: .92rem; }
+.teacher .teacher-legend-list .chip { margin-right: 4px; }
+
+/* the owner's review tools */
+.teacher .teacher-banner { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 14px; }
+.teacher .teacher-banner[hidden], .teacher .teacher-banner-idle[hidden] { display: none; }
+.teacher .teacher-banner-text { flex: 1 1 260px; min-width: 0; overflow-wrap: anywhere; }
+.teacher .teacher-line { font-weight: 600; }
+.teacher .teacher-banner-idle { margin-bottom: 14px; max-width: 72ch; }
+.teacher .teacher-filters { margin-bottom: 14px; max-width: 100%; }
+.teacher .teacher-filters .seg-b { display: inline-flex; align-items: center; gap: 2px; }
+.teacher .teacher-n { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 400; }
+.teacher .teacher-filters .seg-b[aria-pressed="true"] .teacher-n { color: var(--accent); font-weight: 600; }
+
+/* the photo viewer dialog (opens in #layers, outside .teacher) */
+.teacher-viewer { display: grid; gap: 12px; }
+.teacher-big-wrap { display: grid; place-items: center; min-height: 160px; background: var(--surface-2); border-radius: 8px; overflow: hidden; }
+.teacher-big { display: block; max-width: 100%; max-height: 64vh; width: auto; height: auto; object-fit: contain; }
+.teacher-big[hidden], .teacher-big-gone[hidden] { display: none; }
+.teacher-big-gone { padding: 24px; color: var(--ink-2); text-align: center; max-width: 40ch; }
+.teacher-viewer-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.teacher-count { font-weight: 500; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 640px) {
+  .teacher .teacher-card { padding: 14px; }
+  .teacher .teacher-form { padding: 14px; }
+  .teacher .teacher-filters .seg-b { padding: 6px 10px; }
+}

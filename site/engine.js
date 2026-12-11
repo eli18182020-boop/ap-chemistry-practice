@@ -38,8 +38,50 @@
 
   // ---------- what the student has done so far ----------
   /** The long-term record. adaptive: the Adaptive tab (see emptyAdaptive); frqLog: { frqId: [attempt] } (see logFrq);
-      frqDraft: { frqId: time a draft was started } for free-response work kept in its own "frqw-<id>" document. */
-  function emptyState() { return { v: 1, seen: {}, frqSeen: {}, topics: {}, history: [], seq: 1, prefs: {}, adaptive: emptyAdaptive(), frqLog: {}, frqDraft: {} } }
+      frqDraft: { frqId: time a draft was started } for free-response work kept in its own "frqw-<id>" document;
+      asked: { topicId: { n (questions asked in the Ask Claude tab that were about this topic), last (ms) } } (see noteAsked). */
+  function emptyState() { return { v: 1, seen: {}, frqSeen: {}, topics: {}, history: [], seq: 1, prefs: {}, adaptive: emptyAdaptive(), frqLog: {}, frqDraft: {}, asked: {} } }
+
+  // ---------- topics the student asked Claude about (the Ask Claude tab targets practice on them) ----------
+  var TOPIC_ID = /^[1-9]\.\d{1,2}$/
+  function isTopicId(t) { return typeof t === 'string' && (B && B.topic ? !!B.topic[t] : TOPIC_ID.test(t)) }
+  /** Repairs a saved state.asked (old or damaged saves): keeps { topicId: { n ≥ 1 (whole number), last ≥ 0 } } for well-formed topic ids. */
+  function normalizeAsked(a) {
+    var out = {}
+    if (!a || typeof a !== 'object' || Array.isArray(a)) return out
+    Object.keys(a).forEach(function (t) {
+      var r = a[t]
+      if (!TOPIC_ID.test(t) || !r || typeof r !== 'object') return
+      var n = Math.floor(+r.n), last = +r.last
+      out[t] = { n: isFinite(n) && n > 0 ? n : 1, last: isFinite(last) && last > 0 ? last : 0 }
+    })
+    return out
+  }
+  /** Combines two asked records (a stored one and one from a visit that could not reach the database): per topic the larger
+      count and the later time. Returns a new object. */
+  function mergeAsked(a, b) {
+    var out = normalizeAsked(a), o = normalizeAsked(b)
+    Object.keys(o).forEach(function (t) {
+      var x = out[t], y = o[t]
+      out[t] = x ? { n: Math.max(x.n, y.n), last: Math.max(x.last, y.last) } : y
+    })
+    return out
+  }
+  /** Counts one question asked about these topics (ids the bank does not know are skipped, duplicates count once).
+      Returns the topic ids that were counted. */
+  function noteAsked(state, topicIds, now) {
+    if (!state.asked || typeof state.asked !== 'object' || Array.isArray(state.asked)) state.asked = {}
+    now = now || Date.now()
+    var done = []
+    ;(Array.isArray(topicIds) ? topicIds : [topicIds]).forEach(function (t) {
+      if (!isTopicId(t) || done.indexOf(t) >= 0 || done.length >= 8) return
+      var r = state.asked[t] || (state.asked[t] = { n: 0, last: 0 })
+      r.n = (r.n || 0) + 1
+      r.last = Math.max(r.last || 0, now)
+      done.push(t)
+    })
+    return done
+  }
   /** Recent-weighted mastery of a topic, 0–1, or null when it has never been attempted. */
   function mastery(ts) {
     if (!ts || !ts.recent || !ts.recent.length) return null
@@ -787,5 +829,7 @@
     frqPoints: frqPoints, recordFrq: recordFrq, FRQ_LOG_CAP: FRQ_LOG_CAP,
     topicLevels: topicLevels, latestByTopic: latestByTopic, statusOf: statusOf, STATUS: STATUS, seenTopic: seenTopic, seenKey: seenKey,
     emptyAdaptive: emptyAdaptive, normalizeAdaptive: normalizeAdaptive, ADAPT: ADAPT, adaptTopic: adaptTopic, adaptList: adaptList, adaptSync: adaptSync,
-    adaptNext: adaptNext, adaptRecord: adaptRecord, adaptOwed: adaptOwed }
+    adaptNext: adaptNext, adaptRecord: adaptRecord, adaptOwed: adaptOwed,
+    // the Ask Claude tab
+    normalizeAsked: normalizeAsked, mergeAsked: mergeAsked, noteAsked: noteAsked }
 })(typeof window !== 'undefined' ? window : globalThis)

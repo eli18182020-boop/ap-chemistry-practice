@@ -1,4 +1,5 @@
-// Browser checks for the seven-section header and the four added tabs (Adaptive, FRQs, Study guide, Results).
+// Browser checks for the nine-section header and the added tabs (Adaptive, FRQs, Study guide, Results; Ask Claude and Teacher format
+// have their own suite, e2e-cloud.mjs, which runs them against a stand-in for the platform).
 // Usage: serve site/ (node tests/browser/serve.mjs site <port>), then E2E_URL=http://127.0.0.1:<port>/ node tests/browser/e2e-tabs.mjs
 // Shared checks live here. Each tab adds its own checks in tests/browser/tabs/<tab>.mjs, which exports
 //   async function run({ browser, page, URL, SHOTS, ok, step, errors, fresh })
@@ -31,8 +32,9 @@ async function open(p, hash) { await p.evaluate(h => { location.hash = h }, hash
 const current = p => p.evaluate(() => [...document.querySelectorAll('.top-nav a[aria-current="page"]')].map(a => a.getAttribute('href')))
 const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 
-const NAV = [['#home', 'Practice'], ['#adaptive', 'Adaptive'], ['#frq', 'FRQs'], ['#guide', 'Study guide'], ['#overview', 'Results'], ['#topics', 'Topics'], ['#history', 'Progress']]
-const VIEW_CLASS = { '#adaptive': 'adaptive', '#frq': 'frqs', '#guide': 'guide', '#overview': 'overview' }
+const NAV = [['#home', 'Practice'], ['#adaptive', 'Adaptive'], ['#frq', 'FRQs'], ['#guide', 'Study guide'], ['#overview', 'Results'], ['#ask', 'Ask Claude'], ['#teacher', 'Teacher format'], ['#topics', 'Topics'], ['#history', 'Progress']]
+const VIEW_CLASS = { '#adaptive': 'adaptive', '#frq': 'frqs', '#guide': 'guide', '#overview': 'overview', '#ask': 'ask', '#teacher': 'teacher' }
+const BREAK = 1080 // styles.css: at this width and below, the links get their own sideways-scrolling row
 
 await page.goto(URL + '#home')
 await ready(page)
@@ -40,7 +42,7 @@ await page.waitForSelector('.preset')
 
 await step('header links', async () => {
   const links = await page.$$eval('.top-nav a', as => as.map(a => [a.getAttribute('href'), a.textContent.trim()]))
-  ok(JSON.stringify(links) === JSON.stringify(NAV), 'the header has the seven sections in order: ' + links.map(l => l[1]).join(', '))
+  ok(JSON.stringify(links) === JSON.stringify(NAV), 'the header has the nine sections in order: ' + links.map(l => l[1]).join(', '))
   ok(JSON.stringify(await current(page)) === '["#home"]', 'Practice is marked current on the home page')
 })
 
@@ -84,7 +86,7 @@ await step('sub-routes and unknown ids', async () => {
 })
 
 await step('wide and narrow headers', async () => {
-  for (const w of [1280, 1024, 961, 960, 900, 768, 640, 390, 375]) {
+  for (const w of [1280, 1100, BREAK + 1, BREAK, 1024, 961, 960, 900, 768, 640, 390, 375, 320]) {
     const p = await fresh({ width: w, height: 800, tag: 'w' + w })
     await p.goto(URL + '#history'); await ready(p); await p.waitForTimeout(200)
     const m = await p.evaluate(() => {
@@ -96,7 +98,8 @@ await step('wide and narrow headers', async () => {
     })
     ok(m.over <= 0 && m.rows === 1 && m.curIn && m.brandIn && m.themeIn, w + 'px: no sideways page scroll (' + m.over + '), links on one line, current link in view, brand and theme button on screen' +
       (m.scrolls ? ' (links scroll inside their row)' : '') + (m.ownRow ? ' (links on their own row)' : ''))
-    if (w > 960) ok(!m.scrolls && !m.ownRow, w + 'px: every link fits beside the brand without scrolling')
+    if (w > BREAK) ok(!m.scrolls && !m.ownRow, w + 'px: every link fits beside the brand without scrolling')
+    else ok(m.ownRow, w + 'px: the links have their own row')
     await p.screenshot({ path: SHOTS + 'tabs-header-' + w + '.png', clip: { x: 0, y: 0, width: w, height: 140 } })
     if (w === 375) {
       await p.locator('#theme-btn').click()

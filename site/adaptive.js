@@ -1,6 +1,9 @@
 /* Adaptive tab (#adaptive): one question at a time, chosen from what the student gets right and wrong (Engine.adaptNext),
    recorded with App.adaptRecord so every answer also counts in state.seen and the topic statistics (no history entry).
    Routes: #adaptive (the last scope), #adaptive-<topicId> (arg.topic), #adaptive-u<unit> (arg.unit); arg.unknown = an id the bank does not have.
+   Scopes: 'all', 'u<unit>', a topic id, 'weak' (My weak topics) and 'asked' (Topics I asked about: the topics of the questions the student
+   asked in the Ask Claude tab, state.asked; offered only while there are some; the Ask tab sets it and opens #adaptive). The same mastery
+   rules apply to every scope.
    Kept inside state.adaptive (the Engine keeps keys it does not know): scope, free (keep practising mastered topics),
    cur (the question on screen: { it: Engine.packItem(item), qn, pick, x: {pos: 1} crossed out, chk: the checked answer, fb: feedback, reuse })
    and last ({ t, id, ok }: the answer just given, for choosing the next question).
@@ -20,21 +23,35 @@
   function answered(c) { return !!c && typeof c.chk === 'number' }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1) }
   function gensFor(t) { return g.Gen ? g.Gen.forTopic(t) : [] }
-  /** True when a scope string names something that exists: 'all', 'weak', 'u<unit>' or a topic id. */
-  function validScope(sc) {
+  function appState() { return App.S && App.S.state ? App.S.state : null }
+  /** The topics the student asked Claude about (state.asked, from the Ask Claude tab) that the bank has, in course order. */
+  function askedTopics(state) {
+    var a = state && state.asked && typeof state.asked === 'object' ? state.asked : {}
+    return bank().topics.filter(function (t) { return a[t.id] && a[t.id].n > 0 }).map(function (t) { return t.id })
+  }
+  /** True when a scope string names something that exists: 'all', 'weak', 'u<unit>', a topic id, or 'asked' while the student has asked
+      about at least one topic (state: the student's state, default App.S.state). */
+  function validScope(sc, state) {
     var B = bank(), m = /^u(\d+)$/.exec(sc || '')
+    if (sc === 'asked') return askedTopics(state || appState()).length > 0
     return sc === 'all' || sc === 'weak' || !!(m && B.units.some(function (u) { return u.unit === +m[1] })) || !!(sc && B.topic[sc])
   }
   /** The scope to open with: the topic or unit in the address, else the saved scope when it still exists, else every unit. */
-  function scopeFor(arg, saved) {
+  function scopeFor(arg, saved, state) {
     var B = bank()
     arg = arg || {}
     if (arg.topic && B.topic[arg.topic]) return arg.topic
-    if (arg.unit && validScope('u' + arg.unit)) return 'u' + arg.unit
-    return validScope(saved) ? saved : 'all'
+    if (arg.unit && validScope('u' + arg.unit, state)) return 'u' + arg.unit
+    return validScope(saved, state) ? saved : 'all'
   }
-  /** The address that reopens a scope ('weak' and 'all' reopen from the saved scope). */
-  function hashFor(sc) { return sc === 'all' || sc === 'weak' ? 'adaptive' : 'adaptive-' + sc }
+  /** The topic list and banner note for a scope: Engine.adaptList, plus 'asked' (the asked-about topics, or every unit when there are none). */
+  function listFor(state, scope) {
+    if (scope !== 'asked') return Engine.adaptList(state, scope)
+    var l = askedTopics(state)
+    return l.length ? { list: l, note: '' } : { list: bank().topics.map(function (t) { return t.id }), note: 'no-asked' }
+  }
+  /** The address that reopens a scope ('weak', 'asked' and 'all' reopen from the saved scope). */
+  function hashFor(sc) { return sc === 'all' || sc === 'weak' || sc === 'asked' ? 'adaptive' : 'adaptive-' + sc }
   /** The study-guide address for a scope. */
   function guideFor(sc) { return /^u\d+$/.test(sc) || bank().topic[sc] ? 'guide-' + sc : 'guide' }
   /** True when a topic has something to ask: a bank question (sets included), a generator, or a standalone question from another topic that also tests it. */
@@ -216,13 +233,14 @@
 
   var Adaptive = App.Adaptive = {
     validScope: validScope, scopeFor: scopeFor, hashFor: hashFor, guideFor: guideFor, hasQuestions: hasQuestions, weakCount: weakCount, masteredIn: masteredIn,
+    askedTopics: askedTopics, listFor: listFor,
     restore: restore, next: next, setCur: setCur, newNumbersOnMiss: newNumbersOnMiss, feedback: feedback, answer: answer, board: board, waiting: waiting,
     unqueued: unqueued, topUp: topUp, guard: guard,
     /** What the view does each time it opens or the scope changes: test misses join the repeat list (Engine.adaptSync, then
         topUp for the topics in scope), and no topic stays mastered while one of its questions is still wrong. Returns { list, note }. */
     enter: function (state, scope) {
       Engine.adaptSync(state)
-      var r = Engine.adaptList(state, scope)
+      var r = listFor(state, scope)
       topUp(state, r.list)
       guard(state, Object.keys(state.adaptive.tp), r.list)
       return r
@@ -234,7 +252,8 @@
   // ---------- the view ----------
   var NOTES = {
     'no-weak': 'None of your latest answers is wrong, so there are no weak topics right now. This is using all six units instead.',
-    'no-results': 'You have no results yet, so this is using all six units. Take a test from Practice to find your weak topics.'
+    'no-results': 'You have no results yet, so this is using all six units. Take a test from Practice to find your weak topics.',
+    'no-asked': 'You have not asked Claude about any topic yet, so this is using all six units. Ask a question in Ask Claude to fill this choice.'
   }
   function chip(text, cls, icon) { return h('span', { class: 'chip ' + (cls || '') }, icon ? UI.icon(icon, 13) : null, h('span', { text: text })) }
   function kbd(k) { return h('kbd', { text: k }) }
@@ -242,7 +261,7 @@
   App.views.adaptive = function (el, arg) {
     var S = App.S, B = S.B
     function A() { return S.state.adaptive }
-    var scope = scopeFor(arg, A().scope)
+    var scope = scopeFor(arg, A().scope, S.state)
     if (scope !== A().scope) { A().scope = scope; delete A().wk; A().free = false }
     var list = [], note = ''
     function refreshList() { var r = Adaptive.enter(S.state, A().scope); list = r.list; note = r.note } // misses from tests and other tabs join the repeat list
@@ -265,9 +284,11 @@
       onkeydown: function (ev) { if (!/^[1-4a-dn]$/i.test(ev.key)) selPointer = false },
       onblur: function () { selPointer = false },
       onchange: function () { var byPointer = selPointer; selPointer = false; setScope(select.value); if (byPointer) focusHeading() } }), weakOpt = h('option', { value: 'weak' })
+    var nAsked = askedTopics(S.state).length
     select.appendChild(h('option', { value: 'all', text: 'All six units (' + B.topics.length + ' topics)' }))
     B.units.forEach(function (u) { select.appendChild(h('option', { value: 'u' + u.unit, text: 'Unit ' + u.unit + ' · ' + u.name })) })
     select.appendChild(weakOpt)
+    if (nAsked) select.appendChild(h('option', { value: 'asked', text: 'Topics I asked about (' + nAsked + ')' })) // from the Ask Claude tab
     B.units.forEach(function (u) {
       select.appendChild(h('optgroup', { label: 'One topic from Unit ' + u.unit }, B.topics.filter(function (t) { return t.unit === u.unit }).map(function (t) { return h('option', { value: t.id, text: t.id + ' ' + t.name }) })))
     })
@@ -410,7 +431,7 @@
       if (sheet.getBoundingClientRect().top < 0 && sheet.scrollIntoView) sheet.scrollIntoView({ block: 'start' })
     }
     function setScope(sc) {
-      if (!validScope(sc)) return
+      if (!validScope(sc, S.state)) return
       A().scope = sc; delete A().wk; A().free = false
       refreshList()
       done = null

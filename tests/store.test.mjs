@@ -12,7 +12,9 @@ function fakeLs(init, broken) {
   const m = new Map(Object.entries(init || {}))
   return { m, getItem: k => { if (broken) throw new Error('blocked'); return m.has(k) ? m.get(k) : null }, setItem: (k, v) => { if (broken) throw new Error('blocked'); m.set(k, String(v)) }, removeItem: k => { if (broken) throw new Error('blocked'); m.delete(k) } }
 }
-/** behaviour: {cacheMiss: n (first n reads of a missing doc answer from cache), hang, failWrites, noUser} */
+/** behaviour: {cacheMiss: n (first n reads of a missing doc answer from cache), hang, failWrites, noUser,
+    can: true | false | null (what user.can('data.write') answers; leave it out for a user namespace without can()),
+    refuse: true (every write rejects with code invalid_argument, as the platform does for a viewer below the write level)} */
 function fakeDb(data, b = {}) {
   const log = { sets: [], dels: [], gets: 0 }
   let misses = b.cacheMiss || 0
@@ -20,9 +22,10 @@ function fakeDb(data, b = {}) {
     get: () => { log.gets++; if (b.hang) return new Promise(() => {}); if (b.failGets) return Promise.reject(new Error('offline')); const key = p + '/' + n; const has = key in data
       if (!has && misses > 0) { misses--; return Promise.resolve({ exists: false, data: () => undefined, metadata: { fromCache: true } }) }
       return Promise.resolve({ exists: has, data: () => has ? Object.freeze({ ...data[key] }) : undefined, metadata: { fromCache: false } }) },
-    set: v => { if (b.failWrites) return Promise.reject(new Error('offline')); log.sets.push(n); data[p + '/' + n] = v; return Promise.resolve() },
-    delete: () => { if (b.failWrites) return Promise.reject(new Error('offline')); log.dels.push(n); delete data[p + '/' + n]; return Promise.resolve() } }) }) }
+    set: v => { if (b.refuse) { log.refused = (log.refused || 0) + 1; return Promise.reject({ code: 'invalid_argument', message: 'refused' }) } if (b.failWrites) return Promise.reject(b.failCode ? { code: b.failCode, message: 'x' } : new Error('offline')); log.sets.push(n); data[p + '/' + n] = v; return Promise.resolve() },
+    delete: () => { if (b.refuse) { log.refused = (log.refused || 0) + 1; return Promise.reject({ code: 'invalid_argument', message: 'refused' }) } if (b.failWrites) return Promise.reject(new Error('offline')); log.dels.push(n); delete data[p + '/' + n]; return Promise.resolve() } }) }) }
   const user = { id: () => Promise.resolve(b.noUser ? null : 'u1') }
+  if ('can' in b) user.can = name => Promise.resolve(name === 'data.write' ? b.can : null)
   return { log, claude: { use: name => Promise.resolve(name === 'db' ? (b.noDb ? null : db) : name === 'user' ? user : null) } }
 }
 function load(ls, claude) {
@@ -164,6 +167,67 @@ const mergeText = (n, stored, local) => ({ text: Object.assign({}, stored.text, 
   const Sm = load(fakeLs({}, true)); await Sm.open(['state'])
   Sm.save('frqw-e', { text: { a: 1 } })
   ok((await Sm.load('frqw-e')).value.text.a === 1, 'memory mode: load serves what this visit saved')
+}
+// 9. view-only viewer (can('data.write') is false): this browser from the start, the database is never read or written
+{
+  const ls = fakeLs({ 'apchem-final.state': JSON.stringify({ mine: 1 }) }), data = { 'data/users/u1/state': { json: JSON.stringify({ from: 'db' }), at: 1 } }
+  const f = fakeDb(data, { can: false, refuse: true }), S = load(ls, f.claude)
+  let modes = []
+  S.onChange(m => modes.push(m))
+  const r = await S.open(['state', 'session'], { merge })
+  ok(r.mode === 'local' && S.mode() === 'local' && S.readOnly() && S.canWrite() === false, 'can false: local mode from the start, read-only')
+  ok(r.docs.state.mine === 1 && f.log.gets === 0, 'can false: the browser copy is used and the database is not read')
+  S.save('state', { mine: 2 }); S.save('att-1', { a: 1 }); await tick(5)
+  ok(JSON.parse(ls.m.get('apchem-final.state')).mine === 2 && ls.m.has('apchem-final.att-1') && !f.log.refused && f.log.sets.length === 0, 'can false: saves go to this browser and nothing is written to the database')
+  ok(JSON.parse(data['data/users/u1/state'].json).from === 'db', 'can false: the database copy is untouched')
+  ok(modes.join() === 'local' && S.error() === null, 'can false: listeners hear local mode once, with no error')
+}
+// 10. not told (null) and a refused write: switch to this browser for the rest of the visit, keeping everything saved so far
+{
+  const ls = fakeLs(), data = { 'data/users/u1/state': { json: JSON.stringify({ old: 'db' }), at: 1 } }
+  const f = fakeDb(data, { can: null, refuse: true }), S = load(ls, f.claude), heard = []
+  S.onChange((m, e) => heard.push([m, e]))
+  const r = await S.open(['state', 'session'], { merge })
+  ok(r.mode === 'db' && !S.readOnly() && S.canWrite() === null && r.docs.state.old === 'db', 'can null: database mode while nothing has been refused')
+  S.save('session', { q: 1 }, 50) // delayed, still pending when the refusal arrives
+  S.save('att-2', { kept: true })
+  S.save('state', { old: 'db', more: 1 })
+  await tick(20)
+  ok(S.mode() === 'local' && S.readOnly() && S.canWrite() === false, 'can null + refused write: local mode for the rest of the visit')
+  ok(JSON.parse(ls.m.get('apchem-final.state')).more === 1 && JSON.parse(ls.m.get('apchem-final.att-2')).kept && JSON.parse(ls.m.get('apchem-final.session')).q === 1, 'everything saved this visit (including a pending save) is kept in this browser')
+  ok(heard.some(h => h[0] === 'local' && h[1] === null) && S.error() === null, 'listeners are told about local mode, without an error (the footer updates)')
+  const refusedBefore = f.log.refused
+  S.save('state', { old: 'db', more: 2 }); await tick(60)
+  ok(JSON.parse(ls.m.get('apchem-final.state')).more === 2 && f.log.refused === refusedBefore, 'later saves go to this browser only')
+  ok(JSON.parse(data['data/users/u1/state'].json).old === 'db' && !('more' in JSON.parse(data['data/users/u1/state'].json)), 'the database copy is never overwritten')
+  ok((await S.read('att-2')).kept === true && (await S.load('frqw-x')).sure, 'reads and loads keep working in this browser')
+  // 12. a later visit with write access merges the browser copy into the database, as for a failed write
+  const f2 = fakeDb(data, { can: true }), S2 = load(ls, f2.claude)
+  const r2 = await S2.open(['state', 'session'], { merge: (n, stored, local) => n === 'state' ? Object.assign({}, stored, local) : local })
+  await tick(10)
+  ok(r2.mode === 'db' && !S2.readOnly() && r2.merged.join() === 'state,session' && r2.docs.state.more === 2 && r2.docs.state.old === 'db', 'later visit with write access: the browser copy is merged with the stored one')
+  ok(JSON.parse(data['data/users/u1/state'].json).more === 2 && !ls.m.has('apchem-final.state') && !ls.m.has('apchem-final.session'), 'the merged copy is written to the database and the browser copy removed')
+}
+// 11. can true: database mode exactly as before, and a refused write is kept locally and reported (never a switch)
+{
+  const ls = fakeLs(), data = {}
+  const f = fakeDb(data, { can: true, failWrites: true, failCode: 'invalid_argument' }), S = load(ls, f.claude)
+  let seen = null
+  S.onChange((m, e) => { seen = e })
+  const r = await S.open(['state'], { merge })
+  ok(r.mode === 'db' && S.canWrite() === true && f.log.gets === 1, 'can true: database mode, the database is read')
+  S.save('state', { v: 9 }); await tick(5)
+  ok(S.mode() === 'db' && !S.readOnly() && ls.m.has('apchem-final.state') && seen && seen.code === 'invalid_argument', 'can true: a refused write keeps database mode, keeps a local copy and reports the error')
+  const ok2 = fakeDb({}, { can: true }), S3 = load(fakeLs(), ok2.claude)
+  await S3.open(['state']); S3.save('state', { a: 1 }); await tick(5)
+  ok(ok2.log.sets.join() === 'state', 'can true: saves are written to the database')
+}
+// 11b. can null and a refusal of a body too large to judge: no switch (the size, not access, may be the reason)
+{
+  const ls = fakeLs(), f = fakeDb({}, { can: null, refuse: true }), S = load(ls, f.claude)
+  await S.open(['state'])
+  S.save('state', { big: 'x'.repeat(250000) }); await tick(5)
+  ok(S.mode() === 'db' && !S.readOnly() && ls.m.has('apchem-final.state') && S.error() && S.error().code === 'invalid_argument', 'a refused oversized body is kept locally and reported, without switching modes')
 }
 // 8. a database that never answers falls back after the timeout (slow test)
 if (process.argv.includes('--slow')) {

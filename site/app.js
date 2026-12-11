@@ -34,6 +34,8 @@
       if (l.length) st.frqLog[id] = l.slice(-Engine.FRQ_LOG_CAP); else delete st.frqLog[id]
     })
     Object.keys(st.frqDraft).forEach(function (id) { if (typeof st.frqDraft[id] !== 'number') delete st.frqDraft[id] })
+    // added with the Ask Claude tab: { topicId: { n, last } } for questions asked about each topic
+    st.asked = Engine.normalizeAsked(st.asked)
     return st
   }
   App.normalizeState = normalizeState
@@ -66,6 +68,8 @@
       a.frqLog[id] = l.sort(function (x, y) { return x.at - y.at }).slice(-Engine.FRQ_LOG_CAP)
     })
     Object.keys(b.frqDraft).forEach(function (id) { a.frqDraft[id] = Math.max(a.frqDraft[id] || 0, b.frqDraft[id]) })
+    // Ask Claude topics: per topic the larger count and the later time
+    a.asked = Engine.mergeAsked(a.asked, b.asked)
     return a
   }
   App.mergeDoc = mergeDoc
@@ -91,7 +95,7 @@
   // ---------- events the tabs can listen to ----------
   var handlers = {}
   /** App.on(event, fn). Events: 'reset' (after Reset progress; drop anything cached), 'finish' (a test was scored; fn(session)),
-      'record' (App.recordOne or App.recordFrq saved a practice answer; fn(info)). */
+      'record' (App.recordOne or App.recordFrq saved a practice answer; fn(info)), 'asked' (App.recordAsked counted topics; fn(topicIds)). */
   App.on = function (ev, fn) { (handlers[ev] = handlers[ev] || []).push(fn) }
   App.emit = function (ev, data) { (handlers[ev] || []).forEach(function (fn) { try { fn(data) } catch (e) { if (g.console) console.error(e) } }) }
 
@@ -114,6 +118,14 @@
     var r = Engine.recordFrq(S.state, id, marks)
     if (r) { App.saveState(); App.emit('record', { frq: id, entry: r.entry }) }
     return r
+  }
+
+  /** Counts a question the student asked in the Ask Claude tab toward the topics it was about (state.asked, used to target practice)
+      and saves. topicIds: one id or a list (unknown ids are skipped). Returns the ids that were counted. */
+  App.recordAsked = function (topicIds) {
+    var done = Engine.noteAsked(S.state, topicIds)
+    if (done.length) { App.saveState(); App.emit('asked', done) }
+    return done
   }
 
   // ---------- free-response work: one document per question, "frqw-<id>", read when the question opens ----------
@@ -204,11 +216,18 @@
 
   // ---------- routing ----------
   /** Turns a hash (without '#') into { name, arg }. Sub-routes: unit-<n> → topics {unit}; frq-<id> → frq {id};
-      adaptive-<topic> → adaptive {topic}; adaptive-u<n> → adaptive {unit}; guide-u<n> → guide {unit}; guide-<topic> → guide {topic}.
+      adaptive-<topic> → adaptive {topic}; adaptive-u<n> → adaptive {unit}; guide-u<n> → guide {unit}; guide-<topic> → guide {topic};
+      ask-<item> → ask {id} or {uid, id}; teacher-<item> → teacher {id} or {uid, id} (see App.Cloud.parseItem for the item forms).
       An id the bank does not have gives arg.unknown = the text after the dash (the view shows its main page and may say so). */
   function parseHash(hash) {
     var name = hash || 'home', arg = {}, m = /^unit-([1-6])$/.exec(name), B = S.B || { frq: {}, topic: {} }
     if (m) return { name: 'topics', arg: { unit: +m[1] } }
+    m = /^(ask|teacher)-(.+)$/.exec(name)
+    if (m) {
+      var it = App.Cloud ? App.Cloud.parseItem(m[2]) : null
+      if (it) { arg.id = it.id; if (it.uid) arg.uid = it.uid } else arg.unknown = m[2]
+      return { name: m[1], arg: arg }
+    }
     m = /^(frq|adaptive|guide)-(.+)$/.exec(name)
     if (m) {
       var v = m[1], rest = m[2], u = /^u([1-6])$/.exec(rest)
@@ -460,12 +479,18 @@
       App.go('results')
     })
   }
+  /** The footer's sentence about where progress is saved (it follows Store.mode() and Store.readOnly()). */
+  function saveText() {
+    var mode = Store.mode(), ro = Store.readOnly && Store.readOnly()
+    if (mode === 'db') return 'Your progress is saved to your account for this page.'
+    if (mode === 'local') return ro ? 'Your progress is saved in this browser only, because your access to this page is view-only.' : 'Your progress is saved in this browser only.'
+    return 'Progress cannot be saved in this view, so it lasts until you close the page.'
+  }
+  App.saveText = saveText
   App.footer = function () {
-    var mode = Store.mode()
-    var saved = mode === 'db' ? 'Your progress is saved to your account for this page.' : mode === 'local' ? 'Your progress is saved in this browser only.' : 'Progress cannot be saved in this view, so it lasts until you close the page.'
     return h('footer', { class: 'site-foot' },
       h('p', { class: 'fine', text: 'These are original practice questions written in the style of the AP Chemistry exam. This page is not affiliated with or endorsed by College Board, and AP score estimates are rough guides, not predictions.' }),
-      h('p', { class: 'fine', text: saved }))
+      h('p', { class: 'fine save-note', text: saveText() }))
   }
 
   // ---------- build your own ----------
@@ -701,6 +726,7 @@
       var ses = r[1].docs.session
       if (ses && ses.stage !== 'done' && usable(ses)) S.session = ses
       else if (ses) { Store.save('session', null); if (ses.stage !== 'done') setTimeout(function () { UI.toast('Your unfinished test used an older question set and could not be restored.') }, 400) }
+      S.ro = !!(Store.readOnly && Store.readOnly()) // known before the first screen: the footer says it, no toast needed
       S.ready = true
       route()
     }).catch(errorView)
@@ -710,7 +736,12 @@
     g.addEventListener('hashchange', route)
     g.addEventListener('pagehide', function () { if (S.session) App.saveSession(0); Store.flushAll() })
     document.addEventListener('visibilitychange', function () { if (document.hidden) { if (S.session) App.saveSession(0); Store.flushAll() } })
-    Store.onChange(function (mode, err) { if (err && mode !== 'loading' && S.ready && !S.warned) { S.warned = true; UI.toast('Saving ran into a problem. Your work is kept on this device for now.') } })
+    Store.onChange(function (mode, err) {
+      if (err && mode !== 'loading' && S.ready && !S.warned) { S.warned = true; UI.toast('Saving ran into a problem. Your work is kept on this device for now.') }
+      // the footer follows the save mode (a view-only visit can switch to this browser part-way through)
+      Array.prototype.forEach.call(document.querySelectorAll('.site-foot .save-note'), function (p) { p.textContent = saveText() })
+      if (Store.readOnly && Store.readOnly() && S.ready && !S.ro) { S.ro = true; UI.toast('Your access to this page is view-only, so your progress is saved in this browser.') }
+    })
     if (g.claude && typeof g.claude.use === 'function') {
       Promise.resolve(g.claude.use('sample')).then(function (fn) { if (fn) { S.sample = fn; document.documentElement.classList.add('has-ai') } }).catch(function () {})
     }
