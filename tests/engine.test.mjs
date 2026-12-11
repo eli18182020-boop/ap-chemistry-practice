@@ -44,6 +44,19 @@ const skill = t => weakTopics.includes(t) ? 0.25 : 0.85
 const r = Engine.rng(42)
 const state = Engine.emptyState()
 
+// 0. free-response style follows the exam: AP-format finals and "AP exam style only" leave out class style; "Like my class tests" prefers it
+{
+  const half = Engine.buildExam({ kind: 'half', title: 'Half', units: [1, 2, 3, 4, 5, 6], nMcq: 30, long: 1, short: 2 }, Engine.emptyState(), 5)
+  ok(half.frqs.length === 3 && half.frqs.every(id => B.frq[id].style !== 'class'), 'half-length exam: AP-style free response only')
+  const apOnly = Engine.buildExam({ kind: 'custom', title: 'C', units: [1, 2, 3, 4, 5, 6], nMcq: 10, long: 2, short: 2, style: 'ap' }, Engine.emptyState(), 6)
+  ok(apOnly.frqs.length === 4 && apOnly.frqs.every(id => B.frq[id].style !== 'class'), 'custom "AP exam style only": no class-style free response')
+  const classes = data.frq.filter(f => f.style === 'class')
+  if (classes.filter(f => f.kind === 'short').length >= 2 && classes.filter(f => f.kind === 'long').length >= 2) {
+    const cl = Engine.buildExam({ kind: 'custom', title: 'C', units: [1, 2, 3, 4, 5, 6], nMcq: 10, long: 2, short: 2, style: 'class' }, Engine.emptyState(), 7)
+    ok(cl.frqs.length === 4 && cl.frqs.every(id => B.frq[id].style === 'class'), 'custom "Like my class tests": class-style free response')
+  }
+}
+
 // 1. full exams, repeated
 const full = { kind: 'full', title: 'Full practice final', units: [1, 2, 3, 4, 5, 6], nMcq: 60, long: 3, short: 3 }
 let prev = null
@@ -56,7 +69,7 @@ for (let k = 1; k <= 5; k++) {
   const conv = ex.items.filter(it => it.topic === '6.4' && (it.gen ? Gen.get(it.gen).conv : B.q[it.id].conv))
   ok(conv.length >= 2, `full#${k}: only ${conv.length} specific-heat unit-conversion questions`)
   ok(conv.some(it => it.gen), `full#${k}: no generated specific-heat conversion question`)
-  if (complete) { ok(ex.frqs.length === 6, `full#${k}: ${ex.frqs.length} FRQs`); ok(new Set(ex.frqs.map(id => B.frq[id].unit)).size === 6, `full#${k}: FRQs do not cover six units`); ok(ex.frqs.filter(id => B.frq[id].kind === 'long').length === 3, `full#${k}: long FRQ count`) }
+  if (complete) { ok(ex.frqs.length === 6, `full#${k}: ${ex.frqs.length} FRQs`); ok(new Set(ex.frqs.map(id => B.frq[id].unit)).size === 6, `full#${k}: FRQs do not cover six units`); ok(ex.frqs.filter(id => B.frq[id].kind === 'long').length === 3, `full#${k}: long FRQ count`); ok(ex.frqs.every(id => B.frq[id].style !== 'class'), `full#${k}: a full AP-format final uses AP-style free response only`) }
   const overlap = prev ? ids.filter(id => prev.has(id)).length : 0
   const gen = ex.items.filter(i => i.gen).length, sets = new Set(ex.items.filter(i => i.set).map(i => i.set)).size
   const perUnit = [1, 2, 3, 4, 5, 6].map(u => ex.items.filter(i => i.unit === u).length).join('/')
@@ -70,7 +83,16 @@ for (let k = 1; k <= 5; k++) {
   if (k === 1) {
     const rec = Engine.recommend(state, res)
     console.log(`  after exam 1: ${(res.pct * 100).toFixed(0)}% (AP ~${res.ap}); weak topics: ${rec.analysis.weak.slice(0, 8).map(w => w.id).join(' ')}`)
-    ok(rec.analysis.weak.slice(0, 10).filter(w => weakTopics.includes(w.id)).length >= 4, 'analysis does not surface the simulated weak topics')
+    // One simulated exam is a single random draw, so judge the analysis over 20 independent students instead of this one.
+    let found = 0
+    for (let sd = 0; sd < 20; sd++) {
+      const r2 = Engine.rng(500 + sd), st2 = Engine.emptyState(), ex1 = Engine.buildExam(full, st2, 2000 + sd)
+      const s1 = answer(ex1, skill, r2), res1 = Engine.score(s1)
+      Engine.record(st2, s1, res1, Date.now() + 86400000)
+      if (Engine.recommend(st2, res1).analysis.weak.slice(0, 10).filter(w => weakTopics.includes(w.id)).length >= 4) found++
+    }
+    console.log(`  analysis finds at least 4 of the 7 simulated weak topics in its top 10 for ${found} of 20 simulated students`)
+    ok(found >= 16, `analysis surfaces the simulated weak topics for only ${found} of 20 simulated students`)
     for (const qz of rec.quizzes) {
       const ex2 = Engine.buildExam(qz.config, state, 77)
       checkExam(ex2, {}, 'followup ' + qz.key)

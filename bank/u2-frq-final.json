@@ -110,7 +110,7 @@
             { "pts": 1, "criterion": "For the correct geometry and angle with a valid justification: linear, 180°, because the central N atom has two electron domains (one to each terminal atom; a double or triple bond counts as one domain) and no lone pairs, and two domains are as far apart as possible on opposite sides of the atom. Accept the justification from either Diagram 1 or the structure in part (c). Bent, or a reasoning that counts each bond of a multiple bond as a separate domain, does not earn the point." }
           ],
           "model": "<p>Linear, with an N–N–O bond angle of 180°.</p><p>In both resonance structures the central N atom has two electron domains (the bond to the terminal N and the bond to O; each multiple bond counts as one domain) and no lone pairs. Two domains repel each other least when they are on opposite sides of the central atom, 180° apart.</p>",
-          "errors": "<p>Counting every line of a double or triple bond as a separate domain gives four or five domains and a wrong shape. Answering “bent” by analogy with H<sub>2</sub>O ignores that the central N has no lone pairs. Basing the shape on Diagram 2 does not change the answer here, but the justification should use the better structure.</p>"
+          "errors": "<p>Counting every line of a double or triple bond as a separate domain gives four domains and a tetrahedral shape. Answering “bent” by analogy with H<sub>2</sub>O ignores that the central N has no lone pairs. Answering 120° or trigonal planar by counting the lone pairs of the terminal atoms is wrong: only the domains around the central atom decide the shape.</p>"
         },
         {
           "label": "(f)",
@@ -155,13 +155,13 @@
         },
         {
           "label": "(h)(ii)",
-          "prompt": "<p>The minimum of curve X is at −941 kJ/mol. Calculate the energy, in joules, needed to break the bond in one molecule of N<sub>2</sub>. Show all work.</p>",
+          "prompt": "<p>The bond energy of the N≡N bond in N<sub>2</sub> is 941 kJ/mol. Calculate the energy, in joules, needed to break the N≡N bond in one molecule of N<sub>2</sub>. Show all work.</p>",
           "points": 1,
           "topic": "2.2",
           "rubric": [
             { "pts": 1, "criterion": "For the correct calculated value in joules: 941 kJ/mol × (1000 J/1 kJ) × (1 mol/6.022 × 10<sup>23</sup> molecules) = 1.56 × 10<sup>−18</sup> J per molecule. Accept 1.56 × 10<sup>−18</sup> to 1.57 × 10<sup>−18</sup> J. A value not converted from kJ (1.56 × 10<sup>−21</sup>), a value multiplied by Avogadro’s number, or a negative value does not earn the point." }
           ],
-          "model": "<p>Breaking the bond means raising the energy from the bottom of the well (−941 kJ/mol) to zero (separated atoms), so 941 kJ is needed per mole of N<sub>2</sub> molecules.</p><p>941 kJ/mol × (1000 J/1 kJ) × (1 mol/6.022 × 10<sup>23</sup> molecules) = 1.56 × 10<sup>−18</sup> J per molecule</p>",
+          "model": "<p>Breaking the bond means raising the energy from the bottom of the N≡N potential-energy well (−941 kJ/mol) to zero (separated atoms), so 941 kJ is needed per mole of N<sub>2</sub> molecules.</p><p>941 kJ/mol × (1000 J/1 kJ) × (1 mol/6.022 × 10<sup>23</sup> molecules) = 1.56 × 10<sup>−18</sup> J per molecule</p>",
           "errors": "<p>Dividing 941 by 6.022 × 10<sup>23</sup> without converting kJ to J gives 1.56 × 10<sup>−21</sup>, which is the energy in kJ, not J. Multiplying by Avogadro’s number instead of dividing gives 5.67 × 10<sup>29</sup> J, a huge energy for one molecule. Reporting −1.56 × 10<sup>−18</sup> J confuses the potential energy at the minimum with the energy that must be added to break the bond, which is positive.</p>",
           "numeric": { "value": 1.5626e-18, "tol": 0.02, "unit": "J" }
         },
@@ -175,6 +175,136 @@
           ],
           "model": "<p>At the bond length, the attraction of each nucleus for the shared electrons and the repulsions in the molecule are balanced, which gives the lowest potential energy. When the nuclei are pushed closer than this, the repulsion between the two positively charged nuclei (and between the inner electrons of the two atoms) grows very quickly as the distance shrinks and outweighs the attractions, so the potential energy rises steeply.</p>",
           "errors": "<p>Saying that the atoms “are too close to bond” or that the bond breaks does not name a cause; the rise comes from nucleus–nucleus and electron–electron repulsion. Describing only the attraction between the nuclei and the electrons cannot explain why the energy goes up. Confusing the left side of the curve with the right side, where the energy approaches zero because the atoms are far apart and no longer interact, is also common.</p>"
+        }
+      ]
+    },
+    {
+      "id": "u2-frq5",
+      "kind": "short",
+      "points": 4,
+      "title": "Accounting for observations: lithium halides, nickel and nickel(II) oxide",
+      "topics": ["2.3", "2.4", "2.2"],
+      "intro": "<p>Use appropriate chemical principles to account for each of the following observations. In each part, your answer must include specific information about both substances.</p>",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "<p>Lithium fluoride, LiF, melts at 845°C, but lithium iodide, LiI, melts at only 469°C. The radii of the ions are given in the table below.</p>",
+          "figures": [
+            {
+              "type": "table",
+              "alt": "Ionic radii: lithium ion 76 picometers, fluoride ion 133 picometers, iodide ion 220 picometers.",
+              "headers": ["Ion", "Radius (pm)"],
+              "rows": [["Li<sup>+</sup>", "76"], ["F<sup>−</sup>", "133"], ["I<sup>−</sup>", "220"]]
+            }
+          ],
+          "points": 2,
+          "topic": "2.3",
+          "rubric": [
+            { "pts": 1, "criterion": "For specific structural information about both solids: both are ionic solids in which Li<sup>+</sup> ions are attracted to halide ions with the same charges (+1 and −1), but the I<sup>−</sup> ion (220 pm) is much larger than the F<sup>−</sup> ion (133 pm), so the distance between the centers of neighboring Li<sup>+</sup> and anion is greater in LiI (about 296 pm) than in LiF (about 209 pm)." },
+            { "pts": 1, "criterion": "For a valid Coulombic explanation linked to the melting points: by Coulomb’s law the attraction between oppositely charged ions is proportional to q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>; the charges are equal, so the larger distance in LiI gives a weaker attraction between Li<sup>+</sup> and I<sup>−</sup> than between Li<sup>+</sup> and F<sup>−</sup>, and less energy is needed to separate the ions of LiI when it melts. Explanations in terms of intermolecular forces, London dispersion forces, molecules or the breaking of covalent bonds do not earn the point." }
+          ],
+          "model": "<p>Both LiF and LiI are ionic solids: a three-dimensional array of Li<sup>+</sup> cations and halide anions, held together by the attraction between opposite charges. The charges are the same in both (Li<sup>+</sup> with F<sup>−</sup>, Li<sup>+</sup> with I<sup>−</sup>), but the iodide ion (220 pm) is much larger than the fluoride ion (133 pm). The centers of neighboring ions are therefore about 76 + 220 = 296 pm apart in LiI but only about 76 + 133 = 209 pm apart in LiF.</p><p>By Coulomb’s law, F ∝ q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>. With equal charges, the larger distance between the ions in LiI means a weaker attraction (about half as strong). Melting requires the ions to move away from their fixed positions against these attractions, so less energy, and a lower temperature, is needed to melt LiI.</p>",
+          "errors": "<p>Arguing that LiI should melt higher because it has a larger molar mass or more electrons applies an idea about London dispersion forces between molecules to an ionic solid, and it predicts the wrong order. Writing about “LiF molecules” or “stronger intermolecular forces” misidentifies the particles. Saying only that LiF has stronger ionic bonds restates the observation; the answer must give the reason, the smaller distance between the ions in LiF, using the radii of both anions.</p>"
+        },
+        {
+          "label": "(b)",
+          "prompt": "<p>Nickel metal, Ni, can be hammered into thin sheets, but nickel(II) oxide, NiO, a green ionic solid, shatters when it is struck with a hammer.</p>",
+          "points": 2,
+          "topic": "2.4",
+          "rubric": [
+            { "pts": 1, "criterion": "For a valid explanation for nickel: solid Ni consists of positive nickel ions (metal cores) surrounded by a “sea” of delocalized valence electrons; when the metal is hammered, layers of cations slide past one another, and the mobile electrons keep surrounding and attracting the cations in their new positions, so the metallic bonding is maintained and the metal changes shape without breaking." },
+            { "pts": 1, "criterion": "For a valid explanation for nickel(II) oxide: in NiO, Ni<sup>2+</sup> and O<sup>2−</sup> ions alternate in a rigid three-dimensional lattice; a blow that shifts one layer of ions relative to the next brings ions of the same charge next to each other (Ni<sup>2+</sup> beside Ni<sup>2+</sup>, O<sup>2−</sup> beside O<sup>2−</sup>), and the repulsion between like charges splits the crystal apart. Saying only that ionic bonds are strong or that the ions cannot move does not earn the point." }
+          ],
+          "model": "<p>Nickel: the solid is an array of positively charged nickel cores in a sea of delocalized valence electrons that belong to the whole crystal. When a hammer pushes one layer of nickel cores past the next, the delocalized electrons move with them and still surround every core, so the attractions that hold the metal together are not lost. The metal bends and flattens into a sheet instead of breaking.</p><p>Nickel(II) oxide: the solid is a lattice in which every Ni<sup>2+</sup> ion is surrounded by O<sup>2−</sup> ions and every O<sup>2−</sup> by Ni<sup>2+</sup> ions. If a blow shifts one layer of ions by one position, Ni<sup>2+</sup> ions end up next to Ni<sup>2+</sup> ions and O<sup>2−</sup> next to O<sup>2−</sup>. The strong repulsion between these like charges pushes the layers apart, so the crystal shatters.</p>",
+          "errors": "<p>Claiming that metallic bonding is weaker than ionic bonding and therefore “gives way” misses the point: what matters is whether the attractions survive when layers shift, not how strong they are. Saying that NiO has free electrons, or describing it as made of NiO molecules, misidentifies the particles in an ionic solid. Stating that the ions “cannot move” without explaining the repulsion between like charges, or describing only one of the two solids, does not account for the observation.</p>"
+        }
+      ]
+    },
+    {
+      "id": "u2-frq6",
+      "kind": "short",
+      "points": 4,
+      "title": "Two halogen compounds: tin(IV) chloride and xenon tetrafluoride",
+      "topics": ["2.1", "2.5", "2.7"],
+      "intro": "<p>Answer the following questions about two compounds that contain halogen atoms. Part (a) and part (b) are not related.</p>",
+      "parts": [
+        {
+          "label": "(a)(i)",
+          "prompt": "<p>Tin(IV) chloride, SnCl<sub>4</sub>, is a compound of a metal and a nonmetal. Some of its properties and the electronegativities of tin and chlorine are given in the table below.</p><p>Use the electronegativities to identify the atom in a Sn–Cl bond that has a partial negative charge, and explain why the Sn–Cl bond is polar.</p>",
+          "figures": [
+            {
+              "type": "table",
+              "alt": "Properties of tin(IV) chloride: a colorless liquid at 25 degrees Celsius, melting point −33 degrees Celsius, boiling point 114 degrees Celsius, the pure liquid does not conduct electricity. Electronegativity of tin 1.96 and of chlorine 3.16.",
+              "headers": ["Property", "Value"],
+              "rows": [
+                ["Appearance at 25°C", "colorless liquid"],
+                ["Melting point", "−33°C"],
+                ["Boiling point", "114°C"],
+                ["Electrical conductivity of the pure liquid", "does not conduct"],
+                ["Electronegativity of Sn", "1.96"],
+                ["Electronegativity of Cl", "3.16"]
+              ]
+            }
+          ],
+          "points": 1,
+          "topic": "2.1",
+          "rubric": [
+            { "pts": 1, "criterion": "For Cl with a valid explanation: chlorine (3.16) is more electronegative than tin (1.96), so the shared electrons of the Sn–Cl bond are attracted more strongly to the Cl atom and spend more time near it; the electrons are shared unequally, which gives Cl a partial negative charge (δ−) and Sn a partial positive charge (δ+), so the bond is polar. Accept the electronegativity difference (1.20) cited as evidence of a polar covalent bond. Naming Sn as the negative end, or saying that Cl takes the electron completely (an ionic bond), does not earn the point." }
+          ],
+          "model": "<p>Cl carries the partial negative charge.</p><p>Electronegativity measures how strongly an atom in a bond attracts the shared electrons. Chlorine (3.16) is much more electronegative than tin (1.96), so the bonding pair is pulled toward the Cl atom. The electrons are shared unequally: Cl has a partial negative charge (δ−) and Sn a partial positive charge (δ+), and the Sn–Cl bond is polar covalent (difference 1.20).</p>",
+          "errors": "<p>Putting δ− on tin because it is the larger atom, or because it “has more electrons,” confuses size with electronegativity. Saying that chlorine removes the electron from tin completely describes an ionic bond, which the properties in part (a)(ii) do not support. Identifying Cl without saying anything about the unequal sharing of the bonding electrons does not explain why the bond is polar.</p>"
+        },
+        {
+          "label": "(a)(ii)",
+          "prompt": "<p>A student predicts that SnCl<sub>4</sub> is an ionic compound because tin is a metal and chlorine is a nonmetal. Use two of the properties in the table to explain whether SnCl<sub>4</sub> is better described as a substance made of ions or as a substance made of molecules.</p>",
+          "points": 1,
+          "topic": "2.1",
+          "rubric": [
+            { "pts": 1, "criterion": "For “molecules” with two properties, each linked to the particles: (1) the low melting and boiling points (a liquid at 25°C that boils at 114°C) show that only weak attractions hold the particles together, while the strong attractions between ions give ionic compounds high melting points; (2) the pure liquid does not conduct electricity, so it contains no ions that are free to move, while a molten ionic compound conducts. Accept any two of these properties (state at 25°C, melting point, boiling point, conductivity) with valid links. An answer based only on the electronegativity difference, or that uses only one property, does not earn the point." }
+          ],
+          "model": "<p>SnCl<sub>4</sub> is better described as a substance made of molecules (molecules of SnCl<sub>4</sub> with polar covalent Sn–Cl bonds), so the student’s prediction is not supported.</p><p>1. It is a liquid at 25°C and boils at only 114°C. Ionic compounds are solids with high melting points because every ion is held by strong attractions to many oppositely charged neighbors. The low melting and boiling points show that the particles of SnCl<sub>4</sub> are held together only by weak forces between molecules.</p><p>2. The pure liquid does not conduct electricity. A molten ionic compound conducts because its ions are free to move; liquid SnCl<sub>4</sub> has no mobile ions, only neutral molecules.</p><p>A metal–nonmetal combination is often ionic, but macroscopic properties are the best evidence of the type of bonding.</p>",
+          "errors": "<p>Agreeing with the student because “metal plus nonmetal is always ionic” treats a rule of thumb as a law; the properties are the evidence. Saying that boiling breaks the Sn–Cl bonds confuses the covalent bonds inside a molecule with the weak attractions between molecules. Explaining the lack of conductivity by saying that the bonds are too strong, or using only one property when two are asked for, does not earn the point.</p>"
+        },
+        {
+          "label": "(b)(i)",
+          "prompt": "<p>Xenon tetrafluoride, XeF<sub>4</sub>, is a white solid made by heating xenon gas with fluorine gas. In the XeF<sub>4</sub> molecule, each fluorine atom is bonded to the xenon atom. Draw the complete Lewis diagram of XeF<sub>4</sub>. Show all bonding and nonbonding valence electrons.</p>",
+          "points": 1,
+          "topic": "2.5",
+          "rubric": [
+            { "pts": 1, "criterion": "For a correct Lewis diagram with 36 valence electrons: four Xe–F single bonds, two lone pairs on the Xe atom and three lone pairs on each F atom. A diagram without the lone pairs on Xe (28 electrons shown), or with double bonds between Xe and F, does not earn the point." }
+          ],
+          "model": "<p>Valence electrons: Xe 8 + 4 F × 7 = 36.</p><p>Four Xe–F single bonds use 8 electrons; three lone pairs on each F use 4 × 6 = 24 electrons; the remaining 36 − 8 − 24 = 4 electrons go on Xe as two lone pairs. Xenon, in period 5, can hold more than eight electrons (here 12).</p>",
+          "modelFigures": [
+            {
+              "type": "lewis",
+              "alt": "Lewis diagram of XeF4: a central Xe atom with two lone pairs, single bonded to four F atoms placed at the four corners around it; each F atom has three lone pairs.",
+              "structures": [
+                {
+                  "label": "XeF<sub>4</sub>",
+                  "atoms": [
+                    { "el": "Xe", "x": 0, "y": 0, "lp": 2 },
+                    { "el": "F", "x": -0.85, "y": 0.7, "lp": 3 },
+                    { "el": "F", "x": 0.85, "y": 0.7, "lp": 3 },
+                    { "el": "F", "x": -0.85, "y": -0.7, "lp": 3 },
+                    { "el": "F", "x": 0.85, "y": -0.7, "lp": 3 }
+                  ],
+                  "bonds": [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]]
+                }
+              ]
+            }
+          ],
+          "errors": "<p>Stopping when every F has an octet leaves 4 electrons unplaced: the diagram must show all 36 valence electrons, so Xe gets two lone pairs. Refusing to put more than eight electrons on Xe leads to impossible structures; atoms of period 3 and beyond can have expanded octets. Drawing Xe=F double bonds either gives fluorine more than an octet or, if a lone pair is removed from F, a positive formal charge on fluorine, the most electronegative element.</p>"
+        },
+        {
+          "label": "(b)(ii)",
+          "prompt": "<p>Identify the molecular geometry of XeF<sub>4</sub>, and state whether the molecule is polar or nonpolar. Justify your answer.</p>",
+          "points": 1,
+          "topic": "2.7",
+          "rubric": [
+            { "pts": 1, "criterion": "For square planar and nonpolar, with a valid justification: the Xe atom has six electron domains (four bonding pairs and two lone pairs) arranged octahedrally; the two lone pairs sit opposite each other, 180° apart, leaving the four F atoms at the corners of a square around Xe (F–Xe–F angles of 90°); each Xe–F bond is polar, but the four equal bond dipoles point in opposite pairs and cancel, so the molecule is nonpolar. Tetrahedral, seesaw or octahedral as the molecular geometry, or “polar because the bonds are polar,” does not earn the point." }
+          ],
+          "model": "<p>Square planar; nonpolar.</p><p>Xe has six electron domains: four Xe–F bonds and two lone pairs. Six domains point to the corners of an octahedron. The two lone pairs repel each other most, so they take positions opposite each other (180° apart), above and below the plane, and the four F atoms lie in one plane at the corners of a square, with F–Xe–F angles of 90°.</p><p>Each Xe–F bond is polar, because F is more electronegative than Xe. The four bond dipoles are equal in size and point in pairs in opposite directions, so they cancel, and XeF<sub>4</sub> has no net dipole: it is nonpolar.</p>",
+          "errors": "<p>Answering tetrahedral counts only the four bonded atoms and ignores the two lone pairs on Xe. Answering seesaw puts the lone pairs next to each other (90° apart) instead of opposite each other. Naming the electron-domain geometry, octahedral, instead of the molecular geometry is a frequent slip. Calling the molecule polar because its bonds are polar ignores the symmetry that makes the bond dipoles cancel.</p>"
         }
       ]
     }

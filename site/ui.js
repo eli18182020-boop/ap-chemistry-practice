@@ -129,6 +129,8 @@
     return dialog({ title: title, body: h('p', { class: 'dlg-msg', text: message }), actions: [{ label: 'Cancel', value: false }, { label: yes || 'OK', kind: danger ? 'danger' : 'primary', value: true }] }).then(function (v) { return v === true })
   }
   function layerOpen() { return openLayers.length > 0 }
+  /** Closes every open dialog and panel, newest first (used when the route changes, e.g. the Back button). */
+  function closeAll() { openLayers.slice().reverse().forEach(function (c) { c(undefined) }) }
 
   // ---- reference: periodic table and equation sheet ----
   function periodicTable() {
@@ -230,6 +232,6 @@
     return dialog({ title: 'Calculator', side: true, body: h('div', { class: 'calc' }, tape, input, pad, h('p', { class: 'fine', text: 'Type or tap. EE enters a power of ten (6.022e23). Functions: sqrt, ln, log, exp. “Ans” is the last result.' })) })
   }
 
-  g.UI = { h: h, add: add, clear: clear, icon: icon, btn: btn, fmtTime: fmtTime, fmtMins: fmtMins, pct: pct, fmtDate: fmtDate, toast: toast, dialog: dialog, confirm: confirmDlg, layerOpen: layerOpen,
+  g.UI = { h: h, add: add, clear: clear, icon: icon, btn: btn, fmtTime: fmtTime, fmtMins: fmtMins, pct: pct, fmtDate: fmtDate, toast: toast, dialog: dialog, confirm: confirmDlg, layerOpen: layerOpen, closeAll: closeAll,
     openReference: openReference, referenceBody: referenceBody, openCalculator: openCalculator, calcEval: calcEval }
 })(typeof window !== 'undefined' ? window : globalThis)

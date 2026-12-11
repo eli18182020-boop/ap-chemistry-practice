@@ -26,20 +26,23 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
   await p.goto(URL + '#frq'); await ready(p)
   await p.waitForSelector('.frq-card')
 
+  let N = { all: 0, u1: 0, cls: 0 } // counts come from the built bank, so adding questions does not break the checks
   await step('frq list and filters', async () => {
-    ok(await cards(p).count() === 20, 'frq: the list shows all 20 free-response questions')
-    ok(/^Scored 0 of 20 questions/.test(await p.locator('.frqs-total').innerText()), 'frq: the totals line starts at “Scored 0 of 20 questions”')
+    N = await p.evaluate(() => { const all = Object.values(App.S.B.frq); return { all: all.length, u1: all.filter(f => f.unit === 1).length, cls: all.filter(f => f.style === 'class').length } })
+    ok(N.all >= 20 && N.cls >= 2 && N.u1 >= 3, 'frq: the bank has at least the 20 AP-style and 2 class-style questions (' + N.all + ', ' + N.cls + ' class style)')
+    ok(await cards(p).count() === N.all, 'frq: the list shows all ' + N.all + ' free-response questions')
+    ok(new RegExp('^Scored 0 of ' + N.all + ' questions').test(await p.locator('.frqs-total').innerText()), 'frq: the totals line starts at “Scored 0 of ' + N.all + ' questions”')
     const first = cards(p).first()
     ok(/Long · 10 points/.test(await first.innerText()) && /About 23 min/.test(await first.innerText()) && /Not tried/.test(await first.innerText()), 'frq: a card shows its type, points, suggested time and “Not tried”')
     ok(/105 minutes/.test(await p.locator('.frqs-time').innerText()), 'frq: the suggested times say they follow the AP exam’s 105 minutes')
     await radio(p, 'Unit', '1').click()
-    ok(await cards(p).count() === 3 && (await p.locator('.frqs-count').innerText()) === 'Showing 3 of 20', 'frq: the Unit 1 filter leaves the 3 Unit 1 questions')
+    ok(await cards(p).count() === N.u1 && (await p.locator('.frqs-count').innerText()) === 'Showing ' + N.u1 + ' of ' + N.all, 'frq: the Unit 1 filter leaves the ' + N.u1 + ' Unit 1 questions')
     await radio(p, 'Type', 'Short').click()
     ok(await cards(p).count() === 2 && await radio(p, 'Type', 'Short').getAttribute('aria-checked') === 'true', 'frq: Unit 1 + Short leaves 2 questions and marks the choice')
     await p.reload(); await ready(p); await p.waitForSelector('.frq-card')
     ok(await cards(p).count() === 2, 'frq: the filter is remembered after a reload')
     await radio(p, 'Unit', 'All').click(); await radio(p, 'Type', 'Class style').click()
-    ok(await cards(p).count() === 2 && await p.locator('.frq-card .chip', { hasText: 'Class style' }).count() === 2, 'frq: Class style shows the two class-style questions')
+    ok(await cards(p).count() === N.cls && await p.locator('.frq-card .chip', { hasText: 'Class style' }).count() === N.cls, 'frq: Class style shows the ' + N.cls + ' class-style questions')
     await radio(p, 'Unit', '1').click(); await radio(p, 'Type', 'Short').click()
     await p.screenshot({ path: SHOTS + 'tab-frq-filtered.png', fullPage: true })
   })
@@ -143,7 +146,7 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     await p.waitForSelector('.frq-score')
     await go(p, 'frq')
     ok(/Scored 2 of 4/.test(await p.locator('.frq-card', { hasText: TITLE }).innerText()), 'frq: the list card shows the saved score')
-    ok((await p.locator('.frqs-total').innerText()) === 'Scored 1 of 20 questions · 2 of 4 points on your latest attempts', 'frq: the totals line counts the saved score')
+    ok((await p.locator('.frqs-total').innerText()) === 'Scored 1 of ' + N.all + ' questions · 2 of 4 points on your latest attempts', 'frq: the totals line counts the saved score')
   })
 
   await step('frq try another, previous, clear, unknown id', async () => {

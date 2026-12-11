@@ -242,6 +242,7 @@
   App.parseHash = parseHash
   function route() {
     if (!S.ready) return
+    if (UI.layerOpen()) UI.closeAll() // a panel left open would cover the new page (Back button, a link)
     var r = parseHash((location.hash || '#home').slice(1)), name = r.name, arg = r.arg
     if (!App.views[name]) name = 'home'
     if (name === 'exam' && !S.session) name = S.last ? 'results' : 'home'

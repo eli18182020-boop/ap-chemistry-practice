@@ -258,6 +258,10 @@
     if (config.frqIds) return config.frqIds.filter(function (id, i) { return B.frq[id] && config.frqIds.indexOf(id) === i }) // these exact questions, in this order
     if (!nLong && !nShort) return out
     function fresh(f) { return frqTries(state, f.id) }
+    // AP-format finals and "AP exam style only" use AP-style free response; a class-style choice uses the teacher's style
+    // (the Class-style FRQ final picks its own questions with pickClassFrqs and passes frqIds).
+    var fstyle = config.frqStyle || (config.style === 'ap' || config.kind === 'full' || config.kind === 'half' ? 'ap' : config.style === 'class' ? 'class' : null)
+    function styleOk(f) { return fstyle === 'ap' ? f.style !== 'class' : fstyle === 'class' ? f.style === 'class' : true }
     var wantTopics = config.frqTopics || null
     function rank(list) {
       return rankFrqs(list, state, r, wantTopics ? function (f) { return f.topics.filter(function (t) { return wantTopics.indexOf(t) >= 0 }).length } : null)
@@ -272,11 +276,12 @@
         if (!us.length) { usedUnits = {}; us = units }
         var best = null
         us.forEach(function (u) {
-          var c = rank((B.frqByUnit[u] || []).filter(function (f) { return f.kind === kind && out.indexOf(f.id) < 0 }))[0]
+          var c = rank((B.frqByUnit[u] || []).filter(function (f) { return f.kind === kind && styleOk(f) && out.indexOf(f.id) < 0 }))[0]
           if (c && (!best || fresh(c) < fresh(best))) best = c
         })
         if (!best) { // no question of this kind is left in the unused units: try any unit
-          best = rank([].concat.apply([], units.map(function (u) { return B.frqByUnit[u] || [] })).filter(function (f) { return f.kind === kind && out.indexOf(f.id) < 0 }))[0]
+          var anyUnit = [].concat.apply([], units.map(function (u) { return B.frqByUnit[u] || [] })).filter(function (f) { return f.kind === kind && out.indexOf(f.id) < 0 })
+          best = rank(anyUnit.filter(styleOk))[0] || (fstyle === 'class' ? rank(anyUnit)[0] : null) // no class-style one left: any style
           if (!best) break
         }
         out.push(best.id); usedUnits[best.unit] = 1; count--
