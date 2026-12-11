@@ -41,14 +41,13 @@ artifact's capabilities or database rules: those are declared separately and are
 
 The page tells visitors that Teacher format photos and notes are seen only by the sender and the owner, and Ask Claude
 questions only by the asker and the owner. The database rules (`tools/capabilities.json`) enforce that for documents,
+review statuses included (`review/<uid>/items/<itemId>`: read by that person and the owner, written by the owner only),
 and the page stores ids only, never names. Some limits come from the platform, not the page (details in
 `docs/INTAKE.md`, "What the rules do not stop"):
 
 - Anyone invited as an **Editor**, a friend from outside the organization included, can list and open every uploaded
   photo through the platform's assets API, and can publish new page code or looser rules that read everything. Invite
   as Editors only friends you trust with that; others can be Viewers (they can still ask Claude, and send photos to you).
-- Review statuses (`review/<uid>~<itemId>`) can be read by every signed-in visitor: who has a reviewed submission, its
-  status, time and note. Keep review notes free of names and question text.
 - Anyone who can read a document can see when it was written, so with few visitors timing can point to a person.
 
 ## Rules that always apply

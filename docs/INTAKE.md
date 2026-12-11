@@ -32,13 +32,16 @@ telling the owner what would change; a change needs `declare_capabilities` and a
 |---|---|---|---|
 | `teacher/<uid>` | index document `{v: 1, n, updated}`; the owner's listing finds people only through it | that person and the owner | that person (Contributor or Editor) and the owner |
 | `teacher/<uid>/items/<id>` | one submission | that person and the owner | that person and the owner |
-| `review/<uid>~<id>` | the owner's decision | **everyone signed in** (`read: view`) | the owner only |
+| `review/<uid>/items/<id>` | the owner's decision on `teacher/<uid>/items/<id>` | that person (Contributor or Editor) and the owner | the owner only |
 | `asks/<uid>`, `asks/<uid>/items/<id>` | Ask Claude questions and answers | that person and the owner | that person and the owner |
 | photos | uploaded images, stored by id, served at `/_blob/<id>` | in the page: the uploader and the owner (see below for Editors) | the uploader (delete: own photos; the owner: all) |
 
-So in the page, a person's photos and notes are seen only by that person and the owner, and other friends never see them.
-The page says so in plain words: Teacher format photos and notes are seen by the sender and the owner, and Ask Claude
-questions by the asker and the owner.
+So in the page, a person's photos and notes, and the reviews of them, are seen only by that person and the owner, and other
+friends never see them. The rules for `review` are `{"path": "review", "read": "owner", "write": "owner"}` and
+`{"path": "review/{self}", "read": "interact", "write": "owner"}`: on someone else's `review/<uid>` only the first applies
+(owner only), and on a person's own the more generous of the two applies, so a Contributor or Editor reads their own
+`review/<uid>/items/*` and nobody but the owner writes any review. The page says so in plain words: Teacher format
+photos and notes are seen by the sender and the owner, and Ask Claude questions by the asker and the owner.
 
 ### What the rules do not stop (for the owner)
 
@@ -54,12 +57,6 @@ fine print about edit access); tell the owner about them when they invite people
   documents, without anyone being told. So an Editor could read every friend's questions and submissions. The owner
   should invite as Editors only friends they trust with that. Everyone else can be a Viewer: Viewers can still ask
   Claude (their questions stay in their own browser) and can send photos to the owner, who adds them.
-- **Review statuses can be read by every signed-in visitor.** `review/<uid>~<itemId>` has `read: view`, so a visitor
-  can list which people have a reviewed submission, each status, time and note, and look the ids up as names. Never put
-  names or question text in a review note. Closing this needs a rule change (only with the owner's agreement):
-  store reviews at `review/<uid>/items/<itemId>` with the rules `{"path": "review", "read": "owner", "write": "owner"}`
-  and `{"path": "review/{self}", "read": "interact", "write": "owner"}`, change `site/teacher.js` to listen to
-  `review/<own uid>/items`, and declare the new rules before publishing the code.
 - **Times can point to a person.** Anyone who can read a document can see when it was last written, so with few
   visitors a document without a name can still be matched to a person by its time.
 - **Senders control their own documents.** Anyone who can write their own `teacher/<uid>` or `asks/<uid>` subtree can
@@ -85,7 +82,7 @@ A submission, `teacher/<uid>/items/<id>` (ids only, never names; the id is 15 ba
 40 characters. `note` is 10 to 2,000 characters. There are 0 to 6 photos, each redrawn in the browser as a JPEG of at
 most 1600 px on the long edge, which also removed EXIF and GPS data.
 
-A review, `review/<uid>~<itemId>`:
+A review, `review/<uid>/items/<itemId>` (the same `<uid>` and `<itemId>` as its submission):
 
 ```json
 { "v": 1, "status": "approved", "at": 1765400000000, "note": "optional, short" }
@@ -105,9 +102,9 @@ The tab's banner counts the approved ones and shows the owner the sentence to te
 Use the claude-artifacts tools with the artifact's slug `661289cd-b7b0-4dfc-9c36-3c5cc2125618` (the owner's own
 session, so the calls run at the owner's level).
 
-1. **Find the approved ones.** `db_query` on collection `review` with `where: {"status": "approved"}` (or `db_list`
-   on `review` and keep `status === "approved"`; follow `nextCursor` until it is empty). Each document id is
-   `<uid>~<itemId>`: split it at the last `~`.
+1. **Find the approved ones.** `db_list` on collection `teacher` lists the index documents: each id is a person's
+   `<uid>` (follow `nextCursor` until it is empty). For each person, `db_list` on `review/<uid>/items` (or `db_query`
+   on it with `where: {"status": "approved"}`) and keep `status === "approved"`; each document id is the `<itemId>`.
 2. **Read each submission.** `db_get` on `teacher/<uid>/items/<itemId>`. If it does not exist, its sender deleted it:
    skip it, leave its review alone, and tell the owner. Read `unit`, `topic`, `kind`, `note` and `photos`.
 3. **Look at the photos.** `read_asset` with each photo `id` (`list_assets` shows which are readable). The platform
@@ -140,13 +137,13 @@ session, so the calls run at the owner's level).
      `README.md` at the top of the repository and `tests/browser/`), `node tools/dist.mjs`, then publish the changed
      files in `dist/` to the artifact (patch mode).
 6. **Mark them applied.** For each review used, `db_get` it again, then `db_write` one `set` op on
-   `review/<uid>~<itemId>` with `{"v": 1, "status": "applied", "at": <now in ms>, "note": "<short note>"}` and
+   `review/<uid>/items/<itemId>` with `{"v": 1, "status": "applied", "at": <now in ms>, "note": "<short note>"}` and
    `ifVersion` set to the version you just read. If the write is refused because the document changed or is gone (the
    owner moved it back to waiting, for example), read it again and ask the owner. Send one `db_write` at a time, and
    wait 2 seconds after a call with several ops. The note is a short plain sentence the sender sees, such as "Added
-   data-table question sets to Unit 6." The tab shows at most 300 characters. Every signed-in visitor can read it, so it
-   holds no names and no question text. If a submission taught nothing new, tell the owner and leave it approved unless
-   they ask you to mark it applied (note: "This format was already in the practice tests.").
+   data-table question sets to Unit 6." The tab shows at most 300 characters. Only the sender and the owner can read
+   it; still, it holds no names and no question text. If a submission taught nothing new, tell the owner and leave it
+   approved unless they ask you to mark it applied (note: "This format was already in the practice tests.").
 7. **Tell the owner** how many submissions were applied, what changed in the format notes and the bank, and which were
    skipped and why (deleted, photos not readable, possibly unreleased, contradicts the established format).
 

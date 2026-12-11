@@ -1,7 +1,8 @@
 {"db": {"rules": [
    {"path": "teacher",        "read": "owner",    "write": "owner"},
    {"path": "teacher/{self}", "read": "interact", "write": "interact"},
-   {"path": "review",         "read": "view",     "write": "owner"},
+   {"path": "review",         "read": "owner",    "write": "owner"},
+   {"path": "review/{self}",  "read": "interact", "write": "owner"},
    {"path": "asks",           "read": "owner",    "write": "owner"},
    {"path": "asks/{self}",    "read": "interact", "write": "interact"}]},
  "sample": {"images": true},

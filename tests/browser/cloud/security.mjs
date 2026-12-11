@@ -3,8 +3,9 @@
 // run({ browser, URL, SHOTS, ok, step, errors, H, openAs }).
 // Covered: the owner and an Editor whose level the platform does not tell keep saving after a refused write (never view-only by
 // mistake), a view-only friend keeps progress with one refused write and no retry loop; what one friend can read, list, write and open
-// of another friend's data, and that only the owner sets a review status; hostile stored data, names and photo ids shown to the owner
-// (nothing runs, images only from /_blob/<safe id>); a photo id copied into a mischievous friend's submission or question is not
+// of another friend's data; review statuses (review/<uid>/items/<id>): a friend reads only their own (live in the tab), a viewer reads
+// none, only the owner reads them all and sets them; hostile stored data, names and photo ids shown to the owner
+// (nothing runs, images only from /_blob/<safe id>; an item id like "constructor" still gets its own review); a photo id copied into a mischievous friend's submission or question is not
 // deleted with it; a question whose save fails leaves no uploaded photo behind; Claude is called only from a click, the student's words
 // stay inside the prompt's quoted block, and Claude's words trigger nothing; object URLs are released; the page's who-sees-what text;
 // no names, emails or model identifiers stored or shipped.
@@ -45,7 +46,7 @@ export async function run ({ SHOTS, ok, step, H, openAs }) {
     ok(r.mode === 'db' && !r.ro && r.can === true && r.reason === '' && r.code === 'invalid_argument' && /saved to your account/.test(r.foot),
       'owner (not told): refused writes are reported, but progress stays in the account and the tabs stay writable (' + J(r) + ')')
     await p.locator('.teacher-card[data-key="u_editor01~tt01"] [data-act="approve"]').click()
-    await p.waitForFunction(() => (window.__mock.dump()['review/u_editor01~tt01'] || {}).status === 'approved', null, { timeout: 5000 })
+    await p.waitForFunction(() => (window.__mock.dump()['review/u_editor01/items/tt01'] || {}).status === 'approved', null, { timeout: 5000 })
     ok(true, 'owner (not told): can still approve a friend\'s submission after a refused write')
     await own.close()
 
@@ -90,6 +91,24 @@ export async function run ({ SHOTS, ok, step, H, openAs }) {
       await App.Cloud.touchIndex('teacher', 1); await App.Cloud.save('teacher/u_editor01/items/tt01', ti)
       await App.Cloud.touchIndex('asks', 1); await App.Cloud.save('asks/u_editor01/items/qq01', ai)
     }, [teacherItem('Secret format note from Eddie: two data tables per quiz.', [ph]), askItem('Secret question from Eddie about rate laws', [ph])])
+    // the owner reviews the first friend's submission (with a note), and writes reviews at the second friend's, a Contributor's and a viewer's ids
+    const own = await openAs('owner', { context: ctx, hash: 'home', tag: 'sec-rev-owner' })
+    const ow = await own.page.evaluate(async () => {
+      const C = App.Cloud, db = (await C.ready()).db
+      const rv = (status, note) => Object.assign({ v: 1, status, at: Date.now() }, note ? { note } : {})
+      await C.save('review/u_editor01/items/tt01', rv('approved', 'Secret review note for Eddie.'))
+      await C.save('review/u_editor02/items/xx01', rv('rejected'))
+      await C.save('review/u_contrib01/items/cc01', rv('applied', 'Added.'))
+      await C.save('review/u_viewer01/items/vv01', rv('approved'))
+      await C.save('review/u_editor02/items/tmp1', rv('approved')); await C.remove('review/u_editor02/items/tmp1')
+      const ids = async p => (await db.collection(p).get()).docs.map(d => d.id).join()
+      return { e1: await ids('review/u_editor01/items'), e2: await ids('review/u_editor02/items'), con: await ids('review/u_contrib01/items'), vw: await ids('review/u_viewer01/items'),
+        note: ((await C.read('review/u_editor01/items/tt01')).data || {}).note }
+    })
+    ok(ow.e1 === 'tt01' && ow.e2 === 'xx01' && ow.con === 'cc01' && ow.vw === 'vv01' && /^Secret/.test(ow.note), 'the owner writes, deletes, lists and reads every person\'s reviews (' + J(ow) + ')')
+    await own.close()
+    await e1.page.waitForFunction(() => { const c = document.querySelector('.teacher-card[data-key="u_editor01~tt01"]'); return c && c.querySelector('.teacher-chip').textContent === 'Approved' }, null, { timeout: 6000 })
+    ok(/Note: Secret review note for Eddie\./.test(await e1.page.locator('.teacher-card[data-key="u_editor01~tt01"]').innerText()), 'the friend\'s open Teacher format tab shows the owner\'s review of their own submission live, with its note')
     const e2 = await openAs('editor', { context: ctx, uid: 'u_editor02', hash: 'teacher', tag: 'sec-e2' })
     const r = await e2.page.evaluate(async () => {
       const C = App.Cloud, i = await C.ready(), db = i.db
@@ -100,7 +119,11 @@ export async function run ({ SHOTS, ok, step, H, openAs }) {
         listTeacher: (await db.collection('teacher').get()).docs.map(d => d.id), listAsks: (await db.collection('asks').get()).docs.map(d => d.id),
         listItems: (await db.collection('teacher/u_editor01/items').get()).docs.length + (await db.collection('asks/u_editor01/items').get()).docs.length,
         writeOther: await code(C.save('teacher/u_editor01/items/tt01', { v: 1, note: 'changed' })), delOther: await code(C.remove('asks/u_editor01/items/qq01')),
-        reviewOwn: await code(C.save('review/u_editor02~xx01', { v: 1, status: 'approved', at: 1 })), reviewOther: await code(C.save('review/u_editor01~tt01', { v: 1, status: 'rejected', at: 1 }))
+        listReview: (await db.collection('review').get()).docs.map(d => d.id), otherReviews: (await db.collection('review/u_editor01/items').get()).docs.length,
+        readOtherReview: (await C.read('review/u_editor01/items/tt01')).exists, ownReviews: (await db.collection('review/u_editor02/items').get()).docs.map(d => d.id).join(),
+        ownReview: ((await C.read('review/u_editor02/items/xx01')).data || {}).status,
+        reviewOwn: await code(C.save('review/u_editor02/items/xx01', { v: 1, status: 'approved', at: 1 })), reviewNew: await code(C.save('review/u_editor02/items/nn01', { v: 1, status: 'approved', at: 1 })),
+        reviewDel: await code(C.remove('review/u_editor02/items/xx01')), reviewOther: await code(C.save('review/u_editor01/items/tt01', { v: 1, status: 'rejected', at: 1 }))
       }
       out.can = C.info().canWrite
       return out
@@ -108,10 +131,14 @@ export async function run ({ SHOTS, ok, step, H, openAs }) {
     ok(!r.readItem && !r.readAsk && !r.readIdx && !r.listItems, 'another Editor reads nothing of the first friend\'s submissions, questions or index documents (' + J(r) + ')')
     ok(J(r.listTeacher) === '[]' && J(r.listAsks) === '[]', 'listing "teacher" and "asks" shows another friend nothing of anyone else')
     ok(r.writeOther === 'invalid_argument' && r.delOther === 'invalid_argument', 'writing or deleting the first friend\'s documents is refused')
-    ok(r.reviewOwn === 'invalid_argument' && r.reviewOther === 'invalid_argument', 'a friend cannot set a review status, not even on their own submission')
+    ok(J(r.listReview) === '[]' && !r.otherReviews && !r.readOtherReview, 'another friend cannot list "review" or review/<first friend>/items, and the first friend\'s review reads as missing')
+    ok(r.ownReviews === 'xx01' && r.ownReview === 'rejected', 'a friend reads their own reviews at review/<own uid>/items')
+    ok(r.reviewOwn === 'invalid_argument' && r.reviewNew === 'invalid_argument' && r.reviewDel === 'invalid_argument' && r.reviewOther === 'invalid_argument',
+      'a friend cannot set, add or delete a review status, not even on their own submission')
     ok(r.can === true, 'refusals outside the friend\'s own subtree do not turn the visit view-only')
     const d = await H.dump(e2.page)
-    ok(d['teacher/u_editor01/items/tt01'].note.startsWith('Secret') && d['asks/u_editor01/items/qq01'] && !d['review/u_editor02~xx01'] && !d['review/u_editor01~tt01'], 'the first friend\'s documents are unchanged and no review was written')
+    ok(d['teacher/u_editor01/items/tt01'].note.startsWith('Secret') && d['asks/u_editor01/items/qq01'] && d['review/u_editor02/items/xx01'].status === 'rejected' && !d['review/u_editor02/items/nn01'] && d['review/u_editor01/items/tt01'].status === 'approved',
+      'the first friend\'s documents are unchanged and no review was written or deleted')
     const pd = await e2.page.evaluate(async id => (await App.Cloud.info().assets.delete(id).then(() => 'ok', e => e.code)), ph.id)
     ok(pd === 'not_uploader' && (await assetIds(e2.page)).includes(ph.id), 'an Editor cannot delete another friend\'s photo (not_uploader)')
     // through the page: the links the owner would use, and the lists
@@ -125,15 +152,28 @@ export async function run ({ SHOTS, ok, step, H, openAs }) {
     await e2.page.waitForSelector('.teacher-own', { timeout: 8000 })
     await e2.page.waitForTimeout(300)
     const t2 = await e2.page.evaluate(() => ({ cards: document.querySelectorAll('.teacher-card').length, review: !!document.querySelector('.teacher-review, [data-act="approve"]'), body: document.body.textContent }))
-    ok(!t2.cards && !t2.review && !/Secret/.test(t2.body), 'the other friend\'s Teacher format tab lists nothing of the first friend and has no review tools')
+    ok(!t2.cards && !t2.review && !/Secret/.test(t2.body), 'the other friend\'s Teacher format tab lists nothing of the first friend (submission or review note) and has no review tools')
+    // a Contributor
+    const con = await openAs('contributor', { context: ctx, hash: 'home', tag: 'sec-con' })
+    const c = await con.page.evaluate(async () => {
+      const C = App.Cloud, db = (await C.ready()).db
+      return { own: (await db.collection('review/u_contrib01/items').get()).docs.map(d => d.id).join(), other: (await C.read('review/u_editor01/items/tt01')).exists,
+        list: (await db.collection('review').get()).docs.length + (await db.collection('review/u_editor02/items').get()).docs.length,
+        write: await C.save('review/u_contrib01/items/cc01', { v: 1, status: 'approved', at: 1 }).then(() => 'ok', e => e.code), can: C.info().canWrite }
+    })
+    ok(c.own === 'cc01' && !c.other && !c.list && c.write === 'invalid_argument' && c.can === true, 'a Contributor reads only their own reviews and cannot write one (' + J(c) + ')')
+    await con.close()
     // a viewer
     const vw = await openAs('viewer', { context: ctx, hash: 'ask', tag: 'sec-viewer' })
     const v = await vw.page.evaluate(async () => {
       const C = App.Cloud, db = (await C.ready()).db
       return { read: (await C.read('teacher/u_editor01/items/tt01')).exists || (await C.read('asks/u_editor01/items/qq01')).exists,
         list: (await db.collection('teacher').get()).docs.length + (await db.collection('asks').get()).docs.length,
+        reviews: (await db.collection('review').get()).docs.length + (await db.collection('review/u_viewer01/items').get()).docs.length + (await db.collection('review/u_editor01/items').get()).docs.length,
+        ownReview: (await C.read('review/u_viewer01/items/vv01')).exists || (await C.read('review/u_editor01/items/tt01')).exists,
         write: await C.save('teacher/u_viewer01/items/vv01', { v: 1 }).then(() => 'ok', e => e.code), assets: !!C.info().assets }
     })
+    ok(!v.reviews && !v.ownReview, 'a viewer reads and lists no review, not even one at their own id (' + J(v) + ')')
     ok(!v.read && !v.list && v.write === 'read_only' && !v.assets, 'a viewer reads and lists nothing, cannot write their own subtree and cannot upload (' + J(v) + ')')
     await ctx.close()
   })
@@ -149,7 +189,9 @@ export async function run ({ SHOTS, ok, step, H, openAs }) {
       'teacher/u_editor02': { v: 1, n: 1, updated: now },
       'teacher/u_editor02/items/evil1': { v: 1, unit: '<b>', topic: 'toString', kind: 'constructor', label: '"><svg onload=window.__pwned=2>', note: X + ' format note ' + 'y'.repeat(5000),
         photos: badPhotos, created: 'soon', updated: now, extra: { deep: X } },
-      'review/u_editor02~evil1': { v: 1, status: '__proto__', at: 'x', note: X },
+      'review/u_editor02/items/evil1': { v: 1, status: '__proto__', at: 'x', note: X },
+      // a sender picks the item id: one named like an Object.prototype member must still get its own (here: no) review
+      'teacher/u_editor02/items/constructor': { v: 1, unit: 2, topic: '', kind: 'quiz', label: '', note: 'An item whose id is constructor.', photos: [], created: now - 1, updated: now - 1 },
       'asks/u_editor02': { v: 1, n: 99999, updated: now },
       'asks/u_editor02/items/evil2': { v: 1, text: '<script>window.__pwned=4</script> hostile question', unit: 'x', label: X, photos: badPhotos, topics: ['__proto__', 'constructor', '9.9', '6.4'],
         created: now, updated: now, answer: { restated: X + '<a href="javascript:window.__pwned=5">click</a>', isChemistry: 'yes', final: '<sub onmouseover="window.__pwned=6">2</sub>',
@@ -181,6 +223,15 @@ export async function run ({ SHOTS, ok, step, H, openAs }) {
     s = await scan()
     ok(s.pwned === undefined && !s.onAttrs.length && !s.badImg.length, 'teacher (owner): the photo viewer shows only the safe photo id')
     await p.keyboard.press('Escape')
+    const ck = '.teacher-card[data-key="u_editor02~constructor"]', chipOf = (pg, text) => pg.waitForFunction(([sel, text]) => { const c = document.querySelector(sel); return c && c.querySelector('.teacher-chip').textContent === text }, [ck, text], { timeout: 6000 })
+    await chipOf(p, 'Waiting for review')
+    ok(await p.locator(ck + ' [data-act="approve"]').count() === 1, 'teacher (owner): an item with the id “constructor” reads as waiting and can be approved (no inherited member taken for its review)')
+    await p.locator(ck + ' [data-act="approve"]').click()
+    await chipOf(p, 'Approved')
+    const fr = await openAs('editor', { context: own.context, uid: 'u_editor02', hash: 'teacher', tag: 'sec-hostile-friend' })
+    await chipOf(fr.page, 'Approved')
+    ok(((await H.dump(p))['review/u_editor02/items/constructor'] || {}).status === 'approved', 'teacher: approving it writes review/<uid>/items/constructor, and the owner and its sender both see “Approved”')
+    await fr.close()
     // Ask Claude: the owner's list and the friend's question
     await H.go(p, 'ask')
     await p.waitForSelector('.ask-everyone .ask-row', { timeout: 8000 })
@@ -375,7 +426,7 @@ export async function run ({ SHOTS, ok, step, H, openAs }) {
     await own.page.locator('.teacher-filters [data-f="all"]').click().catch(() => {})
     await own.page.waitForSelector('.teacher-card[data-key="u_editor01~nn01"] [data-act="approve"]', { timeout: 8000 })
     await own.page.locator('.teacher-card[data-key="u_editor01~nn01"] [data-act="approve"]').click()
-    await own.page.waitForFunction(() => !!window.__mock.dump()['review/u_editor01~nn01'], null, { timeout: 5000 })
+    await own.page.waitForFunction(() => !!window.__mock.dump()['review/u_editor01/items/nn01'], null, { timeout: 5000 })
     const all = await own.page.evaluate(() => { const o = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('__mockdb:') || k.startsWith('apchem-final.')) o[k] = localStorage.getItem(k) } return JSON.stringify(o) })
     const names = Object.values(H.NAMES), hits = names.filter(n => all.includes(n))
     ok(!hits.length && !/"name"\s*:/.test(all) && !/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/.test(all), 'no names, name fields or email addresses in any stored document or browser key (' + (hits.join(', ') || 'none') + ')')

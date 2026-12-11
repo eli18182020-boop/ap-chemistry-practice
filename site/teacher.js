@@ -7,11 +7,12 @@
      teacher/<uid>               index doc { v: 1, n, updated }: lets the owner's listing of "teacher" find this person
      teacher/<uid>/items/<id>    { v: 1, unit (1-6), topic (id or ''), kind, label (<= 40), note (10-2000), photos: [{ id, w, h, type }],
                                    created, updated }. Ids only: never names, never an upload's url (a photo shows from "/_blob/" + id).
-     review/<uid>~<itemId>       { v: 1, status: 'approved' | 'rejected' | 'applied', at, note? }, written only by the owner ('applied'
-                                   is set later by Claude through the owner's tools). No review doc = waiting for review.
-   Who sees what (the page says so in plain words): a person's submissions are read by that person and the owner, nobody else. Review
-   docs are readable by every signed-in visitor (read: view), so they hold only a status (and a short note with no names); a friend's
-   page listens to the whole small "review" collection and keeps only the keys that start with their own id.
+     review/<uid>/items/<itemId> { v: 1, status: 'approved' | 'rejected' | 'applied', at, note? }, the owner's decision on teacher/<uid>/items/
+                                   <itemId>, written only by the owner ('applied' is set later by Claude through the owner's tools). No
+                                   review doc = waiting for review.
+   Who sees what (the page says so in plain words): a person's submissions, and the reviews of them, are read by that person and the
+   owner, nobody else (a friend reads their own reviews only at Contributor or Editor level; nobody but the owner writes a review). A
+   friend's page listens to review/<own uid>/items; the owner's reads review/<uid>/items for each person in the teacher index.
 
    Who can do what:
      owner (info.isOwner, never canEdit: Editors have canEdit too)  the Review list of everyone's submissions, Approve / Not used /
@@ -19,8 +20,9 @@
      Editor, Contributor (canWrite true, or null = not told)  the form (photos only when info.canUpload) and "Your submissions" with status
                                    chips and Delete. A refused write (canWrite null) turns the visit view-only (Cloud 'change').
      Viewer (view: never writes), signed out, no saved data, no window.claude  the rules and an explanation, no form and no lists.
-   Listeners (subscribe once per view, all stopped in S.cleanup): friend: own items + review (2); owner: teacher index + review + one
-   per person (live for the 40 most recently active people, read once for the rest), well under the 64 the platform allows.
+   Listeners (subscribe once per view, all stopped in S.cleanup): friend: own items + own reviews (2); owner: teacher index + two per
+   person, their items and their reviews (live for the 20 most recently active people, read once for the rest): at most 41, well under
+   the 64 the platform allows.
    Writes happen only on a click: submit (index, photo uploads, item), delete (photos, item, index or review) and the owner's review
    buttons. App.Cloud queues one write at a time per document. Submit writes the index document first on purpose: the owner's listing
    finds people only through it, so an item can never exist without one, and a refused write (level not told) shows up before any
@@ -50,7 +52,7 @@
   var FILTERS = [['waiting', 'Waiting'], ['approved', 'Approved'], ['applied', 'Added'], ['rejected', 'Not used'], ['all', 'All']]
   var EMPTY = { waiting: 'Nothing is waiting for review.', approved: 'Nothing is approved and waiting to be added.', applied: 'Nothing has been added to the practice tests yet.',
     rejected: 'Nothing is marked “Not used”.', all: 'No submissions yet. When friends send photos or notes, they show up here.' }
-  var MAX_PHOTOS = 6, NOTE_MIN = 10, NOTE_MAX = 2000, LABEL_MAX = 40, PAGE = 30, LIVE_PEOPLE = 40
+  var MAX_PHOTOS = 6, NOTE_MIN = 10, NOTE_MAX = 2000, LABEL_MAX = 40, PAGE = 30, LIVE_PEOPLE = 20 // the owner keeps 2 listeners per live person (items, reviews)
   var COPY_LINE = 'Add the approved teacher-format photos.'
   var SEG = /^[A-Za-z0-9_\-.~:@+]{1,200}$/
 
@@ -250,7 +252,11 @@
     function stopAll() {
       V.unsubs.forEach(function (u) { try { u() } catch (e) {} })
       V.unsubs = []
-      Object.keys(V.people).forEach(function (u) { var P = V.people[u]; if (P.unsub) { try { P.unsub() } catch (e) {} P.unsub = null } })
+      Object.keys(V.people).forEach(function (u) {
+        var P = V.people[u]
+        if (P.unsub) { try { P.unsub() } catch (e) {} P.unsub = null }
+        if (P.revUnsub) { try { P.revUnsub() } catch (e) {} P.revUnsub = null }
+      })
     }
     function dropForm() {
       var F = V.form
@@ -265,10 +271,11 @@
       V.mode = modeOf(V.info)
       var owner = V.mode === 'owner'
       if (V.mode !== 'owner' && V.mode !== 'send') body.appendChild(cantSend(V.mode)) // first, so the reason is seen before the rules
-      body.appendChild(intro(owner, V.mode === 'send'))
-      if (V.mode === 'owner') {
+      if (!owner) body.appendChild(intro(false, V.mode === 'send'))
+      if (V.mode === 'owner') { // the owner wrote the rules: their Review list and form come first
         body.appendChild(reviewSection())
         body.appendChild(formSection(true))
+        body.appendChild(intro(true, false))
         startOwner()
       } else if (V.mode === 'send') {
         body.appendChild(formSection(false))
@@ -298,7 +305,7 @@
           h('li', null, h('strong', { text: 'Format only. ' }), 'The photos show how your teacher writes questions. No question in them is copied, reworded or rebuilt in the app.')),
         h('p', { class: 'fine', text: 'Photos are made smaller and saved again in your browser before they are uploaded. This also removes hidden details, like where a photo was taken. A submission stores an id, never your name. People with edit access to this page can still reach uploaded files outside this tab, so crop out anything private.' }))
       var steps = owner ? [
-        'Friends you invited as Editors send photos and notes here. Viewers can\'t upload, so they can send photos to you instead, and you can add them below.',
+        'Friends you invited as Editors send photos and notes here. Viewers can\'t upload, so they can send photos to you instead, and you can add them with the form above.',
         'You approve the ones that show the format well, or mark them “Not used”.',
         'When you are ready, tell Claude in your chat: “' + COPY_LINE + '” Claude updates the class-style format and questions, then marks them “Added to the practice tests”. This page never makes questions from the photos by itself.'
       ] : [
@@ -331,38 +338,30 @@
       V.unsubs.push(u)
       return u
     }
-    function listenReviews() {
-      var mine = V.mode === 'owner' ? null : V.info.uid + '~'
-      listen(V.info.db.collection('review'), {
-        next: function (snap) {
-          var out = {}
-          snap.docs.forEach(function (d) {
-            if (mine && d.id.indexOf(mine) !== 0) return // a friend keeps only the reviews of their own submissions
-            var r = d.exists ? normReview(d.data()) : null
-            if (r) out[d.id] = r
-          })
-          V.reviews = out
-          if (!snap.metadata.fromCache) V.revReady = true
-          render()
-        },
-        error: function (e) { V.revErr = e; render() }
-      })
-    }
     function itemsOf(snap, uid) {
       var out = {}
       snap.docs.forEach(function (d) { if (d.exists && isSeg(d.id)) out[d.id] = normItem(uid, d.id, d.data()) })
       return out
     }
+    /** The reviews in a snapshot of review/<uid>/items, by item id. */
+    function reviewsOf(snap) {
+      var out = {}
+      snap.docs.forEach(function (d) { var r = d.exists && isSeg(d.id) ? normReview(d.data()) : null; if (r) out[d.id] = r })
+      return out
+    }
     function startFriend() {
       var uid = V.info.uid
-      var col
-      try { col = V.info.db.collection('teacher/' + uid + '/items') } catch (e) { V.ownErr = { message: C.errorText('bad_path') }; render(); return }
+      var col, rcol
+      try { col = V.info.db.collection('teacher/' + uid + '/items'); rcol = V.info.db.collection('review/' + uid + '/items') } catch (e) { V.ownErr = { message: C.errorText('bad_path') }; render(); return }
       listen(col, {
         next: function (snap) { V.own = itemsOf(snap, uid); if (!snap.metadata.fromCache) { V.ownReady = true; V.ownSlow = false } render() },
         error: function (e) { V.ownErr = e; render() },
         slow: function () { V.ownSlow = true; render() }
       })
-      listenReviews()
+      listen(rcol, { // only the reviews of this friend's own submissions (the rules let nobody else's through)
+        next: function (snap) { V.reviews = reviewsOf(snap); if (!snap.metadata.fromCache) V.revReady = true; render() },
+        error: function (e) { V.revErr = e; render() }
+      })
     }
     function startOwner() {
       listen(V.info.db.collection('teacher'), {
@@ -370,48 +369,66 @@
         error: function (e) { V.peopleErr = e; render() },
         slow: function () { V.peopleSlow = true; render() }
       })
-      listenReviews()
     }
-    /** One entry per person with an index document: live items for the 40 most recently active people, a one-time read for the rest
-        (read again when their index document changes). */
+    /** A one-time read of a collection (time-limited); done(snap) or fail({ message }), then a render. */
+    function readOnce(col, done, fail) {
+      C.withTimeout(Promise.resolve().then(function () { return col.get() }), C.T.call).then(function (snap) { if (V.alive) { done(snap); render() } },
+        function (e) { if (V.alive) { fail({ message: C.errorText(e, 'db') }); render() } })
+    }
+    /** One entry per person with an index document: their items (teacher/<uid>/items) and the reviews of them (review/<uid>/items), live
+        for the 20 most recently active people, a one-time read for the rest (read again when their index document changes). */
     function syncPeople(docs) {
       var idx = docs.filter(function (d) { return d.exists && isSeg(d.id) }).map(function (d) { var x = d.data() || {}; return { uid: d.id, updated: num(x.updated) } })
       idx.sort(function (a, b) { return b.updated - a.updated })
       var keep = {}
       idx.forEach(function (x, k) {
         keep[x.uid] = 1
-        var P = V.people[x.uid] || (V.people[x.uid] = { uid: x.uid, items: {}, ready: false, err: null, unsub: null, dead: false, fetched: -1 })
-        var col
-        try { col = V.info.db.collection('teacher/' + x.uid + '/items') } catch (e) { P.err = { message: C.errorText('bad_path') }; P.ready = true; return }
-        if (k < LIVE_PEOPLE) {
-          if (!P.unsub && !P.dead) { // a listener that ended with an error is not opened again (the platform's rule)
+        var P = V.people[x.uid] || (V.people[x.uid] = { uid: x.uid, items: {}, ready: false, err: null, unsub: null, dead: false, fetched: -1,
+          reviews: {}, revReady: false, revErr: null, revUnsub: null, revDead: false })
+        var col, rcol
+        try { col = V.info.db.collection('teacher/' + x.uid + '/items'); rcol = V.info.db.collection('review/' + x.uid + '/items') } catch (e) { P.err = { message: C.errorText('bad_path') }; P.ready = P.revReady = true; return }
+        if (k < LIVE_PEOPLE) { // a listener that ended with an error is not opened again (the platform's rule)
+          if (!P.unsub && !P.dead) {
             P.unsub = C.listen(col, {
               next: function (snap) { P.items = itemsOf(snap, x.uid); if (!snap.metadata.fromCache) P.ready = true; render() },
               error: function (e) { P.err = e; P.ready = true; P.unsub = null; P.dead = true; render() }
             })
           }
+          if (!P.revUnsub && !P.revDead) {
+            P.revUnsub = C.listen(rcol, {
+              next: function (snap) { P.reviews = reviewsOf(snap); if (!snap.metadata.fromCache) { P.revReady = true; P.revErr = null } render() },
+              error: function (e) { P.revErr = e; P.revUnsub = null; P.revDead = true; render() }
+            })
+          }
         } else {
           if (P.unsub) { P.unsub(); P.unsub = null }
+          if (P.revUnsub) { P.revUnsub(); P.revUnsub = null }
           if (P.fetched !== x.updated) {
             P.fetched = x.updated
-            C.withTimeout(Promise.resolve().then(function () { return col.get() }), C.T.call).then(function (snap) {
-              if (!V.alive) return
-              P.items = itemsOf(snap, x.uid); P.ready = true; P.err = null; render()
-            }, function (e) { if (!V.alive) return; P.err = { message: C.errorText(e, 'db') }; P.ready = true; P.fetched = -1; render() })
+            readOnce(col, function (snap) { P.items = itemsOf(snap, x.uid); P.ready = true; P.err = null }, function (e) { P.err = e; P.ready = true; P.fetched = -1 })
+            readOnce(rcol, function (snap) { P.reviews = reviewsOf(snap); P.revReady = true; P.revErr = null }, function (e) { P.revErr = e; P.fetched = -1 })
           }
         }
       })
-      Object.keys(V.people).forEach(function (u) { if (!keep[u]) { var P = V.people[u]; if (P.unsub) P.unsub(); delete V.people[u] } })
+      Object.keys(V.people).forEach(function (u) { if (!keep[u]) { var P = V.people[u]; if (P.unsub) P.unsub(); if (P.revUnsub) P.revUnsub(); delete V.people[u] } })
       var ids = Object.keys(V.people).filter(function (u) { return !V.names[u] })
       if (ids.length) C.names(ids).then(function (m) { if (!V.alive) return; Object.keys(m).forEach(function (u) { V.names[u] = m[u] }); render() })
     }
 
     // ----- status and counts -----
+    /** The review of it ({ status, at, note } or null) and whether the reviews of its person's submissions have loaded or failed. The sender
+        picks an item's id, so it is looked up as an own key only (an id like "constructor" must not find an inherited member). */
+    function revOf(it) {
+      function own(m) { return m && Object.prototype.hasOwnProperty.call(m, it.id) ? m[it.id] : null }
+      if (V.mode !== 'owner') return { r: own(V.reviews), ready: V.revReady, err: V.revErr }
+      var P = V.people[it.uid]
+      return P ? { r: own(P.reviews), ready: P.revReady, err: P.revErr } : { r: null, ready: false, err: null }
+    }
     function statusOf(it) {
-      var r = V.reviews[it.key]
-      if (r) return r.status
-      if (V.revReady) return 'waiting'
-      return V.revErr ? 'unknown' : 'loading'
+      var x = revOf(it)
+      if (x.r) return x.r.status
+      if (x.ready) return 'waiting'
+      return x.err ? 'unknown' : 'loading'
     }
     function ownCount() {
       if (V.mode === 'owner') { var P = V.people[V.info.uid]; return P ? Object.keys(P.items).length : 0 }
@@ -421,7 +438,7 @@
 
     // ----- cards -----
     function card(it, owner) {
-      var st = it._s, S2 = STATUS[st] || STATUS.unknown, busy = V.busy[it.key], rev = V.reviews[it.key], hid = 'teacher-c-' + it.key.replace(/[^A-Za-z0-9_-]/g, '_')
+      var st = it._s, S2 = STATUS[st] || STATUS.unknown, busy = V.busy[it.key], rev = revOf(it).r, hid = 'teacher-c-' + it.key.replace(/[^A-Za-z0-9_-]/g, '_')
       var title = owner ? nameOf(it.uid) : (KIND[it.kind] || 'Submission') + (it.unit ? ', Unit ' + it.unit : '')
       var head = h('div', { class: 'teacher-card-head' },
         h('h3', { id: hid, class: 'teacher-card-title', text: title }),
@@ -451,7 +468,7 @@
         rev && rev.note ? h('p', { class: 'fine teacher-rnote', text: 'Note: ' + rev.note }) : null,
         acts)
     }
-    function sig(it) { return JSON.stringify([it, it._s, V.reviews[it.key] ? V.reviews[it.key].note : '', V.busy[it.key] || '', nameOf(it.uid), V.target === it.key, V.justSent === it.key]) }
+    function sig(it) { var rev = revOf(it).r; return JSON.stringify([it, it._s, rev ? rev.note : '', V.busy[it.key] || '', nameOf(it.uid), V.target === it.key, V.justSent === it.key]) }
     function findTarget(list, ready, missingText) {
       if (!V.target || V.targetDone || !list) return
       var el = list._cache && list._cache[V.target] && list._cache[V.target].el
@@ -543,7 +560,7 @@
       var counts = { waiting: 0, approved: 0, applied: 0, rejected: 0, all: items.length }
       items.forEach(function (it) { if (counts[it._s] !== undefined) counts[it._s]++ })
       var people = Object.keys(V.people).map(function (u) { return V.people[u] })
-      var loaded = V.peopleReady && (V.revReady || !!V.revErr) && people.every(function (P) { return P.ready })
+      var loaded = V.peopleReady && people.every(function (P) { return P.ready && (P.revReady || !!P.revErr) })
       if (!V.filter && loaded) V.filter = counts.waiting || !counts.all ? 'waiting' : 'all'
       var f = V.filter || 'waiting'
       U.filterBtns.forEach(function (b) {
@@ -563,13 +580,13 @@
       }
       var rows = items.filter(function (it) { return f === 'all' || it._s === f }).sort(newest)
       var text = '', kind = ''
-      var errs = people.filter(function (P) { return P.err })
+      var errs = people.filter(function (P) { return P.err }), revErrs = people.filter(function (P) { return P.revErr })
       if (V.peopleErr) { text = 'Submissions could not be loaded. ' + (V.peopleErr.message || C.errorText(V.peopleErr, 'db')); kind = 'warn' }
       else if (!V.peopleReady && !items.length) text = V.peopleSlow ? 'Still loading. Your connection may be slow; submissions will show here when it answers.' : 'Loading submissions…'
       else if (!loaded && !rows.length) text = 'Loading submissions…'
       else if (!rows.length) text = EMPTY[f]
       if (errs.length) { text = (text ? text + ' ' : '') + plural(errs.length, 'person\'s submissions', 'people\'s submissions') + ' could not be loaded. ' + (errs[0].err.message || ''); kind = 'warn' }
-      if (V.revErr) { text = (text ? text + ' ' : '') + 'Review statuses could not be loaded. ' + (V.revErr.message || ''); kind = 'warn' }
+      if (revErrs.length) { text = (text ? text + ' ' : '') + 'Review statuses could not be loaded. ' + (revErrs[0].revErr.message || ''); kind = 'warn' }
       setNote(U.revState, text, kind)
       syncList(U.revList, rows.slice(0, V.shown).map(function (it) { return { key: it.key, sig: sig(it), data: it } }), function (it) { return card(it, true) }, U.revH, V.lastAct)
       more(U.revMore, rows.length, U.revList)
@@ -600,10 +617,12 @@
       V.busy[it.key] = 'review'
       sectionMsg('')
       render()
-      var path = 'review/' + it.key
-      var p = st === 'waiting' ? C.remove(path) : C.save(path, { v: 1, status: st, at: Date.now() })
+      var path = 'review/' + it.uid + '/items/' + it.id, body = { v: 1, status: st, at: Date.now() }
+      var p = st === 'waiting' ? C.remove(path) : C.save(path, body)
       p.then(function () {
         delete V.busy[it.key]
+        var P = V.people[it.uid]
+        if (P && !P.revUnsub) { if (st === 'waiting') delete P.reviews[it.id]; else P.reviews[it.id] = normReview(body) } // read once, not live: show it now
         UI.toast(st === 'waiting' ? 'Moved back to waiting.' : st === 'approved' ? 'Approved.' : 'Marked “Not used”.')
         render()
       }, function (e) {
@@ -647,7 +666,9 @@
         deletePhotos(unshared(it)).then(function (skipped) {
           return C.remove('teacher/' + it.uid + '/items/' + it.id).then(function () {
             var tail = []
-            if (owner) tail.push(C.remove('review/' + it.key).then(null, function () {}))
+            if (owner) tail.push(C.remove('review/' + it.uid + '/items/' + it.id).then(null, function () {}))
+            var P = owner && V.people[it.uid]
+            if (P && !P.unsub) { delete P.items[it.id]; delete P.reviews[it.id] } // read once, not live: take it off the list now
             if (mine) tail.push(C.touchIndex('teacher', Math.max(0, before - 1)).then(null, function () {}))
             return Promise.all(tail).then(function () { return skipped })
           })

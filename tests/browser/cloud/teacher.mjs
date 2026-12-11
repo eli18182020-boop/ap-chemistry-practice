@@ -5,9 +5,10 @@
 // 1600 px, EXIF and GPS gone); "Waiting for review"; the owner (same context) sees it with the sender's name and approves it; the sender
 // sees "Approved" live and after a reload; another friend and a viewer see none of it; a Contributor sends one; "Not used" and "Back
 // to waiting"; 'applied' shows "Added to the practice tests"; the banner and its Copy button; the photo viewer and its keys; links to
-// one submission; delete (cancel, own, owner); a photo that fails to upload part-way; a viewer whose level is not told; a slow and
-// a failing database; photo limits and files that are not photos; the owner adding one; no sideways scroll at 320 and 375 px;
-// screenshots at 1280 and 375 px, light and dark (owner, sender, a view-only friend).
+// one submission; delete (cancel, own, owner); the owner with many people (listeners bounded, people read once); a photo that fails
+// to upload part-way; a viewer whose level is not told; a slow and a failing database; photo limits and files that are not photos;
+// the owner adding one; no sideways scroll at 320 and 375 px; screenshots at 1280 and 375 px, light and dark (owner, sender, a
+// view-only friend).
 export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
   const J = x => JSON.stringify(x)
   const LINE = 'Add the approved teacher-format photos.'
@@ -16,6 +17,7 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
   const file = (name, mimeType, b64) => ({ name, mimeType, buffer: Buffer.from(b64, 'base64') })
   const shot = (p, name, full = true) => p.screenshot({ path: SHOTS + 'teacher-' + name + '.png', fullPage: full })
   const drawn = p => p.waitForFunction(() => document.querySelector('.teacher-intro') && document.querySelector('.teacher-who') && document.querySelector('.teacher-who').textContent, null, { timeout: 8000 })
+  const revPath = key => 'review/' + key.split('~')[0] + '/items/' + key.split('~')[1] // a card's key is <uid>~<itemId>
   const docs = async (p, prefix) => Object.fromEntries(Object.entries(await H.dump(p)).filter(([k]) => k.startsWith(prefix)))
   const assetRows = p => p.evaluate(() => { const out = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith('__mockasset:')) { const a = JSON.parse(localStorage.getItem(k)); out[k.slice(12)] = { type: a.type, by: a.by } } } return out })
   const cards = (p, sel) => p.evaluate(sel => [...document.querySelectorAll(sel + ' .teacher-card')].map(c => ({ key: c.getAttribute('data-key'), title: c.querySelector('.teacher-card-title').textContent,
@@ -84,12 +86,13 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
       const rules = /Crop out names and grades/.test(r.rules) && /haven't taken yet/.test(r.rules) && /Describe the format/.test(r.rules) && /layout/.test(r.rules) && /graded/.test(r.rules) &&
         /No question in them is copied, reworded or rebuilt/.test(r.rules) && /removes hidden details/.test(r.rules) && /never your name/.test(r.rules)
       ok(rules, 'teacher (' + role + '): the rules are shown in plain words (crop names and grades, no unreleased tests, describe the format, format only, metadata removed, no names stored)')
-      if (role === 'owner') ok(r.form && r.photos && r.review && !r.own && /Only you see these photos and notes/.test(r.privacy) && /Other friends can't/.test(r.privacy) && r.order[1] === 'teacher-review',
-        'owner: the Review list comes first, then the same form with photos; the notice says only you see them')
-      else if (role === 'editor' || role === 'contributor') ok(r.form && r.photos && r.own && !r.review && /Only you and the page owner can see your photos and notes/.test(r.privacy) && /Other friends can't see them/.test(r.privacy) && /You send a photo/.test(r.steps),
-        role + ': the form with photos and “Your submissions”, no Review tools; the notice says only they and the page owner see them')
-      else if (role === 'viewer') ok(!r.form && !r.own && !r.review && /view-only/.test(r.cant) && /Send the photos to the page owner/.test(r.cant) && r.order[0] === 'teacher-cant' && !/You send a photo/.test(r.steps),
-        'viewer: no form; first an explanation that access is view-only and to send the photos to the page owner, then the rules')
+      if (role === 'owner') ok(r.form && r.photos && r.review && !r.own && /Only you see these photos and notes/.test(r.privacy) && /Other friends can't/.test(r.privacy) && J(r.order) === J(['teacher-review', 'teacher-send', 'teacher-intro']) && /add them with the form above/.test(r.steps),
+        'owner: the Review list comes first (after the hero and the short notice), then the same form with photos, then the rules and next steps; the notice says only you see them (' + r.order.join(', ') + ')')
+      else if (role === 'editor' || role === 'contributor') ok(r.form && r.photos && r.own && !r.review && /Only you and the page owner can see your photos and notes/.test(r.privacy) && /Other friends can't see them/.test(r.privacy) && /You send a photo/.test(r.steps) &&
+        J(r.order) === J(['teacher-intro', 'teacher-send', 'teacher-own']), role + ': the rules, then the form with photos and “Your submissions”, no Review tools; the notice says only they and the page owner see them')
+      else if (role === 'viewer') ok(!r.form && !r.own && !r.review && /view-only/.test(r.cant) && /Send the photos to the page owner/.test(r.cant) && J(r.order) === J(['teacher-cant', 'teacher-intro']) && !/You send a photo/.test(r.steps) &&
+        /You can still ask Claude/.test(r.who) && /page owner another way/.test(r.who) && !/edit access|ask the page owner/i.test(r.who),
+        'viewer: no form; first an explanation that access is view-only and to send the photos to the page owner, then the rules; the who line says what view-only allows (“' + r.who + '”)')
       else if (role === 'signedout') ok(!r.form && /Sign in to Claude/.test(r.cant) && /send the photos to the page owner/.test(r.cant), 'signed out: no form; sign in, or send the photos to the page owner')
       else ok(!r.form && /Open this page in Claude/.test(r.cant) && /only when this page is open in Claude/.test(r.cant), 'no window.claude: no form; it says the tab works only in Claude')
       if (role === 'viewer') { // what a view-only friend sees, on a computer and a phone
@@ -226,8 +229,9 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
       ok(before === J(await docs(own.page, 'teacher/')) + J(await docs(own.page, 'review/')), 'opening the tab writes nothing')
       await btn(own.page, edKey, 'approve').click()
       await own.page.waitForFunction(() => /Nothing is waiting for review/.test(document.querySelector('.teacher-review .teacher-list-state').textContent), null, { timeout: 5000 })
-      const rev = (await H.dump(own.page))['review/' + edKey]
-      ok(rev && rev.v === 1 && rev.status === 'approved' && rev.at > 0 && J(Object.keys(rev).sort()) === J(['at', 'status', 'v']), 'Approve writes review/<uid>~<id> = { v: 1, status: “approved”, at }')
+      const all = await H.dump(own.page), rev = all[revPath(edKey)]
+      ok(rev && rev.v === 1 && rev.status === 'approved' && rev.at > 0 && J(Object.keys(rev).sort()) === J(['at', 'status', 'v']) && J(Object.keys(all).filter(k => k.startsWith('review/'))) === J([revPath(edKey)]),
+        'Approve writes review/<uid>/items/<id> = { v: 1, status: “approved”, at }, and nothing else under review/')
       ok(J(await counts(own.page)) === J({ waiting: 0, approved: 1, applied: 0, rejected: 0, all: 1 }), 'the counts follow: Waiting 0, Approved 1')
       const fa = await own.page.evaluate(() => document.activeElement && (document.activeElement.id || document.activeElement.className))
       ok(/teacher-rev-h/.test(fa), 'the approved card left the Waiting list and focus moved to the list heading, not lost (' + fa + ')')
@@ -292,15 +296,15 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
       await btn(own.page, conKey, 'reject').click()
       await waitChip(own.page, '.teacher-review', conKey, 'Not used')
       await waitChip(con.page, '.teacher-own', conKey, 'Not used')
-      ok((await H.dump(own.page))['review/' + conKey].status === 'rejected', 'Not used writes status “rejected” and the Contributor sees “Not used”')
+      ok((await H.dump(own.page))[revPath(conKey)].status === 'rejected', 'Not used writes status “rejected” and the Contributor sees “Not used”')
       await btn(own.page, conKey, 'waiting').click()
       await waitChip(own.page, '.teacher-review', conKey, 'Waiting for review')
       await waitChip(con.page, '.teacher-own', conKey, 'Waiting for review')
-      ok(!(await H.dump(own.page))['review/' + conKey], 'Back to waiting removes the review document, and the Contributor sees “Waiting for review” again')
+      ok(!(await H.dump(own.page))[revPath(conKey)], 'Back to waiting removes the review document, and the Contributor sees “Waiting for review” again')
     })
 
     await step('teacher: “applied” shows as Added to the practice tests', async () => {
-      await own.page.evaluate(k => window.__mock.seed({ ['review/' + k]: { v: 1, status: 'applied', at: Date.now(), note: 'Added data-table sets to Unit 6.' } }), edKey)
+      await own.page.evaluate(p => window.__mock.seed({ [p]: { v: 1, status: 'applied', at: Date.now(), note: 'Added data-table sets to Unit 6.' } }), revPath(edKey))
       await waitChip(ed.page, '.teacher-own', edKey, 'Added to the practice tests')
       const e = (await cards(ed.page, '.teacher-own'))[0]
       ok(/Note: Added data-table sets to Unit 6\./.test(e.text) && /now part of the class-style practice tests/.test(e.text), 'the sender sees “Added to the practice tests” and Claude\'s short note')
@@ -367,7 +371,7 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
       ok(true, 'it disappears from the owner\'s open Review list')
       const conPhotos = Object.entries(await H.dump(own.page)).find(([k]) => k.startsWith('teacher/u_contrib01/items/'))[1].photos.map(x => x.id)
       await btn(own.page, conKey, 'approve').click()
-      await own.page.waitForFunction(k => (window.__mock.dump()['review/' + k] || {}).status === 'approved', conKey)
+      await own.page.waitForFunction(p => (window.__mock.dump()[p] || {}).status === 'approved', revPath(conKey))
       await waitChip(own.page, '.teacher-review', conKey, 'Approved')
       await btn(own.page, conKey, 'delete').click()
       const omsg = await own.page.locator('.dlg .dlg-msg').innerText()
@@ -375,7 +379,7 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
       await own.page.waitForFunction(() => document.querySelectorAll('.teacher-review .teacher-card').length === 0, null, { timeout: 6000 })
       await own.page.waitForTimeout(200)
       const d2 = await H.dump(own.page), rows2 = await assetRows(own.page)
-      ok(/your review of it/.test(omsg) && !Object.keys(d2).some(k => k.startsWith('teacher/u_contrib01/items/')) && !d2['review/' + conKey] && conPhotos.every(id => !rows2[id]),
+      ok(/your review of it/.test(omsg) && !Object.keys(d2).some(k => k.startsWith('teacher/u_contrib01/items/')) && !d2[revPath(conKey)] && conPhotos.every(id => !rows2[id]),
         'the owner deletes a friend\'s submission: the item, its review and its photo are gone')
       await con.page.waitForFunction(() => document.querySelectorAll('.teacher-own .teacher-card').length === 0, null, { timeout: 6000 })
       ok(/No submissions yet/.test(await own.page.locator('.teacher-review .teacher-list-state').innerText()), 'the Contributor\'s list empties too, and the owner sees “No submissions yet”')
@@ -401,6 +405,42 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
   } finally {
     await ctx.close()
   }
+
+  await step('teacher: the owner with many people: listeners stay bounded, and statuses work for people read once and live', async () => {
+    const t0 = Date.now(), seed = {}, N = 25
+    for (let k = 0; k < N; k++) { // u_many00 is the most recently active; from u_many20 on they are read once, not live
+      const u = 'u_many' + String(k).padStart(2, '0')
+      seed['teacher/' + u] = { v: 1, n: 1, updated: t0 - k * 1000 }
+      seed['teacher/' + u + '/items/m' + k + 'aaa'] = { v: 1, unit: 1 + (k % 6), topic: '', kind: 'worksheet', label: '', note: 'Format note number ' + k + ' for the list.', photos: [], created: t0 - k * 1000, updated: t0 - k * 1000 }
+    }
+    seed['review/u_many24/items/m24aaa'] = { v: 1, status: 'approved', at: t0 }
+    seed['review/u_many01/items/m1aaa'] = { v: 1, status: 'rejected', at: t0 }
+    const o = await openAs('owner', { hash: 'teacher', seed, tag: 'teacher-many' })
+    const p = o.page
+    await drawn(p)
+    await p.waitForFunction(n => document.querySelectorAll('.teacher-review .teacher-card').length >= 1 && document.querySelector('.teacher-filters [data-f="all"] .teacher-n').textContent === String(n), N, { timeout: 8000 })
+    await p.locator('.teacher-filters [data-f="all"]').click()
+    await p.waitForFunction(n => document.querySelectorAll('.teacher-review .teacher-card').length === n, N, { timeout: 8000 })
+    await waitChip(p, '.teacher-review', 'u_many24~m24aaa', 'Approved')
+    const n = await p.evaluate(() => window.__mock.listeners())
+    ok(n === 41, 'owner with ' + N + ' people: 41 listeners (the index, then items and reviews for the 20 most recently active people), well under 64 (' + n + ')')
+    ok(J(await counts(p)) === J({ waiting: 23, approved: 1, applied: 0, rejected: 1, all: 25 }) && (await cards(p, '.teacher-review')).find(c => c.key === 'u_many01~m1aaa').chip === 'Not used',
+      'statuses show for live people and for people read once: ' + J(await counts(p)))
+    await btn(p, 'u_many23~m23aaa', 'approve').click()
+    await waitChip(p, '.teacher-review', 'u_many23~m23aaa', 'Approved')
+    await btn(p, 'u_many24~m24aaa', 'waiting').click()
+    await waitChip(p, '.teacher-review', 'u_many24~m24aaa', 'Waiting for review')
+    const d = await H.dump(p)
+    ok(d['review/u_many23/items/m23aaa'].status === 'approved' && !d['review/u_many24/items/m24aaa'], 'Approve and Back to waiting on people read once write review/<uid>/items/<id> and show at once')
+    await btn(p, 'u_many22~m22aaa', 'delete').click()
+    await p.locator('.dlg').getByRole('button', { name: 'Delete', exact: true }).click()
+    await p.waitForFunction(() => !document.querySelector('.teacher-card[data-key="u_many22~m22aaa"]'), null, { timeout: 6000 })
+    ok(!(await H.dump(p))['teacher/u_many22/items/m22aaa'], 'deleting the submission of a person read once takes it off the list at once')
+    await p.evaluate(() => window.__mock.seed({ 'review/u_many02/items/m2aaa': { v: 1, status: 'applied', at: Date.now(), note: 'Added.' } })) // as Claude marks one applied
+    await waitChip(p, '.teacher-review', 'u_many02~m2aaa', 'Added to the practice tests')
+    ok(true, 'a review written elsewhere shows live for one of the 20 most recently active people')
+    await o.close()
+  })
 
   await step('teacher: photo limits and files that are not photos', async () => {
     const a = await openAs('editor', { hash: 'teacher', tag: 'teacher-limits' })

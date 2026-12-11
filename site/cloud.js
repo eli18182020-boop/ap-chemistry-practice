@@ -6,7 +6,7 @@
    Data model (rules in tools/capabilities.json, enforced by the platform):
      teacher/<uid>               index doc { v: 1, n, updated }      (written by its person; lets the owner's listing find them)
      teacher/<uid>/items/<id>    one Teacher format submission       (its person and the owner read it; nobody else)
-     review/<uid>~<itemId>       { v: 1, status, at, note? }         (written only by the owner; everyone signed in may read)
+     review/<uid>/items/<itemId> { v: 1, status, at, note? }         (written only by the owner; its person and the owner read it)
      asks/<uid>                  index doc { v: 1, n, updated }
      asks/<uid>/items/<id>       one Ask Claude question and answer  (its person and the owner read it; nobody else)
      data/users/<uid>/...        each person's private progress (site/store.js)
@@ -232,7 +232,8 @@
     if (i.reason === 'signed-out') return 'Sign in to Claude to use this tab.'
     if (i.reason === 'no-db') return 'This view cannot reach the page\'s saved data, so nothing can be sent or seen here.'
     if (i.isOwner) return 'You own this page. You can see everything your friends send here.'
-    if (i.canWrite === false) return 'Your access to this page is view-only, so nothing you add here can be sent to the page owner. Ask the page owner for edit access.'
+    if (i.canWrite === false) return 'Your access to this page is view-only.' + (i.sample ? ' You can still ask Claude, and your questions stay on this device.' : '') +
+      ' Photos can be sent to the page owner another way, like by text.'
     if (i.canUpload) return 'You can send questions and photos. Only you and the page owner can see what you send.'
     return 'You can send questions, but this view cannot upload photos. Only you and the page owner can see what you send.'
   }

@@ -143,7 +143,7 @@ await step('the rules, through App.Cloud (pages sharing one context)', async () 
   ok(res, 'a Contributor writes and reads their own teacher/<uid> item and index')
   const r2 = await run(ed, async () => {
     const other = await App.Cloud.read('teacher/u_contrib01/items/c1'), idx = await App.Cloud.read('teacher/u_contrib01')
-    const rev = await App.Cloud.save('review/u_contrib01~c1', { v: 1, status: 'approved', at: Date.now() }).then(() => 'saved', e => e.code)
+    const rev = await App.Cloud.save('review/u_contrib01/items/c1', { v: 1, status: 'approved', at: Date.now() }).then(() => 'saved', e => e.code)
     const theirs = await App.Cloud.save('asks/u_contrib01/items/x', { v: 1 }).then(() => 'saved', e => e.code)
     return { other: other.exists, idx: idx.exists, rev, theirs, cw: App.Cloud.info().canWrite }
   })
@@ -163,23 +163,24 @@ await step('the rules, through App.Cloud (pages sharing one context)', async () 
   const r3 = await run(own, async () => {
     window.__stop()
     const item = await App.Cloud.read('teacher/u_editor01/items/e1')
-    await App.Cloud.save('review/u_editor01~e1', { v: 1, status: 'approved', at: Date.now() })
+    await App.Cloud.save('review/u_editor01/items/e1', { v: 1, status: 'approved', at: Date.now() })
+    await App.Cloud.save('review/u_viewer01/items/v1', { v: 1, status: 'rejected', at: Date.now() })
     const n = await App.Cloud.names(['u_editor01', 'u_owner01', 'u_ghost'])
     return { item: item.exists && item.data.label, n }
   })
   ok(r3.item === 'Period 3', 'the owner reads any friend\'s submission')
   ok(J(r3.n) === J({ u_editor01: 'Eddie Editor', u_owner01: 'You', u_ghost: 'Someone' }), 'App.Cloud.names(): a friend\'s name, You, and Someone for an unknown id')
-  const r4 = await run(ed, async () => (await App.Cloud.read('review/u_editor01~e1')).data.status)
+  const r4 = await run(ed, async () => (await App.Cloud.read('review/u_editor01/items/e1')).data.status)
   ok(r4 === 'approved', 'the Editor can read the owner\'s review of their own submission')
   const vw = await openAs('viewer', { context: ctx, hash: 'teacher', tag: 'viewer-rules' })
   const r5 = await run(vw, async () => {
     const before = window.__mock.refused
     const e = await App.Cloud.save('asks/u_viewer01/items/v1', { v: 1, text: 'q' }).then(() => null, e => e)
-    const rev = await App.Cloud.read('review/u_editor01~e1')
-    return { code: e && e.code, msg: e && e.message, tried: window.__mock.refused - before, rev: rev.exists }
+    const rev = (await App.Cloud.read('review/u_editor01/items/e1')).exists || (await App.Cloud.read('review/u_viewer01/items/v1')).exists
+    return { code: e && e.code, msg: e && e.message, tried: window.__mock.refused - before, rev }
   })
   ok(r5.code === 'read_only' && r5.tried === 0 && /view-only/.test(r5.msg), 'a viewer\'s save is stopped before it is sent: “' + r5.msg + '”')
-  ok(r5.rev, 'a viewer can read review documents (read: view)')
+  ok(!r5.rev, 'a viewer reads no review document, not even one at their own review/<uid>/items (reading your own needs Contributor or Editor)')
   const vn = await openAs('viewer', { context: ctx, canNull: true, hash: 'teacher', tag: 'viewer-null-rules' })
   const r6 = await run(vn, async () => {
     await App.Cloud.ready(); let ch = 0; App.Cloud.on('change', () => { ch++ })
