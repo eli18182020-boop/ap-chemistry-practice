@@ -21,7 +21,7 @@ const step = async (label, fn) => { try { await fn() } catch (e) { fails++; cons
 await page.goto(URL)
 await page.waitForSelector('h1:has-text("AP Chemistry final practice")', { timeout: 15000 })
 ok(true, 'home loads')
-ok(await page.locator('.preset').count() === 5, 'five ways to start')
+ok(await page.locator('.preset').count() === 6, 'six ways to start')
 ok(await page.locator('.tile').count() === 6, 'six unit tiles')
 await page.screenshot({ path: SHOTS + '01-home.png', fullPage: true })
 

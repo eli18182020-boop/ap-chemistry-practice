@@ -24,7 +24,7 @@ node tools/test-gen.mjs                      # check every generator
 for t in tests/*.test.mjs; do node "$t" || break; done   # engine, store, adaptive, app and cloud checks
 node tools/dist.mjs                          # package site/ into dist/
 node tests/browser/serve.mjs "$PWD/dist" 8766 &   # serve dist/ locally (or "$PWD/site" while working); stop it when done
-E2E_URL=http://127.0.0.1:8766/ node tests/browser/e2e.mjs   # also e2e2, e2e3, e2e-class, e2e-tabs (header and the tabs; per-tab checks in tests/browser/tabs/)
+E2E_URL=http://127.0.0.1:8766/ node tests/browser/e2e.mjs   # also e2e2, e2e3, e2e-class, e2e-classfrq (Class-style FRQ final), e2e-tabs (header and the tabs; per-tab checks in tests/browser/tabs/)
 E2E_URL=http://127.0.0.1:8766/ node tests/browser/e2e-cloud.mjs   # Ask Claude, Teacher format and the shared data, for every role, with the mock platform (about 2 minutes)
 ```
 

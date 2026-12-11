@@ -10,8 +10,11 @@
     full: { title: 'Full practice final', nMcq: 60, long: 3, short: 3, blurb: 'Every topic in Units 1–6 at least once, plus six free-response questions (one per unit).' },
     half: { title: 'Half-length exam', nMcq: 30, long: 1, short: 2, blurb: 'Thirty questions weighted toward your weaker topics, plus three free-response questions.' },
     quick: { title: 'Quick check', nMcq: 15, long: 0, short: 0, blurb: 'Fifteen mixed questions when you only have twenty minutes.' },
-    'class': { title: 'Class-style test', nMcq: 23, long: 0, short: 0, blurb: 'Twenty-three questions, one point each, written the way your teacher writes tests: about two thirds on one unit and one third review.' }
+    'class': { title: 'Class-style test', nMcq: 23, long: 0, short: 0, blurb: 'Twenty-three questions, one point each, written the way your teacher writes tests: about two thirds on one unit and one third review.' },
+    // free response only; long and short give the time estimate (the questions themselves come from pickClassFrqs)
+    classfrq: { title: 'Class-style FRQ final', nMcq: 0, long: 2, short: 6, blurb: 'Free-response questions from Units 1–6, mixed together and written the way your teacher writes the semester FRQ review: numbered parts, calculations that build on the answer before, and "show all work."' }
   }
+  var CLASS_FRQ = { n: 8, long: 2, maxLong: 3 } // the class-style FRQ final: 8 questions, 2 long when there is a choice, never more than 3
 
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
   function shuffle(arr, r) { var c = arr.slice(); for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = c[i]; c[i] = c[j]; c[j] = t } return c }
@@ -240,17 +243,24 @@
     }
   }
 
+  function frqTries(state, id) { var s = state.frqSeen[id]; return s ? s.n || 0 : 0 }
+  function frqLast(state, id) { var s = state.frqSeen[id]; return s ? s.last || 0 : 0 }
+  /** Free-response questions in rotation order: least attempted first, then the one attempted longest ago. The list is shuffled
+      first, so questions that tie come in a random (seeded) order. first(f) → number: a higher one ranks ahead of both. */
+  function rankFrqs(list, state, r, first) {
+    return shuffle(list, r).sort(function (a, b) {
+      if (first) { var d = first(b) - first(a); if (d) return d }
+      return frqTries(state, a.id) - frqTries(state, b.id) || frqLast(state, a.id) - frqLast(state, b.id)
+    })
+  }
   function pickFrqs(config, state, r) {
     var nLong = config.long || 0, nShort = config.short || 0, out = []
     if (config.frqIds) return config.frqIds.filter(function (id, i) { return B.frq[id] && config.frqIds.indexOf(id) === i }) // these exact questions, in this order
     if (!nLong && !nShort) return out
-    function fresh(f) { var s = state.frqSeen[f.id]; return s ? s.n : 0 }
+    function fresh(f) { return frqTries(state, f.id) }
     var wantTopics = config.frqTopics || null
     function rank(list) {
-      return shuffle(list, r).sort(function (a, b) {
-        if (wantTopics) { var oa = a.topics.filter(function (t) { return wantTopics.indexOf(t) >= 0 }).length, ob = b.topics.filter(function (t) { return wantTopics.indexOf(t) >= 0 }).length; if (oa !== ob) return ob - oa }
-        return fresh(a) - fresh(b)
-      })
+      return rankFrqs(list, state, r, wantTopics ? function (f) { return f.topics.filter(function (t) { return wantTopics.indexOf(t) >= 0 }).length } : null)
     }
     var units = shuffle(config.frqUnits || config.units, r), usedUnits = {}
     // Units that have had the least free-response practice go first.
@@ -276,6 +286,66 @@
     return out.sort(function (a, b) { return B.frq[a].unit - B.frq[b].unit || (B.frq[a].kind === 'long' ? -1 : 1) })
   }
   function unitFrqCount(state, u) { var n = 0; (B.frqByUnit[u] || []).forEach(function (f) { if (state.frqSeen[f.id]) n += state.frqSeen[f.id].n }); return n }
+
+  // ---------- the class-style FRQ final ----------
+  /** The free-response questions of a class-style FRQ final (preset 'classfrq'), put together like the teacher's semester FRQ
+      review. One question from each unit that has any, least practised units first: a class-style one ("style": "class",
+      short before long), else that unit's AP-style one (short before long). The rest of the n places go to class-style
+      questions first, long ones until there are opts.long, spread over the units. Never more than opts.maxLong long questions.
+      Within each choice the least attempted question comes first, then the one attempted longest ago (rankFrqs), and an id
+      in opts.avoid only when nothing else fits. Finally a seeded shuffle mixes the units (see mixUnits), since the teacher's
+      packet is not grouped by unit. opts: { n (8), long (2), maxLong (3), units ([1–6]), avoid: [ids, e.g. the questions just
+      drawn], pool: [free-response records to choose from instead of the bank's] }. Needs no DOM; deterministic for a given
+      state, seed and options. Returns question ids in the order to ask them (fewer than n only when nothing else fits within maxLong). */
+  function pickClassFrqs(state, seed, opts) {
+    opts = opts || {}
+    var r = rng(seed === undefined ? Date.now() : seed), n = opts.n > 0 ? opts.n : CLASS_FRQ.n
+    var target = opts.long >= 0 ? opts.long : CLASS_FRQ.long, cap = opts.maxLong >= 0 ? opts.maxLong : CLASS_FRQ.maxLong
+    var pool = opts.pool || Object.keys(B.frq).map(function (id) { return B.frq[id] })
+    var units = opts.units || [1, 2, 3, 4, 5, 6], byUnit = {}, unitOfId = {}, avoid = {}
+    pool.forEach(function (f) { if (units.indexOf(f.unit) >= 0) { (byUnit[f.unit] = byUnit[f.unit] || []).push(f); unitOfId[f.id] = f.unit } })
+    ;(opts.avoid || []).forEach(function (id) { avoid[id] = 1 })
+    var out = [], nLong = 0, perUnit = {}
+    function isClass(f) { return f.style === 'class' }
+    function isLong(f) { return f.kind === 'long' }
+    function free(f) { return out.indexOf(f.id) < 0 && (!isLong(f) || nLong < cap) }
+    function rank(list) { return rankFrqs(list, state, r, function (f) { return avoid[f.id] ? 0 : 1 }) }
+    function add(f) { out.push(f.id); perUnit[f.unit] = (perUnit[f.unit] || 0) + 1; if (isLong(f)) nLong++ }
+    function tried(u) { var k = 0; byUnit[u].forEach(function (f) { k += frqTries(state, f.id) }); return k }
+    // one from each unit
+    shuffle(Object.keys(byUnit).map(Number), r).sort(function (a, b) { return tried(a) - tried(b) }).forEach(function (u) {
+      if (out.length >= n) return
+      var left = byUnit[u].filter(free)
+      var tiers = [[true, false], [true, true], [false, false], [false, true]]
+      for (var t = 0; t < tiers.length; t++) {
+        var list = left.filter(function (f) { return isClass(f) === tiers[t][0] && isLong(f) === tiers[t][1] })
+        if (list.length) { add(rank(list)[0]); return }
+      }
+    })
+    // the rest: class style first, then long or short (long while fewer than opts.long), then the units with fewest so far
+    while (out.length < n) {
+      var cand = []
+      Object.keys(byUnit).forEach(function (u) { byUnit[u].forEach(function (f) { if (free(f)) cand.push(f) }) })
+      if (!cand.length) break
+      var wantLong = nLong < target
+      add(rank(cand).sort(function (a, b) {
+        return ((isClass(a) ? 0 : 1) - (isClass(b) ? 0 : 1)) || ((isLong(a) === wantLong ? 0 : 1) - (isLong(b) === wantLong ? 0 : 1)) || ((perUnit[a.unit] || 0) - (perUnit[b.unit] || 0))
+      })[0])
+    }
+    return mixUnits(out, function (id) { return unitOfId[id] }, r)
+  }
+  /** A seeded shuffle of questions that mixes the units: no two questions from one unit side by side when that can be avoided,
+      and (with three or more questions) not in unit order. unit(id) → the question's unit. */
+  function mixUnits(ids, unit, r) {
+    var best = ids.slice(), bestBad = Infinity
+    for (var t = 0; t < 60 && bestBad > 0; t++) {
+      var o = shuffle(ids, r), bad = 0, sorted = true
+      for (var i = 1; i < o.length; i++) { if (unit(o[i]) === unit(o[i - 1])) bad++; if (unit(o[i]) < unit(o[i - 1])) sorted = false }
+      if (o.length > 2 && sorted) bad += 0.5
+      if (bad < bestBad) { best = o; bestBad = bad }
+    }
+    return best
+  }
 
   /** Builds an exam. config: { kind, title, units, topics?, nMcq, long, short, difficulty, order, mode, timed, focus?, ids?, convDrill?, frqIds? }
       nMcq 0 (or missing) gives no multiple choice; frqIds picks exactly those free-response questions. */
@@ -822,7 +892,7 @@
     return { ok: ok, repeat: rep, cleared: cleared, justMastered: justMastered, mastered: T.mastered, streak: T.streak, level: T.level, need: ADAPT.need, owed: adaptOwed(state, t), topic: t, key: r1.key, secs: r1.secs }
   }
 
-  g.Engine = { init: init, bank: function () { return B }, PRESETS: PRESETS, SKILLS: SKILLS, emptyState: emptyState, buildExam: buildExam, question: question, keyPos: keyPos, score: score, record: record, foldFrq: foldFrq,
+  g.Engine = { init: init, bank: function () { return B }, PRESETS: PRESETS, SKILLS: SKILLS, emptyState: emptyState, buildExam: buildExam, pickClassFrqs: pickClassFrqs, CLASS_FRQ: CLASS_FRQ, question: question, keyPos: keyPos, score: score, record: record, foldFrq: foldFrq,
     analyze: analyze, recommend: recommend, topicStats: topicStats, mastery: mastery, apBand: apBand, rng: rng, shuffle: shuffle,
     // practice outside a test (the Adaptive, FRQ, Study guide and Results tabs)
     pickOne: pickOne, recordOne: recordOne, itemFor: itemFor, packItem: packItem, unpackItem: unpackItem,

@@ -142,3 +142,9 @@ no names.
 `kind: "class"` in the engine: 23 multiple-choice questions, one focus unit (about two thirds) plus review questions
 from the earlier units (about one third), class-style questions preferred, no free response, one point each. With no
 focus unit it is a class-style final over Units 1–6.
+
+`kind: "classfrq"` (the **Class-style FRQ final** card): free response only, no multiple choice. `Engine.pickClassFrqs`
+chooses 8 questions: at least one from each of Units 1–6, class-style questions (`"style": "class"`) first and a unit's
+AP-style ones (short first) only where that unit has no class-style question, about 2 long and never more than 3, the
+least practised questions first. Then it shuffles them so the units are mixed (no two from one unit side by side), as in
+the teacher's packet. "Different questions" and "New version of this test" choose again, away from the last set.

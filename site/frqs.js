@@ -14,7 +14,7 @@
 
   var MINUTES = { long: 23, short: 9 } // 3 × 23 + 4 × 9 = 105, the AP exam's free-response time (same pace as Build your own)
   var TYPES = [['all', 'All', 'Every type'], ['long', 'Long', 'AP-style long questions, 10 points'], ['short', 'Short', 'AP-style short questions, 4 points'],
-    ['class', 'Class style', 'Long questions in the style of your class worksheets']]
+    ['class', 'Class style', 'Long and short questions written the way your teacher writes worksheets and the FRQ review']]
   // Sketch pads: strokes are kept as [['x,y', ...], ...] in a 400 × 250 box (whole numbers), thinned as they are drawn and capped
   // so one question's saved work stays small (about 10 bytes a point: at most ~15 KB a pad, ~40 KB a question).
   var PAD = { w: 400, h: 250, step: 2.5, padCap: 1500, frqCap: 4000 }
@@ -27,6 +27,7 @@
     var B = S().B
     return Object.keys(B.frq).map(function (k) { return B.frq[k] }).sort(function (a, b) { return a.unit - b.unit || n2(a.id) - n2(b.id) || (a.id < b.id ? -1 : 1) })
   }
+  /** The Type filter a question belongs to: every class-style question (long or short) is under Class style, so Long and Short hold the AP-style ones. */
   function typeOf(f) { return f.style === 'class' ? 'class' : f.kind === 'long' ? 'long' : 'short' }
   function getFilter() {
     var p = App.pref('frqFilter') || {}, unit = +p.unit || 0, type = p.type
@@ -40,8 +41,10 @@
     var t = TYPES.filter(function (x) { return x[0] === flt.type })[0]
     return (flt.unit ? 'Unit ' + flt.unit : 'All units') + ', ' + (flt.type === 'all' ? 'all types' : t[1].toLowerCase() + ' questions')
   }
+  /** Suggested minutes and the "Long · 10 points" label go by length (kind), whatever the style, so a class-style short question
+      reads "Short · 4 points" with the short pace. */
   function minutes(f) { return f.kind === 'long' ? MINUTES.long : MINUTES.short }
-  function kindLabel(f) { return (f.kind === 'long' ? 'Long' : 'Short') + ' · ' + f.points + ' points' }
+  function kindLabel(f) { return (f.kind === 'long' ? 'Long' : 'Short') + ' · ' + f.points + (f.points === 1 ? ' point' : ' points') }
   function plainTitle(f) { return Rich.plain(f.title) }
   function shortDate(ms) {
     try {
@@ -307,7 +310,7 @@
     page.appendChild(h('header', { class: 'hero' },
       h('p', { class: 'eyebrow' }, h('a', { href: '#frq', text: 'Free response' }), ' / Unit ' + f.unit),
       h1,
-      h('p', { class: 'lede', text: 'Unit ' + f.unit + ' · ' + kindLabel(f) + ' · about ' + minutes(f) + ' minutes' + (typeOf(f) === 'class' ? ' · in the style of your class worksheets' : '') })))
+      h('p', { class: 'lede', text: 'Unit ' + f.unit + ' · ' + kindLabel(f) + ' · about ' + minutes(f) + ' minutes' + (typeOf(f) === 'class' ? ' · written the way your teacher writes worksheets and the FRQ review' : '') })))
 
     // where this question sits in the current list
     var pick = h('div', { class: 'frq-pick' })

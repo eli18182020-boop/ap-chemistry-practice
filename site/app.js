@@ -306,7 +306,8 @@
       UI.confirm('Replace the test in progress?', 'You have answered questions in “' + S.session.title + '”. Starting a new test discards that work.', 'Discard and start', true).then(function (yes) { if (yes) begin() })
     } else begin()
   }
-  App.presetConfig = function (key, mode) {
+  /** The configuration of a Practice home card. opts (classfrq only): { avoid: [free-response ids to draw only when nothing else fits] }. */
+  App.presetConfig = function (key, mode, opts) {
     var p = Engine.PRESETS[key]
     var cfg = { kind: key, title: p.title, nMcq: p.nMcq, long: p.long, short: p.short, units: [1, 2, 3, 4, 5, 6], difficulty: 'standard', order: 'mixed', mode: mode, timed: mode === 'exam' }
     if (key === 'class') {
@@ -315,6 +316,16 @@
       if (cu) { cfg.classUnit = cu; cfg.units = [1, 2, 3, 4, 5, 6].filter(function (u) { return u <= cu }); cfg.title = 'Unit ' + cu + ' class-style test' }
       else cfg.title = 'Class-style test, Units 1–6'
     }
+    if (key === 'classfrq') { // free response only: 8 questions chosen now (class style first, every unit, least practised first, units mixed)
+      var seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0
+      cfg.frqIds = Engine.pickClassFrqs(S.state, seed, { avoid: (opts && opts.avoid) || [] })
+    }
+    return cfg
+  }
+  /** The configuration for "Different questions" and "New version of this test": the same settings, except that a test whose
+      free-response questions were chosen up front (the class-style FRQ final) chooses them again, away from the last ones. */
+  App.freshConfig = function (cfg) {
+    if (cfg && cfg.kind === 'classfrq') return App.presetConfig('classfrq', cfg.mode || 'exam', { avoid: cfg.frqIds || [] })
     return cfg
   }
   App.topicConfig = function (topicId) {
@@ -388,9 +399,14 @@
 
     if (S.session) {
       var s = S.session, done = Object.keys(s.answers).length
+      var where = s.stage === 'frq' || s.stage === 'score' || s.stage === 'frqintro' ? 'free-response section' : done + ' of ' + s.items.length + ' answered'
+      if (!s.items.length) { // free response only: how many questions have an answer started
+        var begun = s.frqs.filter(function (id) { return App.frqHasText ? App.frqHasText(s, id) : false }).length
+        where = s.frqs.length + ' free-response question' + (s.frqs.length === 1 ? '' : 's') + (begun ? ', ' + begun + ' started' : '')
+      }
       page.appendChild(h('section', { class: 'card resume', 'aria-label': 'Test in progress' },
         h('div', { class: 'grow' }, h('h3', { text: 'Pick up where you left off' }),
-          h('p', { class: 'muted', text: s.title + ' · ' + (s.stage === 'frq' || s.stage === 'score' || s.stage === 'frqintro' ? 'free-response section' : done + ' of ' + s.items.length + ' answered') + ' · ' + MODES[s.mode].label.toLowerCase() })),
+          h('p', { class: 'muted', text: s.title + ' · ' + where + ' · ' + MODES[s.mode].label.toLowerCase() })),
         UI.btn('Discard', { kind: 'ghost', onclick: function () { UI.confirm('Discard this test?', 'Your answers in “' + s.title + '” will be deleted.', 'Discard', true).then(function (yes) { if (yes) { S.session = null; Store.save('session', null); App.rerender() } }) } }),
         UI.btn('Resume', { kind: 'primary', iconEnd: 'right', onclick: function () { App.go('exam') } })))
     }
@@ -420,6 +436,13 @@
       h('p', { text: cu ? 'Unit ' + cu + ' questions in your teacher\'s format, about two thirds of the test, plus review from ' + (cu === 1 ? 'nothing earlier: all on Unit 1.' : (cu === 2 ? 'Unit 1.' : 'Units 1–' + (cu - 1) + '.')) : 'Questions in your teacher\'s format from all six units: false-statement, "how many", linked tables and quick calculations.' }),
       h('div', { class: 'field' }, h('span', { class: 'label', text: 'Unit' }), unitSeg),
       UI.btn('Start', { kind: 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig('class', mode)) } })))
+    // free response written the way the teacher writes the semester FRQ review
+    var fp = Engine.PRESETS.classfrq
+    cards.appendChild(h('article', { class: 'card preset' },
+      h('h3', { text: fp.title }),
+      h('div', { class: 'meta' }, h('span', { class: 'chip', text: (fp.long + fp.short) + ' free-response' }), h('span', { class: 'chip', text: 'Units 1–6' }), h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(App.minutes(fp.nMcq, fp.long, fp.short)) : 'untimed' })),
+      h('p', { text: fp.blurb }),
+      UI.btn('Start', { kind: 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig('classfrq', mode)) } })))
     cards.appendChild(h('article', { class: 'card preset' },
       h('h3', { text: 'Build your own' }),
       h('div', { class: 'meta' }, h('span', { class: 'chip', text: 'any length' }), h('span', { class: 'chip', text: 'any units or topics' })),
@@ -467,7 +490,7 @@
       return h('li', null,
         h('div', { class: 'grow' }, h('div', { class: 'title', text: e.title }), h('div', { class: 'fine', text: UI.fmtDate(e.at) + ' · ' + (e.mode === 'study' ? 'study mode' : 'exam mode') })),
         h('span', { class: 'num', text: e.n ? e.c + '/' + e.n + ' multiple choice' : '' }),
-        e.fm ? h('span', { class: 'num', text: e.fp + '/' + e.fm + ' free response' }) : null,
+        e.fm ? h('span', { class: 'num', text: e.fp + '/' + e.fm + ' free response' }) : !e.n && e.fn ? h('span', { class: 'num', text: e.fn + ' free response, not scored yet' }) : null,
         e.pct !== null && e.pct !== undefined ? h('span', { class: 'chip ' + (e.pct >= 0.72 ? 'chip-good' : e.pct >= 0.5 ? 'chip-warn' : 'chip-bad'), text: UI.pct(e.pct) }) : null,
         kept ? UI.btn('Review', { cls: 'btn-sm', onclick: function () { App.openAttempt(e.id) } }) : null)
     }))

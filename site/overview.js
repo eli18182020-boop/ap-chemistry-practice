@@ -166,7 +166,9 @@
   }
   /** A finished test's title (very old saves may lack one). */
   function testTitle(e) { return (e && e.title) || 'Untitled test' }
-  function apText(e) { return apEligible(e) && e.ap ? 'AP estimate ' + e.ap : 'Too short for an AP estimate' }
+  /** A test with free response only (such as the class-style FRQ final) has no AP estimate: the exam counts both sections equally. */
+  function frqOnly(e) { return !!e && !e.n && e.fn > 0 }
+  function apText(e) { return apEligible(e) && e.ap ? 'AP estimate ' + e.ap : frqOnly(e) ? 'Free response only, no AP estimate' : 'Too short for an AP estimate' }
   function trendChart(list) {
     var n = list.length, active = -1, geo = null
     var tip = h('div', { class: 'ov-tip', hidden: true, 'aria-hidden': 'true' })
@@ -258,7 +260,7 @@
       h('thead', null, h('tr', null, ['Date', 'Test', 'Score', 'AP estimate'].map(function (t) { return h('th', { scope: 'col', text: t }) }))),
       h('tbody', null, list.slice().reverse().map(function (e) {
         return h('tr', null, h('td', { class: 'num nowrap', text: UI.fmtDate(e.at) }), h('th', { scope: 'row' }, testTitle(e), h('small', { text: testLabel(e) })),
-          h('td', { class: 'num', text: UI.pct(e.pct) }), h('td', { text: apEligible(e) && e.ap ? String(e.ap) : 'too short' }))
+          h('td', { class: 'num', text: UI.pct(e.pct) }), h('td', { text: apEligible(e) && e.ap ? String(e.ap) : frqOnly(e) ? 'free response only' : 'too short' }))
       }))))
   }
 

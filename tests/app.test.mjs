@@ -1,5 +1,5 @@
-// Logic tests for the app shell's DOM-free parts (site/app.js): saved-state repair and merging, App.recordAsked, and the
-// Ask Claude / Teacher format routes. node tests/app.test.mjs
+// Logic tests for the app shell's DOM-free parts (site/app.js): saved-state repair and merging, App.recordAsked, the
+// Ask Claude / Teacher format routes, and the Class-style FRQ final configuration. node tests/app.test.mjs
 // app.js is loaded with a minimal document stand-in (its init waits for DOMContentLoaded, which never fires here).
 import fs from 'node:fs'
 import path from 'node:path'
@@ -71,6 +71,22 @@ const J = x => JSON.stringify(x)
   }
   ok(J(App.parseHash('teacher-ababab-' + id).arg) === J({ unknown: 'ababab-' + id }), 'a hex part that does not decode to a valid user id falls back with arg.unknown')
   ok(p('frq-nope') === J({ name: 'frq', arg: { unknown: 'nope' } }) && p('unit-3') === J({ name: 'topics', arg: { unit: 3 } }), 'the other routes are unchanged')
+}
+// 5. the Class-style FRQ final card: free response only, 8 questions chosen up front, chosen again for a new version
+{
+  App.S.state = App.normalizeState(null)
+  const B = App.S.B, units = [1, 2, 3, 4, 5, 6]
+  const ex = App.presetConfig('classfrq', 'exam'), st = App.presetConfig('classfrq', 'study')
+  ok(ex.kind === 'classfrq' && ex.title === 'Class-style FRQ final' && ex.nMcq === 0 && ex.mode === 'exam' && ex.timed === true && st.mode === 'study' && st.timed === false, 'classfrq config: no multiple choice, exam mode timed, study mode untimed')
+  ok(Array.isArray(ex.frqIds) && ex.frqIds.length === Math.min(8, Object.keys(B.frq).length) && ex.frqIds.every(id => B.frq[id]) && units.every(u => ex.frqIds.some(id => B.frq[id].unit === u)), 'classfrq config: 8 free-response questions covering Units 1–6: ' + (ex.frqIds || []).join(' '))
+  ok(ex.frqIds.filter(id => B.frq[id].kind === 'long').length <= 3, 'classfrq config: at most 3 long questions')
+  ok(App.minutes(Engine.PRESETS.classfrq.nMcq, Engine.PRESETS.classfrq.long, Engine.PRESETS.classfrq.short) === 100, 'classfrq card: about 100 minutes (2 long + 6 short)')
+  const exam = Engine.buildExam(ex, App.S.state, 3)
+  ok(exam.items.length === 0 && J(exam.frqs) === J(ex.frqIds), 'classfrq config builds a free-response-only exam with exactly those questions')
+  const again = App.freshConfig(ex)
+  ok(again !== ex && again.kind === 'classfrq' && again.mode === 'exam' && again.frqIds.length === ex.frqIds.length && J(again.frqIds) !== J(ex.frqIds), 'freshConfig chooses the questions again for a new version')
+  const quick = App.presetConfig('quick', 'exam')
+  ok(App.freshConfig(quick) === quick && !('frqIds' in quick), 'freshConfig leaves other tests as they are')
 }
 console.log(fails ? `\n${fails} of ${checks} app check(s) FAILED` : `\nAll ${checks} app checks passed.`)
 process.exit(fails ? 1 : 0)

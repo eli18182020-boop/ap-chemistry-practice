@@ -311,6 +311,95 @@ console.log(`state size after 5 exams: ${(JSON.stringify(state).length / 1024).t
   ok(JSON.stringify(m) === JSON.stringify({ '6.4': { n: 2, last: 90 }, '1.1': { n: 1, last: 10 }, '3.4': { n: 4, last: 20 } }), 'mergeAsked keeps the larger count and the later time per topic')
   ok(JSON.stringify(Engine.mergeAsked(undefined, { '1.2': { n: 1, last: 1 } })) === '{"1.2":{"n":1,"last":1}}' && !Object.keys(Engine.mergeAsked(null, null)).length, 'mergeAsked copes with a missing side')
 }
+// 13. the class-style FRQ final (preset 'classfrq'): 8 free-response questions, every unit, class style first, at most 3 long,
+// least practised first, units mixed. Synthetic pools (opts.pool) keep these checks valid whatever the bank holds.
+{
+  const P = Engine.PRESETS.classfrq
+  ok(P && P.title === 'Class-style FRQ final' && P.nMcq === 0 && P.long === 2 && P.short === 6 && /Units 1–6/.test(P.blurb) && /show all work/i.test(P.blurb), 'classfrq preset: free response only, 2 long + 6 short for the time estimate')
+  const fake = (id, unit, kind, cls) => Object.assign({ id, unit, kind, points: kind === 'long' ? 10 : 4, topics: [], parts: [] }, cls ? { style: 'class' } : {})
+  const perUnit = (u, apL, apS, clL, clS) => [...Array(apL)].map((_, i) => fake(`u${u}-apl${i}`, u, 'long')).concat([...Array(apS)].map((_, i) => fake(`u${u}-aps${i}`, u, 'short')),
+    [...Array(clL)].map((_, i) => fake(`u${u}-cll${i}`, u, 'long', true)), [...Array(clS)].map((_, i) => fake(`u${u}-cls${i}`, u, 'short', true)))
+  const units = [1, 2, 3, 4, 5, 6]
+  // after the new questions: per unit 1 AP long, 2 AP short, 1 class long, 2 class short; Unit 6 has two more class long
+  const full = units.flatMap(u => perUnit(u, 1, 2, u === 6 ? 3 : 1, 2))
+  // today's shape: AP-style everywhere, class style only in Unit 6 (two long)
+  const today = units.flatMap(u => perUnit(u, 1, 2, u === 6 ? 2 : 0, 0))
+  const byId = Object.fromEntries(full.concat(today).map(f => [f.id, f]))
+  const U = id => byId[id].unit, isLong = id => byId[id].kind === 'long', isClass = id => byId[id].style === 'class'
+  const adjacent = ids => ids.some((id, i) => i && U(id) === U(ids[i - 1]))
+  const sorted = ids => ids.every((id, i) => !i || U(id) >= U(ids[i - 1]))
+  let mixedBad = 0, orders = new Set()
+  for (let seed = 1; seed <= 40; seed++) {
+    const a = Engine.pickClassFrqs(Engine.emptyState(), seed, { pool: full })
+    ok(a.length === 8 && new Set(a).size === 8, `classfrq full pool seed ${seed}: ${a.length} distinct questions`)
+    ok(units.every(u => a.some(id => U(id) === u)), `classfrq full pool seed ${seed}: a unit is missing`)
+    ok(a.every(isClass), `classfrq full pool seed ${seed}: an AP-style question although class style was there`)
+    ok(a.filter(isLong).length === 2, `classfrq full pool seed ${seed}: ${a.filter(isLong).length} long (want 2)`)
+    const b = Engine.pickClassFrqs(Engine.emptyState(), seed, { pool: today })
+    ok(b.length === 8 && units.every(u => b.some(id => U(id) === u)), `classfrq today's pool seed ${seed}: ${b.length} questions over ${new Set(b.map(U)).size} units`)
+    ok(b.filter(isClass).length === 2 && b.filter(isLong).length <= 3, `classfrq today's pool seed ${seed}: both class-style questions, at most 3 long`)
+    ok(units.filter(u => u < 6).every(u => b.filter(id => U(id) === u).every(id => !isLong(id))), `classfrq today's pool seed ${seed}: a unit without class style gave a long AP question instead of a short one`)
+    if (adjacent(a) || adjacent(b) || sorted(a) || sorted(b)) mixedBad++
+    orders.add(a.join())
+  }
+  ok(mixedBad === 0, `classfrq: units mixed (never two from one unit side by side, never in unit order): ${mixedBad} of 40 seeds failed`)
+  ok(orders.size >= 30, `classfrq: different seeds give different papers (${orders.size} of 40)`)
+  // fallback: Unit 3 has no class-style question, so its question is AP style, short first
+  const noU3 = units.flatMap(u => perUnit(u, 1, 2, u === 3 ? 0 : 1, u === 3 ? 0 : 2))
+  noU3.forEach(f => { byId[f.id] = f })
+  for (let seed = 1; seed <= 20; seed++) {
+    const c = Engine.pickClassFrqs(Engine.emptyState(), seed, { pool: noU3 }), u3 = c.filter(id => U(id) === 3)
+    ok(u3.length >= 1 && u3.every(id => !isClass(id)) && !isLong(u3[0]), `classfrq fallback seed ${seed}: Unit 3 gave ${u3.join(',') || 'nothing'} (want an AP-style short)`)
+    ok(c.filter(id => U(id) !== 3).every(isClass), `classfrq fallback seed ${seed}: the other units stay class style`)
+  }
+  // long cap: class style only in long questions; never more than 3 long, still every unit and 8 questions
+  const longHeavy = units.flatMap(u => perUnit(u, 1, 1, 2, 0))
+  longHeavy.forEach(f => { byId[f.id] = f })
+  for (let seed = 1; seed <= 20; seed++) {
+    const d = Engine.pickClassFrqs(Engine.emptyState(), seed, { pool: longHeavy })
+    ok(d.length === 8 && d.filter(isLong).length <= 3 && units.every(u => d.some(id => U(id) === u)), `classfrq long cap seed ${seed}: ${d.filter(isLong).length} long of ${d.length}, ${new Set(d.map(U)).size} units`)
+  }
+  ok(Engine.pickClassFrqs(Engine.emptyState(), 3, { pool: longHeavy, maxLong: 1 }).filter(isLong).length === 1, 'classfrq: maxLong is respected')
+  // deterministic for a seed and a state
+  const st0 = Engine.emptyState(); st0.frqSeen['u2-cls0'] = { n: 2, last: 5 }
+  ok(Engine.pickClassFrqs(st0, 99, { pool: full }).join() === Engine.pickClassFrqs(JSON.parse(JSON.stringify(st0)), 99, { pool: full }).join(), 'classfrq: same seed and state give the same paper')
+  // rotation: unseen questions first, then the ones seen longest ago
+  const rot = Engine.emptyState(), seen = (ids, day) => ids.forEach(id => { const s = rot.frqSeen[id] || (rot.frqSeen[id] = { n: 0 }); s.n++; s.last = day })
+  const p1 = Engine.pickClassFrqs(rot, 7, { pool: full }); seen(p1, 100)
+  const p2 = Engine.pickClassFrqs(rot, 8, { pool: full }); seen(p2, 101)
+  ok(p2.every(id => !p1.includes(id)), `classfrq rotation: the second paper has only unseen questions (repeats: ${p2.filter(id => p1.includes(id)).join(',') || 'none'})`)
+  const p3 = Engine.pickClassFrqs(rot, 9, { pool: full })
+  ok(p3.filter(isLong).every(id => !rot.frqSeen[id]), 'classfrq rotation: long questions never seen come before seen ones')
+  ok(p3.filter(id => !isLong(id)).every(id => p1.includes(id)), 'classfrq rotation: among questions seen once, the ones seen longest ago come back first')
+  const av = Engine.pickClassFrqs(Engine.emptyState(), 7, { pool: full, avoid: p1 })
+  ok(av.every(id => !p1.includes(id)), 'classfrq: avoid (Different questions) draws another set when there is one')
+  // the real bank, before or after more class-style questions are added
+  const classN = data.frq.filter(f => f.style === 'class').length, unitsWith = units.filter(u => data.frq.some(f => f.unit === u))
+  for (let seed = 1; seed <= 10; seed++) {
+    const ids = Engine.pickClassFrqs(Engine.emptyState(), seed)
+    ok(ids.length === Math.min(8, data.frq.length) && new Set(ids).size === ids.length && ids.every(id => B.frq[id]), `classfrq bank seed ${seed}: ${ids.length} questions`)
+    ok(unitsWith.every(u => ids.some(id => B.frq[id].unit === u)), `classfrq bank seed ${seed}: a unit is missing`)
+    ok(ids.filter(id => B.frq[id].kind === 'long').length <= 3, `classfrq bank seed ${seed}: more than 3 long`)
+    ok(ids.filter(id => B.frq[id].style === 'class').length === Math.min(8, classN), `classfrq bank seed ${seed}: ${ids.filter(id => B.frq[id].style === 'class').length} class-style (bank has ${classN})`)
+    ok(units.every(u => !data.frq.some(f => f.unit === u && f.style === 'class') || ids.some(id => B.frq[id].unit === u && B.frq[id].style === 'class')), `classfrq bank seed ${seed}: a unit with class style gave an AP-style question`)
+    if (seed === 1) console.log(`classfrq: ${ids.map(id => id + (B.frq[id].style === 'class' ? '*' : '')).join(' ')}  (* class style; bank has ${classN})`)
+  }
+  // the exam: no multiple choice, exactly those questions in that order; scoring, recording and analysis cope with no multiple choice
+  const ids = Engine.pickClassFrqs(Engine.emptyState(), 5)
+  const ex = Engine.buildExam({ kind: 'classfrq', title: P.title, nMcq: 0, long: P.long, short: P.short, units, frqIds: ids, mode: 'exam', timed: true }, Engine.emptyState(), 5)
+  ok(ex.items.length === 0 && ex.frqs.join() === ids.join() && ex.minutes.mcq === 0 && ex.minutes.frq === ids.reduce((t, id) => t + (B.frq[id].kind === 'long' ? 23 : 9), 0), 'classfrq exam: free response only, the chosen questions in order, time from their lengths')
+  const sv = Engine.emptyState(), ses = { ...ex, id: 'cf1', answers: {}, times: {}, frqScore: {} }
+  const blank = Engine.score(ses)
+  ok(blank.mcq.n === 0 && blank.mcq.pct === null && blank.pct === null && blank.ap === null && blank.frq.n === ids.length && blank.frq.scored === 0, 'classfrq: an unscored paper has no percentages (no 0 of 0, no NaN)')
+  ids.slice(0, 5).forEach(id => { const f = B.frq[id]; ses.frqScore[id] = {}; f.parts.forEach((p, i) => { ses.frqScore[id][p.label] = p.rubric.map((_, k) => (i + k) % 2 === 0) }) })
+  const res = Engine.score(ses), entry = Engine.record(sv, ses, res, Date.UTC(2026, 11, 11, 12))
+  ok(res.frq.scored === 5 && Number.isFinite(res.pct) && res.pct === res.frq.pct && Object.keys(res.byUnit).length === 0, 'classfrq: the score is the free-response share')
+  ok(entry.n === 0 && entry.c === 0 && entry.fn === ids.length && entry.fm === res.frq.scoredMax && Number.isFinite(entry.pct) && entry.units.length === 0 && Number.isFinite(entry.secs), 'classfrq: the history entry has no multiple choice and finite numbers')
+  ok(sv.history.length === 1 && ids.every(id => sv.frqSeen[id] && sv.frqSeen[id].n === 1) && ids.slice(0, 5).every(id => sv.frqLog[id] && sv.frqLog[id].length === 1), 'classfrq: every question counts as seen, scored ones go into the attempt log')
+  const rc = Engine.recommend(sv, res)
+  ok(Array.isArray(rc.quizzes) && rc.quizzes.length >= 1 && Engine.adaptSync(sv) === 0, 'classfrq: follow-up quizzes and adaptive sync work after a free-response-only test')
+  ok(Engine.pickClassFrqs(sv, 6).filter(id => ids.includes(id)).length < Math.max(1, ids.length - 2) || data.frq.length < 12, 'classfrq: the next paper rotates away from the questions just done')
+}
 const an = Engine.analyze(state, null)
 console.log('unit mastery: ' + an.units.map(u => `U${u.unit} ${u.mastery === null ? '-' : (u.mastery * 100).toFixed(0) + '%'}`).join('  '))
 console.log(fails ? `\n${fails} check(s) FAILED` : '\nAll engine checks passed.')

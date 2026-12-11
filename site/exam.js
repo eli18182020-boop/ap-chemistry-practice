@@ -346,7 +346,7 @@
   // ---------- stages ----------
   var MODE_LABEL = { exam: 'Exam mode', study: 'Study mode' }
   function intro(el, s) {
-    var B = S().B, nL = 0, nS = 0
+    var B = S().B, nL = 0, nS = 0, frqOnly = !s.items.length
     s.frqs.forEach(function (id) { if (B.frq[id].kind === 'long') nL++; else nS++ })
     function row(icon, text) { return h('li', null, UI.icon(icon, 20), h('span', { text: text })) }
     var h1 = h('h1', { text: s.title })
@@ -354,17 +354,19 @@
       h('p', { class: 'eyebrow', text: MODE_LABEL[s.mode] + (s.timed ? ' · timed' : ' · untimed') }), h1,
       h('ul', { class: 'intro-list' },
         s.items.length ? row('list', s.items.length + ' multiple-choice questions' + (s.timed ? ' in ' + UI.fmtMins(s.minutes.mcq) + ', the pace of the real exam (90 seconds each).' : ', untimed.')) : null,
-        s.frqs.length ? row('edit', s.frqs.length + ' free-response question' + (s.frqs.length === 1 ? '' : 's') + ' (' + [nL ? nL + ' long' : '', nS ? nS + ' short' : ''].filter(Boolean).join(', ') + '), about ' + UI.fmtMins(s.minutes.frq) + '. You score them afterwards against the scoring guideline, the way AP readers do.') : null,
+        s.frqs.length ? row('edit', s.frqs.length + ' free-response question' + (s.frqs.length === 1 ? '' : 's') + ' (' + [nL ? nL + ' long' : '', nS ? nS + ' short' : ''].filter(Boolean).join(', ') + '), about ' + UI.fmtMins(s.minutes.frq) + (frqOnly && s.timed ? ' on the clock' : '') + '. You score them afterwards against the scoring guideline, the way AP readers do.') : null,
+        frqOnly && s.kind === 'classfrq' ? row('list', 'The units are mixed, as in your teacher\'s review packet. Show all your work: write each calculation as a chain of conversion factors with units, and give reasons in a sentence or two.') : null,
         row('calc', 'A calculator, the periodic table and the equation sheet are available the whole time from the bar at the top.'),
-        s.mode === 'exam' ? row('eye', 'Answers and explanations appear after you submit. There is no penalty for guessing, so answer every question.')
+        frqOnly ? row('eye', s.mode === 'exam' ? 'The scoring guidelines and model answers appear when you finish, so write every answer first.' : 'Work at your own pace. The scoring guidelines and model answers appear when you finish.')
+          : s.mode === 'exam' ? row('eye', 'Answers and explanations appear after you submit. There is no penalty for guessing, so answer every question.')
           : row('eye', 'Choose an answer and press Check. You will see why your choice is right or wrong, and why each of the others is wrong, before you move on.'),
         s.branch && s.branch.length ? row('target', 'This quiz also branches into ' + s.branch.map(function (t) { return t + ' ' + (B.topic[t] ? B.topic[t].name : '') }).join(', ') + ', which your weak topics depend on.') : null),
       h('div', { class: 'row' },
         UI.btn('Begin', { kind: 'primary', cls: 'btn-lg', iconEnd: 'right', onclick: function () { s.stage = s.items.length ? 'mcq' : 'frq'; s.started = Date.now(); App.saveSession(0); App.rerender() } }),
         s.config && !s.config.ids ? UI.btn('Different questions', { icon: 'refresh', title: 'Build this test again with other questions', onclick: function () {
-          var exam = App.build(s.config)
+          var cfg = App.freshConfig(s.config), exam = App.build(cfg)
           if (!exam.items.length && !exam.frqs.length) return
-          S().session = App.newSession(exam, s.config); App.saveSession(0); App.rerender(); UI.toast('New questions drawn.')
+          S().session = App.newSession(exam, cfg); App.saveSession(0); App.rerender(); UI.toast('New questions drawn.')
         } }) : null,
         h('span', { class: 'spacer' }),
         UI.btn('Not now', { kind: 'ghost', onclick: discard }))))
