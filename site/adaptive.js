@@ -459,9 +459,10 @@
     function reset() {
       UI.confirm('Reset adaptive progress?', 'This clears your streaks, levels, mastered topics and repeat list in adaptive practice. Your test results and the answers you have already given are kept and still count on Topics, Results and Progress.', 'Reset adaptive progress', true).then(function (yes) {
         if (!yes) return
-        var sc = A().scope
+        var sc = A().scope, secs = A().secs
         S.state.adaptive = Engine.emptyAdaptive()
         S.state.adaptive.scope = sc
+        if (secs > 0) S.state.adaptive.secs = secs // time studied (Results) is a record of work done, so a reset keeps it
         refreshList() // questions whose latest answer is wrong come straight back to the repeat list
         item = null; done = null
         App.saveState()

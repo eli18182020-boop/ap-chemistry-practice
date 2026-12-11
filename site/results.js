@@ -70,7 +70,7 @@
       var fr = res.frq.per[id]
       if (!fr.scored) return
       var lost = Object.keys(fr.parts).filter(function (l) { return fr.parts[l].pts < fr.parts[l].max }).map(function (l) { return l + ' (topic ' + fr.parts[l].topic + ')' })
-      L.push('- Free response "' + B.frq[id].title + '": ' + fr.pts + '/' + fr.max + (lost.length ? ', lost points on ' + lost.join(', ') : ''))
+      L.push('- Free response "' + Rich.plain(B.frq[id].title) + '": ' + fr.pts + '/' + fr.max + (lost.length ? ', lost points on ' + lost.join(', ') : ''))
     })
     return L.join('\n')
   }
@@ -191,7 +191,7 @@
         h('ul', { class: 'list' }, s.frqs.map(function (id, i) {
           var f = B.frq[id], fr = res.frq.per[id]
           var lost = fr.scored ? Object.keys(fr.parts).filter(function (l) { return fr.parts[l].pts < fr.parts[l].max }) : []
-          return h('li', null, h('div', { class: 'grow' }, h('div', { class: 'title', text: 'Free response ' + (i + 1) + ' · ' + f.title }),
+          return h('li', null, h('div', { class: 'grow' }, h('div', { class: 'title', rich: 'Free response ' + (i + 1) + ' · ' + f.title }),
             h('div', { class: 'fine', text: 'Unit ' + f.unit + ' · ' + (f.kind === 'long' ? 'long' : 'short') + (fr.scored ? (lost.length ? ' · points lost on ' + lost.join(', ') : ' · full marks') : '') })),
             fr.scored ? h('span', { class: 'chip ' + (fr.pts / fr.max >= 0.7 ? 'chip-good' : fr.pts / fr.max >= 0.4 ? 'chip-warn' : 'chip-bad'), text: fr.pts + ' / ' + fr.max }) : h('span', { class: 'chip', text: 'Not scored' }))
         }))))
@@ -233,7 +233,7 @@
       page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-rev' }, h('div', { class: 'section-head' }, h('h2', { id: 'h-rev', text: 'Every question, explained' }), h('p', { text: 'Open a question to see why each choice is right or wrong.' })), fbar, listEl))
     }
 
-    page.appendChild(h('div', { class: 'row', style: { 'margin-top': '28px' } }, h('a', { class: 'btn', href: '#home' }, UI.icon('home'), h('span', { text: 'Home' })), h('a', { class: 'btn btn-ghost', href: '#history', text: 'All results' })))
+    page.appendChild(h('div', { class: 'row', style: { 'margin-top': '28px' } }, h('a', { class: 'btn', href: '#home' }, UI.icon('home'), h('span', { text: 'Home' })), h('a', { class: 'btn btn-ghost', href: '#history', text: 'All finished tests' })))
     page.appendChild(App.footer())
     el.appendChild(page)
     App.focusHead(h1)

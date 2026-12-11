@@ -435,7 +435,7 @@
     if (tried) {
       var recent = st.history.slice(-4).reverse()
       page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-recent' },
-        h('div', { class: 'section-head' }, h('h2', { id: 'h-recent', text: 'Recent results' }), h('a', { href: '#history', text: 'All results' })),
+        h('div', { class: 'section-head' }, h('h2', { id: 'h-recent', text: 'Recent results' }), h('a', { href: '#history', text: 'All finished tests' })),
         App.historyList(recent)))
     }
     page.appendChild(App.footer())

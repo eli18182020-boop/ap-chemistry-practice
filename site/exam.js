@@ -2,7 +2,7 @@
    self-scoring. Also the shared question, explanation and scoring-card renderers used by the results screen. */
 (function (g) {
   'use strict'
-  var UI = g.UI, h = UI.h, Engine = g.Engine, Fig = g.Fig, Store = g.Store
+  var UI = g.UI, h = UI.h, Engine = g.Engine, Fig = g.Fig, Store = g.Store, Rich = g.Rich
   var App = g.App = g.App || {}
   App.views = App.views || {}
   var LETTERS = 'ABCD'
@@ -110,7 +110,7 @@
   App.frqHasText = frqHasText
   /** The heading row of a free-response question: "Free response n of total" (or o.title when n is not given) and its chips. */
   function frqHead(f, n, total, title) {
-    return h('div', { class: 'q-head' }, h('h2', { class: 'q-num', text: n ? 'Free response ' + n + (total ? ' of ' + total : '') : (title || f.title) }),
+    return h('div', { class: 'q-head' }, h('h2', { class: 'q-num', rich: n ? 'Free response ' + n + (total ? ' of ' + total : '') : (title || f.title) }),
       h('span', { class: 'chip', text: (f.kind === 'long' ? 'Long' : 'Short') + ' · ' + f.points + ' points' }), h('span', { class: 'chip', text: 'Unit ' + f.unit }))
   }
   function autosize(ta) { ta.style.height = 'auto'; ta.style.height = Math.min(520, Math.max(96, ta.scrollHeight + 2)) + 'px' }
@@ -199,7 +199,7 @@
   App.renderFrqScore = function (o) {
     var f = S().B.frq[o.id], rec = o.rec || App.frqRec.fromSession(o.session, o.id), text = rec.text(), num = rec.num()
     var label = o.n ? 'Free response ' + o.n : f.title
-    var chip = h('span', { class: 'chip' }), card = h('section', { class: 'card frq-score', 'aria-label': 'Scoring for ' + (o.n ? 'free response ' + o.n : f.title) }), boxes = []
+    var chip = h('span', { class: 'chip' }), card = h('section', { class: 'card frq-score', 'aria-label': 'Scoring for ' + (o.n ? 'free response ' + o.n : Rich.plain(f.title)) }), boxes = []
     function included() { return !!rec.score() }
     function include(on) {
       if (on) { var sc = rec.score() || {}; f.parts.forEach(function (p) { if (!Array.isArray(sc[p.label])) sc[p.label] = p.rubric.map(function () { return false }) }); rec.setScore(sc) }
@@ -216,7 +216,7 @@
     function changed() { sync(); if (o.onChange) o.onChange() }
     var segOn = h('button', { type: 'button', class: 'seg-b', role: 'radio', text: 'Score it', onclick: function () { include(true); changed() } })
     var segOff = h('button', { type: 'button', class: 'seg-b', role: 'radio', text: 'Leave it out', onclick: function () { include(false); changed() } })
-    card.appendChild(h('div', { class: 'row' }, h('h3', { style: { flex: '1 1 240px' }, text: o.n ? label + ' · ' + f.title : label }), chip))
+    card.appendChild(h('div', { class: 'row' }, h('h3', { style: { flex: '1 1 240px' }, rich: o.n ? label + ' · ' + f.title : label }), chip))
     card.appendChild(h('div', { class: 'row', style: { 'margin-top': '10px' } }, h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'Count this question' }, segOn, segOff),
       UI.btn('Check my answers with Claude', { icon: 'spark', cls: 'btn-sm ai-only', onclick: function (ev) { App.AI.gradeRec(rec, o.id, aiBoxes, ev.currentTarget, function () { changed() }) } })))
     if (o.showQuestion !== false) card.appendChild(h('details', { class: 'disclose', style: { 'margin-top': '14px' } }, h('summary', { text: 'The question and its data' }),

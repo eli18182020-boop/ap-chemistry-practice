@@ -310,7 +310,10 @@
   // ---------- the view ----------
   App.views.overview = function (el) {
     var S = App.S, B = S.B, st = S.state, A = st.adaptive
-    if (Engine.adaptSync(st)) App.saveState() // a test miss reopens its adaptive topic before the tile counts it
+    var synced = Engine.adaptSync(st) // a test miss reopens its adaptive topic before the tile counts it
+    // and, as the Adaptive tab does, no topic counts as mastered while one of its missed questions is still wrong
+    var guarded = App.Adaptive && App.Adaptive.guard ? App.Adaptive.guard(st, Object.keys(st.adaptive.tp)).length : 0
+    if (synced || guarded) App.saveState()
     var rows = Engine.topicLevels(st)
     var rec = Engine.recommend(st, null), an = rec.analysis, kind = byKind(st), ans = answered(st), fr = frqTotals(st), tm = timeStudied(st)
     var tests = st.history, latest = tests[tests.length - 1] || null, nTopics = B.topics.length
