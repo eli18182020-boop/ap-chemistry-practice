@@ -1,0 +1,369 @@
+{
+  "kind": "frq",
+  "packet": "u1frq",
+  "unit": 1,
+  "frqs": [
+    {
+      "id": "u1-frq1",
+      "kind": "long",
+      "points": 10,
+      "title": "Magnesium: isotopes, electronic structure and the formula of its oxide",
+      "topics": [
+        "1.1",
+        "1.2",
+        "1.3",
+        "1.4",
+        "1.5",
+        "1.6",
+        "1.7",
+        "1.8"
+      ],
+      "intro": "<p>A student investigates the element magnesium, Mg, and the compound that magnesium forms with oxygen.</p><p>The mass spectrum of a sample of naturally occurring magnesium and the photoelectron spectrum of magnesium are shown below, followed by a table of ionization energies of magnesium and calcium.</p>",
+      "figures": [
+        {
+          "type": "massspec",
+          "alt": "Mass spectrum of magnesium with three peaks: 24 amu with a relative abundance of 79.0%, 25 amu with 10.0%, and 26 amu with 11.0%.",
+          "peaks": [
+            {
+              "mz": 24,
+              "pct": 79.0
+            },
+            {
+              "mz": 25,
+              "pct": 10.0
+            },
+            {
+              "mz": 26,
+              "pct": 11.0
+            }
+          ],
+          "showPct": true,
+          "yLabel": "Relative abundance (%)",
+          "decimals": 1
+        },
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum of magnesium with four peaks. From left to right: 126 MJ/mol with relative height 2, 9.07 MJ/mol with relative height 2, 5.31 MJ/mol with relative height 6, and 0.74 MJ/mol with relative height 2.",
+          "peaks": [
+            {
+              "be": 126,
+              "n": 2
+            },
+            {
+              "be": 9.07,
+              "n": 2
+            },
+            {
+              "be": 5.31,
+              "n": 6
+            },
+            {
+              "be": 0.74,
+              "n": 2
+            }
+          ],
+          "showBE": true
+        },
+        {
+          "type": "table",
+          "alt": "Table of ionization energies in kJ/mol. Magnesium: first 738, second 1451, third 7733. Calcium: first 590, second 1145, third 4912.",
+          "headers": [
+            "Element",
+            "First ionization energy (kJ/mol)",
+            "Second ionization energy (kJ/mol)",
+            "Third ionization energy (kJ/mol)"
+          ],
+          "rows": [
+            [
+              "Mg",
+              "738",
+              "1451",
+              "7733"
+            ],
+            [
+              "Ca",
+              "590",
+              "1145",
+              "4912"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "<p>Using the data in the mass spectrum, calculate the average atomic mass of magnesium. Show your work.</p>",
+          "points": 1,
+          "topic": "1.2",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct calculated value, supported by an abundance-weighted average: (24 amu)(0.790) + (25 amu)(0.100) + (26 amu)(0.110) = 24.32 amu. Accept 24.3 amu. A value copied from the periodic table without the weighted-average work does not earn the point."
+            }
+          ],
+          "model": "<p>The average atomic mass is the average of the isotopic masses, each weighted by its fractional abundance.</p><p>average atomic mass = (24 amu)(0.790) + (25 amu)(0.100) + (26 amu)(0.110)</p><p>= 18.96 amu + 2.50 amu + 2.86 amu = 24.32 amu</p><p>This is reasonable: the value lies between 24 and 26 amu and is closest to 24 amu, the mass of the most abundant isotope.</p>",
+          "errors": "<p>Taking the unweighted mean of the three masses, (24 + 25 + 26)/3 = 25.0 amu, ignores the fact that 79.0% of the atoms have a mass of 24 amu.</p><p>Multiplying by the percentages without converting them to fractions (or without dividing the sum by 100) gives 2432, which cannot be an atomic mass.</p><p>Reporting 24 amu, the mass of the tallest peak, gives the mass of the most abundant isotope, not the average.</p>",
+          "numeric": {
+            "value": 24.32,
+            "tol": 0.001,
+            "unit": "amu"
+          }
+        },
+        {
+          "label": "(b)",
+          "prompt": "<p>The diagram below shows empty boxes that represent the orbitals of the 1s, 2s, 2p, 3s and 3p subshells. Complete the diagram for a magnesium atom in its ground state by drawing an arrow for each electron. Then identify, by its binding energy, the peak in the photoelectron spectrum that corresponds to the electrons that are removed when a magnesium atom forms its most common ion.</p>",
+          "figures": [
+            {
+              "type": "orbitals",
+              "alt": "An empty orbital diagram: one box labeled 1s, one box labeled 2s, three boxes labeled 2p, one box labeled 3s and three boxes labeled 3p. No box contains any arrows.",
+              "rows": [
+                {
+                  "label": "Mg",
+                  "subshells": [
+                    {
+                      "name": "1s",
+                      "boxes": [
+                        ""
+                      ]
+                    },
+                    {
+                      "name": "2s",
+                      "boxes": [
+                        ""
+                      ]
+                    },
+                    {
+                      "name": "2p",
+                      "boxes": [
+                        "",
+                        "",
+                        ""
+                      ]
+                    },
+                    {
+                      "name": "3s",
+                      "boxes": [
+                        ""
+                      ]
+                    },
+                    {
+                      "name": "3p",
+                      "boxes": [
+                        "",
+                        "",
+                        ""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "points": 1,
+          "topic": "1.5",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a correct diagram and the correct peak: the 1s, 2s and 3s boxes and each of the three 2p boxes contain two arrows that point in opposite directions, and the three 3p boxes are empty (12 electrons in all); the peak at 0.74 MJ/mol. Both the diagram and the peak are required for the point. Accept a clear description of the diagram in words, and accept the two arrows of a pair in either order. Accept “the peak farthest to the right” or “the 3s peak” for the peak."
+            }
+          ],
+          "model": "<p>A magnesium atom has 12 electrons, and the ground-state configuration is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>. In the completed diagram the 1s box, the 2s box, each of the three 2p boxes and the 3s box hold one arrow pointing up and one arrow pointing down (a pair of electrons with opposite spins). The three 3p boxes are left empty.</p><p>Magnesium forms Mg<sup>2+</sup> by losing its two valence electrons, the 3s electrons. These are the electrons that are easiest to remove, so they give the peak with the lowest binding energy: the peak at 0.74 MJ/mol.</p>",
+          "modelFigures": [
+            {
+              "type": "orbitals",
+              "alt": "Completed orbital diagram for magnesium: the 1s box, the 2s box, each of the three 2p boxes and the 3s box contain one up arrow and one down arrow; the three 3p boxes are empty.",
+              "rows": [
+                {
+                  "label": "Mg",
+                  "subshells": [
+                    {
+                      "name": "1s",
+                      "boxes": [
+                        "ud"
+                      ]
+                    },
+                    {
+                      "name": "2s",
+                      "boxes": [
+                        "ud"
+                      ]
+                    },
+                    {
+                      "name": "2p",
+                      "boxes": [
+                        "ud",
+                        "ud",
+                        "ud"
+                      ]
+                    },
+                    {
+                      "name": "3s",
+                      "boxes": [
+                        "ud"
+                      ]
+                    },
+                    {
+                      "name": "3p",
+                      "boxes": [
+                        "",
+                        "",
+                        ""
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "errors": "<p>Drawing the two arrows in a box pointing in the same direction: two electrons in one orbital must have opposite spins.</p><p>Placing electrons in the 3p boxes (for example one electron in 3s and one in 3p), which shows an excited state, or placing only 10 electrons in the diagram, which shows the ion Mg<sup>2+</sup> rather than the atom.</p><p>Choosing the peak at 126 MJ/mol because it is the “first” peak, or the peak at 5.31 MJ/mol because it is the tallest. The electrons lost in forming the ion are the ones that are held least strongly, so they belong to the peak with the smallest binding energy.</p>"
+        },
+        {
+          "label": "(c)",
+          "prompt": "<p>In the photoelectron spectrum of sodium, the peak for the 2p electrons is at 3.67 MJ/mol. Explain, in terms of Coulomb's law and the structure of the atoms, why the peak for the 2p electrons of magnesium is at a higher binding energy than the peak for the 2p electrons of sodium.</p>",
+          "points": 1,
+          "topic": "1.6",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a valid explanation: the nucleus of a Mg atom contains 12 protons and the nucleus of a Na atom contains 11, and the 2p electrons are in the same shell (at about the same distance from the nucleus, shielded by the same inner electrons) in both atoms, so the Coulombic attraction between the nucleus and a 2p electron is stronger in Mg and more energy is required to remove the electron. Accept “a greater (effective) nuclear charge acts on electrons in the same subshell.” The response must link the greater nuclear charge to a stronger attraction."
+            }
+          ],
+          "model": "<p>The peak at 5.31 MJ/mol in the spectrum of magnesium is the 2p peak (relative height 6). A 2p electron is in the second shell in both atoms, so it is at about the same distance from the nucleus and is shielded by the same two 1s electrons in each atom. However, the magnesium nucleus contains 12 protons and the sodium nucleus contains only 11. According to Coulomb's law, the force of attraction increases as the charges increase, so the larger nuclear charge of magnesium attracts each 2p electron more strongly. More energy is therefore needed to remove a 2p electron from Mg (5.31 MJ/mol) than from Na (3.67 MJ/mol).</p>",
+          "errors": "<p>Stating only that “magnesium is farther to the right in the period” or that “binding energy increases across a period” describes the pattern but gives no cause.</p><p>Attributing the difference to the extra electron in magnesium. The extra 3s electron is farther from the nucleus than the 2p electrons and does not increase their attraction to the nucleus; the cause is the extra proton.</p><p>Claiming that the 2p electrons of magnesium are in a different shell or are less shielded than those of sodium. The shell and the inner electrons are the same; only the nuclear charge differs.</p>"
+        },
+        {
+          "label": "(d)",
+          "prompt": "<p>Explain, in terms of atomic structure and Coulombic attraction, why the first ionization energy of magnesium is greater than the first ionization energy of calcium.</p>",
+          "points": 1,
+          "topic": "1.7",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a valid explanation: the valence electrons of Mg are in the third shell (3s) and those of Ca are in the fourth shell (4s), so the valence electrons of Mg are closer to the nucleus (and are shielded by fewer core electrons, 10 instead of 18); the Coulombic attraction between the nucleus and a valence electron is therefore stronger in Mg, and more energy is required to remove the electron. Accept the argument that the effective nuclear charge on the valence electrons is about the same in both atoms, so the shorter distance in Mg makes the attraction stronger. Accept a response that attributes the weaker attraction in Ca to its additional occupied shell of electrons (greater distance and/or greater shielding of the valence electrons by inner electrons), provided that it is linked to the attraction to the nucleus. A statement of the trend alone, or a reference to atomic size with no link to attraction, does not earn the point."
+            }
+          ],
+          "model": "<p>The electron removed in the first ionization is a valence electron: a 3s electron in Mg (1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>) and a 4s electron in Ca (1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>2</sup>). The 3s electrons of Mg occupy a lower shell, so they are closer to the nucleus than the 4s electrons of Ca.</p><p>Calcium has 8 more protons than magnesium, but it also has 8 more core electrons (18 instead of 10) that shield the valence electrons, so the effective nuclear charge acting on the valence electrons is about the same (about 2+) in both atoms. Because Coulombic attraction is stronger at a shorter distance, the nucleus of Mg attracts its valence electrons more strongly, and more energy is needed to remove one (738 kJ/mol compared with 590 kJ/mol).</p>",
+          "errors": "<p>Writing “ionization energy decreases down a group” restates the trend and explains nothing.</p><p>Arguing from the number of protons alone leads to the wrong conclusion, because Ca has more protons than Mg but the lower ionization energy. The explanation must deal with distance and shielding.</p><p>Saying that calcium is “a bigger atom” without connecting the greater distance between the nucleus and the valence electrons to a weaker Coulombic attraction.</p><p>Saying that Mg “holds its electrons more tightly because it is closer to a full shell” or “is more stable.” Both atoms have a filled s subshell; the difference is the shell that the valence electrons occupy.</p>"
+        },
+        {
+          "label": "(e)",
+          "prompt": "<p>In its compounds, magnesium forms ions with a charge of 2+ but does not form ions with a charge of 3+. Justify this observation using the ionization energies of magnesium in the table and the electron configuration of magnesium.</p>",
+          "points": 1,
+          "topic": "1.5",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a valid justification that uses the data: the third ionization energy (7733 kJ/mol) is more than five times the second (1451 kJ/mol), whereas the second is only about twice the first, because the first two electrons removed are the valence (3s) electrons but the third must be removed from the 2p subshell (a core electron), which is closer to the nucleus and shielded by fewer electrons and is therefore attracted much more strongly. Accept “the third electron is removed from an inner (n = 2) shell” together with a reference to the large increase between the second and third ionization energies."
+            }
+          ],
+          "model": "<p>The second ionization energy (1451 kJ/mol) is about twice the first (738 kJ/mol), but the third (7733 kJ/mol) is more than five times the second. The first two electrons removed are the two 3s valence electrons of Mg (1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>). Removing a third electron means removing a 2p electron from Mg<sup>2+</sup> (1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>). A 2p electron is in the second shell, much closer to the nucleus, and it is shielded by far fewer electrons (essentially only the two 1s electrons), so it experiences a much larger effective nuclear charge and a much stronger Coulombic attraction than a 3s electron.</p><p>The energy required to remove this core electron is so large that it is not supplied when magnesium forms compounds, so magnesium loses only its two valence electrons and forms Mg<sup>2+</sup>.</p>",
+          "errors": "<p>Stating that Mg<sup>2+</sup> “has a full octet” or “has a noble-gas configuration and is stable” without using the ionization-energy data or explaining why the next electron is so strongly held.</p><p>Quoting the large third ionization energy without saying where the third electron comes from. The point requires the link between the jump in the data and the change from valence (3s) to core (2p) electrons.</p><p>Saying that the third electron is harder to remove only because the ion is already positively charged. That accounts for the gradual increase from 738 to 1451 kJ/mol, but not for the fivefold jump to 7733 kJ/mol.</p>"
+        },
+        {
+          "label": "(f)(i)",
+          "prompt": "<p>The student determines the empirical formula of magnesium oxide. A piece of clean magnesium ribbon is placed in a crucible of known mass. The crucible is heated strongly, with its lid slightly open, until all of the magnesium has reacted with oxygen from the air. The crucible is cooled, weighed, and then reheated and reweighed until its mass no longer changes. Assume that magnesium oxide is the only product. The data are shown in the table below.</p><p>Calculate the number of moles of oxygen atoms in the magnesium oxide that was produced.</p>",
+          "figures": [
+            {
+              "type": "table",
+              "alt": "Data table. Mass of empty crucible and lid: 28.415 g. Mass of crucible, lid and magnesium before heating: 28.780 g. Mass of crucible, lid and magnesium oxide after the final heating: 29.020 g.",
+              "headers": [
+                "Measurement",
+                "Mass (g)"
+              ],
+              "rows": [
+                [
+                  "Empty crucible and lid",
+                  "28.415"
+                ],
+                [
+                  "Crucible, lid and magnesium before heating",
+                  "28.780"
+                ],
+                [
+                  "Crucible, lid and magnesium oxide after final heating",
+                  "29.020"
+                ]
+              ]
+            }
+          ],
+          "points": 1,
+          "topic": "1.1",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct calculated value: mass of O = 29.020 g − 28.780 g = 0.240 g; 0.240 g × (1 mol/16.00 g) = 0.0150 mol O. Accept 0.015 mol."
+            }
+          ],
+          "model": "<p>The crucible gains mass because oxygen atoms from the air combine with the magnesium, so the mass of oxygen in the product is the increase in mass on heating.</p><p>mass of O = 29.020 g − 28.780 g = 0.240 g</p><p>moles of O atoms = 0.240 g × (1 mol O/16.00 g) = 0.0150 mol O</p>",
+          "errors": "<p>Dividing by 32.00 g/mol, the molar mass of O<sub>2</sub> molecules, gives 0.00750 mol. The question asks for moles of oxygen <i>atoms</i> in the compound, so the molar mass of O atoms, 16.00 g/mol, is needed.</p><p>Using the mass of the product, 29.020 g − 28.415 g = 0.605 g, as the mass of oxygen gives 0.0378 mol. The product contains the magnesium as well as the oxygen.</p><p>Subtracting the mass of the empty crucible from the mass before heating gives 0.365 g, which is the mass of magnesium, not of oxygen.</p>",
+          "numeric": {
+            "value": 0.015,
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "label": "(f)(ii)",
+          "prompt": "<p>Use the data in the table in part (f)(i) to determine the empirical formula of magnesium oxide. Support your answer with a calculation.</p>",
+          "points": 1,
+          "topic": "1.3",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct empirical formula, supported by a mole ratio and consistent with part (f)(i): 28.780 g − 28.415 g = 0.365 g Mg; 0.365 g × (1 mol/24.30 g) = 0.0150 mol Mg; mol Mg : mol O = 0.0150 : 0.0150 = 1 : 1, so the empirical formula is MgO. The formula alone, without the moles of Mg or the ratio, does not earn the point."
+            }
+          ],
+          "model": "<p>mass of Mg = 28.780 g − 28.415 g = 0.365 g</p><p>moles of Mg = 0.365 g × (1 mol Mg/24.30 g) = 0.0150 mol Mg</p><p>mol Mg : mol O = 0.0150 mol : 0.0150 mol = 1.00 : 1.00</p><p>The lowest whole-number ratio of Mg atoms to O atoms is 1 : 1, so the empirical formula is MgO.</p>",
+          "errors": "<p>Using the ratio of the masses, 0.365 g : 0.240 g = 1.52 : 1, and writing Mg<sub>3</sub>O<sub>2</sub>. A formula gives a ratio of numbers of atoms (moles), not of masses.</p><p>Carrying 0.00750 mol forward from a calculation with the molar mass of O<sub>2</sub> gives a 2 : 1 ratio and the formula Mg<sub>2</sub>O.</p><p>Writing MgO from the expected ionic charges without any calculation. The question asks for the formula determined from the experimental data.</p>"
+        },
+        {
+          "label": "(g)",
+          "prompt": "<p>In another trial, the student stops heating before all of the magnesium has reacted, so some magnesium metal is still in the crucible when the final mass is recorded. Will the ratio of moles of O to moles of Mg calculated from the data of this trial be greater than, less than, or equal to the actual ratio in magnesium oxide? Justify your answer.</p>",
+          "points": 1,
+          "topic": "1.3",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct prediction with a valid justification: less than, because less oxygen has combined with the magnesium, so the measured increase in mass (the calculated mass and moles of O) is too small, while the moles of Mg, calculated from the mass of magnesium before heating, is not affected. Accept the equivalent argument that the solid in the crucible is a mixture of MgO and unreacted Mg, which contains all of the original Mg atoms but fewer O atoms than are needed for a 1 : 1 ratio. The prediction alone, without a justification, does not earn the point."
+            }
+          ],
+          "model": "<p>The calculated ratio will be less than the actual ratio. The moles of Mg is calculated from the mass of the ribbon before heating, so it is not affected by the incomplete reaction. The moles of O is calculated from the increase in mass during heating. Because some magnesium has not combined with oxygen, the final mass is smaller than it should be, the calculated mass of oxygen is too small, and the calculated moles of O is too small. A numerator that is too small with a correct denominator gives a ratio of moles of O to moles of Mg that is too small (less than 1 : 1).</p>",
+          "errors": "<p>Answering “equal to” because a compound always has the same composition. That is true of the magnesium oxide itself, but the student's calculation treats the entire contents of the crucible as magnesium oxide, and they are a mixture of oxide and metal.</p><p>Answering “greater than” by reasoning that there is extra magnesium, without tracing which measured mass changes. The mass of magnesium used in the calculation is the same; it is the mass of oxygen that is too low.</p><p>Giving the correct direction with no reference to how the masses are used in the calculation.</p>"
+        },
+        {
+          "label": "(h)",
+          "prompt": "<p>Strontium, Sr, also forms a compound with oxygen. Predict the formula of this compound. Justify your prediction based on the positions of magnesium and strontium in the periodic table.</p>",
+          "points": 1,
+          "topic": "1.8",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct formula with a valid justification: SrO, because Sr is in the same group (group 2) as Mg and therefore has the same number of valence electrons (two), so it also forms a 2+ ion and combines with oxygen in the same 1 : 1 ratio. Accept a formula analogous to an incorrect empirical formula from part (f)(ii) when it is justified by the same-group reasoning."
+            }
+          ],
+          "model": "<p>The formula is SrO. Strontium is in the same group of the periodic table as magnesium (group 2), so an atom of Sr has the same number of valence electrons as an atom of Mg: two, in an s subshell (5s<sup>2</sup> for Sr, 3s<sup>2</sup> for Mg). Like magnesium, strontium loses these two electrons to form a 2+ ion. Elements in the same group form analogous compounds, so Sr<sup>2+</sup> combines with O<sup>2−</sup> in the same 1 : 1 ratio as in MgO.</p>",
+          "errors": "<p>Writing Sr<sub>2</sub>O or SrO<sub>2</sub> by confusing the charge of the ion (2+) with a subscript. Two positive charges on Sr<sup>2+</sup> are balanced by the two negative charges on one O<sup>2−</sup> ion.</p><p>Giving the formula SrO with a justification that does not mention the group or the number of valence electrons, for example “because strontium is a metal.”</p><p>Reasoning that strontium is in a different period and so must form a different formula. The period changes the shell that the valence electrons occupy, not how many valence electrons there are.</p>"
+        },
+        {
+          "label": "(i)",
+          "prompt": "<p>The student finds an old, badly corroded piece of magnesium ribbon. Some of the magnesium at its surface has already been converted to magnesium oxide, so the old ribbon is a mixture of magnesium metal and magnesium oxide. A 0.500 g sample of the old ribbon is heated strongly in a crucible until its mass is constant at 0.790 g. At that point the sample consists only of magnesium oxide. Calculate the mass percent of magnesium metal in the old ribbon.</p>",
+          "points": 1,
+          "topic": "1.4",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct calculated value, consistent with the empirical formula in part (f)(ii): mass of O gained = 0.790 g − 0.500 g = 0.290 g; 0.290 g × (1 mol/16.00 g) = 0.0181 mol O, which combines with 0.0181 mol of Mg metal; 0.0181 mol × 24.30 g/mol = 0.440 g Mg; (0.440 g/0.500 g) × 100 = 88.1%. Accept 88.0% to 88.2%. Accept the equivalent algebraic solution, for example x(40.30/24.30) + (0.500 g − x) = 0.790 g, where x is the mass of Mg metal, which gives x = 0.440 g."
+            }
+          ],
+          "model": "<p>Only the magnesium metal in the old ribbon gains mass when it is heated; the magnesium oxide that is already present does not change. The increase in mass is therefore the mass of oxygen that combines with the magnesium metal.</p><p>mass of O gained = 0.790 g − 0.500 g = 0.290 g</p><p>moles of O gained = 0.290 g × (1 mol O/16.00 g) = 0.01813 mol O</p><p>In MgO there is one Mg atom for each O atom, so the sample contained 0.01813 mol of Mg metal.</p><p>mass of Mg metal = 0.01813 mol × 24.30 g/mol = 0.440 g</p><p>mass percent of Mg metal = (0.440 g/0.500 g) × 100 = 88.1%</p><p>Check: the sample contained 0.500 g − 0.440 g = 0.060 g of MgO. The 0.440 g of Mg forms 0.440 g + 0.290 g = 0.730 g of MgO, and 0.730 g + 0.060 g = 0.790 g, the final mass.</p>",
+          "errors": "<p>Reporting 0.290 g/0.500 g = 58.0%. This compares the mass of oxygen gained with the mass of the sample; it is not the percent of magnesium metal.</p><p>Calculating the mass of the element magnesium in the 0.790 g of MgO, 0.790 g × (24.30/40.30) = 0.476 g, and reporting 95.3%. That is the percent of all magnesium atoms in the old ribbon, including those already combined in magnesium oxide, not the percent of magnesium metal.</p><p>Reporting 0.500 g/0.790 g = 63.3%, the ratio of the initial and final masses, which has no chemical meaning here.</p><p>Converting the mass of oxygen gained with 32.00 g/mol, which halves the moles of Mg and gives 44.0%.</p>",
+          "numeric": {
+            "value": 88.1,
+            "tol": 0.002,
+            "unit": "%"
+          }
+        }
+      ]
+    }
+  ]
+}

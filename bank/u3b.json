@@ -1,0 +1,326 @@
+{
+  "kind": "mcq",
+  "packet": "u3b",
+  "unit": 3,
+  "sets": {
+    "s1": {
+      "intro": "<p>A student determines the concentration of Co(NO<sub>3</sub>)<sub>2</sub>(aq) in a solution of unknown concentration by spectrophotometry. Aqueous Co<sup>2+</sup> ions are pink and absorb visible light most strongly near 510 nm. The student prepares five standard solutions, from 0.0200 M to 0.100 M, by diluting a 0.500 M Co(NO<sub>3</sub>)<sub>2</sub> stock solution with distilled water. The absorbance of each standard is measured at 510 nm in a 1.00 cm cuvette, with distilled water as the blank. The calibration line is shown below.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Calibration graph of absorbance at 510 nm versus concentration of cobalt(II) nitrate: a straight line through the origin that passes through the points (0.0200 M, 0.10), (0.0400 M, 0.20), (0.0600 M, 0.30), (0.0800 M, 0.40) and (0.100 M, 0.50)",
+          "xLabel": "[Co(NO<sub>3</sub>)<sub>2</sub>] (M)",
+          "yLabel": "Absorbance at 510 nm",
+          "x": { "min": 0, "max": 0.12, "ticks": [0, 0.02, 0.04, 0.06, 0.08, 0.1, 0.12] },
+          "y": { "min": 0, "max": 0.6, "ticks": [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6] },
+          "series": [
+            { "pts": [[0, 0], [0.02, 0.1], [0.04, 0.2], [0.06, 0.3], [0.08, 0.4], [0.1, 0.5]], "mode": "line+points" }
+          ],
+          "grid": true
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "u3b-01",
+      "topic": "3.1",
+      "also": ["3.3"],
+      "skill": "model",
+      "difficulty": 1,
+      "stem": "<p>A beaker of pure water is heated on a hot plate until the water boils steadily. Large bubbles form at the bottom of the beaker and rise to the surface. Which of the following particulate diagrams best represents the contents of one of these bubbles?</p>",
+      "choices": ["", "", "", ""],
+      "choiceFigures": [
+        {
+          "type": "particles",
+          "alt": "Gas: six H2 molecules and three O2 molecules, far apart; no H2O molecules",
+          "atoms": { "H": { "label": "H", "size": 0.6, "tone": 1 }, "O": { "label": "O", "size": 1.0, "tone": 2 } },
+          "boxes": [{ "layout": "gas", "items": [{ "mol": ["H", "H"], "n": 6 }, { "mol": ["O", "O"], "n": 3 }] }]
+        },
+        {
+          "type": "particles",
+          "alt": "Gas: twelve separate H atoms and six separate O atoms, far apart; no molecules",
+          "atoms": { "H": { "label": "H", "size": 0.6, "tone": 1 }, "O": { "label": "O", "size": 1.0, "tone": 2 } },
+          "boxes": [{ "layout": "gas", "items": [{ "mol": ["H"], "n": 12 }, { "mol": ["O"], "n": 6 }] }]
+        },
+        {
+          "type": "particles",
+          "alt": "Gas: six intact H2O molecules, far apart; no other particles",
+          "atoms": { "H": { "label": "H", "size": 0.6, "tone": 1 }, "O": { "label": "O", "size": 1.0, "tone": 2 } },
+          "boxes": [{ "layout": "gas", "items": [{ "mol": ["O", "H", "H"], "n": 6, "shape": "bent" }] }]
+        },
+        {
+          "type": "particles",
+          "alt": "Gas: two intact H2O molecules mixed with four H2 molecules and two O2 molecules, far apart",
+          "atoms": { "H": { "label": "H", "size": 0.6, "tone": 1 }, "O": { "label": "O", "size": 1.0, "tone": 2 } },
+          "boxes": [{ "layout": "gas", "items": [{ "mol": ["O", "H", "H"], "n": 2, "shape": "bent" }, { "mol": ["H", "H"], "n": 4 }, { "mol": ["O", "O"], "n": 2 }] }]
+        }
+      ],
+      "answer": 2,
+      "solution": "<p>Boiling is a physical change, H<sub>2</sub>O(l) → H<sub>2</sub>O(g). The energy absorbed overcomes the intermolecular forces, mainly hydrogen bonds, that hold neighboring water molecules close together in the liquid.</p><p>The O–H covalent bonds inside each molecule are much stronger than these attractions: vaporizing water takes 40.7 kJ/mol, whereas breaking O–H bonds takes about 463 kJ per mole of bonds. No covalent bonds break at 100°C.</p><p>The bubbles therefore contain water vapor: intact H<sub>2</sub>O molecules that are far apart, as the particles of any gas are.</p>",
+      "rationales": [
+        "This diagram shows the water decomposed into H<sub>2</sub> and O<sub>2</sub> molecules, which would be a chemical change. Boiling does not break O–H covalent bonds; it only separates whole molecules from one another.",
+        "This diagram shows every O–H covalent bond broken to give separate atoms. That would require about 463 kJ per mole of bonds, far more than is supplied at 100°C; vaporization overcomes only intermolecular attractions.",
+        "Correct. The bubbles are water vapor: intact H<sub>2</sub>O molecules that are far apart, because boiling overcomes only the attractions between molecules (mainly hydrogen bonds), not the O–H covalent bonds.",
+        "This diagram implies that some molecules break apart when water boils. No covalent bonds are broken at the boiling point, so every particle in the bubble is still an intact H<sub>2</sub>O molecule."
+      ],
+      "takeaway": "A phase change separates molecules from one another by overcoming intermolecular forces; the covalent bonds inside each molecule stay intact."
+    },
+    {
+      "id": "u3b-02",
+      "topic": "3.6",
+      "skill": "concept",
+      "difficulty": 1,
+      "stem": "<p>The pressure of a sample of N<sub>2</sub>(g) is measured over a wide range of conditions and compared with the pressure calculated from PV = nRT. Under which of the following conditions is the calculated pressure closest to the measured pressure, and why?</p>",
+      "choices": [
+        "High temperature and low pressure, because the molecules move fast and are far apart, so their attractions and their volume are negligible.",
+        "Low temperature and low pressure, because the molecules move slowly and are far apart, so collisions between the molecules are rare.",
+        "High temperature and high pressure, because the molecules move fast and are close together, so collisions between the molecules are frequent.",
+        "Low temperature and high pressure, because the molecules move slowly and are close together, so their motion is orderly and predictable."
+      ],
+      "answer": 0,
+      "solution": "<p>The ideal gas law assumes that gas particles do not attract one another and that the particles themselves take up no volume.</p><p>Real N<sub>2</sub> molecules come closest to this model when they are far apart (low pressure), because attractions fall off quickly with distance and the molecules then occupy a negligible fraction of the container. A high temperature also helps: fast-moving molecules have so much kinetic energy that the weak London dispersion forces between them barely change their motion.</p><p>Deviations are largest in the opposite case, low temperature and high pressure.</p>",
+      "rationales": [
+        "Correct. Fast-moving, widely separated molecules barely attract one another and occupy a negligible fraction of the container, which matches the two assumptions of the ideal gas model.",
+        "Low pressure helps, but low temperature does not: slow-moving molecules are affected more by the attractions between them, so the measured pressure falls below the calculated value. Ideal behavior does not mean that collisions are rare.",
+        "High temperature helps, but at high pressure the molecules are crowded together, so their own volume and their attractions are no longer negligible. Frequent collisions are not what makes a gas behave ideally.",
+        "These are the conditions of greatest deviation: slow, crowded molecules attract one another strongly and fill a significant fraction of the container, and the gas may even condense. Orderly motion is not an assumption of the model."
+      ],
+      "takeaway": "A real gas is most nearly ideal at high temperature and low pressure, where attractions between particles and the volume of the particles are both negligible."
+    },
+    {
+      "id": "u3b-03",
+      "topic": "3.4",
+      "also": ["1.1"],
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>A rigid container holds a mixture of 4.00 g of He(g) and 16.0 g of O<sub>2</sub>(g). The total pressure of the gas mixture is 912 torr. What is the partial pressure of O<sub>2</sub>(g) in the container?</p>",
+      "choices": ["0.400 atm", "0.600 atm", "0.800 atm", "0.960 atm"],
+      "ordered": true,
+      "answer": 0,
+      "solution": "<p>Partial pressure depends on the mole fraction, so convert each mass to moles.</p><p>n(He) = 4.00 g ÷ 4.00 g/mol = 1.00 mol; n(O<sub>2</sub>) = 16.0 g ÷ 32.00 g/mol = 0.500 mol</p><p>X(O<sub>2</sub>) = 0.500 mol ÷ (1.00 mol + 0.500 mol) = 0.333</p><p>P<sub>total</sub> = 912 torr × (1 atm ÷ 760 torr) = 1.20 atm</p><p>P(O<sub>2</sub>) = X(O<sub>2</sub>) × P<sub>total</sub> = (0.333)(1.20 atm) = 0.400 atm (304 torr)</p>",
+      "rationales": [
+        "Correct. O<sub>2</sub> is 0.500 mol of the 1.50 mol of gas, so its partial pressure is one-third of 1.20 atm, which is 0.400 atm.",
+        "This value comes from using the atomic mass of oxygen, 16.00 g/mol, for O<sub>2</sub>: 16.0 g would then be 1.00 mol, the mole fraction 0.500, and (0.500)(1.20 atm) = 0.600 atm. Oxygen gas is diatomic, 32.00 g/mol.",
+        "This is the partial pressure of He, (1.00 mol ÷ 1.50 mol)(1.20 atm) = 0.800 atm. The question asks for O<sub>2</sub>, which accounts for the remaining one-third of the moles.",
+        "This value uses the mass fraction of O<sub>2</sub> in place of the mole fraction: (16.0 g ÷ 20.0 g)(1.20 atm) = 0.960 atm. Pressure depends on the number of particles, not on their mass."
+      ],
+      "takeaway": "Partial pressures follow mole fractions, never mass fractions: convert every gas to moles (using the diatomic molar mass where needed) before applying Dalton's law."
+    },
+    {
+      "id": "u3b-04",
+      "topic": "3.8",
+      "skill": "model",
+      "difficulty": 1,
+      "stem": "<p>A student dissolves a small sample of solid magnesium chloride, MgCl<sub>2</sub>, a soluble ionic compound, in water. Which of the following particulate diagrams best represents the solute particles in the resulting solution? (Water molecules are not shown.)</p>",
+      "choices": ["", "", "", ""],
+      "choiceFigures": [
+        {
+          "type": "particles",
+          "alt": "Solution containing two intact MgCl2 units, each a Mg particle with two Cl particles attached; no separate ions",
+          "atoms": { "Mg": { "label": "Mg", "size": 1.0, "tone": 3 }, "Cl": { "label": "Cl", "size": 1.1, "tone": 5 } },
+          "boxes": [{ "layout": "solution", "items": [{ "n": 2, "mol": ["Mg", "Cl", "Cl"], "shape": "bent" }] }]
+        },
+        {
+          "type": "particles",
+          "alt": "Solution containing two separate Mg2+ ions and four separate Cl− ions",
+          "atoms": { "Mg": { "label": "Mg<sup>2+</sup>", "size": 1.0, "tone": 3 }, "Cl": { "label": "Cl<sup>−</sup>", "size": 1.1, "tone": 5 } },
+          "boxes": [{ "layout": "solution", "items": [{ "mol": ["Mg"], "n": 2 }, { "mol": ["Cl"], "n": 4 }] }]
+        },
+        {
+          "type": "particles",
+          "alt": "Solution containing two separate Mg2+ ions and two Cl2 molecules, each made of two Cl atoms joined together",
+          "atoms": { "Mg": { "label": "Mg<sup>2+</sup>", "size": 1.0, "tone": 3 }, "Cl": { "label": "Cl", "size": 1.1, "tone": 5 } },
+          "boxes": [{ "layout": "solution", "items": [{ "mol": ["Mg"], "n": 2 }, { "mol": ["Cl", "Cl"], "n": 2 }] }]
+        },
+        {
+          "type": "particles",
+          "alt": "Solution containing two separate Mg2+ ions and two separate Cl− ions",
+          "atoms": { "Mg": { "label": "Mg<sup>2+</sup>", "size": 1.0, "tone": 3 }, "Cl": { "label": "Cl<sup>−</sup>", "size": 1.1, "tone": 5 } },
+          "boxes": [{ "layout": "solution", "items": [{ "mol": ["Mg"], "n": 2 }, { "mol": ["Cl"], "n": 2 }] }]
+        }
+      ],
+      "answer": 1,
+      "solution": "<p>MgCl<sub>2</sub> is an ionic solid made of Mg<sup>2+</sup> and Cl<sup>−</sup> ions. When a soluble ionic compound dissolves, ion–dipole attractions to water molecules pull the ions apart, and the ions disperse separately through the solution:</p><p>MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)</p><p>The subscript 2 means two chloride ions for every magnesium ion, so the diagram must show separate ions in a 1:2 ratio, for example 2 Mg<sup>2+</sup> and 4 Cl<sup>−</sup>. The charges then balance: 2(2+) + 4(1−) = 0.</p>",
+      "rationales": [
+        "This diagram keeps MgCl<sub>2</sub> together as neutral units, as if it were a molecular solute. A soluble ionic compound dissociates completely, because ion–dipole attractions to water separate the ions from one another.",
+        "Correct. Each formula unit of MgCl<sub>2</sub> separates into one Mg<sup>2+</sup> ion and two Cl<sup>−</sup> ions, so 2 Mg<sup>2+</sup> ions are accompanied by 4 separate Cl<sup>−</sup> ions.",
+        "This diagram reads the subscript 2 as a diatomic Cl<sub>2</sub> molecule. The subscript means two separate chloride ions per magnesium ion; neutral Cl<sub>2</sub> molecules could not balance the charge of the Mg<sup>2+</sup> ions.",
+        "This diagram shows separated ions but in a 1:1 ratio, ignoring the subscript in MgCl<sub>2</sub>. Two Mg<sup>2+</sup> ions carry a total charge of 4+, so four Cl<sup>−</sup> ions are needed for a neutral solution."
+      ],
+      "takeaway": "Draw a dissolved soluble salt as separate ions in the ratio given by the formula; subscripts count ions and never create molecules such as Cl<sub>2</sub>."
+    },
+    {
+      "id": "u3b-05",
+      "topic": "3.2",
+      "also": ["3.1"],
+      "skill": "justify",
+      "difficulty": 2,
+      "stem": "<p>Carbon and silicon are both in group 14, yet their dioxides have very different properties. Silicon dioxide, SiO<sub>2</sub>, melts at about 1700°C, whereas solid carbon dioxide, CO<sub>2</sub>, sublimes at −78°C at a pressure of 1 atm. Which of the following best explains the large difference between these temperatures?</p>",
+      "choices": [
+        "SiO<sub>2</sub> has a greater molar mass than CO<sub>2</sub>, so the London dispersion forces between SiO<sub>2</sub> molecules are much stronger than those between CO<sub>2</sub> molecules.",
+        "SiO<sub>2</sub> is an ionic solid that contains Si<sup>4+</sup> and O<sup>2−</sup> ions, whereas CO<sub>2</sub> is a molecular solid whose molecules are held together by dipole–dipole forces.",
+        "The C=O bonds in CO<sub>2</sub> are weaker than the Si–O bonds in SiO<sub>2</sub>, so CO<sub>2</sub> molecules break apart into separate atoms at a much lower temperature.",
+        "Melting SiO<sub>2</sub> breaks covalent bonds throughout a network of atoms, whereas subliming CO<sub>2</sub> overcomes only London dispersion forces between molecules."
+      ],
+      "answer": 3,
+      "solution": "<p>The two solids are different types. SiO<sub>2</sub> is a covalent network solid: each Si atom is covalently bonded to four O atoms and each O atom to two Si atoms, in a network that extends through the whole crystal. There are no separate SiO<sub>2</sub> molecules, so melting requires breaking strong Si–O covalent bonds, which takes a very high temperature.</p><p>Solid CO<sub>2</sub> is a molecular solid made of discrete, linear, nonpolar CO<sub>2</sub> molecules. Subliming it leaves every C=O bond intact and overcomes only the weak London dispersion forces between molecules, which happens at a very low temperature.</p>",
+      "rationales": [
+        "SiO<sub>2</sub> is a formula unit, not a molecule: the solid is a covalent network with no discrete molecules whose dispersion forces could be compared. A molar mass of 60 g/mol instead of 44 g/mol could not account for a difference of nearly 1800°C.",
+        "Silicon and oxygen share electrons in polar covalent Si–O bonds, so SiO<sub>2</sub> contains no ions. In addition, CO<sub>2</sub> molecules are linear and nonpolar, so there are no dipole–dipole forces between them.",
+        "Sublimation does not break covalent bonds: CO<sub>2</sub> molecules leave the solid intact. The C=O bonds are in fact very strong (about 799 kJ/mol); only the weak attractions between molecules are overcome.",
+        "Correct. SiO<sub>2</sub> is a covalent network solid, so melting it breaks strong Si–O bonds, whereas solid CO<sub>2</sub> consists of discrete nonpolar molecules held together only by weak dispersion forces."
+      ],
+      "takeaway": "Before comparing melting points, identify the type of solid: network solids break covalent bonds when they melt, whereas molecular solids overcome only intermolecular forces."
+    },
+    {
+      "id": "u3b-06",
+      "topic": "3.13",
+      "skill": "lab",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>Just before measuring the solution of unknown concentration, the student rinses the cuvette with distilled water and then fills it with the solution while droplets of water are still inside. Compared with the values that would be obtained with a dry cuvette, how are the measured absorbance and the concentration of Co(NO<sub>3</sub>)<sub>2</sub> that the student reads from the calibration line affected?</p>",
+      "choices": [
+        "Both are too high, because the water droplets absorb some of the 510 nm light.",
+        "Both are too low, because the water droplets dilute the solution in the cuvette.",
+        "Neither is affected, because the path length of the cuvette is still 1.00 cm.",
+        "The absorbance is too low and the concentration is too high, because the two are inversely related."
+      ],
+      "answer": 1,
+      "solution": "<p>The Beer–Lambert law is A = εbc. The water left in the cuvette mixes with the solution and dilutes it, so the concentration of Co<sup>2+</sup> in the light path is lower than in the original solution.</p><p>The molar absorptivity ε (same ion, same wavelength) and the path length b (1.00 cm) are unchanged, so the measured absorbance A is too low.</p><p>The student converts absorbance to concentration with the calibration line, c = A ÷ (5.0 M<sup>−1</sup>). Because A and c are directly proportional, an absorbance that is too low gives a reported concentration that is too low.</p>",
+      "rationales": [
+        "Water is colorless and absorbs essentially no 510 nm light, and the spectrophotometer was zeroed with a water blank. Extra water therefore adds no absorbance; it only lowers the concentration of Co<sup>2+</sup> in the light path.",
+        "Correct. The droplets dilute the sample, so c in A = εbc is lower, the absorbance is lower, and the calibration line converts that lower absorbance into a lower concentration.",
+        "The path length is unchanged, but absorbance also depends on concentration (A = εbc). The droplets lower the concentration of Co<sup>2+</sup> in the cuvette, so the absorbance decreases.",
+        "The absorbance is indeed too low, but absorbance and concentration are directly proportional. On the calibration line a lower absorbance is read as a lower concentration, not a higher one."
+      ],
+      "takeaway": "Rinse a cuvette with the solution to be measured: leftover water dilutes the sample, lowering both the absorbance and the concentration calculated from it."
+    },
+    {
+      "id": "u3b-07",
+      "topic": "3.7",
+      "also": ["3.13"],
+      "skill": "calc",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>To prepare the 0.0800 M standard solution, the student transfers a measured volume of the 0.500 M Co(NO<sub>3</sub>)<sub>2</sub> stock solution to a 100.0 mL volumetric flask and then adds distilled water to the calibration mark. What volume of the stock solution is required?</p>",
+      "choices": ["625 mL", "84.0 mL", "16.0 mL", "8.00 mL"],
+      "ordered": true,
+      "answer": 2,
+      "solution": "<p>Dilution does not change the number of moles of solute, so M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>, where 1 is the stock solution and 2 is the diluted standard.</p><p>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> ÷ M<sub>1</sub> = (0.0800 M)(100.0 mL) ÷ (0.500 M) = 16.0 mL</p><p>Check: the standard is 6.25 times less concentrated than the stock (0.500 ÷ 0.0800 = 6.25), and 16.0 mL diluted to 100.0 mL is a 6.25-fold increase in volume.</p>",
+      "rationales": [
+        "This value comes from inverting the concentration ratio: (0.500 M)(100.0 mL) ÷ (0.0800 M) = 625 mL. A dilution always uses a volume of stock smaller than the final volume, and 625 mL would not fit in the flask.",
+        "This is 100.0 mL − 16.0 mL, approximately the volume of distilled water added to reach the mark. The question asks for the volume of stock solution, which supplies the solute.",
+        "Correct. The moles of solute are conserved, so V<sub>1</sub> = (0.0800 M)(100.0 mL) ÷ (0.500 M) = 16.0 mL.",
+        "This number is M<sub>2</sub>V<sub>2</sub> = (0.0800 M)(100.0 mL) = 8.00 mmol, the amount of solute needed, not a volume. It must still be divided by the stock concentration, 0.500 M."
+      ],
+      "takeaway": "In a dilution the moles of solute stay constant, so V<sub>stock</sub> = M<sub>dilute</sub>V<sub>dilute</sub> ÷ M<sub>stock</sub>, always smaller than the final volume."
+    },
+    {
+      "id": "u3b-08",
+      "topic": "3.11",
+      "also": ["3.12"],
+      "skill": "concept",
+      "difficulty": 1,
+      "set": "s1",
+      "stem": "<p>Which of the following best describes the change that takes place in the solution when a photon of 510 nm light is absorbed?</p>",
+      "choices": [
+        "A water molecule moves to a higher rotational energy level.",
+        "An O–H bond in a water molecule moves to a higher vibrational energy level.",
+        "A 1s electron is removed completely from a Co<sup>2+</sup> ion.",
+        "An electron in a Co<sup>2+</sup> ion moves to a higher electronic energy level."
+      ],
+      "answer": 3,
+      "solution": "<p>Each region of the electromagnetic spectrum matches a different kind of transition. Microwave photons (lowest energy of the three) change the rotational energy of molecules, infrared photons change the vibrational energy of bonds, and ultraviolet and visible photons move electrons between electronic energy levels.</p><p>Light of wavelength 510 nm is visible light (about 400–700 nm). When the hydrated Co<sup>2+</sup> ion absorbs such a photon, one of its electrons is promoted to a higher energy level. The energy of the ion increases by exactly the energy of the photon, and the removal of this green light from white light is why the solution looks pink.</p>",
+      "rationales": [
+        "Transitions between rotational energy levels of molecules require much less energy and are caused by microwave radiation, whose wavelengths are millimeters to centimeters rather than 510 nm.",
+        "Transitions between vibrational energy levels (bond stretching and bending) are caused by infrared radiation, whose photons have longer wavelengths and lower energies than photons of visible light.",
+        "Removing a core electron takes hundreds of MJ/mol, as in photoelectron spectroscopy with X-rays. A 510 nm photon supplies only about 235 kJ/mol, enough to promote a valence electron but not to remove a 1s electron.",
+        "Correct. A wavelength of 510 nm is in the visible region, and visible and ultraviolet photons are absorbed by promoting electrons to higher electronic energy levels."
+      ],
+      "takeaway": "Match the region to the transition: microwave for molecular rotation, infrared for bond vibration, ultraviolet and visible for electronic transitions."
+    },
+    {
+      "id": "u3b-09",
+      "topic": "3.5",
+      "also": ["3.4"],
+      "skill": "justify",
+      "difficulty": 2,
+      "stem": "<p>Two identical rigid flasks are kept at 25°C. One flask contains 1.0 mol of He(g) and the other contains 1.0 mol of Xe(g). Both gases behave ideally. Which of the following correctly compares the pressures of the two gases and explains the comparison in terms of the motion of the atoms?</p>",
+      "choices": [
+        "The pressures are equal, because Xe atoms and He atoms move at the same average speed at 25°C and strike the walls equally often.",
+        "The pressure of He is greater, because He atoms strike the walls more often than Xe atoms and with the same force per collision.",
+        "The pressures are equal, because Xe atoms strike the walls less often than He atoms but with a greater force per collision.",
+        "The pressure of Xe is greater, because Xe atoms have a greater average kinetic energy than He atoms have at 25°C."
+      ],
+      "answer": 2,
+      "solution": "<p>From PV = nRT, P = nRT/V. The two flasks have the same n, T and V, and the identity of the gas does not appear in the equation, so the pressures are equal.</p><p>At the particle level, the same temperature means the same average kinetic energy, ½mv<sup>2</sup>. A Xe atom (131.29 g/mol) is about 33 times as massive as a He atom (4.00 g/mol), so Xe atoms move more slowly, by a factor of about 5.7.</p><p>Slower Xe atoms reach the walls less often, by the same factor of about 5.7. However, each collision of a massive Xe atom pushes on the wall with more force, because its momentum, mv, is about 33 ÷ 5.7 ≈ 5.7 times as great. The two effects cancel exactly.</p>",
+      "rationales": [
+        "The pressures are equal, but not for this reason. Equal temperatures mean equal average kinetic energies, not equal average speeds: because KE = ½mv<sup>2</sup>, the lighter He atoms move about 5.7 times as fast and strike the walls more often.",
+        "He atoms do move faster and strike the walls more often, but each light He atom exerts less force per collision than a Xe atom does. The two effects cancel, as the absence of molar mass from PV = nRT requires.",
+        "Correct. Equal average kinetic energies mean that the slower, more massive Xe atoms collide with the walls less often but push harder in each collision, giving the same pressure.",
+        "Average kinetic energy depends only on the Kelvin temperature, not on the mass or identity of the particles, so He atoms and Xe atoms at 25°C have the same average kinetic energy."
+      ],
+      "takeaway": "At one temperature all gases have the same average kinetic energy; lighter particles move faster, but equal moles in equal volumes exert equal pressures."
+    },
+    {
+      "id": "u3b-10",
+      "topic": "3.1",
+      "skill": "data",
+      "difficulty": 3,
+      "stem": "<p>The table below gives data for three hydrogen halides. A student claims that, of these three substances, the one with the most polar molecules must have the highest boiling point.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of data for three hydrogen halides. HCl: boiling point −85°C, dipole moment 1.08 D, 18 electrons per molecule. HBr: boiling point −67°C, dipole moment 0.82 D, 36 electrons. HI: boiling point −35°C, dipole moment 0.44 D, 54 electrons.",
+          "headers": ["Substance", "Boiling point (°C)", "Dipole moment (D)", "Electrons per molecule"],
+          "rows": [
+            ["HCl", "−85", "1.08", "18"],
+            ["HBr", "−67", "0.82", "36"],
+            ["HI", "−35", "0.44", "54"]
+          ]
+        }
+      ],
+      "ask": "<p>Which of the following best evaluates the student's claim using the data in the table?</p>",
+      "choices": [
+        "It is not supported: polarity decreases from HCl to HI, but the increase in London dispersion forces with the larger electron cloud outweighs that decrease.",
+        "It is not supported: HI has the highest boiling point because its molecules, unlike those of HCl and HBr, can form hydrogen bonds with one another.",
+        "It is supported: dipole–dipole attractions become stronger from HCl to HI, which is why the boiling point increases in that order.",
+        "It is not supported: the boiling point depends on the energy needed to break the H–X covalent bond, which is greatest in the HI molecule."
+      ],
+      "answer": 0,
+      "solution": "<p>Read the two trends. The dipole moment falls from 1.08 D (HCl) to 0.44 D (HI), so the molecules become less polar and dipole–dipole attractions become weaker. The boiling point nevertheless rises from −85°C to −35°C, so the most polar substance has the lowest boiling point and the claim fails.</p><p>All three substances have dipole–dipole forces and London dispersion forces; none can hydrogen-bond, because H is not bonded to N, O or F. From HCl to HI the number of electrons triples (18 to 54), so the electron cloud is larger and more polarizable and dispersion forces are stronger. That increase outweighs the loss of dipole–dipole attraction.</p>",
+      "rationales": [
+        "Correct. The dipole moment decreases while the boiling point rises, so the strengthening of London dispersion forces (18 to 54 electrons, a more polarizable cloud) must outweigh the weakening of dipole–dipole forces.",
+        "Hydrogen bonding requires H covalently bonded to N, O or F. None of these molecules qualifies, and iodine is the least electronegative of the three halogens, so HI cannot form hydrogen bonds.",
+        "The dipole moment column shows polarity decreasing from 1.08 D to 0.44 D, so dipole–dipole attractions weaken from HCl to HI. The rising boiling point must be caused by a different force.",
+        "Boiling separates intact HX molecules from one another; no H–X covalent bond is broken. In addition, the H–I bond is the weakest of the three (299 kJ/mol, compared with 431 kJ/mol for H–Cl)."
+      ],
+      "takeaway": "Dispersion forces act between all molecules and can outweigh dipole–dipole forces when the electron cloud is large and polarizable; compare every force present, not polarity alone."
+    },
+    {
+      "id": "u3b-11",
+      "topic": "3.12",
+      "also": ["2.2", "1.1"],
+      "skill": "calc",
+      "difficulty": 3,
+      "stem": "<p>The bond energy of the Cl–Cl bond is 242 kJ/mol. A molecule of Cl<sub>2</sub>(g) can be split into two Cl atoms when it absorbs a single photon of sufficient energy. What is the longest wavelength of light whose photons each have enough energy to break one Cl–Cl bond?</p>",
+      "choices": [
+        "8.21 × 10<sup>−31</sup> m",
+        "4.94 × 10<sup>−7</sup> m",
+        "4.94 × 10<sup>−4</sup> m",
+        "6.07 × 10<sup>14</sup> m"
+      ],
+      "ordered": true,
+      "answer": 1,
+      "solution": "<p>The longest wavelength corresponds to the lowest photon energy that can still break one bond, so find the energy needed for a single bond.</p><p>E = (242 kJ/mol)(1000 J/kJ) ÷ (6.022 × 10<sup>23</sup> mol<sup>−1</sup>) = 4.02 × 10<sup>−19</sup> J per bond</p><p>Combining E = hν and c = λν gives λ = hc/E.</p><p>λ = (6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s) ÷ (4.02 × 10<sup>−19</sup> J) = 4.94 × 10<sup>−7</sup> m</p><p>This is 494 nm, which is visible light, so the value is reasonable.</p>",
+      "rationales": [
+        "This value comes from using 2.42 × 10<sup>5</sup> J, the energy for a whole mole of bonds, as the energy of one photon: hc ÷ (2.42 × 10<sup>5</sup> J). One photon breaks one bond, so divide by Avogadro's number first.",
+        "Correct. One bond requires 4.02 × 10<sup>−19</sup> J, and λ = hc/E = 4.94 × 10<sup>−7</sup> m (494 nm).",
+        "This value comes from dividing 242 by Avogadro's number without converting kJ to J, which gives 4.02 × 10<sup>−22</sup> J per photon. Planck's constant is in J·s, so the energy must be in joules.",
+        "This number is the frequency of the photon, ν = E/h = 6.07 × 10<sup>14</sup> s<sup>−1</sup>, with the unit changed to meters; it is not a wavelength. The wavelength must still be found from λ = c/ν."
+      ],
+      "takeaway": "Convert a molar energy to joules per photon (multiply by 1000, divide by Avogadro's number) before using λ = hc/E."
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+ "file": "site/gen-u6b.js",
+ "generators": [
+  "u6-heating-curve",
+  "u6-coffee-cup",
+  "u6-reaction-heat",
+  "u6-bond-enthalpy",
+  "u6-formation",
+  "u6-hess",
+  "u6-profile-read",
+  "u6-compare-heat"
+ ],
+ "samplesSolved": 96,
+ "mismatches": 0,
+ "fixes": [
+  "u6-heating-curve: moles were computed from the unrounded molar mass (18.016) but the solution printed 18.02 g/mol, so the printed division was off in the 4th digit (53.5 g / 18.02 shown as 2.970 mol; it is 2.969). Moles and the phase-change heat now come from the printed 4-sig-fig molar mass, and a guard checks that the unrounded molar mass gives the same key.",
+  "u6-heating-curve: 'A 85.0 g sample' grammar; now 'An' before 8x and 18.x masses.",
+  "u6-coffee-cup: the dissolution stem did not say whether the solute counts in the solution mass, yet 'used only the mass of water' was a distractor (often within 15% of the key, and a common textbook convention). The stem now says the mass of the solution is the water plus the solid.",
+  "u6-coffee-cup: KNO3 (up to 22 g per 100 g water at a final 8°C, above its ~19 g solubility) and KCl (31.5 g per 100 g at 10.5°C, at saturation) could exceed solubility at the final temperature. Added per-salt limits on grams of salt per gram of water (KNO3 0.13, KCl 0.22, NH4Cl 0.25).",
+  "u6-coffee-cup: same molar-mass rounding drift (4.75 g / 111.0 g/mol printed as 0.04280; it is 0.04279). Now uses the printed molar mass, with an unrounded-mass guard.",
+  "u6-coffee-cup: restored HNO3 + NaOH. The writer's note was wrong: the test tool's /\\bNaN\\b/ does not match NaNO3 (the next character is a letter, so there is no word boundary). Verified that 14 of 300 seeds use it and pass.",
+  "u6-reaction-heat: in 'describe' mode the reversed-direction twin always came right after the key, so 'pick the first of the two same-number choices' always worked and the key was never last. The twins are now always ordered absorbed-then-released, whichever one is correct.",
+  "u6-reaction-heat: in 'mass' mode the key was the largest choice about 60% of the time because most mistakes are smaller. Added two distractors that come out larger: joules divided by kJ/mol, and the coefficient applied twice (when nu > 1). In 'heat' mode, added a smaller one: dividing by the coefficient twice (nu > 1). Positions went from mass 9/65/181/377 to 100/153/186/196.",
+  "u6-reaction-heat: same molar-mass rounding drift (145 g / 46.07 printed as 3.148; it is 3.147). Now uses the printed molar mass, with a guard.",
+  "u6-bond-enthalpy (unknown-bond mode): the 'ignores the coefficient' and 'counts each bond once' distractors for the molecule that holds the unknown bond did not do what their 'why' said. They dropped the coefficient on the other bonds but still divided by the full number of unknown bonds (for example 2 C2H2, 2 CH3OH, 2 C2H6). They now count the unknown bonds the same wrong way, and the 'why' names the bond count used.",
+  "u6-bond-enthalpy: added the common misconception that a diatomic element has no bond energy (confusing it with ΔH°f = 0), in both modes. In unknown mode, added 'left out a compound on the other side' (kept only if the result is at least 100 kJ/mol). Unknown-mode questions with no smaller distractor are now drawn less often, so 'pick the smallest' works less often (position 0 went from 48% to 39%).",
+  "u6-profile-read: for a negative ΔH only one choice was lower than the key, so the key was always in the first two positions. Added a 'level minus peak' sign-reversed distractor in the dH and reverse modes.",
+  "u6-compare-heat (ratio mode): the larger heat was always on top, so the upside-down ratio was always lowest and the key was almost never the smallest choice (22/64/206/222). 35% of ratios now ask the smaller-over-larger question (answer below 1). Positions are now 96/95/148/175."
+ ],
+ "unresolved": [
+  "u6-profile-read: when ΔH is negative the key still never lands in the last position (no plausible fourth mistake below it). The generator as a whole is balanced (65/91/90/54).",
+  "u6-bond-enthalpy unknown-bond mode: the key is still the smallest choice about 39% of the time, because most real slips add bond energy.",
+  "Writer's note 11: large values print as plain trailing-zero numbers (97800 kJ, 68100 g) because that is how h.sig renders them; the significant figures there are ambiguous. Left alone because it is framework behaviour.",
+  "Writer's note 2: the framework's 'must' behaviour in site/gen.js was not changed; the file's withMust() workaround was checked and works as described.",
+  "Running the test tool rewrote bank/gen and bank/blind samples for these eight ids, as the tool is designed to do."
+ ]
+}

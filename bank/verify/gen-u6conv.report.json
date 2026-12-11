@@ -1,0 +1,31 @@
+{
+ "file": "site/gen-u6.js",
+ "generators": [
+  "u6-heat-kj",
+  "u6-c-from-heat",
+  "u6-molar-heat",
+  "u6-cal-joule",
+  "u6-final-temp"
+ ],
+ "samplesSolved": 60,
+ "mismatches": 0,
+ "fixes": [
+  "u6-c-from-heat: one distractor was computed as q/(ΔT·10), i.e. with a fixed 10 g mass, while its explanation said 'a mass that is off by a power of ten' (e.g. 9.64 offered for 0.386, a factor of 25). Replaced by c×10 with an exact explanation (kg converted as 100 g/kg); added a 'multiplied by ΔT instead of dividing' distractor.",
+  "u6-molar-heat: the answer was computed from the unrounded molar mass (Ag 107.87, H2O 18.016, C2H5OH 46.068) while the stem prints 4 s.f. (107.9, 18.02, 46.07); now computed from the printed value.",
+  "u6-molar-heat: the 'Avogadro' distractors multiplied/divided by 6.022 (no power of ten) while the explanation said Avogadro's number; now use 6.022 × 10^23 and the explanation states what the result would mean (per atom/molecule).",
+  "u6-molar-heat (heat mode): amount printed with h.fix(n,2) gave 2 s.f. data ('0.50 mol') for a 3 s.f. answer; now 3 s.f. The worked solution rounded the mass to 3 s.f. and then multiplied (visible drift); it now shows 4 s.f. and seeds whose answer would depend on that rounding are rerolled. Added an 'adds the two temperatures' distractor.",
+  "u6-molar-heat: only 9 substances gave 18 fixed stems for two of the three modes; added gold, tin, platinum, titanium and graphite (for this generator only) and weighted the numeric mode to 50%.",
+  "u6-cal-joule (unit-conversion mode): all four distractors were smaller than the key, so the correct answer was always the last (largest) choice. Added high-side mistakes (+273 for kelvin, kilocalorie factor) and a second target unit, kJ/(kg·K), with its own six mistakes on both sides; substances extended from 7 metals to 10 materials.",
+  "u6-cal-joule (water mode): only two high and two low distractors, so the key was never the first choice; added initial-temperature, sum-of-temperatures and ΔT+273 mistakes. Seeds where the 3 s.f. calorie intermediate shown in the solution would change the final answer are rerolled. Takeaway typo 'and°C' fixed.",
+  "u6-final-temp: the key was never the largest choice (at most two mistakes fall below it). Added the reverse scenario (room-temperature metal into hot water, 40% of seeds) so the key now lands in all four positions; explanations made direction-aware.",
+  "u6-final-temp: explanations claimed the water 'barely warms' / final temperature 'only slightly above' the start, which is false for e.g. 150 g Al in 100 g water (about 20°C rise); reworded to 'closer to the water's starting temperature' with both heat capacities quoted. Sign-error explanation now states the actual algebra error.",
+  "u6-final-temp: worked solution rounded heat capacities to 3 s.f. (250 g × 4.18 shown as 1050 J/°C) before the final division; now 4 s.f., and seeds whose 0.1°C answer depends on intermediate rounding, lies within 0.005°C of a rounding boundary, or has a water temperature change under 1.0°C are rerolled. 'A 80.0 g' / 'A 85.0 g' corrected to 'An'. Distractors within 0.5°C of the key or 1.5°C of each other are dropped.",
+  "u6-heat-kj: ethanol could be 'heated' to 90°C, above its boiling point (78°C); ethanol ΔT now capped so the final temperature is at most 70°C.",
+  "u6-heat-kj: mass printed with 3 decimals gave mixed precision ('1.800 kg' next to '0.250 kg'); now 3 s.f. Only 1-2 mistakes fell below the key (largest position 6% of the time); added 'kg converted as 100 g' and 'never multiplied by the mass' distractors, giving an even position spread.",
+  "All five: a wrong choice could land within a few percent of the key (e.g. initial temperature 20.0°C used for ΔT = 20.5°C); wrong choices within 10% of the key or 2% of each other are now removed."
+ ],
+ "unresolved": [
+  "u6-molar-heat: the key is the largest choice only about 9% of the time, because for metals in the two pure conversion modes only two natural mistakes give a smaller value; left as is rather than add contrived distractors."
+ ],
+ "verification": "After the fixes: tools/test-gen.mjs prints ok for all five (300 seeds); an independent Python re-solve of 600 seeds per generator from the stem text matched every key, and every displayed distractor was recomputed from the mistake its explanation names."
+}

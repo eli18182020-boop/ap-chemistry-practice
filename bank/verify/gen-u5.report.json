@@ -1,0 +1,27 @@
+{
+ "file": "site/gen-u5.js",
+ "generators": [
+  "u5-initial-rates",
+  "u5-half-life",
+  "u5-integrated",
+  "u5-relative-rates",
+  "u5-k-units",
+  "u5-mechanism",
+  "u5-profile"
+ ],
+ "samplesSolved": 84,
+ "mismatches": 0,
+ "fixes": [
+  "u5-mechanism: the Cl- and NO-catalyzed ozone cycles were labelled 'step 1 slow' and used for rate-law questions (rate = k[O3][Cl] / k[O3][NO]). In the real stratosphere the slow step is step 2, the one with the scarce O atoms, so students were being taught a wrong rate-determining step for real species. I relabelled step 1 fast and step 2 slow, and these two mechanisms are now used only in the intermediate, catalyst and overall-equation modes. A rate-law question needs a slow first step or a fast pre-equilibrium, so I also added a guard that skips the rate-law mode for any mechanism with a different shape.",
+  "u5-relative-rates (avg mode): two wrong-choice explanations said 'divides the final (initial) concentration by the time', but the value shown is that quotient multiplied by the mole ratio. Each explanation now names both steps (divides by the time, then applies the ratio), so the explanation matches the arithmetic.",
+  "u5-k-units: aqueous-solution questions could be set at 400, 500 or 600 K (for example 'a reaction in aqueous solution at 600 K'). Aqueous contexts in the order and rate-law modes now use only 25-45\u00b0C, 300 K or 350 K.",
+  "u5-k-units: the 'exponent read as order' explanations said 'the exponent on M in the units, 1' (or 2) when the exponent is -1 (or -2). Both modes now state the signed exponent and explain that the sign and the M contributed by the rate were ignored.",
+  "u5-half-life (time mode with k given): the worked solution rounded t1/2 = 0.693/k to 3 significant figures and then printed n \u00d7 (rounded t1/2) = key, which visibly did not multiply out in about 3% of seeds (e.g. '3 \u00d7 28.8 years = 86.3'). The intermediate half-life is now shown to 4 significant figures, and the rare seeds where that still fails to round to the key are rejected."
+ ],
+ "unresolved": [
+  "u5-integrated: the ln[A] column comes from the unrounded concentration, so for some first- and second-order tables ln of the printed 3-significant-figure [A] differs in the third decimal (e.g. 0.132 next to ln = -2.028 instead of -2.025). Keys and the identifying column are unaffected; left as is.",
+  "u5-mechanism: kept the writer's 'correct rate law, invalid reason (exponents from overall equation)' distractor. The ask requires a valid justification, so it is defensible in AP justify style.",
+  "u5-profile: with 5 kJ/mol gridlines some steps have activation energies as low as 5 kJ/mol. That is small but possible for a hypothetical reaction; not changed.",
+  "Writer's notes 1 (topic 5.8 with also 5.7/5.9), 5 (profTicks copies niceTicks in site/fig.js; I checked that they currently match) and 6 (a few explanations of 46-48 words) need no change."
+ ]
+}

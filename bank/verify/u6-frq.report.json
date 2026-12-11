@@ -1,0 +1,31 @@
+{
+  "checked": 16,
+  "files": {
+    "bank/u6-frq-long.json": "PASS",
+    "bank/u6-frq-short.json": "PASS"
+  },
+  "mismatches": [],
+  "notes_on_agreement": "All 16 blind answers agree with the model answers in claim and value: frq1 (a) Mg limiting; (b) 4.60 kJ; (c) −460. kJ/mol_rxn; (d) exothermic; (e) less than; (f) −600. kJ/mol_rxn; (g) ΔT ≈ 22 °C, ΔH unchanged; (h) products below reactants, arrow down. frq2 (a) −1276.8; (b) −1295; (c) liquid vs gas and/or average values; (d) 12.5 g. frq3 (a) 8.00 kJ; (b) 12.7 °C; (c) collisions / KE; (d) higher (22.1 °C).",
+  "fixes": [
+    "u6-frq1 (c)/(g) point allocation: (c) had 2 points, one of them for the sign alone, which duplicated part (d) (exothermic) and re-awarded the mole calculation of part (a). (c) is now 1 point (value with sign, consistent with (b)); the freed point went to (g), which asked for two predictions for 1 point and now has 2 points, one per prediction with its justification. Total still 10 (1,1,1,1,1,2,2,1).",
+    "u6-frq1 intro data table, Experiment 2: 0.806 g MgO / 29.0 °C gave ΔT = 7.0 °C (two significant figures), which does not support the stated three-figure ΔH = −146 kJ/mol_rxn. Changed to 1.209 g MgO (0.0300 mol) and 32.5 °C (ΔT = 10.5 °C; q = 4389 J; ΔH = −146.3 → −146). Table and alt text updated; HCl still in excess.",
+    "u6-frq1 (b) model: added a line stating that q(solution) is positive because the solution gained the energy (sign of q made explicit before the sign flip in (c)).",
+    "u6-frq1 (c): rubric rewritten as one criterion listing accepted values (−459.8, −461, −4.6 × 10^2) and the answers that do not earn the point (positive value, divided by mol HCl, J/kJ mix-up); model shows unrounded −459.8; errors text no longer refers to a separate sign point; numeric tolerance 0.02 → 0.01.",
+    "u6-frq1 (f): numeric tolerance 0.02 → 0.005 (accepts −599 to −603, i.e. every value consistent with an accepted part (c); 0.02 accepted −588 to −612).",
+    "u6-frq1 (g): two rubric entries; first requires that HCl is shown/stated to be still in excess, accepts 'ΔT doubles' or a maximum of about 44 °C; second accepts a calculation from the predicted ΔT and can be earned independently.",
+    "u6-frq2 (c) model: 'agrees with the two values' reworded to 'is the direction of the difference between the two values' (the liquid/gas difference explains the direction of the gap, not its size).",
+    "u6-frq2 (d): numeric was 12.5 ± 2%, which accepted 12.4 g, the result of the named error of using the part (b) value. Now 12.55 ± 0.5% (accepts 12.5–12.6 g as the rubric says, rejects 12.4 g); model shows the unrounded 12.55 g; errors text names the 12.4 g result.",
+    "u6-frq3 (a): rubric and model displayed (1.33 mol)(6.01 kJ/mol) = 8.00 kJ, but 1.33 × 6.01 = 7.99. Now 1.332 mol → 8.00 kJ, with a note that 7.99 kJ (accepted) comes from rounding the moles first.",
+    "u6-frq3 (b): rubric now also accepts the equivalent energy balance written as three signed terms that add to zero.",
+    "u6-frq3 (c): the part asked two unrelated things (particle-level heat transfer AND why the ice stays at 0.0 °C while melting) for one point. Rewritten as a single task tied to the graph: explain at the particle level why the temperature of the liquid falls after the ice is added (topic 6.3). Prompt, rubric, model and errors rewritten; topic 3.1 removed from the question's topic list because hydrogen bonding is no longer required."
+  ],
+  "concerns": [
+    "u6-frq1 (h) model figure: the only suitable figure type (profile) always draws an activation-energy peak and a double-headed ΔH marker. The model text says the peak is optional and that the arrow should point down; the rubric accepts a diagram with or without the peak. Not fixable without a new figure type.",
+    "u6-frq1 (b)/(c) rubrics deny credit for a correct value left in J (or J/mol) when kJ is requested. Real AP readers often accept a correctly labeled value in another unit; kept strict on purpose because the student asked for unit-conversion practice.",
+    "u6-frq2 (c): the true gas-phase value is about −1352 kJ/mol_rxn, so the liquid/gas difference (about +75 kJ) and the error of the average bond enthalpies (about −57 kJ) partly cancel. Both explanations are accepted by the rubric; neither alone accounts for the 18 kJ gap quantitatively.",
+    "u6-frq3: the explanation of why temperature is constant during melting (energy goes to overcoming intermolecular attractions, not to kinetic energy) is no longer assessed in a free-response part; it is touched only in the errors text of (d). Coverage depends on the multiple-choice packets and the 6.5 review card.",
+    "The 'numeric' fields are not read by the site (site/engine.js scores free response from the rubric checkboxes only), so the tolerances matter only if auto-checking is added later.",
+    "site/data/frq.json is stale until tools/build.mjs is run again. bank/plan/u6.json still describes the old Experiment 2 data (0.806 g MgO) and was not edited.",
+    "The multiple-choice items (u6a–u6d) and the 6.4 review card named in the unit instructions are outside these two files and were not checked in this step."
+  ]
+}

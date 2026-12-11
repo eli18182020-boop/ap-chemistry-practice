@@ -1,0 +1,63 @@
+# Format of this practice test (use it for every future quiz)
+
+This folder is the written specification of the quiz format. Any future AP Chemistry quiz or test for this student
+should be built to these files, so that it looks and behaves the same way.
+
+| File | What it fixes |
+|---|---|
+| `TOPICS.md`, `topics.json` | The 57 topics of Units 1–6, what is assessed in each, what is out of scope, and which topics depend on which (used to "branch out" from a weak topic). |
+| `AUTHOR_GUIDE.md` | How a question is written: AP style, four choices, one named mistake behind every wrong choice, a worked solution, a one-line takeaway, figures, free-response parts with point-by-point scoring guidelines, review cards. |
+| `GEN_GUIDE.md` | How "fresh numbers" questions are written: a generator makes a new version of a calculation question every time. |
+| `CLASS_STYLE.md` | The student's teacher's format (from a class test and worksheets): question forms, packet mix, the class-style test in the app, and the rule not to target the supplied questions. |
+| `examples/` | One complete multiple-choice packet and one free-response question in the exact file format, plus format-only summaries of the class examples (`class-test-unit5.md`, `class-worksheets-unit6.md`). |
+
+## The format in short
+
+1. **Structure of a test.** Section I is multiple choice (four choices, about 90 seconds each, some questions in sets
+   that share a stimulus). Section II is free response: long questions worth 10 points and short questions worth
+   4 points, each split into lettered parts. A full practice final is 60 multiple-choice questions plus 6 free-response
+   questions (one per unit), weighted 50/50 like the AP exam.
+2. **Every answer is explained.** Each choice has its own rationale: why the right one is right, and for each wrong one
+   the specific mistake that leads to it. Each question also has a full worked solution and a one-sentence takeaway.
+3. **Free response is scored against a guideline.** Each part lists what earns each point, a model answer and the
+   common errors. The student ticks the points earned.
+4. **Unit 6 always includes specific-heat questions with unit conversions** (kg ↔ g, J ↔ kJ, cal ↔ J, per gram ↔ per
+   mole, °C and K temperature changes).
+5. **Regenerating.** A new test draws questions the student has not seen first, reshuffles the choices, and gives
+   calculation questions new numbers.
+6. **After each test** the results name the weakest topics, and follow-up quizzes are built from them plus the related
+   topics they depend on.
+7. **Checking.** Every question is solved blind by an independent checker before it is used; a key that two blind
+   solves do not confirm is fixed or removed.
+8. **Original questions only.** Questions are written in the AP style; released College Board questions are never
+   copied or closely paraphrased.
+
+## Calibrating with the student's own examples
+
+When the student supplies tests or quizzes from class, use them to adjust: which topics the teacher stresses, the
+wording and difficulty of the teacher's questions, how much work must be shown, and which reference data are given.
+Record what was learned at the end of this file so that the next quiz uses it. Do not copy the supplied questions
+into the bank; write new questions in the same style.
+
+### Notes from examples
+
+The student's standing rule, in their words: "you shouldn't target those specific questions, just ceep the format of
+this teacher in mind". So the examples set the *format*, applied evenly to every topic; they never decide which
+questions are written or practised. Full details are in `CLASS_STYLE.md`.
+
+- **Unit 5 class test (Canvas).** 23 multiple-choice questions, 1 point each, choices shuffled. Mostly short
+  one-sentence concept questions, several questions linked to one data table, a few quick calculations with easy
+  numbers, and one each of: **false**-statement, does **not**, "how many of I–IV", combination answer, choose the
+  diagram, read the diagram. About two thirds on the current unit and one third review. Recorded as form counts only
+  in `examples/class-test-unit5.md`.
+- **Unit 6 worksheets (topics 6.1–6.9).** Several parts chained on one equation or one set of data; points on a diagram
+  labelled by letter or number; heating curves with lettered segments; +/− and EXO/ENDO classification tables;
+  dissolving as three steps; specific heat ↔ molar heat capacity conversions; L → mL → g, J ↔ kJ and g ↔ mol
+  conversions with an unneeded value sometimes given; Hess's law with the target ΔH printed in parentheses; formation
+  equations. Data conventions: J/g°C, water's c as 4.2, 4.18 or 4.184, trailing decimal points ("100."), kJ/mol_rxn.
+  Recorded in `examples/class-worksheets-unit6.md`.
+- **What changed in the app.** A "Class-style test" (23 MC, pick a unit or all six), a "Question style" choice in
+  Build your own (Mixed / Like my class tests / AP exam style only), twelve class-style questions per unit, a Unit 6
+  worksheet-style packet, and two worksheet-style Unit 6 free-response questions.
+- **When more examples arrive**, add their forms and conventions to `CLASS_STYLE.md` (format only), and add a
+  worksheet-style packet `u<unit>y` for that unit if they are worksheets.

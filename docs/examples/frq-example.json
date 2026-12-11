@@ -1,0 +1,63 @@
+{
+  "kind": "frq",
+  "packet": "u5frq",
+  "unit": 5,
+  "frqs": [
+    {
+      "id": "u5-frq1",
+      "kind": "short",
+      "points": 4,
+      "title": "Decomposition of hydrogen peroxide",
+      "topics": ["5.3", "5.2", "5.5"],
+      "intro": "<p>2 H<sub>2</sub>O<sub>2</sub>(aq) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g)</p><p>A student studies the decomposition of hydrogen peroxide at a constant temperature. The student measures [H<sub>2</sub>O<sub>2</sub>] at regular time intervals and finds that a graph of ln[H<sub>2</sub>O<sub>2</sub>] versus time is a straight line with a slope of −1.4 × 10<sup>−3</sup> s<sup>−1</sup>.</p>",
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "<p>Identify the order of the reaction with respect to H<sub>2</sub>O<sub>2</sub>. Justify your answer.</p>",
+          "points": 1,
+          "topic": "5.3",
+          "rubric": [
+            { "pts": 1, "criterion": "For the correct order with a valid justification: first order, because the graph of ln[H<sub>2</sub>O<sub>2</sub>] versus time is linear." }
+          ],
+          "model": "<p>The reaction is first order with respect to H<sub>2</sub>O<sub>2</sub> because the graph of ln[H<sub>2</sub>O<sub>2</sub>] versus time is linear. (A zeroth-order reaction would give a linear graph of [H<sub>2</sub>O<sub>2</sub>] versus time, and a second-order reaction a linear graph of 1/[H<sub>2</sub>O<sub>2</sub>] versus time.)</p>",
+          "errors": "<p>Stating the order without referring to the linear ln graph earns no point. Taking the order from the coefficient 2 in the balanced equation is incorrect: orders come only from experimental data.</p>"
+        },
+        {
+          "label": "(b)",
+          "prompt": "<p>Calculate the half-life of the reaction. Include units.</p>",
+          "points": 1,
+          "topic": "5.3",
+          "rubric": [
+            { "pts": 1, "criterion": "For the correct calculated value with units: t<sub>½</sub> = 0.693/k = 0.693/(1.4 × 10<sup>−3</sup> s<sup>−1</sup>) = 5.0 × 10<sup>2</sup> s (495 s is accepted)." }
+          ],
+          "model": "<p>For a first-order reaction the slope of the ln graph is −k, so k = 1.4 × 10<sup>−3</sup> s<sup>−1</sup>.</p><p>t<sub>½</sub> = 0.693/k = 0.693/(1.4 × 10<sup>−3</sup> s<sup>−1</sup>) = 5.0 × 10<sup>2</sup> s</p>",
+          "errors": "<p>Using a negative value for k (a rate constant is never negative) or leaving out the unit. Multiplying 0.693 by k instead of dividing gives 9.7 × 10<sup>−4</sup>, which is not a time.</p>",
+          "numeric": { "value": 495, "tol": 0.03, "unit": "s" }
+        },
+        {
+          "label": "(c)",
+          "prompt": "<p>The initial concentration of H<sub>2</sub>O<sub>2</sub> is 0.80 M. Calculate [H<sub>2</sub>O<sub>2</sub>] after 990 s.</p>",
+          "points": 1,
+          "topic": "5.3",
+          "rubric": [
+            { "pts": 1, "criterion": "For the correct calculated value, consistent with part (b): 990 s is two half-lives, so [H<sub>2</sub>O<sub>2</sub>] = 0.80 M × ½ × ½ = 0.20 M (or the same result from ln[A]<sub>t</sub> = ln[A]<sub>0</sub> − kt)." }
+          ],
+          "model": "<p>990 s ÷ 495 s = 2.0 half-lives, so the concentration is halved twice: 0.80 M → 0.40 M → 0.20 M.</p><p>Check with the integrated rate law: ln[A]<sub>t</sub> = ln(0.80) − (1.4 × 10<sup>−3</sup> s<sup>−1</sup>)(990 s) = −1.61, so [A]<sub>t</sub> = 0.20 M.</p>",
+          "errors": "<p>Treating the decay as linear (subtracting the same amount in each half-life) gives 0 M. Using the zeroth-order equation [A]<sub>t</sub> = [A]<sub>0</sub> − kt gives a negative concentration.</p>",
+          "numeric": { "value": 0.2, "tol": 0.05, "unit": "M" }
+        },
+        {
+          "label": "(d)",
+          "prompt": "<p>The experiment is repeated at a higher temperature. Will the slope of the graph of ln[H<sub>2</sub>O<sub>2</sub>] versus time be more negative, less negative, or the same as in the original experiment? Justify your answer in terms of the energies of the particles.</p>",
+          "points": 1,
+          "topic": "5.5",
+          "rubric": [
+            { "pts": 1, "criterion": "For the correct prediction with a valid justification: more negative, because at a higher temperature a greater fraction of the particles has energy equal to or greater than the activation energy, so k is larger (and slope = −k)." }
+          ],
+          "model": "<p>The slope will be more negative. At a higher temperature the particles have a greater average kinetic energy, so a larger fraction of them has enough energy to get over the activation energy barrier. The rate constant k is therefore larger, and because slope = −k the line is steeper.</p>",
+          "errors": "<p>Saying only that particles move faster or collide more often is not enough: the key idea is the larger fraction of particles with energy of at least E<sub>a</sub>. Saying that the activation energy decreases is wrong, because temperature does not change E<sub>a</sub>.</p>"
+        }
+      ]
+    }
+  ]
+}

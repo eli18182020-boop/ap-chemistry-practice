@@ -1,0 +1,31 @@
+{
+  "checked": 18,
+  "validator": {
+    "bank/u4-frq-long.json": "PASS",
+    "bank/u4-frq-short.json": "PASS"
+  },
+  "mismatches": [],
+  "mismatchNote": "Blind answers (bank/verify/u4-frq.solve.md) agree with every model answer: all 7 numeric results recomputed with python3 (1.080e-3 mol, 90.77%, 24.00 mL, 52.8 mL, 0.160 M, 3.50e-3 mol, Mg 3.50e-3 mol vs HCl 0.0125 mol), all equations, half-reactions, oxidation numbers, particle counts and error-analysis directions. All problems found were in rubric structure, prompts, tolerances and one model figure.",
+  "fixes": [
+    "u4-frq1 (e): prompt and rubric bundled two oxidation numbers plus the reducing agent plus a justification into 1 point. Prompt narrowed to 'Identify the reducing agent in Method 2. Justify your answer in terms of oxidation numbers'; rubric is now one 'correct answer and valid justification' criterion (C +3 to +4), with Accept notes and a note that citing only Mn +7 to +2 does not earn the point; model and errors rewritten to match.",
+    "u4-frq1 (h): asked the student to classify both reactions although the intro already labels them 'acid-base titration' and 'redox titration', and bundled two classifications plus two justifications into 1 point. Rewritten as one comparative explanation (classification stated; student explains the difference by the particle transferred and the species it moves from and to); rubric, model and errors rewritten.",
+    "u4-frq1 (b): lead-in 'two proton-transfer steps' gave away the Method 1 half of part (h); changed to 'two steps'.",
+    "u4-frq1 (c): rubric now accepts moles calculated per trial and then averaged and says a single-trial value does not earn the point; numeric tolerance tightened from 1% to 0.2% so that single-trial values (1.0825e-3, 1.0775e-3) are rejected while 1.08e-3 and 1.080e-3 pass; error text adds the single-trial mistake.",
+    "u4-frq1 (d): rubric states what must be shown (scale to 250.0 mL, dihydrate molar mass).",
+    "u4-frq1 (f): rubric now accepts the equivalent half-reaction written with H2O and H3O+.",
+    "u4-frq1 (j): numeric tolerance tightened from 2% to 1% so that the R = 0.08314 slip (53.5 mL) is rejected while 52.8-52.9 mL pass; rubric accepts 52.9 mL (R = 0.0821); error text adds the R = 8.314 J/(mol K) mistake (5.35 L).",
+    "u4-frq2 (c): model figure showed two separate boxes although the student draws one. Panels retitled 'Top of box: solution' and 'Bottom of box: solid', alt text and model text now say the two panels are the two regions of the single box; rubric says the solid must be at the bottom or clearly distinguished from the dissolved ions. Re-rendered and recounted (3 OH-, 9 Na+, 6 NO3-; 2 Fe(OH)3 units).",
+    "u4-frq2 (d): rubric requirement reworded to one conclusion (+3 before and after, therefore no electrons transferred) and accepts 'nothing is oxidized or reduced'.",
+    "u4-frq3 (a): rubric now states that 295.15 K and 3.49e-3 to 3.50e-3 mol are accepted. Numeric tolerance 1.5% kept: verified it accepts 295 K and 295.15 K results (3.4986e-3, 3.4968e-3) and rejects the no-water-vapor answer (3.59e-3) and the added-vapor-pressure answer (3.69e-3).",
+    "u4-frq3 (b): prompt and rubric bundled the limiting-reactant calculation with a separate statement about consistency with part (a) in 1 point. Prompt narrowed to the calculation; rubric is one criterion with three accepted routes (HCl required, H2 from each reactant, Mg required by the HCl); the comparison with part (a) is kept in the model as an optional check; error text updated.",
+    "u4-frq3 (c): prompt and rubric bundled two identifications, four oxidation numbers and two half-reactions into 1 point. Prompt narrowed to the two labeled half-reactions; rubric is one 'both correct half-reactions' criterion with Accept notes (multiples, half-coefficient form, H3O+ form, HCl form, Mg + 2 Cl- form); error text updated.",
+    "u4-frq3 (d): rubric rewritten as a single explanation criterion (was numbered as two requirements); a response that also says bonds in HCl break is no longer penalized when H-H bond formation is given; the error text about 'breaking the H-Cl bond' now applies only when that is the sole bonding change named."
+  ],
+  "concerns": [
+    "u4-frq2 (c): the particles renderer allows one layout per box, so a single box with a solid under a solution cannot be drawn. The model answer is therefore still two panels, now labeled as the top and bottom of one box. A true one-box model figure needs a renderer change in site/fig.js and tools/validate.mjs, which was outside this step.",
+    "u4-frq1 is ten 1-point parts. Real AP long questions usually include one or two 2-point parts; parts (c) and (h) each still need more than one step or statement for the single point. Left as is because the total must stay at 10 and every part is independently scorable.",
+    "u4-frq1 (h) and u4-frq3 (c) still require a pair of statements for one point (a two-sided comparison; a pair of half-reactions). This matches AP practice for comparison points and 'both correct' points, but a stricter reading would ask for only one half-reaction in u4-frq3 (c).",
+    "u4-frq1 (g), (d) and (j) depend on the answer to part (c); the rubrics allow answers consistent with part (c), but the numeric auto-check can only accept the values that follow from the correct part (c) answer.",
+    "bank/verify/u4-frq.solve.md already existed from an earlier run and was overwritten with this run's blind answers without being read."
+  ]
+}

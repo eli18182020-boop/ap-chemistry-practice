@@ -1,0 +1,116 @@
+{
+  "kind": "mcq",
+  "packet": "u6z",
+  "unit": 6,
+  "sets": {
+    "s1": {
+      "intro": "<p>A student heats a 36.0 g sample of ice, initially at −10.0°C, at constant pressure until all of it has become liquid water at 25.0°C. Data for water are given in the table.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of thermal data for water: specific heat of ice 2.03, specific heat of liquid water 4.18, molar enthalpy of fusion 6.01 kJ/mol, molar mass 18.02 g/mol",
+          "headers": ["Quantity", "Value"],
+          "rows": [
+            ["Specific heat capacity of H<sub>2</sub>O(s)", "2.03 J/(g·°C)"],
+            ["Specific heat capacity of H<sub>2</sub>O(l)", "4.18 J/(g·°C)"],
+            ["Molar enthalpy of fusion of H<sub>2</sub>O", "6.01 kJ/mol"],
+            ["Molar mass of H<sub>2</sub>O", "18.02 g/mol"]
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "u6z-01",
+      "topic": "6.4",
+      "also": ["6.3"],
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>A 25.0 g sample of an unknown metal is heated to 98.0°C and then placed in 50.0 g of water at 22.0°C in an insulated cup. The final temperature of the water and the metal is 25.4°C. The specific heat capacity of water is 4.18 J/(g·°C). Assuming that no heat is exchanged with the cup or the surroundings, what is the specific heat capacity of the metal?</p>",
+      "choices": ["0.20 J/(g·°C)", "0.37 J/(g·°C)", "0.39 J/(g·°C)", "2.6 J/(g·°C)"],
+      "ordered": true,
+      "answer": 2,
+      "solution": "<p>Energy is conserved, so the heat lost by the metal equals the heat gained by the water.</p><p>q<sub>water</sub> = mcΔT = (50.0 g)(4.18 J/(g·°C))(25.4°C − 22.0°C) = 711 J</p><p>The metal cools from 98.0°C to 25.4°C, so the size of its temperature change is 72.6°C.</p><p>c<sub>metal</sub> = q/(mΔT) = 711 J / [(25.0 g)(72.6°C)] = 0.39 J/(g·°C)</p>",
+      "rationales": [
+        "This value comes from using the mass of the water (50.0 g) as the mass of the metal: 711 J / [(50.0 g)(72.6°C)]. Each substance must be paired with its own mass.",
+        "This value comes from using 98.0°C − 22.0°C = 76.0°C as the temperature change of the metal. The metal cools only to the final temperature of the mixture, 25.4°C, not to the starting temperature of the water.",
+        "Correct. The water gains 711 J, the metal loses 711 J, and 711 J / [(25.0 g)(72.6°C)] = 0.39 J/(g·°C).",
+        "This value is the ratio set up upside down, (25.0 g)(72.6°C) / 711 J, which has units of g·°C/J instead of J/(g·°C). Checking the units catches this error."
+      ],
+      "takeaway": "In calorimetry, set heat lost equal to heat gained and give each substance its own mass, specific heat and temperature change."
+    },
+    {
+      "id": "u6z-02",
+      "topic": "6.2",
+      "also": ["5.6"],
+      "skill": "data",
+      "difficulty": 1,
+      "stem": "<p>The energy diagram for a one-step reaction is shown below.</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Energy profile: reactants at 40 kJ/mol, a single peak at 150 kJ/mol, products at 90 kJ/mol",
+          "yLabel": "Potential energy (kJ/mol)",
+          "showValues": true,
+          "path": [{ "e": 40, "label": "Reactants" }, { "ts": 150 }, { "e": 90, "label": "Products" }]
+        }
+      ],
+      "ask": "<p>Which of the following gives the value of ΔH for the reaction and correctly classifies the reaction?</p>",
+      "choices": [
+        "ΔH = +50 kJ/mol; endothermic",
+        "ΔH = −50 kJ/mol; exothermic",
+        "ΔH = +110 kJ/mol; endothermic",
+        "ΔH = −60 kJ/mol; exothermic"
+      ],
+      "answer": 0,
+      "solution": "<p>ΔH depends only on the energies of the products and the reactants: ΔH = E<sub>products</sub> − E<sub>reactants</sub> = 90 kJ/mol − 40 kJ/mol = +50 kJ/mol.</p><p>The products are higher in energy than the reactants, so the system absorbs energy and the reaction is endothermic. The height of the peak affects the rate of the reaction, not ΔH.</p>",
+      "rationales": [
+        "Correct. Products (90 kJ/mol) minus reactants (40 kJ/mol) is +50 kJ/mol, and a positive ΔH means the reaction is endothermic.",
+        "This has the right size but the wrong sign: it subtracts products from reactants (40 − 90). ΔH is always final minus initial, and the products here are higher in energy.",
+        "+110 kJ/mol is the activation energy of the forward reaction (150 − 40), the height of the barrier measured from the reactants. Activation energy is not the enthalpy change.",
+        "60 kJ/mol is the difference between the peak and the products (150 − 90), which is the activation energy of the reverse reaction, and the products are not lower in energy than the reactants."
+      ],
+      "takeaway": "ΔH is products minus reactants; the peak height above the reactants is the activation energy, which is a different quantity."
+    },
+    {
+      "id": "u6z-03",
+      "topic": "6.5",
+      "skill": "calc",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>How much energy is absorbed by the sample while the ice melts at 0°C?</p>",
+      "choices": ["0.731 kJ", "3.01 kJ", "6.01 kJ", "12.0 kJ"],
+      "ordered": true,
+      "answer": 3,
+      "solution": "<p>During melting the temperature stays at 0°C, so q = mcΔT does not apply. The energy depends on the number of moles that melt.</p><p>n = 36.0 g ÷ 18.02 g/mol = 2.00 mol</p><p>q = n·ΔH<sub>fus</sub> = (2.00 mol)(6.01 kJ/mol) = 12.0 kJ</p>",
+      "rationales": [
+        "0.731 kJ is the energy needed to warm the ice from −10.0°C to 0°C, (36.0 g)(2.03 J/(g·°C))(10.0°C) = 731 J. That is a different step of the process: the question asks about the phase change.",
+        "3.01 kJ comes from dividing the molar enthalpy of fusion by the number of moles (6.01 ÷ 2.00) instead of multiplying. More moles of ice need more energy, not less.",
+        "6.01 kJ is the energy needed to melt exactly 1 mol of ice. The 36.0 g sample is 2.00 mol, so twice as much energy is needed.",
+        "Correct. 36.0 g of ice is 2.00 mol, and (2.00 mol)(6.01 kJ/mol) = 12.0 kJ."
+      ],
+      "takeaway": "For a phase change use q = n·ΔH (moles times molar enthalpy); q = mcΔT is only for temperature changes within one phase."
+    },
+    {
+      "id": "u6z-04",
+      "topic": "6.5",
+      "also": ["6.4"],
+      "skill": "calc",
+      "difficulty": 3,
+      "set": "s1",
+      "stem": "<p>What is the total amount of energy absorbed by the sample during the entire process?</p>",
+      "choices": ["4.50 × 10<sup>3</sup> kJ", "16.5 kJ", "12.0 kJ", "4.49 kJ"],
+      "ordered": true,
+      "answer": 1,
+      "solution": "<p>Add the energy for three steps, converting everything to the same unit.</p><p>Warm the ice: q<sub>1</sub> = (36.0 g)(2.03 J/(g·°C))(10.0°C) = 731 J = 0.731 kJ</p><p>Melt the ice: q<sub>2</sub> = (2.00 mol)(6.01 kJ/mol) = 12.0 kJ</p><p>Warm the water: q<sub>3</sub> = (36.0 g)(4.18 J/(g·°C))(25.0°C) = 3760 J = 3.76 kJ</p><p>q<sub>total</sub> = 0.731 kJ + 12.0 kJ + 3.76 kJ = 16.5 kJ</p>",
+      "rationales": [
+        "This comes from adding 731 + 12.0 + 3760 without converting units. The two mcΔT steps are in joules and the melting step is in kilojoules; they must be converted to the same unit before adding.",
+        "Correct. 0.731 kJ (warming the ice) + 12.0 kJ (melting) + 3.76 kJ (warming the water) = 16.5 kJ.",
+        "12.0 kJ is only the energy for melting. The ice must first be warmed to 0°C, and the liquid water must then be warmed to 25.0°C.",
+        "4.49 kJ is the sum of the two warming steps (0.731 kJ + 3.76 kJ) and leaves out the phase change, which is the largest term."
+      ],
+      "takeaway": "A heating-curve calculation needs one term per segment (mcΔT for slopes, n·ΔH for plateaus), all in the same energy unit before adding."
+    }
+  ]
+}

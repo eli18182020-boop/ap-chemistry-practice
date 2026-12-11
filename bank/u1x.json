@@ -1,0 +1,436 @@
+{
+  "kind": "mcq",
+  "packet": "u1x",
+  "unit": 1,
+  "style": "class",
+  "sets": {
+    "s1": {
+      "intro": "<p>A student analyzes three samples. Each sample is a pure compound that contains only nitrogen and oxygen. The results are shown in the table.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of analysis results: Sample 1 contains 2.80 g of nitrogen and 3.20 g of oxygen; Sample 2 contains 1.40 g of nitrogen and 3.20 g of oxygen; Sample 3 contains 2.80 g of nitrogen and 1.60 g of oxygen.",
+          "headers": [
+            "Sample",
+            "Mass of nitrogen (g)",
+            "Mass of oxygen (g)"
+          ],
+          "rows": [
+            [
+              "1",
+              "2.80",
+              "3.20"
+            ],
+            [
+              "2",
+              "1.40",
+              "3.20"
+            ],
+            [
+              "3",
+              "2.80",
+              "1.60"
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "u1x-01",
+      "topic": "1.5",
+      "skill": "concept",
+      "difficulty": 1,
+      "stem": "<p>The ground-state electron configuration of an arsenic atom is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>2</sup>3d<sup>10</sup>4p<sup>3</sup>. How many valence electrons does an arsenic atom have?</p>",
+      "choices": [
+        "2",
+        "3",
+        "5",
+        "15"
+      ],
+      "ordered": true,
+      "answer": 2,
+      "solution": "<p>Valence electrons are the electrons in the outermost occupied shell, the shell with the highest value of n. For arsenic that is the n = 4 shell: 4s<sup>2</sup>4p<sup>3</sup>, or 2 + 3 = 5 electrons.</p><p>The 3d<sup>10</sup> electrons are written after 4s because 3d fills after 4s, but they belong to the n = 3 shell, inside the valence shell. Like the other n = 3 electrons, they are core electrons.</p><p>Five valence electrons matches arsenic's place below nitrogen and phosphorus, which also have five.</p>",
+      "rationales": [
+        "This counts only the 4s electrons. The 4p electrons are in the same outermost shell (n = 4), so every 4s and 4p electron is a valence electron.",
+        "This counts only the 4p electrons, the last subshell written. Valence electrons include every electron in the outermost shell, so the two 4s electrons count as well.",
+        "Correct. The outermost shell is n = 4, and it holds 4s<sup>2</sup>4p<sup>3</sup>, a total of five electrons.",
+        "This counts the 3d<sup>10</sup> electrons along with 4s<sup>2</sup>4p<sup>3</sup> because 3d is written after 4s. The 3d electrons are in the n = 3 shell, inside the valence shell, so they are core electrons."
+      ],
+      "takeaway": "For a main-group atom, count only the s and p electrons of the highest-n shell; a filled d subshell from a lower shell belongs to the core."
+    },
+    {
+      "id": "u1x-02",
+      "topic": "1.2",
+      "skill": "model",
+      "difficulty": 2,
+      "stem": "<p>Bromine has two naturally occurring isotopes, bromine-79 (mass 78.92 amu) and bromine-81 (mass 80.92 amu), and an average atomic mass of 79.90 amu. Which of the following mass spectra best represents naturally occurring bromine?</p>",
+      "choices": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "choiceFigures": [
+        {
+          "type": "massspec",
+          "alt": "Mass spectrum with two peaks: 75.0% relative abundance at 79 amu and 25.0% at 81 amu",
+          "peaks": [
+            {
+              "mz": 79,
+              "pct": 75.0
+            },
+            {
+              "mz": 81,
+              "pct": 25.0
+            }
+          ],
+          "showPct": true,
+          "decimals": 1,
+          "yLabel": "Relative abundance (%)"
+        },
+        {
+          "type": "massspec",
+          "alt": "Mass spectrum with two nearly equal peaks: 50.7% relative abundance at 79 amu and 49.3% at 81 amu",
+          "peaks": [
+            {
+              "mz": 79,
+              "pct": 50.7
+            },
+            {
+              "mz": 81,
+              "pct": 49.3
+            }
+          ],
+          "showPct": true,
+          "decimals": 1,
+          "yLabel": "Relative abundance (%)"
+        },
+        {
+          "type": "massspec",
+          "alt": "Mass spectrum with a single peak of 100.0% relative abundance at 80 amu",
+          "peaks": [
+            {
+              "mz": 80,
+              "pct": 100.0
+            }
+          ],
+          "showPct": true,
+          "decimals": 1,
+          "yLabel": "Relative abundance (%)"
+        },
+        {
+          "type": "massspec",
+          "alt": "Mass spectrum with two peaks: 25.0% relative abundance at 79 amu and 75.0% at 81 amu",
+          "peaks": [
+            {
+              "mz": 79,
+              "pct": 25.0
+            },
+            {
+              "mz": 81,
+              "pct": 75.0
+            }
+          ],
+          "showPct": true,
+          "decimals": 1,
+          "yLabel": "Relative abundance (%)"
+        }
+      ],
+      "answer": 1,
+      "solution": "<p>The mass spectrum of an element has one peak for each isotope, at the mass of that isotope, with a height equal to its relative abundance. Bromine must therefore give two peaks, at about 79 and 81 amu.</p><p>The average atomic mass, 79.90 amu, lies almost exactly halfway between 78.92 and 80.92 amu (the midpoint is 79.92 amu), so the two isotopes are nearly equally abundant, with bromine-79 very slightly more abundant.</p><p>Check: 0.507(78.92 amu) + 0.493(80.92 amu) = 79.91 amu ≈ 79.90 amu.</p>",
+      "rationales": [
+        "The spectrum with 75.0% at 79 amu and 25.0% at 81 amu gives 0.750(78.92) + 0.250(80.92) = 79.42 amu. It comes from deciding that bromine-79 must dominate because 79.90 is nearer 79, but 79.90 is almost exactly the midpoint of the two isotopic masses.",
+        "Correct. Two nearly equal peaks give 0.507(78.92) + 0.493(80.92) = 79.91 amu, which matches the average atomic mass of 79.90 amu.",
+        "The single peak at 80 amu treats the average atomic mass as the mass of every bromine atom. No bromine atom has a mass of 80 amu; the average is a weighted mean of atoms of mass 79 and 81.",
+        "The spectrum with 25.0% at 79 amu and 75.0% at 81 amu gives 0.250(78.92) + 0.750(80.92) = 80.42 amu. It reverses the weighting: the more abundant isotope pulls the average toward its own mass, so an average below the midpoint means more bromine-79."
+      ],
+      "takeaway": "The average atomic mass lies nearest the most abundant isotope; an average near the midpoint of two isotopic masses means nearly equal abundances."
+    },
+    {
+      "id": "u1x-03",
+      "topic": "1.7",
+      "skill": "concept",
+      "difficulty": 2,
+      "stem": "<p>Oxygen (electronegativity 3.44) is more electronegative than carbon (electronegativity 2.55). Which of the following does <b>not</b> help explain this difference?</p>",
+      "choices": [
+        "An oxygen nucleus contains two more protons than a carbon nucleus.",
+        "The valence electrons of both atoms are in the n = 2 shell, at similar distances from the nucleus.",
+        "In both atoms, two core (1s) electrons shield the valence electrons.",
+        "An oxygen atom has a greater mass than a carbon atom."
+      ],
+      "answer": 3,
+      "solution": "<p>Electronegativity measures how strongly an atom attracts the electrons in a bond. By Coulomb's law, that attraction depends on the charge the bonding electrons feel and on their distance from the nucleus.</p><p>The valence electrons of C and O are both in the n = 2 shell, so they are at similar distances, and in each atom they are shielded by two 1s core electrons. Oxygen's nucleus has 8 protons instead of 6, so its valence electrons feel a greater effective nuclear charge (about +6 compared with +4) and pull bonding electrons more strongly. These three statements together make the explanation.</p><p>Mass plays no part: the attraction between a nucleus and electrons is electrostatic and depends on charge and distance, not on mass.</p>",
+      "rationales": [
+        "This statement does help; it is the cause of the difference. Choosing it reflects the idea that oxygen's extra electrons cancel its extra protons, but electrons in the same shell shield one another poorly, so the effective nuclear charge rises.",
+        "This statement does help: equal shells mean the bonding electrons are at similar distances, so distance cannot be the cause and the nuclear charge must be. Choosing it misses that a shared feature rules out one factor.",
+        "This statement does help: equal core shielding means oxygen's two extra protons are not offset, so its valence electrons feel a greater effective nuclear charge. Choosing it misses that shielding is part of every effective-nuclear-charge argument.",
+        "Correct. Mass does not appear in Coulomb's law; the attraction for bonding electrons depends on charge and distance, so the greater mass of an oxygen atom explains nothing."
+      ],
+      "takeaway": "Explain a trend across a period with more protons, the same shell and the same core shielding; mass and neutrons never affect the attraction for electrons."
+    },
+    {
+      "id": "u1x-04",
+      "topic": "1.3",
+      "also": [
+        "1.1"
+      ],
+      "skill": "calc",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>What is the empirical formula of the compound in Sample 2?</p>",
+      "choices": [
+        "NO",
+        "NO<sub>2</sub>",
+        "NO<sub>4</sub>",
+        "N<sub>2</sub>O"
+      ],
+      "answer": 1,
+      "solution": "<p>Convert each mass to moles of atoms.</p><p>n(N) = 1.40 g ÷ 14.01 g/mol = 0.100 mol</p><p>n(O) = 3.20 g ÷ 16.00 g/mol = 0.200 mol</p><p>Divide both by the smaller amount: N = 0.100 ÷ 0.100 = 1 and O = 0.200 ÷ 0.100 = 2. The empirical formula is NO<sub>2</sub>.</p>",
+      "rationales": [
+        "This comes from dividing the oxygen mass by 32.00 g/mol, the molar mass of O<sub>2</sub>: 3.20 ÷ 32.00 = 0.100 mol, equal to the moles of N. An empirical formula counts atoms, so use 16.00 g/mol for oxygen.",
+        "Correct. Sample 2 contains 0.100 mol of N atoms and 0.200 mol of O atoms, a 1 : 2 ratio, so the empirical formula is NO<sub>2</sub>.",
+        "This comes from dividing the nitrogen mass by 28.02 g/mol, the molar mass of N<sub>2</sub>: 1.40 ÷ 28.02 = 0.0500 mol, against 0.200 mol of O. Nitrogen atoms are counted, so use 14.01 g/mol.",
+        "This inverts the mole ratio. Sample 2 contains 0.200 mol of O and only 0.100 mol of N, so there are two oxygen atoms per nitrogen atom, not two nitrogen atoms per oxygen atom."
+      ],
+      "takeaway": "Convert each element's mass to moles of atoms with its atomic molar mass, then divide by the smallest number of moles."
+    },
+    {
+      "id": "u1x-05",
+      "topic": "1.3",
+      "skill": "calc",
+      "difficulty": 1,
+      "set": "s1",
+      "stem": "<p>A different sample of the same compound as Sample 1 contains 5.60 g of nitrogen. What mass of oxygen does this sample contain?</p>",
+      "choices": [
+        "2.99 g",
+        "3.20 g",
+        "4.90 g",
+        "6.40 g"
+      ],
+      "ordered": true,
+      "answer": 3,
+      "solution": "<p>A pure compound always has the same composition by mass (law of definite proportions), so the ratio of the mass of oxygen to the mass of nitrogen is the same as in Sample 1: 3.20 g O for every 2.80 g N.</p><p>The new sample contains 5.60 g ÷ 2.80 g = 2 times as much nitrogen as Sample 1, so it must contain 2 times as much oxygen.</p><p>Mass of oxygen = 2 × 3.20 g = 6.40 g</p>",
+      "rationales": [
+        "This multiplies 5.60 g by the mass fraction of oxygen in Sample 1, 3.20 g ÷ 6.00 g, as if 5.60 g were the mass of the whole sample. The 5.60 g is nitrogen only, so scale by 3.20 g O per 2.80 g N.",
+        "This assumes that every sample of the compound contains the same mass of oxygen as Sample 1. The ratio of the masses is fixed, not the masses themselves; twice the nitrogen comes with twice the oxygen.",
+        "This uses the mass ratio upside down: 5.60 g × (2.80 g ÷ 3.20 g) = 4.90 g. In this compound the mass of oxygen exceeds the mass of nitrogen, so the answer must be more than 5.60 g.",
+        "Correct. The sample contains twice the nitrogen of Sample 1, so it contains twice the oxygen: 2 × 3.20 g = 6.40 g."
+      ],
+      "takeaway": "A pure compound has a fixed mass ratio of its elements, so scale every element's mass by the same factor."
+    },
+    {
+      "id": "u1x-06",
+      "topic": "1.1",
+      "skill": "calc",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>What is the total number of atoms (nitrogen and oxygen) in Sample 3?</p>",
+      "choices": [
+        "6.02 × 10<sup>22</sup>",
+        "9.03 × 10<sup>22</sup>",
+        "1.81 × 10<sup>23</sup>",
+        "2.65 × 10<sup>24</sup>"
+      ],
+      "ordered": true,
+      "answer": 2,
+      "solution": "<p>Convert each mass to moles of atoms, add the amounts, then multiply by Avogadro's number.</p><p>n(N) = 2.80 g ÷ 14.01 g/mol = 0.200 mol</p><p>n(O) = 1.60 g ÷ 16.00 g/mol = 0.100 mol</p><p>Total = 0.200 mol + 0.100 mol = 0.300 mol of atoms</p><p>Number of atoms = (0.300 mol)(6.022 × 10<sup>23</sup> mol<sup>−1</sup>) = 1.81 × 10<sup>23</sup></p>",
+      "rationales": [
+        "This counts N<sub>2</sub>O molecules (4.40 g ÷ 44.02 g/mol = 0.100 mol), or only the oxygen atoms. Each N<sub>2</sub>O molecule contains three atoms, so there are three times as many atoms as molecules.",
+        "This uses the molar masses of N<sub>2</sub> and O<sub>2</sub>: 2.80 ÷ 28.02 + 1.60 ÷ 32.00 = 0.150 mol, which counts diatomic molecules. In the compound the elements are present as atoms, so use 14.01 and 16.00 g/mol.",
+        "Correct. 0.200 mol of N atoms plus 0.100 mol of O atoms is 0.300 mol of atoms, which is 1.81 × 10<sup>23</sup> atoms.",
+        "This multiplies the mass of the sample by Avogadro's number: (4.40)(6.022 × 10<sup>23</sup>). Avogadro's number converts moles, not grams, into particles, so each mass must first be divided by its molar mass."
+      ],
+      "takeaway": "Go from grams to moles (divide by molar mass) to particles (multiply by 6.022 × 10<sup>23</sup>), and count atoms, not molecules, when atoms are asked for."
+    },
+    {
+      "id": "u1x-07",
+      "topic": "1.6",
+      "also": [
+        "1.5"
+      ],
+      "skill": "model",
+      "difficulty": 2,
+      "stem": "<p>The photoelectron spectrum of calcium is shown below.</p>",
+      "figures": [
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum of calcium with six peaks: 390 MJ/mol (relative height 2), 42.7 MJ/mol (height 2), 34.0 MJ/mol (height 6), 4.65 MJ/mol (height 2), 2.90 MJ/mol (height 6) and 0.59 MJ/mol (height 2).",
+          "peaks": [
+            {
+              "be": 390,
+              "n": 2
+            },
+            {
+              "be": 42.7,
+              "n": 2
+            },
+            {
+              "be": 34,
+              "n": 6,
+              "label": "34.0"
+            },
+            {
+              "be": 4.65,
+              "n": 2
+            },
+            {
+              "be": 2.9,
+              "n": 6,
+              "label": "2.90"
+            },
+            {
+              "be": 0.59,
+              "n": 2
+            }
+          ],
+          "showBE": true
+        }
+      ],
+      "ask": "<p>Which of the following statements is <b>false</b>?</p>",
+      "choices": [
+        "In the spectrum of potassium, the 1s peak would be at a binding energy greater than 390 MJ/mol.",
+        "The peak at 390 MJ/mol represents the electrons that are, on average, closest to the nucleus.",
+        "The peak at 34.0 MJ/mol is three times as tall as the peak at 42.7 MJ/mol because it represents six electrons.",
+        "The peak at 0.59 MJ/mol represents the two valence electrons of a calcium atom."
+      ],
+      "answer": 0,
+      "solution": "<p>Each peak is one subshell: its position is the binding energy and its height is proportional to the number of electrons. Calcium, 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>2</sup>, gives six peaks.</p><p>True: the peak at 390 MJ/mol has the highest binding energy, so it is the 1s subshell, closest to the nucleus.</p><p>True: the peak at 34.0 MJ/mol (2p, 6 electrons) is three times as tall as the peak at 42.7 MJ/mol (2s, 2 electrons).</p><p>True: the peak at 0.59 MJ/mol is the 4s subshell, which holds calcium's two valence electrons.</p><p>False: potassium has 19 protons, one fewer than calcium, so its 1s electrons are attracted less strongly and its 1s peak is at a lower binding energy (347 MJ/mol).</p>",
+      "rationales": [
+        "Correct. This statement is false: a potassium nucleus has one fewer proton than a calcium nucleus, so its 1s electrons are held less tightly and appear at a lower binding energy, 347 MJ/mol.",
+        "This statement is true: the 1s electrons have the highest binding energy because they are closest to the nucleus and almost unshielded. Choosing it confuses the highest binding energy with the outermost electrons, which have the lowest.",
+        "This statement is true: peak height is proportional to the number of electrons, and 2p holds 6 electrons while 2s holds 2. Choosing it confuses peak height with binding energy; the 2p peak is taller although it lies at lower energy.",
+        "This statement is true: the peak with the lowest binding energy is the outermost subshell, 4s, which holds calcium's 2 valence electrons. Choosing it may come from expecting the valence peak to be tall, but height shows electron count, not position."
+      ],
+      "takeaway": "In PES, more protons shift every peak to higher binding energy; peak height counts electrons, and the lowest-energy peak is the valence subshell."
+    },
+    {
+      "id": "u1x-08",
+      "topic": "1.8",
+      "also": [
+        "1.7"
+      ],
+      "skill": "concept",
+      "difficulty": 2,
+      "stem": "<p>Potassium reacts with water: 2K(s) + 2H<sub>2</sub>O(l) → 2KOH(aq) + H<sub>2</sub>(g). Which of the following statements about rubidium, Rb, are correct?</p><p>I. Rubidium reacts with water to form RbOH(aq) and H<sub>2</sub>(g).<br>II. The compound of rubidium and sulfur has the formula Rb<sub>2</sub>S.<br>III. The compound of rubidium and chlorine has the formula RbCl<sub>2</sub>.<br>IV. A rubidium atom loses its valence electron more easily than a potassium atom does.</p>",
+      "choices": [
+        "I and IV only",
+        "II and IV only",
+        "I, II and IV",
+        "All of these"
+      ],
+      "answer": 2,
+      "solution": "<p>Rubidium is in group 1 with potassium. It has one valence electron (5s<sup>1</sup>), forms Rb<sup>+</sup> ions and reacts the way potassium does.</p><p>I is correct: by analogy, 2Rb(s) + 2H<sub>2</sub>O(l) → 2RbOH(aq) + H<sub>2</sub>(g).</p><p>II is correct: two Rb<sup>+</sup> ions balance one S<sup>2−</sup> ion, giving Rb<sub>2</sub>S (like K<sub>2</sub>S).</p><p>III is incorrect: one Rb<sup>+</sup> balances one Cl<sup>−</sup>, so the formula is RbCl. Chlorine exists as Cl<sub>2</sub> molecules, but in the compound it is present as Cl<sup>−</sup> ions.</p><p>IV is correct: rubidium's valence electron is in the n = 5 shell, farther from the nucleus and more shielded than potassium's n = 4 electron, so it is removed more easily (first ionization energies 403 and 419 kJ/mol).</p>",
+      "rationales": [
+        "This rejects statement II, perhaps by pairing one rubidium with one sulfur as RbS. Sulfide is S<sup>2−</sup> and rubidium forms Rb<sup>+</sup>, so two rubidium ions are needed for each sulfide ion.",
+        "This rejects statement I, perhaps from the idea that rubidium, lower in the group, is less reactive or forms different products. Elements in a group react in analogous ways, and rubidium reacts with water even more vigorously than potassium.",
+        "Correct. Rubidium behaves like potassium: it forms RbOH and H<sub>2</sub> with water and Rb<sub>2</sub>S with sulfur, and it loses its valence electron more easily; only RbCl<sub>2</sub> is wrong.",
+        "This accepts statement III, probably because chlorine exists as Cl<sub>2</sub> molecules. In an ionic compound chlorine is present as Cl<sup>−</sup> ions, and one Rb<sup>+</sup> balances one Cl<sup>−</sup>, giving RbCl."
+      ],
+      "takeaway": "Elements in the same group form analogous compounds; build each formula from the ion charges set by the group, not from how the element exists uncombined."
+    },
+    {
+      "id": "u1x-09",
+      "topic": "1.4",
+      "also": [
+        "1.3"
+      ],
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>An antacid tablet with a mass of 1.00 g contains 0.583 g of magnesium hydroxide, Mg(OH)<sub>2</sub>; the other ingredients contain no magnesium. What mass percent of magnesium should elemental analysis of the tablet find?</p>",
+      "choices": [
+        "24.3%",
+        "34.3%",
+        "41.7%",
+        "58.3%"
+      ],
+      "ordered": true,
+      "answer": 0,
+      "solution": "<p>Find the mass of magnesium in the Mg(OH)<sub>2</sub>, then divide by the mass of the whole tablet.</p><p>Molar mass of Mg(OH)<sub>2</sub> = 24.30 + 2(16.00 + 1.008) = 58.32 g/mol</p><p>n(Mg(OH)<sub>2</sub>) = 0.583 g ÷ 58.32 g/mol = 0.0100 mol, which contains 0.0100 mol of Mg</p><p>Mass of Mg = (0.0100 mol)(24.30 g/mol) = 0.243 g</p><p>Mass percent of Mg = (0.243 g ÷ 1.00 g) × 100% = 24.3%</p>",
+      "rationales": [
+        "Correct. The tablet contains 0.0100 mol of Mg(OH)<sub>2</sub>, so it contains 0.243 g of Mg in 1.00 g of tablet, which is 24.3% magnesium.",
+        "This uses 41.31 g/mol as the molar mass, ignoring the subscript 2 outside the parentheses: (0.583 ÷ 41.31)(24.30) = 0.343 g. The subscript applies to the whole OH group, so the molar mass is 58.32 g/mol.",
+        "41.7% is the mass percent of Mg in pure Mg(OH)<sub>2</sub>, 24.30 ÷ 58.32. The tablet is a mixture: the other ingredients add mass but no magnesium, so the percent in the tablet is lower.",
+        "58.3% is the mass percent of Mg(OH)<sub>2</sub> in the tablet, not of magnesium. Only 41.7% of the mass of Mg(OH)<sub>2</sub> is magnesium; the rest is oxygen and hydrogen."
+      ],
+      "takeaway": "For a mixture, find the mass of the element inside the compound that contains it, then divide by the mass of the whole mixture."
+    },
+    {
+      "id": "u1x-10",
+      "topic": "1.5",
+      "also": [
+        "1.7"
+      ],
+      "skill": "concept",
+      "difficulty": 2,
+      "stem": "<p>A neutral sulfur atom gains two electrons to form a sulfide ion, S<sup>2−</sup>. This change affects how many of the following?</p><p>I. The number of protons in the nucleus<br>II. The number of valence electrons<br>III. The number of occupied electron shells<br>IV. The radius of the particle</p>",
+      "choices": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "ordered": true,
+      "answer": 1,
+      "solution": "<p>I. No change: ions form by gaining or losing electrons, and the nucleus keeps its 16 protons.</p><p>II. Changes: S is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>4</sup> with 6 valence electrons; S<sup>2−</sup> is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup> with 8.</p><p>III. No change: the two electrons enter the 3p subshell, which is already occupied, so both particles have electrons in shells 1, 2 and 3.</p><p>IV. Changes: the same 16 protons now hold 18 electrons, and the added electron–electron repulsion makes S<sup>2−</sup> larger than S.</p><p>Two of the four (II and IV) change.</p>",
+      "rationales": [
+        "This counts only one change, usually by missing IV: the nuclear charge stays the same, but the added electrons repel one another, so S<sup>2−</sup> is larger than S. Missing II, by keeping the valence count at 6, gives the same total.",
+        "Correct. Only the number of valence electrons (6 to 8) and the radius (larger) change; the number of protons and the number of occupied shells stay the same.",
+        "This also counts III, assuming the added electrons start a new shell. The 3p subshell of sulfur has room for two more electrons, so S<sup>2−</sup> still has electrons in only three shells.",
+        "This also counts I and III. Gaining electrons never changes the number of protons (that would make a different element), and the two electrons fit into the partly filled 3p subshell rather than a new shell."
+      ],
+      "takeaway": "Forming an ion changes only the electrons: the proton count stays fixed, and an anion is larger than its atom because of the added repulsion."
+    },
+    {
+      "id": "u1x-11",
+      "topic": "1.7",
+      "also": [
+        "1.6"
+      ],
+      "skill": "concept",
+      "difficulty": 3,
+      "stem": "<p>The first ionization energy of aluminum (578 kJ/mol) is lower than that of magnesium (738 kJ/mol), even though an aluminum nucleus has one more proton. Which is the correct explanation?</p>",
+      "choices": [
+        "The electron removed from Al is in the n = 4 shell, which is farther from the nucleus than the n = 3 shell of Mg.",
+        "An Al atom is larger than a Mg atom, so its outermost electrons are farther from the nucleus.",
+        "The 3s electrons of Mg are paired, and paired electrons are always harder to remove than unpaired ones.",
+        "The electron removed from Al is a 3p electron, which is higher in energy and partly shielded by the 3s electrons."
+      ],
+      "answer": 3,
+      "solution": "<p>In Mg (1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>) the first electron comes from the 3s subshell. In Al (1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>1</sup>) it comes from the 3p subshell.</p><p>Both are in the n = 3 shell, but a 3p electron is higher in energy than a 3s electron: it spends less time close to the nucleus and is partly shielded by the two 3s electrons as well as by the 10 core electrons. The one extra proton of Al does not make up for this, so less energy removes the 3p electron. The photoelectron spectrum of Al shows the same thing: its 3p peak (0.58 MJ/mol) lies below its 3s peak (1.09 MJ/mol).</p>",
+      "rationales": [
+        "This puts aluminum's outermost electron in the wrong shell. Aluminum is in period 3, so its valence electrons, 3s<sup>2</sup>3p<sup>1</sup>, are in the n = 3 shell, the same shell as magnesium's.",
+        "This assumes that an atom with more protons and electrons is larger. An Al atom is actually smaller than a Mg atom, because across a period the extra protons pull the same shell closer to the nucleus.",
+        "Paired electrons are not harder to remove: repulsion between two electrons in one orbital makes a paired electron slightly easier to remove, as in oxygen compared with nitrogen. Aluminum's lone 3p electron is easier to remove for another reason.",
+        "Correct. Aluminum's first electron comes from the 3p subshell, which is higher in energy and partly shielded by the 3s electrons, so it is held less tightly than magnesium's 3s electrons."
+      ],
+      "takeaway": "When a trend breaks, compare the subshells the electrons come from: a p electron is higher in energy and easier to remove than an s electron of the same shell."
+    },
+    {
+      "id": "u1x-12",
+      "topic": "1.8",
+      "also": [
+        "1.5"
+      ],
+      "skill": "concept",
+      "difficulty": 2,
+      "stem": "<p>In its ionic compounds, calcium forms Ca<sup>2+</sup> ions but never Ca<sup>3+</sup> ions. Which is the correct explanation?</p>",
+      "choices": [
+        "A third electron would come from the n = 3 shell, closer to the nucleus and less shielded, so it takes far more energy.",
+        "Removing a third electron would also remove a proton from the nucleus and turn the calcium atom into a potassium atom.",
+        "A Ca<sup>2+</sup> ion has a complete octet of valence electrons, and a particle with a complete octet is unable to lose electrons.",
+        "Removing a third electron would release a large amount of energy, which would make the Ca<sup>3+</sup> ion too unstable to exist."
+      ],
+      "answer": 0,
+      "solution": "<p>Calcium is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>2</sup>. Its first two electrons come from the 4s subshell, far from the nucleus and shielded by 18 inner electrons; removing them takes 590 and 1145 kJ/mol.</p><p>A third electron would have to come from the 3p subshell of the n = 3 shell. It is much closer to the nucleus and shielded mainly by the 10 electrons of shells 1 and 2, so the attraction is far stronger and the third ionization energy is 4912 kJ/mol, about four times the second. The energy released when an ionic compound forms cannot make up for that cost, so calcium stops at Ca<sup>2+</sup>.</p>",
+      "rationales": [
+        "Correct. The third electron would be a core electron in the n = 3 shell, closer to the nucleus and far less shielded than the 4s electrons, so removing it costs far more energy.",
+        "This mixes up ionization with a change in the nucleus. Removing electrons never removes protons; a Ca<sup>3+</sup> ion would still have 20 protons and still be calcium. The real barrier is the energy cost.",
+        "Ca<sup>2+</sup> does have the configuration of argon, but a complete octet does not make a particle unable to lose electrons; it means the next electron is a core electron, which can be removed at a very high energy cost.",
+        "This reverses the energy change. Removing an electron always requires energy because the electron is attracted to the nucleus; the third electron of calcium requires so much (4912 kJ/mol) that Ca<sup>3+</sup> does not form in compounds."
+      ],
+      "takeaway": "An element's usual ion charge stops where the next electron would have to come from the core, because removing a core electron costs far more energy."
+    }
+  ]
+}

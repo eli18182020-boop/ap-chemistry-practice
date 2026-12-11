@@ -1,0 +1,38 @@
+import { createRequire } from 'node:module'
+const require = createRequire(import.meta.url)
+const { chromium } = require('playwright')
+const url = process.argv[2] || process.env.E2E_URL || 'http://localhost:8765/', SHOTS = (process.env.SHOTS || (process.env.TMPDIR || '/tmp') + '/apchem-shots') + '/'
+await import('node:fs').then(fs => fs.mkdirSync(SHOTS, { recursive: true }))
+const browser = await chromium.launch()
+const page = await browser.newPage({ viewport: { width: 1280, height: 900 } })
+const errs = []
+page.on('pageerror', e => errs.push('pageerror ' + e.message))
+page.on('console', m => { if (m.type() === 'error') errs.push('console ' + m.text()) })
+let fails = 0
+const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++ }
+await page.goto(url + '#home')
+await page.waitForSelector('text=Class-style test', { timeout: 15000 })
+ok(true, 'class-style card shown')
+const card = page.locator('article.preset', { hasText: 'Class-style test' })
+await card.locator('button.seg-b', { hasText: '5' }).click()
+await page.waitForTimeout(300)
+const card2 = page.locator('article.preset', { hasText: 'Class-style test' })
+ok((await card2.locator('button.seg-b[aria-checked="true"]').innerText()).trim() === '5', 'unit 5 selected and kept after re-render')
+ok((await card2.innerText()).includes('Units 1–4'), 'card says review from Units 1–4')
+await page.screenshot({ path: SHOTS + 'class-card.png' })
+await card2.getByRole('button', { name: 'Start' }).click()
+await page.waitForTimeout(800)
+const body = await page.locator('body').innerText()
+ok(/Unit 5 class-style test/.test(body), 'test title is Unit 5 class-style test')
+ok(/of 23/.test(body) || /23 questions/.test(body) || /23 multiple/.test(body), 'test has 23 questions')
+await page.goto(url + '#build')
+await page.waitForSelector('text=Question style')
+ok(await page.locator('text=Like my class tests').count() === 1, 'build page offers the class style')
+ok(errs.length === 0, 'no console or page errors' + (errs.length ? ': ' + errs.join(' | ') : ''))
+// phone width: card must not overflow
+const ph = await browser.newPage({ viewport: { width: 375, height: 800 } })
+await ph.goto(url + '#home'); await ph.waitForSelector('text=Class-style test')
+const over = await ph.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
+ok(over <= 0, 'no horizontal overflow at phone width (' + over + ')')
+await browser.close()
+console.log(fails ? fails + ' FAILED' : 'all passed')

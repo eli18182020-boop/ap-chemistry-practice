@@ -1,0 +1,287 @@
+{
+  "kind": "mcq",
+  "packet": "u2d",
+  "unit": 2,
+  "sets": {
+    "s1": {
+      "intro": "<p>Nitromethane, CH<sub>3</sub>NO<sub>2</sub>, is a liquid that is used as a fuel in racing engines. A Lewis diagram of the molecule that shows all of its bonding and nonbonding valence electrons is shown below. Formal charges have been left out of the diagram.</p>",
+      "figures": [
+        {
+          "type": "lewis",
+          "alt": "Lewis diagram of nitromethane. A carbon atom is joined by single bonds to three hydrogen atoms and to a nitrogen atom. The nitrogen atom has no lone pairs; it is joined by a double bond to one oxygen atom, which has two lone pairs, and by a single bond to a second oxygen atom, which has three lone pairs. No formal charges are shown.",
+          "structures": [
+            {
+              "atoms": [
+                { "el": "C", "x": 0, "y": 0 },
+                { "el": "H", "x": -1, "y": 0 },
+                { "el": "H", "x": 0, "y": 1 },
+                { "el": "H", "x": 0, "y": -1 },
+                { "el": "N", "x": 1, "y": 0 },
+                { "el": "O", "x": 1.5, "y": 0.87, "lp": 2 },
+                { "el": "O", "x": 1.5, "y": -0.87, "lp": 3 }
+              ],
+              "bonds": [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1], [4, 5, 2], [4, 6, 1]]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "u2d-01",
+      "topic": "2.7",
+      "skill": "model",
+      "difficulty": 1,
+      "set": "s1",
+      "stem": "<p>Which of the following gives the hybridization of the carbon atom and of the nitrogen atom in nitromethane, together with the approximate bond angles around each of these atoms?</p>",
+      "choices": [
+        "Carbon: sp<sup>3</sup>, about 109.5°; nitrogen: sp<sup>3</sup>, about 109.5°",
+        "Carbon: sp<sup>2</sup>, about 120°; nitrogen: sp<sup>2</sup>, about 120°",
+        "Carbon: sp<sup>3</sup>, about 109.5°; nitrogen: sp<sup>2</sup>, about 120°",
+        "Carbon: sp<sup>2</sup>, about 120°; nitrogen: sp<sup>3</sup>, about 109.5°"
+      ],
+      "answer": 2,
+      "solution": "<p>Hybridization follows from the number of electron domains around an atom. A lone pair, a single bond, a double bond and a triple bond each count as one domain.</p><p>Carbon: four single bonds (three C–H and one C–N) and no lone pairs give four domains, so the carbon atom is sp<sup>3</sup> and its bonds point to the corners of a tetrahedron, about 109.5° apart.</p><p>Nitrogen: it is bonded to three atoms (C, O and O) and has no lone pairs. The N=O double bond is a single domain, so there are three domains. The nitrogen atom is sp<sup>2</sup> and trigonal planar, with bond angles of about 120°.</p>",
+      "rationales": [
+        "This counts the four lines drawn to nitrogen as four domains. The two shared pairs of the N=O double bond point in the same direction and form one domain, so nitrogen has three domains, not four.",
+        "Carbon is treated as if it took part in the double bond. The carbon atom forms four single bonds, which are four electron domains, so it is sp<sup>3</sup> with angles near 109.5°, not sp<sup>2</sup>.",
+        "Correct. Carbon has four electron domains (four single bonds), and nitrogen has three (two single bonds and one double bond, with no lone pairs).",
+        "This reverses the two atoms: it counts only the three C–H bonds for carbon and counts the double bond twice for nitrogen. Carbon has four electron domains and nitrogen has three."
+      ],
+      "takeaway": "Count electron domains, not lines: each bonded atom is one domain whether the bond is single or multiple, and each lone pair is one domain."
+    },
+    {
+      "id": "u2d-02",
+      "topic": "2.6",
+      "also": ["2.5"],
+      "skill": "calc",
+      "difficulty": 1,
+      "set": "s1",
+      "stem": "<p>What are the formal charges on the nitrogen atom and on the oxygen atom that is joined to the nitrogen atom by a single bond?</p>",
+      "choices": [
+        "N: +1; O: −1",
+        "N: 0; O: 0",
+        "N: +3; O: −2",
+        "N: −3; O: −2"
+      ],
+      "answer": 0,
+      "solution": "<p>Formal charge = (valence electrons of the atom) − (nonbonding electrons on the atom) − ½(bonding electrons around the atom).</p><p>Nitrogen: 5 valence electrons, no lone pairs and four bonding pairs (8 bonding electrons; the double bond counts as two pairs), so 5 − 0 − ½(8) = +1.</p><p>Single-bonded oxygen: 6 valence electrons, three lone pairs (6 electrons) and one bonding pair (2 bonding electrons), so 6 − 6 − ½(2) = −1.</p><p>Check: the carbon atom, the hydrogen atoms and the double-bonded oxygen atom (6 − 4 − ½(4) = 0) all have a formal charge of 0, so the formal charges add up to (+1) + (−1) = 0, the charge of the molecule.</p>",
+      "rationales": [
+        "Correct. For N, 5 − 0 − ½(8) = +1, and for the single-bonded O, 6 − 6 − ½(2) = −1.",
+        "A neutral molecule needs formal charges that add up to zero, not formal charges that are each zero. Here the +1 on nitrogen and the −1 on the single-bonded oxygen cancel.",
+        "These are oxidation numbers, found by giving both electrons of each bond to the more electronegative atom. Formal charge instead splits every bonding pair equally between the two bonded atoms.",
+        "This subtracts all of the bonding electrons instead of half of them: 5 − 0 − 8 = −3 for N and 6 − 6 − 2 = −2 for O. An atom is assigned only one electron of each shared pair."
+      ],
+      "takeaway": "Formal charge = valence electrons − lone-pair electrons − bonding pairs (a double bond counts as two); the formal charges must add up to the charge of the species."
+    },
+    {
+      "id": "u2d-03",
+      "topic": "2.1",
+      "skill": "justify",
+      "difficulty": 2,
+      "stem": "<p>The Pauling electronegativities of hydrogen, carbon and silicon are 2.20, 2.55 and 1.90, respectively. Which of the following correctly identifies the partial charge on the hydrogen atoms in methane, CH<sub>4</sub>, and in silane, SiH<sub>4</sub>, and gives a valid reason?</p>",
+      "choices": [
+        "δ+ in both molecules, because a hydrogen atom has only one electron, which is drawn toward whatever atom it bonds to",
+        "δ− in both molecules, because hydrogen is the smallest atom, so the shared electrons are closest to the hydrogen nucleus",
+        "δ− in CH<sub>4</sub> and δ+ in SiH<sub>4</sub>, because shared electrons are held more closely by the atom with the lower electronegativity",
+        "δ+ in CH<sub>4</sub> and δ− in SiH<sub>4</sub>, because shared electrons are drawn toward the atom with the higher electronegativity"
+      ],
+      "answer": 3,
+      "solution": "<p>In a covalent bond between two different atoms, the shared electrons are attracted more strongly by the atom with the higher electronegativity. That atom carries the partial negative charge (δ−), and the other atom carries the partial positive charge (δ+).</p><p>C–H bond: carbon (2.55) is more electronegative than hydrogen (2.20), so the shared pair is shifted toward carbon and each hydrogen atom in CH<sub>4</sub> is δ+.</p><p>Si–H bond: hydrogen (2.20) is more electronegative than silicon (1.90), so the shared pair is shifted toward hydrogen and each hydrogen atom in SiH<sub>4</sub> is δ−.</p><p>Hydrogen is the positive end of a bond only when its partner is the more electronegative atom.</p>",
+      "rationales": [
+        "Hydrogen is not always the positive end of a bond. Its electron is shared, and the shared pair shifts toward hydrogen when the other atom, such as Si (1.90), is less electronegative than H (2.20).",
+        "Atomic size alone does not decide which atom attracts the shared pair more strongly. Carbon (2.55) is more electronegative than hydrogen (2.20), so in CH<sub>4</sub> the electrons shift toward carbon and hydrogen is δ+.",
+        "This reads the electronegativity scale backward. A higher electronegativity means a stronger attraction for shared electrons, so the δ− end of a bond is the atom with the higher value, not the lower one.",
+        "Correct. Carbon is more electronegative than hydrogen, so H is δ+ in CH<sub>4</sub>; hydrogen is more electronegative than silicon, so H is δ− in SiH<sub>4</sub>."
+      ],
+      "takeaway": "The δ− end of a bond is the atom with the higher electronegativity, so compare the two values every time; hydrogen is not automatically δ+."
+    },
+    {
+      "id": "u2d-04",
+      "topic": "2.4",
+      "skill": "model",
+      "difficulty": 2,
+      "stem": "<p>Steel is an alloy of iron that contains a small amount of carbon, and brass is an alloy of copper and zinc. The atomic radii are 126 pm for Fe, 77 pm for C, 128 pm for Cu and 134 pm for Zn. The two diagrams below represent the arrangements of atoms in these two alloys; the element symbols have been replaced by letters. In alloy 1, small atoms labeled B occupy spaces between larger atoms labeled A. In alloy 2, atoms labeled D and atoms labeled E share the positions of a single array.</p>",
+      "figures": [
+        {
+          "type": "lattice",
+          "alt": "Alloy 1: four rows of five large circles labeled A in a regular square array. Six much smaller circles labeled B sit in some of the spaces between the large circles; no small circle occupies a position of the array.",
+          "atoms": {
+            "A": { "label": "A", "size": 1.0, "tone": 1 },
+            "B": { "label": "B", "size": 0.45, "tone": 4 }
+          },
+          "rows": ["A A A A A", "A A A A A", "A A A A A", "A A A A A"],
+          "interstitial": [
+            { "r": 0.5, "c": 0.5, "a": "B" },
+            { "r": 0.5, "c": 2.5, "a": "B" },
+            { "r": 1.5, "c": 1.5, "a": "B" },
+            { "r": 1.5, "c": 3.5, "a": "B" },
+            { "r": 2.5, "c": 0.5, "a": "B" },
+            { "r": 2.5, "c": 2.5, "a": "B" }
+          ]
+        },
+        {
+          "type": "lattice",
+          "alt": "Alloy 2: four rows of five circles in a regular square array. Fourteen circles are labeled D and six circles of almost the same size are labeled E; the E circles are scattered among the positions of the array, and there are no particles in the spaces between positions.",
+          "atoms": {
+            "D": { "label": "D", "size": 1.0, "tone": 2 },
+            "E": { "label": "E", "size": 1.05, "tone": 3 }
+          },
+          "rows": ["D D E D D", "E D D D E", "D D D E D", "D E D D E"]
+        }
+      ],
+      "ask": "<p>Which alloy is steel, and how do the properties of steel compare with those of pure iron?</p>",
+      "choices": [
+        "Alloy 2; steel is harder and less malleable than pure iron, and it conducts electricity.",
+        "Alloy 1; steel is harder and less malleable than pure iron, and it conducts electricity.",
+        "Alloy 1; steel is harder and less malleable than pure iron, and it does not conduct electricity.",
+        "Alloy 1; steel is softer and more malleable than pure iron, and it conducts electricity."
+      ],
+      "answer": 1,
+      "solution": "<p>A carbon atom (77 pm) is much smaller than an iron atom (126 pm), so carbon atoms fit into the spaces between the iron atoms. Steel is an interstitial alloy, which is alloy 1. Copper (128 pm) and zinc (134 pm) atoms are nearly the same size, so zinc atoms take the places of copper atoms: brass is a substitutional alloy, alloy 2.</p><p>The carbon atoms in the spaces make it harder for layers of iron atoms to slide past one another, so steel is harder (more rigid) and less malleable than pure iron.</p><p>The iron atoms are still held together by delocalized valence electrons that are free to move, so steel conducts electricity.</p>",
+      "rationales": [
+        "Atoms replace one another in the array only when their radii are similar, as with Cu (128 pm) and Zn (134 pm). Carbon (77 pm) is far smaller than iron (126 pm), so it sits between the iron atoms instead.",
+        "Correct. The small carbon atoms occupy spaces between the iron atoms (alloy 1), which hinders the sliding of layers but leaves the delocalized electrons free to carry charge.",
+        "Adding a nonmetal does not remove the sea of delocalized valence electrons from the iron. Those electrons still move through the solid, so interstitial alloys such as steel remain electrical conductors.",
+        "This reverses the effect of the interstitial atoms. Carbon atoms wedged between the iron atoms keep layers from sliding past one another, which makes steel harder and less malleable than pure iron, not softer."
+      ],
+      "takeaway": "Very different radii give an interstitial alloy (harder, less malleable); similar radii give a substitutional alloy; either way the alloy still conducts electricity."
+    },
+    {
+      "id": "u2d-05",
+      "topic": "2.2",
+      "also": ["2.3"],
+      "skill": "justify",
+      "difficulty": 2,
+      "stem": "<p>Sodium fluoride, NaF, melts at 993°C, and sodium iodide, NaI, melts at 661°C. Both solids are composed of ions with charges of 1+ and 1−. The ionic radii are 102 pm for Na<sup>+</sup>, 133 pm for F<sup>−</sup> and 220 pm for I<sup>−</sup>. Which of the following best explains why NaF has the higher melting point?</p>",
+      "choices": [
+        "The centers of neighboring ions are closer together in NaF than in NaI, so the attraction between oppositely charged ions is stronger.",
+        "Fluorine is more electronegative than iodine, so the electrons shared by Na and F are held more tightly than those shared by Na and I.",
+        "A fluoride ion carries a greater negative charge than an iodide ion does, so it attracts the neighboring sodium ions more strongly.",
+        "Fluorine has a higher ionization energy than iodine, so more energy is needed to remove electrons from the ions when NaF melts."
+      ],
+      "answer": 0,
+      "solution": "<p>Melting an ionic solid requires enough energy to overcome the attractions between oppositely charged ions. By Coulomb's law, that attraction becomes stronger as the charges of the ions become larger and as the distance between their centers becomes smaller.</p><p>The charges are the same in both solids (1+ and 1−), so only the distance differs.</p><p>NaF: 102 pm + 133 pm = 235 pm between the centers of neighboring ions.</p><p>NaI: 102 pm + 220 pm = 322 pm.</p><p>The ions in NaF are closer together, so they attract one another more strongly, and more energy (a higher temperature) is needed to free them from their fixed positions.</p>",
+      "rationales": [
+        "Correct. With equal charges, the smaller F<sup>−</sup> ion gives a shorter distance between ion centers (235 pm versus 322 pm) and therefore a stronger Coulombic attraction.",
+        "Electrons are not shared between Na and F or between Na and I; both solids consist of separate ions. The melting point depends on the attraction between whole ions, which Coulomb's law describes.",
+        "The stem states that both anions have a charge of 1−. A high electronegativity does not give fluoride a larger charge; the two solids differ in the distance between ions, not in ion charge.",
+        "Melting does not remove electrons from ions. The ions stay intact in the liquid; melting requires only that the attractions holding the ions in fixed positions be overcome."
+      ],
+      "takeaway": "For ionic solids, compare the ion charges first and then the distance between ion centers: larger charges and smaller ions mean stronger attractions and higher melting points."
+    },
+    {
+      "id": "u2d-06",
+      "topic": "2.7",
+      "also": ["2.1"],
+      "skill": "lab",
+      "difficulty": 2,
+      "stem": "<p>A student fills one buret with liquid tetrachloromethane, CCl<sub>4</sub>, and an identical buret with liquid dichloromethane, CH<sub>2</sub>Cl<sub>2</sub>. The student opens each stopcock so that a thin stream of liquid flows at the same rate and then holds the same electrically charged plastic rod 1 cm from each stream. The stream of CH<sub>2</sub>Cl<sub>2</sub> bends toward the rod, but the stream of CCl<sub>4</sub> falls straight down. Which of the following best explains these observations?</p>",
+      "choices": [
+        "The C–Cl bonds are nonpolar in CCl<sub>4</sub> but polar in CH<sub>2</sub>Cl<sub>2</sub>, so only the CH<sub>2</sub>Cl<sub>2</sub> molecules contain bond dipoles.",
+        "CH<sub>2</sub>Cl<sub>2</sub> is an ionic compound whose H<sup>+</sup> and Cl<sup>−</sup> ions are attracted to the rod, whereas CCl<sub>4</sub> is a molecular compound.",
+        "The dipoles of the polar C–Cl bonds cancel in CCl<sub>4</sub> but not in CH<sub>2</sub>Cl<sub>2</sub>, so only the CH<sub>2</sub>Cl<sub>2</sub> molecules have a net dipole.",
+        "The rod attracts the molecules of both liquids equally, but CCl<sub>4</sub> molecules have too great a mass for the stream to be pulled off course."
+      ],
+      "answer": 2,
+      "solution": "<p>A charged rod deflects a stream of liquid when the molecules are polar: each molecule turns so that its oppositely charged end faces the rod, and the stream is pulled toward the rod.</p><p>Both molecules are tetrahedral, and every C–Cl bond is polar because chlorine is more electronegative than carbon.</p><p>In CCl<sub>4</sub> the four identical bond dipoles point to the corners of a tetrahedron and cancel, so the molecule is nonpolar and the stream is not deflected.</p><p>In CH<sub>2</sub>Cl<sub>2</sub> the two C–Cl dipoles are not balanced by the two C–H bonds, so the molecule has a net dipole and the stream bends.</p><p>Using the same rod, distance and flow rate ensures that the different results are caused by the liquids themselves.</p>",
+      "rationales": [
+        "A C–Cl bond is polar in any molecule, because chlorine is more electronegative than carbon. CCl<sub>4</sub> is nonpolar because its four bond dipoles cancel, not because its bonds lack dipoles.",
+        "CH<sub>2</sub>Cl<sub>2</sub> contains only nonmetal atoms joined by covalent bonds; it is a molecular liquid and contains no ions. Its stream bends because its molecules are polar.",
+        "Correct. Both molecules are tetrahedral with polar C–Cl bonds; the dipoles cancel in symmetric CCl<sub>4</sub> but add to a net dipole in CH<sub>2</sub>Cl<sub>2</sub>, which the charged rod attracts.",
+        "The rod does not attract the two kinds of molecules equally: nonpolar CCl<sub>4</sub> molecules have no net dipole for the rod to act on. Molecular polarity, not mass, accounts for the difference."
+      ],
+      "takeaway": "Polar bonds make a polar molecule only if the bond dipoles do not cancel; decide from the geometry and from whether the outer atoms are identical."
+    },
+    {
+      "id": "u2d-07",
+      "topic": "2.5",
+      "skill": "concept",
+      "difficulty": 2,
+      "stem": "<p>A student draws Lewis diagrams for the diatomic species NO, N<sub>2</sub>, CN<sup>−</sup> and NO<sup>+</sup>. For three of the species, the student is able to draw a diagram in which all of the valence electrons are paired and each atom has an octet. The Lewis diagram of which species must contain an unpaired electron?</p>",
+      "choices": [
+        "N<sub>2</sub>",
+        "NO",
+        "CN<sup>−</sup>",
+        "NO<sup>+</sup>"
+      ],
+      "answer": 1,
+      "solution": "<p>Count the valence electrons of each species, adding one electron for each negative charge and removing one for each positive charge.</p><p>NO: 5 + 6 = 11</p><p>N<sub>2</sub>: 5 + 5 = 10</p><p>CN<sup>−</sup>: 4 + 5 + 1 = 10</p><p>NO<sup>+</sup>: 5 + 6 − 1 = 10</p><p>Ten electrons can be arranged as a triple bond plus one lone pair on each atom, which gives both atoms an octet. Eleven electrons cannot all be paired, so every Lewis diagram of NO has one unpaired electron and an atom with fewer than eight electrons. NO is an odd-electron species, one of the exceptions to the octet rule.</p>",
+      "rationales": [
+        "Each nitrogen atom has an odd number of valence electrons (5), but the molecule has 5 + 5 = 10. They pair up as a triple bond and one lone pair on each atom.",
+        "Correct. NO has 5 + 6 = 11 valence electrons, an odd number, so one electron must be unpaired and the two atoms cannot both have octets.",
+        "This comes from counting 4 + 5 = 9 electrons and ignoring the charge. The 1− charge adds one electron, giving 10, which form a triple bond and two lone pairs.",
+        "This comes from counting 5 + 6 = 11 electrons, as in NO, and ignoring the charge. The 1+ charge means that one electron has been removed, leaving 10 electrons, all paired."
+      ],
+      "takeaway": "Total the valence electrons first, adjusting for the charge; an odd total means an unpaired electron and an unavoidable exception to the octet rule."
+    },
+    {
+      "id": "u2d-08",
+      "topic": "2.3",
+      "also": ["2.2"],
+      "skill": "concept",
+      "difficulty": 3,
+      "stem": "<p>The diagrams below show two hypothetical arrangements of the same ions, M<sup>+</sup> and X<sup>−</sup>, in one layer of an ionic solid. The distance between the centers of adjacent ions is the same in both arrangements. In arrangement P, shown first, cations and anions alternate along every row and every column. In arrangement Q, rows that contain only cations alternate with rows that contain only anions.</p>",
+      "figures": [
+        {
+          "type": "lattice",
+          "alt": "Arrangement P: four rows of six ions in a square array. M+ ions and X− ions, drawn the same size, alternate along every row and every column, like the squares of a checkerboard, so the four nearest neighbors of each ion have the opposite charge.",
+          "atoms": {
+            "M": { "label": "M<sup>+</sup>", "size": 0.9, "tone": 3 },
+            "X": { "label": "X<sup>−</sup>", "size": 0.9, "tone": 2 }
+          },
+          "rows": ["M X M X M X", "X M X M X M", "M X M X M X", "X M X M X M"]
+        },
+        {
+          "type": "lattice",
+          "alt": "Arrangement Q: four rows of six ions in a square array with the same spacing as arrangement P. The first and third rows contain only M+ ions and the second and fourth rows contain only X− ions, so each ion has two neighbors of the same charge beside it in its own row and two neighbors of the opposite charge in the rows directly above and below.",
+          "atoms": {
+            "M": { "label": "M<sup>+</sup>", "size": 0.9, "tone": 3 },
+            "X": { "label": "X<sup>−</sup>", "size": 0.9, "tone": 2 }
+          },
+          "rows": ["M M M M M M", "X X X X X X", "M M M M M M", "X X X X X X"]
+        }
+      ],
+      "ask": "<p>Which arrangement has the lower potential energy, and why?</p>",
+      "choices": [
+        "Q, because ions of the same kind are lined up side by side, which allows the like ions to pack into stable rows",
+        "Neither, because both arrangements contain equal numbers of M<sup>+</sup> and X<sup>−</sup> ions at the same spacing",
+        "P, because the distance between the centers of adjacent ions is shorter in P than it is in Q",
+        "P, because each ion's nearest neighbors all have the opposite charge, whereas in Q half of them have the same charge"
+      ],
+      "answer": 3,
+      "solution": "<p>By Coulomb's law, oppositely charged ions attract (which lowers the potential energy) and ions of like charge repel (which raises it). Both effects are largest for the ions that are closest together.</p><p>In P, each ion has four nearest neighbors and all four have the opposite charge: four attractions at the shortest distance. The nearest ions of like charge are farther away, along the diagonals.</p><p>In Q, each ion has only two oppositely charged nearest neighbors (in the rows directly above and below it) and two nearest neighbors of the same charge (in its own row): two attractions and two repulsions at the shortest distance.</p><p>P therefore has the lower potential energy, and adding up the interactions with the more distant ions does not change this conclusion. Real ionic solids adopt alternating arrangements for this reason.</p>",
+      "rationales": [
+        "Ions of like charge repel each other; they do not bond. Placing like ions side by side at the shortest distance adds repulsions, which raises the potential energy of Q.",
+        "The same ions at the same spacing do not guarantee the same energy. Potential energy depends on which charges are near each other, and Q replaces half of the nearest-neighbor attractions with repulsions.",
+        "The claim is right but the reason is not: the stem states that the spacing of adjacent ions is the same in both arrangements. The two differ in the charges of the neighbors, not in distance.",
+        "Correct. Every ion in P has four attractions at the shortest distance, whereas every ion in Q has two attractions and two repulsions, so P is lower in potential energy."
+      ],
+      "takeaway": "An ionic lattice is most stable when each ion is surrounded by ions of the opposite charge and ions of like charge are kept farther apart."
+    },
+    {
+      "id": "u2d-09",
+      "topic": "2.6",
+      "also": ["2.2", "2.5"],
+      "skill": "calc",
+      "difficulty": 3,
+      "stem": "<p>A student draws Lewis diagrams in which every atom has an octet for carbon monoxide, CO, carbon dioxide, CO<sub>2</sub>, and the carbonate ion, CO<sub>3</sub><sup>2−</sup>, and uses the diagrams to determine the carbon–oxygen bond order in each species. Which of the following lists the species in order of increasing carbon–oxygen bond length, with the correct bond order shown in parentheses after each species?</p>",
+      "choices": [
+        "CO (2) = CO<sub>2</sub> (2) &lt; CO<sub>3</sub><sup>2−</sup> (4/3)",
+        "CO<sub>3</sub><sup>2−</sup> (4/3) &lt; CO<sub>2</sub> (2) &lt; CO (3)",
+        "CO (3) &lt; CO<sub>2</sub> (2) &lt; CO<sub>3</sub><sup>2−</sup> (4/3)",
+        "CO (3) &lt; CO<sub>2</sub> (2) = CO<sub>3</sub><sup>2−</sup> (2)"
+      ],
+      "answer": 2,
+      "solution": "<p>Draw each Lewis diagram and count the bonding pairs between the carbon atom and each oxygen atom.</p><p>CO (10 valence electrons): a triple bond with one lone pair on each atom, so the bond order is 3.</p><p>CO<sub>2</sub> (16 valence electrons): O=C=O, so each bond has a bond order of 2.</p><p>CO<sub>3</sub><sup>2−</sup> (24 valence electrons): one C=O bond and two C–O bonds, with three equivalent resonance structures. The four bonding pairs are spread equally over three bonds, so each bond order is 4/3 ≈ 1.33.</p><p>A higher bond order means more shared electrons attracting the two nuclei and a shorter bond, so the bond lengths increase in the order CO &lt; CO<sub>2</sub> &lt; CO<sub>3</sub><sup>2−</sup>.</p>",
+      "rationales": [
+        "CO is drawn here with a double bond, which leaves carbon with only six electrons. With 10 valence electrons, octets on both atoms require a triple bond, so the bond order in CO is 3.",
+        "The bond orders are right, but the order of the lengths is reversed. More shared electron pairs hold the two nuclei closer together, so the highest bond order gives the shortest bond, not the longest.",
+        "Correct. The bond orders are 3 in CO, 2 in CO<sub>2</sub> and 4/3 in CO<sub>3</sub><sup>2−</sup> (four bonding pairs over three equivalent bonds), and bond length increases as bond order decreases.",
+        "This treats one resonance structure of carbonate as the real ion and uses its C=O bond. The three structures are equivalent, so four bonding pairs are shared by three identical bonds of order 4/3."
+      ],
+      "takeaway": "With equivalent resonance structures, bond order = total bonding pairs ÷ number of bonds; a higher bond order means a shorter, stronger bond."
+    }
+  ]
+}

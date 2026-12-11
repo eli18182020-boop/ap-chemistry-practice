@@ -1,0 +1,621 @@
+/* Draws question-bank figures as inline SVG (tables as HTML tables).
+   These are exam stimuli, read like a printed exam figure: static on purpose, with no hover readout that
+   would hand out the values a question asks the student to read. Colors come from CSS tokens (styles.css). */
+(function (g) {
+  'use strict'
+  var NS = 'http://www.w3.org/2000/svg', Rich = g.Rich, uid = 0
+
+  function el(name, attrs, parent) {
+    var e = document.createElementNS(NS, name)
+    if (attrs) for (var k in attrs) if (attrs[k] !== undefined && attrs[k] !== null) e.setAttribute(k, attrs[k])
+    if (parent) parent.appendChild(e)
+    return e
+  }
+  function r1(v) { return Math.round(v * 10) / 10 }
+  function tw(src, size) { return Rich.plain(src).length * (size || 12) * 0.56 }
+  /** SVG text from the label markup (sub/sup/i/b become tspans). */
+  function stext(parent, src, x, y, o) {
+    o = o || {}
+    var fs = o.size || 12, a = { x: r1(x), y: r1(y), class: o.cls || 'fg-t', 'text-anchor': o.anchor || 'start', 'font-size': fs }
+    if (o.rot) a.transform = 'rotate(' + o.rot + ' ' + r1(x) + ' ' + r1(y) + ')'
+    if (o.weight) a['font-weight'] = o.weight
+    var t = el('text', a, parent), shift = 0
+    Rich.tokens(src).forEach(function (k) {
+      var ts = el('tspan', null, t), want = k.sub ? fs * 0.28 : k.sup ? -fs * 0.4 : 0
+      ts.textContent = k.t
+      if (want !== shift) { ts.setAttribute('dy', r1(want - shift)); shift = want }
+      if (k.sub || k.sup) ts.setAttribute('font-size', r1(fs * 0.72))
+      if (k.i) ts.setAttribute('font-style', 'italic')
+      if (k.b) ts.setAttribute('font-weight', 600)
+    })
+    return t
+  }
+  function svgRoot(W, H) { return el('svg', { viewBox: '0 0 ' + r1(W) + ' ' + r1(H), class: 'fg' }) }
+  function wrap(spec, child, maxW) {
+    var f = document.createElement('figure')
+    f.className = 'fig fig-' + spec.type
+    if (child.namespaceURI === NS) { f.setAttribute('role', 'img'); f.setAttribute('aria-label', spec.alt || 'Figure'); child.setAttribute('aria-hidden', 'true') }
+    if (maxW) f.style.maxWidth = Math.round(maxW) + 'px'
+    f.appendChild(child)
+    return f
+  }
+  function niceTicks(lo, hi, n) {
+    if (!(hi > lo)) hi = lo + 1
+    var raw = (hi - lo) / (n || 5), mag = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / mag
+    var step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag
+    var a = Math.floor(lo / step + 1e-9) * step, b = Math.ceil(hi / step - 1e-9) * step, t = []
+    for (var v = a; v <= b + step * 1e-6; v += step) t.push(+v.toPrecision(12))
+    return t
+  }
+  function minus(s) { return String(s).replace(/-/g, '−') }
+  function decimalsFor(vals) {
+    for (var d = 0; d <= 6; d++) { var f = Math.pow(10, d); if (vals.every(function (v) { return Math.abs(v * f - Math.round(v * f)) < 1e-6 * Math.max(1, Math.abs(v * f)) })) return d }
+    return 6
+  }
+  /** Labels for a whole axis: plain decimals, or one shared power of ten when the numbers are very large or small. */
+  function tickLabels(ticks) {
+    if (!ticks.length) return []
+    var mx = Math.max.apply(null, ticks.map(Math.abs))
+    if (mx >= 1e5 || (mx > 0 && mx < 0.01)) {
+      var e = Math.floor(Math.log10(mx) + 1e-9), p = Math.pow(10, e), sc = ticks.map(function (v) { return v / p }), d = Math.min(3, decimalsFor(sc))
+      return sc.map(function (v) { return v === 0 ? '0' : minus(v.toFixed(d)) + ' × 10<sup>' + minus(e) + '</sup>' })
+    }
+    var dd = decimalsFor(ticks)
+    return ticks.map(function (v) { return v === 0 ? '0' : minus(v.toFixed(dd)) })
+  }
+  function axisOf(a, vals, zeroBase) {
+    a = a || {}
+    var dmin = Math.min.apply(null, vals), dmax = Math.max.apply(null, vals), lo, hi, ticks, none = false
+    if (Array.isArray(a.ticks)) { ticks = a.ticks.slice(); lo = a.min !== undefined ? a.min : ticks[0]; hi = a.max !== undefined ? a.max : ticks[ticks.length - 1] }
+    else if (a.ticks === 'none') {
+      none = true; ticks = []
+      var pad = (dmax - dmin || 1) * 0.08
+      lo = a.min !== undefined ? a.min : (dmin >= 0 && dmin < 0.5 * dmax ? 0 : dmin - pad)
+      hi = a.max !== undefined ? a.max : dmax + pad
+    } else {
+      if (a.min !== undefined) dmin = a.min
+      else if (zeroBase !== false && dmin > 0 && dmin < 0.5 * dmax) dmin = 0
+      if (a.max !== undefined) dmax = a.max
+      ticks = niceTicks(dmin, dmax)
+      lo = a.min !== undefined ? a.min : ticks[0]; hi = a.max !== undefined ? a.max : ticks[ticks.length - 1]
+      ticks = ticks.filter(function (t) { return t >= lo - 1e-9 && t <= hi + 1e-9 })
+    }
+    if (!(hi > lo)) hi = lo + 1
+    return { lo: lo, hi: hi, ticks: ticks, none: none, labels: tickLabels(ticks) }
+  }
+  function linePath(P) { return P.map(function (p, i) { return (i ? 'L' : 'M') + r1(p[0]) + ' ' + r1(p[1]) }).join('') }
+  function smoothPath(P) {
+    var n = P.length, i, d
+    if (n < 3) return linePath(P)
+    var inc = P.every(function (p, k) { return !k || p[0] > P[k - 1][0] })
+    d = 'M' + r1(P[0][0]) + ' ' + r1(P[0][1])
+    if (inc) {
+      var dx = [], m = [], t = []
+      for (i = 0; i < n - 1; i++) { dx[i] = P[i + 1][0] - P[i][0]; m[i] = (P[i + 1][1] - P[i][1]) / dx[i] }
+      var endT = function (h0, h1, m0, m1) { var q = ((2 * h0 + h1) * m0 - h0 * m1) / (h0 + h1); if (q * m0 <= 0) return 0; return Math.abs(q) > 3 * Math.abs(m0) ? 3 * m0 : q }
+      t[0] = endT(dx[0], dx[1], m[0], m[1]); t[n - 1] = endT(dx[n - 2], dx[n - 3], m[n - 2], m[n - 3])
+      for (i = 1; i < n - 1; i++) t[i] = m[i - 1] * m[i] <= 0 ? 0 : 3 * (dx[i - 1] + dx[i]) / ((2 * dx[i] + dx[i - 1]) / m[i - 1] + (dx[i] + 2 * dx[i - 1]) / m[i])
+      for (i = 0; i < n - 1; i++) d += 'C' + r1(P[i][0] + dx[i] / 3) + ' ' + r1(P[i][1] + t[i] * dx[i] / 3) + ' ' + r1(P[i + 1][0] - dx[i] / 3) + ' ' + r1(P[i + 1][1] - t[i + 1] * dx[i] / 3) + ' ' + r1(P[i + 1][0]) + ' ' + r1(P[i + 1][1])
+      return d
+    }
+    for (i = 0; i < n - 1; i++) {
+      var p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2
+      d += 'C' + r1(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + r1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' + r1(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + r1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + r1(p2[0]) + ' ' + r1(p2[1])
+    }
+    return d
+  }
+  /** Grid, axes, tick labels and axis titles for a plot rectangle. */
+  function frame(svg, c) {
+    var grid = el('g', { class: 'fg-grid' }, svg), i, p
+    if (c.grid) {
+      for (i = 0; i < c.xT.length; i++) el('line', { x1: r1(c.xT[i].p), y1: c.y0, x2: r1(c.xT[i].p), y2: c.y1 }, grid)
+      for (i = 0; i < c.yT.length; i++) el('line', { x1: c.x0, y1: r1(c.yT[i].p), x2: c.x1, y2: r1(c.yT[i].p) }, grid)
+    }
+    ;(c.extraGridY || []).forEach(function (py) { el('line', { x1: c.x0, y1: r1(py), x2: c.x1, y2: r1(py) }, grid) })
+    el('path', { d: 'M' + c.x0 + ' ' + c.y0 + 'V' + c.y1 + 'H' + c.x1, class: 'fg-axis' }, svg)
+    for (i = 0; i < c.xT.length; i++) {
+      p = r1(c.xT[i].p)
+      el('line', { x1: p, y1: c.y1, x2: p, y2: c.y1 + 4, class: 'fg-axis' }, svg)
+      if (c.xT[i].label !== '') stext(svg, c.xT[i].label, p, c.y1 + 17, { anchor: 'middle', size: 11, cls: 'fg-t fg-num' })
+    }
+    for (i = 0; i < c.yT.length; i++) {
+      p = r1(c.yT[i].p)
+      el('line', { x1: c.x0 - 4, y1: p, x2: c.x0, y2: p, class: 'fg-axis' }, svg)
+      if (c.yT[i].label !== '') stext(svg, c.yT[i].label, c.x0 - 7, p + 4, { anchor: 'end', size: 11, cls: 'fg-t fg-num' })
+    }
+    if (c.xTitle) stext(svg, c.xTitle, (c.x0 + c.x1) / 2, c.H - 7, { anchor: 'middle', size: 12, cls: 'fg-t' })
+    if (c.yTitle) stext(svg, c.yTitle, 13, (c.y0 + c.y1) / 2, { anchor: 'middle', size: 12, cls: 'fg-t', rot: -90 })
+  }
+  function marker(parent, i, x, y, cls) {
+    var c = (cls || 'fg-f' + (i % 6 + 1)) + ' fg-mark', s = 4.4
+    if (i % 4 === 1) return el('rect', { x: r1(x - s + 0.4), y: r1(y - s + 0.4), width: 2 * s - 0.8, height: 2 * s - 0.8, class: c }, parent)
+    if (i % 4 === 2) return el('path', { d: 'M' + r1(x) + ' ' + r1(y - s - 0.8) + 'L' + r1(x + s + 0.6) + ' ' + r1(y + s - 0.4) + 'L' + r1(x - s - 0.6) + ' ' + r1(y + s - 0.4) + 'Z', class: c }, parent)
+    if (i % 4 === 3) return el('path', { d: 'M' + r1(x) + ' ' + r1(y - s - 1) + 'L' + r1(x + s + 1) + ' ' + r1(y) + 'L' + r1(x) + ' ' + r1(y + s + 1) + 'L' + r1(x - s - 1) + ' ' + r1(y) + 'Z', class: c }, parent)
+    return el('circle', { cx: r1(x), cy: r1(y), r: s, class: c }, parent)
+  }
+  /** Legend row(s) of line keys. Returns the height used. */
+  function legend(svg, items, x0, x1, y) {
+    var x = x0, rows = 1
+    items.forEach(function (it) {
+      var w = 30 + tw(it.name, 12) + 18
+      if (x + w > x1 && x > x0) { x = x0; y += 18; rows++ }
+      if (!it.noLine) el('line', { x1: x, y1: y - 4, x2: x + 22, y2: y - 4, class: 'fg-line fg-s' + it.slot + (it.dash ? ' fg-dash' : '') }, svg)
+      if (it.mark !== undefined) marker(svg, it.mark, x + 11, y - 4, 'fg-f' + it.slot)
+      stext(svg, it.name, x + 28, y, { size: 12, cls: 'fg-tp' })
+      x += w
+    })
+    return rows * 18
+  }
+
+  var R = {}
+
+  R.table = function (s) {
+    var box = document.createElement('div'), t = document.createElement('table'), i
+    box.className = 'fig-scroll'
+    if (s.alt) { var cap = document.createElement('caption'); cap.className = 'sr-only'; cap.textContent = s.alt; t.appendChild(cap) }
+    var th = t.createTHead().insertRow()
+    s.headers.forEach(function (h) { var c = document.createElement('th'); c.scope = 'col'; Rich.fill(c, h); th.appendChild(c) })
+    var tb = t.createTBody()
+    s.rows.forEach(function (r) { var tr = tb.insertRow(); r.forEach(function (c) { Rich.fill(tr.insertCell(), c) }) })
+    box.appendChild(t)
+    var f = document.createElement('figure')
+    f.className = 'fig fig-table'
+    f.appendChild(box)
+    if (s.caption) { var fc = document.createElement('figcaption'); Rich.fill(fc, s.caption); f.appendChild(fc) }
+    return f
+  }
+
+  R.xy = function (s, o) {
+    var W = o.compact ? 300 : 520, H = o.compact ? 215 : 330, xs = [], ys = []
+    s.series.forEach(function (q) { q.pts.forEach(function (p) { xs.push(p[0]); ys.push(p[1]) }) })
+    ;(s.marks || []).forEach(function (m) { xs.push(m.x); ys.push(m.y) })
+    var ax = axisOf(s.x, xs, false), ay = axisOf(s.y, ys)
+    if (!(s.x && (s.x.min !== undefined || Array.isArray(s.x.ticks))) && !ax.none) { var bx = axisOf(s.x, xs); if (bx.lo === 0) ax = bx }
+    var named = s.series.filter(function (q) { return q.name })
+    var svg = svgRoot(W, H)
+    var ml = ay.none ? 34 : 34 + Math.max.apply(null, ay.labels.map(function (l) { return tw(l, 11) }).concat([8]))
+    var mr = 18, mb = ax.none ? 30 : 46, mt = 12
+    if (s.series.length > 1 && named.length) mt += legend(svg, s.series.map(function (q, i) { return { name: q.name || 'Series ' + (i + 1), slot: i + 1, dash: q.dash, mark: /points/.test(q.mode) ? i : undefined, noLine: !/line|curve/.test(q.mode) } }), ml, W - mr, 18) + 4
+    var x0 = ml, x1 = W - mr, y0 = mt, y1 = H - mb
+    function X(v) { return x0 + (v - ax.lo) / (ax.hi - ax.lo) * (x1 - x0) }
+    function Y(v) { return y1 - (v - ay.lo) / (ay.hi - ay.lo) * (y1 - y0) }
+    frame(svg, { x0: x0, x1: x1, y0: y0, y1: y1, H: H, grid: s.grid !== false && !ax.none && !ay.none,
+      xT: ax.ticks.map(function (t, i) { return { p: X(t), label: ax.labels[i] } }), yT: ay.ticks.map(function (t, i) { return { p: Y(t), label: ay.labels[i] } }),
+      xTitle: s.xLabel, yTitle: s.yLabel })
+    var id = 'fgc' + (++uid), cp = el('clipPath', { id: id }, el('defs', null, svg))
+    el('rect', { x: x0 - 6, y: y0 - 6, width: x1 - x0 + 12, height: y1 - y0 + 12 }, cp)
+    var plot = el('g', { 'clip-path': 'url(#' + id + ')' }, svg)
+    s.series.forEach(function (q, i) {
+      var P = q.pts.map(function (p) { return [X(p[0]), Y(p[1])] })
+      if (/line|curve/.test(q.mode)) el('path', { d: /curve/.test(q.mode) ? smoothPath(P) : linePath(P), class: 'fg-line fg-s' + (i % 6 + 1) + (q.dash ? ' fg-dash' : '') }, plot)
+      if (/points/.test(q.mode)) P.forEach(function (p) { marker(plot, i, p[0], p[1]) })
+    })
+    var obstacles = []
+    s.series.forEach(function (q) {
+      var P = q.pts.map(function (p) { return [X(p[0]), Y(p[1])] })
+      P.forEach(function (p, i) { obstacles.push(p); if (i && /line|curve/.test(q.mode)) for (var f = 1; f < 6; f++) obstacles.push([P[i - 1][0] + (p[0] - P[i - 1][0]) * f / 6, P[i - 1][1] + (p[1] - P[i - 1][1]) * f / 6]) })
+    })
+    ;(s.marks || []).forEach(function (m) {
+      var mx = X(m.x), my = Y(m.y), lw = tw(m.text, 12), best = null
+      el('circle', { cx: r1(mx), cy: r1(my), r: 4.2, class: 'fg-ink fg-mark' }, svg)
+      var cands = [[8, -8, 'start'], [-8, -8, 'end'], [8, 17, 'start'], [-8, 17, 'end'], [0, -11, 'middle'], [0, 22, 'middle']]
+      cands.forEach(function (c, ci) {
+        var cx = mx + c[0] + (c[2] === 'start' ? lw / 2 : c[2] === 'end' ? -lw / 2 : 0), cy = my + c[1] - 4
+        if (cx - lw / 2 < x0 + 2 || cx + lw / 2 > x1 + 14 || cy - 8 < y0 - 10 || cy + 6 > y1 - 1) return
+        var dmin = 1e9
+        obstacles.forEach(function (q) { dmin = Math.min(dmin, Math.hypot(Math.max(0, Math.abs(q[0] - cx) - lw / 2), q[1] - cy)) })
+        var score = Math.min(dmin, 30) - ci * 0.6
+        if (!best || score > best.score) best = { score: score, c: c }
+      })
+      var c = best ? best.c : cands[0]
+      stext(svg, m.text, mx + c[0], my + c[1], { size: 12, cls: 'fg-tp', weight: 600, anchor: c[2] })
+    })
+    return wrap(s, svg, W)
+  }
+
+  R.pes = function (s, o) {
+    var W = o.compact ? 320 : 540, H = o.compact ? 205 : 290
+    var peaks = s.peaks.map(function (p, i) { return { be: p.be, n: p.n, txt: p.label || String(p.be), lab: s.peakLabels ? s.peakLabels[i] : null } })
+    var logs = peaks.map(function (p) { return Math.log10(p.be) })
+    var hi = Math.ceil(Math.max.apply(null, logs) + 0.04), lo = Math.floor(Math.min.apply(null, logs) - 0.04)
+    if (s.range) { lo = Math.min(lo, Math.floor(Math.log10(s.range[0]) + 1e-9)); hi = Math.max(hi, Math.ceil(Math.log10(s.range[1]) - 1e-9)) }
+    if (hi - lo < 1) hi = lo + 1
+    var maxN = Math.max.apply(null, peaks.map(function (p) { return p.n }))
+    var x0 = 40, x1 = W - 16, y0 = 12, y1 = H - 46, svg = svgRoot(W, H)
+    function X(be) { return x0 + (hi - Math.log10(be)) / (hi - lo) * (x1 - x0) }
+    var top = y0 + (s.peakLabels ? 34 : 22)
+    function Y(n) { return y1 - n / maxN * (y1 - top) }
+    var xT = []
+    for (var e = hi; e >= lo; e--) xT.push({ p: X(Math.pow(10, e)), label: e >= 0 ? String(Math.pow(10, e)) : (Math.pow(10, e)).toFixed(-e) })
+    var gy = []
+    if (maxN <= 12) for (var k = 1; k <= maxN; k++) gy.push(Y(k))
+    frame(svg, { x0: x0, x1: x1, y0: y0, y1: y1, H: H, grid: false, xT: xT, yT: [], extraGridY: gy, xTitle: 'Binding energy (MJ/mol)', yTitle: 'Relative number of electrons' })
+    peaks.forEach(function (p) { p.x = X(p.be); p.y = Y(p.n) })
+    var w = o.compact ? 6 : 7.5
+    peaks.forEach(function (p) {
+      var d = 'M' + r1(p.x - w) + ' ' + y1 + 'C' + r1(p.x - w * 0.3) + ' ' + y1 + ' ' + r1(p.x - w * 0.42) + ' ' + r1(p.y) + ' ' + r1(p.x) + ' ' + r1(p.y) + 'C' + r1(p.x + w * 0.42) + ' ' + r1(p.y) + ' ' + r1(p.x + w * 0.3) + ' ' + y1 + ' ' + r1(p.x + w) + ' ' + y1
+      el('path', { d: d + 'Z', class: 'fg-w1' }, svg)
+      el('path', { d: d, class: 'fg-line fg-s1' }, svg)
+    })
+    var sorted = peaks.slice().sort(function (a, b) { return a.x - b.x })
+    sorted.forEach(function (p, i) {
+      var val = s.showBE === false ? '' : p.txt, lw = Math.max(tw(val, 11), 10)
+      var dl = i ? p.x - sorted[i - 1].x : 1e9, dr = i < sorted.length - 1 ? sorted[i + 1].x - p.x : 1e9, need = lw / 2 + 15
+      var anchor = 'middle', x = p.x
+      if (dr < need && dl >= dr) { anchor = 'end'; x = p.x + 4 } else if (dl < need) { anchor = 'start'; x = p.x - 4 }
+      if (val) stext(svg, val, x, p.y - 6, { anchor: anchor, size: 11, cls: 'fg-tp fg-num' })
+      if (p.lab) stext(svg, p.lab, x, p.y - (val ? 20 : 6), { anchor: anchor, size: 12, cls: 'fg-tp', weight: 600 })
+    })
+    return wrap(s, svg, W)
+  }
+
+  R.massspec = function (s, o) {
+    var W = o.compact ? 320 : 540, H = o.compact ? 205 : 290
+    var mz = s.peaks.map(function (p) { return p.mz }), mx = Math.max.apply(null, s.peaks.map(function (p) { return p.pct }))
+    var lo = Math.floor(Math.min.apply(null, mz)) - 1, hi = Math.ceil(Math.max.apply(null, mz)) + 1
+    var xt = hi - lo <= 14 ? (function () { var t = []; for (var v = lo; v <= hi; v++) t.push(v); return t })() : niceTicks(lo, hi, 8)
+    lo = Math.min(lo, xt[0]); hi = Math.max(hi, xt[xt.length - 1])
+    var top = [20, 40, 60, 80, 100].filter(function (t) { return mx <= t * 0.9 })[0] || 100, lab = top <= 40 ? 10 : 20
+    var x0 = 56, x1 = W - 16, y0 = 14, y1 = H - 46, svg = svgRoot(W, H)
+    function X(v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0) }
+    function Y(v) { return y1 - v / top * (y1 - y0) }
+    var yT = [], gy = []
+    for (var v = 0; v <= top; v += 10) { if (v % lab === 0) yT.push({ p: Y(v), label: String(v) }); else gy.push(Y(v)) }
+    frame(svg, { x0: x0, x1: x1, y0: y0, y1: y1, H: H, grid: false, xT: xt.map(function (t) { return { p: X(t), label: String(t) } }), yT: yT,
+      extraGridY: gy.concat(yT.map(function (t) { return t.p })), xTitle: 'Mass (amu)', yTitle: s.yLabel || 'Relative abundance (%)' })
+    var bw = Math.min(24, (x1 - x0) / (hi - lo) * 0.5)
+    var pd = s.decimals !== undefined ? s.decimals : Math.min(3, decimalsFor(s.peaks.map(function (p) { return p.pct })))
+    s.peaks.forEach(function (p) {
+      var x = X(p.mz) - bw / 2, y = Y(p.pct), r = Math.min(4, bw / 2, (y1 - y) / 2)
+      el('path', { d: 'M' + r1(x) + ' ' + y1 + 'V' + r1(y + r) + 'Q' + r1(x) + ' ' + r1(y) + ' ' + r1(x + r) + ' ' + r1(y) + 'H' + r1(x + bw - r) + 'Q' + r1(x + bw) + ' ' + r1(y) + ' ' + r1(x + bw) + ' ' + r1(y + r) + 'V' + y1 + 'Z', class: 'fg-f1' }, svg)
+      if (s.showPct !== false) stext(svg, p.pct.toFixed(pd) + '%', X(p.mz), y - 5, { anchor: 'middle', size: 11, cls: 'fg-tp fg-num' })
+    })
+    return wrap(s, svg, W)
+  }
+
+  R.profile = function (s, o) {
+    var W = o.compact ? 300 : 520, H = o.compact ? 215 : 320, all = []
+    function collect(p) { (p || []).forEach(function (q) { all.push(q.e !== undefined ? q.e : q.ts) }) }
+    collect(s.path); collect(s.path2)
+    ;(s.arrows || []).forEach(function (a) { all.push(a.from, a.to) })
+    var emin = Math.min.apply(null, all), emax = Math.max.apply(null, all), span = emax - emin || 1
+    var ticks = s.showValues ? niceTicks(emin, emax, 5) : []
+    var lo = Math.min(emin - span * 0.2, ticks.length ? ticks[0] : Infinity), hi = Math.max(emax + span * 0.1, ticks.length ? ticks[ticks.length - 1] : -Infinity)
+    var labels = tickLabels(ticks)
+    var svg = svgRoot(W, H), ml = s.showValues ? 34 + Math.max.apply(null, labels.map(function (l) { return tw(l, 11) })) : 34, mr = 16, mb = 30, mt = 12
+    var leg = []
+    if (s.pathLabel || s.path2Label) { leg.push({ name: s.pathLabel || 'Pathway 1', slot: 1 }); if (s.path2) leg.push({ name: s.path2Label || 'Pathway 2', slot: 2, dash: true }) }
+    if (leg.length) mt += legend(svg, leg, ml, W - mr, 18) + 4
+    var x0 = ml, x1 = W - mr, y0 = mt, y1 = H - mb, pw = x1 - x0 - 12, xs = x0 + 6
+    function Y(v) { return y1 - (v - lo) / (hi - lo) * (y1 - y0) }
+    var yT = ticks.map(function (t, i) { return { p: Y(t), label: labels[i] } })
+    frame(svg, { x0: x0, x1: x1, y0: y0, y1: y1, H: H, grid: false, xT: [], yT: yT, extraGridY: yT.map(function (t) { return t.p }).concat((s.arrows || []).reduce(function (a, r) { return a.concat([Y(r.from), Y(r.to)]) }, [])),
+      xTitle: 'Reaction progress', yTitle: s.yLabel || (s.showValues ? 'Potential energy (kJ/mol)' : 'Potential energy') })
+    var L1 = (s.path.length + 1) / 2, endW = pw * 1.25 / (L1 * 1.25 + (L1 - 1) * 2)
+    function draw(path, cls, withLabels) {
+      var L = (path.length + 1) / 2, inner = pw - 2 * endW, units = (L - 2) * 1.25 + (L - 1) * 2, u = inner / units, x = xs, d = '', i
+      var lv = []
+      for (i = 0; i < path.length; i++) {
+        if (i % 2 === 0) {
+          var wdt = (i === 0 || i === path.length - 1) ? endW : 1.25 * u, y = Y(path[i].e)
+          d += (i ? 'L' : 'M') + r1(x) + ' ' + r1(y) + 'H' + r1(x + wdt)
+          lv.push({ x: x + wdt / 2, y: y, label: path[i].label })
+          x += wdt
+        } else {
+          var ya = Y(path[i - 1].e), yp = Y(path[i].ts), yb = Y(path[i + 1].e), xp = x + u, xb = x + 2 * u
+          d += 'C' + r1(x + u * 0.5) + ' ' + r1(ya) + ' ' + r1(xp - u * 0.42) + ' ' + r1(yp) + ' ' + r1(xp) + ' ' + r1(yp) + 'C' + r1(xp + u * 0.42) + ' ' + r1(yp) + ' ' + r1(xb - u * 0.5) + ' ' + r1(yb) + ' ' + r1(xb) + ' ' + r1(yb)
+          if (path[i].label && withLabels) stext(svg, path[i].label, xp, yp - 7, { anchor: 'middle', size: 11, cls: 'fg-tp' })
+          x = xb
+        }
+      }
+      el('path', { d: d, class: cls }, svg)
+      if (withLabels) lv.forEach(function (v) { if (v.label) stext(svg, v.label, v.x, v.y + 15 > y1 - 3 ? v.y - 7 : v.y + 15, { anchor: 'middle', size: 11.5, cls: 'fg-tp' }) })
+    }
+    if (s.path2) draw(s.path2, 'fg-line fg-s2 fg-dash', true)
+    draw(s.path, 'fg-line fg-s1', true)
+    ;(s.arrows || []).forEach(function (a) {
+      var x = xs + a.at * pw, ya = Y(a.from), yb = Y(a.to), up = yb < ya ? -1 : 1, h = 5
+      el('path', { d: 'M' + r1(x) + ' ' + r1(ya) + 'V' + r1(yb) + 'M' + r1(x - h * 0.7) + ' ' + r1(yb - up * h) + 'L' + r1(x) + ' ' + r1(yb) + 'L' + r1(x + h * 0.7) + ' ' + r1(yb - up * h) + 'M' + r1(x - h * 0.7) + ' ' + r1(ya + up * h) + 'L' + r1(x) + ' ' + r1(ya) + 'L' + r1(x + h * 0.7) + ' ' + r1(ya + up * h), class: 'fg-inkline' }, svg)
+      stext(svg, a.label, x + 7, (ya + yb) / 2 + 4, { size: 12.5, cls: 'fg-tp', weight: 600 })
+    })
+    return wrap(s, svg, W)
+  }
+
+  R.mb = function (s, o) {
+    var W = o.compact ? 300 : 520, H = o.compact ? 205 : 300
+    var pmax = Math.max.apply(null, s.curves.map(function (c) { return c.peak })), pmin = Math.min.apply(null, s.curves.map(function (c) { return c.peak }))
+    var xmax = Math.max(pmax * 2.7, s.ea ? s.ea.at * 1.3 : 0), ytop = (1 / Math.E) / pmin * 1.22
+    function f(x, p) { return x * x * Math.exp(-x * x / (p * p)) / (p * p * p) }
+    var x0 = 36, x1 = W - 16, y0 = 12, y1 = H - 30, svg = svgRoot(W, H)
+    function X(v) { return x0 + v / xmax * (x1 - x0) }
+    function Y(v) { return y1 - v / ytop * (y1 - y0) }
+    frame(svg, { x0: x0, x1: x1, y0: y0, y1: y1, H: H, grid: false, xT: [], yT: [], xTitle: s.xLabel || 'Molecular speed', yTitle: s.yLabel || 'Number of molecules' })
+    var obst = []
+    s.curves.forEach(function (c, i) {
+      var P = [], S = [], N = 140, k
+      for (k = 0; k <= N; k++) { var x = xmax * k / N; P.push([X(x), Y(f(x, c.peak))]); if (s.ea && x >= s.ea.at) S.push([X(x), Y(f(x, c.peak))]) }
+      if (s.ea && s.ea.shade && S.length > 1) {
+        S.unshift([X(s.ea.at), Y(f(s.ea.at, c.peak))])
+        el('path', { d: linePath(S) + 'L' + r1(S[S.length - 1][0]) + ' ' + y1 + 'L' + r1(X(s.ea.at)) + ' ' + y1 + 'Z', class: 'fg-w' + (i % 6 + 1) }, svg)
+      }
+      el('path', { d: linePath(P), class: 'fg-line fg-s' + (i % 6 + 1) }, svg)
+      P.forEach(function (q, k) { if (k % 2 === 0) obst.push(q) })
+    })
+    if (s.ea) for (var yy = y0; yy <= y1; yy += 6) obst.push([X(s.ea.at), yy])
+    // Each label goes beside its own curve at the spot farthest from every other curve, label and the dashed line.
+    var boxes = []
+    s.curves.forEach(function (c) {
+      var lw = tw(c.label, 12) + 4, best = null
+      ;[1, 0.85, 1.15, 0.7, 1.3, 1.5, 1.7, 1.9, 2.1, 0.55].forEach(function (t, rank) {
+        ;(t === 1 ? ['middle', 'start', 'end'] : [t < 1 ? 'end' : 'start']).forEach(function (anchor) {
+          var cx = X(c.peak * t), cy = Y(f(c.peak * t, c.peak))
+          var xl = anchor === 'middle' ? cx - lw / 2 : anchor === 'start' ? cx + 6 : cx - 6 - lw, yb = cy - (t === 1 && anchor === 'middle' ? 7 : 5), b = [xl, xl + lw, yb - 12, yb]
+          if (b[0] < x0 + 3 || b[1] > x1 - 2 || b[2] < y0 + (s.ea ? 14 : 0)) return
+          var d = 1e9
+          obst.forEach(function (q) { d = Math.min(d, Math.hypot(Math.max(b[0] - q[0], 0, q[0] - b[1]), Math.max(b[2] - q[1], 0, q[1] - b[3]))) })
+          boxes.forEach(function (o2) { d = Math.min(d, Math.hypot(Math.max(b[0] - o2[1], 0, o2[0] - b[1]), Math.max(b[2] - o2[3], 0, o2[2] - b[3]))) })
+          var score = Math.min(d, 9) - rank * 0.25
+          if (!best || score > best.score) best = { score: score, x: anchor === 'middle' ? cx : anchor === 'start' ? cx + 6 : cx - 6, y: yb, anchor: anchor, b: b }
+        })
+      })
+      if (!best) best = { x: X(c.peak) + 6, y: Y(f(c.peak, c.peak)) - 8, anchor: 'start', b: [0, 0, 0, 0] }
+      boxes.push(best.b)
+      stext(svg, c.label, best.x, best.y, { anchor: best.anchor, size: 12, cls: 'fg-tp', weight: 600 })
+    })
+    if (s.ea) {
+      el('line', { x1: r1(X(s.ea.at)), y1: y0 + 14, x2: r1(X(s.ea.at)), y2: y1, class: 'fg-inkline fg-dash' }, svg)
+      stext(svg, s.ea.label || 'E<sub>a</sub>', X(s.ea.at), y0 + 9, { anchor: 'middle', size: 12, cls: 'fg-tp', weight: 600 })
+    }
+    return wrap(s, svg, W)
+  }
+
+  R.pewell = function (s, o) {
+    var W = o.compact ? 300 : 520, H = o.compact ? 215 : 320, K = 2.6
+    var D = Math.max.apply(null, s.curves.map(function (c) { return c.depth })), rmax = Math.max.apply(null, s.curves.map(function (c) { return c.r0 }))
+    function V(r, c) { var q = 1 - Math.exp(-K * (r - c.r0) / c.r0); return c.depth * (q * q - 1) }
+    var xt = s.showValues ? niceTicks(0, rmax * 2.5, 5) : [], yt = s.showValues ? niceTicks(-D, 0, 5) : [0]
+    var xhi = s.showValues ? xt[xt.length - 1] : rmax * 2.6, ylo = Math.min(-D * 1.2, yt[0]), yhi = D * 0.34
+    var ylab = tickLabels(yt)
+    var svg = svgRoot(W, H), ml = 36 + Math.max.apply(null, ylab.map(function (l) { return tw(l, 11) })), mr = 16, mb = s.showValues ? 46 : 30, mt = 12
+    var x0 = ml, x1 = W - mr, y0 = mt, y1 = H - mb
+    function X(v) { return x0 + v / xhi * (x1 - x0) }
+    function Y(v) { return y1 - (v - ylo) / (yhi - ylo) * (y1 - y0) }
+    frame(svg, { x0: x0, x1: x1, y0: y0, y1: y1, H: H, grid: !!s.showValues,
+      xT: xt.map(function (t) { return { p: X(t), label: String(t) } }), yT: yt.map(function (t, i) { return { p: Y(t), label: ylab[i] } }),
+      xTitle: s.xLabel || (s.showValues ? 'Internuclear distance (pm)' : 'Internuclear distance'), yTitle: s.yLabel || (s.showValues ? 'Potential energy (kJ/mol)' : 'Potential energy') })
+    el('line', { x1: x0, y1: r1(Y(0)), x2: x1, y2: r1(Y(0)), class: 'fg-axis' }, svg)
+    var id = 'fgc' + (++uid), cp = el('clipPath', { id: id }, el('defs', null, svg))
+    el('rect', { x: x0, y: y0, width: x1 - x0, height: y1 - y0 }, cp)
+    var plot = el('g', { 'clip-path': 'url(#' + id + ')' }, svg)
+    s.curves.forEach(function (c, i) {
+      var P = [], N = 220, k, start = c.r0 * 0.45
+      for (k = 0; k <= N; k++) { var r = start + (xhi - start) * k / N, v = V(r, c); if (v <= yhi * 1.6) P.push([X(r), Y(v)]) }
+      el('path', { d: linePath(P), class: 'fg-line fg-s' + (i % 6 + 1) }, plot)
+    })
+    s.curves.forEach(function (c, i) {
+      var below = Y(-c.depth) + 16 < y1 - 2
+      stext(svg, c.label, X(c.r0) + (below ? 0 : 10), below ? Y(-c.depth) + 16 : Y(-c.depth) - 4, { anchor: below ? 'middle' : 'start', size: 12, cls: 'fg-tp', weight: 600 })
+    })
+    return wrap(s, svg, W)
+  }
+
+  // ---- particulate diagrams ----
+  function hash(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) } return h >>> 0 }
+  function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
+  function molGeom(it, atoms, R0) {
+    function rad(k) { return R0 * ((atoms[k] && atoms[k].size) || 1) }
+    var mol = it.mol, pts = [{ k: mol[0], x: 0, y: 0, r: rad(mol[0]) }], n = mol.length - 1, angs = []
+    if (n === 1) angs = [0]
+    else if (n === 2) angs = it.shape === 'linear' ? [0, 180] : [-52, 52]
+    else if (n === 3) angs = it.shape === 'linear' ? [0, 180, 90] : [90, 210, 330]
+    else if (n === 4) angs = [45, 135, 225, 315]
+    for (var i = 0; i < n; i++) { var r = rad(mol[i + 1]), d = (pts[0].r + r) * 0.9, a = angs[i] * Math.PI / 180; pts.push({ k: mol[i + 1], x: d * Math.cos(a), y: d * Math.sin(a), r: r }) }
+    var cx = 0, cy = 0
+    pts.forEach(function (p) { cx += p.x; cy += p.y }); cx /= pts.length; cy /= pts.length
+    var br = 0
+    pts.forEach(function (p) { p.x -= cx; p.y -= cy; br = Math.max(br, Math.hypot(p.x, p.y) + p.r) })
+    return { pts: pts, br: br }
+  }
+  function drawAtom(parent, atoms, k, x, y, r) {
+    var a = atoms[k] || {}, tone = a.tone || (Object.keys(atoms).indexOf(k) % 6 + 1)
+    el('circle', { cx: r1(x), cy: r1(y), r: r1(r), class: 'fg-atom fg-f' + tone }, parent)
+    if (a.label) { var len = Rich.plain(a.label).length, fs = Math.max(7, Math.min(12, r * (len > 2 ? 0.78 : len > 1 ? 0.95 : 1.15))); stext(parent, a.label, x, y + fs * 0.36, { anchor: 'middle', size: r1(fs), cls: 'fg-on fg-on' + tone, weight: 600 }) }
+  }
+  function drawMol(parent, atoms, geom, x, y, rot) {
+    var c = Math.cos(rot), sn = Math.sin(rot), order = geom.pts.slice(1).concat([geom.pts[0]])
+    order.forEach(function (p) { drawAtom(parent, atoms, p.k, x + p.x * c - p.y * sn, y + p.x * sn + p.y * c, p.r) })
+  }
+  R.particles = function (s, o) {
+    var BW = o.compact ? 168 : 196, BH = o.compact ? 140 : 164, gap = 16, n = s.boxes.length, hasTitle = s.boxes.some(function (b) { return b.title })
+    var top = hasTitle ? 22 : 4, W = n * BW + (n - 1) * gap + 4, H = BH + top + 4, svg = svgRoot(W, H), pad = 7
+    s.boxes.forEach(function (b, bi) {
+      var bx = 2 + bi * (BW + gap), by = top, rand = rng(hash(JSON.stringify(b) + bi))
+      if (b.title) stext(svg, b.title, bx + BW / 2, 15, { anchor: 'middle', size: 12, cls: 'fg-tp', weight: 600 })
+      el('rect', { x: bx, y: by, width: BW, height: BH, rx: 6, class: 'fg-box' }, svg)
+      if (b.layout === 'solution') el('path', { d: 'M' + bx + ' ' + (by + BH * 0.13) + 'H' + (bx + BW) + 'V' + (by + BH - 6) + 'Q' + (bx + BW) + ' ' + (by + BH) + ' ' + (bx + BW - 6) + ' ' + (by + BH) + 'H' + (bx + 6) + 'Q' + bx + ' ' + (by + BH) + ' ' + bx + ' ' + (by + BH - 6) + 'Z', class: 'fg-liquid' }, svg)
+      var count = b.items.reduce(function (t, it) { return t + it.n * it.mol.length }, 0)
+      var R0 = count > 55 ? 7 : count > 36 ? 8.5 : count > 20 ? 10 : 11.5
+      var list = []
+      b.items.forEach(function (it) { var gm = molGeom(it, s.atoms, R0); for (var k = 0; k < it.n; k++) list.push(gm) })
+      var grp = el('g', null, svg), placed = []
+      if (b.layout === 'gas' || b.layout === 'solution') {
+        var ry0 = by + pad + (b.layout === 'solution' ? BH * 0.13 : 0), rx0 = bx + pad, rw = BW - 2 * pad, rh = by + BH - pad - ry0
+        list.slice().sort(function (a, c) { return c.br - a.br }).forEach(function (gm) {
+          var gapNow = 5, ok = false, x, y
+          for (var round = 0; round < 6 && !ok; round++, gapNow *= 0.55) for (var t = 0; t < 260 && !ok; t++) {
+            x = rx0 + gm.br + rand() * Math.max(1, rw - 2 * gm.br); y = ry0 + gm.br + rand() * Math.max(1, rh - 2 * gm.br)
+            ok = placed.every(function (p) { return Math.hypot(p.x - x, p.y - y) >= p.br + gm.br + gapNow })
+          }
+          placed.push({ x: x, y: y, br: gm.br })
+          drawMol(grp, s.atoms, gm, x, y, rand() * Math.PI * 2)
+        })
+      } else {
+        var brm = Math.max.apply(null, list.map(function (gm) { return gm.br })), cell = 2 * brm + (b.layout === 'liquid' ? 3.5 : 0.6)
+        var cols = Math.max(1, Math.floor((BW - 2 * pad) / cell)), order = list.slice()
+        if (b.layout === 'solid' && b.items.length > 1) { order = []; var qs = b.items.map(function (it) { var gm = molGeom(it, s.atoms, R0), a = []; for (var k = 0; k < it.n; k++) a.push(gm); return a }), any = true; while (any) { any = false; qs.forEach(function (q) { if (q.length) { order.push(q.pop()); any = true } }) } }
+        else if (b.layout === 'liquid') for (var z = order.length - 1; z > 0; z--) { var j = Math.floor(rand() * (z + 1)), tmp = order[z]; order[z] = order[j]; order[j] = tmp }
+        var rowsN = Math.ceil(order.length / cols)
+        order.forEach(function (gm, idx) {
+          var row = Math.floor(idx / cols), col = idx % cols, inRow = row === rowsN - 1 ? order.length - row * cols : cols
+          var xoff = bx + (BW - inRow * cell) / 2 + cell / 2, x = xoff + col * cell, y = by + BH - pad - brm - row * cell
+          if (b.layout === 'liquid') { x += (rand() - 0.5) * 3; y += (rand() - 0.5) * 3 }
+          drawMol(grp, s.atoms, gm, x, y, b.layout === 'liquid' ? rand() * Math.PI * 2 : 0)
+        })
+      }
+    })
+    return wrap(s, svg, W)
+  }
+  R.lattice = function (s, o) {
+    var R0 = o.compact ? 12 : 15, rows = s.rows.map(function (r) { return r.trim().split(/\s+/) }), used = {}
+    rows.forEach(function (r) { r.forEach(function (k) { if (k !== '.') used[k] = 1 }) })
+    var sizes = Object.keys(used).map(function (k) { return (s.atoms[k] && s.atoms[k].size) || 1 })
+    var sp = R0 * (Math.max.apply(null, sizes) + Math.min.apply(null, sizes)), rs = s.offset ? sp * 0.866 : sp, m = R0 * Math.max.apply(null, sizes) + 4
+    var cols = rows[0].length, W = (cols - 1) * sp + 2 * m + (s.offset ? sp / 2 : 0), H = (rows.length - 1) * rs + 2 * m, svg = svgRoot(W, H)
+    function px(r, c) { return [m + c * sp + (s.offset && Math.round(r) % 2 === 1 ? sp / 2 : 0), m + r * rs] }
+    rows.forEach(function (r, ri) { r.forEach(function (k, ci) { if (k === '.') return; var p = px(ri, ci); drawAtom(svg, s.atoms, k, p[0], p[1], R0 * ((s.atoms[k] && s.atoms[k].size) || 1)) }) })
+    ;(s.interstitial || []).forEach(function (q) { var x = m + q.c * sp, y = m + q.r * rs; drawAtom(svg, s.atoms, q.a, x, y, R0 * ((s.atoms[q.a] && s.atoms[q.a].size) || 0.45)) })
+    return wrap(s, svg, W)
+  }
+
+  // ---- Lewis diagrams ----
+  function lonePairAngles(bondAngles, k) {
+    if (!k) return []
+    if (!bondAngles.length) { var out = []; for (var i = 0; i < k; i++) out.push(90 - i * 360 / Math.max(k, 4) * (k <= 4 ? 1 : 4 / k)); return out }
+    var a = bondAngles.slice().sort(function (x, y) { return x - y }), gaps = a.map(function (v, i) { var nx = a[(i + 1) % a.length]; return { start: v, size: ((nx - v) % 360 + 360) % 360 || 360, c: 0 } })
+    for (var j = 0; j < k; j++) { gaps.sort(function (x, y) { return y.size / (y.c + 1) - x.size / (x.c + 1) }); gaps[0].c++ }
+    var res = []
+    gaps.forEach(function (gp) { for (var q = 1; q <= gp.c; q++) res.push(gp.start + gp.size * q / (gp.c + 1)) })
+    return res
+  }
+  R.lewis = function (s, o) {
+    var U = o.compact ? 38 : 46, pad = 30, gap = s.resonance ? 52 : 34, boxes = [], H = 0, W = 0
+    s.structures.forEach(function (st) {
+      var xs = st.atoms.map(function (a) { return a.x }), ys = st.atoms.map(function (a) { return a.y })
+      var b = { st: st, minx: Math.min.apply(null, xs), maxy: Math.max.apply(null, ys), bx: st.bracket ? 16 : 0 }
+      b.w = (Math.max.apply(null, xs) - b.minx) * U + 2 * pad + 2 * b.bx + (st.bracket ? 14 : 0)
+      b.h = (b.maxy - Math.min.apply(null, ys)) * U + 2 * pad
+      boxes.push(b); H = Math.max(H, b.h)
+    })
+    var labelH = s.structures.some(function (st) { return st.label }) ? 22 : 0
+    boxes.forEach(function (b, i) { b.ox = W; W += b.w + (i < boxes.length - 1 ? gap : 0) })
+    var svg = svgRoot(W, H + labelH)
+    boxes.forEach(function (b, bi) {
+      var st = b.st, oy = (H - b.h) / 2
+      var P = st.atoms.map(function (a) { return [b.ox + b.bx + pad + (a.x - b.minx) * U, oy + pad + (b.maxy - a.y) * U] })
+      var bondAng = st.atoms.map(function () { return [] })
+      function half(a) { return a.el.length > 1 ? 13 : a.el === 'H' ? 8.5 : 10 }
+      st.bonds.forEach(function (bd) {
+        var A = P[bd[0]], B = P[bd[1]], dx = B[0] - A[0], dy = B[1] - A[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, nx = -uy, ny = ux
+        var ta = half(st.atoms[bd[0]]), tb = half(st.atoms[bd[1]]), offs = bd[2] === 1 ? [0] : bd[2] === 2 ? [-2.7, 2.7] : [-4.8, 0, 4.8]
+        offs.forEach(function (f) { el('line', { x1: r1(A[0] + ux * ta + nx * f), y1: r1(A[1] + uy * ta + ny * f), x2: r1(B[0] - ux * tb + nx * f), y2: r1(B[1] - uy * tb + ny * f), class: 'fg-bond' }, svg) })
+        bondAng[bd[0]].push(Math.atan2(-dy, dx) * 180 / Math.PI); bondAng[bd[1]].push(Math.atan2(dy, -dx) * 180 / Math.PI)
+      })
+      st.atoms.forEach(function (a, i) {
+        var x = P[i][0], y = P[i][1]
+        stext(svg, a.el, x, y + 5.6, { anchor: 'middle', size: 16, cls: 'fg-tp', weight: 600 })
+        var k = (a.lp || 0) + (a.dots || 0), angs = lonePairAngles(bondAng[i], k), d = half(a) + 4.5
+        angs.forEach(function (ang, j) {
+          var t = ang * Math.PI / 180, cx = x + Math.cos(t) * d, cy = y - Math.sin(t) * d, tx = Math.sin(t), ty = Math.cos(t)
+          if (j < (a.lp || 0)) { el('circle', { cx: r1(cx + tx * 3.1), cy: r1(cy + ty * 3.1), r: 1.7, class: 'fg-ink' }, svg); el('circle', { cx: r1(cx - tx * 3.1), cy: r1(cy - ty * 3.1), r: 1.7, class: 'fg-ink' }, svg) }
+          else el('circle', { cx: r1(cx), cy: r1(cy), r: 1.7, class: 'fg-ink' }, svg)
+        })
+        if (a.charge) {
+          var norm = function (v) { return ((v % 360) + 360) % 360 }, bdA = bondAng[i].map(norm), lpA = angs.map(norm)
+          var occ = bdA.concat(lpA).sort(function (p, q) { return p - q }), cands = [], best = 45, bs = -1e9
+          var away = function (c, arr) { return arr.length ? Math.min.apply(null, arr.map(function (v) { return Math.abs(((v - c) % 360 + 540) % 360 - 180) })) : 180 }
+          if (!occ.length) cands = [45]
+          else occ.forEach(function (a0, q) { var a1 = occ[(q + 1) % occ.length], gs = ((a1 - a0) % 360 + 360) % 360 || 360; cands.push(norm(a0 + gs / 2)) })
+          cands.forEach(function (c) {
+            var sc = Math.min(away(c, bdA), 90) * 2 + Math.min(away(c, lpA), 60) + (Math.sin(c * Math.PI / 180) > 0.05 ? 6 : 0) + (Math.cos(c * Math.PI / 180) > 0.05 ? 3 : 0)
+            if (sc > bs + 1e-6) { bs = sc; best = c }
+          })
+          var rr = half(a) + (away(best, lpA) < 62 ? 13.5 : 7.5), tc = best * Math.PI / 180
+          stext(svg, a.charge, x + Math.cos(tc) * rr, y - Math.sin(tc) * rr + 4, { anchor: 'middle', size: 11.5, cls: 'fg-tp', weight: 600 })
+        }
+      })
+      if (st.bracket) {
+        var L0 = b.ox + 4, Rt = b.ox + b.w - 18, T = oy + 5, B0 = oy + b.h - 5
+        el('path', { d: 'M' + (L0 + 7) + ' ' + T + 'H' + L0 + 'V' + B0 + 'H' + (L0 + 7) + 'M' + (Rt - 7) + ' ' + T + 'H' + Rt + 'V' + B0 + 'H' + (Rt - 7), class: 'fg-inkline' }, svg)
+        stext(svg, st.bracket, Rt + 4, T + 8, { size: 12.5, cls: 'fg-tp', weight: 600 })
+      }
+      if (st.label) stext(svg, st.label, b.ox + b.w / 2, H + 15, { anchor: 'middle', size: 12, cls: 'fg-t' })
+      if (s.resonance && bi < boxes.length - 1) {
+        var ax = b.ox + b.w + 10, bx2 = ax + gap - 20, ay = H / 2
+        el('path', { d: 'M' + ax + ' ' + ay + 'H' + bx2 + 'M' + (ax + 6) + ' ' + (ay - 4.5) + 'L' + ax + ' ' + ay + 'L' + (ax + 6) + ' ' + (ay + 4.5) + 'M' + (bx2 - 6) + ' ' + (ay - 4.5) + 'L' + bx2 + ' ' + ay + 'L' + (bx2 - 6) + ' ' + (ay + 4.5), class: 'fg-inkline' }, svg)
+      }
+    })
+    return wrap(s, svg, W)
+  }
+
+  R.chromatogram = function (s, o) {
+    var sc = Math.min(o.compact ? 20 : 26, (o.compact ? 170 : 230) / s.frontCm), laneW = 56, n = s.lanes.length, ruler = s.ruler !== false
+    var px0 = ruler ? 44 : 10, pw = n * laneW + 16, top = 10, frontY = top + 18, originY = frontY + s.frontCm * sc, bottom = originY + 24
+    var W = px0 + pw + 92, H = bottom + 26, svg = svgRoot(W, H)
+    el('rect', { x: px0, y: top, width: pw, height: bottom - top, rx: 3, class: 'fg-plate' }, svg)
+    el('line', { x1: px0, y1: r1(frontY), x2: px0 + pw, y2: r1(frontY), class: 'fg-inkline fg-dash' }, svg)
+    el('line', { x1: px0, y1: r1(originY), x2: px0 + pw, y2: r1(originY), class: 'fg-axis' }, svg)
+    stext(svg, 'solvent front', px0 + pw + 8, frontY + 4, { size: 11.5, cls: 'fg-t' })
+    stext(svg, 'origin', px0 + pw + 8, originY + 4, { size: 11.5, cls: 'fg-t' })
+    if (ruler) {
+      var rx = px0 - 10, every = s.frontCm > 12 ? 2 : 1
+      el('line', { x1: rx, y1: r1(originY), x2: rx, y2: r1(frontY - 2), class: 'fg-axis' }, svg)
+      for (var c = 0; c <= s.frontCm + 1e-9; c += 0.5) {
+        var y = originY - c * sc, major = Math.abs(c - Math.round(c)) < 1e-9
+        el('line', { x1: rx - (major ? 7 : 4), y1: r1(y), x2: rx, y2: r1(y), class: 'fg-axis' }, svg)
+        if (major && Math.round(c) % every === 0) stext(svg, String(Math.round(c)), rx - 10, y + 4, { anchor: 'end', size: 10.5, cls: 'fg-t fg-num' })
+      }
+      stext(svg, 'cm', rx - 10, frontY - 8, { anchor: 'end', size: 10.5, cls: 'fg-t' })
+    }
+    s.lanes.forEach(function (l, i) {
+      var cx = px0 + 8 + laneW * (i + 0.5)
+      el('line', { x1: r1(cx - 5), y1: r1(originY), x2: r1(cx + 5), y2: r1(originY), class: 'fg-inkline' }, svg)
+      l.spotsCm.forEach(function (d) { el('ellipse', { cx: r1(cx), cy: r1(originY - d * sc), rx: 9, ry: 6.2, class: 'fg-spot' }, svg) })
+      stext(svg, l.label, cx, bottom + 16, { anchor: 'middle', size: l.label.length > 8 ? 10 : 11.5, cls: 'fg-tp' })
+    })
+    return wrap(s, svg, W)
+  }
+
+  R.orbitals = function (s, o) {
+    var B = 28, gp = 14, lw = s.rows.some(function (r) { return r.label }) ? Math.max.apply(null, s.rows.map(function (r) { return tw(r.label || '', 12) })) + 14 : 4, rowH = 62
+    var widths = s.rows.map(function (r) { return r.subshells.reduce(function (t, sub) { return t + sub.boxes.length * B + gp }, 0) })
+    var W = lw + Math.max.apply(null, widths) + 4, H = s.rows.length * rowH, svg = svgRoot(W, H)
+    function arrow(x, y, up) {
+      var a = y + 5, b = y + B - 5, tip = up ? a : b, back = up ? a + 5.5 : b - 5.5
+      el('path', { d: 'M' + r1(x) + ' ' + (up ? b : a) + 'V' + tip + 'M' + r1(x - 3.3) + ' ' + back + 'L' + r1(x) + ' ' + tip + 'L' + r1(x + 3.3) + ' ' + back, class: 'fg-inkline' }, svg)
+    }
+    s.rows.forEach(function (r, ri) {
+      var y = ri * rowH + 8, x = lw
+      if (r.label) stext(svg, r.label, lw - 10, y + B / 2 + 4, { anchor: 'end', size: 12, cls: 'fg-tp' })
+      r.subshells.forEach(function (sub) {
+        sub.boxes.forEach(function (bx, bi) {
+          var x0 = x + bi * B, cx = x0 + B / 2
+          el('rect', { x: r1(x0), y: y, width: B, height: B, class: 'fg-obox' }, svg)
+          if (bx === 'u') arrow(cx, y, true); else if (bx === 'd') arrow(cx, y, false)
+          else if (bx) { arrow(cx - 5.5, y, bx.charAt(0) === 'u'); arrow(cx + 5.5, y, bx.charAt(1) === 'u') }
+        })
+        stext(svg, sub.name, x + sub.boxes.length * B / 2, y + B + 16, { anchor: 'middle', size: 12, cls: 'fg-t' })
+        x += sub.boxes.length * B + gp
+      })
+    })
+    return wrap(s, svg, W)
+  }
+
+  function render(spec, opts) {
+    try {
+      if (!spec || !R[spec.type]) throw new Error('unknown figure type')
+      return R[spec.type](spec, opts || {})
+    } catch (e) {
+      var f = document.createElement('figure')
+      f.className = 'fig fig-fallback'
+      f.textContent = (spec && spec.alt) || 'Figure unavailable'
+      return f
+    }
+  }
+  function renderAll(list, opts) {
+    var d = document.createElement('div')
+    d.className = 'figs'
+    ;(list || []).forEach(function (s) { d.appendChild(render(s, opts)) })
+    return d
+  }
+  g.Fig = { render: render, renderAll: renderAll }
+})(typeof window !== 'undefined' ? window : globalThis)

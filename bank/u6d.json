@@ -1,0 +1,520 @@
+{
+  "kind": "mcq",
+  "packet": "u6d",
+  "unit": 6,
+  "sets": {
+    "s1": {
+      "intro": "<p>A 50.0 g sample of a pure substance Z, initially a liquid at 80°C, is cooled at constant pressure. The graph below shows the temperature of the sample as a function of the total amount of energy that has been removed from it.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Cooling curve of temperature (°C) versus energy removed (kJ): the temperature falls in a straight line from 80°C at 0 kJ to 20°C at 6 kJ, stays at 20°C from 6 kJ to 14 kJ, then falls in a straight line to −20°C at 16 kJ",
+          "xLabel": "Energy removed (kJ)",
+          "yLabel": "Temperature (°C)",
+          "x": {
+            "min": 0,
+            "max": 16,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14,
+              16
+            ]
+          },
+          "y": {
+            "min": -20,
+            "max": 80,
+            "ticks": [
+              -20,
+              0,
+              20,
+              40,
+              60,
+              80
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  80
+                ],
+                [
+                  6,
+                  20
+                ],
+                [
+                  14,
+                  20
+                ],
+                [
+                  16,
+                  -20
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "grid": true
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "u6d-01",
+      "topic": "6.2",
+      "also": [
+        "6.9",
+        "5.6"
+      ],
+      "skill": "model",
+      "difficulty": 2,
+      "stem": "<p>The energy diagram for the one-step reaction A + B → C + D is shown below.</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Energy profile with a numbered energy axis: reactants A + B at 120 kJ/mol, a single peak at 180 kJ/mol, products C + D at 40 kJ/mol",
+          "yLabel": "Potential energy (kJ/mol)",
+          "showValues": true,
+          "path": [
+            {
+              "e": 120,
+              "label": "A + B"
+            },
+            {
+              "ts": 180
+            },
+            {
+              "e": 40,
+              "label": "C + D"
+            }
+          ]
+        }
+      ],
+      "ask": "<p>Based on the diagram, what is the enthalpy change, ΔH, for the reverse reaction, C + D → A + B?</p>",
+      "choices": [
+        "−80 kJ/mol<sub>rxn</sub>",
+        "+60 kJ/mol<sub>rxn</sub>",
+        "+80 kJ/mol<sub>rxn</sub>",
+        "+140 kJ/mol<sub>rxn</sub>"
+      ],
+      "ordered": true,
+      "answer": 2,
+      "solution": "<p>ΔH is the energy of the final state minus the energy of the initial state. For the reverse reaction the initial state is C + D (40 kJ/mol) and the final state is A + B (120 kJ/mol).</p><p>ΔH<sub>reverse</sub> = 120 kJ/mol − 40 kJ/mol = +80 kJ/mol<sub>rxn</sub></p><p>The sign is positive because the reverse reaction climbs from a lower level to a higher one, so it absorbs energy. This is the forward value, 40 − 120 = −80 kJ/mol<sub>rxn</sub>, with the sign changed. The peak at 180 kJ/mol sets the activation energies (60 kJ/mol forward, 140 kJ/mol reverse) and plays no part in ΔH.</p>",
+      "rationales": [
+        "This is ΔH for the forward reaction, 40 − 120 = −80 kJ/mol. The reverse reaction starts at C + D and ends at the higher level of A + B, so it absorbs energy and its ΔH has the opposite sign.",
+        "This is the activation energy of the forward reaction, 180 − 120 = 60 kJ/mol, the height of the peak above A + B. A barrier height is not an enthalpy change, and it does not even involve the level of C + D.",
+        "Correct. The reverse reaction goes from C + D at 40 kJ/mol to A + B at 120 kJ/mol, so ΔH = 120 − 40 = +80 kJ/mol<sub>rxn</sub>, the forward value with its sign changed.",
+        "This is the activation energy of the reverse reaction, 180 − 40 = 140 kJ/mol, the climb from C + D to the peak. ΔH is measured between the starting level and the final level, not to the top of the barrier."
+      ],
+      "takeaway": "Reversing a reaction keeps the size of ΔH and changes its sign; the peak of the diagram gives activation energies, never ΔH."
+    },
+    {
+      "id": "u6d-02",
+      "topic": "6.3",
+      "also": [
+        "3.5"
+      ],
+      "skill": "model",
+      "difficulty": 3,
+      "stem": "<p>Equal numbers of moles of He(g) at 400 K and Ar(g) at 200 K are held in two rigid containers that are separated by a thin metal wall and insulated from the surroundings. The graph below shows the distribution of the kinetic energies of the atoms of each gas at the moment the containers are placed in contact. The dashed line marks a reference kinetic energy, E<sub>0</sub>.</p>",
+      "figures": [
+        {
+          "type": "mb",
+          "alt": "Initial distributions of kinetic energy, with a dashed reference line at a high kinetic energy E0 near the right side of the graph: the Ar curve (200 K) is tall and narrow with its peak at low kinetic energy, about one quarter of the way to E0; the He curve (400 K) is lower and broader with its peak at twice that kinetic energy, about halfway to E0",
+          "xLabel": "Kinetic energy",
+          "yLabel": "Number of atoms",
+          "curves": [
+            {
+              "label": "Ar",
+              "peak": 1
+            },
+            {
+              "label": "He",
+              "peak": 2
+            }
+          ],
+          "ea": {
+            "at": 4.2,
+            "label": "E<sub>0</sub>"
+          }
+        }
+      ],
+      "ask": "<p>Which of the following graphs best represents the distributions of kinetic energies after the two gases have reached thermal equilibrium? The dashed line marks the same kinetic energy, E<sub>0</sub>, in every graph; the vertical scales of the graphs are not necessarily the same.</p>",
+      "choices": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "choiceFigures": [
+        {
+          "type": "mb",
+          "alt": "A single curve labeled He and Ar: both gases have the same distribution, with its peak between the two original peaks, a little more than one third of the way to the dashed line E0",
+          "xLabel": "Kinetic energy",
+          "yLabel": "Number of atoms",
+          "curves": [
+            {
+              "label": "He and Ar",
+              "peak": 1.5
+            }
+          ],
+          "ea": {
+            "at": 4.2,
+            "label": "E<sub>0</sub>"
+          }
+        },
+        {
+          "type": "mb",
+          "alt": "Two separate curves that are closer together than the original curves: the Ar curve has moved to slightly higher kinetic energy and the He curve to slightly lower kinetic energy, but the He peak is still at a higher kinetic energy than the Ar peak",
+          "xLabel": "Kinetic energy",
+          "yLabel": "Number of atoms",
+          "curves": [
+            {
+              "label": "Ar",
+              "peak": 1.2
+            },
+            {
+              "label": "He",
+              "peak": 1.8
+            }
+          ],
+          "ea": {
+            "at": 4.2,
+            "label": "E<sub>0</sub>"
+          }
+        },
+        {
+          "type": "mb",
+          "alt": "Two separate curves that have exchanged places: the He curve is now tall and narrow with its peak at low kinetic energy, where the Ar peak was originally, and the Ar curve is lower and broader with its peak at twice that kinetic energy, where the He peak was originally",
+          "xLabel": "Kinetic energy",
+          "yLabel": "Number of atoms",
+          "curves": [
+            {
+              "label": "He",
+              "peak": 1
+            },
+            {
+              "label": "Ar",
+              "peak": 2
+            }
+          ],
+          "ea": {
+            "at": 4.2,
+            "label": "E<sub>0</sub>"
+          }
+        },
+        {
+          "type": "mb",
+          "alt": "Two separate curves identical to the original graph: the Ar curve is tall and narrow with its peak at low kinetic energy, and the He curve is lower and broader with its peak at twice that kinetic energy",
+          "xLabel": "Kinetic energy",
+          "yLabel": "Number of atoms",
+          "curves": [
+            {
+              "label": "Ar",
+              "peak": 1
+            },
+            {
+              "label": "He",
+              "peak": 2
+            }
+          ],
+          "ea": {
+            "at": 4.2,
+            "label": "E<sub>0</sub>"
+          }
+        }
+      ],
+      "answer": 0,
+      "solution": "<p>Collisions of the atoms with the metal wall transfer energy from the hotter He to the cooler Ar until the two gases are at the same temperature.</p><p>The distribution of kinetic energies in a gas depends only on its temperature, not on the mass of its particles. At thermal equilibrium the He atoms and the Ar atoms therefore have the same distribution, and a single curve describes both.</p><p>The energy lost by the He equals the energy gained by the Ar. The samples contain equal numbers of atoms, and both gases are monatomic and so have the same molar heat capacity; the final temperature (300 K) and the final curve therefore lie midway between the original ones.</p><p>He atoms still move faster than Ar atoms, but only because they have less mass.</p>",
+      "rationales": [
+        "Correct. At thermal equilibrium both gases are at the same temperature (300 K), so their atoms share one distribution of kinetic energies, which lies between the two original curves.",
+        "The graph with the curves closer together but He still at higher kinetic energy confuses speed with kinetic energy. Lighter He atoms stay faster, but equal temperatures mean equal average kinetic energies, so the two curves must coincide.",
+        "The graph with the curves exchanged makes Ar hotter than He. Net energy transfer goes only from the hotter gas to the cooler gas and stops when the temperatures are equal, so the Ar cannot end up hotter than the He.",
+        "The graph identical to the original one shows no energy transfer. The atoms cannot pass through the wall, but their collisions with it carry energy from He to Ar, so both distributions shift until the temperatures are equal."
+      ],
+      "takeaway": "Particles at the same temperature have the same average kinetic energy and the same kinetic-energy distribution, whatever their mass; only their speeds differ."
+    },
+    {
+      "id": "u6d-03",
+      "topic": "6.4",
+      "skill": "data",
+      "difficulty": 2,
+      "stem": "<p>The table below gives the specific heat capacity and the molar mass of four metals.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of specific heat capacity in J/(g·°C) and molar mass in g/mol for four metals: Al 0.897 and 26.98; Fe 0.449 and 55.85; Cu 0.385 and 63.55; Au 0.129 and 196.97",
+          "headers": [
+            "Metal",
+            "Specific heat capacity (J/(g·°C))",
+            "Molar mass (g/mol)"
+          ],
+          "rows": [
+            [
+              "Al",
+              "0.897",
+              "26.98"
+            ],
+            [
+              "Fe",
+              "0.449",
+              "55.85"
+            ],
+            [
+              "Cu",
+              "0.385",
+              "63.55"
+            ],
+            [
+              "Au",
+              "0.129",
+              "196.97"
+            ]
+          ]
+        }
+      ],
+      "ask": "<p>Which of the following claims is supported by the data in the table?</p>",
+      "choices": [
+        "Warming 1.00 mol of Al by 10.0°C requires about seven times as much energy as warming 1.00 mol of Au by 10.0°C.",
+        "Warming 1.00 mol of Al by 10.0°C requires about fifty times as much energy as warming 1.00 mol of Au by 10.0°C.",
+        "Warming 1.00 g of Au by 10.0°C requires more energy than warming 1.00 g of any of the other three metals by 10.0°C.",
+        "Warming 1.00 mol of any of the four metals by 10.0°C requires nearly the same amount of energy, about 250 J."
+      ],
+      "answer": 3,
+      "solution": "<p>A specific heat capacity is per gram; a claim about moles needs the molar heat capacity. Convert by multiplying by the molar mass, so that grams cancel: J/(g·°C) × g/mol = J/(mol·°C).</p><p>Al: 0.897 × 26.98 = 24.2 J/(mol·°C)<br>Fe: 0.449 × 55.85 = 25.1 J/(mol·°C)<br>Cu: 0.385 × 63.55 = 24.5 J/(mol·°C)<br>Au: 0.129 × 196.97 = 25.4 J/(mol·°C)</p><p>For 1.00 mol warmed by 10.0°C, q = (1.00 mol)(molar heat capacity)(10.0°C), which is 242 J, 251 J, 245 J and 254 J: all about 250 J.</p><p>Per gram the metals differ greatly: 1.00 g of Al needs 8.97 J, and 1.00 g of Au needs only 1.29 J.</p>",
+      "rationales": [
+        "The factor of seven, 0.897 ÷ 0.129, compares the two metals per gram. A mole of Au has far more mass than a mole of Al (196.97 g versus 26.98 g); per mole Au needs 254 J and Al needs 242 J.",
+        "This divides each specific heat capacity by the molar mass instead of multiplying: (0.897 ÷ 26.98) ÷ (0.129 ÷ 196.97) ≈ 51. Dividing does not cancel grams, so the result is not a molar heat capacity.",
+        "This assumes that heavier atoms need more energy per gram. Au has the smallest specific heat capacity in the table, so 1.00 g of Au needs only (1.00 g)(0.129 J/(g·°C))(10.0°C) = 1.29 J, the least of the four.",
+        "Correct. Specific heat capacity × molar mass gives 24.2 to 25.4 J/(mol·°C) for the four metals, so 1.00 mol of each needs 242 J to 254 J for a 10.0°C rise."
+      ],
+      "takeaway": "Molar heat capacity = specific heat capacity × molar mass; check that grams cancel before comparing substances mole for mole."
+    },
+    {
+      "id": "u6d-04",
+      "topic": "6.4",
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>An electric heater transfers 850. cal of energy to 150. g of water that is initially at 20.0°C in an insulated container. The specific heat capacity of water is 4.18 J/(g·°C), and 1 cal = 4.184 J. Assuming that all of the energy is absorbed by the water, what is the final temperature of the water?</p>",
+      "choices": [
+        "25.7°C",
+        "21.4°C",
+        "20.3°C",
+        "5.67°C"
+      ],
+      "ordered": true,
+      "answer": 0,
+      "solution": "<p>The specific heat capacity is given in joules, so first convert the energy to joules.</p><p>q = 850. cal × (4.184 J / 1 cal) = 3556 J</p><p>Solve q = mcΔT for the temperature change.</p><p>ΔT = q/(mc) = 3556 J / [(150. g)(4.18 J/(g·°C))] = 5.67°C</p><p>The water absorbs energy, so its temperature rises from the starting value.</p><p>T<sub>final</sub> = 20.0°C + 5.67°C = 25.7°C</p>",
+      "rationales": [
+        "Correct. 850. cal is 3556 J, which warms the water by 3556 J / [(150. g)(4.18 J/(g·°C))] = 5.67°C, from 20.0°C to 25.7°C.",
+        "Uses 850 as if it were in joules: 850 / [(150. g)(4.18 J/(g·°C))] = 1.36°C, which gives 21.4°C. The specific heat capacity is in joules, so the calories must first be multiplied by 4.184 J/cal.",
+        "Divides by 4.184 instead of multiplying: 850 ÷ 4.184 = 203 J, which gives ΔT = 0.32°C and 20.3°C. A calorie is larger than a joule, so 850. cal is more than 850 J, not less.",
+        "5.67°C is the temperature change, 3556 J / [(150. g)(4.18 J/(g·°C))], not the final temperature. The water starts at 20.0°C, so the change must be added to it: 20.0°C + 5.67°C."
+      ],
+      "takeaway": "Put q in the same energy unit as the specific heat capacity before using q = mcΔT, then add ΔT to the starting temperature."
+    },
+    {
+      "id": "u6d-05",
+      "topic": "6.5",
+      "skill": "concept",
+      "difficulty": 1,
+      "stem": "<p>At −78.5°C and 1 atm, solid carbon dioxide (dry ice) sublimes as represented below.</p><p>CO<sub>2</sub>(s) → CO<sub>2</sub>(g)<br>ΔH = +25.2 kJ/mol</p><p>At the same temperature and pressure, 1.00 mol of CO<sub>2</sub>(g) deposits as CO<sub>2</sub>(s) on a cold metal surface. Which of the following describes the energy transferred during the deposition?</p>",
+      "choices": [
+        "25.2 kJ of energy is absorbed by the CO<sub>2</sub> from its surroundings.",
+        "25.2 kJ of energy is released by the CO<sub>2</sub> to its surroundings.",
+        "No energy is transferred, because the temperature of the CO<sub>2</sub> does not change.",
+        "Less than 25.2 kJ of energy is released, because some of the energy stays in the solid CO<sub>2</sub>."
+      ],
+      "answer": 1,
+      "solution": "<p>Deposition, CO<sub>2</sub>(g) → CO<sub>2</sub>(s), is the reverse of sublimation. Reversing a process changes the sign of ΔH but not its size, so for deposition ΔH = −25.2 kJ/mol.</p><p>q = (1.00 mol)(−25.2 kJ/mol) = −25.2 kJ</p><p>The negative sign means that the CO<sub>2</sub> releases 25.2 kJ to its surroundings (the metal surface) as attractions form between its molecules. The temperature of the CO<sub>2</sub> stays at −78.5°C while this happens, because the energy released comes from a decrease in the potential energy of the molecules, not in their average kinetic energy.</p>",
+      "rationales": [
+        "Absorbing 25.2 kJ describes sublimation, in which energy is needed to separate the molecules of the solid. Deposition is the reverse: attractions form between the molecules, so the same amount of energy is released.",
+        "Correct. Deposition is the reverse of sublimation, so ΔH = −25.2 kJ/mol: forming the attractions between the molecules of 1.00 mol of CO<sub>2</sub> releases 25.2 kJ.",
+        "A constant temperature does not mean that no energy is transferred. During a phase change the energy transferred changes the potential energy of the molecules, while their average kinetic energy stays the same.",
+        "The gas and the solid are the same two states in either direction, so the energy difference between them is the same. If deposition returned less than sublimation absorbed, a cycle of the two would destroy energy."
+      ],
+      "takeaway": "A phase change and its reverse have ΔH values of equal size and opposite sign: sublimation, melting and vaporization absorb energy; deposition, freezing and condensation release it."
+    },
+    {
+      "id": "u6d-06",
+      "topic": "6.5",
+      "also": [
+        "6.3"
+      ],
+      "skill": "justify",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>Which of the following best explains the horizontal segment of the graph at 20°C?</p>",
+      "choices": [
+        "Z is freezing; no energy leaves the sample during this segment, because the temperature of the sample does not change.",
+        "Z is freezing; the energy removed lowers the average kinetic energy of the particles, while their potential energy stays the same.",
+        "Z is freezing; the sample absorbs energy during this segment, because energy is needed to form the attractions in the solid.",
+        "Z is freezing; the energy removed lowers the potential energy of the particles, while their average kinetic energy stays the same."
+      ],
+      "answer": 3,
+      "solution": "<p>Along the horizontal segment the energy removed goes from 6.0 kJ to 14.0 kJ, so 8.0 kJ leaves the sample while its temperature stays at 20°C. The liquid is freezing.</p><p>Temperature is a measure of the average kinetic energy of the particles. Because the temperature is constant, the average kinetic energy is constant.</p><p>The energy that leaves must therefore come from the potential energy of the particles, which decreases as they settle into the fixed positions of the solid, where the attractions between them are stronger. Forming attractions releases energy. Only after all of the sample has frozen does removing energy lower the temperature again.</p>",
+      "rationales": [
+        "The graph shows the energy removed rising from 6.0 kJ to 14.0 kJ along this segment, so 8.0 kJ does leave the sample. A constant temperature means constant average kinetic energy, not zero energy transfer.",
+        "A decrease in average kinetic energy would appear as a falling temperature, because temperature measures average kinetic energy. The temperature stays at 20°C, so the energy removed must come from potential energy instead.",
+        "Forming attractions between particles releases energy; it is separating particles that requires energy. The horizontal axis also shows energy being removed from the sample during this segment, not absorbed by it.",
+        "Correct. The constant temperature shows constant average kinetic energy, so the 8.0 kJ removed is potential energy given up as the particles take up the more strongly attracted arrangement of the solid."
+      ],
+      "takeaway": "On the flat part of a heating or cooling curve, the energy transferred changes potential energy, not average kinetic energy, so the temperature stays constant."
+    },
+    {
+      "id": "u6d-07",
+      "topic": "6.4",
+      "also": [
+        "6.5"
+      ],
+      "skill": "data",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>Based on the graph, what is the specific heat capacity of liquid Z?</p>",
+      "choices": [
+        "100 J/(g·°C)",
+        "2.0 J/(g·°C)",
+        "1.0 J/(g·°C)",
+        "0.0020 J/(g·°C)"
+      ],
+      "ordered": true,
+      "answer": 1,
+      "solution": "<p>Z is a liquid along the first sloping segment, where it cools from 80°C to 20°C while 6.0 kJ is removed, so ΔT = 20°C − 80°C = −60°C.</p><p>The answer is wanted in J/(g·°C), so convert the energy read from the graph: 6.0 kJ × (1000 J / 1 kJ) = 6000 J. The energy leaves the sample, so q = −6000 J.</p><p>c = q/(mΔT) = −6000 J / [(50.0 g)(−60°C)] = 2.0 J/(g·°C)</p><p>The two negative signs cancel: a specific heat capacity is always positive.</p>",
+      "rationales": [
+        "Leaves out the mass of the sample: 6000 J ÷ 60°C = 100 J/°C. That is the heat capacity of the whole 50.0 g sample; a specific heat capacity is per gram, so the 50.0 g must also be divided out.",
+        "Correct. The liquid loses 6.0 kJ = 6000 J while cooling by 60°C, and 6000 J / [(50.0 g)(60°C)] = 2.0 J/(g·°C).",
+        "Uses the last segment, where 2.0 kJ is removed as the temperature falls from 20°C to −20°C: 2000 J / [(50.0 g)(40°C)] = 1.0 J/(g·°C). Below 20°C the sample is a solid, so this is the value for solid Z.",
+        "Uses the graph reading without converting it: 6.0 / [(50.0 g)(60°C)] = 0.0020, a value in kJ/(g·°C). In J/(g·°C) the energy must be entered as 6000 J, which makes the result 1000 times larger."
+      ],
+      "takeaway": "Check the energy unit on a graph axis: convert kJ to J (× 1000) before calculating a specific heat capacity in J/(g·°C)."
+    },
+    {
+      "id": "u6d-08",
+      "topic": "6.6",
+      "also": [
+        "6.4",
+        "4.5"
+      ],
+      "skill": "lab",
+      "difficulty": 2,
+      "stem": "<p>A student plans to determine ΔH, in kJ/mol<sub>rxn</sub>, for the reaction represented below by adding a small sample of zinc powder to an excess of CuSO<sub>4</sub>(aq) in a polystyrene cup fitted with a lid. All of the zinc reacts.</p><p>Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s)</p><p>The student will assume that the solution has a density of 1.00 g/mL and a specific heat capacity of 4.18 J/(g·°C) and that all of the energy released is absorbed by the solution. The student will record the initial temperature of the solution and the maximum temperature of the mixture. Which of the following must the student also measure in order to calculate ΔH?</p>",
+      "choices": [
+        "The mass of zinc powder added and the volume of CuSO<sub>4</sub>(aq) used",
+        "The mass of zinc powder added and the concentration of the CuSO<sub>4</sub>(aq)",
+        "The volume of CuSO<sub>4</sub>(aq) used and the concentration of the CuSO<sub>4</sub>(aq)",
+        "The volume of CuSO<sub>4</sub>(aq) used and the time needed to reach the maximum temperature"
+      ],
+      "answer": 0,
+      "solution": "<p>ΔH = q<sub>rxn</sub> ÷ (moles of reaction), so the student needs the heat released and the amount that reacted.</p><p>Heat: q<sub>solution</sub> = mcΔT. The mass is the volume of solution × 1.00 g/mL, c is given, and ΔT is the maximum temperature minus the initial temperature. Then q<sub>rxn</sub> = −q<sub>solution</sub>.</p><p>Amount: CuSO<sub>4</sub> is in excess, so zinc is the limiting reactant, and the moles of reaction equal the mass of zinc ÷ 65.38 g/mol.</p><p>For example, 0.654 g of Zn (0.0100 mol) that warms 50.0 mL (50.0 g) of solution by 10.4°C gives q<sub>solution</sub> = (50.0 g)(4.18 J/(g·°C))(10.4°C) = 2170 J, so ΔH = −2.17 kJ ÷ 0.0100 mol = −217 kJ/mol<sub>rxn</sub>.</p><p>The concentration of the excess CuSO<sub>4</sub>(aq) is not needed.</p>",
+      "rationales": [
+        "Correct. The mass of zinc gives the moles of the limiting reactant, and the volume gives the mass of solution (with the density) for q = mcΔT.",
+        "The mass of zinc gives the moles of reaction, but without the volume of solution the mass in q = mcΔT is unknown. The concentration of the excess CuSO<sub>4</sub>(aq) does not supply that mass.",
+        "Volume × concentration gives the moles of Cu<sup>2+</sup> present, but Cu<sup>2+</sup> is in excess, so only part of it reacts. The moles of reaction come from the limiting zinc, whose mass is missing.",
+        "The time needed to reach the maximum temperature describes how fast the reaction is, not how much energy it releases. The volume gives q, but the moles of zinc that reacted are still unknown."
+      ],
+      "takeaway": "A molar enthalpy from calorimetry needs q (mass of solution, c and ΔT) and the moles of the limiting reactant, not the amount of the reactant in excess."
+    },
+    {
+      "id": "u6d-09",
+      "topic": "6.7",
+      "skill": "calc",
+      "difficulty": 3,
+      "stem": "<p>Methane reacts with chlorine as represented below. Average bond enthalpies are given in the table.</p><p>CH<sub>4</sub>(g) + Cl<sub>2</sub>(g) → CH<sub>3</sub>Cl(g) + HCl(g)<br>ΔH = −115 kJ/mol<sub>rxn</sub></p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of average bond enthalpies in kJ/mol: C–H 413, Cl–Cl 242, H–Cl 431",
+          "headers": [
+            "Bond",
+            "Average bond enthalpy (kJ/mol)"
+          ],
+          "rows": [
+            [
+              "C–H",
+              "413"
+            ],
+            [
+              "Cl–Cl",
+              "242"
+            ],
+            [
+              "H–Cl",
+              "431"
+            ]
+          ]
+        }
+      ],
+      "ask": "<p>Based on the information given, which of the following is the best estimate of the bond enthalpy of the C–Cl bond in CH<sub>3</sub>Cl?</p>",
+      "choices": [
+        "109 kJ/mol",
+        "224 kJ/mol",
+        "339 kJ/mol",
+        "1578 kJ/mol"
+      ],
+      "ordered": true,
+      "answer": 2,
+      "solution": "<p>ΔH = Σ(bond enthalpies of bonds broken) − Σ(bond enthalpies of bonds formed).</p><p>Bonds broken: one C–H bond of CH<sub>4</sub> and the Cl–Cl bond. Bonds formed: one C–Cl bond and one H–Cl bond. The other three C–H bonds are present before and after the reaction, so they do not change.</p><p>Let x be the C–Cl bond enthalpy.</p><p>−115 = (413 + 242) − (x + 431)</p><p>−115 = 224 − x</p><p>x = 224 + 115 = 339 kJ/mol</p>",
+      "rationales": [
+        "Gives ΔH the wrong sign, or subtracts bonds broken from bonds formed: (413 + 242) − (x + 431) = +115 gives x = 109. The reaction is exothermic, so the bonds formed must total 115 kJ more than the bonds broken.",
+        "Leaves ΔH out and sets bonds broken equal to bonds formed: 413 + 242 = x + 431 gives x = 224. That would be true only if ΔH were zero; the 115 kJ released has to appear in the equation.",
+        "Correct. With one C–H and one Cl–Cl bond broken and one C–Cl and one H–Cl bond formed, −115 = (413 + 242) − (x + 431), so x = 339 kJ/mol.",
+        "Counts all four C–H bonds of CH<sub>4</sub> as broken but none of the three C–H bonds of CH<sub>3</sub>Cl as formed: 4(413) + 242 − (x + 431) = −115 gives x = 1578. Three C–H bonds are unchanged, so they cancel."
+      ],
+      "takeaway": "Write ΔH = Σ(bonds broken) − Σ(bonds formed) with the unknown bond as x, count bonds consistently on both sides, and keep the sign of ΔH."
+    },
+    {
+      "id": "u6d-10",
+      "topic": "6.8",
+      "skill": "calc",
+      "difficulty": 3,
+      "stem": "<p>The combustion of propane is represented below.</p><p>C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(l)<br>ΔH° = −2219.9 kJ/mol<sub>rxn</sub></p><p>The standard enthalpies of formation of CO<sub>2</sub>(g) and H<sub>2</sub>O(l) are −393.5 kJ/mol and −285.8 kJ/mol, respectively. What is the standard enthalpy of formation of C<sub>3</sub>H<sub>8</sub>(g)?</p>",
+      "choices": [
+        "−4543.6 kJ/mol",
+        "−103.8 kJ/mol",
+        "+103.8 kJ/mol",
+        "+1540.6 kJ/mol"
+      ],
+      "ordered": true,
+      "answer": 1,
+      "solution": "<p>ΔH°<sub>rxn</sub> = ΣΔH°<sub>f</sub>(products) − ΣΔH°<sub>f</sub>(reactants), with each value multiplied by its coefficient. O<sub>2</sub>(g) is an element in its standard state, so its ΔH°<sub>f</sub> is zero.</p><p>Products: 3(−393.5 kJ) + 4(−285.8 kJ) = −1180.5 kJ − 1143.2 kJ = −2323.7 kJ</p><p>Let x be ΔH°<sub>f</sub> of C<sub>3</sub>H<sub>8</sub>(g).</p><p>−2219.9 = −2323.7 − [x + 5(0)]</p><p>x = −2323.7 + 2219.9 = −103.8 kJ/mol</p>",
+      "rationales": [
+        "Subtracts in the wrong order, reactants minus products: x − (−2323.7) = −2219.9 gives x = −4543.6. The relationship is products minus reactants, so the term for propane carries the minus sign.",
+        "Correct. The products total −2323.7 kJ and O<sub>2</sub>(g) contributes zero, so −2219.9 = −2323.7 − x and x = −103.8 kJ/mol.",
+        "The size is right but the sign is wrong: this is ΔH°<sub>rxn</sub> minus the sum for the products, −2219.9 − (−2323.7). Solving −2219.9 = −2323.7 − x correctly gives x = −2323.7 + 2219.9.",
+        "Omits the coefficients 3 and 4: (−393.5) + (−285.8) − x = −2219.9 gives x = +1540.6. Each ΔH°<sub>f</sub> is per mole, so it must be multiplied by the number of moles in the balanced equation."
+      ],
+      "takeaway": "Write out ΔH°<sub>rxn</sub> = Σn·ΔH°<sub>f</sub>(products) − Σn·ΔH°<sub>f</sub>(reactants) with every coefficient and zero for elements, then solve for the unknown."
+    },
+    {
+      "id": "u6d-11",
+      "topic": "6.9",
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>The enthalpy change for the formation of CO(g) from carbon and oxygen is difficult to measure directly, because some CO<sub>2</sub>(g) always forms as well. The enthalpy changes of two reactions that can be measured are given below.</p><p>C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)<br>ΔH = −393.5 kJ/mol<sub>rxn</sub></p><p>2 CO(g) + O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g)<br>ΔH = −566.0 kJ/mol<sub>rxn</sub></p><p>Based on these data, what is ΔH for the reaction 2 C(s) + O<sub>2</sub>(g) → 2 CO(g)?</p>",
+      "choices": [
+        "−1353.0 kJ/mol<sub>rxn</sub>",
+        "−959.5 kJ/mol<sub>rxn</sub>",
+        "−221.0 kJ/mol<sub>rxn</sub>",
+        "+172.5 kJ/mol<sub>rxn</sub>"
+      ],
+      "ordered": true,
+      "answer": 2,
+      "solution": "<p>Arrange the given equations so that they add up to the target.</p><p>The target has 2 C(s) as a reactant, so double the first equation: 2 C(s) + 2 O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g), ΔH = 2(−393.5 kJ) = −787.0 kJ.</p><p>The target has 2 CO(g) as a product, so reverse the second equation: 2 CO<sub>2</sub>(g) → 2 CO(g) + O<sub>2</sub>(g), ΔH = +566.0 kJ.</p><p>Adding them cancels 2 CO<sub>2</sub>(g) and one O<sub>2</sub>(g), which leaves 2 C(s) + O<sub>2</sub>(g) → 2 CO(g).</p><p>ΔH = −787.0 kJ + 566.0 kJ = −221.0 kJ/mol<sub>rxn</sub></p>",
+      "rationales": [
+        "Doubles the first equation but adds the second as written: −787.0 + (−566.0) = −1353.0. As written, the second equation has CO(g) as a reactant; it must be reversed, which makes its ΔH +566.0 kJ.",
+        "Adds the two equations as given: −393.5 + (−566.0) = −959.5. That sum is the reaction C(s) + 2 CO(g) + 2 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g), not the target; one equation must be doubled and the other reversed.",
+        "Correct. Twice the first equation (−787.0 kJ) plus the reverse of the second (+566.0 kJ) adds to the target equation, so ΔH = −221.0 kJ/mol<sub>rxn</sub>.",
+        "Reverses the second equation but does not double the first: −393.5 + 566.0 = +172.5. That sum is the reaction C(s) + CO<sub>2</sub>(g) → 2 CO(g), because one CO<sub>2</sub>(g) is left uncancelled."
+      ],
+      "takeaway": "In Hess's law, reverse or multiply each equation until the species cancel to the target, and do the same thing to each ΔH."
+    }
+  ]
+}

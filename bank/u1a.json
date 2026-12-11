@@ -1,0 +1,266 @@
+{
+  "kind": "mcq",
+  "packet": "u1a",
+  "unit": 1,
+  "sets": {
+    "s1": {
+      "intro": "<p>The mass spectrum of a sample of a naturally occurring element is shown below.</p>",
+      "figures": [
+        {
+          "type": "massspec",
+          "alt": "Mass spectrum with two peaks: a peak at 10 amu with a relative abundance of 19.9 percent and a peak at 11 amu with a relative abundance of 80.1 percent",
+          "peaks": [{ "mz": 10, "pct": 19.9 }, { "mz": 11, "pct": 80.1 }],
+          "showPct": true,
+          "yLabel": "Relative abundance (%)"
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "u1a-01",
+      "topic": "1.5",
+      "skill": "model",
+      "difficulty": 1,
+      "stem": "<p>Each of the following orbital diagrams shows eight electrons in the 1s, 2s and 2p subshells. Which diagram represents the ground state of an oxygen atom?</p>",
+      "choices": ["", "", "", ""],
+      "choiceFigures": [
+        {
+          "type": "orbitals",
+          "alt": "Orbital diagram: 1s holds a pair, 2s holds a pair, and the three 2p orbitals hold a pair, a pair, and no electrons",
+          "rows": [{ "subshells": [{ "name": "1s", "boxes": ["ud"] }, { "name": "2s", "boxes": ["ud"] }, { "name": "2p", "boxes": ["ud", "ud", ""] }] }]
+        },
+        {
+          "type": "orbitals",
+          "alt": "Orbital diagram: 1s holds a pair, 2s holds a pair, and the three 2p orbitals hold a pair, one up electron, and one up electron",
+          "rows": [{ "subshells": [{ "name": "1s", "boxes": ["ud"] }, { "name": "2s", "boxes": ["ud"] }, { "name": "2p", "boxes": ["ud", "u", "u"] }] }]
+        },
+        {
+          "type": "orbitals",
+          "alt": "Orbital diagram: 1s holds a pair, 2s holds a pair, and the three 2p orbitals hold two up electrons in the same orbital, one up electron, and one up electron",
+          "rows": [{ "subshells": [{ "name": "1s", "boxes": ["ud"] }, { "name": "2s", "boxes": ["ud"] }, { "name": "2p", "boxes": ["uu", "u", "u"] }] }]
+        },
+        {
+          "type": "orbitals",
+          "alt": "Orbital diagram: 1s holds a pair, 2s holds one up electron, and the three 2p orbitals hold a pair, a pair, and one up electron",
+          "rows": [{ "subshells": [{ "name": "1s", "boxes": ["ud"] }, { "name": "2s", "boxes": ["u"] }, { "name": "2p", "boxes": ["ud", "ud", "u"] }] }]
+        }
+      ],
+      "answer": 1,
+      "solution": "<p>Three rules fix the ground state. Electrons fill the subshells of lowest energy first (1s, then 2s, then 2p), so oxygen is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>4</sup>. An orbital holds at most two electrons, and they must have opposite spins. Within a subshell, electrons occupy separate orbitals with parallel spins before any of them pair, because that keeps the electrons farther apart and lowers their repulsion.</p><p>Applying these rules, the 1s and 2s orbitals each hold a pair, and the four 2p electrons are spread over all three 2p orbitals: one pair and two unpaired electrons with the same spin.</p>",
+      "rationales": [
+        "This diagram pairs the 2p electrons in two orbitals and leaves the third 2p orbital empty, which violates Hund's rule. The extra repulsion within the second pair makes this arrangement higher in energy than the ground state.",
+        "Correct. The 1s and 2s orbitals are full, and the four 2p electrons occupy all three 2p orbitals as one pair and two unpaired electrons with parallel spins.",
+        "This diagram puts two electrons with the same spin in one 2p orbital, which violates the Pauli exclusion principle. Two electrons can share an orbital only if their spins are opposite, so this arrangement cannot exist.",
+        "This diagram leaves the 2s orbital half-filled while five electrons are in 2p, the configuration 1s<sup>2</sup>2s<sup>1</sup>2p<sup>5</sup>. That is an excited state, because the lower-energy 2s subshell must be filled before 2p in the ground state."
+      ],
+      "takeaway": "For a ground state, fill subshells in order of energy, pair only opposite spins, and spread electrons singly across a subshell before pairing."
+    },
+    {
+      "id": "u1a-02",
+      "topic": "1.2",
+      "skill": "calc",
+      "difficulty": 1,
+      "set": "s1",
+      "stem": "<p>The element can be identified by comparing its average atomic mass with the values in the periodic table. Based on the mass spectrum, what is the average atomic mass of the element?</p>",
+      "choices": ["10.20 amu", "10.50 amu", "10.80 amu", "11.00 amu"],
+      "ordered": true,
+      "answer": 2,
+      "solution": "<p>The average atomic mass is the abundance-weighted average of the isotopic masses, with each percentage written as a fraction.</p><p>average atomic mass = (0.199)(10 amu) + (0.801)(11 amu) = 1.99 amu + 8.81 amu = 10.80 amu</p><p>The result must lie between 10 amu and 11 amu and much closer to 11 amu, because the 11 amu isotope is about four times as abundant. In the periodic table, the element with an average atomic mass of about 10.8 amu is boron (10.81 amu).</p>",
+      "rationales": [
+        "This value comes from swapping the abundances: (0.801)(10) + (0.199)(11) = 10.20 amu. Each mass must be multiplied by its own abundance, so the average lies closer to the more abundant isotope at 11 amu.",
+        "This is the unweighted mean of the two masses, (10 + 11) ÷ 2 = 10.50 amu. It would be right only if the two isotopes were equally abundant, but 80.1% of the atoms have a mass of 11 amu.",
+        "Correct. (0.199)(10 amu) + (0.801)(11 amu) = 10.80 amu, which matches the atomic mass of boron, 10.81 amu.",
+        "This is the mass of the most abundant isotope, read from the tallest peak, not an average. The 19.9% of atoms with a mass of 10 amu pull the average below 11 amu."
+      ],
+      "takeaway": "Average atomic mass is the sum of each isotopic mass times its fractional abundance, so it lies nearest the most abundant isotope."
+    },
+    {
+      "id": "u1a-03",
+      "topic": "1.1",
+      "also": ["1.2"],
+      "skill": "calc",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>A sample of the element contains 0.250 mol of atoms with the isotopic abundances shown in the mass spectrum. How many atoms in the sample have a mass of 11 amu?</p>",
+      "choices": [
+        "3.00 × 10<sup>22</sup> atoms",
+        "1.21 × 10<sup>23</sup> atoms",
+        "1.51 × 10<sup>23</sup> atoms",
+        "4.82 × 10<sup>23</sup> atoms"
+      ],
+      "ordered": true,
+      "answer": 1,
+      "solution": "<p>First convert moles of atoms to a number of atoms with Avogadro's number.</p><p>total atoms = (0.250 mol)(6.022 × 10<sup>23</sup> atoms/mol) = 1.51 × 10<sup>23</sup> atoms</p><p>The spectrum shows that 80.1% of the atoms of the element have a mass of 11 amu, so multiply the total by the fraction 0.801.</p><p>atoms with a mass of 11 amu = (0.801)(1.51 × 10<sup>23</sup> atoms) = 1.21 × 10<sup>23</sup> atoms</p>",
+      "rationales": [
+        "This is the number of atoms with a mass of 10 amu: (0.250 mol)(6.022 × 10<sup>23</sup> atoms/mol)(0.199) = 3.00 × 10<sup>22</sup>. The question asks about the 11 amu isotope, whose abundance is 80.1%.",
+        "Correct. (0.250 mol)(6.022 × 10<sup>23</sup> atoms/mol)(0.801) = 1.21 × 10<sup>23</sup> atoms with a mass of 11 amu.",
+        "This is the total number of atoms in the sample, (0.250 mol)(6.022 × 10<sup>23</sup> atoms/mol), with no abundance applied. Only 80.1% of those atoms have a mass of 11 amu.",
+        "This is (0.801)(6.022 × 10<sup>23</sup>), the number of 11 amu atoms in 1 mol of the element. The sample contains only 0.250 mol of atoms, so the count is one-fourth of this value."
+      ],
+      "takeaway": "Moles times Avogadro's number gives the total particles; multiply by an isotope's fractional abundance to count only that isotope."
+    },
+    {
+      "id": "u1a-04",
+      "topic": "1.7",
+      "also": ["1.5"],
+      "skill": "justify",
+      "difficulty": 2,
+      "stem": "<p>The first ionization energy of sodium is 496 kJ/mol, and the first ionization energy of potassium is 419 kJ/mol. Which of the following best explains, in terms of Coulomb's law, why less energy is required to remove the valence electron from a potassium atom than from a sodium atom?</p>",
+      "choices": [
+        "The K nucleus contains 8 more protons than the Na nucleus, so the valence electron of K is attracted by a greater nuclear charge.",
+        "Ionization energy decreases from the top to the bottom of a group, and K is located below Na in group 1 of the periodic table.",
+        "A K atom has a greater mass than a Na atom, so the K nucleus exerts a weaker electrostatic pull on its valence electron.",
+        "The valence electron of K is in the n = 4 shell, so it is farther from the nucleus and shielded by more core electrons than that of Na."
+      ],
+      "answer": 3,
+      "solution": "<p>By Coulomb's law, the attraction between the nucleus and an electron increases with the charge acting on the electron and decreases as the distance between them increases.</p><p>Na is [Ne]3s<sup>1</sup> and K is [Ar]4s<sup>1</sup>. K has 8 more protons than Na, but it also has 8 more core electrons (18 instead of 10) that shield the valence electron, so the effective nuclear charge on the valence electron is about the same, roughly +1, in both atoms.</p><p>The difference is distance: the 4s electron of K is in a higher shell, farther from the nucleus, than the 3s electron of Na. A weaker attraction means that less energy is needed to remove the electron, so K has the lower first ionization energy.</p>",
+      "rationales": [
+        "The fact is true, but a greater nuclear charge alone would predict a larger ionization energy for K. The 8 additional protons are offset by 8 additional shielding core electrons, so this cannot explain the lower value.",
+        "This names the periodic trend but gives no cause. A trend is the pattern that needs explaining; the explanation must refer to distance, shielding and the Coulombic attraction on the valence electron.",
+        "Coulombic attraction depends on charge and distance, not on mass. The neutrons that add mass to the nucleus are uncharged, so a greater atomic mass does not weaken the pull of the nucleus on an electron.",
+        "Correct. The 4s electron of K is farther from the nucleus and more shielded than the 3s electron of Na, so it is attracted less strongly and is removed with less energy."
+      ],
+      "takeaway": "Explain ionization energy down a group with the shell model: greater distance and more shielding weaken the attraction despite the larger nuclear charge."
+    },
+    {
+      "id": "u1a-05",
+      "topic": "1.3",
+      "skill": "lab",
+      "difficulty": 2,
+      "stem": "<p>A student wants to determine the empirical formula of a compound that contains only carbon, hydrogen and oxygen. A sample of the compound is burned completely in a stream of excess O<sub>2</sub>(g). The gases leaving the combustion chamber pass first through a tube packed with a solid that absorbs only H<sub>2</sub>O and then through a tube packed with a solid that absorbs only CO<sub>2</sub>. Which of the following sets of measurements is sufficient to determine the empirical formula of the compound?</p>",
+      "choices": [
+        "The mass of the sample before combustion and the mass gained by each absorber tube",
+        "The mass gained by each absorber tube, with no measurement of the sample itself",
+        "The mass of the sample before combustion and the mass of O<sub>2</sub> consumed in the reaction",
+        "The mass of the sample before combustion and the mass gained by the CO<sub>2</sub> absorber tube"
+      ],
+      "answer": 0,
+      "solution": "<p>All of the carbon in the sample ends up in CO<sub>2</sub> and all of the hydrogen ends up in H<sub>2</sub>O. The mass gained by the CO<sub>2</sub> absorber therefore gives the moles of C, and the mass gained by the H<sub>2</sub>O absorber gives the moles of H (two H atoms per H<sub>2</sub>O molecule).</p><p>The oxygen in the products comes from both the compound and the O<sub>2</sub> supplied, so the products do not show how much oxygen was in the compound. That mass is found by difference: mass of O = mass of sample − mass of C − mass of H.</p><p>Converting the three masses to moles and finding the lowest whole-number ratio gives the empirical formula, so the sample mass and both absorber masses are needed.</p>",
+      "rationales": [
+        "Correct. The absorber masses give the moles of C and H, and subtracting the masses of C and H from the sample mass gives the mass of O in the compound.",
+        "The two absorber masses give only the moles of C and H. Without the sample mass, the oxygen in the compound cannot be found by difference, because the oxygen in CO<sub>2</sub> and H<sub>2</sub>O also comes from the O<sub>2</sub> supplied.",
+        "These two masses add up to the total mass of the products, but they do not show how that mass is divided between CO<sub>2</sub> and H<sub>2</sub>O. The moles of C and of H cannot be found, so many formulas fit the data.",
+        "The CO<sub>2</sub> mass gives the moles of C, but the rest of the sample mass is split between H and O in an unknown way. The mass of H<sub>2</sub>O is needed to find the hydrogen before oxygen can be found by difference."
+      ],
+      "takeaway": "In combustion analysis, C comes from the CO<sub>2</sub> mass, H from the H<sub>2</sub>O mass, and O in the compound only by difference from the sample mass."
+    },
+    {
+      "id": "u1a-06",
+      "topic": "1.6",
+      "also": ["1.5"],
+      "skill": "justify",
+      "difficulty": 2,
+      "stem": "<p>The photoelectron spectrum of potassium is shown below.</p>",
+      "figures": [
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum of potassium with six peaks: 347 MJ/mol (relative height 2), 37.1 MJ/mol (height 2), 29.1 MJ/mol (height 6), 3.93 MJ/mol (height 2), 2.38 MJ/mol (height 6) and 0.42 MJ/mol (height 1)",
+          "peaks": [{ "be": 347, "n": 2 }, { "be": 37.1, "n": 2 }, { "be": 29.1, "n": 6 }, { "be": 3.93, "n": 2 }, { "be": 2.38, "n": 6 }, { "be": 0.42, "n": 1 }],
+          "showBE": true
+        }
+      ],
+      "ask": "<p>Which of the following best explains why the peak at 0.42 MJ/mol is at a much lower binding energy than the peak at 2.38 MJ/mol?</p>",
+      "choices": [
+        "The peak at 0.42 MJ/mol represents a single electron, and a subshell that holds fewer electrons has a lower binding energy than a subshell that holds more.",
+        "The electron at 0.42 MJ/mol is unpaired, and an unpaired electron is attracted to the nucleus less strongly than the paired electrons at 2.38 MJ/mol.",
+        "The electron at 0.42 MJ/mol is in the n = 4 shell, farther from the nucleus and shielded by 18 inner electrons, unlike the n = 3 electrons at 2.38 MJ/mol.",
+        "The electron at 0.42 MJ/mol leaves a neutral atom, whereas the electrons at 2.38 MJ/mol leave an ion that has already lost its outermost electron."
+      ],
+      "answer": 2,
+      "solution": "<p>Assign the peaks from left to right: 347 (1s<sup>2</sup>), 37.1 (2s<sup>2</sup>), 29.1 (2p<sup>6</sup>), 3.93 (3s<sup>2</sup>), 2.38 (3p<sup>6</sup>) and 0.42 MJ/mol (4s<sup>1</sup>). The heights 2, 2, 6, 2, 6 and 1 account for all 19 electrons.</p><p>Binding energy measures how strongly an electron is attracted to the nucleus. By Coulomb's law, that attraction decreases as the distance increases and as the charge acting on the electron decreases.</p><p>The 4s electron is in a higher shell than the 3p electrons, so it is farther from the nucleus, and all 18 inner electrons shield it from the 19 protons, leaving an effective nuclear charge of only about +1. It is held much more weakly, so far less energy is needed to remove it.</p>",
+      "rationales": [
+        "Peak height shows how many electrons a subshell holds, not how strongly they are held. In this spectrum the 3s peak (2 electrons, 3.93 MJ/mol) has a higher binding energy than the 3p peak (6 electrons, 2.38 MJ/mol).",
+        "Pairing has only a small effect on binding energy, and repulsion within a pair makes paired electrons slightly easier to remove, not harder. The large gap comes from the change of shell and the added shielding.",
+        "Correct. The 4s electron is farther from the nucleus and more completely shielded than the 3p electrons, so the Coulombic attraction on it is much weaker.",
+        "Each peak in a photoelectron spectrum is the energy needed to remove one electron from a neutral atom. The peaks are not successive ionization energies, so the 3p electrons are not removed from an ion."
+      ],
+      "takeaway": "PES peak position reflects Coulombic attraction (shell distance and shielding); peak height only counts the electrons in that subshell."
+    },
+    {
+      "id": "u1a-07",
+      "topic": "1.8",
+      "skill": "concept",
+      "difficulty": 1,
+      "stem": "<p>Magnesium reacts with nitrogen to form the ionic compound Mg<sub>3</sub>N<sub>2</sub>. Based on the positions of the elements in the periodic table, which of the following is the most likely formula of the ionic compound formed when strontium reacts with phosphorus?</p>",
+      "choices": [
+        "Sr<sub>3</sub>P<sub>2</sub>",
+        "Sr<sub>2</sub>P<sub>3</sub>",
+        "SrP",
+        "Sr<sub>5</sub>P<sub>2</sub>"
+      ],
+      "answer": 0,
+      "solution": "<p>Elements in the same group have the same number of valence electrons, so they form ions with the same charge and compounds with analogous formulas.</p><p>Sr is in group 2 with Mg: each atom loses its 2 valence electrons to form a 2+ ion. P is in group 15 with N: each atom has 5 valence electrons and gains 3 more to fill its valence shell, forming a 3− ion.</p><p>The charges must cancel: 3 Sr<sup>2+</sup> ions supply a charge of 6+ and 2 P<sup>3−</sup> ions supply a charge of 6−. The formula is Sr<sub>3</sub>P<sub>2</sub>, the same pattern as Mg<sub>3</sub>N<sub>2</sub>.</p>",
+      "rationales": [
+        "Correct. Sr forms a 2+ ion like Mg and P forms a 3− ion like N, so three Sr<sup>2+</sup> ions balance two P<sup>3−</sup> ions.",
+        "This reverses the subscripts, which would require Sr<sup>3+</sup> and P<sup>2−</sup> ions. Sr has 2 valence electrons to lose and P needs 3 to fill its valence shell, so the ions are Sr<sup>2+</sup> and P<sup>3−</sup>.",
+        "This pairs one Sr with one P and ignores the sizes of the charges. One Sr<sup>2+</sup> ion and one P<sup>3−</sup> ion would leave a net charge of 1−, so the formula would not be neutral.",
+        "This uses the 5 valence electrons of phosphorus as the size of its charge. A P atom does not gain 5 electrons; it gains the 3 needed to fill its valence shell, so its ion is P<sup>3−</sup>."
+      ],
+      "takeaway": "Elements in the same group form ions of the same charge, so their compounds follow the same formula pattern."
+    },
+    {
+      "id": "u1a-08",
+      "topic": "1.1",
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>A compound has the molecular formula X<sub>2</sub>H<sub>4</sub>, where X represents an unknown element. A sample of the compound that contains 1.50 × 10<sup>22</sup> molecules has a mass of 0.798 g. What is the identity of element X?</p>",
+      "choices": ["Oxygen", "Sulfur", "Nitrogen", "Silicon"],
+      "answer": 2,
+      "solution": "<p>Convert the number of molecules to moles with Avogadro's number.</p><p>n = (1.50 × 10<sup>22</sup> molecules) ÷ (6.022 × 10<sup>23</sup> molecules/mol) = 0.0249 mol X<sub>2</sub>H<sub>4</sub></p><p>molar mass of X<sub>2</sub>H<sub>4</sub> = 0.798 g ÷ 0.0249 mol = 32.0 g/mol</p><p>Each mole of X<sub>2</sub>H<sub>4</sub> contains 4 mol of H atoms, which account for 4(1.008 g) = 4.0 g. The remaining 32.0 g − 4.0 g = 28.0 g is the mass of 2 mol of X atoms, so the molar mass of X is 28.0 g/mol ÷ 2 = 14.0 g/mol. The element with this molar mass is nitrogen (14.01 g/mol).</p>",
+      "rationales": [
+        "Oxygen (16.00 g/mol) results from halving the molar mass of the compound, 32.0 ÷ 2 = 16.0 g/mol, without first subtracting the 4.0 g/mol contributed by the four H atoms in each molecule.",
+        "Sulfur (32.06 g/mol) results from treating 32.0 g/mol as the molar mass of X. That value is the molar mass of the whole X<sub>2</sub>H<sub>4</sub> molecule, which contains two X atoms and four H atoms.",
+        "Correct. The sample is 0.0249 mol of X<sub>2</sub>H<sub>4</sub> with a molar mass of 32.0 g/mol, and (32.0 − 4.0) ÷ 2 = 14.0 g/mol is the molar mass of nitrogen.",
+        "Silicon (28.09 g/mol) results from subtracting the hydrogen, 32.0 − 4.0 = 28.0 g/mol, but not dividing by 2. Each molecule contains two X atoms, so 28.0 g is the mass of 2 mol of X."
+      ],
+      "takeaway": "Mass divided by moles of molecules gives the molar mass of the whole molecule; subtract the other atoms, then divide by the subscript to get one element's molar mass."
+    },
+    {
+      "id": "u1a-09",
+      "topic": "1.4",
+      "also": ["1.3"],
+      "skill": "justify",
+      "difficulty": 3,
+      "stem": "<p>Pure sodium chloride, NaCl, is 60.66% chlorine by mass. Elemental analysis of a sample taken from a bottle labeled NaCl shows that the sample is 62.1% chlorine by mass. The sample is known to contain a small amount of one other compound. Which of the following identifies a compound that could be the impurity and gives a correct reason?</p>",
+      "choices": [
+        "NaNO<sub>3</sub>, because sodium is a smaller fraction of the mass of NaNO<sub>3</sub> than of NaCl, which leaves a larger fraction for chlorine",
+        "KCl, because potassium has a greater molar mass than sodium, so a gram of KCl contains a greater mass of chlorine than a gram of NaCl",
+        "NaBr, because bromine has a greater molar mass than chlorine, so the halogen is a larger fraction of the mass of NaBr than of NaCl",
+        "LiCl, because lithium has a smaller molar mass than sodium, so chlorine is a larger fraction of the mass of LiCl than of NaCl"
+      ],
+      "answer": 3,
+      "solution": "<p>The mass percent of chlorine in a mixture is a weighted average of the values for its components. To raise the value above 60.66%, the impurity must have a greater mass percent of chlorine than NaCl has.</p><p>LiCl: 35.45 ÷ (6.94 + 35.45) = 83.6% Cl. KCl: 35.45 ÷ (39.10 + 35.45) = 47.6% Cl. NaBr and NaNO<sub>3</sub>: 0% Cl.</p><p>Only LiCl is above 60.66%. A formula unit of LiCl and a formula unit of NaCl each contain one Cl atom, but Li (6.94 g/mol) is lighter than Na (22.99 g/mol), so chlorine makes up more of the mass of LiCl. A small amount of LiCl raises the percent chlorine of the sample; each of the other compounds would lower it.</p>",
+      "rationales": [
+        "The statement about sodium is true (27.0% versus 39.3%), but NaNO<sub>3</sub> contains no chlorine. The rest of its mass is nitrogen and oxygen, so it would lower the percent chlorine of the sample.",
+        "A heavier cation makes chlorine a smaller share of the mass, not a larger one. KCl is 35.45 ÷ 74.55 = 47.6% Cl, less than 60.66%, so KCl would lower the percent chlorine of the sample.",
+        "NaBr is 77.7% halogen by mass, but that halogen is bromine. The analysis measures chlorine, and NaBr contains none, so it would lower the percent chlorine of the sample.",
+        "Correct. LiCl is 83.6% chlorine by mass, which is greater than 60.66%, so mixing it with NaCl raises the percent chlorine of the sample."
+      ],
+      "takeaway": "An impurity pulls a mixture's mass percent toward its own value, so compare each candidate's mass percent of the element with that of the pure substance."
+    },
+    {
+      "id": "u1a-10",
+      "topic": "1.7",
+      "also": ["1.5"],
+      "skill": "justify",
+      "difficulty": 3,
+      "stem": "<p>When a gaseous chlorine atom gains an electron, 349 kJ/mol of energy is released. A gaseous argon atom, which has one more proton than a chlorine atom, does not form a stable anion. Which of the following best explains this difference in terms of Coulombic attraction and the shell model of the atom?</p>",
+      "choices": [
+        "The added electron enters the 3p subshell of Cl, where the effective nuclear charge is large, but it must enter the n = 4 shell of Ar, far from the nucleus and shielded by all 18 electrons.",
+        "A Cl atom needs one more electron to complete its octet and becomes more stable by gaining it, but an Ar atom already has a complete octet and has no need for an additional electron.",
+        "The added electron enters the 3p subshell of both atoms, but in Ar it is repelled by six 3p electrons rather than five, and this additional repulsion outweighs its attraction to the nucleus.",
+        "Electron affinity becomes more favorable from left to right across period 3 until group 17 is reached, and Cl is in group 17, whereas Ar is in group 18 and does not follow the trend."
+      ],
+      "answer": 0,
+      "solution": "<p>Energy is released when an added electron is attracted to the nucleus. By Coulomb's law, that attraction depends on the charge the electron experiences and on its distance from the nucleus.</p><p>Cl is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>5</sup>. Its 3p subshell has one vacancy, so the added electron enters the n = 3 shell. There it is shielded mainly by the 10 core electrons, so it experiences an effective nuclear charge of about +7 at a short distance and is strongly attracted.</p><p>Ar is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>. Its 3s and 3p subshells are full, so an added electron would have to enter the next subshell to fill, 4s. There it is much farther from the nucleus, and all 18 electrons shield it from the 18 protons, so the effective nuclear charge is close to zero and no stable anion forms.</p>",
+      "rationales": [
+        "Correct. In Cl the added electron joins the n = 3 shell and experiences a large effective nuclear charge; in Ar it would occupy the n = 4 shell, shielded by all 18 electrons.",
+        "Atoms do not have needs. A complete octet describes the pattern but not its cause; the energy released comes from the attraction between the added electron and the nucleus, which this statement never mentions.",
+        "The 3p subshell holds at most six electrons, two in each of its three orbitals, and in Ar it is already full. An added electron cannot enter it and would have to go into the n = 4 shell.",
+        "This describes the periodic trend and its exception without giving a cause. A trend is evidence to be explained; the explanation must come from the shell the electron enters, shielding and effective nuclear charge."
+      ],
+      "takeaway": "Electron affinity depends on where the added electron goes: a vacancy in the valence shell means strong attraction; a new shell means almost none."
+    }
+  ]
+}

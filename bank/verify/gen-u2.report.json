@@ -1,0 +1,24 @@
+{
+ "file": "site/gen-u2.js",
+ "generators": [
+  "u2-vsepr",
+  "u2-formal-charge",
+  "u2-sigma-pi",
+  "u2-lattice"
+ ],
+ "samplesSolved": 48,
+ "mismatches": 0,
+ "fixes": [
+  "u2-vsepr: in the shape mode for 2 bonded atoms + 2 lone pairs (H2O, OF2, H2S, SF2), the 'trigonal planar' distractor said it has 'one lone pair fewer than the central atom actually has'. Trigonal planar has 0 lone pairs against 2, and it also has an extra bonded atom. It now uses the general 'domains were miscounted' explanation.",
+  "u2-vsepr: in the shape mode for 5 bonded atoms + 1 lone pair (BrF5, IF5), the 'square planar' distractor gave only the lone-pair difference and ignored the missing bonded atom. It now uses the general miscount explanation.",
+  "u2-vsepr: the 'addlp' reason for CH4 and NH4+ said 'all of the electrons left after bonding belong to the outer atoms', which is wrong when every outer atom is H. It now says that no valence electrons are left after the bonds to hydrogen form.",
+  "u2-lattice: charge-type pairs allowed the oxide's ion separation to be up to 3% larger than the halide's (MgO/LiF, CaO/NaF, SrO/LiCl, BaO/KF, BaO/LiBr), so charge and distance pointed in opposite directions, and the code comment claiming 'never conflict' was false. The rule is now oxide distance <= halide distance (37 charge pairs remain, 136 distinct pair/mode combinations seen in 1500 seeds).",
+  "u2-lattice: after that change, the 'right solid, much closer together' distractor can no longer occur, so the forced right-solid/wrong-reason choice was always the same 'double covalent bond' text. Added a second option: 'its ions have noble-gas electron configurations, but the ions in the other solid do not'. It is false because all 12 ions are noble-gas-like.",
+  "u2-sigma-pi: grammar in the 'count shared pairs, then add pi again' rationale ('1 of them are σ bonds' became '1 of them is a σ bond')."
+ ],
+ "unresolved": [
+  "u2-formal-charge atom mode: answer positions are skewed (about 20/25/9/5% of all seeds, D rarely correct in atom mode). Formal charges are small integers and most real mistakes give larger values; for octet atoms every extra 'low' mistake tried gave the same number as V - nb - 2B. Keys are correct; the framework still passes. A reviewer may accept this as chemically natural or add a low-side mistake.",
+  "Writer's notes 2, 6 and 10 left as they are: nitronium, nitrosonium, azide, BH4-, HNC and B=F in BF3 can all be answered from the diagram alone; glycine/acrylonitrile/butadiene word stems are long for difficulty 1; dispersion/polarizability distractors use Unit 3 terms correctly.",
+  "u2-lattice data (Shannon radii, lattice energies, melting points) checked from memory against standard values (all agree within a few percent; only the ordering is used, and it agrees for every pair used); not checked against a printed source in this session."
+ ]
+}

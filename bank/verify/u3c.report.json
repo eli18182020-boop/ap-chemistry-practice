@@ -1,0 +1,41 @@
+{
+  "packet": "u3c",
+  "checked": 11,
+  "mismatches": [],
+  "fixes": [
+    {
+      "id": "u3c-05",
+      "what": "Added \"ordered\": true so the 2x2 claim/reason grid (too large/too large, too large/too small, too small/too large, too small/too small) stays in its systematic AP order instead of being shuffled on repeat views. Key, choices and explanations unchanged (too small, because the calculated moles are too large; 63.5 instead of 65.4 g/mol, recomputed)."
+    },
+    {
+      "id": "u3c-08",
+      "what": "Difficulty label changed from 3 to 2: a three-step molarity calculation with one ion-count step is a standard multi-step item, not a hardest-tier synthesis. Key 0.48 M recomputed ((0.060 + 0.060) mol / 0.250 L); distractors 0.36 M (one Na+ per Na2SO4), 0.50 M (unweighted average of 0.60 and 0.40 M) and 1.0 M (sum of 0.60 and 0.40 M) each reproduce from the stated single error. No text changed."
+    },
+    {
+      "id": "u3c-10",
+      "what": "Rationale for the 'slower-moving molecules / molecules breaking apart' choice said 'Average molecular speed depends only on temperature', which is false as a general statement (it also depends on molar mass). Reworded to 'The average speed of the CH4 molecules depends only on temperature'. Key unchanged."
+    }
+  ],
+  "concerns": [
+    {
+      "id": "u3c-01",
+      "issue": "Decided, not changed: the \"ordered\": true flag on non-numeric choices only stops shuffling; it is there because each choice begins with a number (1.2 cm / 250 nm) and the validator warns without it. The order carries no clue and the key (250 nm electronic > 3.4 um vibration > 1.2 cm rotation) is the only correct choice; energies in the solution recomputed (7.9e-19, 5.8e-20, 1.7e-23 J)."
+    },
+    {
+      "id": "u3c-03",
+      "issue": "Decided, not changed: 6100 mL/mol matches the real saturated N2 vapor at its normal boiling point (4.61 g/L -> 6.08 L/mol; ideal value 6.32 L/mol), liquid 35 mL/mol (0.807 g/mL) and solid 27 mL/mol (about 1.03 g/cm3 at about 20 K) are realistic. Strictly, 77 K at 1 atm is the boiling point (77.4 K), where liquid and gas coexist, so 'liquid at 77 K' and 'gas at 77 K and 1 atm' are consistent."
+    },
+    {
+      "id": "u3c-04",
+      "issue": "Decided, not changed: key 3.35e-3 mol holds with 273 or 273.15, with P rounded to 0.960 atm or not, and with R = 62.36 L torr/(mol K). Distractors reproduce exactly: 1.03e-4 (22.4 torr used as P), 3.45e-3 (752 torr, no subtraction), 4.14e-2 (T = 24). The data correspond to zinc (0.219 g / 65.38 g/mol = 3.35e-3 mol), so the set is internally consistent."
+    },
+    {
+      "id": "u3c-10",
+      "issue": "Decided, not changed: the plotted CH4 curve agrees with real 300 K data (Z about 0.85 at 100 atm, minimum about 0.81-0.83 near 150-200 atm, 1.0 near 390 atm, about 1.57 at 800 atm). Rendered figure matches the alt text."
+    },
+    {
+      "id": "u3-frq1, u3-frq2, u3-frq3",
+      "issue": "Not checked here: the free-response items named in the unit instructions are in bank/u3-frq-long.json and bank/u3-frq-short.json, not in packet u3c, so they were left for the check of those files."
+    }
+  ]
+}

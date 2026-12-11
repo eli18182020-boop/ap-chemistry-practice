@@ -1,0 +1,131 @@
+// Tests site/store.js against a fake database and a fake localStorage.
+import fs from 'fs'
+import vm from 'vm'
+import path from 'path'
+import { fileURLToPath } from 'url'
+const SRC = fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '../site/store.js'), 'utf8')
+let fails = 0
+const ok = (c, msg) => { if (!c) { fails++; console.log('FAIL  ' + msg) } else console.log('ok    ' + msg) }
+const tick = ms => new Promise(r => setTimeout(r, ms))
+
+function fakeLs(init, broken) {
+  const m = new Map(Object.entries(init || {}))
+  return { m, getItem: k => { if (broken) throw new Error('blocked'); return m.has(k) ? m.get(k) : null }, setItem: (k, v) => { if (broken) throw new Error('blocked'); m.set(k, String(v)) }, removeItem: k => { if (broken) throw new Error('blocked'); m.delete(k) } }
+}
+/** behaviour: {cacheMiss: n (first n reads of a missing doc answer from cache), hang, failWrites, noUser} */
+function fakeDb(data, b = {}) {
+  const log = { sets: [], dels: [], gets: 0 }
+  let misses = b.cacheMiss || 0
+  const db = { collection: p => ({ doc: n => ({
+    get: () => { log.gets++; if (b.hang) return new Promise(() => {}); const key = p + '/' + n; const has = key in data
+      if (!has && misses > 0) { misses--; return Promise.resolve({ exists: false, data: () => undefined, metadata: { fromCache: true } }) }
+      return Promise.resolve({ exists: has, data: () => has ? Object.freeze({ ...data[key] }) : undefined, metadata: { fromCache: false } }) },
+    set: v => { if (b.failWrites) return Promise.reject(new Error('offline')); log.sets.push(n); data[p + '/' + n] = v; return Promise.resolve() },
+    delete: () => { if (b.failWrites) return Promise.reject(new Error('offline')); log.dels.push(n); delete data[p + '/' + n]; return Promise.resolve() } }) }) }
+  const user = { id: () => Promise.resolve(b.noUser ? null : 'u1') }
+  return { log, claude: { use: name => Promise.resolve(name === 'db' ? (b.noDb ? null : db) : name === 'user' ? user : null) } }
+}
+function load(ls, claude) {
+  const win = { localStorage: ls, setTimeout, clearTimeout, Promise, JSON, Date, Object, Error, console }
+  if (claude) win.claude = claude
+  win.window = win
+  vm.runInNewContext(SRC, win)
+  return win.Store
+}
+const merge = (n, stored, local) => ({ merged: true, stored, local })
+
+// 1. no platform: local mode, round trip
+{
+  const ls = fakeLs()
+  let S = load(ls)
+  let r = await S.open(['state', 'session'])
+  ok(r.mode === 'local' && r.docs.state === null, 'no database: local mode, empty start')
+  S.save('state', { a: 1 }); S.save('session', { q: [1, 2] }, 20)
+  ok(ls.m.has('apchem-final.state') && !ls.m.has('apchem-final.session'), 'local save is immediate; delayed save waits')
+  await tick(40)
+  ok(ls.m.has('apchem-final.session'), 'delayed save lands')
+  S = load(ls); r = await S.open(['state', 'session'])
+  ok(r.docs.state.a === 1 && r.docs.session.q.length === 2, 'local reload returns what was saved')
+  S.save('session', null)
+  ok(!ls.m.has('apchem-final.session'), 'saving null removes the document')
+}
+// 2. database, certain reads
+{
+  const ls = fakeLs(), data = {}, f = fakeDb(data)
+  let S = load(ls, f.claude)
+  S.save('state', { early: true }) // before open has answered
+  let r = await S.open(['state', 'session'], { merge })
+  ok(r.mode === 'db' && r.docs.state === null && r.merged.length === 0, 'database: certain empty read gives db mode')
+  ok(f.log.sets.length === 0, 'nothing is written before or during the first read')
+  S.save('state', { a: 2, nest: { x: [1, { y: 2 }] } })
+  await tick(5)
+  ok(f.log.sets.join() === 'state' && typeof data['data/users/u1/state'].json === 'string', 'db save writes one JSON string under the signed-in user')
+  ok(ls.m.size === 0, 'db mode leaves nothing in localStorage')
+  S = load(ls, fakeDb(data).claude); r = await S.open(['state', 'session'], { merge })
+  ok(r.docs.state.nest.x[1].y === 2, 'db reload round-trips nested values')
+  ok((await S.read('att-zzz')) === null, 'reading a missing extra document gives null')
+  S.save('att-1', { big: 1 }); await tick(5)
+  S = load(ls, fakeDb(data).claude); await S.open(['state'])
+  ok((await S.read('att-1')).big === 1, 'extra documents are readable on a later visit')
+}
+// 3. uncertain (cached) empty read: local mode, then merge on the next certain open
+{
+  const ls = fakeLs(), data = { 'data/users/u1/state': { json: JSON.stringify({ from: 'db' }), at: 1 } }
+  let f = fakeDb({}, { cacheMiss: 99 })
+  let S = load(ls, f.claude)
+  let r = await S.open(['state'], { merge })
+  ok(r.mode === 'local' && r.docs.state === null, 'cached "not found" is not trusted: local mode')
+  ok(f.log.gets === 3, 'an uncertain read is retried twice')
+  S.save('state', { from: 'local' }); await tick(5)
+  ok(f.log.sets.length === 0 && ls.m.has('apchem-final.state'), 'local mode never writes to the database')
+  f = fakeDb(data)
+  S = load(ls, f.claude); r = await S.open(['state'], { merge })
+  await tick(5)
+  ok(r.mode === 'db' && r.docs.state.merged && r.docs.state.stored.from === 'db' && r.docs.state.local.from === 'local', 'next visit merges the local copy with the stored one')
+  ok(f.log.sets.join() === 'state' && !ls.m.has('apchem-final.state'), 'merged value is written to the database and the local copy removed')
+}
+// 4. a cached miss that becomes certain on retry
+{
+  const f = fakeDb({}, { cacheMiss: 1 }), S = load(fakeLs(), f.claude)
+  const t0 = Date.now(), r = await S.open(['state'])
+  ok(r.mode === 'db' && Date.now() - t0 >= 850, 'one cached miss then a certain answer: db mode after a retry')
+}
+// 5. failed write keeps a local copy, merged next time
+{
+  const ls = fakeLs(), data = {}
+  let f = fakeDb(data, { failWrites: true }), S = load(ls, f.claude), seen = null
+  S.onChange((m, e) => { seen = e })
+  await S.open(['state'], { merge })
+  S.save('state', { v: 7 }); await tick(5)
+  ok(ls.m.has('apchem-final.state') && seen, 'a failed database write is kept locally and reported')
+  f = fakeDb(data); S = load(ls, f.claude)
+  const r = await S.open(['state'], { merge }); await tick(5)
+  ok(r.docs.state.local.v === 7 && f.log.sets.join() === 'state' && !ls.m.has('apchem-final.state'), 'the kept copy is merged and synced on the next visit')
+}
+// 6. not signed in / no db namespace / storage blocked
+{
+  let r = await load(fakeLs(), fakeDb({}, { noUser: true }).claude).open(['state'])
+  ok(r.mode === 'local', 'not signed in: local mode')
+  r = await load(fakeLs(), fakeDb({}, { noDb: true }).claude).open(['state'])
+  ok(r.mode === 'local', 'no database namespace: local mode')
+  const S = load(fakeLs({}, true))
+  r = await S.open(['state'])
+  S.save('state', { a: 1 })
+  ok(r.mode === 'memory' && (await S.read('state')).a === 1, 'blocked storage: memory mode still serves this visit')
+}
+// 7. writes to one document never overlap, and the last value wins
+{
+  const data = {}, f = fakeDb(data), S = load(fakeLs(), f.claude)
+  await S.open(['state'])
+  for (let i = 0; i < 5; i++) S.save('state', { i })
+  await tick(10)
+  ok(JSON.parse(data['data/users/u1/state'].json).i === 4 && f.log.sets.length <= 2, 'rapid saves collapse to at most two writes; last value wins')
+}
+// 8. a database that never answers falls back after the timeout (slow test)
+if (process.argv.includes('--slow')) {
+  const ls = fakeLs({ 'apchem-final.state': JSON.stringify({ keep: 1 }) }), f = fakeDb({}, { hang: true }), S = load(ls, f.claude)
+  const t0 = Date.now(), r = await S.open(['state'])
+  ok(r.mode === 'local' && r.docs.state.keep === 1 && Date.now() - t0 < 11000, 'hung database: local mode after 10 s with the local copy intact')
+}
+console.log(fails ? `\n${fails} store check(s) FAILED` : '\nAll store checks passed.')
+process.exit(fails ? 1 : 0)

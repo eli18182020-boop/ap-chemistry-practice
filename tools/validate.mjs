@@ -1,0 +1,505 @@
+#!/usr/bin/env node
+// Validates a question-bank file (kind: mcq | frq | notes | plan) against the format in docs/AUTHOR_GUIDE.md.
+// Usage: node tools/validate.mjs <file.json> [--summary]
+// On success for mcq/frq files it also writes a "blind" copy (no answers or explanations) to bank/blind/.
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const TOP = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/topics.json'), 'utf8'))
+const TOPICS = new Map(TOP.topics.map(t => [t.id, t]))
+
+const GEN = process.argv.includes('--gen') // generator samples: free ids, no answer-position balance
+const errs = [], warns = []
+const E = (where, msg) => errs.push(`${where}: ${msg}`)
+const W = (where, msg) => warns.push(`${where}: ${msg}`)
+
+const TAGS = {
+  block: new Set(['p', 'br', 'sub', 'sup', 'i', 'b', 'em', 'strong', 'ul', 'ol', 'li']),
+  inline: new Set(['sub', 'sup', 'i', 'b', 'em', 'strong', 'br']),
+  label: new Set(['sub', 'sup', 'i', 'b']),
+}
+const TAG_RE = /<\/?([a-zA-Z][a-zA-Z0-9]*)([^<>]*)>/g
+const isNum = v => typeof v === 'number' && Number.isFinite(v)
+const isInt = v => Number.isInteger(v)
+const isObj = v => v && typeof v === 'object' && !Array.isArray(v)
+const strip = s => String(s).replace(TAG_RE, '').replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+const wc = s => (strip(s).trim().match(/\S+/g) || []).length
+const norm = s => strip(s).toLowerCase().replace(/\s+/g, ' ').trim()
+
+/** Checks one text field. mode: block | inline | label. Returns the word count. */
+function text(s, where, { mode = 'block', required = true, min = 0, noLetters = false } = {}) {
+  if (s === undefined || s === null) { if (required) E(where, 'is missing'); return 0 }
+  if (typeof s !== 'string') { E(where, 'must be a string'); return 0 }
+  if (!s.trim()) { if (required) E(where, 'is empty'); return 0 }
+  const allowed = TAGS[mode]
+  const stack = []
+  let m
+  TAG_RE.lastIndex = 0
+  while ((m = TAG_RE.exec(s))) {
+    const name = m[1].toLowerCase(), rest = m[2].trim(), closing = m[0].startsWith('</')
+    if (!allowed.has(name)) { E(where, `tag <${name}> is not allowed here (allowed: ${[...allowed].join(' ')})`); continue }
+    if (rest && rest !== '/') E(where, `attributes are not allowed (${m[0]})`)
+    if (name === 'br') continue
+    if (closing) { const top = stack.pop(); if (top !== name) E(where, `closing tag </${name}> does not match <${top ?? 'nothing'}>`) }
+    else stack.push(name)
+  }
+  if (stack.length) E(where, `unclosed tag(s): ${stack.map(t => `<${t}>`).join(' ')}`)
+  const noTags = s.replace(TAG_RE, '')
+  if (/[<>]/.test(noTags)) E(where, 'stray "<" or ">": write &lt; / &gt; for inequalities and use the characters → and ⇌ for arrows')
+  if (/&(?!(?:lt|gt|amp|nbsp);)/.test(noTags)) E(where, 'bare "&" or unsupported entity: only &lt; &gt; &amp; &nbsp; exist; type °, ×, −, Δ, → directly')
+  const bare = strip(s)
+  if (/\$|\\\(|\\frac|\\text|\\times|\\cdot/.test(bare)) E(where, 'LaTeX is not supported: use <sub>, <sup> and Unicode characters')
+  if (/`|\*\*|__/.test(bare)) E(where, 'Markdown is not supported: use <b>, <i>')
+  if (/\^/.test(bare)) E(where, 'caret "^" found: write exponents and charges with <sup>')
+  if (/[A-Za-z\])]_[\d{A-Za-z]/.test(bare)) E(where, 'underscore subscript found: write subscripts with <sub>')
+  if (/\d\s*[xX*]\s*10(?!\d)/.test(bare)) E(where, 'scientific notation must look like 2.5 × 10<sup>−3</sup> (use the × character)')
+  if (/\d[eE][-+−]\d/.test(bare)) E(where, 'scientific notation must look like 2.5 × 10<sup>−3</sup>, not 2.5e-3')
+  for (const sup of s.matchAll(/<sup>(.*?)<\/sup>/g)) if (sup[1].includes('-')) E(where, `use the minus sign − (U+2212), not a hyphen, inside <sup>${sup[1]}</sup>`)
+  if (/(^|[\s(=×+\/,;:])-\d/.test(bare)) W(where, 'a hyphen is used as a negative sign: use the minus sign − (U+2212)')
+  if (/J\/(g|kg|mol)\s*[·*]?\s*(°C|K)\b/.test(bare)) W(where, 'write compound units with parentheses, e.g. J/(g·°C) and J/(mol·K)')
+  if (noLetters && /\b(?:[Cc]hoice|[Oo]ption|[Aa]nswer|[Dd]istractor)s?\s+\(?[A-D]\)?(?![A-Za-z])/.test(bare)) E(where, 'do not refer to choices by letter (choices may be shuffled): describe the choice by its content')
+  const n = wc(s)
+  if (min && n < min) E(where, `is too short (${n} words; at least ${min} needed)`)
+  return n
+}
+
+function keys(obj, allowed, where) {
+  for (const k of Object.keys(obj)) if (!allowed.includes(k)) E(where, `unknown key "${k}" (allowed: ${allowed.join(', ')})`)
+}
+function arr(v, where, min, max) {
+  if (!Array.isArray(v)) { E(where, 'must be an array'); return false }
+  if (v.length < min || v.length > max) { E(where, `must have ${min === max ? min : `${min}–${max}`} entries (has ${v.length})`); return false }
+  return true
+}
+const bool = (v, where) => { if (v !== undefined && typeof v !== 'boolean') E(where, 'must be true or false') }
+
+// ---------- figures ----------
+function atomDefs(atoms, where) {
+  if (!isObj(atoms)) { E(where, 'atoms must be an object of {KEY: {label, size?, tone?}}'); return new Set() }
+  const ks = Object.keys(atoms)
+  if (ks.length < 1 || ks.length > 6) E(where, 'atoms must define 1–6 particle kinds')
+  for (const k of ks) {
+    const a = atoms[k], w = `${where}.atoms.${k}`
+    if (!/^[A-Za-z][A-Za-z0-9]{0,3}$/.test(k)) E(w, 'key must be 1–4 letters/digits starting with a letter')
+    if (!isObj(a)) { E(w, 'must be an object'); continue }
+    keys(a, ['label', 'size', 'tone'], w)
+    text(a.label, `${w}.label`, { mode: 'label', required: false })
+    if (a.label && strip(a.label).length > 5) E(`${w}.label`, 'label must be at most 5 visible characters')
+    if (a.size !== undefined && !(isNum(a.size) && a.size >= 0.4 && a.size <= 1.6)) E(`${w}.size`, 'must be a number 0.4–1.6')
+    if (a.tone !== undefined && !(isInt(a.tone) && a.tone >= 1 && a.tone <= 6)) E(`${w}.tone`, 'must be an integer 1–6')
+  }
+  return new Set(ks)
+}
+function axis(a, where) {
+  if (a === undefined) return
+  if (!isObj(a)) return E(where, 'must be an object {min?, max?, ticks?}')
+  keys(a, ['min', 'max', 'ticks'], where)
+  for (const k of ['min', 'max']) if (a[k] !== undefined && !isNum(a[k])) E(`${where}.${k}`, 'must be a number')
+  if (isNum(a.min) && isNum(a.max) && a.min >= a.max) E(where, 'min must be less than max')
+  if (a.ticks !== undefined && a.ticks !== 'none') {
+    if (!Array.isArray(a.ticks) || a.ticks.length < 2 || a.ticks.length > 14 || !a.ticks.every(isNum)) E(`${where}.ticks`, 'must be "none" or an array of 2–14 numbers')
+    else if (a.ticks.some((t, i) => i && t <= a.ticks[i - 1])) E(`${where}.ticks`, 'must be in ascending order')
+  }
+}
+function profilePath(p, where) {
+  if (!arr(p, where, 3, 9)) return
+  if (p.length % 2 === 0) return E(where, 'must alternate level, peak, level, … and so have an odd number of entries')
+  p.forEach((s, i) => {
+    const w = `${where}[${i}]`
+    if (!isObj(s)) return E(w, 'must be an object')
+    if (i % 2 === 0) { keys(s, ['e', 'label'], w); if (!isNum(s.e)) E(w, 'a level needs a numeric "e"') }
+    else { keys(s, ['ts', 'label'], w); if (!isNum(s.ts)) E(w, 'a peak needs a numeric "ts"'); else if (isNum(p[i - 1]?.e) && isNum(p[i + 1]?.e) && !(s.ts > p[i - 1].e && s.ts > p[i + 1].e)) E(w, 'a peak (ts) must be higher than the levels on both sides') }
+    text(s.label, `${w}.label`, { mode: 'label', required: false })
+  })
+}
+const VALENCE = { H: 1, He: 2, Li: 1, Be: 2, B: 3, C: 4, N: 5, O: 6, F: 7, Ne: 8, Na: 1, Mg: 2, Al: 3, Si: 4, P: 5, S: 6, Cl: 7, Ar: 8, K: 1, Ca: 2, Ga: 3, Ge: 4, As: 5, Se: 6, Br: 7, Kr: 8, I: 7, Xe: 8, Sn: 4, Sb: 5, Te: 6 }
+const FIG = {
+  table: { keys: ['type', 'alt', 'headers', 'rows', 'caption'], check(f, w) {
+    if (arr(f.headers, `${w}.headers`, 1, 8)) f.headers.forEach((h, i) => text(h, `${w}.headers[${i}]`, { mode: 'inline' }))
+    if (arr(f.rows, `${w}.rows`, 1, 14)) f.rows.forEach((r, i) => { if (!Array.isArray(r) || r.length !== (f.headers?.length ?? -1)) E(`${w}.rows[${i}]`, 'each row must have one cell per header'); else r.forEach((c, j) => text(c, `${w}.rows[${i}][${j}]`, { mode: 'inline' })) })
+    text(f.caption, `${w}.caption`, { mode: 'inline', required: false })
+  } },
+  pes: { keys: ['type', 'alt', 'peaks', 'showBE', 'peakLabels', 'range'], check(f, w) {
+    if (f.range !== undefined && (!Array.isArray(f.range) || f.range.length !== 2 || !f.range.every(v => isNum(v) && v > 0) || f.range[0] >= f.range[1])) E(`${w}.range`, 'must be [lowest, highest] binding energy in MJ/mol for the axis (use it to give two spectra the same axis)')
+    if (arr(f.peaks, `${w}.peaks`, 1, 10)) f.peaks.forEach((p, i) => { if (!isObj(p) || !(isNum(p.be) && p.be > 0) || !(isInt(p.n) && p.n >= 1 && p.n <= 14)) E(`${w}.peaks[${i}]`, 'needs {be: binding energy in MJ/mol (> 0), n: number of electrons (1–14)}'); else { keys(p, ['be', 'n', 'label'], `${w}.peaks[${i}]`); if (p.label !== undefined && (typeof p.label !== 'string' || !/^\d+(\.\d+)?$/.test(p.label) || Math.abs(parseFloat(p.label) - p.be) > 1e-9)) E(`${w}.peaks[${i}].label`, 'must be the binding energy written as text, to keep trailing zeros (for example "1.00")') } })
+    bool(f.showBE, `${w}.showBE`)
+    if (f.peakLabels !== undefined && (!Array.isArray(f.peakLabels) || f.peakLabels.length !== f.peaks?.length || f.peakLabels.some(l => typeof l !== 'string' || l.length > 3))) E(`${w}.peakLabels`, 'must be an array of short strings, one per peak')
+  } },
+  massspec: { keys: ['type', 'alt', 'peaks', 'showPct', 'yLabel', 'decimals'], check(f, w) {
+    if (f.decimals !== undefined && !(isInt(f.decimals) && f.decimals >= 0 && f.decimals <= 3)) E(`${w}.decimals`, 'must be 0 to 3: decimal places shown on the percentage labels')
+    if (arr(f.peaks, `${w}.peaks`, 1, 10)) f.peaks.forEach((p, i) => { if (!isObj(p) || !(isNum(p.mz) && p.mz > 0) || !(isNum(p.pct) && p.pct > 0 && p.pct <= 100)) E(`${w}.peaks[${i}]`, 'needs {mz: mass in amu, pct: relative abundance 0–100}'); else keys(p, ['mz', 'pct'], `${w}.peaks[${i}]`) })
+    bool(f.showPct, `${w}.showPct`); text(f.yLabel, `${w}.yLabel`, { mode: 'label', required: false })
+  } },
+  xy: { keys: ['type', 'alt', 'xLabel', 'yLabel', 'x', 'y', 'series', 'marks', 'grid'], check(f, w) {
+    text(f.xLabel, `${w}.xLabel`, { mode: 'label' }); text(f.yLabel, `${w}.yLabel`, { mode: 'label' })
+    axis(f.x, `${w}.x`); axis(f.y, `${w}.y`); bool(f.grid, `${w}.grid`)
+    if (arr(f.series, `${w}.series`, 1, 4)) f.series.forEach((s, i) => {
+      const sw = `${w}.series[${i}]`
+      if (!isObj(s)) return E(sw, 'must be an object')
+      keys(s, ['name', 'pts', 'mode', 'dash'], sw)
+      text(s.name, `${sw}.name`, { mode: 'label', required: false })
+      if (!['line', 'curve', 'points', 'line+points', 'curve+points'].includes(s.mode)) E(`${sw}.mode`, 'must be line | curve | points | line+points | curve+points')
+      if (!Array.isArray(s.pts) || s.pts.length < 2 || s.pts.length > 60 || !s.pts.every(p => Array.isArray(p) && p.length === 2 && p.every(isNum))) E(`${sw}.pts`, 'must be 2–60 [x, y] number pairs')
+      bool(s.dash, `${sw}.dash`)
+    })
+    if (f.marks !== undefined && arr(f.marks, `${w}.marks`, 1, 8)) f.marks.forEach((m, i) => { if (!isObj(m) || !isNum(m.x) || !isNum(m.y)) E(`${w}.marks[${i}]`, 'needs {x, y, text}'); else { keys(m, ['x', 'y', 'text'], `${w}.marks[${i}]`); text(m.text, `${w}.marks[${i}].text`, { mode: 'label' }) } })
+  } },
+  profile: { keys: ['type', 'alt', 'path', 'path2', 'pathLabel', 'path2Label', 'showValues', 'yLabel', 'arrows'], check(f, w) {
+    profilePath(f.path, `${w}.path`); if (f.path2 !== undefined) profilePath(f.path2, `${w}.path2`)
+    text(f.pathLabel, `${w}.pathLabel`, { mode: 'label', required: false }); text(f.path2Label, `${w}.path2Label`, { mode: 'label', required: false })
+    text(f.yLabel, `${w}.yLabel`, { mode: 'label', required: false }); bool(f.showValues, `${w}.showValues`)
+    if (f.arrows !== undefined && arr(f.arrows, `${w}.arrows`, 1, 5)) f.arrows.forEach((a, i) => { const aw = `${w}.arrows[${i}]`; if (!isObj(a) || typeof a.label !== 'string' || a.label.length > 3 || !isNum(a.from) || !isNum(a.to) || !(isNum(a.at) && a.at >= 0 && a.at <= 1)) E(aw, 'needs {label (≤ 3 chars), from: energy, to: energy, at: horizontal position 0–1}'); else { keys(a, ['label', 'from', 'to', 'at'], aw); if (a.from === a.to) E(aw, 'from and to must differ') } })
+  } },
+  mb: { keys: ['type', 'alt', 'curves', 'xLabel', 'yLabel', 'ea'], check(f, w) {
+    if (arr(f.curves, `${w}.curves`, 1, 3)) f.curves.forEach((c, i) => { const cw = `${w}.curves[${i}]`; if (!isObj(c) || !(isNum(c.peak) && c.peak > 0)) E(cw, 'needs {label, peak: relative position of the most probable speed (> 0)}'); else { keys(c, ['label', 'peak'], cw); text(c.label, `${cw}.label`, { mode: 'label' }) } })
+    text(f.xLabel, `${w}.xLabel`, { mode: 'label', required: false }); text(f.yLabel, `${w}.yLabel`, { mode: 'label', required: false })
+    if (f.ea !== undefined) { if (!isObj(f.ea) || !(isNum(f.ea.at) && f.ea.at > 0)) E(`${w}.ea`, 'needs {at: x position (same relative units as peak), label?, shade?}'); else { keys(f.ea, ['at', 'label', 'shade'], `${w}.ea`); text(f.ea.label, `${w}.ea.label`, { mode: 'label', required: false }); bool(f.ea.shade, `${w}.ea.shade`) } }
+  } },
+  pewell: { keys: ['type', 'alt', 'curves', 'showValues', 'xLabel', 'yLabel'], check(f, w) {
+    if (arr(f.curves, `${w}.curves`, 1, 3)) f.curves.forEach((c, i) => { const cw = `${w}.curves[${i}]`; if (!isObj(c) || !(isNum(c.r0) && c.r0 > 0) || !(isNum(c.depth) && c.depth > 0)) E(cw, 'needs {label, r0: bond length (pm), depth: bond energy (kJ/mol)}'); else { keys(c, ['label', 'r0', 'depth'], cw); text(c.label, `${cw}.label`, { mode: 'label' }) } })
+    bool(f.showValues, `${w}.showValues`); text(f.xLabel, `${w}.xLabel`, { mode: 'label', required: false }); text(f.yLabel, `${w}.yLabel`, { mode: 'label', required: false })
+  } },
+  particles: { keys: ['type', 'alt', 'atoms', 'boxes'], check(f, w) {
+    const ks = atomDefs(f.atoms, w)
+    if (arr(f.boxes, `${w}.boxes`, 1, 4)) f.boxes.forEach((b, i) => {
+      const bw = `${w}.boxes[${i}]`
+      if (!isObj(b)) return E(bw, 'must be an object')
+      keys(b, ['title', 'layout', 'items'], bw)
+      text(b.title, `${bw}.title`, { mode: 'label', required: false })
+      if (!['gas', 'liquid', 'solid', 'solution'].includes(b.layout)) E(`${bw}.layout`, 'must be gas | liquid | solid | solution')
+      let total = 0
+      if (arr(b.items, `${bw}.items`, 1, 6)) b.items.forEach((it, j) => {
+        const iw = `${bw}.items[${j}]`
+        if (!isObj(it)) return E(iw, 'must be an object')
+        keys(it, ['mol', 'n', 'shape'], iw)
+        if (!Array.isArray(it.mol) || it.mol.length < 1 || it.mol.length > 5 || !it.mol.every(k => ks.has(k))) E(`${iw}.mol`, 'must list 1–5 atom keys defined in atoms (first key is the central atom)')
+        if (!(isInt(it.n) && it.n >= 1 && it.n <= 40)) E(`${iw}.n`, 'must be an integer 1–40'); else total += it.n * (it.mol?.length || 1)
+        if (it.shape !== undefined && !['linear', 'bent', 'trigonal', 'tetra'].includes(it.shape)) E(`${iw}.shape`, 'must be linear | bent | trigonal | tetra')
+      })
+      if (total > 70) E(bw, `too crowded (${total} atoms): keep each box at 70 atoms or fewer`)
+    })
+  } },
+  lattice: { keys: ['type', 'alt', 'atoms', 'rows', 'offset', 'interstitial'], check(f, w) {
+    const ks = atomDefs(f.atoms, w)
+    if (arr(f.rows, `${w}.rows`, 2, 8)) {
+      const lens = new Set()
+      f.rows.forEach((r, i) => { if (typeof r !== 'string') return E(`${w}.rows[${i}]`, 'must be a string of space-separated atom keys (or "." for a vacancy)'); const t = r.trim().split(/\s+/); lens.add(t.length); for (const k of t) if (k !== '.' && !ks.has(k)) E(`${w}.rows[${i}]`, `unknown atom key "${k}"`) })
+      if (lens.size > 1) E(`${w}.rows`, 'all rows must have the same number of positions')
+      if ([...lens][0] < 2 || [...lens][0] > 10) E(`${w}.rows`, 'rows must have 2–10 positions')
+    }
+    bool(f.offset, `${w}.offset`)
+    if (f.interstitial !== undefined && arr(f.interstitial, `${w}.interstitial`, 1, 24)) f.interstitial.forEach((s, i) => { if (!isObj(s) || !isNum(s.r) || !isNum(s.c) || !ks.has(s.a)) E(`${w}.interstitial[${i}]`, 'needs {r: row position, c: column position (fractions allowed, e.g. 0.5), a: atom key}') })
+  } },
+  lewis: { keys: ['type', 'alt', 'structures', 'resonance'], check(f, w) {
+    bool(f.resonance, `${w}.resonance`)
+    if (arr(f.structures, `${w}.structures`, 1, 4)) f.structures.forEach((s, si) => {
+      const sw = `${w}.structures[${si}]`
+      if (!isObj(s)) return E(sw, 'must be an object')
+      keys(s, ['label', 'atoms', 'bonds', 'bracket'], sw)
+      text(s.label, `${sw}.label`, { mode: 'label', required: false })
+      if (s.bracket !== undefined && !/^[1-9]?[+−]$/.test(s.bracket)) E(`${sw}.bracket`, 'must be an overall charge such as "−", "2−" or "+" (use the minus sign −)')
+      const okAtoms = arr(s.atoms, `${sw}.atoms`, 1, 14)
+      if (okAtoms) s.atoms.forEach((a, i) => {
+        const aw = `${sw}.atoms[${i}]`
+        if (!isObj(a)) return E(aw, 'must be an object')
+        keys(a, ['el', 'x', 'y', 'lp', 'charge', 'dots'], aw)
+        if (typeof a.el !== 'string' || !/^[A-Z][a-z]?$/.test(a.el)) E(`${aw}.el`, 'must be an element symbol')
+        if (!isNum(a.x) || !isNum(a.y)) E(aw, 'needs numeric x and y (bond-length units; y increases upward)')
+        if (a.lp !== undefined && !(isInt(a.lp) && a.lp >= 0 && a.lp <= 4)) E(`${aw}.lp`, 'lone pairs must be an integer 0–4')
+        if (a.dots !== undefined && !(isInt(a.dots) && a.dots >= 0 && a.dots <= 1)) E(`${aw}.dots`, 'unpaired electrons must be 0 or 1')
+        if (a.charge !== undefined && !/^[1-9]?[+−]$/.test(a.charge)) E(`${aw}.charge`, 'formal charge must look like "+", "−" or "2−" (use the minus sign −)')
+      })
+      if (!Array.isArray(s.bonds)) return E(`${sw}.bonds`, 'must be an array of [atomIndex, atomIndex, order]')
+      const order = new Array(s.atoms?.length || 0).fill(0)
+      s.bonds.forEach((b, i) => {
+        if (!Array.isArray(b) || b.length !== 3 || !b.every(isInt) || b[0] === b[1] || b[0] < 0 || b[1] < 0 || b[0] >= order.length || b[1] >= order.length || b[2] < 1 || b[2] > 3) return E(`${sw}.bonds[${i}]`, 'must be [atomIndex, atomIndex, order 1–3] with valid, different indices')
+        order[b[0]] += b[2]; order[b[1]] += b[2]
+        if (okAtoms) { const A = s.atoms[b[0]], B = s.atoms[b[1]]; const d = Math.hypot(A.x - B.x, A.y - B.y); if (d < 0.6 || d > 1.8) W(`${sw}.bonds[${i}]`, `bonded atoms are ${d.toFixed(2)} units apart; place bonded atoms about 1 unit apart`) }
+      })
+      if (okAtoms) {
+        let ve = 0
+        s.atoms.forEach((a, i) => {
+          const around = 2 * (a.lp || 0) + (a.dots || 0) + 2 * order[i]
+          if (a.el === 'H' && around !== 2) W(`${sw}.atoms[${i}]`, `H has ${around} electrons around it (expected 2) — intended?`)
+          if (['C', 'N', 'O', 'F'].includes(a.el) && around !== 8) W(`${sw}.atoms[${i}]`, `${a.el} has ${around} electrons around it (expected 8) — intended?`)
+          if (VALENCE[a.el] !== undefined) {
+            ve += VALENCE[a.el]
+            const fc = VALENCE[a.el] - 2 * (a.lp || 0) - (a.dots || 0) - order[i]
+            const shown = a.charge ? (a.charge.endsWith('+') ? 1 : -1) * (parseInt(a.charge) || 1) : 0
+            if (fc !== shown) W(`${sw}.atoms[${i}]`, `${a.el} has formal charge ${fc > 0 ? '+' : ''}${fc} as drawn but the "charge" shown is ${a.charge ?? 'none'} — intended?`)
+          } else ve = NaN
+        })
+        if (!Number.isNaN(ve)) {
+          const drawn = s.atoms.reduce((t, a) => t + 2 * (a.lp || 0) + (a.dots || 0), 0) + 2 * s.bonds.reduce((t, b) => t + (isInt(b?.[2]) ? b[2] : 0), 0)
+          const q = s.bracket ? (s.bracket.endsWith('+') ? 1 : -1) * (parseInt(s.bracket) || 1) : 0
+          if (drawn !== ve - q) W(sw, `structure shows ${drawn} valence electrons but the atoms${q ? ' and overall charge' : ''} supply ${ve - q} — intended?`)
+        }
+      }
+    })
+  } },
+  chromatogram: { keys: ['type', 'alt', 'frontCm', 'lanes', 'ruler'], check(f, w) {
+    if (!(isNum(f.frontCm) && f.frontCm > 0 && f.frontCm <= 20)) E(`${w}.frontCm`, 'must be the solvent-front distance in cm (0–20)')
+    if (arr(f.lanes, `${w}.lanes`, 1, 6)) f.lanes.forEach((l, i) => { const lw = `${w}.lanes[${i}]`; if (!isObj(l) || typeof l.label !== 'string' || !Array.isArray(l.spotsCm) || l.spotsCm.length > 5 || !l.spotsCm.every(v => isNum(v) && v > 0 && v <= f.frontCm)) E(lw, 'needs {label, spotsCm: up to 5 distances in cm, each between 0 and frontCm}'); else keys(l, ['label', 'spotsCm'], lw) })
+    bool(f.ruler, `${w}.ruler`)
+  } },
+  orbitals: { keys: ['type', 'alt', 'rows'], check(f, w) {
+    const count = { s: 1, p: 3, d: 5, f: 7 }
+    if (arr(f.rows, `${w}.rows`, 1, 4)) f.rows.forEach((r, i) => {
+      const rw = `${w}.rows[${i}]`
+      if (!isObj(r)) return E(rw, 'must be an object')
+      keys(r, ['label', 'subshells'], rw); text(r.label, `${rw}.label`, { mode: 'label', required: false })
+      if (arr(r.subshells, `${rw}.subshells`, 1, 8)) r.subshells.forEach((s, j) => {
+        const sw = `${rw}.subshells[${j}]`
+        if (!isObj(s) || typeof s.name !== 'string' || !/^[1-7][spdf]$/.test(s.name)) return E(sw, 'needs {name such as "2p", boxes}')
+        keys(s, ['name', 'boxes'], sw)
+        if (!Array.isArray(s.boxes) || s.boxes.length !== count[s.name[1]] || !s.boxes.every(b => ['', 'u', 'd', 'ud', 'du', 'uu', 'dd'].includes(b))) E(`${sw}.boxes`, `a ${s.name[1]} subshell needs ${count[s.name[1]]} boxes, each "" | "u" | "d" | "ud" | "du" | "uu" | "dd"`)
+      })
+    })
+  } },
+}
+function figure(f, where) {
+  if (!isObj(f)) return E(where, 'figure must be an object')
+  if (!FIG[f.type]) return E(where, `unknown figure type "${f.type}" (allowed: ${Object.keys(FIG).join(', ')})`)
+  if (typeof f.alt !== 'string' || wc(f.alt) < 5) E(`${where}.alt`, 'a plain-text description of at least 5 words is required')
+  else if (/[<>]/.test(f.alt)) E(`${where}.alt`, 'must be plain text without tags')
+  keys(f, FIG[f.type].keys, where)
+  FIG[f.type].check(f, where)
+}
+function figures(list, where, max = 2) {
+  if (list === undefined) return 0
+  if (!arr(list, where, 1, max)) return 0
+  list.forEach((f, i) => figure(f, `${where}[${i}]`))
+  return list.length
+}
+const topicOk = (t, unit, where) => {
+  if (!TOPICS.has(t)) { E(where, `unknown topic code "${t}"`); return false }
+  if (unit && TOPICS.get(t).unit !== unit) { E(where, `topic ${t} is not in Unit ${unit}`); return false }
+  return true
+}
+const SKILLS = ['calc', 'concept', 'data', 'model', 'lab', 'justify']
+const FIG_NAMES = [...Object.keys(FIG), 'none']
+
+// ---------- MCQ ----------
+function checkMcq(d) {
+  keys(d, ['kind', 'packet', 'unit', 'style', 'sets', 'questions'], 'file')
+  if (!isInt(d.unit) || d.unit < 1 || d.unit > 6) E('file.unit', 'must be 1–6')
+  if (d.style !== undefined && d.style !== 'class') E('file.style', 'must be "class" when present (class-test style packets, see docs/CLASS_STYLE.md)')
+  if (typeof d.packet !== 'string' || !(GEN ? /^[\w.-]+$/ : /^u[1-6][a-z]$/).test(d.packet)) E('file.packet', 'must look like "u3b"')
+  const sets = d.sets ?? {}
+  if (!isObj(sets)) E('file.sets', 'must be an object')
+  else for (const [k, s] of Object.entries(sets)) {
+    const w = `sets.${k}`
+    if (!/^s\d$/.test(k)) E(w, 'set keys must look like "s1"')
+    if (!isObj(s)) { E(w, 'must be an object'); continue }
+    keys(s, ['intro', 'figures'], w); text(s.intro, `${w}.intro`, { mode: 'block', min: 8 }); figures(s.figures, `${w}.figures`)
+  }
+  if (!arr(d.questions, 'file.questions', 1, GEN ? 400 : 20)) return
+  const ids = new Set(), pos = [0, 0, 0, 0], setUse = {}
+  let longest = 0
+  d.questions.forEach((q, i) => {
+    const w = q?.id || `questions[${i}]`
+    if (!isObj(q)) return E(w, 'must be an object')
+    keys(q, ['id', 'topic', 'also', 'skill', 'difficulty', 'set', 'stem', 'figures', 'ask', 'choices', 'choiceFigures', 'ordered', 'answer', 'solution', 'rationales', 'takeaway'], w)
+    const want = `${d.packet}-${String(i + 1).padStart(2, '0')}`
+    if (q.id !== want && !GEN) E(w, `id must be "${want}" (packet id + two-digit position)`)
+    if (ids.has(q.id)) E(w, 'duplicate id'); ids.add(q.id)
+    topicOk(q.topic, d.unit, `${w}.topic`)
+    if (q.also !== undefined) { if (!Array.isArray(q.also) || q.also.length > 3) E(`${w}.also`, 'must be an array of up to 3 topic codes'); else q.also.forEach(t => topicOk(t, 0, `${w}.also`)) }
+    if (!SKILLS.includes(q.skill)) E(`${w}.skill`, `must be one of ${SKILLS.join(' | ')}`)
+    if (![1, 2, 3].includes(q.difficulty)) E(`${w}.difficulty`, 'must be 1, 2 or 3')
+    if (q.set !== undefined) { if (!sets[q.set]) E(`${w}.set`, `set "${q.set}" is not defined in file.sets`); else setUse[q.set] = (setUse[q.set] || 0) + 1 }
+    const stemWords = text(q.stem, `${w}.stem`, { mode: 'block', min: 6 })
+    if (stemWords > 170) W(`${w}.stem`, `long stem (${stemWords} words); AP stems are concise`)
+    const nf = figures(q.figures, `${w}.figures`)
+    text(q.ask, `${w}.ask`, { mode: 'block', required: false, min: 4 })
+    if (q.ask && !nf) E(`${w}.ask`, '"ask" is only for text that follows a figure; with no figure put everything in "stem"')
+    if (/\babove\b/i.test(strip(q.stem || '') + ' ' + strip(q.ask || ''))) W(`${w}.stem`, 'says "above": figures are drawn below the stem, so say "shown below" or "in the table"')
+    bool(q.ordered, `${w}.ordered`)
+    const hasCF = q.choiceFigures !== undefined
+    if (hasCF) { if (arr(q.choiceFigures, `${w}.choiceFigures`, 4, 4)) q.choiceFigures.forEach((f, j) => figure(f, `${w}.choiceFigures[${j}]`)) }
+    if (arr(q.choices, `${w}.choices`, 4, 4)) {
+      q.choices.forEach((c, j) => text(c, `${w}.choices[${j}]`, { mode: 'inline', required: !hasCF }))
+      if (!hasCF) {
+        const seen = new Set(q.choices.map(norm))
+        if (seen.size < 4) E(`${w}.choices`, 'two choices are identical')
+        const nums = q.choices.map(c => { const m = strip(c).replace(/−/g, '-').match(/^\s*(-?\d+(?:\.\d+)?)(?:\s*×\s*10(-?\d+))?/); return m ? parseFloat(m[1]) * (m[2] ? 10 ** parseInt(m[2]) : 1) : null })
+        // (exponents lose their <sup> when stripped: "2.5 × 10−3" → handled by the pattern above)
+        if (nums.every(n => n !== null)) {
+          const asc = nums.every((n, k) => !k || n >= nums[k - 1]), desc = nums.every((n, k) => !k || n <= nums[k - 1])
+          if (!asc && !desc) W(`${w}.choices`, 'numeric choices should be listed in ascending or descending order')
+          else if (q.ordered !== true) W(`${w}.ordered`, 'numeric choices in order: set "ordered": true so the order is kept')
+        }
+        const lens = q.choices.map(c => strip(c).length)
+        if (isInt(q.answer) && lens[q.answer] === Math.max(...lens) && lens[q.answer] > 1.3 * [...lens].sort((a, b) => b - a)[1]) longest++
+      }
+    }
+    if (!(isInt(q.answer) && q.answer >= 0 && q.answer <= 3)) E(`${w}.answer`, 'must be the 0-based index (0–3) of the correct choice')
+    else pos[q.answer]++
+    text(q.solution, `${w}.solution`, { mode: 'block', min: 25, noLetters: true })
+    if (arr(q.rationales, `${w}.rationales`, 4, 4)) q.rationales.forEach((r, j) => {
+      const rw = `${w}.rationales[${j}]`
+      const n = text(r, rw, { mode: 'inline', noLetters: true })
+      const startsCorrect = /^\s*correct\b/i.test(strip(r || ''))
+      if (j === q.answer) { if (!startsCorrect) E(rw, 'the rationale of the correct choice must begin with "Correct."') }
+      else { if (startsCorrect) E(rw, 'begins with "Correct" but this is not the keyed answer — the key and the rationales disagree'); if (n < 9) E(rw, `too short (${n} words): name the specific error or misconception that leads to this choice and why it is wrong`) }
+    })
+    text(q.takeaway, `${w}.takeaway`, { mode: 'inline', min: 6 })
+  })
+  for (const k of Object.keys(sets)) if (!setUse[k]) E(`sets.${k}`, 'is never used by a question'); else if (setUse[k] < 2) W(`sets.${k}`, 'a set should be shared by 2–3 questions')
+  const n = d.questions.length
+  if (n >= 8 && !GEN) {
+    const cap = Math.ceil(n * 0.4)
+    pos.forEach((c, j) => { if (c > cap) E('file', `the correct answer is in position ${j + 1} for ${c} of ${n} questions: reorder choices so each position holds the answer roughly equally (${pos.join('/')})`); if (c === 0) E('file', `no question has its correct answer in position ${j + 1}: rebalance (${pos.join('/')})`) })
+    if (longest > n * 0.5) W('file', `the correct choice is clearly the longest choice in ${longest} of ${n} questions: lengthen distractors or tighten the correct choices`)
+  }
+  return d.questions.length
+}
+
+// ---------- FRQ ----------
+function checkFrq(d) {
+  keys(d, ['kind', 'packet', 'unit', 'style', 'frqs'], 'file')
+  if (d.style !== undefined && d.style !== 'class') E('file.style', 'must be "class" when present')
+  if (!isInt(d.unit) || d.unit < 1 || d.unit > 6) E('file.unit', 'must be 1–6')
+  if (!arr(d.frqs, 'file.frqs', 1, 4)) return
+  const ids = new Set()
+  d.frqs.forEach((f, i) => {
+    const w = f?.id || `frqs[${i}]`
+    if (!isObj(f)) return E(w, 'must be an object')
+    keys(f, ['id', 'kind', 'points', 'title', 'topics', 'intro', 'figures', 'parts'], w)
+    if (typeof f.id !== 'string' || !new RegExp(`^u${d.unit}-frq[1-9]$`).test(f.id)) E(w, `id must look like "u${d.unit}-frq1"`)
+    if (ids.has(f.id)) E(w, 'duplicate id'); ids.add(f.id)
+    if (!['long', 'short'].includes(f.kind)) E(`${w}.kind`, 'must be long | short')
+    const total = f.kind === 'long' ? 10 : 4
+    if (f.points !== total) E(`${w}.points`, `a ${f.kind} question is worth ${total} points`)
+    text(f.title, `${w}.title`, { mode: 'label' })
+    if (arr(f.topics, `${w}.topics`, 1, 8)) { f.topics.forEach(t => topicOk(t, 0, `${w}.topics`)); if (!f.topics.some(t => TOPICS.get(t)?.unit === d.unit)) E(`${w}.topics`, `must include at least one Unit ${d.unit} topic`) }
+    text(f.intro, `${w}.intro`, { mode: 'block', min: 10 }); figures(f.figures, `${w}.figures`, 3)
+    if (!arr(f.parts, `${w}.parts`, f.kind === 'long' ? 6 : 2, f.kind === 'long' ? 12 : 5)) return
+    let sum = 0
+    const labels = new Set()
+    f.parts.forEach((p, j) => {
+      const pw = `${w}.parts[${j}]`
+      if (!isObj(p)) return E(pw, 'must be an object')
+      keys(p, ['label', 'prompt', 'figures', 'points', 'topic', 'rubric', 'model', 'modelFigures', 'errors', 'numeric'], pw)
+      if (typeof p.label !== 'string' || !/^\([a-l]\)(\((i|ii|iii|iv)\))?$/.test(p.label)) E(`${pw}.label`, 'must look like "(a)" or "(b)(ii)"')
+      if (labels.has(p.label)) E(`${pw}.label`, 'duplicate label'); labels.add(p.label)
+      text(p.prompt, `${pw}.prompt`, { mode: 'block', min: 5 }); figures(p.figures, `${pw}.figures`); figures(p.modelFigures, `${pw}.modelFigures`)
+      if (!(isInt(p.points) && p.points >= 1 && p.points <= 3)) E(`${pw}.points`, 'must be 1–3'); else sum += p.points
+      topicOk(p.topic, 0, `${pw}.topic`)
+      if (arr(p.rubric, `${pw}.rubric`, 1, 3)) {
+        let rs = 0
+        p.rubric.forEach((r, k) => { const rw = `${pw}.rubric[${k}]`; if (!isObj(r) || !isInt(r.pts) || r.pts < 1) return E(rw, 'needs {pts: 1, criterion}'); keys(r, ['pts', 'criterion'], rw); rs += r.pts; text(r.criterion, `${rw}.criterion`, { mode: 'inline', min: 6 }) })
+        if (rs !== p.points) E(`${pw}.rubric`, `rubric points (${rs}) must add up to the part's points (${p.points})`)
+      }
+      text(p.model, `${pw}.model`, { mode: 'block', min: 8 }); text(p.errors, `${pw}.errors`, { mode: 'block', min: 8 })
+      if (p.numeric !== undefined) { if (!isObj(p.numeric) || !isNum(p.numeric.value) || !(isNum(p.numeric.tol) && p.numeric.tol > 0 && p.numeric.tol <= 0.2)) E(`${pw}.numeric`, 'needs {value: final numeric answer, tol: relative tolerance such as 0.02, unit?}'); else { keys(p.numeric, ['value', 'tol', 'unit'], `${pw}.numeric`); text(p.numeric.unit, `${pw}.numeric.unit`, { mode: 'label', required: false }) } }
+    })
+    if (sum !== total) E(`${w}.parts`, `part points add up to ${sum}; a ${f.kind} question needs exactly ${total}`)
+  })
+  return d.frqs.length
+}
+
+// ---------- notes ----------
+function checkNotes(d) {
+  keys(d, ['kind', 'unit', 'notes'], 'file')
+  if (!isInt(d.unit) || d.unit < 1 || d.unit > 6) return E('file.unit', 'must be 1–6')
+  const need = TOP.topics.filter(t => t.unit === d.unit).map(t => t.id)
+  if (!Array.isArray(d.notes)) return E('file.notes', 'must be an array')
+  const seen = new Set()
+  d.notes.forEach((n, i) => {
+    const w = n?.topic ? `notes ${n.topic}` : `notes[${i}]`
+    if (!isObj(n)) return E(w, 'must be an object')
+    keys(n, ['topic', 'summary', 'mustKnow', 'formulas', 'traps', 'tip'], w)
+    if (topicOk(n.topic, d.unit, `${w}.topic`)) { if (seen.has(n.topic)) E(w, 'duplicate topic'); seen.add(n.topic) }
+    text(n.summary, `${w}.summary`, { mode: 'inline', min: 20 })
+    if (arr(n.mustKnow, `${w}.mustKnow`, 3, 7)) n.mustKnow.forEach((s, j) => text(s, `${w}.mustKnow[${j}]`, { mode: 'inline', min: 6 }))
+    if (n.formulas !== undefined && arr(n.formulas, `${w}.formulas`, 0, 6)) n.formulas.forEach((s, j) => text(s, `${w}.formulas[${j}]`, { mode: 'inline' }))
+    if (arr(n.traps, `${w}.traps`, 2, 5)) n.traps.forEach((s, j) => text(s, `${w}.traps[${j}]`, { mode: 'inline', min: 6 }))
+    text(n.tip, `${w}.tip`, { mode: 'inline', min: 8 })
+  })
+  for (const t of need) if (!seen.has(t)) E('file.notes', `missing a note for topic ${t}`)
+  return d.notes.length
+}
+
+// ---------- plan ----------
+function checkPlan(d) {
+  keys(d, ['kind', 'unit', 'packets', 'frqs'], 'file')
+  if (!isInt(d.unit) || d.unit < 1 || d.unit > 6) return E('file.unit', 'must be 1–6')
+  const perTopic = {}
+  let total = 0
+  if (arr(d.packets, 'file.packets', 1, 8)) d.packets.forEach((p, i) => {
+    const w = p?.id || `packets[${i}]`
+    if (!isObj(p)) return E(w, 'must be an object')
+    keys(p, ['id', 'items'], w)
+    if (typeof p.id !== 'string' || !new RegExp(`^u${d.unit}[a-z]$`).test(p.id)) E(w, `packet id must look like "u${d.unit}a"`)
+    if (!arr(p.items, `${w}.items`, 6, 14)) return
+    const setCount = {}
+    p.items.forEach((it, j) => {
+      const iw = `${w}.items[${j}]`
+      if (!isObj(it)) return E(iw, 'must be an object')
+      keys(it, ['n', 'topic', 'angle', 'skill', 'difficulty', 'figure', 'set'], iw)
+      if (it.n !== j + 1) E(`${iw}.n`, `must be ${j + 1}`)
+      if (topicOk(it.topic, d.unit, `${iw}.topic`)) perTopic[it.topic] = (perTopic[it.topic] || 0) + 1
+      if (typeof it.angle !== 'string' || wc(it.angle) < 14) E(`${iw}.angle`, 'describe the specific concept, scenario and task in at least 14 words')
+      if (!SKILLS.includes(it.skill)) E(`${iw}.skill`, `must be one of ${SKILLS.join(' | ')}`)
+      if (![1, 2, 3].includes(it.difficulty)) E(`${iw}.difficulty`, 'must be 1, 2 or 3')
+      if (!FIG_NAMES.includes(it.figure)) E(`${iw}.figure`, `must be one of ${FIG_NAMES.join(' | ')}`)
+      if (it.set !== undefined && it.set !== null) { if (!/^s\d$/.test(it.set)) E(`${iw}.set`, 'must be null or a key like "s1"'); else setCount[it.set] = (setCount[it.set] || 0) + 1 }
+      total++
+    })
+    for (const [k, c] of Object.entries(setCount)) if (c < 2 || c > 3) E(`${w}`, `set ${k} has ${c} item(s); a set needs 2–3 consecutive items`)
+  })
+  for (const t of TOP.topics.filter(t => t.unit === d.unit)) if ((perTopic[t.id] || 0) < 3) E('file.packets', `topic ${t.id} ${t.name} has only ${perTopic[t.id] || 0} planned question(s); every topic needs at least 3`)
+  if (arr(d.frqs, 'file.frqs', 3, 3)) {
+    const kinds = d.frqs.map(f => f?.kind).sort().join(',')
+    if (kinds !== 'long,short,short') E('file.frqs', 'plan exactly one long and two short free-response questions')
+    d.frqs.forEach((f, i) => {
+      const w = f?.id || `frqs[${i}]`
+      if (!isObj(f)) return E(w, 'must be an object')
+      keys(f, ['id', 'kind', 'title', 'scenario', 'topics', 'parts'], w)
+      if (typeof f.id !== 'string' || !new RegExp(`^u${d.unit}-frq[1-3]$`).test(f.id)) E(w, `id must look like "u${d.unit}-frq1"`)
+      if (typeof f.title !== 'string' || !f.title.trim()) E(`${w}.title`, 'is missing')
+      if (typeof f.scenario !== 'string' || wc(f.scenario) < 20) E(`${w}.scenario`, 'describe the scenario and data in at least 20 words')
+      if (arr(f.topics, `${w}.topics`, 1, 8)) f.topics.forEach(t => topicOk(t, 0, `${w}.topics`))
+      if (arr(f.parts, `${w}.parts`, f.kind === 'long' ? 6 : 2, 12)) f.parts.forEach((p, j) => { if (typeof p !== 'string' || wc(p) < 5) E(`${w}.parts[${j}]`, 'describe each part in a short sentence') })
+    })
+  }
+  return total
+}
+
+// ---------- blind copies ----------
+function blind(d) {
+  if (d.kind === 'mcq') return { kind: 'mcq-blind', packet: d.packet, unit: d.unit, sets: d.sets, questions: d.questions.map(q => ({ id: q.id, set: q.set, stem: q.stem, figures: q.figures, ask: q.ask, choices: q.choices, choiceFigures: q.choiceFigures })) }
+  if (d.kind === 'frq') return { kind: 'frq-blind', unit: d.unit, frqs: d.frqs.map(f => ({ id: f.id, kind: f.kind, points: f.points, title: f.title, intro: f.intro, figures: f.figures, parts: f.parts.map(p => ({ label: p.label, prompt: p.prompt, figures: p.figures, points: p.points })) })) }
+  return null
+}
+
+// ---------- main ----------
+const file = process.argv[2]
+if (!file) { console.error('usage: node tools/validate.mjs <file.json> [--summary]'); process.exit(2) }
+let data
+try { data = JSON.parse(fs.readFileSync(file, 'utf8')) } catch (e) { console.error(`FAIL: ${file} is not valid JSON: ${e.message}`); process.exit(1) }
+let count = 0
+if (!isObj(data)) E('file', 'top level must be an object')
+else if (data.kind === 'mcq') count = checkMcq(data)
+else if (data.kind === 'frq') count = checkFrq(data)
+else if (data.kind === 'notes') count = checkNotes(data)
+else if (data.kind === 'plan') count = checkPlan(data)
+else E('file.kind', 'must be mcq | frq | notes | plan')
+
+for (const w of warns) console.log(`warning  ${w}`)
+for (const e of errs) console.log(`ERROR    ${e}`)
+if (process.argv.includes('--summary') && data.kind === 'mcq' && Array.isArray(data.questions)) {
+  const tally = (f) => Object.entries(data.questions.reduce((t, q) => (t[f(q)] = (t[f(q)] || 0) + 1, t), {})).sort().map(([k, v]) => `${k}:${v}`).join('  ')
+  console.log(`topics      ${tally(q => q.topic)}`)
+  console.log(`skills      ${tally(q => q.skill)}`)
+  console.log(`difficulty  ${tally(q => q.difficulty)}`)
+  console.log(`answer pos  ${tally(q => q.answer)}`)
+  console.log(`figures     ${data.questions.filter(q => q.figures || q.choiceFigures).length} of ${data.questions.length}`)
+}
+if (errs.length) { console.log(`FAIL: ${errs.length} error(s), ${warns.length} warning(s) in ${file}`); process.exit(1) }
+const b = blind(data)
+if (b) { const out = path.join(ROOT, 'bank/blind', path.basename(file)); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(b, null, 1)) }
+console.log(`PASS: ${file} (${count} ${data.kind === 'mcq' ? 'questions' : data.kind === 'frq' ? 'free-response questions' : data.kind === 'notes' ? 'notes' : 'planned questions'}, ${warns.length} warning(s))`)

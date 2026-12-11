@@ -1,0 +1,34 @@
+{
+ "file": "site/gen-u3.js",
+ "generators": [
+  "u3-ideal-gas",
+  "u3-gas-molar-mass",
+  "u3-partial-pressure",
+  "u3-molarity",
+  "u3-photon",
+  "u3-beer",
+  "u3-gas-change"
+ ],
+ "samplesSolved": 84,
+ "mismatches": 0,
+ "fixes": [
+  "u3-partial-pressure (mole fraction from partial pressures): the printed partial pressures are rounded to 3 sig figs (for example 205.5 torr printed as 206), but the key used the unrounded values. In about 9% of torr questions, the printed data gave a different answer from the key (0.399 vs 0.400). All values are now computed from the printed partial pressures, and the remainder is printed exactly.",
+  "u3-partial-pressure (masses): the total mass in the mass-fraction explanations was rounded to 3 sig figs (8.41 g + 131 g printed as 139 g, so the why said 8.41/139 = 0.0603 while the arithmetic gives 0.0605). The total moles and the 4-figure mole fraction came from unrounded values, so 'X × P = answer' drifted. Printed moles, their exact sum, the mole fraction and the total mass are now consistent with each step.",
+  "u3-partial-pressure (moles of each gas): the 4-figure mole fraction times the total pressure sometimes did not reproduce the key. More digits are now carried when needed.",
+  "u3-ideal-gas, u3-gas-molar-mass, u3-molarity, u3-partial-pressure: molar masses were printed rounded to 4 sig figs (131.3, 16.04, 208.2, 174.3), so the worked arithmetic disagreed with the printed numbers. In a few percent of seeds the final 3-figure answer itself disagreed (0.02366 mol × 4.00 = 0.0946, but the key was 0.0947; 38.0 g ÷ 0.5933 mol = 64.0 vs key 64.1). Molar masses are now printed as the exact periodic-table sums, and intermediates (moles, RT/P, salt molarity) carry an extra digit when the next printed step would not reproduce the key. A checker that recomputes every printed 'a × b = c' and 'a ÷ b = c' chain now finds 0 inconsistencies in 1500 seeds per generator.",
+  "u3-beer (dilution in standard and calibration-table modes): the printed concentration of the diluted solution times the dilution factor sometimes did not reproduce the key ((0.171 M)(5) = 0.855, key 0.856). Extra figures are now shown when needed.",
+  "u3-beer: unrealistic concentrations. The CuSO4 key reached 3.64 M, NiSO4 2.4 M and Co(NO3)2 2.1 M, which are above or near their solubilities. Each salt now has a concentration cap (CuSO4 1.0 M, NiSO4 1.5 M, Co(NO3)2 2.0 M, KMnO4 0.05 M), applied in every mode. The maximum CuSO4 key is now 0.98 M.",
+  "u3-beer (concentration from a given molar absorptivity): with b = 2.00 or 5.00 cm, every distractor was larger than the key, so the answer was always the smallest choice (292/292 seeds). With b = 0.500 cm in the molar-absorptivity mode, every distractor was smaller (key always last, 80/80). The concentration mode now uses b = 0.500 cm and the molar-absorptivity mode uses 2.00 or 5.00 cm, so mistakes fall on both sides. For strong dyes, the 'left out c' / 'left out epsilon' distractor (A/b) is always kept with one of the two far-off ones, giving four candidates, two on each side.",
+  "u3-beer (absorbance after dilution and path change): with no path change or a 0.500 cm cell, there was almost no distractor below the key, so the key was the smallest choice in 169/204 and 120/120 seeds. Added two named mistakes: the dilution factor applied twice, and the fraction of the mixture that is water used as the dilution factor (with a path change). Dropped the solution-to-water ratio distractor when the two volumes are equal, because its why read 'multiplies by 25.0/25.0'.",
+  "u3-ideal-gas and u3-gas-molar-mass (identity mode): named condensable gases (SO2, NH3, propane, butane, Cl2, CO2, N2O, ethane, Xe, Kr, SF6) could be given pressures above their vapor pressure. For example, SO2 at up to 20 atm near room temperature, or NH3/CO2 at several atm and down to −40°C in temperature mode, where the real sample would partly liquefy. Added a Clausius–Clapeyron check that keeps every named gas below half its vapor pressure at the stated temperature, unless it is above its critical temperature."
+ ],
+ "unresolved": [
+  "site/index.html still has no <script src=\"gen-u3.js\"></script> tag (outside this file, as the writer noted). The app will not load these generators until it is added.",
+  "tools/test-gen.mjs rejects any text containing 'NaN', which blocks formulas such as NaNO3 (a framework issue, not changed).",
+  "u3-ideal-gas temperature mode: answer positions are still skewed (62/257/90/4 over 3000 seeds), because most natural slips land near −270°C or far above the key. This was checked and judged acceptable, but it is not balanced.",
+  "u3-photon: the high-side distractors in the E, nu, lamnu and mol modes (for example 10^9 applied twice, or dividing by h) are absurd in magnitude. This is inherent and left as is. Every mode still has at least two distractors on each side.",
+  "u3-beer: the molar absorptivities are approximate literature values (CuSO4 2.8 at 635 nm is the least certain). No key depends on them, since every answer is computed from the data shown.",
+  "u3-beer table mode and u3-partial-pressure collected-over-water mode: some distractors are only 4-6% (table) or 2-6% (vapor pressure ignored or added) from the key. They are intended and correctly explained."
+ ],
+ "finalTest": "all 7 generators ok (300/300 built, validator PASS) with --seeds 300 --show 1"
+}

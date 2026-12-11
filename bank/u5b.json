@@ -1,0 +1,327 @@
+{
+  "kind": "mcq",
+  "packet": "u5b",
+  "unit": 5,
+  "sets": {
+    "s1": {
+      "intro": "<p>Crystal violet is a dye whose cation, CV<sup>+</sup>, is violet in aqueous solution. In basic solution CV<sup>+</sup> reacts with hydroxide ion to form a colorless product.</p><p>CV<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → CVOH(aq)</p><p>The rate law for the reaction has the form rate = k[CV<sup>+</sup>]<sup><i>m</i></sup>[OH<sup>−</sup>]<sup><i>n</i></sup>. In run 1, a student mixes solutions at 25°C so that the initial concentrations are 2.0 × 10<sup>−5</sup> M CV<sup>+</sup> and 0.020 M NaOH, a large excess of OH<sup>−</sup>. The student uses a colorimeter to determine [CV<sup>+</sup>] as the color fades and plots ln[CV<sup>+</sup>] versus time. The plot for run 1 is shown below; the line passes through (0 s, −10.82) and (600 s, −12.21).</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of ln[CV+] versus time for run 1: the data points fall on a straight line that decreases from −10.82 at 0 s to −12.21 at 600 s",
+          "xLabel": "Time (s)",
+          "yLabel": "ln[CV<sup>+</sup>]",
+          "x": { "min": 0, "max": 600, "ticks": [0, 100, 200, 300, 400, 500, 600] },
+          "y": { "min": -12.4, "max": -10.6, "ticks": [-12.4, -12.0, -11.6, -11.2, -10.8] },
+          "series": [
+            { "pts": [[0, -10.82], [100, -11.052], [200, -11.283], [300, -11.515], [400, -11.747], [500, -11.978], [600, -12.21]], "mode": "line+points" }
+          ],
+          "grid": true
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "u5b-01",
+      "topic": "5.1",
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>The decomposition of sulfuryl chloride is studied at constant temperature in a rigid container.</p><p>SO<sub>2</sub>Cl<sub>2</sub>(g) → SO<sub>2</sub>(g) + Cl<sub>2</sub>(g)</p><p>The graph below shows [SO<sub>2</sub>Cl<sub>2</sub>] as a function of time. Point P is at (100 s, 0.082 M) and point Q is at (300 s, 0.054 M).</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of the concentration of SO2Cl2 versus time: a smooth curve that falls from 0.100 M at 0 s, passes through point P at 100 s and 0.082 M and point Q at 300 s and 0.054 M, and reaches about 0.036 M at 500 s, becoming less steep as time passes",
+          "xLabel": "Time (s)",
+          "yLabel": "[SO<sub>2</sub>Cl<sub>2</sub>] (M)",
+          "x": { "min": 0, "max": 500, "ticks": [0, 100, 200, 300, 400, 500] },
+          "y": { "min": 0, "max": 0.1, "ticks": [0, 0.02, 0.04, 0.06, 0.08, 0.1] },
+          "series": [
+            { "pts": [[0, 0.1], [50, 0.0903], [100, 0.082], [150, 0.0737], [200, 0.0666], [250, 0.0602], [300, 0.054], [350, 0.0491], [400, 0.0444], [450, 0.0401], [500, 0.0362]], "mode": "curve" }
+          ],
+          "marks": [{ "x": 100, "y": 0.082, "text": "P" }, { "x": 300, "y": 0.054, "text": "Q" }],
+          "grid": true
+        }
+      ],
+      "ask": "<p>What is the average rate of disappearance of SO<sub>2</sub>Cl<sub>2</sub> between point P and point Q?</p>",
+      "choices": [
+        "9.3 × 10<sup>−5</sup> M/s",
+        "1.4 × 10<sup>−4</sup> M/s",
+        "1.8 × 10<sup>−4</sup> M/s",
+        "2.3 × 10<sup>−4</sup> M/s"
+      ],
+      "ordered": true,
+      "answer": 1,
+      "solution": "<p>The average rate of disappearance over an interval is the size of the slope of the straight line that joins the two points: rate = −Δ[SO<sub>2</sub>Cl<sub>2</sub>]/Δt.</p><p>Δ[SO<sub>2</sub>Cl<sub>2</sub>] = 0.054 M − 0.082 M = −0.028 M</p><p>Δt = 300 s − 100 s = 200 s</p><p>rate = −(−0.028 M)/(200 s) = 1.4 × 10<sup>−4</sup> M/s</p><p>The value is positive because it is reported as a rate of disappearance. Both the change in concentration and the change in time are taken between the same two points, P and Q.</p>",
+      "rationales": [
+        "This value divides the correct change in concentration, 0.028 M, by the clock reading at Q, 300 s. The time that elapses between P and Q is only 300 s − 100 s = 200 s.",
+        "Correct. The concentration falls by 0.028 M during the 200 s between P and Q, and 0.028 M ÷ 200 s = 1.4 × 10<sup>−4</sup> M/s.",
+        "This value is 0.054 M ÷ 300 s, the concentration at Q divided by the time at Q. A rate is a change in concentration divided by a change in time, not one reading divided by another.",
+        "This value uses the initial concentration in place of the concentration at P: (0.100 M − 0.054 M) ÷ 200 s. The interval starts at P, where the concentration is 0.082 M."
+      ],
+      "takeaway": "An average rate is Δ[concentration]/Δt between two points on the curve, so subtract both coordinates of the same two points."
+    },
+    {
+      "id": "u5b-02",
+      "topic": "5.3",
+      "also": ["5.2"],
+      "skill": "data",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>For run 1 the rate law can be written as rate = k′[CV<sup>+</sup>]<sup><i>m</i></sup>, where k′ is constant during the run. Based on the graph, which of the following gives the order of the reaction with respect to CV<sup>+</sup> and the value of k′?</p>",
+      "choices": [
+        "Zero order, because the graph is a straight line; k′ = 2.3 × 10<sup>−3</sup> M·s<sup>−1</sup>",
+        "First order, because ln[CV<sup>+</sup>] versus time is linear; k′ = 2.3 × 10<sup>−3</sup> M<sup>−1</sup>·s<sup>−1</sup>",
+        "First order, because ln[CV<sup>+</sup>] versus time is linear; k′ = 2.3 × 10<sup>−3</sup> s<sup>−1</sup>",
+        "Second order, because the line has a negative slope; k′ = 2.3 × 10<sup>−3</sup> M<sup>−1</sup>·s<sup>−1</sup>"
+      ],
+      "answer": 2,
+      "solution": "<p>For a first-order reactant the integrated rate law is ln[A]<sub>t</sub> = −kt + ln[A]<sub>0</sub>, so a plot of ln[A] versus time is a straight line with slope −k. The plot of ln[CV<sup>+</sup>] versus time is linear, so the reaction is first order in CV<sup>+</sup> (<i>m</i> = 1).</p><p>slope = [−12.21 − (−10.82)] ÷ (600 s − 0 s) = −2.3 × 10<sup>−3</sup> s<sup>−1</sup></p><p>k′ = −slope = 2.3 × 10<sup>−3</sup> s<sup>−1</sup></p><p>A logarithm has no units, so the slope and k′ are in s<sup>−1</sup>, as every first-order rate constant is. (k′ is a pseudo-first-order constant: it contains the nearly constant [OH<sup>−</sup>].)</p>",
+      "rationales": [
+        "A reaction is zero order when the plot of [CV<sup>+</sup>] itself versus time is linear. Here the straight line is the plot of the natural logarithm, and M·s<sup>−1</sup> are the units of a zero-order rate constant.",
+        "The order is right, but the units are not. Because ln[CV<sup>+</sup>] has no units, the slope is in s<sup>−1</sup>; M<sup>−1</sup>·s<sup>−1</sup> would be the units of the slope of a plot of 1/[CV<sup>+</sup>] versus time.",
+        "Correct. A linear plot of ln[CV<sup>+</sup>] versus time means first order, and k′ = −slope = 1.39 ÷ 600 s = 2.3 × 10<sup>−3</sup> s<sup>−1</sup>.",
+        "A second-order reaction gives a straight line when 1/[CV<sup>+</sup>] is plotted against time, and that line has a positive slope. The negative slope here only shows that ln[CV<sup>+</sup>] falls as CV<sup>+</sup> is consumed."
+      ],
+      "takeaway": "Match the linear plot to the order: [A] is zero order, ln[A] is first order (slope −k, in s<sup>−1</sup>), 1/[A] is second order."
+    },
+    {
+      "id": "u5b-03",
+      "topic": "5.2",
+      "also": ["5.3"],
+      "skill": "lab",
+      "difficulty": 3,
+      "set": "s1",
+      "stem": "<p>The student repeats the experiment as run 2, with the same initial [CV<sup>+</sup>] but with 0.040 M NaOH, which is still a large excess. The results of both runs are shown in the graph below. The line for run 2 is twice as steep as the line for run 1.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of ln[CV+] versus time for two runs, both straight lines starting at −10.82 at 0 s: run 1 with 0.020 M NaOH falls to −12.21 at 600 s, and run 2 with 0.040 M NaOH falls twice as steeply, reaching −12.21 at 300 s and −13.60 at 600 s",
+          "xLabel": "Time (s)",
+          "yLabel": "ln[CV<sup>+</sup>]",
+          "x": { "min": 0, "max": 600, "ticks": [0, 100, 200, 300, 400, 500, 600] },
+          "y": { "min": -14, "max": -10.5, "ticks": [-14, -13.5, -13, -12.5, -12, -11.5, -11, -10.5] },
+          "series": [
+            { "name": "Run 1 (0.020 M NaOH)", "pts": [[0, -10.82], [100, -11.052], [200, -11.283], [300, -11.515], [400, -11.747], [500, -11.978], [600, -12.21]], "mode": "line+points" },
+            { "name": "Run 2 (0.040 M NaOH)", "pts": [[0, -10.82], [100, -11.283], [200, -11.747], [300, -12.21], [400, -12.673], [500, -13.137], [600, -13.6]], "mode": "line+points" }
+          ],
+          "grid": true
+        }
+      ],
+      "ask": "<p>Which of the following best explains why OH<sup>−</sup> is used in large excess and what the two runs show about <i>n</i>, the order of the reaction with respect to OH<sup>−</sup>?</p>",
+      "choices": [
+        "It keeps [OH<sup>−</sup>] nearly constant in a run, so each slope is proportional to [OH<sup>−</sup>]<sup><i>n</i></sup>; the slope doubles when [OH<sup>−</sup>] doubles, so <i>n</i> = 1.",
+        "It keeps [OH<sup>−</sup>] nearly constant in a run, so each slope is proportional to [OH<sup>−</sup>]<sup><i>n</i></sup>; the slope changes by a factor of 2, so <i>n</i> = 2.",
+        "It keeps [OH<sup>−</sup>] nearly constant in a run, so OH<sup>−</sup> cannot affect the rate; the plots for both runs are linear, so <i>n</i> = 0.",
+        "It ensures that all of the CV<sup>+</sup> reacts in each run; the coefficient of OH<sup>−</sup> in the balanced equation is 1, so <i>n</i> = 1."
+      ],
+      "answer": 0,
+      "solution": "<p>In each run [OH<sup>−</sup>] is at least 1000 times [CV<sup>+</sup>], so the reaction uses up a negligible fraction of the OH<sup>−</sup> and [OH<sup>−</sup>] stays essentially constant. The factor k[OH<sup>−</sup>]<sup><i>n</i></sup> then acts as a constant, only [CV<sup>+</sup>] changes during a run, and the slope of each linear ln[CV<sup>+</sup>] plot equals −k[OH<sup>−</sup>]<sup><i>n</i></sup>.</p><p>Comparing the two runs isolates the effect of OH<sup>−</sup>:</p><p>slope<sub>2</sub>/slope<sub>1</sub> = ([OH<sup>−</sup>]<sub>2</sub>/[OH<sup>−</sup>]<sub>1</sub>)<sup><i>n</i></sup>, so 2 = (0.040/0.020)<sup><i>n</i></sup> = 2<sup><i>n</i></sup> and <i>n</i> = 1.</p><p>The reaction is first order in OH<sup>−</sup>. That order comes from comparing the runs, not from the coefficient in the equation.</p>",
+      "rationales": [
+        "Correct. With [OH<sup>−</sup>] effectively constant, each slope equals −k[OH<sup>−</sup>]<sup><i>n</i></sup>, and 2<sup><i>n</i></sup> = 2 gives <i>n</i> = 1.",
+        "The purpose of the excess is right, but the factor by which the slope changes is not the order. The order is the exponent in 2<sup><i>n</i></sup> = 2, which is 1; second order would make the line four times as steep.",
+        "A constant [OH<sup>−</sup>] within a run does not mean that OH<sup>−</sup> has no effect: the two runs have different slopes. The linear plots show the order in CV<sup>+</sup>; zero order in OH<sup>−</sup> would give equal slopes.",
+        "The value of <i>n</i> happens to be right, but an order can never be read from a coefficient of the overall equation; it comes from data. The excess is used to hold [OH<sup>−</sup>] constant."
+      ],
+      "takeaway": "A large excess of one reactant holds its concentration constant within a run; changing that concentration between runs reveals its order."
+    },
+    {
+      "id": "u5b-04",
+      "topic": "5.3",
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>In the gas phase at 500°C, cyclopropane isomerizes to propene in a first-order reaction with a rate constant of 6.70 × 10<sup>−4</sup> s<sup>−1</sup>.</p><p>C<sub>3</sub>H<sub>6</sub>(g) (cyclopropane) → C<sub>3</sub>H<sub>6</sub>(g) (propene)</p><p>A rigid vessel at 500°C initially contains cyclopropane at a concentration of 0.0400 M. What is the concentration of cyclopropane in the vessel after 900 s?</p>",
+      "choices": ["0.0100 M", "0.0159 M", "0.0219 M", "0.0391 M"],
+      "ordered": true,
+      "answer": 2,
+      "solution": "<p>For a first-order reaction, ln[A]<sub>t</sub> − ln[A]<sub>0</sub> = −kt.</p><p>kt = (6.70 × 10<sup>−4</sup> s<sup>−1</sup>)(900 s) = 0.603</p><p>ln[A]<sub>t</sub> = ln(0.0400) − 0.603 = −3.219 − 0.603 = −3.822</p><p>[A]<sub>t</sub> = e<sup>−3.822</sup> = 0.0219 M</p><p>Check: the half-life is 0.693/k ≈ 1030 s, so after 900 s slightly more than half of the cyclopropane (0.0200 M) should remain, which agrees.</p>",
+      "rationales": [
+        "This value comes from using the base-10 logarithm: (0.0400 M)(10<sup>−0.603</sup>) = 0.0100 M. The integrated rate law uses the natural logarithm, so the inverse operation is e<sup>x</sup>, not 10<sup>x</sup>.",
+        "This value treats kt = 0.603 as the fraction that has reacted: (0.0400 M)(1 − 0.603) = 0.0159 M. A first-order decay is exponential, not linear; the fraction remaining is e<sup>−kt</sup>.",
+        "Correct. [A]<sub>t</sub> = (0.0400 M)(e<sup>−0.603</sup>) = 0.0219 M, a little more than half of the starting concentration after a little less than one half-life.",
+        "This value comes from the second-order equation, 1/[A]<sub>t</sub> = 1/0.0400 + 0.603 = 25.6, so [A]<sub>t</sub> = 0.0391 M. The reaction is stated to be first order, and the units of k (s<sup>−1</sup>) confirm it."
+      ],
+      "takeaway": "Use the integrated rate law that matches the stated order; for first order, [A]<sub>t</sub> = [A]<sub>0</sub>e<sup>−kt</sup> with natural logarithms."
+    },
+    {
+      "id": "u5b-05",
+      "topic": "5.4",
+      "also": ["5.5"],
+      "skill": "justify",
+      "difficulty": 1,
+      "stem": "<p>A student proposes that the reaction represented below occurs in a single elementary step.</p><p>2 NO(g) + Cl<sub>2</sub>(g) → 2 NOCl(g)</p><p>Which of the following is the best reason for chemists to doubt that the reaction occurs in one step?</p>",
+      "choices": [
+        "An elementary step cannot have a coefficient of 2 for a reactant, so two NO molecules cannot take part in the same step.",
+        "A reaction that releases energy cannot occur in a single step, because the energy must be released a little at a time.",
+        "Molecules in the gas phase are too far apart to react in a single step, so a reaction between gases needs an intermediate.",
+        "One step would require three molecules to collide at the same instant with enough energy and a suitable orientation."
+      ],
+      "answer": 3,
+      "solution": "<p>The rate of an elementary step depends on how often the particles written in that step collide with enough energy and in the right orientation. A one-step mechanism for this reaction would be termolecular: two NO molecules and one Cl<sub>2</sub> molecule would all have to meet at the same instant.</p><p>Collisions of two particles are common, but the chance that a third particle arrives at exactly that moment, and that the three have sufficient energy and a suitable orientation, is very small. Termolecular elementary steps are therefore rare, and chemists look first for mechanisms built from unimolecular and bimolecular steps.</p>",
+      "rationales": [
+        "Elementary steps can involve two identical particles: 2 NO<sub>2</sub> → NO<sub>3</sub> + NO is an acceptable bimolecular step. The difficulty here is the total of three colliding particles, not the coefficient 2.",
+        "The energy change of a reaction and its number of steps are unrelated. Many single elementary steps are exothermic; the products of such a step are simply lower in energy than its reactants.",
+        "Gas molecules collide constantly, and many gas-phase reactions occur in one bimolecular step. The distance between molecules does not rule out a single step; the low probability of a three-particle collision does.",
+        "Correct. A one-step path is termolecular, and a simultaneous, sufficiently energetic, properly oriented collision of three molecules is far less probable than a collision of two."
+      ],
+      "takeaway": "Elementary steps are almost always unimolecular or bimolecular, because effective simultaneous collisions of three particles are extremely improbable."
+    },
+    {
+      "id": "u5b-06",
+      "topic": "5.5",
+      "skill": "model",
+      "difficulty": 1,
+      "stem": "<p>The graph below shows the distribution of the kinetic energies of the molecules in one sample of a gas at two different temperatures, T<sub>1</sub> and T<sub>2</sub>. The dashed line marks the activation energy, E<sub>a</sub>, of a reaction of the gas. The area under each curve to the right of the dashed line is shaded.</p>",
+      "figures": [
+        {
+          "type": "mb",
+          "alt": "Two kinetic-energy distribution curves for the same gas sample: the curve labeled T1 has a tall, narrow peak at low energy, and the curve labeled T2 is lower and broader with its peak shifted to higher energy. A vertical dashed line labeled Ea lies to the right of both peaks, and the shaded area to the right of the line is much larger under the T2 curve than under the T1 curve",
+          "xLabel": "Kinetic energy",
+          "yLabel": "Number of molecules",
+          "curves": [{ "label": "T<sub>1</sub>", "peak": 1.0 }, { "label": "T<sub>2</sub>", "peak": 1.5 }],
+          "ea": { "at": 2.4, "label": "E<sub>a</sub>", "shade": true }
+        }
+      ],
+      "ask": "<p>Which of the following conclusions is best supported by the graph?</p>",
+      "choices": [
+        "A larger fraction of the molecules has energy of at least E<sub>a</sub> at T<sub>2</sub>, so the reaction is faster at T<sub>2</sub>.",
+        "The activation energy of the reaction is lower at T<sub>2</sub> than at T<sub>1</sub>, so the reaction is faster at T<sub>2</sub>.",
+        "The sample contains more molecules at T<sub>2</sub> than at T<sub>1</sub>, because the curve for T<sub>2</sub> is wider.",
+        "T<sub>1</sub> is the higher temperature, because its curve has the taller peak, so the reaction is faster at T<sub>1</sub>."
+      ],
+      "answer": 0,
+      "solution": "<p>Each curve shows how the molecules of the sample are distributed over kinetic energies. The total area under a curve represents the number of molecules, and it is the same for both curves because the sample is the same. Raising the temperature spreads the distribution toward higher energies, so the curve for the higher temperature (T<sub>2</sub>) is lower and broader, with its peak shifted to the right.</p><p>Only molecules with kinetic energy of at least E<sub>a</sub> can react when they collide. The shaded area to the right of E<sub>a</sub> is larger under the T<sub>2</sub> curve, so a larger fraction of the molecules can react at T<sub>2</sub> and the reaction is faster. E<sub>a</sub> itself is the same line at both temperatures.</p>",
+      "rationales": [
+        "Correct. The shaded area beyond E<sub>a</sub> is larger under the T<sub>2</sub> curve, so more of the collisions at T<sub>2</sub> have enough energy to lead to reaction.",
+        "The graph shows one dashed line for E<sub>a</sub> at both temperatures. Activation energy is a property of the reaction pathway; temperature changes how many molecules can reach it, not its value.",
+        "The total area under each curve, which represents the number of molecules, is the same. A wider curve means that the same molecules are spread over a greater range of energies, not that there are more of them.",
+        "A tall, narrow peak at low energy belongs to the cooler sample. Peak height shows how many molecules have the most probable energy, which is below E<sub>a</sub>; the broader curve, T<sub>2</sub>, is the hotter one."
+      ],
+      "takeaway": "On a Maxwell–Boltzmann plot, compare the areas to the right of E<sub>a</sub>: the hotter, flatter curve has the larger reactive fraction, and E<sub>a</sub> does not move."
+    },
+    {
+      "id": "u5b-07",
+      "topic": "5.6",
+      "also": ["6.2"],
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>The reaction represented below occurs in a single elementary step.</p><p>N<sub>2</sub>O(g) + NO(g) → N<sub>2</sub>(g) + NO<sub>2</sub>(g)</p><p>For the reaction as written, the activation energy is 209 kJ/mol and ΔH is −139 kJ/mol. What is the activation energy of the reverse reaction, in which N<sub>2</sub>(g) and NO<sub>2</sub>(g) form N<sub>2</sub>O(g) and NO(g)?</p>",
+      "choices": ["70 kJ/mol", "139 kJ/mol", "209 kJ/mol", "348 kJ/mol"],
+      "ordered": true,
+      "answer": 3,
+      "solution": "<p>Picture the energy profile. The transition state lies 209 kJ/mol above the reactants. Because ΔH = −139 kJ/mol, the products lie 139 kJ/mol below the reactants.</p><p>The reverse reaction starts at the products and must reach the same transition state. It therefore has to climb the 139 kJ/mol back up to the level of the reactants and then the 209 kJ/mol of the forward barrier:</p><p>E<sub>a</sub>(reverse) = E<sub>a</sub>(forward) − ΔH = 209 kJ/mol − (−139 kJ/mol) = 348 kJ/mol</p>",
+      "rationales": [
+        "This value is 209 − 139 = 70 kJ/mol, which places the products above the reactants. That would be right for an endothermic reaction; here ΔH is negative, so the products are lower and the reverse barrier is larger.",
+        "139 kJ/mol is the size of ΔH, the energy difference between reactants and products. It ignores the barrier: the reverse reaction must also reach the transition state, 209 kJ/mol above the reactants.",
+        "209 kJ/mol is the forward activation energy. The forward and reverse reactions share one transition state but start from different energies, so their activation energies are equal only when ΔH = 0.",
+        "Correct. The products are 139 kJ/mol below the reactants and the transition state is 209 kJ/mol above the reactants, so the reverse barrier is 209 + 139 = 348 kJ/mol."
+      ],
+      "takeaway": "E<sub>a</sub>(reverse) = E<sub>a</sub>(forward) − ΔH, so for an exothermic step the reverse barrier exceeds the forward barrier by the size of ΔH."
+    },
+    {
+      "id": "u5b-08",
+      "topic": "5.8",
+      "also": ["5.2", "5.7"],
+      "skill": "data",
+      "difficulty": 3,
+      "stem": "<p>The initial rate of the reaction represented below was measured in three trials at the same temperature. The data are shown in the table.</p><p>NO<sub>2</sub>(g) + CO(g) → NO(g) + CO<sub>2</sub>(g)</p><p>The following two-step mechanism has been proposed for the reaction.</p><p>Step 1: NO<sub>2</sub>(g) + NO<sub>2</sub>(g) → NO<sub>3</sub>(g) + NO(g)<br>Step 2: NO<sub>3</sub>(g) + CO(g) → NO<sub>2</sub>(g) + CO<sub>2</sub>(g)</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Initial-rate data. Trial 1: 0.20 M NO2, 0.20 M CO, rate 0.020 M/s. Trial 2: 0.40 M NO2, 0.20 M CO, rate 0.080 M/s. Trial 3: 0.40 M NO2, 0.60 M CO, rate 0.080 M/s",
+          "headers": ["Trial", "Initial [NO<sub>2</sub>] (M)", "Initial [CO] (M)", "Initial rate (M/s)"],
+          "rows": [
+            ["1", "0.20", "0.20", "0.020"],
+            ["2", "0.40", "0.20", "0.080"],
+            ["3", "0.40", "0.60", "0.080"]
+          ]
+        }
+      ],
+      "ask": "<p>Which of the following best accounts for the effect of [CO] on the initial rate, as shown by the data in the table?</p>",
+      "choices": [
+        "CO acts as a catalyst in the mechanism, so its concentration does not appear in the rate law for the reaction.",
+        "CO reacts only in step 2, which is fast and follows the slow step 1, so [CO] has no effect on the rate.",
+        "CO reacts only in step 2, which is the slow step, so CO is consumed too slowly to have an effect on the rate.",
+        "The data contradict the mechanism, because the balanced equation requires that rate = k[NO<sub>2</sub>][CO]."
+      ],
+      "answer": 1,
+      "solution": "<p>First find the rate law from the data. From trial 1 to trial 2, [NO<sub>2</sub>] doubles at constant [CO] and the rate quadruples (0.080/0.020 = 4 = 2<sup>2</sup>): second order in NO<sub>2</sub>. From trial 2 to trial 3, [CO] triples at constant [NO<sub>2</sub>] and the rate does not change: zero order in CO. So rate = k[NO<sub>2</sub>]<sup>2</sup>.</p><p>Now compare with the mechanism. If step 1 is the slow step, the rate law is the rate law of step 1, rate = k<sub>1</sub>[NO<sub>2</sub>]<sup>2</sup>, which matches the data. CO enters only in step 2, which must be fast: it consumes NO<sub>3</sub> as quickly as step 1 can supply it, so adding more CO cannot make the overall reaction faster.</p>",
+      "rationales": [
+        "A catalyst is consumed in an early step and regenerated in a later one. CO is a reactant: it is consumed in step 2 and never re-formed, so calling it a catalyst does not explain its zero order.",
+        "Correct. The data give rate = k[NO<sub>2</sub>]<sup>2</sup>, the rate law of step 1, so step 1 is rate-determining and CO reacts only afterward in a fast step.",
+        "If step 2 were the slow step, its reactant CO would appear in the rate law, and tripling [CO] would increase the rate. The unchanged rate in trial 3 shows that the step involving CO is not rate-determining.",
+        "A rate law cannot be written from the coefficients of an overall equation; it comes from data. The measured rate law, rate = k[NO<sub>2</sub>]<sup>2</sup>, agrees with the mechanism if step 1 is slow."
+      ],
+      "takeaway": "A reactant that enters a mechanism only after the rate-determining step is zero order: it is needed for the reaction but does not affect the rate."
+    },
+    {
+      "id": "u5b-09",
+      "topic": "5.9",
+      "also": ["5.7"],
+      "skill": "justify",
+      "difficulty": 2,
+      "stem": "<p>The following mechanism has been proposed for the reaction 2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g).</p><p>Step 1: NO(g) + NO(g) ⇌ N<sub>2</sub>O<sub>2</sub>(g) (fast equilibrium)<br>Step 2: N<sub>2</sub>O<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g) (slow)</p><p>Which of the following gives the rate law that this mechanism predicts for the overall reaction and a valid justification for that rate law?</p>",
+      "choices": [
+        "rate = k[NO]<sup>2</sup>[O<sub>2</sub>], because the slow step is first order in N<sub>2</sub>O<sub>2</sub> and in O<sub>2</sub>, and the equilibrium in step 1 makes [N<sub>2</sub>O<sub>2</sub>] proportional to [NO]<sup>2</sup>.",
+        "rate = k[NO][O<sub>2</sub>], because the slow step is first order in N<sub>2</sub>O<sub>2</sub> and in O<sub>2</sub>, and the equilibrium in step 1 makes [N<sub>2</sub>O<sub>2</sub>] proportional to [NO].",
+        "rate = k[NO]<sup>2</sup>, because O<sub>2</sub> reacts only in step 2, and a reactant that enters a mechanism after the first step cannot affect the rate of the reaction.",
+        "rate = k[NO]<sup>2</sup>[O<sub>2</sub>], because the exponents in the rate law of a reaction are equal to the coefficients of the reactants in the overall balanced equation."
+      ],
+      "answer": 0,
+      "solution": "<p>The slow step sets the rate: rate = k<sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>]. N<sub>2</sub>O<sub>2</sub> is an intermediate (formed in step 1, consumed in step 2), so its concentration must be replaced.</p><p>Step 1 is a fast equilibrium, so its forward and reverse rates are equal: k<sub>1</sub>[NO]<sup>2</sup> = k<sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>], which gives [N<sub>2</sub>O<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>.</p><p>Substituting: rate = k<sub>2</sub>(k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>[O<sub>2</sub>] = k[NO]<sup>2</sup>[O<sub>2</sub>], where k = k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>.</p><p>The exponent 2 comes from the two NO molecules that combine in step 1, and the first-order dependence on O<sub>2</sub> comes from the slow step. The exponents equal the coefficients of the overall equation only because all three reactant molecules are consumed by the end of the slow step in this mechanism; that agreement is not a rule, and a rate law must come from a mechanism or from data.</p>",
+      "rationales": [
+        "Correct. The slow step gives rate = k<sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>], and equal forward and reverse rates in step 1 give [N<sub>2</sub>O<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>, so rate = k[NO]<sup>2</sup>[O<sub>2</sub>].",
+        "The rate law of the slow step is right, but two NO molecules combine in step 1, so k<sub>1</sub>[NO]<sup>2</sup> = k<sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>]. [N<sub>2</sub>O<sub>2</sub>] is therefore proportional to [NO]<sup>2</sup>, not to [NO].",
+        "A reactant has no effect on the rate when it enters the mechanism only after the slow step. Here O<sub>2</sub> reacts in the slow step itself, so [O<sub>2</sub>] must appear; k[NO]<sup>2</sup> is only the forward rate of the fast step 1.",
+        "The rate law is right, but the reason is not: exponents are never taken from the coefficients of an overall equation. They match here only because, in this mechanism, every reactant molecule is consumed by the end of the slow step."
+      ],
+      "takeaway": "For a fast equilibrium followed by a slow step, write the slow step's rate law, then replace the intermediate using forward rate = reverse rate; never use overall coefficients."
+    },
+    {
+      "id": "u5b-10",
+      "topic": "5.10",
+      "also": ["5.7"],
+      "skill": "model",
+      "difficulty": 1,
+      "stem": "<p>An exothermic reaction occurs by a mechanism that consists of three elementary steps. The second step is the slowest of the three. Which of the following describes a reaction energy profile that is consistent with this information? (A climb is the increase in energy from the level at which a step starts to the top of the peak for that step.)</p>",
+      "choices": [
+        "Three peaks with two valleys between them; the climb to the second peak is the smallest climb; the products are higher in energy than the reactants.",
+        "Two peaks with one valley between them; the climb to the second peak is the larger climb; the products are higher in energy than the reactants.",
+        "Three peaks with two valleys between them; the climb to the second peak is the largest climb; the products are lower in energy than the reactants.",
+        "Two peaks with one valley between them; the climb to the second peak is the smaller climb; the products are lower in energy than the reactants."
+      ],
+      "answer": 2,
+      "solution": "<p>Each elementary step has its own transition state, so a three-step mechanism gives a profile with three peaks. Between consecutive peaks the energy drops into a valley, which represents an intermediate; three steps give two intermediates and therefore two valleys.</p><p>The rate of a step is governed by its own activation energy, the climb from the level where the step starts to its peak. The slowest step has the largest activation energy, so the climb from the first valley to the second peak must be the largest of the three.</p><p>The reaction is exothermic, so the products lie lower in energy than the reactants.</p>",
+      "rationales": [
+        "The number of peaks is right, but a slow step has a large barrier, not a small one, and an exothermic reaction ends below its starting level. The smallest climb would make the second step the fastest.",
+        "Two peaks would mean two elementary steps: the number of peaks equals the number of steps, not the number of intermediates. Products that are higher than the reactants would also describe an endothermic reaction.",
+        "Correct. Three steps give three peaks separated by two valleys, the slowest step has the largest activation energy, and an exothermic reaction ends lower than it starts.",
+        "The products are correctly lower, but two peaks represent only two steps, and the slowest step needs the largest climb. The two intermediates of a three-step mechanism are valleys, not peaks."
+      ],
+      "takeaway": "On a multistep profile, peaks count the elementary steps, valleys are intermediates, and the slowest step is the one with the largest climb."
+    },
+    {
+      "id": "u5b-11",
+      "topic": "5.11",
+      "also": ["5.5", "5.6"],
+      "skill": "justify",
+      "difficulty": 2,
+      "stem": "<p>The rate of the reaction represented below is increased in two separate experiments. In the first experiment, an iron catalyst is added while the temperature is held constant. In the second experiment, the reaction mixture is heated and no catalyst is added.</p><p>N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g)</p><p>Which of the following correctly contrasts the ways in which the two changes increase the rate of the reaction?</p>",
+      "choices": [
+        "The catalyst provides a pathway with a lower activation energy, and heating also lowers the activation energy of the reaction.",
+        "The catalyst raises the average kinetic energy of the molecules, whereas heating lowers the activation energy of the reaction.",
+        "The catalyst provides a pathway with a lower activation energy, whereas heating makes ΔH of the reaction more negative.",
+        "The catalyst provides a pathway with a lower activation energy, whereas heating increases the fraction of molecules with energy of at least E<sub>a</sub>."
+      ],
+      "answer": 3,
+      "solution": "<p>The rate depends on the fraction of collisions that have energy of at least the activation energy, E<sub>a</sub>. That fraction can be increased in two different ways.</p><p>The iron catalyst gives the reaction a different mechanism (N<sub>2</sub> and H<sub>2</sub> adsorb on the metal surface, where their bonds are weakened) with a lower activation energy. At constant temperature the molecules have the same distribution of kinetic energies as before, but more of them can now get over the lower barrier.</p><p>Heating does not change the pathway or its E<sub>a</sub>. It shifts the distribution of molecular energies toward higher values, so a larger fraction of the molecules has energy of at least the unchanged E<sub>a</sub>. Neither change alters ΔH.</p>",
+      "rationales": [
+        "The first half is right, but heating does not lower a barrier. Activation energy belongs to the pathway; a higher temperature only gives more molecules enough energy to get over the same barrier.",
+        "This reverses the two effects. Average kinetic energy depends only on temperature, which is constant when the catalyst is added, and heating changes the energies of the molecules, not the activation energy.",
+        "The first half is right, but ΔH is fixed by the energies of the reactants and products, and it does not control the rate. Heating speeds the reaction by increasing the fraction of sufficiently energetic collisions.",
+        "Correct. A catalyst lowers the barrier by changing the pathway, while a higher temperature leaves the barrier unchanged and increases the fraction of molecules able to get over it."
+      ],
+      "takeaway": "A catalyst lowers E<sub>a</sub> by changing the pathway; a higher temperature increases the fraction of molecules with energy of at least E<sub>a</sub>. Neither changes ΔH."
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "kind": "frq",
+  "packet": "u1frq",
+  "unit": 1,
+  "frqs": [
+    {
+      "id": "u1-frq2",
+      "kind": "short",
+      "points": 4,
+      "title": "Identifying the halogen in a potassium halide",
+      "topics": [
+        "1.1",
+        "1.3",
+        "1.4",
+        "1.8"
+      ],
+      "intro": "<p>A white crystalline solid is known to be a pure compound of potassium and one halogen, X. The formula of the compound is KX. A chemist performs an elemental analysis of a sample of the compound. The results are shown in the table below.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of elemental analysis data. Mass of the sample of KX: 2.500 g. Mass of potassium in the sample: 0.821 g.",
+          "headers": [
+            "Quantity",
+            "Mass (g)"
+          ],
+          "rows": [
+            [
+              "Sample of KX",
+              "2.500"
+            ],
+            [
+              "Potassium in the sample",
+              "0.821"
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "<p>Calculate the number of moles of potassium in the sample.</p>",
+          "points": 1,
+          "topic": "1.1",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct calculated value: 0.821 g K × (1 mol K/39.10 g K) = 0.0210 mol K. Accept 0.021 mol."
+            }
+          ],
+          "model": "<p>The molar mass of potassium is 39.10 g/mol.</p><p>0.821 g K × (1 mol K/39.10 g K) = 0.0210 mol K</p>",
+          "errors": "<p>Dividing the mass of the whole sample by the molar mass of potassium, 2.500 g/(39.10 g/mol) = 0.0639 mol, treats the sample as if it were pure potassium.</p><p>Dividing by the atomic number of potassium (19) instead of its molar mass gives 0.0432 mol.</p><p>Multiplying the mass by the molar mass instead of dividing gives 32.1, whose units (g<sup>2</sup>/mol) show that it is not a number of moles.</p>",
+          "numeric": {
+            "value": 0.021,
+            "tol": 0.02,
+            "unit": "mol"
+          }
+        },
+        {
+          "label": "(b)",
+          "prompt": "<p>Determine the molar mass of X, and identify the halogen X. Show the work that supports your answer.</p>",
+          "points": 1,
+          "topic": "1.3",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct molar mass with supporting work and the correct identification, consistent with part (a): mass of X = 2.500 g − 0.821 g = 1.679 g; because the formula is KX, mol X = mol K = 0.0210 mol; molar mass of X = 1.679 g/0.0210 mol = 80.0 g/mol, so X is bromine. Accept the equivalent method 2.500 g/0.0210 mol = 119 g/mol for KX, then 119 g/mol − 39.10 g/mol = 80 g/mol. Accept the equivalent mass-ratio method, 39.10 g/mol × (1.679 g/0.821 g) = 80.0 g/mol. Accept values from 79.9 to 80.0 g/mol. The identification must follow from the calculated molar mass."
+            }
+          ],
+          "model": "<p>Everything in the sample that is not potassium is X:</p><p>mass of X = 2.500 g − 0.821 g = 1.679 g</p><p>The formula KX shows that the compound contains one mole of X for every mole of K, so the sample contains 0.0210 mol of X.</p><p>molar mass of X = 1.679 g/0.0210 mol = 80.0 g/mol</p><p>The halogen with a molar mass closest to 80.0 g/mol is bromine, Br (79.90 g/mol). The other halogens are far from this value (Cl 35.45 g/mol, I 126.90 g/mol), so X is bromine and the compound is KBr.</p>",
+          "errors": "<p>Dividing the mass of the whole sample by the moles of potassium gives 119 g/mol. That is the molar mass of the compound KX, not of X; a response that stops there and chooses the halogen closest to 119 g/mol (iodine) does not earn the point.</p><p>Dividing the mass of potassium (0.821 g) instead of the mass of X (1.679 g) by 0.0210 mol simply returns 39.1 g/mol, the molar mass of potassium.</p><p>Naming bromine with no calculation of the molar mass does not earn the point, because the identification must follow from the data.</p>",
+          "numeric": {
+            "value": 80.0,
+            "tol": 0.02,
+            "unit": "g/mol"
+          }
+        },
+        {
+          "label": "(c)",
+          "prompt": "<p>A second sample, obtained from a different supplier, is a mixture of KX and a small amount of potassium chloride, KCl. Predict whether the mass percent of potassium in the second sample is greater than, less than, or equal to the mass percent of potassium in pure KX. Justify your prediction.</p>",
+          "points": 1,
+          "topic": "1.4",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct prediction with a valid justification: greater than, because KCl has a larger mass percent of potassium than KX (39.10/74.55 = 52.4% compared with 0.821/2.500 = 32.8%), so a mixture of the two has a mass percent of potassium above that of pure KX. Accept a justification without calculated percentages that states that a chlorine atom has a smaller mass than an atom of X, so potassium makes up a larger fraction of the mass of KCl than of KX. If an incorrect halogen was identified in part (b), a prediction and justification that are consistent with that halogen earn the point."
+            }
+          ],
+          "model": "<p>The mass percent of potassium in the second sample is greater than that in pure KX.</p><p>Pure KX: (0.821 g/2.500 g) × 100 = 32.8% K by mass.</p><p>KCl: (39.10 g/mol)/(39.10 g/mol + 35.45 g/mol) × 100 = (39.10/74.55) × 100 = 52.4% K by mass.</p><p>Both compounds contain one potassium atom per formula unit, but a chlorine atom has a smaller mass than an atom of X, so potassium accounts for a larger fraction of the mass of KCl. The mass percent of potassium in a mixture lies between the values for its two components, so any KCl in the sample raises the value above 32.8%.</p>",
+          "errors": "<p>Answering “equal to” because both compounds contain one potassium per formula unit confuses the ratio of atoms with the ratio of masses.</p><p>Answering “less than” because the sample is impure, or because some KX has been replaced, assumes that the contaminant contains no potassium; KCl is richer in potassium by mass than KX.</p><p>Writing “greater than” with no comparison of the composition of KCl with that of KX does not earn the point, because the justification is missing.</p>"
+        },
+        {
+          "label": "(d)",
+          "prompt": "<p>Predict the formula of the compound that forms between calcium and X. Explain your prediction in terms of the valence electrons of an atom of each element.</p>",
+          "points": 1,
+          "topic": "1.8",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct formula with a valid explanation, consistent with the halogen identified in part (b): CaBr<sub>2</sub>, because a calcium atom has two valence electrons and loses both to form Ca<sup>2+</sup>, whereas an atom of X has seven valence electrons and gains one to form X<sup>−</sup>, so two X<sup>−</sup> ions are required for each Ca<sup>2+</sup> ion. Accept CaX<sub>2</sub>."
+            }
+          ],
+          "model": "<p>The formula is CaBr<sub>2</sub>.</p><p>A calcium atom (group 2) has two valence electrons, 4s<sup>2</sup>. It loses both of them to form the ion Ca<sup>2+</sup>, which has the electron configuration of argon.</p><p>An atom of X is a halogen (group 17) with seven valence electrons, 4s<sup>2</sup>4p<sup>5</sup> for bromine. It gains one electron to fill its p subshell and forms the ion Br<sup>−</sup>, just as it does in KBr.</p><p>The compound is electrically neutral, so the 2+ charge of one Ca<sup>2+</sup> ion is balanced by two Br<sup>−</sup> ions: CaBr<sub>2</sub>.</p>",
+          "errors": "<p>Writing CaBr by analogy with KBr ignores the fact that calcium has two valence electrons whereas potassium has one.</p><p>Writing Ca<sub>2</sub>Br reverses the subscripts: the subscripts give the numbers of ions needed to balance the charges, so the ion with the smaller charge (Br<sup>−</sup>) has the larger subscript.</p><p>Giving the correct formula with only “calcium is 2+ and bromide is 1−” does not address valence electrons; the response must state how many valence electrons each atom has and how many it loses or gains.</p>"
+        }
+      ]
+    },
+    {
+      "id": "u1-frq3",
+      "kind": "short",
+      "points": 4,
+      "title": "Photoelectron spectra of two neighboring nonmetals",
+      "topics": [
+        "1.5",
+        "1.6",
+        "1.7"
+      ],
+      "intro": "<p>Elements Q and R are next to each other in the same period of the periodic table. The photoelectron spectrum of element Q is shown below.</p>",
+      "figures": [
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum of element Q with five peaks. From left to right: 239 MJ/mol with relative height 2, 22.7 MJ/mol with relative height 2, 16.5 MJ/mol with relative height 6, 2.05 MJ/mol with relative height 2, and 1.00 MJ/mol with relative height 4.",
+          "peaks": [
+            {
+              "be": 239,
+              "n": 2
+            },
+            {
+              "be": 22.7,
+              "n": 2
+            },
+            {
+              "be": 16.5,
+              "n": 6
+            },
+            {
+              "be": 2.05,
+              "n": 2
+            },
+            {
+              "be": 1.0,
+              "n": 4,
+              "label": "1.00"
+            }
+          ],
+          "showBE": true,
+          "range": [
+            0.1,
+            1000
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "<p>Identify element Q, and write the complete ground-state electron configuration of an atom of Q. Justify your identification using the heights of the peaks in the spectrum.</p>",
+          "points": 1,
+          "topic": "1.6",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct element and electron configuration with valid evidence: sulfur, 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>4</sup>, because the relative heights of the five peaks (2, 2, 6, 2 and 4) show that the atom has 16 electrons. Accept evidence that the peak at the lowest binding energy (3p) is twice as tall as the 3s peak and so represents four electrons. Accept [Ne]3s<sup>2</sup>3p<sup>4</sup>."
+            }
+          ],
+          "model": "<p>Q is sulfur, S: 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>4</sup>.</p><p>Each peak represents one subshell, and the height of a peak is proportional to the number of electrons in that subshell. From the highest binding energy to the lowest, the five peaks are 1s, 2s, 2p, 3s and 3p, and their relative heights are 2 : 2 : 6 : 2 : 4. The peak at 16.5 MJ/mol is three times as tall as the peak at 22.7 MJ/mol, as expected for 2p<sup>6</sup> and 2s<sup>2</sup>, and the peak at 1.00 MJ/mol is twice as tall as the peak at 2.05 MJ/mol, so the 3p subshell holds four electrons.</p><p>The atom has 2 + 2 + 6 + 2 + 4 = 16 electrons. A neutral atom with 16 electrons has 16 protons, so Q is sulfur.</p>",
+          "errors": "<p>Counting the peaks instead of the electrons (five peaks, so the element with atomic number 5) confuses the number of occupied subshells with the number of electrons.</p><p>Assuming that the last peak represents a full 3p subshell (six electrons) gives argon; the last peak is only two-thirds as tall as the 2p peak.</p><p>Writing 3p<sup>4</sup> correctly but naming oxygen (2p<sup>4</sup>), the element above sulfur in the same group, ignores the 3s and 3p peaks.</p><p>Giving the element and configuration without referring to the peak heights does not earn the point.</p>"
+        },
+        {
+          "label": "(b)",
+          "prompt": "<p>The photoelectron spectrum of element R is shown below. The horizontal axis of this spectrum does not cover the same range as the axis of the spectrum of Q, so compare the labeled binding energies rather than the positions of the peaks on the page. Each peak in the spectrum of R is at a higher binding energy than the corresponding peak in the spectrum of Q. Explain this observation in terms of Coulomb’s law and the structures of the two atoms.</p>",
+          "figures": [
+            {
+              "type": "pes",
+              "alt": "Photoelectron spectrum of element R with five peaks. From left to right: 273 MJ/mol with relative height 2, 26.8 MJ/mol with relative height 2, 20.2 MJ/mol with relative height 6, 2.44 MJ/mol with relative height 2, and 1.25 MJ/mol with relative height 5.",
+              "peaks": [
+                {
+                  "be": 273,
+                  "n": 2
+                },
+                {
+                  "be": 26.8,
+                  "n": 2
+                },
+                {
+                  "be": 20.2,
+                  "n": 6
+                },
+                {
+                  "be": 2.44,
+                  "n": 2
+                },
+                {
+                  "be": 1.25,
+                  "n": 5
+                }
+              ],
+              "showBE": true,
+              "range": [
+                0.1,
+                1000
+              ]
+            }
+          ],
+          "points": 1,
+          "topic": "1.6",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a valid explanation: the nucleus of an atom of R contains more protons (17) than the nucleus of an atom of Q (16), so it exerts a stronger Coulombic attraction on the electrons in each subshell, which occupy the same shells in both atoms; more energy is therefore required to remove each electron from R. Accept “greater nuclear charge” or “greater effective nuclear charge” in place of the numbers of protons. Numbers of protons must be consistent with the identification in part (a). A reference to the trend across a period, or to the number of electrons, without the nuclear charge does not earn the point."
+            }
+          ],
+          "model": "<p>The spectrum of R has the same five peaks as that of Q (1s, 2s, 2p, 3s and 3p), but its last peak represents five electrons, so an atom of R has 17 electrons and 17 protons, one more proton than an atom of Q (16).</p><p>The electrons in a given subshell are in the same shell in both atoms, so they are at a similar distance from the nucleus and are shielded by the same inner electrons. According to Coulomb’s law, the force of attraction between the nucleus and an electron increases as the charge of the nucleus increases. The nucleus of R, with its greater charge, attracts the electrons in every subshell more strongly than the nucleus of Q does, so more energy is needed to remove an electron from each subshell of R. Each peak of R is therefore at a higher binding energy.</p>",
+          "errors": "<p>Stating only that R is farther to the right in the period, or that binding energy (or ionization energy) increases across a period, names a trend and explains nothing.</p><p>Stating that R has more electrons does not explain the shift: additional electrons increase electron–electron repulsion, which by itself would lower the binding energies. The cause is the additional proton in the nucleus.</p><p>Stating that R is “closer to a full octet” or “wants an electron more” is not an explanation in terms of charge and attraction.</p><p>Stating that the electrons of R are in shells closer to the nucleus is incorrect: the same shells are occupied in both atoms.</p>"
+        },
+        {
+          "label": "(c)",
+          "prompt": "<p>The table below gives the radius of an atom of R and the radii of two ions. Explain why the R<sup>−</sup> ion is larger than the R atom.</p>",
+          "figures": [
+            {
+              "type": "table",
+              "alt": "Table of radii. R atom: 99 pm. R ion with a 1− charge: 181 pm. Q ion with a 2− charge: 184 pm.",
+              "headers": [
+                "Species",
+                "Radius (pm)"
+              ],
+              "rows": [
+                [
+                  "R atom",
+                  "99"
+                ],
+                [
+                  "R<sup>−</sup> ion",
+                  "181"
+                ],
+                [
+                  "Q<sup>2−</sup> ion",
+                  "184"
+                ]
+              ]
+            }
+          ],
+          "points": 1,
+          "topic": "1.7",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a valid explanation: the R<sup>−</sup> ion has the same nuclear charge as the R atom (17 protons) but one more electron in the same valence shell (n = 3), so the repulsion among the electrons is greater and the electron cloud expands. Accept the statement that the same number of protons attracts a larger number of electrons, so each valence electron is held less tightly."
+            }
+          ],
+          "model": "<p>The R atom and the R<sup>−</sup> ion have the same nucleus, with 17 protons, so the nuclear charge that attracts the electrons is the same in both.</p><p>The ion has 18 electrons and the atom has 17. The added electron enters the 3p subshell, which is in the same shell (n = 3) as the other valence electrons, so no new shell is occupied. With eight electrons instead of seven in the valence shell, the repulsion among the valence electrons is greater, while the attraction from the nucleus has not changed. The valence electrons therefore move farther apart and farther from the nucleus, and the ion is larger than the atom.</p><p>The orbital diagrams below show the valence shell of the atom and of the ion.</p>",
+          "modelFigures": [
+            {
+              "type": "orbitals",
+              "alt": "Orbital diagrams of the n = 3 shell. R atom: the 3s box holds a pair of electrons, two of the three 3p boxes hold a pair, and the third 3p box holds one electron (seven electrons). R ion with a 1− charge: the 3s box and all three 3p boxes hold a pair of electrons (eight electrons).",
+              "rows": [
+                {
+                  "label": "R atom",
+                  "subshells": [
+                    {
+                      "name": "3s",
+                      "boxes": [
+                        "ud"
+                      ]
+                    },
+                    {
+                      "name": "3p",
+                      "boxes": [
+                        "ud",
+                        "ud",
+                        "u"
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "label": "R<sup>−</sup> ion",
+                  "subshells": [
+                    {
+                      "name": "3s",
+                      "boxes": [
+                        "ud"
+                      ]
+                    },
+                    {
+                      "name": "3p",
+                      "boxes": [
+                        "ud",
+                        "ud",
+                        "ud"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "errors": "<p>Stating that the ion has an additional occupied shell is incorrect: the added electron enters the partly filled 3p subshell, so the highest occupied shell is still n = 3.</p><p>Stating that the nuclear charge (or the number of protons) decreases when the ion forms is incorrect: gaining an electron does not change the nucleus.</p><p>Stating only that “anions are larger than their atoms” or that “the ion has more electrons” repeats the observation; the response must link the added electron to greater electron–electron repulsion at an unchanged nuclear charge.</p>"
+        },
+        {
+          "label": "(d)",
+          "prompt": "<p>The Q<sup>2−</sup> ion and the R<sup>−</sup> ion contain the same number of electrons. Explain why the Q<sup>2−</sup> ion (184 pm) is larger than the R<sup>−</sup> ion (181 pm).</p>",
+          "points": 1,
+          "topic": "1.7",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a valid explanation: the two ions have the same electron configuration (18 electrons in the same shells), but the nucleus of Q<sup>2−</sup> contains fewer protons (16) than the nucleus of R<sup>−</sup> (17), so the electrons of Q<sup>2−</sup> are attracted less strongly and are held farther from the nucleus. Accept “smaller nuclear charge” in place of the numbers of protons. Numbers of protons must be consistent with the identification in part (a)."
+            }
+          ],
+          "model": "<p>Both ions have 18 electrons in the configuration 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>, so the same shells are occupied, the shielding by inner electrons is the same, and the repulsion among the electrons is the same.</p><p>The ions differ in nuclear charge: the nucleus of Q<sup>2−</sup> has 16 protons and the nucleus of R<sup>−</sup> has 17. By Coulomb’s law, the smaller nuclear charge of Q<sup>2−</sup> exerts a weaker attraction on the same arrangement of electrons, so the electrons of Q<sup>2−</sup> are held less tightly and are, on average, farther from the nucleus. The Q<sup>2−</sup> ion is therefore slightly larger.</p>",
+          "errors": "<p>Stating that Q<sup>2−</sup> is larger because it has more electrons, or more electron–electron repulsion, than R<sup>−</sup> is incorrect: both ions have 18 electrons. Their numbers of protons differ.</p><p>Stating that Q<sup>2−</sup> has more occupied shells is incorrect: both ions have the configuration of argon.</p><p>Stating that radius decreases from left to right across a period, or that Q<sup>2−</sup> “has a larger negative charge,” restates the observation without giving a cause. The response must compare the nuclear charges acting on the same number of electrons.</p>"
+        }
+      ]
+    }
+  ]
+}

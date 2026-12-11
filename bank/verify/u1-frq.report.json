@@ -1,0 +1,23 @@
+{
+  "checked": 18,
+  "validatorPassed": true,
+  "mismatches": [],
+  "fixes": [
+    "u1-frq1(b) rubric: stated that both the diagram and the peak are required for the single point; accept paired arrows in either order.",
+    "u1-frq1(d) rubric: added an Accept note for the additional-shell / greater-shielding route when linked to attraction; added that atomic size with no link to attraction does not earn the point.",
+    "u1-frq1(g) rubric: added the equivalent justification (crucible holds all the Mg atoms but too few O atoms for 1:1); prediction alone earns nothing.",
+    "u1-frq1(i): numeric tolerance tightened from 0.005 to 0.002 so the auto-check matches the rubric range 88.0-88.2%; wrote out the accepted algebraic route x(40.30/24.30) + (0.500 - x) = 0.790.",
+    "u1-frq2(b) rubric: added the mass-ratio route 39.10 x (1.679/0.821) = 80.0 g/mol; identification must follow from the calculated molar mass.",
+    "u1-frq2(c) rubric: added 'consistent with an incorrect halogen from part (b)' credit.",
+    "u1-frq3(b) prompt: added a sentence telling the student that the two spectra are drawn on different horizontal ranges, so compare labeled binding energies, not positions on the page.",
+    "u1-frq3(b) rubric: proton numbers consistent with part (a); trend-only or electron-count-only answers do not earn the point."
+  ],
+  "concerns": [
+    "site/fig.js (not edited, shared renderer): in u1-frq3 the spectrum of Q is drawn on a 1000-0.1 MJ/mol axis and the spectrum of R on a 1000-1 axis, because the axis minimum is floor(log10(lowest BE) - 0.04). R's peaks therefore sit farther right on the page than Q's although their binding energies are higher. Mitigated by a sentence in the (b) prompt; the real fix is a shared-axis option in the PES renderer.",
+    "site/fig.js: the 3p peak of Q is labeled '1', not '1.00' (String(be)); the prompt and model call it the peak at 1.00 MJ/mol. Mass-spectrum bars likewise read 79%, 10%, 11% while the alt text and model use 79.0%, 10.0%, 11.0%. Neither changes an answer.",
+    "u1-frq1(b) is one point for two separate tasks (orbital diagram and PES peak). Left as written because the question is fixed at ten 1-point parts; a student who gets one of the two scores 0 for the part.",
+    "u1-frq1(i) is a four-step calculation worth 1 point; on an AP exam it would more likely carry 2.",
+    "'numeric' is not read anywhere in site/*.js or tools/build.mjs, so the tolerances are not currently applied by the app.",
+    "The four writer-flagged items (u1a-08, u1d-06, u1b-09, u1b-10) are multiple-choice items in u1a/u1b/u1d, not in the FRQ files; read but not edited. All four keys check out: u1a-08 gives 32.0 g/mol and N (14.0); u1d-06 key is right and the flagged distractor pairs the right direction with a wrong reason; u1b-09 circle sizes follow 186/102/99/181 pm closely enough (Cl drawn about 10% large); u1b-10 now uses 68.926 and 70.925 amu and gives 60.1%."
+  ]
+}

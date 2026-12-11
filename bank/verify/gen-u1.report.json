@@ -1,0 +1,25 @@
+{
+ "file": "site/gen-u1.js",
+ "generators": [
+  "u1-mole-count",
+  "u1-avg-mass",
+  "u1-empirical",
+  "u1-mixture",
+  "u1-config",
+  "u1-pes"
+ ],
+ "samplesSolved": 72,
+ "mismatches": 0,
+ "fixes": [
+  "u1-pes (identify): the same-group distractor gave wrong peak counts for groups 1-2 going down a period (Mg 'would show 3 peaks' for a Be spectrum, Na 3 for Li, K 5 for Na, Ca 5 for Mg; correct 4, 4, 6, 6). The count now comes from the number of occupied subshells.",
+  "u1-config (ion): distractors for Cr2+, Cr3+ and Cu2+ were built from Aufbau-only neutral atoms. That produced false statements: '4s1 3d9 is correct for a charge of 1+' (Cu+ is [Ar]3d10), '4s1 3d4 is correct for 1+' (Cr+ is [Ar]3d5), and '4s2 3d4 is the neutral chromium atom'. They are now built from the actual ground states (Cr 4s1 3d5, Cu 4s1 3d10), and the 'keeps one 4s electron' variant is no longer used for those two elements.",
+  "u1-config (unpaired): the 3d-first distractor for Cu2+ said it 'keeps the 4s pair' (implying neutral Cu is 4s2 3d9). It now starts from the actual ground state and says 'keeps the 4s electron' when there is only one.",
+  "u1-avg-mass (identify): selenium (78.97 amu) was ruled out for a bromine spectrum as 'less than the lightest isotope, 79 amu', which is false because Br-79 is 78.92 amu. The outside-the-range argument now needs a 0.3 amu margin. Otherwise a new explanation is used: the mass would need nearly all atoms at that isotope.",
+  "u1-avg-mass (abund): the 50.0% distractor is now dropped when the answer is within 4 percentage points of 50%. Before, natural silver could show 48.2% / 50.0% / 51.8%, a test of rounding rather than chemistry.",
+  "u1-mole-count (mass): the 'inverted first step' distractor's explanation left out that the result was then multiplied by the molar mass. It now describes the arithmetic actually done."
+ ],
+ "unresolved": [
+  "u1-mixture: the correct answer is skewed toward the higher positions (positions 42/60/90/108 over 300 seeds). It passes the test tool, but more large-value distractors in the percent modes would even it out.",
+  "PES data: Al 2p = 7.79 MJ/mol is taken from the AUTHOR_GUIDE table. It agrees with the trend between Mg and Si, but some published tables list 7.19. It was left unchanged because the guide is the project's reference."
+ ]
+}

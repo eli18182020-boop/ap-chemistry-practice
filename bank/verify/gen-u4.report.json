@@ -1,0 +1,29 @@
+{
+ "file": "site/gen-u4.js",
+ "generators": [
+  "u4-limiting",
+  "u4-percent-yield",
+  "u4-titration",
+  "u4-solution-stoich",
+  "u4-oxidation-number",
+  "u4-gas-stoich",
+  "u4-redox-agent"
+ ],
+ "samplesSolved": 84,
+ "mismatches": 0,
+ "fixes": [
+  "u4-gas-stoich: pressure in atm was printed to 3 s.f. (1.035 shown as 1.04) but the key used the unrounded value; 71 of 600 keys disagreed with the printed data. The value is now rounded before use.",
+  "u4-gas-stoich: worked solutions converted torr to atm at 3 s.f. and then computed with the exact value (28% of torr questions showed drift). The conversion is now printed to 4 s.f., and seeds whose printed chain would not give the key are rejected.",
+  "u4-limiting, u4-percent-yield, u4-titration, u4-solution-stoich, u4-gas-stoich: in 25-35% of solutions the printed 3-s.f. intermediates did not reproduce the printed answer (e.g. '34.6 g ÷ 43.0 g × 100 = 80.4%'). Intermediates are now a 4-s.f. guard-digit chain built from the printed values, and make() returns null when that chain disagrees with the exact 3-s.f. key. Rechecked over 600 seeds each: no drift apart from exact half-way ties.",
+  "u4-titration: removed the molarity x1000 distractor (choices such as '358 M', which is physically impossible) and added a real error: dividing the moles by the titrant volume instead of the sample volume.",
+  "u4-redox-agent: the key's species appeared in 3 of 4 choices whenever both of its wrong-reason variants were drawn, and it was never outnumbered (a test-wiseness cue). Choices now follow the AP 2x2 pattern (right or wrong species, true or false reason). Measured over 600 seeds: species counts are tied in 573, and in the other 27 the key's species is in the minority.",
+  "u4-oxidation-number, u4-redox-agent: topic was 4.7 (Types of Reactions), but oxidation numbers and oxidizing/reducing agents are 4.9; changed to 4.9 (redox-agent keeps also 4.7).",
+  "u4-oxidation-number: N2O now asks for the average oxidation number, because its two N atoms are not equivalent; the solution note no longer hard-codes 'sulfur'.",
+  "u4-gas-stoich: Ca(OH)2 from CaH2 + H2O changed from (aq) to (s), since it is only slightly soluble.",
+  "shared usable(): only formulas the test's \\bNaN\\b check actually trips (NaN3) are excluded now, which re-enables AgNO3 + NaCl in u4-solution-stoich."
+ ],
+ "unresolved": [
+  "Minor: answer positions are uneven but pass the tool: u4-titration 46/50/114/90 and u4-percent-yield 45/107/115/33 out of 300.",
+  "Judgement call left as is: factor-of-1000 and factor-of-760 unit-error distractors in u4-solution-stoich (e.g. '2070 g') and u4-gas-stoich are kept because they are real unit slips, though some are implausibly large."
+ ]
+}

@@ -1,0 +1,146 @@
+{
+  "kind": "frq",
+  "packet": "u6frq",
+  "unit": 6,
+  "frqs": [
+    {
+      "id": "u6-frq1",
+      "kind": "long",
+      "points": 10,
+      "title": "Enthalpy of formation of magnesium oxide from calorimetry and Hess's law",
+      "topics": ["6.4", "6.6", "6.9", "6.8", "6.1", "6.2", "4.5"],
+      "intro": "<p>The standard enthalpy of formation of magnesium oxide, MgO(s), is the enthalpy change of the reaction represented by the following equation.</p><p>Mg(s) + ½ O<sub>2</sub>(g) → MgO(s)</p><p>Magnesium burns in oxygen with an intensely hot flame, so this reaction cannot be carried out in a coffee-cup calorimeter. A student therefore determines its enthalpy change indirectly, by combining the three reactions listed in the second table below.</p><p>The student carries out two experiments in a calorimeter made of two nested polystyrene cups with a lid. In each experiment the student measures the temperature of 100.0 mL of 1.00 M HCl(aq) in the calorimeter, adds a weighed sample of a solid, stirs the mixture, and records the maximum temperature that is reached. The data are shown in the first table below.</p><p>Assume that the HCl(aq) has a density of 1.00 g/mL, that the mass of the added solid is negligible compared with the mass of the solution, and that each mixture has a specific heat capacity of 4.18 J/(g·°C). The value of ΔH for reaction 2 shown in the second table was calculated by the student from the data of Experiment 2.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Data table for the two calorimetry experiments. Experiment 1: 0.243 g of Mg(s) added to 100.0 mL of 1.00 M HCl(aq); initial temperature 22.0 °C, maximum temperature 33.0 °C. Experiment 2: 1.209 g of MgO(s) added to 100.0 mL of 1.00 M HCl(aq); initial temperature 22.0 °C, maximum temperature 32.5 °C.",
+          "headers": ["Experiment", "Solid added", "Mass of solid (g)", "Volume of 1.00 M HCl(aq) (mL)", "Initial temperature (°C)", "Maximum temperature (°C)"],
+          "rows": [
+            ["1", "Mg(s)", "0.243", "100.0", "22.0", "33.0"],
+            ["2", "MgO(s)", "1.209", "100.0", "22.0", "32.5"]
+          ],
+          "caption": "Calorimetry data"
+        },
+        {
+          "type": "table",
+          "alt": "Table of three thermochemical equations. Reaction 1: Mg(s) + 2 HCl(aq) → MgCl2(aq) + H2(g), enthalpy change to be calculated in part (c). Reaction 2: MgO(s) + 2 HCl(aq) → MgCl2(aq) + H2O(l), enthalpy change −146 kJ per mole of reaction. Reaction 3: H2(g) + ½ O2(g) → H2O(l), enthalpy change −285.8 kJ per mole of reaction.",
+          "headers": ["Reaction", "Equation", "ΔH (kJ/mol<sub>rxn</sub>)"],
+          "rows": [
+            ["1", "Mg(s) + 2 HCl(aq) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g)", "to be calculated in part (c)"],
+            ["2", "MgO(s) + 2 HCl(aq) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>O(l)", "−146"],
+            ["3", "H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l)", "−285.8"]
+          ],
+          "caption": "Reactions combined by the student"
+        }
+      ],
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "<p>Identify the limiting reactant in Experiment 1. Justify your answer with a calculation.</p>",
+          "points": 1,
+          "topic": "4.5",
+          "rubric": [
+            { "pts": 1, "criterion": "For the correct answer with a supporting calculation: Mg is the limiting reactant, because 0.243 g ÷ 24.30 g/mol = 0.0100 mol Mg requires only 0.0200 mol HCl and (0.1000 L)(1.00 mol/L) = 0.100 mol HCl is present. Accept the equivalent comparison that 0.100 mol HCl could react with 0.0500 mol Mg, which is more than the 0.0100 mol Mg present." }
+          ],
+          "model": "<p>mol Mg = 0.243 g × (1 mol/24.30 g) = 0.0100 mol</p><p>mol HCl = 0.1000 L × 1.00 mol/L = 0.100 mol</p><p>The equation requires 2 mol HCl for each 1 mol Mg, so 0.0100 mol Mg needs 0.0100 mol × 2 = 0.0200 mol HCl. Because 0.100 mol HCl is available, HCl is in excess and Mg is the limiting reactant.</p>",
+          "errors": "<p>Comparing 0.0100 mol with 0.100 mol and choosing Mg only because its number of moles is smaller does not earn the point: the 1 : 2 mole ratio has to be used (here the conclusion happens to be the same, but the reasoning is not valid). Comparing the masses of the reactants, or leaving the volume in mL so that the amount of HCl comes out as 100 mol, are also common errors.</p>"
+        },
+        {
+          "label": "(b)",
+          "prompt": "<p>Calculate the amount of heat, in kJ, absorbed by the solution in Experiment 1.</p>",
+          "points": 1,
+          "topic": "6.4",
+          "rubric": [
+            { "pts": 1, "criterion": "For the correct calculated value, reported in kJ: q = mcΔT = (100.0 g)(4.18 J/(g·°C))(33.0 °C − 22.0 °C) = 4598 J = 4.60 kJ. Accept 4.6 kJ, and accept 4.61 kJ if the mass of the Mg is included in the mass of the mixture. A value left in joules, or 4598 labeled as kJ, does not earn the point." }
+          ],
+          "model": "<p>Mass of solution = 100.0 mL × 1.00 g/mL = 100.0 g</p><p>ΔT = 33.0 °C − 22.0 °C = 11.0 °C</p><p>q = mcΔT = (100.0 g)(4.18 J/(g·°C))(11.0 °C) = 4598 J</p><p>4598 J × (1 kJ/1000 J) = 4.60 kJ</p><p>q<sub>solution</sub> is positive because the solution gained this energy (its temperature rose).</p>",
+          "errors": "<p>The specific heat capacity is in joules, so mcΔT gives 4598 J; reporting 4598 kJ, or stopping at joules when kilojoules are asked for, loses the point. Other errors: using 0.243 g (the mass of the magnesium) instead of the 100.0 g of solution that actually warms up, which gives only 11.2 J; using the final temperature 33.0 °C in place of ΔT (13.8 kJ); and converting the temperature change to kelvin by adding 273 (ΔT = 284, 119 kJ). A temperature change has the same size in °C and in K, so nothing is added.</p>",
+          "numeric": { "value": 4.6, "tol": 0.02, "unit": "kJ" }
+        },
+        {
+          "label": "(c)",
+          "prompt": "<p>Using your answer to part (b), calculate the value of ΔH for reaction 1 in kJ/mol<sub>rxn</sub>. Include the sign.</p>",
+          "points": 1,
+          "topic": "6.6",
+          "rubric": [
+            { "pts": 1, "criterion": "For the correct calculated value with the correct sign, consistent with part (b): q<sub>rxn</sub> = −q<sub>solution</sub> = −4.60 kJ, and the moles of reaction equal the moles of the limiting reactant, 0.243 g Mg ÷ 24.30 g/mol = 0.0100 mol, so ΔH = −4.60 kJ ÷ 0.0100 mol = −460. kJ/mol<sub>rxn</sub>. Accept −459.8, −461 or −4.6 × 10<sup>2</sup> kJ/mol<sub>rxn</sub>. A positive value, a value obtained by dividing by the moles of HCl, or a value that mixes J with kJ (such as −459,800 kJ/mol<sub>rxn</sub>) does not earn the point." }
+          ],
+          "model": "<p>The solution absorbed the energy that the reaction released: q<sub>rxn</sub> = −q<sub>solution</sub> = −4.60 kJ.</p><p>Mg is the limiting reactant, and 1 mol Mg reacts per mole of reaction, so mol<sub>rxn</sub> = 0.243 g × (1 mol/24.30 g) = 0.0100 mol.</p><p>ΔH = q<sub>rxn</sub>/mol<sub>rxn</sub> = −4.60 kJ ÷ 0.0100 mol = −460. kJ/mol<sub>rxn</sub> (−459.8 before rounding)</p>",
+          "errors": "<p>Dividing by 0.100 mol HCl gives 46.0 kJ/mol, but HCl is in excess and most of it never reacts; only the limiting reactant tells how much reaction took place. Dividing by the mass of Mg gives 18.9 kJ/g, which is not a molar enthalpy. Dividing 4598 J by 0.0100 mol and labeling the result 459,800 kJ/mol mixes J and kJ. Reporting +460. kJ/mol<sub>rxn</sub> loses the point: a positive q for the solution means a negative q for the reaction.</p>",
+          "numeric": { "value": -460, "tol": 0.01, "unit": "kJ/mol<sub>rxn</sub>" }
+        },
+        {
+          "label": "(d)",
+          "prompt": "<p>Is reaction 1 endothermic or exothermic? Justify your answer in terms of the direction in which energy is transferred between the system and the surroundings, using the temperature data.</p>",
+          "points": 1,
+          "topic": "6.1",
+          "rubric": [
+            { "pts": 1, "criterion": "For the correct answer with a valid justification: exothermic, because the temperature of the solution (the surroundings) increased from 22.0 °C to 33.0 °C, which shows that energy was transferred from the reacting system to the surroundings. Accept the water, the calorimeter, or the thermometer identified as the surroundings." }
+          ],
+          "model": "<p>Reaction 1 is exothermic. The system is the reacting substances (Mg and HCl, which become MgCl<sub>2</sub> and H<sub>2</sub>); the surroundings are the water of the solution and the calorimeter. The temperature of the solution rose from 22.0 °C to 33.0 °C, so the water molecules gained kinetic energy. That energy was transferred from the system to the surroundings as the reaction took place, which is the definition of an exothermic process (ΔH &lt; 0).</p>",
+          "errors": "<p>Saying that the reaction is exothermic \"because the temperature increased\" or \"because ΔH is negative\" without stating the direction of the energy transfer does not answer the prompt. A frequent misconception is that a temperature rise means the system absorbed heat, so the reaction is endothermic; the thermometer reads the surroundings, which warm up because the system releases energy to them.</p>"
+        },
+        {
+          "label": "(e)",
+          "prompt": "<p>The student's calculation assumes that the polystyrene cups absorb no energy. Suppose that the cups actually absorb a significant amount of energy during Experiment 1. Would the magnitude of ΔH calculated in part (c) be greater than, less than, or equal to the actual magnitude of ΔH for reaction 1? Justify your answer.</p>",
+          "points": 1,
+          "topic": "6.4",
+          "rubric": [
+            { "pts": 1, "criterion": "For the correct answer with a valid justification: less than the actual magnitude, because part of the energy released by the reaction warms the cups instead of the solution, so the measured temperature rise and the calculated q<sub>solution</sub> = mcΔT account for only part of the energy released, while the moles of reaction are unchanged." }
+          ],
+          "model": "<p>The calculated magnitude would be less than the actual magnitude. Some of the energy released by the reaction is absorbed by the cups, so less energy goes into the solution and the maximum temperature is lower than it would be in a perfect calorimeter. The calculation counts only q<sub>solution</sub> = mcΔT, which is therefore smaller than the energy the reaction actually released. That smaller q is divided by the same 0.0100 mol, giving a ΔH that is too small in magnitude (not negative enough).</p>",
+          "errors": "<p>Stating \"less than, because heat is lost\" without connecting the loss to a smaller measured ΔT (or a q<sub>solution</sub> that leaves out the energy absorbed by the cups) is an incomplete justification. Answering \"greater than\" usually comes from thinking that the cups add energy to the solution. Answering \"equal\" because the moles of Mg did not change ignores that the calculated heat, not the amount of reactant, is what the error affects.</p>"
+        },
+        {
+          "label": "(f)",
+          "prompt": "<p>Using your answer to part (c) and the information in the second table, calculate the value of ΔH°, in kJ/mol<sub>rxn</sub>, for the reaction Mg(s) + ½ O<sub>2</sub>(g) → MgO(s). Show how the three equations are combined.</p>",
+          "points": 2,
+          "topic": "6.9",
+          "rubric": [
+            { "pts": 1, "criterion": "For correctly combining the equations: reaction 1 as written, reaction 2 reversed (so its ΔH becomes +146 kJ/mol<sub>rxn</sub>) and reaction 3 as written, so that MgCl<sub>2</sub>(aq), 2 HCl(aq), H<sub>2</sub>(g) and H<sub>2</sub>O(l) cancel. Accept the setup ΔH° = ΔH<sub>1</sub> − ΔH<sub>2</sub> + ΔH<sub>3</sub>." },
+            { "pts": 1, "criterion": "For the correct calculated value with sign, consistent with part (c) and with the combination shown: ΔH° = (−460.) + (+146) + (−285.8) = −600. kJ/mol<sub>rxn</sub>. Accept values from −599 to −601." }
+          ],
+          "model": "<p>Reaction 1 as written: Mg(s) + 2 HCl(aq) → MgCl<sub>2</sub>(aq) + H<sub>2</sub>(g), ΔH = −460. kJ/mol<sub>rxn</sub></p><p>Reaction 2 reversed: MgCl<sub>2</sub>(aq) + H<sub>2</sub>O(l) → MgO(s) + 2 HCl(aq), ΔH = +146 kJ/mol<sub>rxn</sub></p><p>Reaction 3 as written: H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l), ΔH = −285.8 kJ/mol<sub>rxn</sub></p><p>Adding the three equations, 2 HCl(aq), MgCl<sub>2</sub>(aq), H<sub>2</sub>(g) and H<sub>2</sub>O(l) appear on both sides and cancel, leaving Mg(s) + ½ O<sub>2</sub>(g) → MgO(s).</p><p>ΔH° = (−460.) + (+146) + (−285.8) = −600. kJ/mol<sub>rxn</sub> (−599.8 before rounding)</p>",
+          "errors": "<p>Adding the three values as given, without reversing reaction 2, gives −892 kJ/mol<sub>rxn</sub>; the equations then do not sum to the target, because MgO(s) must be a product. Reversing reaction 2 but keeping −146 is the same mistake. Reversing reaction 3 as well gives −28 kJ/mol<sub>rxn</sub>, and doubling reaction 3 to remove the ½ gives an equation with 2 H<sub>2</sub> that no longer cancels. Using +460. for reaction 1 carries a sign error forward from part (c).</p>",
+          "numeric": { "value": -600, "tol": 0.005, "unit": "kJ/mol<sub>rxn</sub>" }
+        },
+        {
+          "label": "(g)",
+          "prompt": "<p>The student repeats Experiment 1 with 0.486 g of Mg and a fresh 100.0 mL sample of 1.00 M HCl(aq) at 22.0 °C. Predict the temperature change of the solution and the value of ΔH for reaction 1, in kJ/mol<sub>rxn</sub>, that the student calculates from the new data. Justify both predictions.</p>",
+          "points": 2,
+          "topic": "6.6",
+          "rubric": [
+            { "pts": 1, "criterion": "For the correct predicted temperature change with a valid justification: ΔT is about 22 °C (twice 11.0 °C), because Mg is still the limiting reactant (0.0200 mol Mg needs only 0.0400 mol of the 0.100 mol HCl), so twice as many moles react and twice as much energy is released into the same mass of solution. Accept “ΔT doubles” and accept a maximum temperature of about 44 °C in place of ΔT. The justification must indicate that the HCl is still in excess (that all of the Mg reacts)." },
+            { "pts": 1, "criterion": "For the correct predicted value of ΔH with a valid justification: unchanged, about −460. kJ/mol<sub>rxn</sub> (consistent with part (c)), because ΔH is the energy change per mole of reaction: twice the energy is divided by twice the moles of reaction. Accept a calculation from the predicted ΔT, such as −(100.0 g)(4.18 J/(g·°C))(22.0 °C) ÷ 0.0200 mol = −460. kJ/mol<sub>rxn</sub>. This point can be earned without the first point." }
+          ],
+          "model": "<p>mol Mg = 0.486 g × (1 mol/24.30 g) = 0.0200 mol, which needs 0.0400 mol HCl. Since 0.100 mol HCl is present, Mg is still the limiting reactant and all of it reacts.</p><p>Twice as many moles of Mg react, so twice as much energy is released: 0.0200 mol × 460. kJ/mol = 9.20 kJ. That energy warms the same 100.0 g of solution, so ΔT = 9200 J ÷ [(100.0 g)(4.18 J/(g·°C))] = 22.0 °C, twice the original change (maximum temperature about 44 °C).</p><p>The calculated ΔH is still about −460. kJ/mol<sub>rxn</sub>: −9.20 kJ ÷ 0.0200 mol. ΔH is the energy change per mole of reaction, so it does not depend on how much Mg is used.</p>",
+          "errors": "<p>Predicting that ΔH doubles to about −920 kJ/mol<sub>rxn</sub> confuses the heat released (q, which depends on the amount that reacts) with the molar enthalpy (q per mole of reaction). Predicting that ΔT stays at 11.0 °C treats the temperature change as a fixed property of the reaction, although the mass of solution being warmed has not changed. A response that doubles ΔT without checking that Mg is still the limiting reactant is incomplete: if HCl ran out, the extra Mg would release no additional energy.</p>"
+        },
+        {
+          "label": "(h)",
+          "prompt": "<p>Draw an energy diagram for the reaction Mg(s) + ½ O<sub>2</sub>(g) → MgO(s). Put enthalpy on the vertical axis and reaction progress on the horizontal axis. Draw and label a horizontal line for the reactants and a horizontal line for the product at the correct relative energies, and draw an arrow labeled ΔH that represents the enthalpy change of the reaction.</p>",
+          "points": 1,
+          "topic": "6.2",
+          "rubric": [
+            { "pts": 1, "criterion": "For a correct diagram, consistent with the sign of ΔH in part (f): the labeled line for the product, MgO(s), is lower than the labeled line for the reactants, Mg(s) + ½ O<sub>2</sub>(g), and the arrow labeled ΔH spans the vertical distance from the reactant line to the product line (pointing downward). A curve with an activation-energy peak between the two lines is accepted but not required." }
+          ],
+          "model": "<p>The vertical axis is labeled enthalpy and the horizontal axis reaction progress. A horizontal line on the left, high on the diagram, is labeled Mg(s) + ½ O<sub>2</sub>(g). A horizontal line on the right, much lower, is labeled MgO(s). A vertical arrow starts at the height of the reactant line and points down to the height of the product line; it is labeled ΔH = −600. kJ/mol<sub>rxn</sub>. The products are lower because the reaction is exothermic: the system loses 600. kJ of enthalpy for each mole of MgO formed.</p><p>The figure below shows the same diagram with the optional activation-energy peak between the two lines. In the figure the ΔH marker has an arrowhead at both ends; on paper, draw the arrow pointing from the reactant line down to the product line.</p>",
+          "modelFigures": [
+            {
+              "type": "profile",
+              "alt": "Qualitative energy diagram with enthalpy on the vertical axis and reaction progress on the horizontal axis. The reactants, Mg(s) + ½ O2(g), are on a high horizontal line at the left; the curve rises over a small peak and then falls to a much lower horizontal line at the right labeled MgO(s). A vertical arrow labeled ΔH spans the distance between the reactant level and the lower product level.",
+              "yLabel": "Enthalpy",
+              "path": [
+                { "e": 600, "label": "Mg(s) + ½ O<sub>2</sub>(g)" },
+                { "ts": 720 },
+                { "e": 0, "label": "MgO(s)" }
+              ],
+              "arrows": [{ "label": "ΔH", "from": 600, "to": 0, "at": 0.82 }]
+            }
+          ],
+          "errors": "<p>Drawing the product line above the reactant line (an endothermic diagram) contradicts the negative ΔH. Drawing the ΔH arrow from the reactants up to the top of the peak labels the activation energy, not the enthalpy change; ΔH is the difference between the reactant and product levels only. Leaving the two lines unlabeled, or putting temperature on the vertical axis, also loses the point.</p>"
+        }
+      ]
+    }
+  ]
+}
