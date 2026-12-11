@@ -1,9 +1,10 @@
 # Class-test style (how this student's teacher writes tests)
 
-Learned from a Unit 5 (Kinetics) class test (supplied as screenshots) and the Unit 6 topic worksheets (supplied as
-photos). Use this file together with `AUTHOR_GUIDE.md` whenever a quiz should feel like a test from class rather than
-like the AP exam. The format of each is summarized in `examples/class-test-unit5.md` and
-`examples/class-worksheets-unit6.md`.
+Learned from a Unit 5 (Kinetics) class test (supplied as screenshots), the Unit 6 topic worksheets (supplied as
+photos) and the teacher's semester FRQ final practice key for Units 1–6 (supplied as a PDF). Use this file together
+with `AUTHOR_GUIDE.md` whenever a quiz should feel like a test from class rather than like the AP exam. The format of
+each is summarized in `examples/class-test-unit5.md`, `examples/class-worksheets-unit6.md` and
+`examples/class-frq-final.md`.
 
 **The rule the student set: keep the teacher's format in mind, but do not target the specific questions supplied.**
 Apply the forms and conventions below to every topic of every unit, spread evenly. Do not rebuild a supplied question
@@ -90,6 +91,43 @@ Worksheet-style questions in this bank:
   parts on one stimulus, scored against a rubric like the other free-response questions.
 
 When the worksheets of another unit arrive, describe them in `examples/` and add a `u<unit>y` packet the same way.
+
+## Semester FRQ final (free response in the teacher's format)
+
+Learned from the teacher's semester FRQ final practice key, described in `examples/class-frq-final.md`. The teacher's
+final review is a packet of numbered free-response questions over Units 1–6, most of them short (two to four parts),
+with the work shown as factor-label chains and a boxed answer. Write class-style free response for every unit in that
+manner:
+
+- **Numbered, lettered and chained.** Parts `(a)`, `(b)`, `(c)`; when one procedure feeds several calculations, put them
+  under one part as `(b)(i)` to `(b)(iv)`, each using the answer before (the rubric then accepts answers "consistent
+  with part (b)(i)").
+- **Use the teacher's forms across all topics**, not only the topics where the teacher used them: the lab chain
+  (scenario sentences, an equation from words, a short procedure with masses, then (i)–(iv)); two unrelated small
+  stimuli under one number; one idea with two independent cases; "account for observations" pairs that must name
+  something specific about **both** substances; a recall cluster of four quick parts; two alternatives side by side
+  (mechanisms, methods, processes) with "Explain your reasoning"; "Justify your answer with a calculation" comparisons;
+  "Show all work" one-liners (Hess's law, ΔH<sub>f</sub> table, bond enthalpies with generic letters); a calorimetry
+  paragraph; three graphs with the conclusion given ("explain … by referring to all three graphs"); quick
+  warmer/colder and endothermic/exothermic parts followed by a number; an initial-rates table ("the proper form of the
+  rate law", "the rate constant" with units).
+- **Teacher wording.** "Answer the following questions about …", "Show all work.", "Justify your answer with a
+  calculation.", "Explain your reasoning.", "Identify the limiting reactant. Show work to justify your choice.", "In
+  each part, your answer must include specific information about both substances."
+- **Data the way the teacher gives it.** Temperatures in °C (students convert to K for gas laws), pressure in atm, a gas
+  volume asked for in mL, water as a volume with a density of 1 g/mL, molar heat capacity in J/(mol·K) next to
+  ΔH<sub>fus</sub> in kJ/mol (so J must become kJ), ΔH in kJ/mol<sub>rxn</sub>, equal masses of two reactants in a
+  limiting-reactant part. State the specific heat of water in the question.
+- **Model answers look like the key.** A factor-label chain with units on every factor and the final answer with
+  units and three significant figures; a net ionic equation shown as overall, complete ionic, then net ionic; one or
+  two sentences for an explanation that names the particles or forces in both substances.
+- **Original questions only.** Never copy, closely paraphrase or rebuild a question from the key, never reuse its
+  substances or scenarios, and do not cluster on its topics: spread these forms over every topic of the unit.
+
+In this bank the questions are `bank/u<unit>-frq-final.json` (`"style": "class"`, packet `u<unit>frqf`): per unit one
+long question (10 points, a lab chain or another multi-step form) and two short ones (4 points), ids continuing the
+unit's numbering. The app's **Class-style FRQ final** puts them together like the teacher's packet: class-style free
+response from every unit, mixed in one sitting.
 
 ## More examples from the Teacher format tab
 
