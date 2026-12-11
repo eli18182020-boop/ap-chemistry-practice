@@ -10,6 +10,7 @@ should be built to these files, so that it looks and behaves the same way.
 | `GEN_GUIDE.md` | How "fresh numbers" questions are written: a generator makes a new version of a calculation question every time. |
 | `CLASS_STYLE.md` | The student's teacher's format (from a class test and worksheets): question forms, packet mix, the class-style test in the app, and the rule not to target the supplied questions. |
 | `examples/` | One complete multiple-choice packet and one free-response question in the exact file format, plus format-only summaries of the class examples (`class-test-unit5.md`, `class-worksheets-unit6.md`). |
+| `INTAKE.md` | How Claude applies the photos and notes friends send in the app's Teacher format tab, once the student has approved them and asks: format notes only, then new questions through the normal checks. |
 
 ## The format in short
 
@@ -61,3 +62,5 @@ questions are written or practised. Full details are in `CLASS_STYLE.md`.
   worksheet-style packet, and two worksheet-style Unit 6 free-response questions.
 - **When more examples arrive**, add their forms and conventions to `CLASS_STYLE.md` (format only), and add a
   worksheet-style packet `u<unit>y` for that unit if they are worksheets.
+- **Examples sent through the app.** Friends can send photos and notes in the Teacher format tab (`#teacher`). The
+  student approves them there, and Claude applies the approved ones only when the student asks, following `INTAKE.md`.

@@ -27,7 +27,8 @@
   background-position: right 17px center, right 12px center; background-size: 5px 5px, 5px 5px; background-repeat: no-repeat; }
 .ask select:hover { border-color: var(--ink-2); }
 .ask select:focus-visible { border-color: var(--accent); box-shadow: var(--ring); }
-.ask .ask-file { max-width: 100%; font-size: .9rem; color: var(--ink-2); }
+.ask .ask-form .field { grid-template-columns: minmax(0, 1fr); } /* a file input's built-in width must not widen the card at 320 px */
+.ask .ask-file { width: 100%; max-width: 100%; min-width: 0; font-size: .9rem; color: var(--ink-2); }
 .ask .ask-file::file-selector-button { font: inherit; font-weight: 500; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 7px 13px; margin-right: 10px; cursor: pointer; }
 .ask .ask-file:hover::file-selector-button { border-color: var(--ink-2); }
 .ask .ask-file:disabled::file-selector-button { opacity: .5; cursor: not-allowed; }

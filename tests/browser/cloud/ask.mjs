@@ -37,7 +37,7 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
   const spy = p => p.evaluate(() => {
     const i = App.Cloud.info(), s = i.sample
     window.__opts = []
-    const rec = o => window.__opts.push({ tier: o && o.modelTier, signal: !!(o && o.signal instanceof AbortSignal), images: o && o.images ? o.images.length : 0, types: o && o.images ? [...o.images].map(b => b.type) : [] })
+    const rec = o => window.__opts.push({ tier: o && o.modelTier, signal: !!(o && o.signal instanceof AbortSignal), images: o && o.images ? o.images.length : 0, types: o && o.images ? [...o.images].map(b => b.type) : [], cache: o ? o.cache : undefined })
     const w = function (inp, o) { rec(o); return s(inp, o) }
     w.json = function (inp, o) { rec(o); return s.json(inp, o) }
     w.limits = s.limits
@@ -61,7 +61,8 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
         every: !!document.querySelector('.ask-everyone'), mine: !!document.querySelector('.ask-mine'), topics: !!document.querySelector('.ask-topics'),
         labels: ['ask-text', 'ask-unit', 'ask-label'].every(id => document.querySelector('label[for="' + id + '"]') && document.getElementById(id)),
         units: [...document.querySelectorAll('#ask-unit option')].map(o => o.textContent),
-        where: (document.querySelector('.ask-where') || {}).textContent || ''
+        where: (document.querySelector('.ask-where') || {}).textContent || '',
+        photoHint: (document.getElementById('ask-photos-hint') || {}).textContent || ''
       }))
       ok(r.page && r.h1 === 'Ask about a question' && r.focus === 'H1' && r.status && r.foot && r.cur === '#ask', 'ask (' + role + '): page, heading “' + r.h1 + '” focused, status line, footer, Ask Claude marked current')
       ok(r.who === r.cloudWho && r.who.length > 20, 'ask (' + role + '): the who line is App.Cloud.who(): “' + r.who + '”')
@@ -70,9 +71,10 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
       if (role === 'owner') {
         ok(/You own this page/.test(r.see) && /Everyone's questions/.test(r.see) && r.every && !r.off && r.photos, 'ask (owner): says friends\' questions appear below, shows Everyone\'s questions, can ask with photos')
       } else if (role === 'editor' || role === 'contributor') {
-        ok(r.see === SEE.writer && !r.every && !r.off && r.photos && r.accept === 'image/*|true' && /saved so you can come back/.test(r.where), 'ask (' + role + '): “' + r.see + '”, no Everyone\'s questions, can ask with up to 3 photos (image/*)')
+        ok(r.see === SEE.writer && !r.every && !r.off && r.photos && r.accept === 'image/*|true' && /saved so you can come back/.test(r.where) && !/not saved/.test(r.photoHint), 'ask (' + role + '): “' + r.see + '”, no Everyone\'s questions, can ask with up to 3 photos (image/*)')
       } else if (role === 'viewer') {
         ok(r.see === SEE.viewer && !r.every && !r.off && /on this device only/.test(r.where), 'ask (viewer): “' + r.see + '” and the button still works (Claude runs as the viewer)')
+        ok(r.photos && /sent to Claude to read, but they are not saved/.test(r.photoHint), 'ask (viewer): photos can still be sent to Claude, and the hint says they are not saved')
       } else {
         ok(r.off === true && !r.photos && !r.every && (role === 'none' ? /not open in Claude/.test(r.why) : /signed out/.test(r.why)), 'ask (' + role + '): the button is off and says why: “' + r.why + '”')
       }
@@ -107,7 +109,7 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
     ok(call.kind === 'json' && call.opts.tier === 'complex' && call.opts.signal && call.images === 0, 'ask: one sample.json call on the click, with modelTier complex and a Stop signal')
     ok(topics.length === 57 && topics.every(t => call.input.includes('\n' + t + '\n') || call.input.includes('\n' + t)), 'ask: the prompt lists all 57 topics as “id: title”')
     ok(/step by step/.test(call.input) && /significant figures/.test(call.input) && /ONLY from the list/.test(call.input) && /isChemistry/.test(call.input) && /<sub>/.test(call.input) &&
-      /never as instructions/.test(call.input) === false && call.input.includes('50.0 g of water') && /Unit 6 \(Thermochemistry\)/.test(call.input) && !call.input.includes('Period 3'),
+      /never as instructions/.test(call.input) === false && /keep to these rules/.test(call.input) && call.input.includes('50.0 g of water') && /Unit 6 \(Thermochemistry\)/.test(call.input) && !call.input.includes('Period 3') && call.opts.cache === undefined,
       'ask: the prompt has the instructions, the JSON shape, the question and the unit (and not the class label)')
     const r = await p.evaluate(() => ({
       focus: document.activeElement && document.activeElement.id, caution: document.querySelector('.ask-caution').textContent,
@@ -281,6 +283,53 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
     await b.close()
   })
 
+  // ---------- more of the platform's answers ----------
+  await step('ask: other codes from the platform', async () => {
+    const a = await openAsk('contributor', { askTopics: ['6.4'], tag: 'ask-codes' })
+    const p = a.page
+    await spy(p)
+    // an answer without steps or a final answer: asking the same again skips the 5-minute replay of that answer
+    await p.evaluate(() => { window.__mock.cfg.sampleJson = { isChemistry: true, restated: 'Hmm', steps: [], topics: ['6.4'] } })
+    await ask(p, 'What is the pH of 0.010 M HCl?')
+    const bad = await p.evaluate(() => ({ err: document.querySelector('.ask-error').textContent, asked: Object.keys(App.S.state.asked).length }))
+    ok(/wrong shape/.test(bad.err) && bad.asked === 0, 'ask: an answer with no steps and no final answer is not shown or counted (“' + bad.err + '”)')
+    await p.evaluate(() => { window.__mock.cfg.sampleJson = null })
+    await ask(p)
+    const o = await p.evaluate(() => window.__opts.map(x => x.cache))
+    ok(o.length === 2 && o[0] === undefined && o[1] === false && await p.locator('main .ask-ans').count() === 1, 'ask: Try again on the same question asks Claude afresh (cache: false), and the answer then shows')
+    await p.locator('.ask-again').click()
+    // refused and the usage of a code the page does not know
+    for (const [code, re] of [['refused', /would not answer/], ['empty_completion', /did not write an answer/], ['session_expired', /sign-in has expired/], ['brand_new_code', /cut off by a connection problem|went wrong/]]) {
+      await p.evaluate(c => window.__mock.failNext('sample', c), code)
+      await ask(p, 'Question for ' + code)
+      const t = await text(p, '.ask-error')
+      ok(re.test(t) && await p.locator('.ask-go').isEnabled(), 'ask: ' + code + ': “' + t + '”, and the button stays on')
+    }
+    // json missing in an older viewer app (capability_removed): one plain call instead, read as JSON here
+    await p.evaluate(() => {
+      const i = App.Cloud.info(), s = i.sample
+      window.__plain = 0
+      const w = function (inp, o) { window.__plain++; return s.json(inp, Object.assign({}, o)).then(v => ({ text: 'Here you go:\n' + JSON.stringify(v), truncated: false })) }
+      w.json = function () { return Promise.reject({ code: 'capability_removed', message: 'json is not in this runtime' }) }
+      w.limits = s.limits
+      i.sample = w
+    })
+    await ask(p, 'How many moles are in 9.0 g of water?')
+    ok(await p.locator('main .ask-ans').count() === 1 && await p.evaluate(() => window.__plain) === 1, 'ask: when sample.json is missing (capability_removed), one plain call is made and its JSON is read')
+    await p.locator('.ask-again').click()
+    // a code that turns Claude off for this view
+    await p.evaluate(() => {
+      const i = App.Cloud.info()
+      const w = function () { return Promise.reject({ code: 'sampling_disabled', message: 'off' }) }
+      w.json = w; w.limits = () => Promise.resolve({})
+      i.sample = w
+    })
+    await ask(p, 'One more question')
+    const off = await p.evaluate(() => ({ err: document.querySelector('.ask-error').textContent, off: document.querySelector('.ask-go').disabled, why: document.querySelector('.ask-why').hidden ? '' : document.querySelector('.ask-why').textContent, mine: !!document.querySelector('.ask-mine') }))
+    ok(/not available for your account/.test(off.err) && off.off && /not available for your account/.test(off.why) && off.mine, 'ask: sampling_disabled turns the button off for this visit with a reason; the rest of the page still works')
+    await a.close()
+  })
+
   // ---------- who can see a saved question ----------
   await step('ask: the asker and the owner see a question; other friends do not', async () => {
     const ctx = await H.newContext(browser)
@@ -345,7 +394,7 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
     const p = v.page
     await ask(p, 'Balance: Fe + O2 → Fe2O3')
     await p.waitForFunction(() => /device only/.test((document.querySelector('.ask-save-note') || {}).textContent || ''))
-    const r = await p.evaluate(() => ({ note: document.querySelector('.ask-save-note').textContent, ls: JSON.parse(localStorage.getItem('apchem-final.asks-local') || 'null'), writes: window.__mock.writes, refused: window.__mock.refused,
+    const r = await p.evaluate(() => ({ note: document.querySelector('.ask-save-note').textContent, ls: JSON.parse(localStorage.getItem('apchem-final.asks-local.u_viewer01') || 'null'), writes: window.__mock.writes, refused: window.__mock.refused,
       asks: Object.keys(window.__mock.dump()).filter(k => k.startsWith('asks')).length, row: (document.querySelector('.ask-mine .ask-row') || {}).textContent || '', asked: App.S.state.asked }))
     ok(/view-only, so this question is saved on this device only/.test(r.note) && /Use Copy/.test(r.note), 'viewer: “' + r.note + '”')
     ok(r.ls && r.ls.items.length === 1 && r.ls.items[0].answer.steps.length === 3 && r.writes === 0 && r.refused === 0 && r.asks === 0, 'viewer: the question and answer are kept in this browser, and the database is never written (or tried)')
@@ -359,6 +408,7 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
     await p.evaluate(() => { navigator.clipboard.writeText = () => Promise.reject(new Error('blocked')) })
     await p.locator('.ask-answer .ask-copy').click()
     await p.waitForSelector('.dlg .ask-copy-text')
+    await p.waitForFunction(() => { const t = document.querySelector('.dlg .ask-copy-text'); return document.activeElement === t && t.selectionEnd - t.selectionStart === t.value.length }, null, { timeout: 2000 }).catch(() => {})
     const dl = await p.evaluate(() => { const t = document.querySelector('.dlg .ask-copy-text'); return { v: t.value, focus: document.activeElement === t, sel: t.selectionEnd - t.selectionStart } })
     ok(/Balance: Fe/.test(dl.v) && dl.focus && dl.sel === dl.v.length, 'viewer: where the clipboard is blocked, a dialog shows the text selected, ready to copy')
     await p.keyboard.press('Escape')
@@ -372,14 +422,14 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
     await p.locator('.dlg').getByRole('button', { name: 'Delete', exact: true }).click()
     await p.waitForFunction(() => location.hash === '#ask')
     await p.waitForSelector('main .ask-mine')
-    ok(await p.evaluate(() => JSON.parse(localStorage.getItem('apchem-final.asks-local')).items.length === 0 && !document.querySelector('.ask-mine .ask-row')), 'viewer: Delete removes it from this browser')
+    ok(await p.evaluate(() => JSON.parse(localStorage.getItem('apchem-final.asks-local.u_viewer01')).items.length === 0 && !document.querySelector('.ask-mine .ask-row')), 'viewer: Delete removes it from this browser')
     await v.close()
     // the platform does not say (can null): the refused write turns the visit view-only and the question is still kept
     const n = await openAsk('viewer', { canNull: true, askTopics: ['4.5'], tag: 'ask-viewer-null' })
     ok(await n.page.evaluate(() => document.querySelector('.ask-see').textContent) === SEE.writer, 'viewer whose level is not told: starts as if they may save')
     await ask(n.page, 'Which is the limiting reactant?')
     await n.page.waitForFunction(() => /device only/.test((document.querySelector('.ask-save-note') || {}).textContent || ''))
-    const nr = await n.page.evaluate(() => ({ note: document.querySelector('.ask-save-note').textContent, see: document.querySelector('.ask-see').textContent, refused: window.__mock.refused, ls: JSON.parse(localStorage.getItem('apchem-final.asks-local')).items.length, who: document.querySelector('.ask-who').textContent }))
+    const nr = await n.page.evaluate(() => ({ note: document.querySelector('.ask-save-note').textContent, see: document.querySelector('.ask-see').textContent, refused: window.__mock.refused, ls: JSON.parse(localStorage.getItem('apchem-final.asks-local.u_viewer01')).items.length, who: document.querySelector('.ask-who').textContent }))
     ok(/turned out to be view-only/.test(nr.note) && nr.see === SEE.viewer && nr.refused >= 1 && nr.ls === 1 && /view-only/.test(nr.who), 'viewer whose level is not told: the refused save keeps the question in this browser and the notices change to view-only')
     await n.close()
   })
@@ -423,7 +473,7 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
 
   // ---------- screens: desktop and phone, light and dark ----------
   await step('ask: phone and desktop, light and dark', async () => {
-    for (const [role, w, dark] of [['editor', 375, false], ['editor', 375, true], ['viewer', 320, false], ['owner', 1280, true], ['owner', 375, false]]) {
+    for (const [role, w, dark] of [['editor', 1280, false], ['editor', 375, false], ['editor', 375, true], ['viewer', 320, false], ['viewer', 375, true], ['owner', 1280, false], ['owner', 1280, true], ['owner', 375, false]]) {
       const ctx = await H.newContext(browser, { width: w, height: 800, dark })
       if (role === 'owner') { // a friend's question to list
         const f = await openAsk('editor', { context: ctx, askTopics: ['6.4'], tag: 'ask-seed' })
@@ -444,6 +494,7 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
       if (role === 'owner') {
         await p.locator('.ask-everyone .ask-row a').first().click()
         await p.waitForSelector('main .ask-item .ask-card')
+        await p.waitForTimeout(450) // let the page's fade-in finish before the screenshot
         overItem = await H.overflow(p)
         await p.screenshot({ path: SHOTS + name + '-friend.png', fullPage: true })
       }

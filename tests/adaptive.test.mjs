@@ -231,5 +231,49 @@ ok(/You already had 3 in a row, so topic 6\.4 is now mastered\.$/.test(fb({ ok: 
   ok(Ad.restore(st, list) === null && st.adaptive.cur === undefined, 'a record that is not an object is dropped')
 }
 
+// 13. the scope 'asked' (Topics I asked about): the topics of the questions asked in the Ask Claude tab (state.asked), same mastery rules
+{
+  const st = fresh()
+  ok(!Ad.validScope('asked', st) && Ad.askedTopics(st).length === 0 && !Ad.validScope('asked'), 'with nothing asked yet, “asked” is not a scope (the select does not offer it)')
+  ok(Ad.scopeFor({}, 'asked', st) === 'all', 'a saved “asked” scope with nothing asked falls back to every unit')
+  const nl = Ad.listFor(st, 'asked')
+  ok(nl.note === 'no-asked' && nl.list.length === B.topics.length, 'listFor(“asked”) with nothing asked: every topic, with a note to explain')
+  ok(JSON.stringify(Ad.listFor(st, 'u2')) === JSON.stringify(Engine.adaptList(st, 'u2')) && JSON.stringify(Ad.listFor(st, 'weak')) === JSON.stringify(Engine.adaptList(st, 'weak')), 'every other scope still comes from Engine.adaptList')
+  Engine.noteAsked(st, ['6.4', '3.4'], 1000)
+  Engine.noteAsked(st, ['6.4'], 2000)
+  st.asked['9.9'] = { n: 2, last: 3000 } // a topic the bank does not have (an old save)
+  ok(Ad.askedTopics(st).join() === '3.4,6.4', 'askedTopics: the asked topics the bank has, in course order (' + Ad.askedTopics(st).join(', ') + ')')
+  ok(Ad.validScope('asked', st) && Ad.scopeFor({}, 'asked', st) === 'asked' && Ad.scopeFor({ topic: '5.1' }, 'asked', st) === '5.1' && Ad.scopeFor({ unit: 4 }, 'asked', st) === 'u4', 'once a topic is asked about, “asked” is a scope; an address still wins')
+  ok(Ad.hashFor('asked') === 'adaptive' && Ad.guideFor('asked') === 'guide', '“asked” reopens from #adaptive and links to the whole study guide')
+  const r = Ad.enter(st, 'asked'), list = r.list
+  ok(list.join() === '3.4,6.4' && r.note === '', 'enter(“asked”): exactly the asked topics, no note')
+  ok(Ad.board(st, list).map(u => u.unit + ':' + u.rows.map(x => x.id).join('|')).join() === '3:3.4,6:6.4', 'the board shows only the asked topics, unit by unit')
+  // the same mastery rules: questions only from these topics, three right in a row masters each, a miss comes back
+  let s = step(st, list, true), off = 0
+  const t1 = s.it.focus || s.it.topic
+  if (list.indexOf(t1) < 0) off++
+  s = step(st, list, false)
+  const missedTopic = s.it.focus || s.it.topic
+  ok(!s.out.res.ok && st.adaptive.miss.length === 1, 'a miss in an asked topic joins the repeat list')
+  let back = null, guard = 0
+  while (guard++ < 80) {
+    s = step(st, list, true)
+    if (s.r.kind === 'done') break
+    const t = s.it.focus || s.it.topic
+    if (list.indexOf(t) < 0) off++
+    if (s.r.kind === 'repeat' && !back) back = s
+  }
+  ok(off === 0, 'every question came from the asked topics')
+  ok(back && (back.it.focus || back.it.topic) === missedTopic, 'the missed question came back in its topic')
+  ok(s.r.kind === 'done' && list.every(t => st.adaptive.tp[t].mastered) && Ad.masteredIn(st, list) === 2 && !st.adaptive.miss.length, 'both asked topics end mastered (three in a row, nothing owed) and the set is done')
+  ok(['3.4', '6.4'].every(t => st.adaptive.tp[t].best >= 3), 'mastery took three right in a row in each topic, as in every other scope')
+  // a new question asked about another topic opens the scope again; Reset progress (asked emptied) drops the scope
+  Engine.noteAsked(st, ['1.1'], 4000)
+  const r2 = Ad.enter(st, 'asked')
+  ok(r2.list.join() === '1.1,3.4,6.4' && Ad.next(st, r2.list, { seed: 7 }).kind !== 'done', 'asking about a new topic adds it, and there is something to practise again')
+  st.asked = {}
+  ok(!Ad.validScope('asked', st) && Ad.scopeFor({}, 'asked', st) === 'all', 'when the asked topics are cleared, the saved “asked” scope falls back to every unit')
+}
+
 console.log(fails ? `${fails} of ${checks} checks FAILED` : `All ${checks} adaptive checks passed.`)
 process.exit(fails ? 1 : 0)

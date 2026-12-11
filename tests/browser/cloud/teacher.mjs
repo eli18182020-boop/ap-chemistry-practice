@@ -3,10 +3,11 @@
 // 'viewer' | 'signedout' | 'none' (no window.claude) with the platform stand-in (see helpers.mjs); pages report console errors.
 // Covered: each role's notices and controls; the form's checks; an Editor sends a submission with photos (re-encoded to JPEG, at most
 // 1600 px, EXIF and GPS gone); "Waiting for review"; the owner (same context) sees it with the sender's name and approves it; the sender
-// sees "Approved" live; another friend and a viewer see none of it; a Contributor sends one; "Not used" and "Back to waiting"; 'applied'
-// shows "Added to the practice tests"; the banner and its Copy button; the photo viewer and its keys; links to one submission; delete
-// (cancel, own, owner); a photo that fails to upload part-way; a viewer whose level is not told; a slow and a failing database;
-// no sideways scroll at 320 and 375 px; screenshots at 1280 and 375 px, light and dark.
+// sees "Approved" live and after a reload; another friend and a viewer see none of it; a Contributor sends one; "Not used" and "Back
+// to waiting"; 'applied' shows "Added to the practice tests"; the banner and its Copy button; the photo viewer and its keys; links to
+// one submission; delete (cancel, own, owner); a photo that fails to upload part-way; a viewer whose level is not told; a slow and
+// a failing database; photo limits and files that are not photos; the owner adding one; no sideways scroll at 320 and 375 px;
+// screenshots at 1280 and 375 px, light and dark (owner, sender, a view-only friend).
 export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
   const J = x => JSON.stringify(x)
   const LINE = 'Add the approved teacher-format photos.'
@@ -91,6 +92,13 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
         'viewer: no form; first an explanation that access is view-only and to send the photos to the person who shared the page, then the rules')
       else if (role === 'signedout') ok(!r.form && /Sign in to Claude/.test(r.cant) && /send the photos to the person who shared this page/.test(r.cant), 'signed out: no form; sign in, or send the photos to the person who shared the page')
       else ok(!r.form && /Open this page in Claude/.test(r.cant) && /only when this page is open in Claude/.test(r.cant), 'no window.claude: no form; it says the tab works only in Claude')
+      if (role === 'viewer') { // what a view-only friend sees, on a computer and a phone
+        await shot(a.page, 'role-viewer-1280')
+        await a.page.setViewportSize({ width: 375, height: 800 }); await a.page.waitForTimeout(100)
+        await shot(a.page, 'role-viewer-375')
+        await a.page.emulateMedia({ colorScheme: 'dark' }); await shot(a.page, 'role-viewer-375-dark')
+        ok(await H.overflow(a.page) <= 0, 'viewer 375 px dark: no sideways scroll')
+      }
       await a.close()
     }
     const u = await openAs('none', { hash: 'teacher-zz', tag: 'teacher-unknown' })
@@ -186,7 +194,7 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
       await p.keyboard.press('Escape')
       await p.waitForTimeout(80)
       const r3 = await p.evaluate(() => ({ open: !!document.querySelector('.dlg'), focus: document.activeElement.getAttribute('data-act') }))
-      ok(r1.role === 'dialog' && r1.modal === 'true' && r1.title === 'Photo 1 of 2' && r1.w === 1600 && /Photo 1 of 2 of a quiz or test/.test(r1.alt) && r1.prev,
+      ok(r1.role === 'dialog' && r1.modal === 'true' && r1.title === 'Photo 1 of 2' && r1.w === 1600 && /^Photo 1 of 2 from a quiz or test$/.test(r1.alt) && r1.prev,
         'a thumbnail opens a dialog with the large photo (“' + r1.alt + '”)')
       ok(r2.title === 'Photo 2 of 2' && r2.count === 'Photo 2 of 2' && r2.next, 'the right arrow key moves to the next photo')
       ok(!r3.open && r3.focus === 'photo-0', 'Escape closes the viewer and focus goes back to the thumbnail')
@@ -228,6 +236,12 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
       await waitChip(ed.page, '.teacher-own', edKey, 'Approved')
       ok(/will ask Claude to use its format/.test((await cards(ed.page, '.teacher-own'))[0].text), 'the Editor\'s open page changes to “Approved” by itself')
       ok(await ed.page.evaluate(() => !document.querySelector('.teacher-review') && !document.querySelector('[data-act="approve"]')), 'the Editor has no review buttons (only the owner approves)')
+      await ed.page.reload(); await H.ready(ed.page); await drawn(ed.page)
+      await waitChip(ed.page, '.teacher-own', edKey, 'Approved')
+      await own.page.reload(); await H.ready(own.page); await drawn(own.page)
+      await waitChip(own.page, '.teacher-review', edKey, 'Approved')
+      ok(await pressed(own.page) === 'all' && J(await counts(own.page)) === J({ waiting: 0, approved: 1, applied: 0, rejected: 0, all: 1 }),
+        'after a reload both pages still show “Approved” (the owner\'s list opens on All when nothing is waiting)')
     })
 
     await step('teacher: other friends see none of it', async () => {
@@ -354,9 +368,52 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
       await con.page.waitForFunction(() => document.querySelectorAll('.teacher-own .teacher-card').length === 0, null, { timeout: 6000 })
       ok(/No submissions yet/.test(await own.page.locator('.teacher-review .teacher-list-state').innerText()), 'the Contributor\'s list empties too, and the owner sees “No submissions yet”')
     })
+
+    await step('teacher: the owner adds one with the same form (photos a friend sent by text)', async () => {
+      const p = own.page
+      await fill(p, { unit: '2', topic: '', kind: 'Notes or slides', label: '', note: 'Lewis structure slides always end with a formal-charge table to fill in.' })
+      await p.locator('.teacher-send-btn').click()
+      await p.waitForFunction(() => document.querySelectorAll('.teacher-review .teacher-card').length === 1 && /Added\./.test(document.querySelector('.teacher-form-msg').textContent), null, { timeout: 8000 })
+      const d = await H.dump(p), path = Object.keys(d).find(k => k.startsWith('teacher/u_owner01/items/')), c = (await cards(p, '.teacher-review'))[0]
+      ok(path && d[path].kind === 'notes' && d[path].photos.length === 0 && d['teacher/u_owner01'].n === 1 && c.title === 'You' && c.chip === 'Waiting for review' && /No photos: note only/.test(c.text) &&
+        J(c.acts) === J(['Approve', 'Not used', 'Delete']) && /Added\. It is in the review list above, waiting for review\./.test(await p.locator('.teacher-form-msg').innerText()),
+        'the owner\'s own note-only submission is saved under their id and shows in Review as “You”, waiting for review')
+      const key = 'u_owner01~' + path.split('/').pop()
+      await btn(p, key, 'delete').click()
+      await p.locator('.dlg').getByRole('button', { name: 'Delete', exact: true }).click()
+      await p.waitForFunction(() => document.querySelectorAll('.teacher-review .teacher-card').length === 0, null, { timeout: 6000 })
+      await p.waitForTimeout(150)
+      const d2 = await H.dump(p)
+      ok(!d2[path] && d2['teacher/u_owner01'].n === 0, 'the owner deletes their own submission; their index says n = 0')
+    })
   } finally {
     await ctx.close()
   }
+
+  await step('teacher: photo limits and files that are not photos', async () => {
+    const a = await openAs('editor', { hash: 'teacher', tag: 'teacher-limits' })
+    const p = a.page
+    await drawn(p)
+    const img = await images(p), msg = () => p.locator('.teacher-photo-msg').innerText()
+    await p.setInputFiles('.teacher-file', [file('notes.txt', 'text/plain', Buffer.from('not a photo').toString('base64'))])
+    await p.waitForFunction(() => /not a photo/.test(document.querySelector('.teacher-photo-msg').textContent), null, { timeout: 4000 })
+    const m1 = await msg()
+    await p.setInputFiles('.teacher-file', [file('IMG_1234.HEIC', 'image/heic', Buffer.from('ftypheic not really a photo').toString('base64'))])
+    await p.waitForFunction(() => /HEIC/.test(document.querySelector('.teacher-photo-msg').textContent), null, { timeout: 8000 })
+    const m2 = await msg()
+    ok(/^notes\.txt: That file is not a photo\./.test(m1) && /IMG_1234\.HEIC: This browser cannot open HEIC photos\. Take a screenshot/.test(m2) && await p.locator('.teacher-prev').count() === 0,
+      'a file that is not a photo, and a HEIC photo the browser cannot open, are refused with a short reason and nothing is added (“' + m2 + '”)')
+    await p.setInputFiles('.teacher-file', Array.from({ length: 7 }, (_, k) => file('p' + k + '.png', 'image/png', img.small)))
+    await previews(p, 6)
+    const m3 = await msg(), cnt = await p.locator('#teacher-photos-count').innerText()
+    await p.locator('.teacher-add-photos').click()
+    await p.waitForTimeout(100)
+    const m4 = await msg()
+    ok(/One photo was left out: up to 6 fit in one submission\./.test(m3) && cnt === '6 of 6 added' && /already has 6 photos/.test(m4),
+      'at most 6 photos: the 7th is left out with a note, and Add photos says the submission is full')
+    ok(await p.evaluate(() => window.__mock.writes) === 0 && Object.keys(await assetRows(p)).length === 0, 'choosing photos uploads and writes nothing until Send')
+    await a.close()
+  })
 
   await step('teacher: a photo that fails part-way leaves no half submission', async () => {
     const a = await openAs('editor', { hash: 'teacher', latency: 250, tag: 'teacher-partial' })

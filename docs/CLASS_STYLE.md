@@ -91,6 +91,14 @@ Worksheet-style questions in this bank:
 
 When the worksheets of another unit arrive, describe them in `examples/` and add a `u<unit>y` packet the same way.
 
+## More examples from the Teacher format tab
+
+Friends can send photos and notes of the teacher's pages in the app's Teacher format tab (`#teacher`). The student
+approves each one there. When the student asks, Claude reads the approved ones and records what they show here, format
+only, then writes new class-style questions through the normal checks. The steps, and who can see what, are in
+`INTAKE.md`. The rule above still holds: never copy, closely paraphrase or rebuild a photographed question, and record
+no names.
+
 ## Building a class-style test in the app
 
 `kind: "class"` in the engine: 23 multiple-choice questions, one focus unit (about two thirds) plus review questions

@@ -22,7 +22,7 @@ for (const f of fs.readdirSync(SITE)) {
 }
 for (const f of gens) copy(path.join(SITE, f), f)
 for (const f of fs.readdirSync(path.join(SITE, 'data'))) copy(path.join(SITE, 'data', f), 'data/' + f)
-for (const f of ['README.md', 'AUTHOR_GUIDE.md', 'GEN_GUIDE.md', 'CLASS_STYLE.md', 'TOPICS.md', 'topics.json']) copy(path.join(ROOT, 'docs', f), 'docs/' + f)
+for (const f of ['README.md', 'AUTHOR_GUIDE.md', 'GEN_GUIDE.md', 'CLASS_STYLE.md', 'INTAKE.md', 'TOPICS.md', 'topics.json']) copy(path.join(ROOT, 'docs', f), 'docs/' + f)
 for (const f of fs.readdirSync(path.join(ROOT, 'docs/examples'))) copy(path.join(ROOT, 'docs/examples', f), 'docs/examples/' + f)
 let html = fs.readFileSync(path.join(SITE, 'index.html'), 'utf8')
 const block = '<!--GEN-->\n' + gens.map(f => `<script src="${f}"></script>`).join('\n') + '\n<!--/GEN-->'

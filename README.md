@@ -9,7 +9,7 @@ scoring guides, results that find weak topics, and follow-up quizzes.
 
 | Folder | What it holds |
 |---|---|
-| `docs/` | The format specification for every quiz: `README.md` (start here), `AUTHOR_GUIDE.md`, `CLASS_STYLE.md` (the teacher's format), `GEN_GUIDE.md`, `TOPICS.md`, `topics.json`, `examples/`. |
+| `docs/` | The format specification for every quiz: `README.md` (start here), `AUTHOR_GUIDE.md`, `CLASS_STYLE.md` (the teacher's format), `GEN_GUIDE.md`, `TOPICS.md`, `topics.json`, `examples/`, `INTAKE.md` (how Claude applies approved Teacher format photos). |
 | `bank/` | The question bank: `u<unit><packet>.json` multiple choice, `u<unit>-frq-*.json` free response, `u<unit>-notes.json` review cards. `verify/` holds the independent check reports, `blind/` the answer-free copies used for blind solving, `gen/` generator samples, `plan/` writing plans. |
 | `site/` | The app (plain HTML, CSS and JavaScript). `gen-u*.js` are the "fresh numbers" question generators. `site/data/` is built from `bank/`. |
 | `tools/` | `validate.mjs` (one bank file), `build.mjs` (bank → site/data), `test-gen.mjs` (all generators), `stems.mjs` (list a unit's stems), `dist.mjs` (site → dist/ for publishing). |

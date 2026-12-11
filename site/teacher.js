@@ -22,7 +22,9 @@
    Listeners (subscribe once per view, all stopped in S.cleanup): friend: own items + review (2); owner: teacher index + review + one
    per person (live for the 40 most recently active people, read once for the rest), well under the 64 the platform allows.
    Writes happen only on a click: submit (index, photo uploads, item), delete (photos, item, index or review) and the owner's review
-   buttons. App.Cloud queues one write at a time per document.
+   buttons. App.Cloud queues one write at a time per document. Submit writes the index document first on purpose: the owner's listing
+   finds people only through it, so an item can never exist without one, and a refused write (level not told) shows up before any
+   photo is uploaded. If an upload or the item write fails, the photos this try uploaded are deleted again (no half submission).
    Routes: #teacher; #teacher-<id> (one of the viewer's own submissions, or the owner's own); #teacher-<hex uid>-<id> or
    #teacher-<uid>~<id> (the owner opening a friend's: build with App.Cloud.itemHash('teacher', id, uid)); a malformed address arrives as
    arg.unknown and the main page is shown. Pure helpers for tests: App.Teacher. Styles in teacher.css (class prefix "teacher-"). */
@@ -35,6 +37,8 @@
   var KINDS = [['worksheet', 'Worksheet'], ['quiz', 'Quiz or test'], ['homework', 'Homework'], ['notes', 'Notes or slides'], ['grading', 'Grading or rubric'], ['other', 'Other']]
   var KIND = {}
   KINDS.forEach(function (k) { KIND[k[0]] = k[1] })
+  /** What a photo shows, for its alt text: "Photo 1 of 2 from a quiz or test". */
+  var FROM = { worksheet: 'a worksheet', quiz: 'a quiz or test', homework: 'homework', notes: 'notes or slides', grading: 'a grading guide or rubric', other: 'a class handout' }
   var STATUS = {
     waiting: { label: 'Waiting for review', cls: 'teacher-chip-wait' },
     approved: { label: 'Approved', cls: 'chip-good' },
@@ -131,7 +135,7 @@
   /** A dialog with one large photo at a time: Previous / Next buttons and the arrow keys (Home and End jump to the ends). */
   function viewer(it, start) {
     var C = App.Cloud, n = it.photos.length, k = Math.max(0, Math.min(n - 1, start || 0)), box = null
-    var kind = (KIND[it.kind] || 'submission').toLowerCase()
+    var from = FROM[it.kind] || FROM.other
     var img = h('img', { class: 'teacher-big', alt: '' })
     var gone = h('p', { class: 'teacher-big-gone', hidden: true, text: 'This photo is not available. It may have been deleted, or it may not be shared with you.' })
     var count = h('p', { class: 'teacher-count', 'aria-live': 'polite' })
@@ -144,7 +148,7 @@
       var p = it.photos[k], url = C.blobUrl(p.id)
       gone.hidden = true; img.hidden = false
       if (p.w && p.h) { img.setAttribute('width', p.w); img.setAttribute('height', p.h) }
-      img.alt = title() + ' of a ' + kind
+      img.alt = title() + ' from ' + from
       if (url) img.src = url; else { img.hidden = true; gone.hidden = false }
       count.textContent = title()
       var focusPrev = document.activeElement === prev, focusNext = document.activeElement === next
@@ -641,7 +645,8 @@
           })
         }).then(function (skipped) {
           delete V.busy[it.key]
-          if (skipped) sectionMsg('Deleted. ' + plural(skipped, 'photo', 'photos') + ' could not be removed from the page\'s storage, because only the person who uploaded a photo can remove it.', 'warn')
+          if (skipped) sectionMsg('Deleted. ' + (skipped === 1 ? 'One photo' : skipped + ' photos') + ' could not be removed from the page\'s storage from here.' +
+            (owner ? '' : ' Nobody sees ' + (skipped === 1 ? 'it' : 'them') + ' in this tab, and the page owner can remove ' + (skipped === 1 ? 'it.' : 'them.')), 'warn')
           UI.toast('Deleted.')
           render()
         }, function (e) {

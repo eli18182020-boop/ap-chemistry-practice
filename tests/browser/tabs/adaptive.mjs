@@ -184,6 +184,45 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     await q.context().close()
   })
 
+  await step('adaptive: Topics I asked about (from the Ask Claude tab)', async () => {
+    const q = await fresh({ tag: 'adaptive-asked' })
+    await q.goto(URL + '#adaptive'); await ready(q); await q.waitForSelector('.ad-q .choice')
+    ok(await q.locator('#ad-scope option[value="asked"]').count() === 0, 'adaptive: “Topics I asked about” is not offered before any question was asked')
+    await q.evaluate(() => { App.recordAsked(['6.4', '3.4']); App.rerender() })
+    await q.waitForSelector('#ad-scope option[value="asked"]', { state: 'attached' })
+    const opts = await q.evaluate(() => [...document.querySelectorAll('#ad-scope > option')].map(o => o.value + ':' + o.textContent))
+    ok(opts.length === 9 && opts[7].startsWith('weak:') && opts[8] === 'asked:Topics I asked about (2)', 'adaptive: once topics were asked about, “Topics I asked about (2)” follows My weak topics')
+    await q.locator('#ad-scope').focus()
+    await q.locator('#ad-scope').selectOption('asked')
+    await q.waitForTimeout(80)
+    const r = await q.evaluate(() => ({ hash: location.hash, scope: App.S.state.adaptive.scope, rows: [...document.querySelectorAll('.ad-row .ad-tid')].map(x => x.textContent), stat: document.querySelector('.ad-stat dd').textContent, banner: document.querySelector('.ad-banner').hidden }))
+    ok(r.hash === '#adaptive' && r.scope === 'asked' && r.rows.join() === '3.4,6.4' && r.stat === '0 of 2' && r.banner, 'adaptive: the scope holds exactly the asked topics (3.4, 6.4), 0 of 2 mastered, address #adaptive')
+    // the same mastery rules: answer right until the set is done; every question comes from the asked topics
+    const seenTopics = new Set()
+    let doneCard = false
+    for (let i = 0; i < 16 && !doneCard; i++) {
+      doneCard = await q.locator('.ad-done').count() === 1
+      if (doneCard) break
+      const c = await cur(q)
+      seenTopics.add(c.topic)
+      await q.keyboard.press(String(c.key + 1)); await q.keyboard.press('Enter')
+      await q.getByRole('button', { name: 'Next question' }).click()
+    }
+    ok([...seenTopics].every(t => t === '3.4' || t === '6.4') && seenTopics.size === 2, 'adaptive: every question came from the asked topics (' + [...seenTopics].join(', ') + ')')
+    ok(doneCard && await text(q, '.ad-done h2') === 'Every topic in this set is mastered' && await text(q, '.ad-stat dd') === '2 of 2', 'adaptive: three right in a row in each asked topic masters the set, as in any other scope')
+    ok(await q.locator('.ad-done a', { hasText: 'Open the study guide' }).getAttribute('href') === '#guide', 'adaptive: the completion card links to the study guide')
+    await q.reload(); await ready(q); await q.waitForSelector('.ad-q, .ad-done')
+    ok(await q.evaluate(() => App.S.state.adaptive.scope === 'asked' && document.getElementById('ad-scope').value === 'asked'), 'adaptive: the scope is remembered after a reload')
+    // Reset progress clears the asked topics: the choice goes away and every unit is used
+    await q.evaluate(() => { App.resetAll() })
+    await q.locator('.dlg').getByRole('button', { name: 'Reset', exact: true }).click()
+    await q.waitForTimeout(200)
+    await q.evaluate(() => { location.hash = 'topics' }); await q.waitForTimeout(100)
+    await q.evaluate(() => { location.hash = 'adaptive' }); await q.waitForSelector('main .page.adaptive')
+    ok(await q.evaluate(() => !document.querySelector('#ad-scope option[value="asked"]') && App.S.state.adaptive.scope === 'all'), 'adaptive: after Reset progress the choice is gone and the scope is every unit again')
+    await q.context().close()
+  })
+
   await step('adaptive: phone and dark mode', async () => {
     for (const dark of [false, true]) {
       const m = await fresh({ width: 375, height: 800, dark, tag: 'adaptive-375' + (dark ? '-dark' : '') })
