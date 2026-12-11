@@ -252,10 +252,10 @@
   R.massspec = function (s, o) {
     var W = o.compact ? 320 : 540, H = o.compact ? 205 : 290
     var mz = s.peaks.map(function (p) { return p.mz }), mx = Math.max.apply(null, s.peaks.map(function (p) { return p.pct }))
-    var lo = Math.floor(Math.min.apply(null, mz)) - 1, hi = Math.ceil(Math.max.apply(null, mz)) + 1
+    var lo = s.mzRange ? s.mzRange[0] : Math.floor(Math.min.apply(null, mz)) - 1, hi = s.mzRange ? s.mzRange[1] : Math.ceil(Math.max.apply(null, mz)) + 1
     var xt = hi - lo <= 14 ? (function () { var t = []; for (var v = lo; v <= hi; v++) t.push(v); return t })() : niceTicks(lo, hi, 8)
     lo = Math.min(lo, xt[0]); hi = Math.max(hi, xt[xt.length - 1])
-    var top = [20, 40, 60, 80, 100].filter(function (t) { return mx <= t * 0.9 })[0] || 100, lab = top <= 40 ? 10 : 20
+    var top = s.yMax || [20, 40, 60, 80, 100].filter(function (t) { return mx <= t * 0.9 })[0] || 100, lab = top <= 40 ? 10 : 20
     var x0 = 56, x1 = W - 16, y0 = 14, y1 = H - 46, svg = svgRoot(W, H)
     function X(v) { return x0 + (v - lo) / (hi - lo) * (x1 - x0) }
     function Y(v) { return y1 - v / top * (y1 - y0) }

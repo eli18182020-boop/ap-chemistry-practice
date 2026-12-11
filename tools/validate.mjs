@@ -127,7 +127,10 @@ const FIG = {
     bool(f.showBE, `${w}.showBE`)
     if (f.peakLabels !== undefined && (!Array.isArray(f.peakLabels) || f.peakLabels.length !== f.peaks?.length || f.peakLabels.some(l => typeof l !== 'string' || l.length > 3))) E(`${w}.peakLabels`, 'must be an array of short strings, one per peak')
   } },
-  massspec: { keys: ['type', 'alt', 'peaks', 'showPct', 'yLabel', 'decimals'], check(f, w) {
+  massspec: { keys: ['type', 'alt', 'peaks', 'showPct', 'yLabel', 'decimals', 'yMax', 'mzRange'], check(f, w) {
+    if (f.yMax !== undefined && ![20, 40, 60, 80, 100].includes(f.yMax)) E(`${w}.yMax`, 'must be 20, 40, 60, 80 or 100: a fixed top for the abundance axis (use the same value on figures that are compared)')
+    if (f.yMax !== undefined && Array.isArray(f.peaks) && f.peaks.some(p => isObj(p) && isNum(p.pct) && p.pct > f.yMax)) E(`${w}.yMax`, 'is below the tallest peak')
+    if (f.mzRange !== undefined) { if (!(Array.isArray(f.mzRange) && f.mzRange.length === 2 && f.mzRange.every(isNum) && f.mzRange[0] < f.mzRange[1])) E(`${w}.mzRange`, 'must be [lowest mass, highest mass] for a fixed mass axis'); else if (Array.isArray(f.peaks) && f.peaks.some(p => isObj(p) && isNum(p.mz) && (p.mz <= f.mzRange[0] || p.mz >= f.mzRange[1]))) E(`${w}.mzRange`, 'must leave every peak strictly inside the range') }
     if (f.decimals !== undefined && !(isInt(f.decimals) && f.decimals >= 0 && f.decimals <= 3)) E(`${w}.decimals`, 'must be 0 to 3: decimal places shown on the percentage labels')
     if (arr(f.peaks, `${w}.peaks`, 1, 10)) f.peaks.forEach((p, i) => { if (!isObj(p) || !(isNum(p.mz) && p.mz > 0) || !(isNum(p.pct) && p.pct > 0 && p.pct <= 100)) E(`${w}.peaks[${i}]`, 'needs {mz: mass in amu, pct: relative abundance 0–100}'); else keys(p, ['mz', 'pct'], `${w}.peaks[${i}]`) })
     bool(f.showPct, `${w}.showPct`); text(f.yLabel, `${w}.yLabel`, { mode: 'label', required: false })
