@@ -11,9 +11,9 @@ scoring guides, results that find weak topics, and follow-up quizzes.
 |---|---|
 | `docs/` | The format specification for every quiz: `README.md` (start here), `AUTHOR_GUIDE.md`, `CLASS_STYLE.md` (the teacher's format), `GEN_GUIDE.md`, `TOPICS.md`, `topics.json`, `examples/`, `INTAKE.md` (how Claude applies approved Teacher format photos). |
 | `bank/` | The question bank: `u<unit><packet>.json` multiple choice, `u<unit>-frq-*.json` free response, `u<unit>-notes.json` review cards. `verify/` holds the independent check reports, `blind/` the answer-free copies used for blind solving, `gen/` generator samples, `plan/` writing plans. |
-| `site/` | The app (plain HTML, CSS and JavaScript). `gen-u*.js` are the "fresh numbers" question generators. `site/data/` is built from `bank/`. |
-| `tools/` | `validate.mjs` (one bank file), `build.mjs` (bank → site/data), `test-gen.mjs` (all generators), `stems.mjs` (list a unit's stems), `dist.mjs` (site → dist/ for publishing). |
-| `tests/` | `engine.test.mjs` (exam logic), `store.test.mjs` (saving) and `browser/` (Playwright suites plus `serve.mjs`, a static server). |
+| `site/` | The app (plain HTML, CSS and JavaScript). `gen-u*.js` are the "fresh numbers" question generators. `site/data/` is built from `bank/`. `cloud.js` wraps the platform's database, uploads, user and Claude calls for the two shared tabs, `ask.js` is the Ask Claude tab (`#ask`) and `teacher.js` the Teacher format tab (`#teacher`). |
+| `tools/` | `validate.mjs` (one bank file), `build.mjs` (bank → site/data), `test-gen.mjs` (all generators), `stems.mjs` (list a unit's stems), `dist.mjs` (site → dist/ for publishing), `capabilities.json` (the artifact's declared capabilities and database rules, exactly as live; change them only with the owner, through `declare_capabilities`). |
+| `tests/` | `engine.test.mjs` (exam logic), `store.test.mjs` (saving), `adaptive.test.mjs` (Adaptive practice), `app.test.mjs` (saved-state records and routes), `cloud.test.mjs` (`site/cloud.js` against a fake platform) and `browser/` (Playwright suites plus `serve.mjs`, a static server). `browser/mock-claude.js` stands in for `window.claude` (it enforces the rules in `tools/capabilities.json` and fakes uploads, user and Claude); `browser/cloud/helpers.mjs` opens the page as owner, Editor, Contributor, Viewer, signed out, or with no `window.claude`. |
 
 ## Everyday commands
 
@@ -21,13 +21,21 @@ scoring guides, results that find weak topics, and follow-up quizzes.
 node tools/validate.mjs bank/u6y.json        # check one bank file
 node tools/build.mjs                         # rebuild site/data (add --skip=u1x,u2x to leave packets out)
 node tools/test-gen.mjs                      # check every generator
-node tests/engine.test.mjs                   # exam-engine logic
+for t in tests/*.test.mjs; do node "$t" || break; done   # engine, store, adaptive, app and cloud checks
 node tools/dist.mjs                          # package site/ into dist/
-node tests/browser/serve.mjs "$PWD/dist" 8766 &   # serve dist/ locally
-E2E_URL=http://127.0.0.1:8766/ node tests/browser/e2e.mjs   # also e2e2, e2e3, e2e-class, e2e-tabs (header and the four added tabs; per-tab checks in tests/browser/tabs/)
+node tests/browser/serve.mjs "$PWD/dist" 8766 &   # serve dist/ locally (or "$PWD/site" while working); stop it when done
+E2E_URL=http://127.0.0.1:8766/ node tests/browser/e2e.mjs   # also e2e2, e2e3, e2e-class, e2e-tabs (header and the tabs; per-tab checks in tests/browser/tabs/)
+E2E_URL=http://127.0.0.1:8766/ node tests/browser/e2e-cloud.mjs   # Ask Claude, Teacher format and the shared data, for every role, with the mock platform (about 2 minutes)
 ```
 
-Publish by sending the changed files in `dist/` to the artifact above (patch mode).
+`e2e`, `e2e2` and `e2e3` read the address only from `E2E_URL`; the others also take it as the first argument. Set `SHOTS=<folder>`
+to keep the screenshots. The browser suites never reach the real platform: `e2e-cloud` (with `tests/browser/cloud/ask.mjs`,
+`teacher.mjs` and `security.mjs`) runs every page with `tests/browser/mock-claude.js`, so real Claude answers, uploads and the
+live rules are checked on the published artifact.
+
+Publish by sending the changed files in `dist/` to the artifact above (patch mode). Publishing pages does not change the
+artifact's capabilities or database rules: those are declared separately and are already live, exactly as in
+`tools/capabilities.json`.
 
 ## Privacy of the Ask Claude and Teacher format tabs (for the owner)
 

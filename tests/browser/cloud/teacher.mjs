@@ -198,6 +198,18 @@ export async function run ({ browser, URL, SHOTS, ok, step, H, openAs }) {
         'a thumbnail opens a dialog with the large photo (“' + r1.alt + '”)')
       ok(r2.title === 'Photo 2 of 2' && r2.count === 'Photo 2 of 2' && r2.next, 'the right arrow key moves to the next photo')
       ok(!r3.open && r3.focus === 'photo-0', 'Escape closes the viewer and focus goes back to the thumbnail')
+      // on a phone, Previous and Next share one line (the count between them is for screen readers there; the title shows it)
+      await p.setViewportSize({ width: 375, height: 800 })
+      await p.locator('.teacher-own .teacher-thumb').first().click()
+      await p.waitForSelector('.dlg .teacher-next-btn')
+      const r4 = await p.evaluate(() => {
+        const a = document.querySelector('.teacher-prev-btn').getBoundingClientRect(), b = document.querySelector('.teacher-next-btn').getBoundingClientRect(), d = document.querySelector('.dlg').getBoundingClientRect()
+        return { row: Math.abs(a.top - b.top) < 2, inside: a.left >= d.left && b.right <= d.right, count: document.querySelector('.teacher-count').textContent, over: document.documentElement.scrollWidth - document.documentElement.clientWidth }
+      })
+      await shot(p, 'viewer-375', false)
+      await p.keyboard.press('Escape')
+      await p.setViewportSize({ width: 1280, height: 900 })
+      ok(r4.row && r4.inside && r4.count === 'Photo 1 of 2' && r4.over <= 0, '375px: the viewer\'s Previous and Next buttons sit on one line inside the dialog ' + J(r4))
     })
 
     await step('teacher: the owner sees it with the sender\'s name and approves it', async () => {

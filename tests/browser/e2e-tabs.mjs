@@ -34,7 +34,7 @@ const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - do
 
 const NAV = [['#home', 'Practice'], ['#adaptive', 'Adaptive'], ['#frq', 'FRQs'], ['#guide', 'Study guide'], ['#overview', 'Results'], ['#ask', 'Ask Claude'], ['#teacher', 'Teacher format'], ['#topics', 'Topics'], ['#history', 'Progress']]
 const VIEW_CLASS = { '#adaptive': 'adaptive', '#frq': 'frqs', '#guide': 'guide', '#overview': 'overview', '#ask': 'ask', '#teacher': 'teacher' }
-const BREAK = 1080 // styles.css: at this width and below, the links get their own sideways-scrolling row
+const BREAK = 1120 // styles.css: at this width and below, the links get their own sideways-scrolling row
 
 await page.goto(URL + '#home')
 await ready(page)
@@ -115,6 +115,17 @@ await step('wide and narrow headers', async () => {
     }
     await p.context().close()
   }
+  // Without the web font (blocked, or slow to load) a wider system font is used: the header must still fit just above the breakpoint.
+  const ctx = await browser.newContext({ viewport: { width: BREAK + 1, height: 600 } })
+  await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort())
+  const fp = await ctx.newPage()
+  await fp.goto(URL + '#ask'); await ready(fp); await fp.waitForTimeout(200)
+  const f = await fp.evaluate(() => {
+    const nav = document.querySelector('.top-nav'), links = [...nav.querySelectorAll('a')], brand = document.querySelector('.brand').getBoundingClientRect(), theme = document.getElementById('theme-btn').getBoundingClientRect()
+    return { rows: new Set(links.map(a => Math.round(a.getBoundingClientRect().top))).size, oneLine: Math.abs(theme.top - brand.top) < 20 && nav.getBoundingClientRect().top < brand.bottom, scrolls: nav.scrollWidth > nav.clientWidth + 1, over: document.documentElement.scrollWidth - document.documentElement.clientWidth }
+  })
+  ok(f.rows === 1 && f.oneLine && !f.scrolls && f.over <= 0, (BREAK + 1) + 'px without the web font: brand, links and theme button still share one line ' + JSON.stringify(f))
+  await ctx.close()
 })
 
 await step('keyboard focus is visible on header links', async () => {

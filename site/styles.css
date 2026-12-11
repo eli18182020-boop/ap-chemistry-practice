@@ -164,9 +164,10 @@ claude-header, .app-head { display: flex; align-items: center; gap: 6px 14px; fl
 .top-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
 .top-nav a[aria-current="page"]:focus-visible { box-shadow: inset 0 -2px 0 var(--accent), var(--ring); }
 /* Below the width where brand, links and theme button fit on one line, the links get their own row that scrolls sideways inside itself.
-   Measured with IBM Plex Sans: brand + nine links + theme button need 1057 px; the breakpoint sits just above, leaving room for a
-   desktop scrollbar (about 17 px) and small font differences. Re-measure when a link is added or renamed. */
-@media (max-width: 1080px) {
+   Measured: brand + nine links + theme button need 1057 px in IBM Plex Sans and 1093 px in a wider fallback font (Inter, close to
+   the system fonts used when the web font does not load). The breakpoint sits above both, leaving room for a desktop scrollbar
+   (about 17 px). Re-measure when a link is added or renamed. */
+@media (max-width: 1120px) {
   .top-nav { order: 3; flex: 1 1 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 4px; margin: 0 -4px; }
   /* A soft shadow appears at whichever end has more links out of view (the surface-coloured covers scroll with the links and hide it at the ends). */
   .top-nav {

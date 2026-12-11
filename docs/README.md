@@ -12,6 +12,21 @@ should be built to these files, so that it looks and behaves the same way.
 | `examples/` | One complete multiple-choice packet and one free-response question in the exact file format, plus format-only summaries of the class examples (`class-test-unit5.md`, `class-worksheets-unit6.md`). |
 | `INTAKE.md` | How Claude applies the photos and notes friends send in the app's Teacher format tab, once the student has approved them and asks: format notes only, then new questions through the normal checks. |
 
+## The two shared tabs in the app
+
+Two tabs share data between the student (the artifact's owner) and friends they invite. Their database rules are in the
+project's `tools/capabilities.json`; `INTAKE.md` has the full data model, who can see what, and what the rules do not stop.
+
+- **Teacher format** (`#teacher`, `site/teacher.js`). Friends with edit access send photos and notes of their teacher's
+  worksheets, quizzes, homework, notes or grading, as examples of the teacher's question *format*. Only the sender and
+  the owner see them. The owner approves each one or marks it "Not used". The page never makes questions from them;
+  when the owner asks in a chat, Claude applies the approved ones by following `INTAKE.md` (format notes in
+  `CLASS_STYLE.md`, then new questions through the normal checks).
+- **Ask Claude** (`#ask`, `site/ask.js`). A friend types or photographs a question they are stuck on. Claude, running as
+  that friend, explains it step by step; the app finds its topics among the 57 in `topics.json` and targets that friend's
+  practice on them (Adaptive "Topics I asked about", review cards, the study guide). Saved questions are seen by the
+  asker and the owner only. These answers are not checked like the bank's questions and never go into `bank/`.
+
 ## The format in short
 
 1. **Structure of a test.** Section I is multiple choice (four choices, about 90 seconds each, some questions in sets
