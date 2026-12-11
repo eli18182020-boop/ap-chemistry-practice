@@ -3,7 +3,9 @@
    Routes: #frq (the list), #frq-<frqId> (one question, arg.id); an id the bank does not have arrives as arg.unknown.
    Typed answers, sketches and ticks live in the question's own App.frqWork document ("frqw-<id>"); "Save this score" goes
    through App.recordFrq (frqSeen, topic statistics and state.frqLog), so the Results tab, Progress and the follow-up quizzes
-   see it. Nothing here touches the test in progress (App.S.session). Styles are in frqs.css. */
+   see it. Changing ticks after saving and pressing "Update score" replaces that attempt (App.Frqs.unrecord, while it is still the
+   newest in the log), so one written answer is never counted twice. Nothing here touches the test in progress (App.S.session).
+   Styles are in frqs.css. */
 (function (g) {
   'use strict'
   var UI = g.UI, h = UI.h, Engine = g.Engine, Store = g.Store, Rich = g.Rich
@@ -12,7 +14,7 @@
 
   var MINUTES = { long: 23, short: 9 } // 3 × 23 + 4 × 9 = 105, the AP exam's free-response time (same pace as Build your own)
   var TYPES = [['all', 'All', 'Every type'], ['long', 'Long', 'AP-style long questions, 10 points'], ['short', 'Short', 'AP-style short questions, 4 points'],
-    ['class', 'Class style', 'Long questions in the format of your class tests']]
+    ['class', 'Class style', 'Long questions in the style of your class worksheets']]
   // Sketch pads: strokes are kept as [['x,y', ...], ...] in a 400 × 250 box (whole numbers), thinned as they are drawn and capped
   // so one question's saved work stays small (about 10 bytes a point: at most ~15 KB a pad, ~40 KB a question).
   var PAD = { w: 400, h: 250, step: 2.5, padCap: 1500, frqCap: 4000 }
@@ -193,16 +195,18 @@
     var svg = svgEl('svg', { viewBox: '0 0 ' + PAD.w + ' ' + PAD.h, class: 'frq-pad', role: 'img', 'aria-label': 'Sketch area for part ' + label + '. Draw with a mouse, pen or finger.' })
     var ink = svgEl('g', {})
     svg.appendChild(ink)
+    // A button that disables itself would drop keyboard focus to the page, so focus moves to the next useful control.
+    function keepFocus(btn) { if (btn.disabled) { var to = !undo.disabled ? undo : !clear.disabled ? clear : toggle; try { to.focus() } catch (e) {} } }
     var undo = UI.btn('Undo', { cls: 'btn-sm', icon: 'left', onclick: function () {
       if (cleared && !strokes().length) { w.sketch[label] = cleared; cleared = null; say('Sketch restored.') }
       else if (strokes().length) { strokes().pop(); say('Last stroke removed.') }
-      draw(); onChange()
+      draw(); onChange(); keepFocus(undo)
     } })
     var clear = UI.btn('Clear', { cls: 'btn-sm', icon: 'trash', onclick: function () {
       if (!strokes().length) return
       cleared = strokes().slice(); w.sketch[label] = []
       say('Sketch cleared. Undo brings it back.')
-      draw(); onChange()
+      draw(); onChange(); keepFocus(clear)
     } })
     var status = h('span', { class: 'fine frq-pad-status', role: 'status', 'aria-live': 'polite' })
     var msg = ''
@@ -268,6 +272,30 @@
 
   // ---------- one question ----------
   function sig(sc) { return JSON.stringify(sc || null) }
+  /** True when the attempt saved from this tab at time `at` is still the newest entry in the question's log (no test or
+      later save since), so changed ticks can replace it instead of counting the same answers twice. */
+  function canAmend(state, id, at) {
+    var log = state.frqLog && state.frqLog[id], L = log && log[log.length - 1]
+    return !!(L && at && L.at === at && !L.att && Array.isArray(L.perPart))
+  }
+  /** Takes back the newest attempt of question f (one Engine.recordFrq call): its log entry, one attempt in frqSeen, and its
+      points and mastery entries in the topic statistics of each part. Used only when canAmend is true, right before the
+      corrected score is recorded again, so a fixed tick does not add a second attempt. Returns true when it did so. */
+  function unrecord(state, f, at) {
+    if (!canAmend(state, f.id, at)) return false
+    var log = state.frqLog[f.id], e = log.pop(), s = state.frqSeen[f.id]
+    if (!log.length) delete state.frqLog[f.id]
+    if (s && s.n > 0) s.n--
+    f.parts.forEach(function (p, i) {
+      var got = typeof e.perPart[i] === 'number' ? e.perPart[i] : 0, ts = state.topics[p.topic]
+      if (!ts) return
+      ts.fa = Math.max(0, (ts.fa || 0) - p.points); ts.fc = Math.max(0, (ts.fc || 0) - got)
+      var v = got >= p.points ? 1 : got > 0 ? 0.5 : 0, k = Array.isArray(ts.recent) ? ts.recent.lastIndexOf(v) : -1 // the value Engine pushed for this part
+      if (k >= 0) ts.recent.splice(k, 1)
+    })
+    return true
+  }
+  App.Frqs = { canAmend: canAmend, unrecord: unrecord }
   function oneView(el, arg, f) {
     var B = S().B, flt = getFilter(), list = filtered(flt), outside = false
     if (!list.some(function (x) { return x.id === f.id })) { list = allFrqs(); outside = true }
@@ -279,7 +307,7 @@
     page.appendChild(h('header', { class: 'hero' },
       h('p', { class: 'eyebrow' }, h('a', { href: '#frq', text: 'Free response' }), ' / Unit ' + f.unit),
       h1,
-      h('p', { class: 'lede', text: 'Unit ' + f.unit + ' · ' + kindLabel(f) + ' · about ' + minutes(f) + ' minutes' + (typeOf(f) === 'class' ? ' · in the format of your class tests' : '') })))
+      h('p', { class: 'lede', text: 'Unit ' + f.unit + ' · ' + kindLabel(f) + ' · about ' + minutes(f) + ' minutes' + (typeOf(f) === 'class' ? ' · in the style of your class worksheets' : '') })))
 
     // where this question sits in the current list
     var pick = h('div', { class: 'frq-pick' })
@@ -313,7 +341,8 @@
     page.appendChild(App.footer())
     el.appendChild(page)
     App.focusHead(h1)
-    S().cleanup = function () { App.frqWork.flush() }
+    var stopTimer = function () {}
+    S().cleanup = function () { stopTimer(); App.frqWork.flush() }
 
     function drawPast() {
       UI.clear(past)
@@ -379,10 +408,11 @@
       function changed(delay) {
         App.frqWork.save(f.id, delay)
         if (Store.mode() === 'memory') return
-        status.textContent = 'Saving…'
+        if (status.textContent !== 'Saving…') status.textContent = 'Saving…' // said once per pause, not on every key
         clearTimeout(timer)
-        timer = setTimeout(function () { status.textContent = Store.mode() === 'db' && !App.frqWork.sure(f.id) ? saveNote() : 'Saved.'; drawPick() }, (delay === undefined ? 1500 : delay) + 150)
+        timer = setTimeout(function () { timer = null; if (!status.isConnected) return; status.textContent = Store.mode() === 'db' && !App.frqWork.sure(f.id) ? saveNote() : 'Saved.'; drawPick() }, (delay === undefined ? 1500 : delay) + 150)
       }
+      stopTimer = function () { clearTimeout(timer); timer = null }
       var q = App.render.frq({ frq: f, n: idx + 1, total: list.length, text: w.text, num: w.num,
         placeholder: 'Type your answer and your reasoning. For a drawing, use “Add a sketch” below or work on paper.',
         onText: function (label, v) { w.text[label] = v; changed() },
@@ -427,22 +457,25 @@
           return
         }
         live.textContent = 'Your score: ' + fr.pts + ' of ' + fr.max + ' points'
-        var saved = w.saved && w.saved.sig === sig(sc)
+        var saved = w.saved && w.saved.sig === sig(sc), amend = !saved && w.saved && canAmend(S().state, f.id, w.saved.at)
         saveBtn.disabled = !!saved
-        saveBtn.querySelector('span').textContent = saved ? 'Score saved' : 'Save this score'
+        saveBtn.querySelector('span').textContent = saved ? 'Score saved' : amend ? 'Update score' : 'Save this score'
         note.textContent = saved ? 'Saved ' + shortDate(w.saved.at) + '. It counts toward your topic results, the Results tab and your follow-up quizzes.'
-          : w.saved ? 'You changed your ticks since you saved. Saving again adds another attempt to your record.'
-            : 'Saving adds this attempt to your record and your topic results.'
+          : amend ? 'Replaces your saved ' + w.saved.pts + ' of ' + w.saved.max + ' (not a new attempt).'
+            : w.saved ? 'You changed your ticks since you saved, and a newer score for this question is in your record. Saving adds another attempt.'
+              : 'Saving adds this attempt to your record and your topic results.'
       }
       function saveScore() {
         var sc = rec.score()
-        if (!sc) return
+        if (!sc || (w.saved && w.saved.sig === sig(sc))) return
+        var amended = !!w.saved && unrecord(S().state, f, w.saved.at) // a corrected tick replaces the attempt saved here, so it is not counted twice
         var r = App.recordFrq(f.id, sc)
         if (!r || !r.entry) { UI.toast('That score could not be saved. Try again.'); return }
         w.saved = { at: r.entry.at, sig: sig(sc), pts: r.entry.pts, max: r.entry.max }
         App.frqWork.save(f.id, 0)
-        UI.toast('Score saved: ' + r.entry.pts + ' of ' + r.entry.max + ' points.')
+        UI.toast((amended ? 'Score updated: ' : 'Score saved: ') + r.entry.pts + ' of ' + r.entry.max + ' points.')
         sync(); drawPick(); drawPast()
+        focusEl(note) // the button that had focus is now disabled ("Score saved"); the note says what happened
       }
       var card = App.render.frqScore({ id: f.id, rec: rec, showQuestion: true, onChange: function () { App.frqWork.save(f.id, 400); sync() },
         yours: function (p) { return sketchView(w, p.label) } })

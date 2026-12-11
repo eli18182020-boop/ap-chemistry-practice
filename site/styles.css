@@ -19,6 +19,7 @@
   --font-read: "IBM Plex Serif", Georgia, "Times New Roman", serif;
   --radius: 10px;
   --shadow: 0 1px 2px rgba(23, 33, 43, .06), 0 4px 14px rgba(23, 33, 43, .05);
+  --edge: rgba(23, 33, 43, .2); /* scroll cue at the ends of the phone nav row */
   /* figure tokens: validated categorical palette on its own surfaces */
   --fig-surface: #ffffff;
   --fig-ink: #191919;
@@ -47,6 +48,7 @@
     --warn: #e9b949;
     --warn-soft: #33290f;
     --shadow: 0 1px 2px rgba(0, 0, 0, .5);
+    --edge: rgba(255, 255, 255, .22);
     --fig-surface: #191919;
     --fig-ink: #efefef;
     --fig-ink2: #9c9c9c;
@@ -74,6 +76,7 @@
   --warn: #e9b949;
   --warn-soft: #33290f;
   --shadow: 0 1px 2px rgba(0, 0, 0, .5);
+  --edge: rgba(255, 255, 255, .22);
   --fig-surface: #191919;
   --fig-ink: #efefef;
   --fig-ink2: #9c9c9c;
@@ -163,6 +166,14 @@ claude-header, .app-head { display: flex; align-items: center; gap: 6px 14px; fl
 /* Below the width where brand, links and theme button fit on one line, the links get their own row that scrolls sideways inside itself. */
 @media (max-width: 960px) {
   .top-nav { order: 3; flex: 1 1 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 4px; margin: 0 -4px; }
+  /* A soft shadow appears at whichever end has more links out of view (the surface-coloured covers scroll with the links and hide it at the ends). */
+  .top-nav {
+    background:
+      linear-gradient(to right, var(--surface) 40%, transparent) left center / 24px 100% no-repeat local,
+      linear-gradient(to left, var(--surface) 40%, transparent) right center / 24px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, var(--edge), transparent) left center / 12px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, var(--edge), transparent) right center / 12px 100% no-repeat scroll;
+  }
 }
 
 /* ---------- layout ---------- */

@@ -1,4 +1,117 @@
 /* guide.css: styles for the Study guide tab only. Use the variables and components in styles.css (.card, .btn, .seg, .chip, .meter, tiles).
    Scope every rule under the tab's page class (.guide) or its own class names so tabs never affect each other.
    Any new colour needs a value in all three dark-mode blocks: the light :root, @media (prefers-color-scheme: dark) :root:not([data-theme="light"]),
-   and :root[data-theme="dark"]. No sideways scroll at 375 px. */
+   and :root[data-theme="dark"]. No sideways scroll at 375 px.
+   This file uses only the existing tokens, so it needs no dark-mode values of its own. The print block at the end resets the tokens to
+   their light values while the guide is printed. */
+
+.guide .gd-unknown { margin-top: 12px; }
+
+/* tools: weak-topics filter, reference dialogs, status */
+.guide .gd-tools { margin-top: 22px; display: grid; gap: 8px; }
+.guide .gd-tool-row { gap: 8px; }
+.guide .gd-tool-row .spacer { flex: 1 1 0; }
+.guide .gd-weak-toggle[aria-pressed="true"] .ic { stroke-width: 2.4; }
+.guide .gd-status { font-size: .9rem; color: var(--ink-2); min-height: 1.4em; }
+.guide .gd-print-note { margin-top: -2px; }
+
+/* the Jump-to row stays at the top of the window while reading */
+.guide .gd-jump { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 10px; margin: 18px -6px 0; padding: 8px 6px;
+  background: var(--bg); border-bottom: 1px solid var(--line); }
+.guide .gd-jump-label { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 500; flex: none; }
+.guide .gd-jump ul { list-style: none; margin: 0; padding: 2px; display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; min-width: 0; }
+.guide .gd-jump li { flex: none; }
+.guide .gd-jump a { display: inline-flex; align-items: center; min-height: 32px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font-size: .86rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.guide .gd-jump a:hover { border-color: var(--accent); color: var(--accent); }
+.guide .gd-jl-narrow { display: none; }
+
+/* cards */
+.guide .gd-sec { margin-top: 30px; }
+.guide .gd-card { padding: 20px clamp(16px, 3.4vw, 26px); }
+.guide .gd-p { max-width: 72ch; }
+.guide .gd-p + .gd-list, .guide .gd-list + .gd-p { margin-top: 10px; }
+.guide .gd-list { padding-left: 1.25em; display: grid; gap: 7px; max-width: 72ch; }
+.guide .gd-list b { font-weight: 600; }
+.guide .gd-sub { margin-top: 20px; margin-bottom: 8px; font-size: 1rem; }
+.guide .gd-sub + .gd-p { margin-bottom: 8px; }
+
+/* units */
+.guide .gd-unit { margin-top: 38px; }
+.guide .gd-unit-head { margin-bottom: 12px; }
+.guide .gd-unit-title { flex: 1 1 240px; min-width: 0; }
+.guide .gd-unit-title h2 { text-wrap: balance; }
+.guide .gd-overview { font-size: 1rem; color: var(--ink-2); max-width: 72ch; padding-bottom: 4px; }
+
+/* one topic */
+.guide .gd-entry { padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--line); }
+.guide .gd-overview + .gd-entry { margin-top: 14px; }
+.guide .gd-entry-head { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.guide .gd-entry-head h3 { font-size: 1.05rem; line-height: 1.3; flex: 0 1 auto; min-width: 0; }
+.guide .gd-tid { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 600; }
+.guide .gd-entry-head .gd-tid { margin-right: 2px; }
+.guide .gd-weak { border-top-color: var(--line); }
+.guide .gd-weak .gd-entry-head h3 .gd-tid { color: var(--accent); }
+.guide .gd-lead { font-family: var(--font-read); font-size: 1.02rem; line-height: 1.55; max-width: 72ch; }
+.guide .gd-points { margin-top: 10px; padding-left: 1.25em; display: grid; gap: 6px; max-width: 80ch; font-size: .95rem; line-height: 1.55; }
+.guide .gd-points li::marker { color: var(--ink-2); }
+.guide .gd-eqs { margin-top: 12px; max-width: 72ch; }
+.guide .gd-eqs-h { font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; margin-bottom: 6px; }
+.guide .gd-eqs ul { list-style: none; padding: 0; display: grid; gap: 6px; }
+.guide .gd-eqs li { background: var(--surface-2); border: 1px solid var(--line); border-radius: 7px; padding: 6px 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.guide .gd-eq { font-family: var(--font-read); font-size: 1rem; color: var(--ink); }
+.guide .gd-eq-label { font-size: .84rem; font-weight: 600; color: var(--ink-2); }
+.guide .gd-eq-note { font-size: .86rem; color: var(--ink-2); }
+.guide .gd-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.guide .gd-none { padding: 12px 0 4px; }
+
+/* the traps box at the end of a unit (amber, like the physics page) */
+.guide .gd-traps { margin-top: 22px; background: var(--warn-soft); border: 1px solid var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 0 10px 10px 0; padding: 14px 16px 14px 16px; max-width: 76ch; }
+.guide .gd-traps h3 { color: var(--warn); font-size: 1rem; }
+.guide .gd-traps .fine { color: var(--ink-2); margin: 2px 0 10px; }
+.guide .gd-traps ul { padding-left: 1.2em; display: grid; gap: 8px; font-size: .94rem; line-height: 1.5; }
+.guide .gd-traps li::marker { color: var(--warn); }
+.guide .gd-traps .gd-tid { color: var(--warn); }
+.guide .gd-fix b { font-weight: 600; margin-right: 4px; }
+
+@media (max-width: 640px) {
+  .guide .gd-tool-row .spacer { display: none; }
+  .guide .gd-jump { margin-left: -4px; margin-right: -4px; padding-left: 4px; padding-right: 4px; gap: 8px; }
+  .guide .gd-jl-wide, .guide .gd-jw { display: none; }
+  .guide .gd-jl-narrow { display: inline; }
+  .guide .gd-jump a { min-width: 38px; justify-content: center; padding: 4px 10px; }
+  .guide .gd-card { padding: 16px 14px; }
+  .guide .gd-unit-head .unit-sym { width: 40px; height: 40px; font-size: 1rem; }
+  .guide .gd-unit-practise { margin-left: 54px; }
+}
+
+/* ---------- print: the guide only, light colours, each unit on a new page ---------- */
+@media print {
+  :root:has(body[data-view="guide"]), body[data-view="guide"] {
+    --bg: #ffffff; --surface: #ffffff; --surface-2: #f6f7f5; --ink: #17212b; --ink-2: #57626d; --line: #dce1dd;
+    --accent: #6a2c91; --accent-ink: #ffffff; --accent-soft: #f2e9f7; --good: #1a7f37; --good-soft: #e2f4e6;
+    --bad: #c2362f; --bad-soft: #fbe8e6; --warn: #8a5d00; --warn-soft: #fff3d1; --shadow: none; color-scheme: light;
+  }
+  body[data-view="guide"] { background: #ffffff; color: var(--ink); }
+  body[data-view="guide"] claude-header, body[data-view="guide"] .app-head, body[data-view="guide"] .top-nav, body[data-view="guide"] .skip,
+  body[data-view="guide"] #layers, body[data-view="guide"] #toasts { display: none !important; }
+  .guide .gd-tools, .guide .gd-jump, .guide .gd-acts, .guide .gd-unit-practise, .guide button, .guide .btn, .guide .gd-unknown { display: none !important; }
+  .guide.page { max-width: none; padding: 0; }
+  .guide .card { box-shadow: none; border: 0; padding: 0; background: transparent; }
+  .guide .hero { margin-bottom: 4px; }
+  .guide .gd-sec, .guide .gd-unit { margin-top: 22px; }
+  .guide .gd-unit { break-before: page; }
+  .guide .gd-unit-head .unit-sym { border-width: 1px; }
+  :root:has(body[data-view="guide"]), body[data-view="guide"] { font-size: 14px; }
+  .guide .gd-p, .guide .gd-list, .guide .gd-overview, .guide .gd-lead, .guide .gd-points, .guide .gd-eqs, .guide .gd-traps, .guide .lede { max-width: none; }
+  .guide .gd-entry { padding-top: 10px; margin-top: 10px; }
+  .guide .gd-entry-head, .guide .gd-lead, .guide .gd-eqs-h, .guide h2, .guide h3, .guide .unit-head { break-after: avoid; }
+  .guide li, .guide .gd-lead { break-inside: avoid; }
+  .guide .gd-traps { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .guide .gd-eqs li { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .guide .chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .guide a { color: inherit; text-decoration: none; }
+  .guide .site-foot { margin-top: 24px; }
+  .guide .site-foot .fine + .fine { display: none; }
+  .guide .fade-in, .guide.fade-in { animation: none; }
+}

@@ -753,7 +753,7 @@
       Fresh right: streak +1, level +1 (max 3). Wrong: streak 0, level −1 (min 1), the question is queued again 3 answers later.
       Repeat right: first time it comes back again 8 answers later (stage 1), second time (or a test miss) it leaves the queue.
       A topic is mastered at 3 fresh right in a row with no missed question still owed; a miss un-masters it.
-      Returns { ok, repeat, cleared, justMastered, mastered, streak, level, need: 3, owed, topic, key } or null when pos is empty. */
+      Returns { ok, repeat, cleared, justMastered, mastered, streak, level, need: 3, owed, topic, key, secs (opts.secs, or 0) } or null when pos is empty. */
   function adaptRecord(state, item, pos, opts) {
     opts = opts || {}
     var A = adaptState(state), t = opts.topic || item.focus || item.topic, T = adaptTopic(state, t)
@@ -777,7 +777,7 @@
       if (rep) { A.miss[ri].stage = 0; A.miss[ri].dueAt = A.n + 3; delete A.miss[ri].src } else { A.miss.push({ id: item.id, topic: t, dueAt: A.n + 3, stage: 0 }); capMiss(A) }
     }
     T.best = Math.max(T.best || 0, T.streak)
-    return { ok: ok, repeat: rep, cleared: cleared, justMastered: justMastered, mastered: T.mastered, streak: T.streak, level: T.level, need: ADAPT.need, owed: adaptOwed(state, t), topic: t, key: r1.key }
+    return { ok: ok, repeat: rep, cleared: cleared, justMastered: justMastered, mastered: T.mastered, streak: T.streak, level: T.level, need: ADAPT.need, owed: adaptOwed(state, t), topic: t, key: r1.key, secs: r1.secs }
   }
 
   g.Engine = { init: init, bank: function () { return B }, PRESETS: PRESETS, SKILLS: SKILLS, emptyState: emptyState, buildExam: buildExam, question: question, keyPos: keyPos, score: score, record: record, foldFrq: foldFrq,

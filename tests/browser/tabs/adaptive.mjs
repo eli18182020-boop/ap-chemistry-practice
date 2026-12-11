@@ -82,6 +82,19 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     ok(/1 missed question is waiting to come back/.test(await text(p, '.ad-legend')) && /1 missed to redo/.test(await text(p, '.ad-row')), 'adaptive: the board says one missed question is waiting')
   })
 
+  await step('adaptive: reload keeps the question', async () => {
+    await p.getByRole('button', { name: 'Next question' }).click()
+    const before = await cur(p)
+    await p.keyboard.press(String(((before.key + 2) % 4) + 1))
+    await p.waitForTimeout(450) // the save is debounced
+    await p.reload(); await ready(p); await p.waitForSelector('.ad-q .choice')
+    const after = await cur(p)
+    ok(after && after.id === before.id, 'adaptive: after a reload the same question is on screen')
+    ok(await p.locator('.choice[aria-pressed="true"]').getAttribute('data-pos') === String((before.key + 2) % 4), 'adaptive: and the chosen answer is still chosen')
+    await p.keyboard.press(String(after.key + 1)); await p.keyboard.press('Enter')
+    ok(/^Correct/.test(await text(p, '.ad-fb')), 'adaptive: it can be answered after the reload')
+  })
+  let lastFb = ''
   await step('adaptive: the missed question comes back', async () => {
     let back = null
     for (let i = 0; i < 5 && !back; i++) {
@@ -94,26 +107,12 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     ok(await p.locator('.ad-q .q-head .chip-warn', { hasText: 'Repeat of a question you missed' }).count() === 1, 'adaptive: it carries the “Repeat of a question you missed” chip')
     if (back) {
       await p.keyboard.press(String(back.key + 1)); await p.keyboard.press('Enter')
-      ok(/come back once more later|off your repeat list/.test(await text(p, '.ad-fb')), 'adaptive: a right repeat says when it comes back or that it is cleared')
+      lastFb = await text(p, '.ad-fb')
+      ok(/come back once more later|off your repeat list/.test(lastFb), 'adaptive: a right repeat says when it comes back or that it is cleared')
     }
   })
-
-  await step('adaptive: reload keeps the question', async () => {
-    await p.getByRole('button', { name: 'Next question' }).click()
-    const before = await cur(p)
-    const c = before
-    await p.keyboard.press(String(((c.key + 2) % 4) + 1))
-    await p.waitForTimeout(450) // the save is debounced
-    await p.reload(); await ready(p); await p.waitForSelector('.ad-q .choice')
-    const after = await cur(p)
-    ok(after && after.id === before.id, 'adaptive: after a reload the same question is on screen')
-    ok(await p.locator('.choice[aria-pressed="true"]').getAttribute('data-pos') === String((c.key + 2) % 4), 'adaptive: and the chosen answer is still chosen')
-    await p.keyboard.press(String(after.key + 1)); await p.keyboard.press('Enter')
-    ok(/^Correct/.test(await text(p, '.ad-fb')), 'adaptive: it can be answered after the reload')
-  })
-
   await step('adaptive: mastery and the completion card', async () => {
-    let mastered = false
+    let mastered = /topic 6\.4 is now mastered/.test(lastFb), doneCard = false
     for (let i = 0; i < 16 && !mastered; i++) {
       await p.getByRole('button', { name: 'Next question' }).click()
       const c = await cur(p)
@@ -122,7 +121,6 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     }
     ok(mastered, 'adaptive: three right in a row (with the miss redone) masters the topic')
     ok(await p.locator('.ad-row .chip-good', { hasText: 'Mastered' }).count() === 1 && await text(p, '.ad-stat dd') === '1 of 1', 'adaptive: the board shows Mastered and the stats 1 of 1')
-    let doneCard = false
     for (let i = 0; i < 6 && !doneCard; i++) {
       await p.getByRole('button', { name: 'Next question' }).click()
       doneCard = await p.locator('.ad-done').count() === 1
@@ -135,7 +133,6 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     await p.getByRole('button', { name: 'Keep practising these topics' }).click()
     ok(await p.locator('.ad-q .choice').count() === 4, 'adaptive: Keep practising brings questions back')
   })
-
   await step('adaptive: change the scope, show the answer', async () => {
     await p.locator('#ad-scope').focus()
     await p.locator('#ad-scope').selectOption('u1')
@@ -144,6 +141,22 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     ok(await p.evaluate(() => document.activeElement.id) === 'ad-scope', 'adaptive: focus stays on the select')
     const c = await cur(p)
     ok(c && c.topic.startsWith('1.'), 'adaptive: the next question comes from Unit 1')
+    // a choice made with the mouse: focus moves on to the question, so the answer keys answer instead of jumping to another scope
+    await p.locator('#ad-scope').dispatchEvent('pointerdown')
+    await p.locator('#ad-scope').selectOption('u2')
+    await p.waitForTimeout(80)
+    ok(await p.evaluate(() => document.activeElement.tagName === 'H2' && /^Question \d+/.test(document.activeElement.textContent)), 'adaptive: after a mouse choice of scope, focus moves to the question heading')
+    const c2 = await cur(p)
+    await p.keyboard.press(String(c2.key + 1))
+    ok(await p.evaluate(() => App.S.state.adaptive.scope) === 'u2' && await p.locator('.choice[data-pos="' + c2.key + '"]').getAttribute('aria-pressed') === 'true', 'adaptive: then a number key chooses an answer and the scope stays Unit 2')
+    await p.locator('#ad-scope').dispatchEvent('pointerdown')
+    await p.locator('#ad-scope').focus()
+    await p.keyboard.press('a')
+    ok(await p.evaluate(() => App.S.state.adaptive.scope) === 'u2' && await p.locator('.choice[data-pos="0"]').getAttribute('aria-pressed') === 'true', 'adaptive: a letter key in a select opened with the mouse chooses A, not the “All six units” scope')
+    await p.locator('#ad-scope').focus()
+    await p.locator('#ad-scope').selectOption('u1')
+    await p.waitForTimeout(80)
+    ok(await p.evaluate(() => document.activeElement.id) === 'ad-scope' && await p.evaluate(() => App.S.state.adaptive.scope) === 'u1', 'adaptive: a keyboard choice of scope keeps focus in the select')
     await p.getByRole('button', { name: 'Show me the answer' }).click()
     ok(/^You asked to see the answer, so this counts as a miss/.test(await text(p, '.ad-fb')) && await p.locator('.ad-q .q-head .chip-bad', { hasText: 'Answer shown' }).count() === 1, 'adaptive: Show me the answer counts as a miss and says so')
   })
@@ -154,7 +167,7 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     await p.locator('.dlg').getByRole('button', { name: 'Reset adaptive progress' }).click()
     await p.waitForTimeout(150)
     const s = await ad(p)
-    ok(s.n === 0 && Object.keys(s.tp).length === 0 && s.hist === before.hist && s.seen === before.seen, 'adaptive: reset clears only adaptive progress (answers and history are kept)')
+    ok(s.n === 0 && Object.values(s.tp).every(T => T.n === 0 && !T.mastered && !T.streak) && s.hist === before.hist && s.seen === before.seen, 'adaptive: reset clears only adaptive progress (answers and history are kept)')
     ok(s.miss.length >= 1 && s.miss.every(e => e.src === 't'), 'adaptive: questions whose latest answer is wrong come straight back to the repeat list')
     ok(/^0 of 8$/.test(await text(p, '.ad-stat dd')) && await p.locator('.ad-row .chip-good').count() === 0, 'adaptive: the stats and board start over')
     ok(await p.evaluate(() => document.activeElement && document.activeElement.textContent.trim()) === 'Reset adaptive progress', 'adaptive: focus returns to the reset button')

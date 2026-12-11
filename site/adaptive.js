@@ -5,6 +5,8 @@
    cur (the question on screen: { it: Engine.packItem(item), qn, pick, x: {pos: 1} crossed out, chk: the checked answer, fb: feedback, reuse })
    and last ({ t, id, ok }: the answer just given, for choosing the next question).
    Missed generated questions come back with NEW numbers (the queue entry becomes 'g.<generator>'), so the method is practised, not the answer.
+   The Engine's repeat list holds at most 40 questions; topUp and guard make sure a topic is still never mastered while one of its
+   questions has a wrong latest answer (they queue such questions for the topics being practised).
    The DOM-free helpers are App.Adaptive.* (tested by tests/adaptive.test.mjs); the view is App.views.adaptive. Styles are in adaptive.css. */
 (function (g) {
   'use strict'
@@ -54,13 +56,72 @@
   }
   function masteredIn(state, list) { var tp = state.adaptive.tp; return list.filter(function (t) { return hasQuestions(t) && tp[t] && tp[t].mastered }).length }
 
+  /** Questions of topic t whose latest answer (anywhere: a test, another tab, here) is wrong but which are not in the repeat list.
+      lat: Engine.latestByTopic(state), to share one pass. Returns state.seen keys. */
+  function unqueued(state, t, lat) {
+    var have = {}, l = (lat || Engine.latestByTopic(state))[t]
+    state.adaptive.miss.forEach(function (e) { have[e.id] = 1; have[Engine.seenKey(e.id)] = 1 })
+    return l ? l.miss.filter(function (k) { return !have[k] }) : []
+  }
+  /** Adds missed questions to the repeat list as test misses (stage 1: one right answer clears them), making room in the
+      Engine's capped list (ADAPT.missCap) by dropping test misses of topics outside keep; they come back at a later sync.
+      Only topics with no streak lose one, because a later sync that brings it back also resets the topic's streak.
+      force: when nothing can go, drop one of another topic with no streak, or go over the cap for now. Returns the number added. */
+  function enqueue(state, t, keys, keep, force) {
+    var A = state.adaptive, cap = Engine.ADAPT.missCap, added = 0
+    function idle(e) { var T = A.tp[e.topic]; return e.src === 't' && e.topic !== t && !(T && (T.streak > 0 || T.mastered)) }
+    keys.forEach(function (k) {
+      if (A.miss.length >= cap) {
+        var i = A.miss.findIndex(function (e) { return idle(e) && keep.indexOf(e.topic) < 0 })
+        if (i < 0 && force) i = A.miss.findIndex(idle)
+        if (i >= 0) A.miss.splice(i, 1); else if (!force) return
+      }
+      A.miss.push({ id: k, topic: t, dueAt: A.n + 1 + 2 * added++, stage: 1, src: 't' })
+    })
+    return added
+  }
+  /** The Engine queues at most ADAPT.missCap missed questions, so after many wrong test answers some never reach the repeat list.
+      This puts those of the topics being practised (list) into it where room can be made from other topics, and un-masters a
+      topic that gets one (its streak is kept). Run after Engine.adaptSync. Returns the number added. */
+  function topUp(state, list) {
+    var lat = Engine.latestByTopic(state), tp = state.adaptive.tp, n = 0
+    list.forEach(function (t) {
+      var k = enqueue(state, t, unqueued(state, t, lat), list, false)
+      if (k && tp[t]) tp[t].mastered = false
+      n += k
+    })
+    return n
+  }
+  /** A topic is mastered only once every question missed in it has been answered right. For each topic in topics that is marked
+      mastered while one of its questions still has a wrong latest answer outside the repeat list (the cap above), this queues
+      those questions and un-masters the topic. keep: topics whose test misses should not be dropped to make room.
+      Returns the topics that changed. */
+  function guard(state, topics, keep) {
+    var tp = state.adaptive.tp, lat = null, out = []
+    topics.forEach(function (t) {
+      if (!tp[t] || !tp[t].mastered) return
+      var keys = unqueued(state, t, lat = lat || Engine.latestByTopic(state))
+      if (!keys.length) return
+      enqueue(state, t, keys, keep || topics, true)
+      tp[t].mastered = false
+      out.push(t)
+    })
+    return out
+  }
+
   /** Rebuilds the question saved in state.adaptive.cur, or returns null (and forgets it) when it no longer fits:
-      the question is gone from the bank, or it is unanswered and outside the scope or out of step with the repeat list. */
+      the question is gone from the bank, or it is unanswered and outside the scope or out of step with the repeat list.
+      A damaged record (from an old or edited save) is repaired or dropped, never shown with an answer that was not recorded. */
   function restore(state, list) {
-    var A = state.adaptive, c = A.cur
-    if (!c || !c.it) { delete A.cur; return null }
-    var it = Engine.unpackItem(c.it, state)
+    var A = state.adaptive, c = A.cur, it = null
+    if (!c || typeof c !== 'object' || !c.it || typeof c.it !== 'object') { delete A.cur; return null }
+    if (!Array.isArray(c.it.perm) || c.it.perm.length !== 4 || c.it.perm.slice().sort().join('') !== '0123') delete c.it.perm // Engine.itemFor then uses the plain order
+    if (typeof c.pick !== 'number' || !(c.pick >= 0 && c.pick <= 3)) c.pick = null
+    if (c.chk !== undefined && !(typeof c.chk === 'number' && c.chk >= -1 && c.chk <= 3)) { delete c.chk; delete c.fb }
+    if (!c.x || typeof c.x !== 'object' || Array.isArray(c.x)) c.x = {}
+    try { it = Engine.unpackItem(c.it, state) } catch (e) { it = null }
     if (!it || !Engine.question(it)) { delete A.cur; return null }
+    if (!c.it.perm) c.it.perm = it.perm.slice()
     if (!answered(c)) {
       var inQueue = function (id) { return A.miss.some(function (e) { return e.id === id }) }
       if (list.indexOf(it.focus || it.topic) < 0 || (it.repeat && !inQueue(it.repeat))) { delete A.cur; return null }
@@ -133,6 +194,7 @@
     var res = opts.record ? opts.record(item, pos, o) : Engine.adaptRecord(state, item, pos, o)
     if (!res) return null
     newNumbersOnMiss(state, item, res)
+    if (res.mastered && guard(state, [t], opts.list).length) { res.mastered = false; res.justMastered = false; res.owed = true } // a missed question in t was never queued
     var fb = feedback(res, { shown: pos < 0, gen: !!item.gen, was: was, owed: waiting(state, t).owed })
     var qid = item.repeat || item.id
     if (item.gen && A.miss.some(function (e) { return e.id === 'g.' + item.gen })) qid = 'g.' + item.gen
@@ -155,6 +217,16 @@
   var Adaptive = App.Adaptive = {
     validScope: validScope, scopeFor: scopeFor, hashFor: hashFor, guideFor: guideFor, hasQuestions: hasQuestions, weakCount: weakCount, masteredIn: masteredIn,
     restore: restore, next: next, setCur: setCur, newNumbersOnMiss: newNumbersOnMiss, feedback: feedback, answer: answer, board: board, waiting: waiting,
+    unqueued: unqueued, topUp: topUp, guard: guard,
+    /** What the view does each time it opens or the scope changes: test misses join the repeat list (Engine.adaptSync, then
+        topUp for the topics in scope), and no topic stays mastered while one of its questions is still wrong. Returns { list, note }. */
+    enter: function (state, scope) {
+      Engine.adaptSync(state)
+      var r = Engine.adaptList(state, scope)
+      topUp(state, r.list)
+      guard(state, Object.keys(state.adaptive.tp), r.list)
+      return r
+    },
     /** The question on screen while the Adaptive tab is open (null otherwise). */
     current: function () { return null }
   }
@@ -170,11 +242,10 @@
   App.views.adaptive = function (el, arg) {
     var S = App.S, B = S.B
     function A() { return S.state.adaptive }
-    Engine.adaptSync(S.state) // misses from tests and other tabs join the repeat list
     var scope = scopeFor(arg, A().scope)
     if (scope !== A().scope) { A().scope = scope; delete A().wk; A().free = false }
     var list = [], note = ''
-    function refreshList() { var r = Engine.adaptList(S.state, A().scope); list = r.list; note = r.note }
+    function refreshList() { var r = Adaptive.enter(S.state, A().scope); list = r.list; note = r.note } // misses from tests and other tabs join the repeat list
     refreshList()
     var item = restore(S.state, list), done = null, shownAt = Date.now(), checkedAt = 0
     Adaptive.current = function () { return item }
@@ -186,7 +257,14 @@
     if (arg.unknown) page.appendChild(h('p', { class: 'fine ad-unknown', text: 'There is no topic or unit called “' + arg.unknown + '”, so this shows your last choice.' }))
 
     // ----- controls and stats -----
-    var select = h('select', { id: 'ad-scope', onchange: function () { setScope(select.value) } }), weakOpt = h('option', { value: 'weak' })
+    // After a choice made with the mouse or a finger, focus moves on to the question so the answer keys work at once (in the
+    // select they would jump to another scope by first letter). After a choice made with the keyboard, focus stays in the select.
+    var selPointer = false
+    var select = h('select', { id: 'ad-scope',
+      onpointerdown: function () { selPointer = true },
+      onkeydown: function (ev) { if (!/^[1-4a-dn]$/i.test(ev.key)) selPointer = false },
+      onblur: function () { selPointer = false },
+      onchange: function () { var byPointer = selPointer; selPointer = false; setScope(select.value); if (byPointer) focusHeading() } }), weakOpt = h('option', { value: 'weak' })
     select.appendChild(h('option', { value: 'all', text: 'All six units (' + B.topics.length + ' topics)' }))
     B.units.forEach(function (u) { select.appendChild(h('option', { value: 'u' + u.unit, text: 'Unit ' + u.unit + ' · ' + u.name })) })
     select.appendChild(weakOpt)
@@ -207,7 +285,7 @@
       h('details', { class: 'disclose ad-how' }, h('summary', { text: 'How questions are chosen' }), h('div', { class: 'disclose-body ad-intro' },
         h('p', { text: 'Topics take turns: the topic asked longest ago comes next, and topics not asked yet start with your weakest. A topic is mastered after ' + need() + ' correct answers in a row, once you have also got right every question you missed in it. Repeats of missed questions do not count toward the ' + need() + '. Questions get harder as you get them right and easier after a miss.' }),
         h('p', { text: 'A question you miss here comes back after three more questions, then once more about eight questions later. A missed calculation with generated numbers comes back with new numbers, so you practise the method rather than remember the answer. A question you missed in a test comes back here too, and one right answer clears it.' }),
-        h('p', null, 'Every answer here also counts toward your topic mastery on Topics and Progress and toward your follow-up quizzes, without being listed as a test. There is no timer here: use ', h('a', { href: '#home', text: 'Practice' }), ' for timed tests.'))))))
+        h('p', null, 'Every answer here also counts toward your topic mastery on the Topics and Results pages and toward your follow-up quizzes, but it is not listed as a finished test. There is no timer here: use ', h('a', { href: '#home', text: 'Practice' }), ' for timed tests.'))))))
     function drawStats() {
       statMastered.textContent = masteredIn(S.state, list) + ' of ' + list.length
       var n = A().n
@@ -233,12 +311,12 @@
       ensure()
       UI.clear(qbody); UI.clear(live); UI.clear(after)
       if (done) { drawDone(); if (focus) focusHeading(); return }
-      var c = A().cur, chk = answered(c) ? c.chk : null, t = item.focus || item.topic, tp = B.topic[t], q = Engine.question(item), key = Engine.keyPos(item)
+      var c = A().cur, chk = answered(c) ? c.chk : null, t = item.focus || item.topic, tp = B.topic[t] || B.topic[item.topic], q = Engine.question(item), key = Engine.keyPos(item)
       var qel = App.render.question({ item: item, index: (c.qn || A().n + 1) - 1, answer: chk !== null ? chk : c.pick, reveal: chk !== null, elim: c.x || {}, showMeta: false,
         onPick: chk === null ? pick : null, onElim: chk === null ? cross : null })
       var head = qel.querySelector('.q-head'), spacer = head && head.querySelector('.spacer')
       if (head) {
-        ;[chip(tp.id + ' ' + tp.name, 'ad-topic'), chip('Level ' + (q.difficulty || 2) + ' of 3'),
+        ;[tp ? chip(tp.id + ' ' + tp.name, 'ad-topic') : null, chip('Level ' + (q.difficulty || 2) + ' of 3'),
           item.gen ? chip('New numbers', 'chip-accent') : null,
           item.repeat ? chip('Repeat of a question you missed', 'chip-warn') : null,
           c.reuse === 2 ? chip('Seen before: no new questions left in this topic') : c.reuse ? chip('Seen before') : null,
@@ -270,6 +348,12 @@
       if (!withQ.length) {
         qbody.appendChild(h('div', { class: 'ad-done' }, h('h2', { text: 'Nothing to practise here yet' }),
           h('p', { text: 'There are no practice questions for this choice yet. Choose other topics above.' })))
+        return
+      }
+      if (!withQ.every(function (t) { return A().tp[t] && A().tp[t].mastered })) { // never claim mastery that the record does not show
+        qbody.appendChild(h('div', { class: 'ad-done' }, h('h2', { text: 'No question is ready right now' }),
+          h('p', { text: 'Choose other topics above, or keep practising these.' }),
+          h('div', { class: 'row' }, UI.btn('Keep practising these topics', { icon: 'refresh', onclick: function () { A().free = true; done = null; App.saveState(); draw(true); drawBoard() } }))))
         return
       }
       qbody.appendChild(h('div', { class: 'ad-done' },
@@ -313,7 +397,7 @@
       if (fbEl) {
         fbEl.setAttribute('tabindex', '-1')
         try { fbEl.focus({ preventScroll: true }) } catch (e) {}
-        if (fbEl.scrollIntoView) fbEl.scrollIntoView({ block: 'center', behavior: 'smooth' })
+        if (fbEl.scrollIntoView) fbEl.scrollIntoView({ block: 'center', behavior: g.matchMedia && g.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
       }
     }
     function nextQ() {
@@ -373,13 +457,12 @@
       syncSelect()
     }
     function reset() {
-      UI.confirm('Reset adaptive progress?', 'This clears your streaks, levels, mastered topics and repeat list in adaptive practice. Your test results and the answers you have already given still count on Topics and Progress.', 'Reset adaptive progress', true).then(function (yes) {
+      UI.confirm('Reset adaptive progress?', 'This clears your streaks, levels, mastered topics and repeat list in adaptive practice. Your test results and the answers you have already given are kept and still count on Topics, Results and Progress.', 'Reset adaptive progress', true).then(function (yes) {
         if (!yes) return
         var sc = A().scope
         S.state.adaptive = Engine.emptyAdaptive()
         S.state.adaptive.scope = sc
-        Engine.adaptSync(S.state) // questions whose latest answer is wrong come straight back to the repeat list
-        refreshList()
+        refreshList() // questions whose latest answer is wrong come straight back to the repeat list
         item = null; done = null
         App.saveState()
         draw(); drawStats(); drawBoard()
@@ -392,6 +475,8 @@
     function onKey(ev) {
       if (UI.layerOpen() || ev.metaKey || ev.ctrlKey || ev.altKey || !sheet.isConnected) return
       var t = ev.target, tag = t && t.tagName, k = ev.key, c = A().cur
+      var fromSel = tag === 'SELECT' && t === select && selPointer && /^[1-4a-dn]$/i.test(k) // the select was used with the pointer: these keys answer (physics page), never jump to a scope
+      if (fromSel) { tag = 'BODY'; ev.preventDefault() }
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable) || done || !item || !c) return
       var isChoice = tag === 'BUTTON' && t.classList.contains('choice') && sheet.contains(t)
       if (!answered(c) && k >= '1' && k <= '4') pick(+k - 1)

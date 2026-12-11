@@ -1,4 +1,133 @@
 /* overview.css: styles for the Results tab (#overview) only. Use the variables and components in styles.css (.card, .btn, .seg, .chip, .meter, tiles).
    Scope every rule under the tab's page class (.overview) or its own class names so tabs never affect each other.
    Any new colour needs a value in all three dark-mode blocks: the light :root, @media (prefers-color-scheme: dark) :root:not([data-theme="light"]),
-   and :root[data-theme="dark"]. No sideways scroll at 375 px. */
+   and :root[data-theme="dark"]. No sideways scroll at 375 px.
+   This file adds no colours: every rule uses the tokens from styles.css, so light and dark mode both work as they are. */
+
+/* ---- tiles ---- */
+.overview .ov-glance { margin-top: 22px; }
+.overview .ov-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+@media (min-width: 641px) { .overview .ov-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } } /* six tiles: two even rows of three */
+.overview .ov-tile { display: flex; flex-direction: column; gap: 2px; min-width: 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.overview .ov-tile-main { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
+.overview .ov-k { font-size: .8rem; font-weight: 500; color: var(--ink-2); }
+.overview .ov-v { font-size: 1.9rem; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.overview .ov-v small { font-size: 1rem; font-weight: 500; color: var(--ink-2); }
+.overview .ov-ap { font-weight: 600; font-size: .92rem; }
+.overview .ov-s { font-size: .84rem; color: var(--ink-2); }
+.overview .ov-act { margin-top: auto; padding-top: 8px; font-size: .88rem; }
+.overview .ov-act a { display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---- what you need to work on ---- */
+.overview .ov-summary { max-width: 74ch; }
+.overview .ov-weak-list { list-style: none; padding: 0; margin: 14px 0 0; }
+.overview .ov-weak { padding: 16px 0; border-top: 1px solid var(--line); }
+.overview .ov-weak-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.overview .ov-weak h3 { font-size: 1.04rem; }
+.overview .ov-weak h3 .tid, .overview .ov-topics th .tid { font-variant-numeric: tabular-nums; color: var(--ink-2); font-weight: 500; margin-right: 8px; }
+.overview .ov-advice { margin-top: 8px; max-width: 74ch; font-size: .95rem; }
+.overview .ov-label { margin-top: 10px; font-size: .82rem; color: var(--ink-2); }
+.overview .ov-miss { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 12px; }
+.overview .ov-miss > li { padding-left: 12px; border-left: 2px solid var(--line); max-width: 80ch; font-size: .93rem; display: grid; gap: 4px; min-width: 0; }
+.overview .ov-stem { font-family: var(--font-read); color: var(--ink-2); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.overview .ov-stem p { display: inline; }
+.overview .ov-stem p + p::before { content: " "; }
+.overview .ov-miss-acts { gap: 4px 10px; }
+.overview .ov-miss-acts .btn { margin-left: -10px; }
+.overview .ov-acts { margin-top: 12px; gap: 8px; }
+.overview .ov-more { margin-top: 4px; padding-top: 12px; border-top: 1px solid var(--line); }
+
+/* ---- next step ---- */
+.overview .ov-next { margin-top: 16px; padding: 16px 18px; border-radius: var(--radius); background: var(--accent-soft); display: grid; gap: 10px; }
+.overview .ov-next h3 { font-size: 1.05rem; }
+.overview .ov-next p { max-width: 74ch; }
+.overview .ov-next .row { gap: 8px; }
+.overview .ov-h4 { font-size: .8rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; margin-top: 4px; }
+.overview .ov-recs { list-style: none; padding: 0; margin: 0; border: 1px solid var(--line); border-radius: 9px; background: var(--surface); overflow: hidden; }
+.overview .ov-recs > li { display: flex; align-items: center; gap: 8px 14px; padding: 10px 14px; flex-wrap: wrap; }
+.overview .ov-recs > li + li { border-top: 1px solid var(--line); }
+.overview .ov-recs .grow { flex: 1 1 220px; min-width: 0; display: grid; }
+.overview .ov-sugg, .overview .ov-note { color: var(--ink-2); }
+
+/* ---- score trend ---- */
+.overview .ov-plot { position: relative; border-radius: 8px; touch-action: pan-y; }
+.overview .ov-plot:focus-visible { box-shadow: var(--ring); }
+.overview .ov-plot svg { display: block; max-width: 100%; height: auto; overflow: visible; font-family: var(--font-ui); }
+.overview .ov-grid { stroke: var(--fig-axis); stroke-width: 1; shape-rendering: crispEdges; }
+.overview .ov-ref { stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 6 4; opacity: .5; }
+.overview .ov-axt { fill: var(--ink-2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.overview .ov-apt { font-weight: 500; }
+.overview .ov-line { fill: none; stroke: var(--s1); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.overview .ov-dot { fill: var(--s1); stroke: var(--surface); stroke-width: 2; }
+.overview .ov-lab { fill: var(--ink); font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.overview .ov-cross { stroke: var(--ink-2); stroke-width: 1; opacity: .45; }
+.overview .ov-tip { position: absolute; z-index: 2; pointer-events: none; display: grid; gap: 1px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow); font-size: .82rem; line-height: 1.35; transform: translate(-50%, calc(-100% - 12px));
+  width: max-content; max-width: min(18rem, 100%); } /* never wider than the chart, so a long test title wraps instead of spilling sideways */
+.overview .ov-tip.below { transform: translate(-50%, 14px); }
+.overview .ov-tip b { font-size: 1.02rem; font-variant-numeric: tabular-nums; }
+.overview .ov-note { margin-top: 10px; max-width: 80ch; }
+.overview .ov-tablebox { margin-top: 12px; }
+
+/* ---- tables with bars ---- */
+.overview .ov-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.overview .ov-table th, .overview .ov-table td { padding: 8px 10px 8px 0; text-align: left; vertical-align: middle; font-weight: 400; border-top: 1px solid var(--line); }
+.overview .ov-table tr > :last-child { padding-right: 0; }
+.overview .ov-table thead th { border-top: 0; padding-top: 0; font-size: .78rem; font-weight: 500; color: var(--ink-2); }
+.overview .ov-table th small, .overview .ov-table td small { display: block; font-size: .78rem; color: var(--ink-2); }
+.overview .ov-table .num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+.overview .ov-table .nowrap { white-space: nowrap; }
+.overview .ov-table td.num small { white-space: normal; }
+.overview .ov-table .ov-barcell { padding-right: 8px; }
+.overview .ov-table .ov-barcell .bar { min-width: 0; }
+.overview .ov-table .ov-val { text-align: right; padding-left: 0; font-weight: 600; }
+/* fixed layout and column widths, so the separate tables of each unit line up */
+.overview .ov-topics { table-layout: fixed; }
+/* .ov-units is one table with nothing to line up, so it keeps the automatic layout: on phones the unit column keeps room for its longest word (Thermochemistry) instead of running into the bar. */
+.overview .ov-table col.k-num { width: 84px; }
+.overview .ov-table col.k-bar { width: 24%; }
+.overview .ov-table col.k-val { width: 54px; }
+.overview .ov-table col.k-st { width: 176px; }
+.overview .ov-units col.k-num { width: 180px; }
+.overview .ov-units col.k-bar { width: 30%; }
+.overview .ov-units th[scope="row"] a { font-weight: 500; }
+.overview .ov-units td.num b { font-weight: 600; }
+.overview .ov-topics .ov-st { white-space: nowrap; }
+.overview .ov-topics .ov-st-inline { display: none; }
+.overview .ov-topics th[scope="row"] { overflow-wrap: anywhere; }
+.overview .ov-table small.ov-mast { display: flex; align-items: center; gap: 4px; color: var(--good); }
+.overview .ov-trend-table th[scope="row"] { font-weight: 500; }
+.overview .ov-scroll { overflow-x: auto; }
+.overview .ov-toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.overview .ov-unit + .ov-unit { margin-top: 8px; }
+.overview .ov-unit > summary { flex-wrap: wrap; row-gap: 2px; }
+.overview .ov-unit-name { flex: 1 1 200px; }
+.overview .ov-unit > .disclose-body { padding-top: 6px; }
+.overview .ov-h3 { margin-bottom: 8px; }
+
+/* ---- free response, empty states, links ---- */
+.overview .ov-frq .title { text-decoration: none; }
+.overview .ov-frq .title:hover { text-decoration: underline; }
+.overview .ov-empty { display: grid; gap: 12px; justify-items: start; }
+.overview .ov-prog p { flex: 1 1 280px; }
+.ov-qdlg .q-head .q-num { font-size: 1.02rem; }
+
+@media (max-width: 640px) {
+  .overview .ov-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .overview .ov-tile { padding: 12px; }
+  .overview .ov-v { font-size: 1.45rem; }
+  .overview .ov-next { padding: 14px; }
+  .overview .ov-next .row > .btn { flex: 1 1 100%; }
+  .overview .ov-topics .ov-st { display: none; }
+  .overview .ov-topics .ov-st-inline { display: block; margin-top: 4px; }
+  .overview .ov-table { font-size: .88rem; }
+  .overview .ov-table col.k-val { width: 44px; }
+  .overview .ov-table col.k-bar { width: 22%; }
+  .overview .ov-table col.k-num { width: 52px; }
+  .overview .ov-table col.k-st { width: 0; }
+  .overview .ov-units col.k-num { width: 84px; }
+}
+@media (max-width: 380px) {
+  .overview .ov-tiles { grid-template-columns: 1fr 1fr; }
+  .overview .ov-v { font-size: 1.3rem; }
+}
+.overview .ov-prog-acts { gap: 8px; }

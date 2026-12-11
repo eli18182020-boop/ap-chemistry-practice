@@ -185,5 +185,51 @@ ok(/You already had 3 in a row, so topic 6\.4 is now mastered\.$/.test(fb({ ok: 
   ok(kb < 16, 'the adaptive record stays small')
 }
 
+// 11. the Engine queues at most 40 misses: a topic is still never mastered while a question missed in it is wrong
+{
+  const st = fresh(), cap = Engine.ADAPT.missCap
+  const others = Object.keys(B.q).filter(id => B.q[id].topic !== '6.4' && B.q[id].topic !== '3.4').slice(0, cap + 5)
+  const miss64 = B.byTopic['6.4'].find(x => !x.set).id, miss34 = B.byTopic['3.4'].find(x => !x.set).id
+  others.concat([miss64, miss34]).forEach(id => { st.seen[id] = { n: 1, c: 0, last: 20000, lastOk: false } })
+  Engine.adaptSync(st)
+  ok(st.adaptive.miss.length === cap && !st.adaptive.miss.some(e => e.id === miss64), 'with more misses than the cap, some test misses are not queued by the Engine')
+  ok(Ad.unqueued(st, '6.4').join() === miss64, 'unqueued lists the missed 6.4 question that is not in the repeat list')
+  // without the top-up (as before the fix), three right answers would master 6.4 while miss64 is still wrong: the guard stops that
+  const list = ['6.4']
+  let s, k = 0
+  do { s = step(st, list, true) } while (s.r.kind === 'fresh' && s.out.res.streak < 3 && k++ < 6)
+  ok(s.out && s.out.res.streak >= 3 && !s.out.res.mastered && !st.adaptive.tp['6.4'].mastered, 'three right in a row do not master a topic with an unqueued test miss')
+  ok(/you also need to get right the question you missed in it/.test(s.out.fb.text), 'the feedback says the missed question still has to be answered right')
+  ok(st.adaptive.miss.some(e => e.id === miss64 && e.src === 't' && e.stage === 1), 'that missed question is now in the repeat list')
+  ok(st.adaptive.miss.length <= cap, 'room was made by dropping a test miss of another topic (' + st.adaptive.miss.length + ' queued)')
+  const back = step(st, list, true)
+  ok(back.r.kind === 'repeat' && back.it.id === miss64 && back.out.res.justMastered && /now mastered/.test(back.out.fb.text), 'it comes next; one right answer clears it and masters the topic')
+  // enter(): opening the tab on a scope puts that scope's missed questions in the repeat list, making room from other topics
+  const st2 = fresh()
+  others.concat([miss34]).forEach(id => { st2.seen[id] = { n: 1, c: 0, last: 20000, lastOk: false } })
+  st2.adaptive.tp['3.4'] = { streak: 3, level: 3, lastAsked: 2, mastered: true, askedIds: [], n: 3, c: 3, best: 3 } // mastered before the test miss could be queued
+  const r = Ad.enter(st2, '3.4')
+  ok(r.list.join() === '3.4' && st2.adaptive.miss.some(e => e.id === miss34) && st2.adaptive.miss.length <= cap, 'opening the tab on topic 3.4 queues its test miss within the cap')
+  ok(!st2.adaptive.tp['3.4'].mastered && st2.adaptive.tp['3.4'].streak === 3, 'and the topic is no longer mastered (its streak is kept)')
+  const g = fresh()
+  g.seen[miss64] = { n: 1, c: 0, last: 20000, lastOk: false }
+  g.adaptive.tp['6.4'] = { streak: 3, level: 2, lastAsked: 1, mastered: true, askedIds: [], n: 3, c: 3, best: 3 }
+  ok(Ad.guard(g, ['6.4']).join() === '6.4' && !g.adaptive.tp['6.4'].mastered && g.adaptive.miss.length === 1, 'guard un-masters a topic whose missed question is not queued, and queues it')
+  ok(Ad.guard(g, ['6.4']).length === 0, 'guard changes nothing once the question is queued')
+}
+
+// 12. a damaged saved question is repaired or dropped, never shown with an answer that was not recorded
+{
+  const st = fresh(), list = ['1.1'], id = B.byTopic['1.1'].find(x => !x.set).id
+  st.adaptive.cur = { it: { id, perm: '0123' }, qn: 1 }
+  let it = Ad.restore(st, list)
+  ok(it && it.perm.join() === '0,1,2,3' && st.adaptive.cur.it.perm.join() === '0,1,2,3', 'an order that is not a list falls back to the plain order (no crash)')
+  st.adaptive.cur = { it: { id, perm: [0, 1, 2, 3] }, qn: 1, chk: 7, fb: { tone: 'good', text: 'x' }, pick: 9, x: null }
+  it = Ad.restore(st, list)
+  ok(it && st.adaptive.cur.chk === undefined && st.adaptive.cur.fb === undefined && st.adaptive.cur.pick === null && typeof st.adaptive.cur.x === 'object', 'an impossible checked answer, choice or cross-outs are cleared')
+  st.adaptive.cur = 'junk'
+  ok(Ad.restore(st, list) === null && st.adaptive.cur === undefined, 'a record that is not an object is dropped')
+}
+
 console.log(fails ? `${fails} of ${checks} checks FAILED` : `All ${checks} adaptive checks passed.`)
 process.exit(fails ? 1 : 0)
