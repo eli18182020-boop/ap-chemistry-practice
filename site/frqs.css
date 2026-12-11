@@ -1,4 +1,105 @@
 /* frqs.css: styles for the FRQs tab only. Use the variables and components in styles.css (.card, .btn, .seg, .chip, .meter, tiles).
    Scope every rule under the tab's page class (.frqs) or its own class names so tabs never affect each other.
    Any new colour needs a value in all three dark-mode blocks: the light :root, @media (prefers-color-scheme: dark) :root:not([data-theme="light"]),
-   and :root[data-theme="dark"]. No sideways scroll at 375 px. */
+   and :root[data-theme="dark"]. No sideways scroll at 375 px.
+   This file adds no colours: everything below uses the existing tokens, so light and dark mode both follow styles.css. */
+
+/* ---------- the list ---------- */
+.frqs .frqs-unknown { margin-top: 6px; }
+.frqs .frqs-sum { display: grid; gap: 10px; }
+.frqs .frqs-total { font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.frqs .frqs-sum .meter { max-width: 520px; }
+.frqs .frqs-count { color: var(--ink-2); font-size: .92rem; font-variant-numeric: tabular-nums; }
+.frqs .frqs-filters { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
+.frqs .frqs-filter { display: flex; align-items: center; gap: 10px; min-width: 0; max-width: 100%; }
+.frqs .frqs-flabel { font-weight: 600; font-size: .92rem; min-width: 2.6em; }
+.frqs .frqs-filter .seg-tight { width: auto; }
+.frqs .frqs-filter .seg-tight .seg-b { flex: 0 0 auto; min-width: 2.6em; padding: 6px 10px; }
+.frqs .frqs-time { margin: 12px 0 4px; max-width: 72ch; }
+.frqs .frqs-group { margin-top: 22px; }
+.frqs .frqs-unit { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-size: 1rem; }
+.frqs .frqs-sym { width: 30px; height: 30px; border-radius: 7px; border: 1.5px solid var(--accent); color: var(--accent); display: inline-grid; place-items: center; font-size: .82rem; font-weight: 600; flex: none; }
+.frqs .frqs-cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.frqs .frq-card { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; min-width: 0; transition: border-color .12s; }
+.frqs .frq-card:hover { border-color: var(--accent); }
+.frqs .frq-card:focus-within { box-shadow: var(--ring); }
+.frqs .frq-card.is-class { border-left: 3px solid var(--accent); }
+.frqs .frq-card-meta, .frqs .frq-card-status { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.frqs .frq-card-status { margin-top: auto; padding-top: 4px; }
+.frqs .frq-card-status .chip { white-space: normal; }
+.frqs .frq-card-title { font-size: 1.02rem; font-weight: 600; line-height: 1.3; }
+.frqs .frq-card-title a { color: var(--ink); text-decoration: none; }
+.frqs .frq-card-title a::after { content: ""; position: absolute; inset: 0; border-radius: var(--radius); }
+.frqs .frq-card-title a:hover { color: var(--accent); text-decoration: underline; }
+.frqs .frq-card-title a:focus-visible { box-shadow: none; }
+.frqs .frq-card-topics { line-height: 1.45; }
+
+/* ---------- one question ---------- */
+.frqs .frq-nav.section { margin-top: 22px; display: grid; gap: 10px; padding: 14px 16px; }
+.frqs .frq-where { margin: 0; }
+.frqs .frq-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.frqs .frq-nq { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-width: 40px; height: 38px; padding: 0 8px; border-radius: 7px;
+  border: 1.5px solid var(--line); background: var(--surface); color: var(--ink-2); font-weight: 500; font-size: .88rem; font-variant-numeric: tabular-nums; text-decoration: none; }
+.frqs .frq-nq:hover { border-color: var(--ink-2); color: var(--ink); }
+.frqs .frq-nq.done { background: var(--good-soft); border-color: transparent; color: var(--good); }
+.frqs .frq-nq.started { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
+.frqs .frq-nq.cur { border-color: var(--ink); color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.frqs .frq-dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.frqs .frq-legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0; }
+.frqs .frq-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.frqs .frq-legend .frq-dot { color: var(--accent); }
+.frqs .frq-body { margin-top: 22px; }
+.frqs .frq-body > .loading { min-height: 160px; }
+.frqs .frq-sheet { scroll-margin-top: 16px; }
+.frqs .frq-sheet .q-head h2 { scroll-margin-top: 16px; }
+.frqs .frq-ans-label { font-weight: 600; font-size: .9rem; }
+.frqs .frq-actions { margin-top: 16px; display: grid; gap: 8px; }
+.frqs .frq-save { min-height: 1.2em; }
+
+/* sketch pads */
+.frqs .frq-sketch { display: grid; gap: 8px; justify-items: start; }
+.frqs .frq-sketch-box { display: grid; gap: 8px; width: 100%; max-width: 560px; }
+.frqs .frq-pad { display: block; width: 100%; height: auto; aspect-ratio: 400 / 250; border: 1px solid var(--line); border-radius: 9px; background-color: var(--surface);
+  background-image: radial-gradient(circle, var(--line) 1px, transparent 1.2px); background-size: 20px 20px; background-position: 10px 10px; }
+.frqs .frq-sketch-box .frq-pad { touch-action: none; cursor: crosshair; -webkit-user-select: none; user-select: none; }
+.frqs .frq-stroke { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.frqs .frq-pad-tools { gap: 8px; }
+.frqs .frq-pad-status { min-width: 0; }
+.frqs .frq-sketch-view { margin: 8px 0 0; max-width: 320px; }
+.frqs .frq-sketch-view figcaption { margin-top: 4px; }
+
+/* scoring */
+.frqs .frq-scoring { margin-top: 4px; }
+.frqs .frq-scoring > .section-head { margin-bottom: 12px; }
+.frqs .frq-scoring > .section-head h2 { scroll-margin-top: 16px; }
+.frqs .frq-scoring > .section-head p { flex: 1 1 100%; max-width: 70ch; }
+.frqs .frq-bar { position: sticky; bottom: 0; z-index: 4; margin-top: 14px; padding: 12px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 -4px 18px rgba(0, 0, 0, .08), var(--shadow); }
+.frqs .frq-bar-score { flex: 1 1 220px; min-width: 0; display: grid; gap: 2px; }
+.frqs .frq-live { font-weight: 600; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.frqs .frq-saved-note { margin: 0; }
+.frqs .frq-bar .btn { flex: none; }
+.frqs .frq-acts-2 { margin-top: 12px; gap: 8px; }
+.frqs .frq-log .chip { min-width: 7.5em; justify-content: center; }
+.frqs .frq-log .grow { flex: 1 1 140px; }
+
+@media (max-width: 640px) {
+  .frqs .frqs-cards { grid-template-columns: minmax(0, 1fr); }
+  .frqs .frqs-filter { flex: 1 1 100%; flex-wrap: wrap; gap: 6px 10px; }
+  .frqs .frqs-filter .seg-tight { width: 100%; }
+  .frqs .frqs-filter .seg-tight .seg-b { flex: 1 1 0; min-width: 0; padding: 6px 0; }
+  .frqs .frq-bar { padding: 10px 12px; margin-left: -6px; margin-right: -6px; gap: 6px 12px; flex-wrap: nowrap; }
+  .frqs .frq-bar-score { flex: 1 1 auto; }
+  .frqs .frq-live { font-size: .98rem; }
+  .frqs .frq-saved-note { font-size: .76rem; line-height: 1.35; }
+  .frqs .frq-bar .btn { padding: 8px 12px; }
+  .frqs .frq-nq { min-width: 36px; height: 36px; }
+}
+@media (max-width: 420px) {
+  /* Previous / Next keep their names for screen readers but show only the arrows, so the row fits on one line */
+  .frqs .frq-step { width: 40px; padding: 0; }
+  .frqs .frq-step span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media print {
+  .frqs .frq-bar { position: static; box-shadow: none; }
+}

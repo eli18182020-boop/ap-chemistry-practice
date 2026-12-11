@@ -13,7 +13,7 @@ scoring guides, results that find weak topics, and follow-up quizzes.
 | `bank/` | The question bank: `u<unit><packet>.json` multiple choice, `u<unit>-frq-*.json` free response, `u<unit>-notes.json` review cards. `verify/` holds the independent check reports, `blind/` the answer-free copies used for blind solving, `gen/` generator samples, `plan/` writing plans. |
 | `site/` | The app (plain HTML, CSS and JavaScript). `gen-u*.js` are the "fresh numbers" question generators. `site/data/` is built from `bank/`. |
 | `tools/` | `validate.mjs` (one bank file), `build.mjs` (bank → site/data), `test-gen.mjs` (all generators), `stems.mjs` (list a unit's stems), `dist.mjs` (site → dist/ for publishing). |
-| `tests/` | `engine.test.mjs` (exam logic) and `browser/` (Playwright suites plus `serve.mjs`, a static server). |
+| `tests/` | `engine.test.mjs` (exam logic), `store.test.mjs` (saving) and `browser/` (Playwright suites plus `serve.mjs`, a static server). |
 
 ## Everyday commands
 
@@ -24,7 +24,7 @@ node tools/test-gen.mjs                      # check every generator
 node tests/engine.test.mjs                   # exam-engine logic
 node tools/dist.mjs                          # package site/ into dist/
 node tests/browser/serve.mjs "$PWD/dist" 8766 &   # serve dist/ locally
-E2E_URL=http://127.0.0.1:8766/ node tests/browser/e2e.mjs   # also e2e2, e2e3, e2e-class
+E2E_URL=http://127.0.0.1:8766/ node tests/browser/e2e.mjs   # also e2e2, e2e3, e2e-class, e2e-tabs (header and the four added tabs; per-tab checks in tests/browser/tabs/)
 ```
 
 Publish by sending the changed files in `dist/` to the artifact above (patch mode).

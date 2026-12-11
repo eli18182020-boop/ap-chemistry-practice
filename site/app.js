@@ -102,6 +102,12 @@
     if (r) { App.saveState(); App.emit('record', r) }
     return r
   }
+  /** Records an answer in the Adaptive tab (Engine.adaptRecord: everything recordOne does plus streak, level, mastery and the miss queue) and saves. */
+  App.adaptRecord = function (item, pos, opts) {
+    var r = Engine.adaptRecord(S.state, item, pos, opts)
+    if (r) { App.saveState(); App.emit('record', r) }
+    return r
+  }
   /** Records a self-scored free-response question from the FRQ tab (Engine.recordFrq: frqSeen, topic statistics, attempt log) and saves.
       marks: { label: [bool per rubric line] } or null for an attempt that was not scored. Returns { entry, fr } or null. */
   App.recordFrq = function (id, marks) {
