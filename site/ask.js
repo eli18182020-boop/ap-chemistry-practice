@@ -698,6 +698,8 @@
       var label = h('input', { type: 'text', id: 'ask-label', maxlength: String(MAX_LABEL), autocomplete: 'off', 'aria-describedby': 'ask-label-hint', oninput: function () { draft.label = label.value } })
       label.value = draft.label
       var file = null, thumbs = null, photoMsg = null
+      /** Photos are saved with the question only for someone who may upload and write; others send them to Claude only. */
+      function photoHint() { return 'A photo or screenshot of the question. Crop out names and grades first.' + (info.canUpload && C().mayWrite() ? '' : ' Photos are sent to Claude to read, but they are not saved here.') }
       var formMsg = h('p', { class: 'ask-form-msg', role: 'alert' })
       var go = UI.btn('Explain step by step', { kind: 'primary', cls: 'btn-lg ask-go', icon: 'spark' })
       go.type = 'submit'
@@ -712,7 +714,7 @@
         thumbs = h('ul', { class: 'ask-thumbs', 'aria-label': 'Photos to send' })
         photoMsg = h('p', { class: 'fine ask-photo-msg', id: 'ask-photo-msg', role: 'status' })
         form.appendChild(h('div', { class: 'field' }, h('label', { class: 'label', for: 'ask-photos', text: 'Photos (optional, up to ' + mx + ')' }), file,
-          h('p', { class: 'hint', id: 'ask-photos-hint', text: 'A photo or screenshot of the question. Crop out names and grades first.' + (info.canUpload && C().mayWrite() ? '' : ' Photos are sent to Claude to read, but they are not saved here.') }), thumbs, photoMsg))
+          h('p', { class: 'hint', id: 'ask-photos-hint', text: photoHint() }), thumbs, photoMsg))
       } else if (info.sample) {
         form.appendChild(h('p', { class: 'hint ask-nophotos', text: 'Claude can\'t read photos in this view, so type the question in the box.' }))
       }
@@ -812,7 +814,7 @@
         whereHint.textContent = off ? '' : where === 'shared' ? 'The answer is saved so you can come back to it.' : 'The answer is saved on this device only.'
         why.hidden = !off
         why.textContent = !info.sample ? unavailableText(info) : blocked ? blockedText : ''
-        if (thumbs) drawThumbs()
+        if (thumbs) { drawThumbs(); var ph = document.getElementById('ask-photos-hint'); if (ph && ph.textContent !== photoHint()) ph.textContent = photoHint() } // access can turn view-only part-way
         if (ta.value !== draft.text && document.activeElement !== ta) ta.value = draft.text
         var see = notice.querySelector('.ask-see')
         if (see) see.textContent = seeText(info)

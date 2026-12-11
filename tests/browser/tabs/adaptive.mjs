@@ -205,7 +205,8 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
       if (doneCard) break
       const c = await cur(q)
       seenTopics.add(c.topic)
-      await q.keyboard.press(String(c.key + 1)); await q.keyboard.press('Enter')
+      await q.locator('.choice[data-pos="' + c.key + '"]').click()
+      await q.getByRole('button', { name: 'Check answer' }).click()
       await q.getByRole('button', { name: 'Next question' }).click()
     }
     ok([...seenTopics].every(t => t === '3.4' || t === '6.4') && seenTopics.size === 2, 'adaptive: every question came from the asked topics (' + [...seenTopics].join(', ') + ')')
