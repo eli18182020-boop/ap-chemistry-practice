@@ -329,7 +329,7 @@ details > summary { cursor: pointer; }
 kbd { font-family: var(--font-ui); font-size: .76rem; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: var(--surface-2); }
 .exam-foot { position: fixed; left: 0; right: 0; bottom: 0; z-index: 15; background: var(--surface); border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
 .exam-foot-in { max-width: calc(var(--sheet) + 220px); margin: 0 auto; display: flex; align-items: center; gap: 10px; padding: 9px max(14px, env(safe-area-inset-right)) 9px max(14px, env(safe-area-inset-left)); }
-.navgrid-wrap { max-width: calc(var(--sheet) + 220px); margin: 0 auto; padding: 12px 14px 4px; max-height: 42vh; overflow: auto; }
+.navgrid-wrap { max-width: calc(var(--sheet) + 220px); margin: 0 auto; padding: 12px 14px 4px; max-height: 42vh; overflow: auto; overscroll-behavior: contain; }
 .navgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
 .nq { position: relative; height: 38px; border-radius: 7px; border: 1.5px solid var(--line); background: var(--surface); font-weight: 500; font-size: .88rem; font-variant-numeric: tabular-nums; color: var(--ink-2); }
 .nq.ans { background: var(--accent-soft); border-color: transparent; color: var(--accent); }
@@ -439,7 +439,7 @@ kbd { font-family: var(--font-ui); font-size: .76rem; border: 1px solid var(--li
 .notecard .traps li::marker { color: var(--bad); }
 
 /* ---------- dialogs, toasts ---------- */
-.dlg-back { position: fixed; inset: 0; z-index: 60; background: rgba(15, 18, 22, .46); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 16px; overscroll-behavior: contain; }
+.dlg-back { position: fixed; inset: 0; z-index: 60; background: rgba(15, 18, 22, .46); display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; padding: 16px; overflow: auto; overscroll-behavior: contain; }
 .dlg-back-side { place-items: stretch end; padding: 0; }
 .dlg { background: var(--surface); color: var(--ink); border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 18px 50px rgba(0, 0, 0, .28); width: min(520px, 100%); max-height: min(86vh, 900px, 100%); min-height: 0; display: flex; flex-direction: column; }
 .dlg-wide { width: min(760px, 100%); }
@@ -450,6 +450,9 @@ kbd { font-family: var(--font-ui); font-size: .76rem; border: 1px solid var(--li
 .dlg-body { padding: 18px 20px; overflow: auto; flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; }
 .dlg-msg { color: var(--ink-2); }
 .dlg-foot { flex: none; display: flex; justify-content: flex-end; gap: 10px; padding: 12px 20px 16px; flex-wrap: wrap; }
+/* side panels reach the screen edges: keep the close button and the last line clear of a notch or home bar */
+.dlg-side .dlg-head { padding: max(14px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(20px, env(safe-area-inset-left)); }
+.dlg-side .dlg-body { padding: 18px max(20px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); }
 #toasts { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); z-index: 80; display: grid; gap: 8px; justify-items: center; pointer-events: none; width: min(92vw, 520px); }
 .toast { background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 10px; font-size: .92rem; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); transition: opacity .3s; }
 .toast.out { opacity: 0; }
@@ -478,6 +481,7 @@ kbd { font-family: var(--font-ui); font-size: .76rem; border: 1px solid var(--li
 .calc-k { height: 42px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); font-weight: 500; }
 .calc-k:hover { border-color: var(--ink-2); }
 .calc-eq { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+@media (max-height: 420px) { .calc-tape { min-height: 0; } .calc-tape:empty { display: none; } .calc-k { height: 36px; } }
 
 @media (max-width: 640px) {
   .page { padding-top: 20px; }
