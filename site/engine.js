@@ -11,10 +11,16 @@
     half: { title: 'Half-length exam', nMcq: 30, long: 1, short: 2, blurb: 'Thirty questions weighted toward your weaker topics, plus three free-response questions.' },
     quick: { title: 'Quick check', nMcq: 15, long: 0, short: 0, blurb: 'Fifteen mixed questions when you only have twenty minutes.' },
     'class': { title: 'Class-style test', nMcq: 23, long: 0, short: 0, blurb: 'Twenty-three questions, one point each, written the way your teacher writes tests: about two thirds on one unit and one third review.' },
+    // multiple choice only; the number from each unit is CLASS_FINAL_MIX (see fillUnits)
+    classmcq: { title: 'Class-style MCQ final', nMcq: 50, long: 0, short: 0, blurb: 'Fifty questions from Units 1–6, written the way your teacher writes the semester MCQ review: short stems, quick calculations, EXCEPT and NOT questions, and questions that share one list of choices.' },
     // free response only; long and short give the time estimate (the questions themselves come from pickClassFrqs)
     classfrq: { title: 'Class-style FRQ final', nMcq: 0, long: 2, short: 6, blurb: 'Free-response questions from Units 1–6, mixed together and written the way your teacher writes the semester FRQ review: numbered parts, calculations that build on the answer before, and "show all work."' }
   }
   var CLASS_FRQ = { n: 8, long: 2, maxLong: 3 } // the class-style FRQ final: 8 questions, 2 long when there is a choice, never more than 3
+  // The class-style MCQ final: questions per unit. It follows the teacher's 50-question review, which weights the unit taught last
+  // most (about 10/10/8/2/4/16), softened so that every unit is practised. CLASS_FINAL_SHARED: shared-answer-list sets per paper.
+  var CLASS_FINAL_MIX = { 1: 9, 2: 9, 3: 8, 4: 4, 5: 6, 6: 14 }
+  var CLASS_FINAL_SHARED = 2
 
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
   function shuffle(arr, r) { var c = arr.slice(); for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = c[i]; c[i] = c[j]; c[j] = t } return c }
@@ -38,6 +44,12 @@
     return B
   }
   function gens(topic) { return g.Gen ? g.Gen.forTopic(topic) : [] }
+  /** True when a set is a shared answer list (the teacher's "one list of choices, several phrases" form): two or more questions
+      that all offer the same four choices in the same order, each with "ordered": true so the list is never shuffled. */
+  function sharedList(setId) {
+    var ids = B.setQs[setId] || [], first = ids.length > 1 && B.q[ids[0]] ? B.q[ids[0]].choices.join('\u0001') : null
+    return first !== null && ids.every(function (id) { var q = B.q[id]; return !!q && q.ordered === true && q.choices.join('\u0001') === first })
+  }
 
   // ---------- what the student has done so far ----------
   /** The long-term record. adaptive: the Adaptive tab (see emptyAdaptive); frqLog: { frqId: [attempt] } (see logFrq);
@@ -106,8 +118,10 @@
   var DIFF = { standard: { 1: 1, 2: 1.3, 3: 1 }, easier: { 1: 2, 2: 1.2, 3: 0.35 }, harder: { 1: 0.35, 2: 1.2, 3: 2 } }
 
   function makeCtx(state, config, r) {
+    var avoid = {}
+    ;(config.avoid || []).forEach(function (id) { avoid[id] = 1 })
     return { state: state, r: r, used: {}, usedGen: {}, diff: DIFF[config.difficulty] || DIFF.standard, genShare: config.genShare === undefined ? 0.18 : config.genShare, blocks: [], count: 0, n: config.nMcq, perTopic: {}, seq: state.seq || 1,
-      units: config.units || null, quota: null, style: config.style || 'mixed' }
+      units: config.units || null, quota: null, style: config.style || 'mixed', classFirst: !!config.classFirst, avoid: avoid, noShared: false }
   }
   function tier(ctx, q) { var s = ctx.state.seen[q.id]; return !s || !s.n ? 0 : s.lastOk === false ? 1 : 2 }
   function addBlock(ctx, block) {
@@ -139,11 +153,12 @@
     var r = ctx.r, pool = (B.byTopic[topic] || []).filter(function (q) { return !ctx.used[q.id] && (!opts.conv || q.conv) })
     if (ctx.style === 'ap') pool = pool.filter(function (q) { return q.style !== 'class' })
     if (opts.noSet) pool = pool.filter(function (q) { return !q.set })
-    else pool = pool.filter(function (q) { return !q.set || setFits(ctx, q.set) })
+    else pool = pool.filter(function (q) { return !q.set || (!(ctx.noShared && sharedList(q.set)) && setFits(ctx, q.set)) })
     var gl = gens(topic).filter(function (d) { return !opts.conv || d.conv })
     var freshGen = gl.filter(function (d) { return !ctx.usedGen[d.id] })
-    var tiers = [[], [], []]
-    pool.forEach(function (q) { tiers[tier(ctx, q)].push(q) })
+    // held: not answered yet, but drawn for the paper just before this one (config.avoid); they come after the other new questions
+    var tiers = [[], [], []], held = []
+    pool.forEach(function (q) { var tr = tier(ctx, q); if (!tr && ctx.avoid[q.id]) held.push(q); else tiers[tr].push(q) })
     var useGen = false
     if (gl.length && !opts.noGen) {
       if (opts.onlyGen || !pool.length) useGen = true
@@ -153,12 +168,15 @@
     }
     if (useGen) { var d = (freshGen.length ? freshGen : gl)[Math.floor(r() * (freshGen.length ? freshGen.length : gl.length))]; return { items: [genItem(ctx, d)] } }
     if (opts.onlyGen) return null
-    for (var t = 0; t < 3; t++) {
-      if (!tiers[t].length) continue
-      var list = tiers[t]
+    var order = [tiers[0], held, tiers[1], tiers[2]]
+    for (var k = 0; k < order.length; k++) {
+      if (!order[k].length) continue
+      var list = order[k], t = k < 2 ? 0 : k - 1
       if (t > 0) { // seen before: prefer the ones seen longest ago
         list = list.slice().sort(function (a, b) { return (ctx.state.seen[a.id].last || 0) - (ctx.state.seen[b.id].last || 0) }).slice(0, Math.max(t === 1 ? 1 : 2, Math.ceil(list.length / 2)))
       }
+      // The class-style MCQ final takes an AP-style question only when no class-style one is as new (config.classFirst).
+      if (ctx.classFirst) { var cls = list.filter(function (x) { return x.style === 'class' }); if (cls.length) list = cls }
       // A class-style test strongly prefers the questions written in the teacher's format.
       var q = weighted(list, function (x) { return (ctx.diff[x.difficulty] || 1) * (ctx.style === 'class' ? (x.style === 'class' ? 6 : 1) : 1) }, r)
       if (q.set) return { set: q.set, items: B.setQs[q.set].filter(function (id) { return !ctx.used[id] }).map(function (id) { return bankItem(ctx, B.q[id]) }) }
@@ -205,11 +223,13 @@
   function fillTopics(ctx, quota, config) {
     var topics = shuffle(Object.keys(quota), ctx.r), t
     ctx.quota = quota
-    // The specific heat (6.4) unit-conversion guarantee: one generated with new numbers, one from the bank.
+    // The specific heat (6.4) unit-conversion guarantee: one generated with new numbers, one from the bank
+    // (only into places the topic still has: a set placed before this call may have taken them, see fillUnits).
+    function room64() { return (ctx.perTopic['6.4'] || 0) < quota['6.4'] }
     if (quota['6.4'] && config.conv !== false) {
-      var b1 = pickBlock(ctx, '6.4', { conv: true, onlyGen: true })
+      var b1 = room64() ? pickBlock(ctx, '6.4', { conv: true, onlyGen: true }) : null
       if (b1) { b1.keep = true; addBlock(ctx, b1) }
-      if (quota['6.4'] > 1 || !b1) { var b2 = pickBlock(ctx, '6.4', { conv: true, noSet: true, noGen: true }); if (b2) { b2.keep = true; addBlock(ctx, b2) } }
+      if ((quota['6.4'] > 1 || !b1) && room64()) { var b2 = pickBlock(ctx, '6.4', { conv: true, noSet: true, noGen: true }); if (b2) { b2.keep = true; addBlock(ctx, b2) } }
     }
     topics.forEach(function (tp) {
       var guard = 0
@@ -241,6 +261,67 @@
       var gone = ctx.blocks.splice(from[Math.floor(ctx.r() * from.length)], 1)[0].items[0]
       ctx.count--; ctx.perTopic[gone.topic]--
     }
+  }
+
+  // ---------- a set number of questions from each unit (the class-style MCQ final) ----------
+  /** The settings of a test that takes a set number of questions from each unit: config.unitMix = { unit: count }. Kind
+      'classmcq' (the class-style MCQ final) defaults to CLASS_FINAL_MIX, class style with class-style questions before AP-style
+      ones (classFirst), few generated questions and CLASS_FINAL_SHARED shared-answer-list sets. nMcq and units follow the mix. */
+  function mixConfig(config) {
+    var src = config.unitMix || CLASS_FINAL_MIX, mix = {}, n = 0
+    B.units.forEach(function (u) { var k = Math.floor(+src[u.unit]); if (k > 0) { mix[u.unit] = k; n += k } })
+    var base = config.kind === 'classmcq' ? { style: 'class', genShare: 0.08, classFirst: true, sharedSets: CLASS_FINAL_SHARED } : {}
+    return Object.assign(base, config, { unitMix: mix, nMcq: n, units: Object.keys(mix).map(Number) })
+  }
+  /** The shared-answer-list sets of a paper (see sharedList): up to config.sharedSets, at most one per unit and only where the
+      unit's number leaves room for the set and one more question. Sets not answered yet come first, then sets drawn for the paper
+      just before (config.avoid), then the ones answered longest ago; among equals, the unit with the most questions.
+      Returns { unit: block }. */
+  function planShared(ctx, config) {
+    var out = {}, left = config.sharedSets || 0, mix = config.unitMix
+    if (!(left > 0)) return out
+    function unit(s) { return B.q[B.setQs[s][0]].unit }
+    function age(s) {
+      var a = 0
+      B.setQs[s].forEach(function (id) { var e = ctx.state.seen[id]; a = Math.max(a, e && e.n ? 2 + (e.last || 0) : ctx.avoid[id] ? 1 : 0) })
+      return a
+    }
+    var cand = Object.keys(B.setQs).filter(function (s) {
+      var qs = B.setQs[s].map(function (id) { return B.q[id] })
+      return sharedList(s) && mix[qs[0].unit] > qs.length && qs.every(function (q) { return q.unit === qs[0].unit && (ctx.style !== 'ap' || q.style !== 'class') })
+    })
+    shuffle(cand, ctx.r).sort(function (a, b) { return age(a) - age(b) || mix[unit(b)] - mix[unit(a)] }).forEach(function (s) {
+      if (left > 0 && !out[unit(s)]) { out[unit(s)] = { set: s, keep: true, items: B.setQs[s].map(function (id) { return bankItem(ctx, B.q[id]) }) }; left-- }
+    })
+    return out
+  }
+  /** Fills a test unit by unit: config.unitMix[unit] questions from each unit, spread over that unit's topics as in any other
+      test (quotas, fillTopics), so sets stay whole and count toward their unit's number. The planned shared-answer-list sets
+      (planShared) go in first and no other one is drawn. A question of such a set takes a place its topic was owed, or else a
+      place of the topic with the most places (then the least need). Topic 6.4 always keeps one place, for the generated
+      unit-conversion question that fillTopics guarantees, and gives a place up only when no other topic can. */
+  function fillUnits(ctx, config, state, r) {
+    var mix = config.unitMix, all = [], total = 0, stats = {}, shared = planShared(ctx, config)
+    topicStats(state).forEach(function (s) { stats[s.id] = s })
+    ctx.noShared = config.sharedSets !== undefined
+    config.units.forEach(function (u) {
+      var quota = quotas(Object.assign({}, config, { units: [u], topics: null, nMcq: mix[u] }), state, r), have = {}
+      ctx.blocks = []; ctx.count = 0; ctx.n = mix[u]; ctx.units = [u]
+      if (shared[u]) {
+        shared[u].items.forEach(function (it) { have[it.topic] = (have[it.topic] || 0) + 1 })
+        Object.keys(have).forEach(function (tp) {
+          for (var extra = have[tp] - (tp === '6.4' ? Math.max(0, (quota[tp] || 0) - 1) : quota[tp] || 0); extra > 0; extra--) {
+            var give = Object.keys(quota).filter(function (t) { return quota[t] > (have[t] || 0) }).sort(function (a, b) { return (a === '6.4') - (b === '6.4') || quota[b] - quota[a] || need(stats[a]) - need(stats[b]) })[0]
+            if (give && --quota[give] === 0) delete quota[give]
+            quota[tp] = (quota[tp] || 0) + 1
+          }
+        })
+        addBlock(ctx, shared[u])
+      }
+      fillTopics(ctx, quota, config)
+      all = all.concat(ctx.blocks); total += ctx.count
+    })
+    ctx.blocks = all; ctx.count = total; ctx.n = config.nMcq; ctx.units = config.units
   }
 
   function frqTries(state, id) { var s = state.frqSeen[id]; return s ? s.n || 0 : 0 }
@@ -352,15 +433,18 @@
     return best
   }
 
-  /** Builds an exam. config: { kind, title, units, topics?, nMcq, long, short, difficulty, order, mode, timed, focus?, ids?, convDrill?, frqIds? }
-      nMcq 0 (or missing) gives no multiple choice; frqIds picks exactly those free-response questions. */
+  /** Builds an exam. config: { kind, title, units, topics?, nMcq, long, short, difficulty, order, mode, timed, focus?, ids?, convDrill?, frqIds?, unitMix?, avoid? }
+      nMcq 0 (or missing) gives no multiple choice; frqIds picks exactly those free-response questions.
+      unitMix { unit: count } takes exactly that many questions from each unit (see mixConfig; kind 'classmcq' has it by default).
+      avoid: [bank ids drawn for the paper before]: one of them that has not been answered is drawn only after the other new questions. */
   function buildExam(config, state, seed) {
+    if ((config.kind === 'classmcq' || config.unitMix) && !config.ids) config = mixConfig(config)
     var r = rng(seed === undefined ? Date.now() : seed), ctx = makeCtx(state, config, r), quota
     config = Object.assign({ units: [1, 2, 3, 4, 5, 6], difficulty: 'standard', order: 'mixed', mode: 'exam', timed: true, long: 0, short: 0 }, config)
-    if (config.ids) { // retry: these exact questions, with choices re-shuffled
+    if (config.ids) { // retry: these exact questions, with choices re-shuffled (a question from a set keeps its stimulus)
       config.ids.forEach(function (id) {
         var q = B.q[id]
-        if (q) { var it = bankItem(ctx, q); if (!q.ordered) it.perm = shuffle([0, 1, 2, 3], r); addBlock(ctx, { items: [it] }) }
+        if (q) { var it = bankItem(ctx, q); if (!q.ordered) it.perm = shuffle([0, 1, 2, 3], r); if (q.set && B.sets[q.set]) it.set = q.set; addBlock(ctx, { items: [it] }) }
         else if (/^g\./.test(id) && g.Gen) { var def = g.Gen.get(id.split('.')[1]); if (def) addBlock(ctx, { items: [genItem(ctx, def)] }) } // a generated question comes back with new numbers
       })
       ctx.n = ctx.count
@@ -375,6 +459,9 @@
       ctx.n = config.nMcq = Object.keys(quota).reduce(function (t, key) { return t + quota[key] }, 0)
       ctx.genShare = 0.35
       fillTopics(ctx, quota, { conv: false })
+    } else if (config.unitMix) {
+      // Like the teacher's semester review: a set number of questions from each unit, mixed in the order of the paper.
+      fillUnits(ctx, config, state, r)
     } else if (config.classUnit) {
       // Like a test from class: about two thirds on one unit, the rest review from the units before it.
       var cu = config.classUnit, before = [1, 2, 3, 4, 5, 6].filter(function (u) { return u < cu }), n1 = before.length ? Math.round(config.nMcq * 2 / 3) : config.nMcq
@@ -898,6 +985,7 @@
   }
 
   g.Engine = { init: init, bank: function () { return B }, PRESETS: PRESETS, SKILLS: SKILLS, emptyState: emptyState, buildExam: buildExam, pickClassFrqs: pickClassFrqs, CLASS_FRQ: CLASS_FRQ, question: question, keyPos: keyPos, score: score, record: record, foldFrq: foldFrq,
+    CLASS_FINAL_MIX: CLASS_FINAL_MIX, CLASS_FINAL_SHARED: CLASS_FINAL_SHARED, sharedList: sharedList,
     analyze: analyze, recommend: recommend, topicStats: topicStats, mastery: mastery, apBand: apBand, rng: rng, shuffle: shuffle,
     // practice outside a test (the Adaptive, FRQ, Study guide and Results tabs)
     pickOne: pickOne, recordOne: recordOne, itemFor: itemFor, packItem: packItem, unpackItem: unpackItem,

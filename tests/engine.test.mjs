@@ -17,7 +17,10 @@ const ok = (cond, msg) => { if (!cond) { fails++; console.log('  FAIL: ' + msg) 
 const complete = data.frq.length >= 18
 console.log(`bank: ${data.mcq.length} mcq, ${data.frq.length} frq, ${Gen.list().length} generators${complete ? '' : '  (free-response bank incomplete: FRQ counts not enforced)'}`)
 
-function checkExam(ex, cfg, label) {
+// o: { E: another Engine instance (default: the one above), singles: true for a retry (explicit ids), whose questions come one
+// by one, each with its own set's stimulus, so a set need not be complete or adjacent there }
+function checkExam(ex, cfg, label, o = {}) {
+  const E = o.E || Engine, bank = E.bank()
   const ids = ex.items.map(i => i.id)
   ok(new Set(ids).size === ids.length, `${label}: duplicate questions`)
   if (cfg.nMcq) ok(ex.items.length === cfg.nMcq, `${label}: ${ex.items.length} questions, wanted ${cfg.nMcq}`)
@@ -25,10 +28,12 @@ function checkExam(ex, cfg, label) {
   const pos = {}
   ex.items.forEach((it, i) => { if (it.set) (pos[it.set] = pos[it.set] || []).push(i) })
   for (const [s, p] of Object.entries(pos)) {
-    ok(p.length === B.setQs[s].length, `${label}: set ${s} has ${p.length} of ${B.setQs[s].length} questions`)
+    ok(!!bank.sets[s] && p.every(i => bank.setQs[s].includes(ex.items[i].id)), `${label}: set ${s} is not the set of its questions`)
+    if (o.singles) continue
+    ok(p.length === bank.setQs[s].length, `${label}: set ${s} has ${p.length} of ${bank.setQs[s].length} questions`)
     ok(p[p.length - 1] - p[0] === p.length - 1, `${label}: set ${s} is not adjacent`)
   }
-  ex.items.forEach(it => { const q = Engine.question(it); ok(!!q, `${label}: missing question ${it.id}`); ok(it.perm.slice().sort().join('') === '0123', `${label}: bad perm`); if (q && q.ordered) ok(it.perm.join('') === '0123', `${label}: ordered question was shuffled`) })
+  ex.items.forEach(it => { const q = E.question(it); ok(!!q, `${label}: missing question ${it.id}`); ok(it.perm.slice().sort().join('') === '0123', `${label}: bad perm`); if (q && q.ordered) ok(it.perm.join('') === '0123', `${label}: ordered question was shuffled`) })
   if (cfg.units) ok(ex.items.every(it => cfg.units.includes(it.unit)), `${label}: question outside the chosen units`)
   return ids
 }
@@ -95,7 +100,7 @@ for (let k = 1; k <= 5; k++) {
     ok(found >= 16, `analysis surfaces the simulated weak topics for only ${found} of 20 simulated students`)
     for (const qz of rec.quizzes) {
       const ex2 = Engine.buildExam(qz.config, state, 77)
-      checkExam(ex2, {}, 'followup ' + qz.key)
+      checkExam(ex2, {}, 'followup ' + qz.key, { singles: !!qz.config.ids })
       ok(ex2.items.length >= 3, `followup ${qz.key}: only ${ex2.items.length} questions`)
       if (qz.config.focus) { const want = Object.keys(qz.config.focus); ok(want.filter(t => ex2.items.some(i => i.topic === t)).length >= want.length - 1, `followup ${qz.key}: focus topics missing`); ok(ex2.items.every(i => want.includes(i.topic) || (Engine.question(i).also || []).some(t => want.includes(t)) || i.set), `followup ${qz.key}: off-focus question`) }
       if (qz.key === 'conv') ok(ex2.items.every(it => it.gen ? Gen.get(it.gen).conv : B.q[it.id].conv), 'conv drill has a non-conversion question')
@@ -133,6 +138,11 @@ const missed = Object.keys(state.seen).filter(id => state.seen[id].lastOk === fa
 const re = Engine.buildExam({ kind: 'retry', ids: missed }, state, 9)
 ok(re.items.length === missed.length, `retry: ${re.items.length} of ${missed.length}`)
 ok(re.items.every((it, i) => it.gen ? missed[i].startsWith('g.' + it.gen) : it.id === missed[i]), 'retry changed the questions')
+{ // a question from a set comes back with its set, so its table or diagram is shown again; a standalone question has none
+  const setIds = data.mcq.filter(q => q.set).slice(0, 2).map(q => q.id), alone = data.mcq.find(q => !q.set).id
+  const rs = Engine.buildExam({ kind: 'retry', ids: [setIds[0], alone, setIds[1]] }, Engine.emptyState(), 9)
+  ok(rs.items.length === 3 && rs.items[0].set === B.q[setIds[0]].set && rs.items[2].set === B.q[setIds[1]].set && !('set' in rs.items[1]), 'retry: set questions keep their set (stimulus), standalone ones have none')
+}
 // 4. determinism
 ok(JSON.stringify(Engine.buildExam(full, Engine.emptyState(), 123)) === JSON.stringify(Engine.buildExam(full, Engine.emptyState(), 123)), 'same seed gives a different exam')
 // 5. state stays small
@@ -212,8 +222,10 @@ console.log(`state size after 5 exams: ${(JSON.stringify(state).length / 1024).t
   ok(alsoQ && (alsoQ.focus === '3.11' || thin.includes(alsoQ.id)), 'everything excluded: a question from another topic that also tests it, marked with focus')
   // sets
   const setTopic = B.topics.find(t => B.byTopic[t.id].filter(q => q.set).length >= 3).id
+  // asked at the level of one of the topic's set questions, so the check does not depend on which difficulties a new packet adds
+  const setLevel = B.byTopic[setTopic].find(q => q.set).difficulty
   let gotSet = null
-  for (let i = 0; i < 40 && !gotSet; i++) { const it = Engine.pickOne(Engine.emptyState(), { topic: setTopic, allowSets: true, allowGen: false, seed: i }); if (it.set) gotSet = it }
+  for (let i = 0; i < 60 && !gotSet; i++) { const it = Engine.pickOne(Engine.emptyState(), { topic: setTopic, level: setLevel, allowSets: true, allowGen: false, seed: i }); if (it.set) gotSet = it }
   ok(gotSet && B.sets[gotSet.set] && B.setQs[gotSet.set].includes(gotSet.id), 'allowSets can return a set question with its stimulus id (' + setTopic + ')')
   for (let i = 0; i < 40; i++) ok(!Engine.pickOne(Engine.emptyState(), { topic: setTopic, allowSets: false, seed: i }).set, 'allowSets false never returns a set question')
   ok(!!Engine.pickOne(Engine.emptyState(), {}), 'pickOne without a topic picks one')
@@ -421,6 +433,160 @@ console.log(`state size after 5 exams: ${(JSON.stringify(state).length / 1024).t
   const rc = Engine.recommend(sv, res)
   ok(Array.isArray(rc.quizzes) && rc.quizzes.length >= 1 && Engine.adaptSync(sv) === 0, 'classfrq: follow-up quizzes and adaptive sync work after a free-response-only test')
   ok(Engine.pickClassFrqs(sv, 6).filter(id => ids.includes(id)).length < Math.max(1, ids.length - 2) || data.frq.length < 12, 'classfrq: the next paper rotates away from the questions just done')
+}
+// 14. the class-style MCQ final (preset 'classmcq'): 50 questions, a set number from each unit (Engine.CLASS_FINAL_MIX), class-style
+// questions before AP-style ones, sets whole and adjacent, units mixed. It must hold for the bank as it is and after more class-style
+// packets are built. Shared-answer-list sets (one list of choices for three questions) are checked with SYNTHETIC questions in a
+// second Engine instance, because the bank may not have any yet.
+{
+  const P = Engine.PRESETS.classmcq, MIX = Engine.CLASS_FINAL_MIX, units = [1, 2, 3, 4, 5, 6], WANT = '9/9/8/4/6/14'
+  ok(P && P.title === 'Class-style MCQ final' && P.nMcq === 50 && P.long === 0 && P.short === 0 && /Units 1–6/.test(P.blurb) && /EXCEPT/.test(P.blurb) && /one list of choices/.test(P.blurb), 'classmcq preset: 50 multiple-choice questions, no free response, a blurb about the teacher\'s review')
+  ok(units.map(u => MIX[u]).join('/') === WANT && units.reduce((t, u) => t + MIX[u], 0) === P.nMcq, 'the unit mix is 9/9/8/4/6/14 and adds up to the 50 questions')
+  const cfg = { kind: 'classmcq', title: P.title, nMcq: P.nMcq, long: 0, short: 0, units, difficulty: 'standard', order: 'mixed', mode: 'exam', timed: true }
+  const perUnit = ex => units.map(u => ex.items.filter(i => i.unit === u).length).join('/')
+  const classIn = (ex, bank = B) => ex.items.filter(it => !it.gen && bank.q[it.id].style === 'class').length
+  // "class style first": an AP-style bank question is in the paper only where its topic has no class-style standalone question
+  // left to give. Not counted: a member of a set (a set comes as a whole) and the bank's specific-heat conversion question (6.4).
+  const strays = (ex, bank = B) => { const inPaper = new Set(ex.items.map(i => i.id)); return ex.items.filter(it => !it.gen && bank.q[it.id].style !== 'class' && !it.set && !(bank.q[it.id].conv && it.topic === '6.4') && bank.byTopic[it.topic].some(q => q.style === 'class' && !q.set && !inPaper.has(q.id))) }
+  let minClass = 99, maxGen = 0, inUnitOrder = 0, t0 = Date.now()
+  const papers = new Set()
+  for (let seed = 1; seed <= 60; seed++) {
+    const ex = Engine.buildExam(cfg, Engine.emptyState(), seed)
+    checkExam(ex, cfg, 'classmcq seed ' + seed) // 50 questions, no duplicates, sets complete and adjacent, ordered choices not shuffled
+    ok(perUnit(ex) === WANT, `classmcq seed ${seed}: units ${perUnit(ex)}, wanted ${WANT}`)
+    ok(ex.kind === 'classmcq' && ex.frqs.length === 0 && ex.minutes.mcq === 75 && ex.minutes.frq === 0, `classmcq seed ${seed}: multiple choice only, 75 minutes`)
+    const st = strays(ex)
+    ok(st.length === 0, `classmcq seed ${seed}: AP-style ${st.map(i => i.id).join(' ')} drawn although the topic still had a class-style question`)
+    minClass = Math.min(minClass, classIn(ex)); maxGen = Math.max(maxGen, ex.items.filter(i => i.gen).length)
+    if (ex.items.every((it, i) => !i || it.unit >= ex.items[i - 1].unit)) inUnitOrder++
+    papers.add(ex.items.map(i => i.id).join())
+    if (seed === 1) console.log(`classmcq: ${ex.items.length} q, units ${perUnit(ex)}, ${classIn(ex)} class-style, ${ex.items.filter(i => i.gen).length} generated, ${new Set(ex.items.filter(i => i.set).map(i => i.set)).size} sets, ${new Set(ex.items.map(i => i.topic)).size} topics`)
+  }
+  console.log(`classmcq over 60 new students: at least ${minClass} class-style and at most ${maxGen} generated of 50 (bank has ${data.mcq.filter(q => q.style === 'class').length} class-style); ${((Date.now() - t0) / 60).toFixed(1)} ms per paper`)
+  ok(minClass >= 30, `classmcq: class-style questions are most of the paper for a new student (fewest: ${minClass} of 50)`)
+  ok(maxGen <= 10, `classmcq: generated questions stay a small share (most: ${maxGen} of 50)`)
+  ok(inUnitOrder === 0, 'classmcq: the units are mixed in the order of the paper, not grouped')
+  ok(papers.size === 60, `classmcq: different seeds give different papers (${papers.size} of 60)`)
+  // every topic of a unit comes up before any topic gets a third question (Unit 4 has 4 questions for 9 topics: four different topics)
+  { const ex = Engine.buildExam(cfg, Engine.emptyState(), 5), n = {}; ex.items.forEach(it => { n[it.topic] = (n[it.topic] || 0) + 1 })
+    ok(new Set(ex.items.filter(i => i.unit === 4).map(i => i.topic)).size === 4 && Math.max(...Object.values(n)) <= 4 && Object.keys(n).length >= 38, `classmcq: spread over the topics (${Object.keys(n).length} topics, at most ${Math.max(...Object.values(n))} on one)`) }
+  // deterministic for a seed and a state, with or without history; the state is not changed by building
+  const before = JSON.stringify(state)
+  ok(JSON.stringify(Engine.buildExam(cfg, Engine.emptyState(), 77)) === JSON.stringify(Engine.buildExam(cfg, Engine.emptyState(), 77)), 'classmcq: same seed and state give the same paper')
+  ok(JSON.stringify(Engine.buildExam(cfg, state, 78)) === JSON.stringify(Engine.buildExam(cfg, JSON.parse(before), 78)) && JSON.stringify(state) === before, 'classmcq: the same holds with recorded history, and building leaves the state alone')
+  ok(JSON.stringify(Engine.buildExam({ kind: 'classmcq' }, Engine.emptyState(), 77).items) === JSON.stringify(Engine.buildExam(cfg, Engine.emptyState(), 77).items), 'classmcq: the kind alone gives the mix, the class style and the length')
+  // retakes: with the answers recorded, the next paper changes most questions and keeps the mix
+  const sv = Engine.emptyState(), rr = Engine.rng(9)
+  let last = null
+  for (let k = 1; k <= 4; k++) {
+    const ex = Engine.buildExam(cfg, sv, 300 + k), ids = checkExam(ex, cfg, 'classmcq retake ' + k)
+    ok(perUnit(ex) === WANT, `classmcq retake ${k}: units ${perUnit(ex)}`)
+    ok(strays(ex).filter(it => !sv.seen[it.id]).every(it => B.byTopic[it.topic].filter(q => q.style === 'class' && !q.set && !ids.includes(q.id)).every(q => sv.seen[q.id])), `classmcq retake ${k}: a new AP-style question only where the topic's class-style ones are used up`)
+    const again = last ? ids.filter(id => last.has(id)).length : 0
+    if (last) ok(again <= 10, `classmcq retake ${k}: ${again} of 50 questions repeated from the paper just before`)
+    console.log(`classmcq paper ${k} of one student: ${classIn(ex)} class-style, ${ex.items.filter(i => i.gen).length} generated, repeats from the paper before: ${again}`)
+    last = new Set(ids)
+    const s = answer(ex, skill, rr), res = Engine.score(s), entry = Engine.record(sv, s, res, Date.UTC(2026, 11, 14 + k, 12))
+    ok(entry.kind === 'classmcq' && entry.n === 50 && entry.units.length === 6 && entry.units.map(u => u[2]).join('/') === WANT && Number.isFinite(entry.pct), `classmcq retake ${k}: the history entry has the 50 questions unit by unit`)
+  }
+  // "Different questions": config.avoid keeps the questions of the paper drawn before out of the next one, although none was answered
+  const d1 = Engine.buildExam(cfg, Engine.emptyState(), 41), drawn = d1.items.filter(i => !i.gen).map(i => i.id)
+  const d2 = Engine.buildExam({ ...cfg, avoid: drawn }, Engine.emptyState(), 42), d3 = Engine.buildExam(cfg, Engine.emptyState(), 42)
+  const rep = ex => ex.items.filter(it => drawn.includes(it.id)).length
+  ok(perUnit(d2) === WANT && rep(d2) <= 3 && rep(d3) > rep(d2), `classmcq avoid: ${rep(d2)} questions repeated with avoid, ${rep(d3)} without`)
+  checkExam(d2, cfg, 'classmcq avoid')
+  // config.unitMix overrides the mix (units with no number are left out; the constant is not changed)
+  const small = Engine.buildExam({ kind: 'classmcq', unitMix: { 5: 10, 6: 5 } }, Engine.emptyState(), 3)
+  ok(small.items.length === 15 && perUnit(small) === '0/0/0/0/10/5' && strays(small).length === 0, `classmcq unitMix override: ${small.items.length} questions, units ${perUnit(small)}`)
+  checkExam(small, { nMcq: 15, units: [5, 6] }, 'classmcq unitMix override')
+  const other = Engine.buildExam({ kind: 'custom', unitMix: { 1: 3, 2: 3, 3: 0, 9: 4 }, nMcq: 99 }, Engine.emptyState(), 3)
+  ok(other.items.length === 6 && perUnit(other) === '3/3/0/0/0/0', `unitMix on another kind of test: ${other.items.length} questions, units ${perUnit(other)}`)
+  ok(units.map(u => Engine.CLASS_FINAL_MIX[u]).join('/') === WANT, 'an override leaves Engine.CLASS_FINAL_MIX as it is')
+  ok(Engine.buildExam({ kind: 'custom', units, nMcq: 20 }, Engine.emptyState(), 3).items.length === 20, 'tests without a unit mix are built as before')
+
+  // ---- SYNTHETIC shared-answer-list sets: one in every unit, in a second Engine instance ----
+  const LIST = ['H<sub>2</sub>O', 'NH<sub>3</sub>', 'CH<sub>4</sub>', 'CO<sub>2</sub>']
+  const fakeQ = (id, unit, topic, set, answer, extra = {}) => ({ id, topic, skill: 'concept', difficulty: 1, set, stem: '<p>Has a property that only one of the four has (synthetic ' + id + ')</p>', choices: LIST.slice(), ordered: true, answer,
+    solution: '<p>Synthetic.</p>', rationales: LIST.map((c, k) => (k === answer ? 'Correct. ' : 'Not this one. ') + c), takeaway: 'Synthetic question.', unit, packet: 'syn' + unit, style: 'class', ...extra })
+  const syn = { mcq: [], sets: [] }, synSets = {}
+  units.forEach(u => {
+    const tp = data.topics.topics.filter(t => t.unit === u).map(t => t.id), sid = `syn${u}:s1`
+    // Unit 1: two of the three on one topic; Unit 6: two on 6.4, the topic with the unit-conversion guarantee
+    const three = u === 6 ? ['6.4', '6.4', '6.6'] : u === 1 ? [tp[0], tp[0], tp[1]] : [tp[0], tp[1], tp[2]]
+    syn.sets.push({ id: sid, intro: '<p>The next three questions use the same four answer choices. A choice may be the answer to one, more than one or none of them.</p>' })
+    synSets[u] = three.map((t, i) => { const q = fakeQ(`syn${u}-0${i + 1}`, u, t, sid, i === 2 ? 0 : i); syn.mcq.push(q); return q.id })
+  })
+  // two look-alikes that are NOT shared answer lists: the same choices in another order, and one question without "ordered"
+  syn.sets.push({ id: 'synx:s1', intro: '<p>Synthetic set with the list in two orders.</p>' }, { id: 'synx:s2', intro: '<p>Synthetic set with one question that may be shuffled.</p>' })
+  syn.mcq.push(fakeQ('synx-01', 2, '2.1', 'synx:s1', 0), fakeQ('synx-02', 2, '2.1', 'synx:s1', 1, { choices: LIST.slice().reverse() }),
+    fakeQ('synx-03', 2, '2.2', 'synx:s2', 0), Object.assign(fakeQ('synx-04', 2, '2.2', 'synx:s2', 1), { ordered: undefined }))
+  const c2 = { console, Date, Math }
+  c2.globalThis = c2
+  vm.createContext(c2)
+  for (const f of siteFiles) vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', f), 'utf8'), c2, { filename: f })
+  const E2 = c2.Engine, B2 = E2.init({ ...data, mcq: data.mcq.concat(syn.mcq), sets: data.sets.concat(syn.sets) })
+  ok(units.every(u => E2.sharedList(`syn${u}:s1`)), 'sharedList: three questions with the same four choices in the same order, each "ordered"')
+  ok(!E2.sharedList('synx:s1') && !E2.sharedList('synx:s2') && !E2.sharedList('nope') && data.sets.filter(s => E2.sharedList(s.id)).length === data.sets.filter(s => Engine.sharedList(s.id)).length, 'sharedList: not for another order, a question that may be shuffled, or an unknown set')
+  const sharedOf = ex => [...new Set(ex.items.filter(i => i.set && E2.sharedList(i.set)).map(i => i.set))]
+  const shown = it => it.perm.map(k => E2.question(it).choices[k]).join(' | ')
+  const allShared = Object.keys(B2.setQs).filter(s => E2.sharedList(s)), unitOfSet = s => B2.q[B2.setQs[s][0]].unit // the synthetic ones, and the bank's own once it has some
+  // every question of a shared answer list in the paper: all three, side by side, in the set's order, choices in the list's order
+  const sharedOk = (ex, label) => sharedOf(ex).forEach(s => {
+    const at = ex.items.map((it, i) => it.set === s ? i : -1).filter(i => i >= 0), its = at.map(i => ex.items[i])
+    ok(its.map(i => i.id).join() === B2.setQs[s].join() && at[at.length - 1] - at[0] === at.length - 1, `${label}: the questions of ${s} are all there, side by side and in order (${its.map(i => i.id).join(' ')} at ${at.join(',')})`)
+    ok(its.every(it => it.perm.join('') === '0123' && shown(it) === E2.question(its[0]).choices.join(' | ')), `${label}: the choices of ${s} are in the same order in every question`)
+  })
+  let both = 0
+  for (let seed = 1; seed <= 40; seed++) {
+    const ex = E2.buildExam(cfg, E2.emptyState(), seed), sh = sharedOf(ex)
+    checkExam(ex, cfg, 'classmcq + shared lists seed ' + seed, { E: E2 })
+    ok(perUnit(ex) === WANT, `classmcq + shared lists seed ${seed}: units ${perUnit(ex)}`)
+    ok(sh.length === Engine.CLASS_FINAL_SHARED && new Set(sh.map(unitOfSet)).size === sh.length, `classmcq + shared lists seed ${seed}: ${sh.length} shared answer lists (${sh.join(' ')}), each in another unit`)
+    ok(sh.some(s => unitOfSet(s) === 6), `classmcq + shared lists seed ${seed}: among sets not seen yet, the unit with the most questions comes first (${sh.join(' ')})`)
+    ok(strays(ex, B2).length === 0, `classmcq + shared lists seed ${seed}: class style first still holds`)
+    // the synthetic Unit 6 list has two questions on 6.4: the paper still gets its generated specific-heat conversion question
+    ok(ex.items.some(it => it.gen && it.topic === '6.4' && c2.Gen.get(it.gen).conv), `classmcq + shared lists seed ${seed}: the generated specific-heat conversion question is still there`)
+    sharedOk(ex, 'classmcq + shared lists seed ' + seed)
+    if (sh.length === 2) both++
+  }
+  ok(both === 40, 'classmcq: every paper has its two shared answer lists when the bank has them')
+  ok(sharedOf(E2.buildExam({ ...cfg, sharedSets: 0 }, E2.emptyState(), 4)).length === 0 && sharedOf(E2.buildExam({ ...cfg, sharedSets: 1 }, E2.emptyState(), 4)).length === 1, 'config.sharedSets sets how many shared answer lists a paper has')
+  { // the real bank, before or after it has shared answer lists: as many as it can give, up to two
+    const real = data.sets.filter(s => Engine.sharedList(s.id)), unitsWith = new Set(real.map(s => B.q[B.setQs[s.id][0]].unit)).size
+    const ex = Engine.buildExam(cfg, Engine.emptyState(), 4), got = new Set(ex.items.filter(i => i.set && Engine.sharedList(i.set)).map(i => i.set)).size
+    ok(got === Math.min(Engine.CLASS_FINAL_SHARED, unitsWith), `the real bank has ${real.length} shared answer lists in ${unitsWith} units: ${got} in a paper`)
+    console.log(`classmcq: the bank has ${real.length} shared answer lists; a paper takes ${got}`)
+  }
+  // rotation: sets not answered yet come first (one per unit in a paper), then the ones answered longest ago; a seen question
+  // keeps its choice order. Enough papers for every set to come up and for the first ones to come back.
+  const sr = E2.emptyState(), r3 = E2.rng(11)
+  const lastDay = s => Math.max(...B2.setQs[s].map(id => (sr.seen[id] && sr.seen[id].last) || 0)) // 0: not answered yet
+  let cameBack = 0
+  for (let k = 1; k <= allShared.length + 2; k++) {
+    const newUnits = new Set(allShared.filter(s => !lastDay(s)).map(unitOfSet)).size, oldest = Math.min(...allShared.map(lastDay))
+    const ex = E2.buildExam(cfg, sr, 500 + k), sh = sharedOf(ex)
+    checkExam(ex, cfg, 'shared lists paper ' + k, { E: E2 }); sharedOk(ex, 'shared lists paper ' + k)
+    ok(sh.length === 2 && sh.filter(s => !lastDay(s)).length === Math.min(2, newUnits), `shared lists paper ${k}: ${sh.filter(s => !lastDay(s)).length} sets not answered before (${sh.join(' ')}), with ${newUnits} units that still had one`)
+    if (!newUnits) { cameBack++; ok(sh.some(s => lastDay(s) === oldest), `shared lists paper ${k}: the set answered longest ago comes back (${sh.join(' ')})`) }
+    const s = { ...ex, id: 'sh' + k, answers: {}, times: {}, frqScore: {} }
+    ex.items.forEach((it, i) => { s.answers[i] = r3() < 0.6 ? E2.keyPos(it) : (E2.keyPos(it) + 1) % 4 })
+    E2.record(sr, s, E2.score(s), Date.UTC(2026, 11, 14 + k, 12))
+  }
+  ok(allShared.every(s => lastDay(s) > 0) && cameBack >= 1, `shared lists: every one of the ${allShared.length} sets comes up, then the first ones come back`)
+  // "Different questions" moves on to other shared answer lists too
+  const a1 = E2.buildExam(cfg, E2.emptyState(), 61), a2 = E2.buildExam({ ...cfg, avoid: a1.items.filter(i => !i.gen).map(i => i.id) }, E2.emptyState(), 62)
+  ok(sharedOf(a2).length === 2 && sharedOf(a2).every(s => !sharedOf(a1).includes(s)), `shared lists: "Different questions" draws other sets (${sharedOf(a1).join(' ')} then ${sharedOf(a2).join(' ')})`)
+  // nothing else reorders the list once the questions have been answered: a retry (Second chance), a repeat in adaptive
+  // practice (itemFor with shuffle), one question at a time (pickOne), a saved question (packItem / unpackItem)
+  const ids6 = synSets[6], miss = E2.buildExam({ kind: 'retry', ids: [ids6[1], data.mcq.find(q => !q.set && !q.ordered).id, ids6[0], ids6[2]] }, sr, 7)
+  ok(miss.items.filter(it => it.set === 'syn6:s1').length === 3 && miss.items.filter(it => it.set === 'syn6:s1').every(it => it.perm.join('') === '0123' && shown(it) === LIST.join(' | ')), 'shared lists: a retry keeps the set and the order of the list')
+  checkExam(miss, {}, 'shared lists retry', { E: E2, singles: true })
+  ok(sr.seen[ids6[0]].n >= 1 && [1, 2, 3, 4, 5].every(() => E2.itemFor(ids6[0], sr, { shuffle: true }).perm.join('') === '0123') && E2.itemFor(ids6[0], sr, {}).set === 'syn6:s1', 'shared lists: a repeat in adaptive practice keeps the order of the list and its set')
+  let one = null
+  for (let i = 0; i < 80 && !one; i++) { const it = E2.pickOne(sr, { topic: '6.6', level: 1, allowSets: true, allowGen: false, preferUnseen: false, seed: i }); if (it && it.set === 'syn6:s1') one = it }
+  ok(one && one.perm.join('') === '0123' && E2.unpackItem(JSON.parse(JSON.stringify(E2.packItem(one))), sr).perm.join('') === '0123' && E2.unpackItem(E2.packItem(one), sr).set === 'syn6:s1', 'shared lists: one question at a time keeps the order of the list and its set, also after saving')
+  // a follow-up quiz takes a set whole or not at all (also a shared answer list)
+  for (let seed = 1; seed <= 30; seed++) { const fq = E2.buildExam({ kind: 'followup', focus: { '6.4': 3, '6.6': 2, '6.5': 1 }, mode: 'study', timed: false }, E2.emptyState(), seed); checkExam(fq, {}, 'follow-up with shared lists seed ' + seed, { E: E2 }); sharedOk(fq, 'follow-up seed ' + seed) }
 }
 const an = Engine.analyze(state, null)
 console.log('unit mastery: ' + an.units.map(u => `U${u.unit} ${u.mastery === null ? '-' : (u.mastery * 100).toFixed(0) + '%'}`).join('  '))

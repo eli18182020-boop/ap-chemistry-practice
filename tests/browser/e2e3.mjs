@@ -95,7 +95,7 @@ await step('free-response second opinion and study plan', async () => {
   const d = page.locator('.dlg button.btn-primary, .dlg button.btn-danger'); if (await d.count()) await d.first().click()
   await page.waitForSelector('.rubric')
   await btn('Check my answers with Claude').click()
-  await page.waitForSelector('text=/Claude’s read: 1 of 1/', { timeout: 5000 })
+  await page.waitForSelector('text=/Claude’s read: 1 of [12]/', { timeout: 5000 }) // part (a) of some Unit 6 FRQs has two rubric lines
   ok(true, 'Claude’s suggested marks appear under the part')
   const before = await page.locator('.rubric input[type=checkbox]:checked').count()
   await page.getByRole('button', { name: 'Use these marks' }).first().click()

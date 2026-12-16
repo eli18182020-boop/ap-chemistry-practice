@@ -19,16 +19,23 @@
   }
   function given(a) { return a !== undefined && a !== null }
   function chose(a) { return given(a) && a >= 0 } // -1 means "show me the answer"
+  /** A question of a shared-answer-list set (Engine.sharedList) has only a phrase to match as its stem, such as "Has exactly two
+      lone pairs on its central atom". Where it is shown without its set's introduction, this sentence goes before it ('' for any other question). */
+  App.leadIn = function (q) { return q && q.set && Engine.sharedList(q.set) ? 'Which of the following fits this description?' : '' }
 
   /** One multiple-choice question. o: { item, items, index, total?, answer, reveal, elim, flagged, showMeta, onPick, onElim, onFlag } */
   App.renderQuestion = function (o) {
-    var it = o.item, q = Engine.question(it), B = S().B, wrap = h('div', { class: 'q' }), key = Engine.keyPos(it)
+    var it = o.item, q = Engine.question(it), B = S().B, wrap = h('div', { class: 'q' }), key = Engine.keyPos(it), lead = App.leadIn(q)
     if (it.set && B.sets[it.set]) {
-      var st = B.sets[it.set], range = o.items ? setRange(o.items, o.index) : null
-      wrap.appendChild(h('div', { class: 'stim' },
-        h('div', { class: 'stim-label', text: range ? 'Questions ' + (range[0] + 1) + '–' + (range[1] + 1) + ' refer to the following' : 'This question refers to the following' }),
+      // A set shows its stimulus with each question. A shared answer list says so in the label: its choices keep one order throughout.
+      var st = B.sets[it.set], range = o.items ? setRange(o.items, o.index) : null, shared = Engine.sharedList(it.set)
+      var label = range ? 'Questions ' + (range[0] + 1) + '–' + (range[1] + 1) + (shared ? ' share one list of choices' : ' refer to the following')
+        : shared ? 'One of ' + B.setQs[it.set].length + ' questions that share one list of choices' : 'This question refers to the following'
+      wrap.appendChild(h('div', { class: 'stim' + (shared ? ' stim-shared' : '') },
+        h('div', { class: 'stim-label', text: label }),
         h('div', { class: 'read', rich: st.intro }),
         st.figures && st.figures.length ? Fig.renderAll(st.figures) : null))
+      lead = ''
     }
     var topic = B.topic[it.topic]
     wrap.appendChild(h('div', { class: 'q-head' },
@@ -37,6 +44,7 @@
       o.showMeta && it.gen ? h('span', { class: 'chip chip-accent', title: 'This question is generated with new numbers each time', text: 'new numbers' }) : null,
       h('span', { class: 'spacer' }),
       o.onFlag ? UI.btn(o.flagged ? 'Flagged' : 'Flag', { icon: 'flag', cls: 'btn-sm' + (o.flagged ? ' btn-on' : ''), title: 'Mark this question to come back to (F)', onclick: o.onFlag }) : null))
+    if (lead) wrap.appendChild(h('p', { class: 'q-lead', text: lead }))
     wrap.appendChild(h('div', { class: 'read q-stem', rich: q.stem }))
     if (q.figures && q.figures.length) wrap.appendChild(Fig.renderAll(q.figures))
     if (q.ask) wrap.appendChild(h('div', { class: 'read q-ask', rich: q.ask }))
@@ -347,6 +355,7 @@
   var MODE_LABEL = { exam: 'Exam mode', study: 'Study mode' }
   function intro(el, s) {
     var B = S().B, nL = 0, nS = 0, frqOnly = !s.items.length
+    var sharedIn = s.items.some(function (it) { return it.set && Engine.sharedList(it.set) }) // the paper has a shared answer list
     s.frqs.forEach(function (id) { if (B.frq[id].kind === 'long') nL++; else nS++ })
     function row(icon, text) { return h('li', null, UI.icon(icon, 20), h('span', { text: text })) }
     var h1 = h('h1', { text: s.title })
@@ -356,6 +365,7 @@
         s.items.length ? row('list', s.items.length + ' multiple-choice questions' + (s.timed ? ' in ' + UI.fmtMins(s.minutes.mcq) + ', the pace of the real exam (90 seconds each).' : ', untimed.')) : null,
         s.frqs.length ? row('edit', s.frqs.length + ' free-response question' + (s.frqs.length === 1 ? '' : 's') + ' (' + [nL ? nL + ' long' : '', nS ? nS + ' short' : ''].filter(Boolean).join(', ') + '), about ' + UI.fmtMins(s.minutes.frq) + (frqOnly && s.timed ? ' on the clock' : '') + '. You score them afterwards against the scoring guideline, the way AP readers do.') : null,
         frqOnly && s.kind === 'classfrq' ? row('list', 'The units are mixed, as in your teacher\'s review packet. Show all your work: write each calculation as a chain of conversion factors with units, and give reasons in a sentence or two.') : null,
+        s.kind === 'classmcq' ? row('list', 'The units are mixed, as in your teacher\'s review packet, and Unit 6 has the most questions.' + (sharedIn ? ' Where questions share one list of choices, a choice can be the answer to more than one of them, or to none.' : '')) : null,
         row('calc', 'A calculator, the periodic table and the equation sheet are available the whole time from the bar at the top.'),
         frqOnly ? row('eye', s.mode === 'exam' ? 'The scoring guidelines and model answers appear when you finish, so write every answer first.' : 'Work at your own pace. The scoring guidelines and model answers appear when you finish.')
           : s.mode === 'exam' ? row('eye', 'Answers and explanations appear after you submit. There is no penalty for guessing, so answer every question.')
@@ -364,7 +374,7 @@
       h('div', { class: 'row' },
         UI.btn('Begin', { kind: 'primary', cls: 'btn-lg', iconEnd: 'right', onclick: function () { s.stage = s.items.length ? 'mcq' : 'frq'; s.started = Date.now(); App.saveSession(0); App.rerender() } }),
         s.config && !s.config.ids ? UI.btn('Different questions', { icon: 'refresh', title: 'Build this test again with other questions', onclick: function () {
-          var cfg = App.freshConfig(s.config), exam = App.build(cfg)
+          var cfg = App.freshConfig(s.config, s), exam = App.build(cfg)
           if (!exam.items.length && !exam.frqs.length) return
           S().session = App.newSession(exam, cfg); App.saveSession(0); App.rerender(); UI.toast('New questions drawn.')
         } }) : null,

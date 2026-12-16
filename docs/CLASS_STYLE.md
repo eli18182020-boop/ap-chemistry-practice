@@ -198,3 +198,11 @@ chooses 8 questions: at least one from each of Units 1–6, class-style question
 AP-style ones (short first) only where that unit has no class-style question, about 2 long and never more than 3, the
 least practised questions first. Then it shuffles them so the units are mixed (no two from one unit side by side), as in
 the teacher's packet. "Different questions" and "New version of this test" choose again, away from the last set.
+
+`kind: "classmcq"` (the **Class-style MCQ final** card): 50 multiple-choice questions, no free response, with a set
+number from each unit (`Engine.CLASS_FINAL_MIX`: 9, 9, 8, 4, 6 and 14 for Units 1–6; the teacher's review weights the
+last unit most, softened so every unit is practised; `config.unitMix` overrides it). Within a unit the questions are
+spread over the topics; new questions come first and, among equally new ones, a class-style question before an AP-style
+one, with a few generated ones as in the class-style test. Sets are kept whole and side by side and count toward their
+unit's number; when the bank has shared-answer-list sets, a paper takes two, from different units. The units are mixed
+in the paper, and the results give a percentage with no AP estimate.

@@ -11,8 +11,10 @@
   function stat(k, v, small, sub, cls) {
     return h('div', { class: 'stat' + (cls ? ' ' + cls : '') }, h('span', { class: 'k', text: k }), h('span', { class: 'v' }, v, small ? h('small', { text: small }) : null), h('span', { class: 's', text: sub || '' }))
   }
-  /** An AP estimate only means something for a test that is long enough and spans most of the course. */
-  function apEligible(res) { return Object.keys(res.byUnit).length >= 4 && (res.mcq.n >= 30 || (res.mcq.n >= 15 && res.frq.scored > 0)) }
+  /** An AP estimate only means something for a test that is long enough and spans most of the course. The class-style MCQ final is
+      long enough, but its questions and unit mix follow the teacher's final review, not the AP exam: like the 23-question
+      class-style test (too short for one), it shows its score as a percentage with no AP estimate. */
+  function apEligible(res, s) { return !(s && s.kind === 'classmcq') && Object.keys(res.byUnit).length >= 4 && (res.mcq.n >= 30 || (res.mcq.n >= 15 && res.frq.scored > 0)) }
   function unitName(u) { var x = App.S.B.units.filter(function (y) { return y.unit === +u })[0]; return x ? x.name : '' }
 
   /** Free-response points per unit over the scored questions: [{ unit, pts, max, n }] in unit order. */
@@ -62,7 +64,7 @@
     L.push('AP Chemistry final practice: ' + s.title + ' (' + (s.mode === 'study' ? 'study mode' : 'exam mode') + ', ' + UI.fmtDate(s.finished || s.updated || Date.now()) + ')')
     if (res.mcq.n) L.push('Multiple choice: ' + res.mcq.correct + '/' + res.mcq.n + ' (' + UI.pct(res.mcq.pct) + ')')
     if (res.frq.scored) L.push('Free response: ' + res.frq.pts + '/' + res.frq.scoredMax + ' (' + UI.pct(res.frq.pct) + ')')
-    if (apEligible(res) && res.ap) L.push('Rough AP estimate: ' + res.ap)
+    if (apEligible(res, s) && res.ap) L.push('Rough AP estimate: ' + res.ap)
     if (Object.keys(res.byUnit).length) L.push('By unit: ' + Object.keys(res.byUnit).map(function (u) { return 'U' + u + ' ' + res.byUnit[u].c + '/' + res.byUnit[u].n }).join(', '))
     var fu = frqByUnit(s, res)
     if (!res.mcq.n && fu.length) L.push('Free response by unit: ' + fu.map(function (e) { return 'U' + e.unit + ' ' + e.pts + '/' + e.max }).join(', '))
@@ -139,11 +141,12 @@
     }
     if (res.mcq.n && s.el && s.el.mcq > 5) tiles.appendChild(stat('Time on multiple choice', UI.fmtTime(s.el.mcq), '', Math.round(s.el.mcq / res.mcq.n) + ' s per question · the exam allows 90 s'))
     if (!res.mcq.n && res.frq.n && s.el && s.el.frq > 5) tiles.appendChild(stat('Time on free response', UI.fmtTime(s.el.frq), '', s.minutes && s.minutes.frq ? 'suggested ' + UI.fmtMins(s.minutes.frq) + ' at exam pace' : ''))
-    if (apEligible(res) && res.ap) tiles.appendChild(stat('Rough AP estimate', String(res.ap), ' of 5', UI.pct(res.pct) + ' of the points', 'stat-ap'))
-    else if (res.pct !== null && res.mcq.n) tiles.appendChild(stat('Overall', UI.pct(res.pct), '', Object.keys(res.byUnit).length >= 4 ? 'Too short for an AP estimate' : 'Take a mixed test for an AP estimate', 'stat-ap'))
+    if (apEligible(res, s) && res.ap) tiles.appendChild(stat('Rough AP estimate', String(res.ap), ' of 5', UI.pct(res.pct) + ' of the points', 'stat-ap'))
+    else if (res.pct !== null && res.mcq.n) tiles.appendChild(stat('Overall', UI.pct(res.pct), '', s.kind === 'classmcq' ? 'In your teacher\'s format' : Object.keys(res.byUnit).length >= 4 ? 'Too short for an AP estimate' : 'Take a mixed test for an AP estimate', 'stat-ap'))
     page.appendChild(tiles)
     if (!res.mcq.n && res.frq.n) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'No AP estimate for this test: the AP exam counts multiple choice and free response equally, so free response alone cannot give one.' }))
-    if (apEligible(res) && res.ap) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'The estimate weights the two sections equally and uses cut-offs typical of released exams (about 72% for a 5, 58% for a 4, 42% for a 3). Real cut-offs change every year, and self-scored free response is only as strict as you were.' }))
+    if (s.kind === 'classmcq' && res.mcq.n) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'No AP estimate for this test: its questions and unit mix follow your teacher\'s final review, not the AP exam. Take a full or half-length practice final for an estimate.' }))
+    if (apEligible(res, s) && res.ap) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'The estimate weights the two sections equally and uses cut-offs typical of released exams (about 72% for a 5, 58% for a 4, 42% for a 3). Real cut-offs change every year, and self-scored free response is only as strict as you were.' }))
 
     // actions
     var missedIds = []
@@ -151,7 +154,7 @@
     var coachBox = h('div', { hidden: true, style: { 'margin-top': '14px' } })
     page.appendChild(h('div', { class: 'row', style: { 'margin-top': '18px' } },
       missedIds.length ? UI.btn('Retry the ' + missedIds.length + ' I missed', { kind: 'primary', icon: 'refresh', onclick: function () { App.start({ kind: 'retry', title: 'Retry: ' + s.title, ids: missedIds.slice(0, 40), mode: 'study', timed: false }) } }) : null,
-      s.config && !s.config.ids ? UI.btn('New version of this test', { icon: 'play', title: 'Same settings, different questions', onclick: function () { App.start(App.freshConfig(s.config)) } }) : null,
+      s.config && !s.config.ids ? UI.btn('New version of this test', { icon: 'play', title: 'Same settings, different questions', onclick: function () { App.start(App.freshConfig(s.config, s)) } }) : null,
       UI.btn('Copy summary', { icon: 'copy', title: 'Copy a text summary of these results', onclick: function () { copy(summaryText(s, res, an)) } }),
       UI.btn('Study plan from Claude', { icon: 'spark', cls: 'ai-only', onclick: function (ev) { App.AI.coach(coachPrompt(s, res, an), coachBox, ev.currentTarget) } })))
     page.appendChild(coachBox)

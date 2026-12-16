@@ -256,6 +256,16 @@ details > summary { cursor: pointer; }
 .preset p { color: var(--ink-2); font-size: .92rem; flex: 1; }
 .preset .btn { align-self: flex-start; margin-top: 4px; }
 .preset-main { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
+/* The test cards come in two rows: four in the AP format (4 across, then 2 × 2, then stacked) and three in the teacher's format
+   under a small heading (3 across, then stacked), so neither row ends with a card on its own. */
+.cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1020px) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) { .cards-3 { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 540px) { .cards-4 { grid-template-columns: minmax(0, 1fr); } }
+.sub-head { display: flex; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; margin: 26px 0 12px; }
+.sub-title { font-size: 1rem; font-weight: 600; }
+.sub-note { color: var(--ink-2); font-size: .92rem; }
 .resume { display: flex; gap: 14px 18px; align-items: center; flex-wrap: wrap; border-left: 4px solid var(--accent); margin-top: 24px; }
 .resume .grow { flex: 1 1 260px; }
 .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
@@ -296,6 +306,7 @@ details > summary { cursor: pointer; }
 .stim-label { font-size: .8rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
 .q-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; flex-wrap: wrap; }
 .q-num { font-weight: 600; font-size: .86rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
+.q-lead { font-size: .92rem; color: var(--ink-2); margin-bottom: 6px; }
 .read { font-family: var(--font-read); font-size: 1.06rem; line-height: 1.62; }
 .read p + p, .read p + ul, .read p + ol, .read ul + p, .read ol + p { margin-top: .7em; }
 .read ul, .read ol { padding-left: 1.4em; }

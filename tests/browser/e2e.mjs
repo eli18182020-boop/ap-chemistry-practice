@@ -21,7 +21,9 @@ const step = async (label, fn) => { try { await fn() } catch (e) { fails++; cons
 await page.goto(URL)
 await page.waitForSelector('h1:has-text("AP Chemistry final practice")', { timeout: 15000 })
 ok(true, 'home loads')
-ok(await page.locator('.preset').count() === 6, 'six ways to start')
+// by name, so the check holds when a card is added or the cards are regrouped
+const starts = await page.locator('.preset h3').allInnerTexts()
+ok(['Full practice final', 'Half-length exam', 'Quick check', 'Build your own', 'Class-style test', 'Class-style MCQ final', 'Class-style FRQ final'].every(t => starts.includes(t)) && new Set(starts).size === starts.length, 'every way to start a test has its card (' + starts.length + ': ' + starts.join(', ') + ')')
 ok(await page.locator('.tile').count() === 6, 'six unit tiles')
 await page.screenshot({ path: SHOTS + '01-home.png', fullPage: true })
 

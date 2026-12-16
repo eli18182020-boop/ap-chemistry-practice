@@ -307,7 +307,9 @@
       UI.confirm('Replace the test in progress?', 'You have answered questions in “' + S.session.title + '”. Starting a new test discards that work.', 'Discard and start', true).then(function (yes) { if (yes) begin() })
     } else begin()
   }
-  /** The configuration of a Practice home card. opts (classfrq only): { avoid: [free-response ids to draw only when nothing else fits] }. */
+  var AVOID_CAP = 150 // "Different questions" on a class-style MCQ final remembers the bank questions of the last three papers
+  /** The configuration of a Practice home card. opts (classfrq only): { avoid: [free-response ids to draw only when nothing else fits] }.
+      'classmcq' needs nothing more here: the Engine gives that kind its unit mix, class style and shared-answer-list sets (Engine.CLASS_FINAL_MIX). */
   App.presetConfig = function (key, mode, opts) {
     var p = Engine.PRESETS[key]
     var cfg = { kind: key, title: p.title, nMcq: p.nMcq, long: p.long, short: p.short, units: [1, 2, 3, 4, 5, 6], difficulty: 'standard', order: 'mixed', mode: mode, timed: mode === 'exam' }
@@ -324,9 +326,15 @@
     return cfg
   }
   /** The configuration for "Different questions" and "New version of this test": the same settings, except that a test whose
-      free-response questions were chosen up front (the class-style FRQ final) chooses them again, away from the last ones. */
-  App.freshConfig = function (cfg) {
+      free-response questions were chosen up front (the class-style FRQ final) chooses them again, away from the last ones, and
+      the class-style MCQ final steers away from the questions of the papers drawn before (s: the test being replaced; the
+      Engine draws a question in cfg.avoid that has not been answered only when no other new one fits). */
+  App.freshConfig = function (cfg, s) {
     if (cfg && cfg.kind === 'classfrq') return App.presetConfig('classfrq', cfg.mode || 'exam', { avoid: cfg.frqIds || [] })
+    if (cfg && cfg.kind === 'classmcq' && s && Array.isArray(s.items)) {
+      var ids = s.items.filter(function (it) { return !it.gen }).map(function (it) { return it.id })
+      return Object.assign({}, cfg, { avoid: (cfg.avoid || []).concat(ids).slice(-AVOID_CAP) })
+    }
     return cfg
   }
   App.topicConfig = function (topicId) {
@@ -417,7 +425,7 @@
     var seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'How to take the test' }, Object.keys(MODES).map(function (k) {
       return h('button', { type: 'button', class: 'seg-b', role: 'radio', 'aria-checked': k === mode ? 'true' : 'false', text: MODES[k].label, onclick: function () { App.pref('mode', k); App.rerender(true) } })
     }))
-    var cards = h('div', { class: 'grid grid-cards' })
+    var cards = h('div', { class: 'grid grid-cards cards-4' })
     ;['full', 'half', 'quick'].forEach(function (key) {
       var p = Engine.PRESETS[key], mins = App.minutes(p.nMcq, p.long, p.short)
       cards.appendChild(h('article', { class: 'card preset' + (key === 'full' ? ' preset-main' : '') },
@@ -426,32 +434,39 @@
         h('p', { text: p.blurb }),
         UI.btn('Start', { kind: key === 'full' ? 'primary' : 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig(key, mode)) } })))
     })
-    // a test written the way the student's teacher writes them
-    var cp = Engine.PRESETS['class'], cu = App.pref('classUnit') || 0
-    var unitSeg = h('div', { class: 'seg seg-tight', role: 'radiogroup', 'aria-label': 'Unit for the class-style test' }, [0, 1, 2, 3, 4, 5, 6].map(function (u) {
-      return h('button', { type: 'button', class: 'seg-b', role: 'radio', 'aria-checked': u === cu ? 'true' : 'false', text: u ? String(u) : 'All', title: u ? 'Unit ' + u + ' with review from earlier units' : 'Units 1–6', onclick: function () { App.pref('classUnit', u); App.rerender(true) } })
-    }))
-    cards.appendChild(h('article', { class: 'card preset' },
-      h('h3', { text: cp.title }),
-      h('div', { class: 'meta' }, h('span', { class: 'chip', text: cp.nMcq + ' multiple-choice' }), h('span', { class: 'chip', text: '1 point each' }), h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(App.minutes(cp.nMcq, 0, 0)) : 'untimed' })),
-      h('p', { text: cu ? 'Unit ' + cu + ' questions in your teacher\'s format, about two thirds of the test, plus review from ' + (cu === 1 ? 'nothing earlier: all on Unit 1.' : (cu === 2 ? 'Unit 1.' : 'Units 1–' + (cu - 1) + '.')) : 'Questions in your teacher\'s format from all six units: false-statement, "how many", linked tables and quick calculations.' }),
-      h('div', { class: 'field' }, h('span', { class: 'label', text: 'Unit' }), unitSeg),
-      UI.btn('Start', { kind: 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig('class', mode)) } })))
-    // free response written the way the teacher writes the semester FRQ review
-    var fp = Engine.PRESETS.classfrq
-    cards.appendChild(h('article', { class: 'card preset' },
-      h('h3', { text: fp.title }),
-      h('div', { class: 'meta' }, h('span', { class: 'chip', text: (fp.long + fp.short) + ' free-response' }), h('span', { class: 'chip', text: 'Units 1–6' }), h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(App.minutes(fp.nMcq, fp.long, fp.short)) : 'untimed' })),
-      h('p', { text: fp.blurb }),
-      UI.btn('Start', { kind: 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig('classfrq', mode)) } })))
     cards.appendChild(h('article', { class: 'card preset' },
       h('h3', { text: 'Build your own' }),
       h('div', { class: 'meta' }, h('span', { class: 'chip', text: 'any length' }), h('span', { class: 'chip', text: 'any units or topics' })),
       h('p', { text: 'Choose the length, units, topics, difficulty and free-response count. Every build draws new questions first.' }),
       h('a', { class: 'btn', href: '#build' }, h('span', { text: 'Set it up' }), UI.icon('right'))))
+    // The three tests written the way the student's teacher writes them sit together under their own small heading:
+    // a unit test, the semester MCQ final and the semester FRQ final.
+    var tcards = h('div', { class: 'grid grid-cards cards-3', role: 'group', 'aria-labelledby': 'h-teacher' })
+    var cp = Engine.PRESETS['class'], cu = App.pref('classUnit') || 0
+    var unitSeg = h('div', { class: 'seg seg-tight', role: 'radiogroup', 'aria-label': 'Unit for the class-style test' }, [0, 1, 2, 3, 4, 5, 6].map(function (u) {
+      return h('button', { type: 'button', class: 'seg-b', role: 'radio', 'aria-checked': u === cu ? 'true' : 'false', text: u ? String(u) : 'All', title: u ? 'Unit ' + u + ' with review from earlier units' : 'Units 1–6', onclick: function () { App.pref('classUnit', u); App.rerender(true) } })
+    }))
+    tcards.appendChild(h('article', { class: 'card preset' },
+      h('h3', { text: cp.title }),
+      h('div', { class: 'meta' }, h('span', { class: 'chip', text: cp.nMcq + ' multiple-choice' }), h('span', { class: 'chip', text: '1 point each' }), h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(App.minutes(cp.nMcq, 0, 0)) : 'untimed' })),
+      h('p', { text: cu ? 'Unit ' + cu + ' questions in your teacher\'s format, about two thirds of the test, plus review from ' + (cu === 1 ? 'nothing earlier: all on Unit 1.' : (cu === 2 ? 'Unit 1.' : 'Units 1–' + (cu - 1) + '.')) : 'Questions in your teacher\'s format from all six units: false-statement, "how many", linked tables and quick calculations.' }),
+      h('div', { class: 'field' }, h('span', { class: 'label', text: 'Unit' }), unitSeg),
+      UI.btn('Start', { kind: 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig('class', mode)) } })))
+    // the semester finals in the teacher's format: fifty multiple-choice questions, and the free-response review
+    ;['classmcq', 'classfrq'].forEach(function (key) {
+      var p = Engine.PRESETS[key]
+      tcards.appendChild(h('article', { class: 'card preset' },
+        h('h3', { text: p.title }),
+        h('div', { class: 'meta' }, h('span', { class: 'chip', text: p.nMcq ? p.nMcq + ' multiple-choice' : (p.long + p.short) + ' free-response' }), h('span', { class: 'chip', text: 'Units 1–6' }), h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(App.minutes(p.nMcq, p.long, p.short)) : 'untimed' })),
+        h('p', { text: p.blurb }),
+        UI.btn('Start', { kind: 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig(key, mode)) } })))
+    })
     page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-start' },
       h('div', { class: 'section-head' }, h('h2', { id: 'h-start', text: 'Start a test' })),
-      h('div', { class: 'mode-row' }, seg, modeBlurb), cards))
+      h('div', { class: 'mode-row' }, seg, modeBlurb), cards,
+      h('div', { class: 'sub-head' }, h('p', { class: 'sub-title', id: 'h-teacher', text: 'In your teacher\'s format' }),
+        h('p', { class: 'sub-note', text: 'Written the way your teacher writes them: a unit test and the two semester finals.' })),
+      tcards))
 
     // next quizzes
     var tried = st.history.length > 0

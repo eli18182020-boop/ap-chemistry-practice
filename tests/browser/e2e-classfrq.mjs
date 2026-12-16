@@ -15,7 +15,7 @@ let fails = 0
 const ok = (c, m) => { console.log((c ? 'ok   ' : 'FAIL ') + m); if (!c) fails++ }
 const step = async (label, fn) => { try { await fn() } catch (e) { fails++; console.log('FAIL ' + label + ': ' + String(e.message).split('\n')[0]); await page.screenshot({ path: SHOTS + 'fail-classfrq-' + label.replace(/\W+/g, '-') + '.png' }).catch(() => {}) } }
 const btn = name => page.getByRole('button', { name, exact: true })
-const card = () => page.locator('article.preset', { hasText: 'Class-style FRQ final' })
+const card = () => page.locator('article.preset', { has: page.locator('h3', { hasText: /^Class-style FRQ final$/ }) }) // by its heading, whatever the other cards say
 const home = async () => { await page.evaluate(() => { location.hash = 'home' }); await page.waitForSelector('article.preset') }
 const session = () => page.evaluate(() => { const s = App.S.session; return s && { kind: s.kind, items: s.items.length, frqs: s.frqs.slice(), units: s.frqs.map(id => App.S.B.frq[id].unit), stage: s.stage, timed: s.timed, mode: s.mode } })
 const INSANE = /NaN|undefined|Infinity|\b0 of 0\b|\b0 \/ 0\b|\b0\/0\b/
@@ -28,8 +28,9 @@ await page.waitForSelector('text=Class-style FRQ final')
 
 await step('home card', async () => {
   ok(await card().count() === 1, 'the Class-style FRQ final card is on the Practice home')
-  const order = await page.$$eval('article.preset h3', hs => hs.map(x => x.textContent.trim()))
-  ok(order.indexOf('Class-style FRQ final') === order.indexOf('Class-style test') + 1, 'it sits next to the Class-style test card: ' + order.join(' | '))
+  // in the "In your teacher's format" group with the other class-style cards (however many there are), after the Class-style test
+  const order = await page.$$eval('[aria-labelledby="h-teacher"] article.preset h3', hs => hs.map(x => x.textContent.trim()))
+  ok(order.includes('Class-style test') && order.indexOf('Class-style FRQ final') > order.indexOf('Class-style test') && order.every(t => /^Class-style /.test(t)), 'it sits with the Class-style test card in the teacher-format group: ' + order.join(' | '))
   await page.getByRole('radio', { name: 'Exam mode' }).click(); await page.waitForTimeout(150)
   let txt = await card().innerText()
   ok(/8 free-response/.test(txt) && /Units 1–6/.test(txt) && /1 h 40 min/.test(txt), 'exam mode: 8 free-response, Units 1–6, about 1 h 40 min')

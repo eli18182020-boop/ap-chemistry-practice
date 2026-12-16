@@ -1,5 +1,5 @@
 // Logic tests for the app shell's DOM-free parts (site/app.js): saved-state repair and merging, App.recordAsked, the
-// Ask Claude / Teacher format routes, and the Class-style FRQ final configuration. node tests/app.test.mjs
+// Ask Claude / Teacher format routes, and the Class-style FRQ final and Class-style MCQ final configurations. node tests/app.test.mjs
 // app.js is loaded with a minimal document stand-in (its init waits for DOMContentLoaded, which never fires here).
 import fs from 'node:fs'
 import path from 'node:path'
@@ -87,6 +87,31 @@ const J = x => JSON.stringify(x)
   ok(again !== ex && again.kind === 'classfrq' && again.mode === 'exam' && again.frqIds.length === ex.frqIds.length && J(again.frqIds) !== J(ex.frqIds), 'freshConfig chooses the questions again for a new version')
   const quick = App.presetConfig('quick', 'exam')
   ok(App.freshConfig(quick) === quick && !('frqIds' in quick), 'freshConfig leaves other tests as they are')
+}
+// 6. the Class-style MCQ final card: 50 multiple-choice questions with the teacher's unit mix; "Different questions" and
+// "New version of this test" steer away from the papers drawn before
+{
+  App.S.state = App.normalizeState(null)
+  const B = App.S.B, units = [1, 2, 3, 4, 5, 6], P = Engine.PRESETS.classmcq
+  const perUnit = ex => units.map(u => ex.items.filter(i => i.unit === u).length).join('/')
+  const ex = App.presetConfig('classmcq', 'exam'), st = App.presetConfig('classmcq', 'study')
+  ok(ex.kind === 'classmcq' && ex.title === 'Class-style MCQ final' && ex.nMcq === 50 && ex.long === 0 && ex.short === 0 && ex.mode === 'exam' && ex.timed === true && st.mode === 'study' && st.timed === false && !('frqIds' in ex), 'classmcq config: 50 multiple choice, no free response, exam mode timed, study mode untimed')
+  ok(App.minutes(P.nMcq, P.long, P.short) === 75, 'classmcq card: 75 minutes at exam pace')
+  const paper = Engine.buildExam(ex, App.S.state, 3)
+  ok(paper.kind === 'classmcq' && paper.items.length === 50 && paper.frqs.length === 0 && perUnit(paper) === units.map(u => Engine.CLASS_FINAL_MIX[u]).join('/'), 'classmcq config builds 50 questions with the unit mix: ' + perUnit(paper))
+  ok(paper.items.filter(it => !it.gen && B.q[it.id].style === 'class').length >= 30, 'classmcq config: mostly class-style questions for a new student')
+  // freshConfig: the bank questions of the paper being replaced are remembered (generated ones get new numbers anyway)
+  const ses = App.newSession(paper, ex), bankIds = paper.items.filter(it => !it.gen).map(it => it.id)
+  const again = App.freshConfig(ex, ses)
+  ok(again !== ex && again.kind === 'classmcq' && again.mode === 'exam' && J(again.avoid) === J(bankIds) && !('avoid' in ex), 'freshConfig remembers the questions of the paper being replaced, in a new configuration')
+  const paper2 = Engine.buildExam(again, App.S.state, 4), rep = paper2.items.filter(it => bankIds.includes(it.id)).length
+  ok(paper2.items.length === 50 && perUnit(paper2) === perUnit(paper) && rep <= 3, 'a new version repeats almost nothing from the paper before (' + rep + ' of 50), with the same unit mix')
+  const third = App.freshConfig(again, App.newSession(paper2, again))
+  ok(third.avoid.length === bankIds.length + paper2.items.filter(it => !it.gen).length && bankIds.every(id => third.avoid.includes(id)), 'asking again remembers both papers')
+  let cfg = third
+  for (let i = 0; i < 4; i++) cfg = App.freshConfig(cfg, App.newSession(Engine.buildExam(cfg, App.S.state, 10 + i), cfg))
+  ok(cfg.avoid.length === 150 && Engine.buildExam(cfg, App.S.state, 20).items.length === 50, 'the remembered list is capped at 150 questions and a paper still builds')
+  ok(App.freshConfig(ex) === ex && App.freshConfig(ex, null) === ex, 'freshConfig without the test being replaced leaves the configuration as it is')
 }
 console.log(fails ? `\n${fails} of ${checks} app check(s) FAILED` : `\nAll ${checks} app checks passed.`)
 process.exit(fails ? 1 : 0)
