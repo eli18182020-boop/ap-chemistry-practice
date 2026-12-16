@@ -9,7 +9,7 @@ should be built to these files, so that it looks and behaves the same way.
 | `AUTHOR_GUIDE.md` | How a question is written: AP style, four choices, one named mistake behind every wrong choice, a worked solution, a one-line takeaway, figures, free-response parts with point-by-point scoring guidelines, review cards. |
 | `GEN_GUIDE.md` | How "fresh numbers" questions are written: a generator makes a new version of a calculation question every time. |
 | `CLASS_STYLE.md` | The student's teacher's format (from a class test and worksheets): question forms, packet mix, the class-style test in the app, and the rule not to target the supplied questions. |
-| `examples/` | One complete multiple-choice packet and one free-response question in the exact file format, plus format-only summaries of the class examples (`class-test-unit5.md`, `class-worksheets-unit6.md`). |
+| `examples/` | One complete multiple-choice packet and one free-response question in the exact file format, plus format-only summaries of the class examples (`class-test-unit5.md`, `class-worksheets-unit6.md`, `class-frq-final.md`, `class-mcq-final.md`). |
 | `INTAKE.md` | How Claude applies the photos and notes friends send in the app's Teacher format tab, once the student has approved them and asks: format notes only, then new questions through the normal checks. |
 
 ## The two shared tabs in the app

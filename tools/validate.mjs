@@ -352,6 +352,26 @@ function checkMcq(d) {
   })
   for (const k of Object.keys(sets)) if (!setUse[k]) E(`sets.${k}`, 'is never used by a question'); else if (setUse[k] < 2) W(`sets.${k}`, 'a set should be shared by 2–3 questions')
   const n = d.questions.length
+  // Shared-answer-list sets (docs/CLASS_STYLE.md, "Semester MCQ final"): every question of the set offers the same choices, in the same order, unshuffled.
+  const bySet = {}
+  d.questions.forEach(q => { if (isObj(q) && q.set !== undefined && Array.isArray(q.choices)) (bySet[q.set] = bySet[q.set] || []).push(q) })
+  let sharedSets = 0
+  for (const [k, qs] of Object.entries(bySet)) {
+    const bag = qs.map(q => q.choices.map(norm).sort().join('|'))
+    if (qs.length < 2 || !bag.every(x => x === bag[0])) continue
+    sharedSets++
+    const order = qs.map(q => q.choices.map(norm).join('|'))
+    if (!order.every(x => x === order[0]) || !qs.every(q => q.ordered === true)) E(`sets.${k}`, 'a shared-answer-list set must give the same choices in the same order in every question, each with "ordered": true')
+    if (!GEN && /z$/.test(d.packet || '') && qs.length !== 3) E(`sets.${k}`, `the shared-answer-list set of a final-review packet has 3 questions, not ${qs.length}`)
+  }
+  if (!GEN && /^u[1-6]z$/.test(d.packet || '')) { // a final-review packet
+    if (d.style !== 'class') E('file.style', 'a final-review packet (u<unit>z) must have "style": "class"')
+    if (n !== 15) E('file.questions', `a final-review packet (u<unit>z) has 15 questions, not ${n}`)
+    if (sharedSets !== 1) E('file.sets', `a final-review packet needs exactly 1 shared-answer-list set of 3 questions (found ${sharedSets})`)
+    const stems = d.questions.map(q => String((isObj(q) && q.stem) || '') + String((isObj(q) && q.ask) || ''))
+    if (!stems.some(x => /<b>EXCEPT<\/b>/.test(x))) E('file', 'a final-review packet needs one question whose stem has <b>EXCEPT</b>')
+    if (!stems.some(x => /<b>NOT<\/b>/.test(x))) E('file', 'a final-review packet needs one question whose stem has <b>NOT</b>')
+  }
   if (n >= 8 && !GEN) {
     const cap = Math.ceil(n * 0.4)
     pos.forEach((c, j) => { if (c > cap) E('file', `the correct answer is in position ${j + 1} for ${c} of ${n} questions: reorder choices so each position holds the answer roughly equally (${pos.join('/')})`); if (c === 0) E('file', `no question has its correct answer in position ${j + 1}: rebalance (${pos.join('/')})`) })

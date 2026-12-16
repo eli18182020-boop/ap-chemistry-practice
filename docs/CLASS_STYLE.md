@@ -1,10 +1,11 @@
 # Class-test style (how this student's teacher writes tests)
 
 Learned from a Unit 5 (Kinetics) class test (supplied as screenshots), the Unit 6 topic worksheets (supplied as
-photos) and the teacher's semester FRQ final practice key for Units 1–6 (supplied as a PDF). Use this file together
-with `AUTHOR_GUIDE.md` whenever a quiz should feel like a test from class rather than like the AP exam. The format of
-each is summarized in `examples/class-test-unit5.md`, `examples/class-worksheets-unit6.md` and
-`examples/class-frq-final.md`.
+photos), the teacher's semester FRQ final practice key for Units 1–6 (supplied as a PDF) and the teacher's 50-question
+semester MCQ final review (supplied as photos). Use this file together with `AUTHOR_GUIDE.md` whenever a quiz should
+feel like a test from class rather than like the AP exam. The format of each is summarized in
+`examples/class-test-unit5.md`, `examples/class-worksheets-unit6.md`, `examples/class-frq-final.md` and
+`examples/class-mcq-final.md`.
 
 **The rule the student set: keep the teacher's format in mind, but do not target the specific questions supplied.**
 Apply the forms and conventions below to every topic of every unit, spread evenly. Do not rebuild a supplied question
@@ -128,6 +129,55 @@ In this bank the questions are `bank/u<unit>-frq-final.json` (`"style": "class"`
 long question (10 points, a lab chain or another multi-step form) and two short ones (4 points), ids continuing the
 unit's numbering. The app's **Class-style FRQ final** puts them together like the teacher's packet: class-style free
 response from every unit, mixed in one sitting.
+
+## Semester MCQ final (the teacher's 50-question review)
+
+Learned from the teacher's semester MCQ final review, described in `examples/class-mcq-final.md`. The student expects
+the final to look like it: 50 multiple-choice questions over Units 1–6, short stems, and several forms the unit test
+did not show. Everything in "Writing class-style questions" still holds. These forms are added:
+
+1. **Shared answer list (a set of 3).** One list of four choices serves three questions in a row. In this bank it is a
+   set: `sets.sN.intro` says that the three questions use the same four answer choices and that a choice may be the
+   answer to one, more than one or none of them; each question's `stem` is the phrase to match (at least six words, for
+   example "Has exactly two lone pairs on its central atom"); all three questions carry **the same four `choices` in
+   the same order** with `"ordered": true` so the list is not shuffled. The three answers must not all be different
+   choices by habit: let one choice be used twice or one choice go unused in about half of the sets. Each rationale
+   says why that choice does or does not fit this phrase.
+2. **EXCEPT and NOT in capitals.** "All of the following are … EXCEPT" and "Which of the following will NOT …?" Write
+   the word in bold capitals: `<b>EXCEPT</b>`, `<b>NOT</b>`. Three choices must be unarguably true of the thing asked
+   about.
+3. **One-line recall.** A stem of one short line whose choices finish the thought ("Solid … is best described as",
+   "… is used to explain"). Keep at least six words in the stem.
+4. **Classify processes.** "Which of the following is exothermic?" with four processes; exactly one fits.
+5. **Symbolic combination.** Given equations with ΔH<sub>1</sub>, ΔH<sub>2</sub> (or rate constants, or masses),
+   "which of the following gives the quantity needed", with expressions as the choices and no arithmetic.
+6. **Choose the equation** and **choose the graph**: four equations, or four small graphs (`choiceFigures`), as the
+   choices.
+7. **Prediction with a reason.** A small data table, then four choices of the form "X will have a lower … than Y
+   because …"; the wrong choices pair a right prediction with a wrong reason or the reverse.
+8. **Identify from data.** A measured property and four substances; one calculation decides which fits.
+9. **Role and reason.** Two-part choices: "… is an intermediate. It is produced in one step and used up in a later
+   step." Two choices share each role and differ in the reason.
+
+Conventions to copy: a molar mass given in parentheses when it is needed ("(MM = 65 g/mol)"), specific heat written
+J/g°C, mg and mL inside calculations, a trailing decimal point for significant zeros, generic letters (X, M, A, B, C)
+where the teacher uses them, and quick-calculation numbers that take one or two steps.
+
+A final-review packet is `bank/u<unit>z.json` (`"style": "class"`, packet id `u<unit>z`) with **15 questions**:
+
+- exactly 1 shared-answer-list set of 3 consecutive questions;
+- 1 EXCEPT question and 1 NOT question;
+- 4 quick calculations, at least one with a unit conversion inside and at least one with a molar mass in parentheses;
+- 2 one-line recall questions;
+- 1 classify-processes or identify-from-data question;
+- 1 question that reads a figure (a spectrum, a curve with labelled segments, a profile, a diagram, a data table);
+- 1 choose-the-equation, choose-the-graph or symbolic-combination question;
+- 1 prediction-with-a-reason or role-and-reason question;
+- the rest "which statement is most accurate" or "correct explanation" questions with full-sentence choices;
+- difficulty mostly 1 and 2, at most two questions at 3; topics spread over the whole unit.
+
+**Original questions only, no targeting.** Never copy, closely paraphrase or rebuild a question from the review, never
+reuse its substances, data or scenarios, and do not cluster on its topics.
 
 ## More examples from the Teacher format tab
 
