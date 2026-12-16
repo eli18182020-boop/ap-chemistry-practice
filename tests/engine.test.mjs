@@ -587,6 +587,61 @@ console.log(`state size after 5 exams: ${(JSON.stringify(state).length / 1024).t
   ok(one && one.perm.join('') === '0123' && E2.unpackItem(JSON.parse(JSON.stringify(E2.packItem(one))), sr).perm.join('') === '0123' && E2.unpackItem(E2.packItem(one), sr).set === 'syn6:s1', 'shared lists: one question at a time keeps the order of the list and its set, also after saving')
   // a follow-up quiz takes a set whole or not at all (also a shared answer list)
   for (let seed = 1; seed <= 30; seed++) { const fq = E2.buildExam({ kind: 'followup', focus: { '6.4': 3, '6.6': 2, '6.5': 1 }, mode: 'study', timed: false }, E2.emptyState(), seed); checkExam(fq, {}, 'follow-up with shared lists seed ' + seed, { E: E2 }); sharedOk(fq, 'follow-up seed ' + seed) }
+
+  // ---- after review, on the real bank and its own shared answer lists ----
+  const realLists = data.sets.filter(s => Engine.sharedList(s.id)).map(s => s.id), listsOf = ex => [...new Set(ex.items.filter(i => i.set && Engine.sharedList(i.set)).map(i => i.set))]
+  // the AP-format finals take no shared answer list (the AP exam has no such form); the class-style papers do
+  { let inAp = 0, inClass = 0
+    for (let seed = 1; seed <= 40; seed++) {
+      inAp += listsOf(Engine.buildExam(full, Engine.emptyState(), seed)).length + listsOf(Engine.buildExam({ kind: 'half', units, nMcq: 30, long: 1, short: 2 }, Engine.emptyState(), seed)).length
+      inClass += listsOf(Engine.buildExam(cfg, Engine.emptyState(), seed)).length
+    }
+    ok(inAp === 0 && (!realLists.length || inClass > 0), `shared answer lists stay out of the full and half AP-format finals (${inAp} in 80 papers; ${inClass} in 40 class-style MCQ finals)`) }
+  if (realLists.length >= 6) {
+    // three papers on ONE day (answers are dated by the day), every question answered: all six lists answered once
+    const sh = Engine.emptyState(), r4 = Engine.rng(21), day = Date.UTC(2026, 11, 10, 12)
+    let prev = null
+    const take = seed => { prev = Engine.buildExam(cfg, sh, seed); const s = answer(prev, skill, r4); Engine.record(sh, s, Engine.score(s), day); return prev }
+    for (let k = 1; k <= 3; k++) take(700 + k)
+    ok(realLists.every(s => B.setQs[s].every(id => sh.seen[id] && sh.seen[id].n === 1)), 'three class-style MCQ finals answer each of the six shared answer lists once')
+    // "Different questions" with history: the lists and the answered questions of the paper being replaced are passed over
+    const idsOf = ex => ex.items.filter(i => !i.gen).map(i => i.id)
+    let listAgain = 0
+    for (let seed = 1; seed <= 20; seed++) {
+      const withAvoid = Engine.buildExam({ ...cfg, avoid: idsOf(prev) }, sh, 800 + seed)
+      checkExam(withAvoid, cfg, 'classmcq avoid with history seed ' + seed)
+      ok(perUnit(withAvoid) === WANT && listsOf(withAvoid).length === 2, `classmcq avoid with history seed ${seed}: units ${perUnit(withAvoid)}, ${listsOf(withAvoid).length} shared answer lists`)
+      if (listsOf(withAvoid).some(s => listsOf(prev).includes(s))) listAgain++
+    }
+    ok(listAgain === 0, `"Different questions" after three finished papers never brings back a shared answer list of the paper it replaces (${listAgain} of 20)`)
+    // a fourth and a fifth paper on the same day: the lists answered fewer times come first, so the fifth does not repeat the fourth's
+    const four = listsOf(take(704)), five = listsOf(Engine.buildExam(cfg, sh, 705))
+    ok(four.length === 2 && five.length === 2 && !five.some(s => four.includes(s)), `papers on one day: the fifth takes other shared answer lists than the fourth (${four.join(' ')} then ${five.join(' ')})`)
+    // after six papers on that day questions must come back: with the list of the paper being replaced, fewer of ITS questions do
+    take(705); take(706)
+    const drawnIds = idsOf(prev), rp = ex => ex.items.filter(it => drawnIds.includes(it.id)).length
+    let repWith = 0, repWithout = 0
+    for (let seed = 1; seed <= 20; seed++) {
+      const withAvoid = Engine.buildExam({ ...cfg, avoid: drawnIds }, sh, 850 + seed)
+      checkExam(withAvoid, cfg, 'classmcq avoid after six papers seed ' + seed)
+      repWith += rp(withAvoid); repWithout += rp(Engine.buildExam(cfg, sh, 850 + seed))
+    }
+    ok(repWith < repWithout, `"Different questions" after six finished papers repeats fewer questions of the paper it replaces than a plain new paper does (${repWith} against ${repWithout} over 20 papers)`)
+    // pressed again and again with nothing answered: each press moves on, and after every list has been drawn the one drawn longest ago returns
+    const press = []
+    let avoid = []
+    for (let k = 1; k <= 5; k++) { const ex = Engine.buildExam({ ...cfg, avoid }, Engine.emptyState(), 900 + k); press.push(listsOf(ex)); avoid = avoid.concat(ex.items.filter(i => !i.gen).map(i => i.id)).slice(-150) }
+    ok(press.slice(1).every((l, i) => !l.some(s => press[i].includes(s))), `"Different questions" pressed five times with nothing answered: no press repeats a shared answer list of the paper before (${press.map(l => l.join('+')).join(', ')})`)
+  }
+  { // a set whose "choices" are figures (four empty texts) is not a shared answer list, even when every question is "ordered"
+    const c3 = { console, Date, Math }
+    c3.globalThis = c3
+    vm.createContext(c3)
+    for (const f of siteFiles) vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', f), 'utf8'), c3, { filename: f })
+    const figs = [fakeQ('synf-01', 2, '2.1', 'synf:s1', 0, { choices: ['', '', '', ''] }), fakeQ('synf-02', 2, '2.2', 'synf:s1', 1, { choices: ['', '', '', ''] })]
+    c3.Engine.init({ ...data, mcq: data.mcq.concat(figs), sets: data.sets.concat([{ id: 'synf:s1', intro: '<p>Synthetic set with figures as choices.</p>' }]) })
+    ok(!c3.Engine.sharedList('synf:s1') && realLists.every(s => c3.Engine.sharedList(s)), 'sharedList: a set with figures as the choices is not a shared answer list')
+  }
 }
 const an = Engine.analyze(state, null)
 console.log('unit mastery: ' + an.units.map(u => `U${u.unit} ${u.mastery === null ? '-' : (u.mastery * 100).toFixed(0) + '%'}`).join('  '))

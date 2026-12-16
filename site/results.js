@@ -13,8 +13,9 @@
   }
   /** An AP estimate only means something for a test that is long enough and spans most of the course. The class-style MCQ final is
       long enough, but its questions and unit mix follow the teacher's final review, not the AP exam: like the 23-question
-      class-style test (too short for one), it shows its score as a percentage with no AP estimate. */
-  function apEligible(res, s) { return !(s && s.kind === 'classmcq') && Object.keys(res.byUnit).length >= 4 && (res.mcq.n >= 30 || (res.mcq.n >= 15 && res.frq.scored > 0)) }
+      class-style test (too short for one), it shows its score as a percentage with no AP estimate. A retry holds only the
+      questions that were missed, so it has none either. */
+  function apEligible(res, s) { return !(s && (s.kind === 'classmcq' || s.kind === 'retry')) && Object.keys(res.byUnit).length >= 4 && (res.mcq.n >= 30 || (res.mcq.n >= 15 && res.frq.scored > 0)) }
   function unitName(u) { var x = App.S.B.units.filter(function (y) { return y.unit === +u })[0]; return x ? x.name : '' }
 
   /** Free-response points per unit over the scored questions: [{ unit, pts, max, n }] in unit order. */
@@ -142,7 +143,7 @@
     if (res.mcq.n && s.el && s.el.mcq > 5) tiles.appendChild(stat('Time on multiple choice', UI.fmtTime(s.el.mcq), '', Math.round(s.el.mcq / res.mcq.n) + ' s per question · the exam allows 90 s'))
     if (!res.mcq.n && res.frq.n && s.el && s.el.frq > 5) tiles.appendChild(stat('Time on free response', UI.fmtTime(s.el.frq), '', s.minutes && s.minutes.frq ? 'suggested ' + UI.fmtMins(s.minutes.frq) + ' at exam pace' : ''))
     if (apEligible(res, s) && res.ap) tiles.appendChild(stat('Rough AP estimate', String(res.ap), ' of 5', UI.pct(res.pct) + ' of the points', 'stat-ap'))
-    else if (res.pct !== null && res.mcq.n) tiles.appendChild(stat('Overall', UI.pct(res.pct), '', s.kind === 'classmcq' ? 'In your teacher\'s format' : Object.keys(res.byUnit).length >= 4 ? 'Too short for an AP estimate' : 'Take a mixed test for an AP estimate', 'stat-ap'))
+    else if (res.pct !== null && res.mcq.n) tiles.appendChild(stat('Overall', UI.pct(res.pct), '', s.kind === 'classmcq' ? 'In your teacher\'s format' : s.kind === 'retry' ? 'A retry of missed questions, no AP estimate' : Object.keys(res.byUnit).length >= 4 ? 'Too short for an AP estimate' : 'Take a mixed test for an AP estimate', 'stat-ap'))
     page.appendChild(tiles)
     if (!res.mcq.n && res.frq.n) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'No AP estimate for this test: the AP exam counts multiple choice and free response equally, so free response alone cannot give one.' }))
     if (s.kind === 'classmcq' && res.mcq.n) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'No AP estimate for this test: its questions and unit mix follow your teacher\'s final review, not the AP exam. Take a full or half-length practice final for an estimate.' }))

@@ -204,5 +204,13 @@ number from each unit (`Engine.CLASS_FINAL_MIX`: 9, 9, 8, 4, 6 and 14 for Units 
 last unit most, softened so every unit is practised; `config.unitMix` overrides it). Within a unit the questions are
 spread over the topics; new questions come first and, among equally new ones, a class-style question before an AP-style
 one, with a few generated ones as in the class-style test. Sets are kept whole and side by side and count toward their
-unit's number; when the bank has shared-answer-list sets, a paper takes two, from different units. The units are mixed
-in the paper, and the results give a percentage with no AP estimate.
+unit's number; when the bank has shared-answer-list sets, a paper takes two, from different units: the ones not answered
+yet first, then the ones answered longest ago and, for papers taken on one day, the fewest times. The units are mixed
+in the paper, and the results give a percentage with no AP estimate (a retry of missed questions has none either).
+"Different questions" and "New version of this test" pass the questions of the papers just before (`config.avoid`, in
+the order drawn): one that was not answered is drawn only after the other new questions, and one that was answered is
+passed over while its topic has another. Because new questions come before repeated ones, a student's fourth paper has
+about half AP-style questions; write more `u<unit>z` packets to keep later papers in the teacher's format.
+
+The full and half-length AP-format finals leave shared-answer-list sets out (the AP exam has no such form); the quick
+check, the unit quizzes and the class-style test may draw one as an ordinary set.

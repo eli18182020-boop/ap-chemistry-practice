@@ -215,7 +215,7 @@ const inject = () => page.evaluate(() => {
   const names = ['water', 'ammonia', 'methane', 'carbon dioxide']
   const phrases = [['Has exactly two lone pairs of electrons on its central atom', 0], ['Has a trigonal pyramidal molecular geometry', 1], ['Is a linear molecule with two double bonds', 3]]
   if (!B.sets[sid]) B.setQs[sid] = []
-  B.sets[sid] = { id: sid, intro: '<p>The next three questions use the same four answer choices. A choice may be the answer to one question, to more than one, or to none of them.</p>' }
+  B.sets[sid] = { id: sid, intro: '<p>The questions in this group use the same four answer choices. A choice may be the answer to one question, to more than one, or to none of them.</p>' }
   phrases.forEach((p, i) => {
     if (B.q['zz9-0' + (i + 1)]) return // already added in this page
     const q = { id: 'zz9-0' + (i + 1), topic: '2.7', skill: 'model', difficulty: 1, set: sid, stem: '<p>' + p[0] + '</p>', choices: list.slice(), ordered: true, answer: p[1],

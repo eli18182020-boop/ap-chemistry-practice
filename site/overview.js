@@ -31,7 +31,9 @@
   /** A class-style MCQ final follows the teacher's final review (its questions and unit mix), not the AP exam: no AP estimate. */
   function classFinal(e) { return !!e && e.kind === 'classmcq' }
   /** An AP estimate only means something for a test long enough and broad enough (the same rule as a test's own results page). */
-  function apEligible(e) { return !!e && !classFinal(e) && (e.units || []).length >= 4 && (e.n >= 30 || (e.n >= 15 && e.fm > 0)) }
+  /** A retry holds only the questions missed on another test, so its score says nothing about an AP score. */
+  function retryTest(e) { return !!e && e.kind === 'retry' }
+  function apEligible(e) { return !!e && !classFinal(e) && !retryTest(e) && (e.units || []).length >= 4 && (e.n >= 30 || (e.n >= 15 && e.fm > 0)) }
   /** One free-response question: its scored attempts (state.frqLog, free response scored in tests included), latest and best.
       Older saves without a log fall back to the latest score kept in frqSeen. */
   function frqRecord(st, id) {
@@ -170,7 +172,7 @@
   function testTitle(e) { return (e && e.title) || 'Untitled test' }
   /** A test with free response only (such as the class-style FRQ final) has no AP estimate: the exam counts both sections equally. */
   function frqOnly(e) { return !!e && !e.n && e.fn > 0 }
-  function apText(e) { return apEligible(e) && e.ap ? 'AP estimate ' + e.ap : frqOnly(e) ? 'Free response only, no AP estimate' : classFinal(e) ? 'Teacher\'s format, no AP estimate' : 'Too short for an AP estimate' }
+  function apText(e) { return apEligible(e) && e.ap ? 'AP estimate ' + e.ap : frqOnly(e) ? 'Free response only, no AP estimate' : classFinal(e) ? 'Teacher\'s format, no AP estimate' : retryTest(e) ? 'Retry, no AP estimate' : 'Too short for an AP estimate' }
   function trendChart(list) {
     var n = list.length, active = -1, geo = null
     var tip = h('div', { class: 'ov-tip', hidden: true, 'aria-hidden': 'true' })
@@ -262,7 +264,7 @@
       h('thead', null, h('tr', null, ['Date', 'Test', 'Score', 'AP estimate'].map(function (t) { return h('th', { scope: 'col', text: t }) }))),
       h('tbody', null, list.slice().reverse().map(function (e) {
         return h('tr', null, h('td', { class: 'num nowrap', text: UI.fmtDate(e.at) }), h('th', { scope: 'row' }, testTitle(e), h('small', { text: testLabel(e) })),
-          h('td', { class: 'num', text: UI.pct(e.pct) }), h('td', { text: apEligible(e) && e.ap ? String(e.ap) : frqOnly(e) ? 'free response only' : classFinal(e) ? 'teacher\'s format' : 'too short' }))
+          h('td', { class: 'num', text: UI.pct(e.pct) }), h('td', { text: apEligible(e) && e.ap ? String(e.ap) : frqOnly(e) ? 'free response only' : classFinal(e) ? 'teacher\'s format' : retryTest(e) ? 'retry' : 'too short' }))
       }))))
   }
 

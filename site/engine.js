@@ -45,10 +45,10 @@
   }
   function gens(topic) { return g.Gen ? g.Gen.forTopic(topic) : [] }
   /** True when a set is a shared answer list (the teacher's "one list of choices, several phrases" form): two or more questions
-      that all offer the same four choices in the same order, each with "ordered": true so the list is never shuffled. */
+      that all offer the same four choices (text, not figures) in the same order, each with "ordered": true so the list is never shuffled. */
   function sharedList(setId) {
     var ids = B.setQs[setId] || [], first = ids.length > 1 && B.q[ids[0]] ? B.q[ids[0]].choices.join('\u0001') : null
-    return first !== null && ids.every(function (id) { var q = B.q[id]; return !!q && q.ordered === true && q.choices.join('\u0001') === first })
+    return first !== null && first.replace(/\u0001/g, '') !== '' && ids.every(function (id) { var q = B.q[id]; return !!q && q.ordered === true && q.choices.join('\u0001') === first })
   }
 
   // ---------- what the student has done so far ----------
@@ -118,8 +118,8 @@
   var DIFF = { standard: { 1: 1, 2: 1.3, 3: 1 }, easier: { 1: 2, 2: 1.2, 3: 0.35 }, harder: { 1: 0.35, 2: 1.2, 3: 2 } }
 
   function makeCtx(state, config, r) {
-    var avoid = {}
-    ;(config.avoid || []).forEach(function (id) { avoid[id] = 1 })
+    var avoid = {} // id -> position in config.avoid, from 1 (a larger number was drawn more recently)
+    ;(config.avoid || []).forEach(function (id, i) { avoid[id] = i + 1 })
     return { state: state, r: r, used: {}, usedGen: {}, diff: DIFF[config.difficulty] || DIFF.standard, genShare: config.genShare === undefined ? 0.18 : config.genShare, blocks: [], count: 0, n: config.nMcq, perTopic: {}, seq: state.seq || 1,
       units: config.units || null, quota: null, style: config.style || 'mixed', classFirst: !!config.classFirst, avoid: avoid, noShared: false }
   }
@@ -156,7 +156,8 @@
     else pool = pool.filter(function (q) { return !q.set || (!(ctx.noShared && sharedList(q.set)) && setFits(ctx, q.set)) })
     var gl = gens(topic).filter(function (d) { return !opts.conv || d.conv })
     var freshGen = gl.filter(function (d) { return !ctx.usedGen[d.id] })
-    // held: not answered yet, but drawn for the paper just before this one (config.avoid); they come after the other new questions
+    // held: not answered yet, but drawn for the paper just before this one (config.avoid); they come after the other new questions.
+    // An answered question in config.avoid stays in its tier and is passed over while the tier has another (see below).
     var tiers = [[], [], []], held = []
     pool.forEach(function (q) { var tr = tier(ctx, q); if (!tr && ctx.avoid[q.id]) held.push(q); else tiers[tr].push(q) })
     var useGen = false
@@ -168,15 +169,18 @@
     }
     if (useGen) { var d = (freshGen.length ? freshGen : gl)[Math.floor(r() * (freshGen.length ? freshGen.length : gl.length))]; return { items: [genItem(ctx, d)] } }
     if (opts.onlyGen) return null
-    var order = [tiers[0], held, tiers[1], tiers[2]]
+    // Order of preference, as [questions, tier]: new, new but drawn for the paper just before, missed last time, answered right.
+    var order = [[tiers[0], 0], [held, 0], [tiers[1], 1], [tiers[2], 2]]
     for (var k = 0; k < order.length; k++) {
-      if (!order[k].length) continue
-      var list = order[k], t = k < 2 ? 0 : k - 1
+      if (!order[k][0].length) continue
+      var list = order[k][0], t = order[k][1]
+      // seen before: not one drawn for the paper just before (config.avoid) while there is another
+      if (t > 0) { var rest = list.filter(function (x) { return !ctx.avoid[x.id] }); if (rest.length) list = rest }
+      // The class-style MCQ final takes an AP-style question only when no class-style one is as new (config.classFirst).
+      if (ctx.classFirst) { var cls = list.filter(function (x) { return x.style === 'class' }); if (cls.length) list = cls }
       if (t > 0) { // seen before: prefer the ones seen longest ago
         list = list.slice().sort(function (a, b) { return (ctx.state.seen[a.id].last || 0) - (ctx.state.seen[b.id].last || 0) }).slice(0, Math.max(t === 1 ? 1 : 2, Math.ceil(list.length / 2)))
       }
-      // The class-style MCQ final takes an AP-style question only when no class-style one is as new (config.classFirst).
-      if (ctx.classFirst) { var cls = list.filter(function (x) { return x.style === 'class' }); if (cls.length) list = cls }
       // A class-style test strongly prefers the questions written in the teacher's format.
       var q = weighted(list, function (x) { return (ctx.diff[x.difficulty] || 1) * (ctx.style === 'class' ? (x.style === 'class' ? 6 : 1) : 1) }, r)
       if (q.set) return { set: q.set, items: B.setQs[q.set].filter(function (id) { return !ctx.used[id] }).map(function (id) { return bankItem(ctx, B.q[id]) }) }
@@ -275,22 +279,26 @@
   }
   /** The shared-answer-list sets of a paper (see sharedList): up to config.sharedSets, at most one per unit and only where the
       unit's number leaves room for the set and one more question. Sets not answered yet come first, then sets drawn for the paper
-      just before (config.avoid), then the ones answered longest ago; among equals, the unit with the most questions.
+      just before (config.avoid), then the ones answered longest ago; among equals, the set answered the fewest times (answers
+      are dated by the day, so papers taken on one day tie), then the unit with the most questions.
       Returns { unit: block }. */
   function planShared(ctx, config) {
     var out = {}, left = config.sharedSets || 0, mix = config.unitMix
     if (!(left > 0)) return out
     function unit(s) { return B.q[B.setQs[s][0]].unit }
+    // 0: not answered and not drawn before; below 1: drawn for a paper just before but not answered (the one drawn longest ago
+    // first); from 2: answered, by the day; from 1e6: answered and drawn for a paper just before.
     function age(s) {
-      var a = 0
-      B.setQs[s].forEach(function (id) { var e = ctx.state.seen[id]; a = Math.max(a, e && e.n ? 2 + (e.last || 0) : ctx.avoid[id] ? 1 : 0) })
+      var a = 0, cap = (config.avoid || []).length + 1
+      B.setQs[s].forEach(function (id) { var e = ctx.state.seen[id], av = ctx.avoid[id] || 0; a = Math.max(a, e && e.n ? (av ? 1e6 + av : 2 + (e.last || 0)) : av / cap) })
       return a
     }
+    function times(s) { var n = 0; B.setQs[s].forEach(function (id) { var e = ctx.state.seen[id]; n += (e && e.n) || 0 }); return n }
     var cand = Object.keys(B.setQs).filter(function (s) {
       var qs = B.setQs[s].map(function (id) { return B.q[id] })
       return sharedList(s) && mix[qs[0].unit] > qs.length && qs.every(function (q) { return q.unit === qs[0].unit && (ctx.style !== 'ap' || q.style !== 'class') })
     })
-    shuffle(cand, ctx.r).sort(function (a, b) { return age(a) - age(b) || mix[unit(b)] - mix[unit(a)] }).forEach(function (s) {
+    shuffle(cand, ctx.r).sort(function (a, b) { return age(a) - age(b) || times(a) - times(b) || mix[unit(b)] - mix[unit(a)] }).forEach(function (s) {
       if (left > 0 && !out[unit(s)]) { out[unit(s)] = { set: s, keep: true, items: B.setQs[s].map(function (id) { return bankItem(ctx, B.q[id]) }) }; left-- }
     })
     return out
@@ -441,6 +449,8 @@
     if ((config.kind === 'classmcq' || config.unitMix) && !config.ids) config = mixConfig(config)
     var r = rng(seed === undefined ? Date.now() : seed), ctx = makeCtx(state, config, r), quota
     config = Object.assign({ units: [1, 2, 3, 4, 5, 6], difficulty: 'standard', order: 'mixed', mode: 'exam', timed: true, long: 0, short: 0 }, config)
+    // The AP-format finals leave out the teacher's shared-answer-list sets, a form the AP exam does not use.
+    if (config.kind === 'full' || config.kind === 'half') ctx.noShared = true
     if (config.ids) { // retry: these exact questions, with choices re-shuffled (a question from a set keeps its stimulus)
       config.ids.forEach(function (id) {
         var q = B.q[id]
