@@ -154,7 +154,7 @@
     s.items.forEach(function (it, i) { if (!res.per[i].ok) missedIds.push(it.id) })
     var coachBox = h('div', { hidden: true, style: { 'margin-top': '14px' } })
     page.appendChild(h('div', { class: 'row', style: { 'margin-top': '18px' } },
-      missedIds.length ? UI.btn('Retry the ' + missedIds.length + ' I missed', { kind: 'primary', icon: 'refresh', onclick: function () { App.start({ kind: 'retry', title: 'Retry: ' + s.title, ids: missedIds.slice(0, 40), mode: 'study', timed: false }) } }) : null,
+      missedIds.length ? UI.btn(missedIds.length > 40 ? 'Retry 40 of the ' + missedIds.length + ' I missed' : 'Retry the ' + missedIds.length + ' I missed', { kind: 'primary', icon: 'refresh', onclick: function () { App.start({ kind: 'retry', title: 'Retry: ' + s.title, ids: missedIds.slice(0, 40), mode: 'study', timed: false }) } }) : null,
       s.config && !s.config.ids ? UI.btn('New version of this test', { icon: 'play', title: 'Same settings, different questions', onclick: function () { App.start(App.freshConfig(s.config, s)) } }) : null,
       UI.btn('Copy summary', { icon: 'copy', title: 'Copy a text summary of these results', onclick: function () { copy(summaryText(s, res, an)) } }),
       UI.btn('Study plan from Claude', { icon: 'spark', cls: 'ai-only', onclick: function (ev) { App.AI.coach(coachPrompt(s, res, an), coachBox, ev.currentTarget) } })))

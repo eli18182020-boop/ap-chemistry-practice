@@ -362,7 +362,7 @@
     var page = h('div', { class: 'page page-narrow fade-in' }, h('div', { class: 'sheet' },
       h('p', { class: 'eyebrow', text: MODE_LABEL[s.mode] + (s.timed ? ' · timed' : ' · untimed') }), h1,
       h('ul', { class: 'intro-list' },
-        s.items.length ? row('list', s.items.length + ' multiple-choice questions' + (s.timed ? ' in ' + UI.fmtMins(s.minutes.mcq) + ', the pace of the real exam (90 seconds each).' : ', untimed.')) : null,
+        s.items.length ? row('list', s.items.length + ' multiple-choice questions' + (s.timed ? ' in ' + UI.fmtMins(s.minutes.mcq) + (s.kind === 'classmcq' ? ' (90 seconds each).' : ', the pace of the real exam (90 seconds each).') : ', untimed.')) : null,
         s.frqs.length ? row('edit', s.frqs.length + ' free-response question' + (s.frqs.length === 1 ? '' : 's') + ' (' + [nL ? nL + ' long' : '', nS ? nS + ' short' : ''].filter(Boolean).join(', ') + '), about ' + UI.fmtMins(s.minutes.frq) + (frqOnly && s.timed ? ' on the clock' : '') + '. You score them afterwards against the scoring guideline, the way AP readers do.') : null,
         frqOnly && s.kind === 'classfrq' ? row('list', 'The units are mixed, as in your teacher\'s review packet. Show all your work: write each calculation as a chain of conversion factors with units, and give reasons in a sentence or two.') : null,
         s.kind === 'classmcq' ? row('list', 'The units are mixed, as in your teacher\'s review packet, and Unit 6 has the most questions.' + (sharedIn ? ' Where questions share one list of choices, a choice can be the answer to more than one of them, or to none.' : '')) : null,
@@ -471,7 +471,13 @@
       else if (k === 'ArrowRight') go(1)
       else if (k === 'ArrowLeft') go(-1)
       else if (k === 'f' || k === 'F') flag()
-      else if (k === 'Enter' && study && tag !== 'BUTTON' && tag !== 'A' && tag !== 'SUMMARY') { if (s.checked[s.pos]) go(1); else check() }
+      else if (k === 'Enter' && study) {
+        // On a link or a button Enter does what that control does, except on the choice that is already picked: a letter key
+        // leaves the focus there, and "A–D choose, Enter check" must still check the answer.
+        var onPicked = tag === 'BUTTON' && t.classList.contains('choice') && t.getAttribute('aria-pressed') === 'true'
+        if ((tag === 'BUTTON' && !onPicked) || tag === 'A' || tag === 'SUMMARY') return
+        if (s.checked[s.pos]) go(1); else check()
+      }
       else return
       ev.preventDefault()
     }
