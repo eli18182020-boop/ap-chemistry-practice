@@ -1624,4 +1624,7 @@
     App.on('recall', paintNavSoon)
   }
   if (g.document && g.document.addEventListener) g.document.addEventListener('visibilitychange', function () { if (!g.document.hidden && R.loaded) paintNavSoon() }) // a new day may have started
+  // A page left open overnight may never be hidden (a desk computer, a tablet on its stand): the next page opened recounts too, so the
+  // header never says nothing is due while the dashboard lists reviews.
+  if (g.addEventListener) g.addEventListener('hashchange', function () { if (R.loaded) paintNavSoon() })
 })(typeof window !== 'undefined' ? window : globalThis)
