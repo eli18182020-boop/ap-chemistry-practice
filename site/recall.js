@@ -17,6 +17,16 @@
                                alternating with bank questions (not part of a shared stimulus, least recently answered first)
    Ids in the saved state that no longer match an item are kept as they are and ignored.
 
+   What is read when. Counting (the header's due badge, the home card, summary, topicInfo, unitInfo, the dashboard) needs only the
+   saved documents and the review index data/recall.json (tens of KB): tools/build.mjs writes into it every topic's item ids and kinds
+   in introduction order ("items", made with indexTopic below, the code that derives the items here), so due counts, totals and the new
+   items still available are exact without the lessons. A unit's files (data/lessons-u<unit>.json, through App.lessonUnit, the
+   lesson-file cache every tab shares, and data/recall-u<unit>.json) are read only to show its items: a session (the units of the items
+   in it), a topic page or a recap (that topic's unit; a recap reads only the lessons), adding a topic, or the text of a tricky item.
+   When the index cannot account for the saved schedule (staleUnits: a topic it does not list, or a saved item it does not know that
+   was answered since it was built) or there is none (an older build), those units' files are read as before and their counts come
+   from the real items. Nothing saved is ever changed by this.
+
    How items are scheduled (all of it in the DOM-free App.Recall.core, tested by tests/recall.test.mjs):
    - Grades: 1 Again, 2 Hard, 3 Good, 4 Easy. Days start at 4:00 local time (a review at 1 am counts for the day before).
      Due dates are whole days.
@@ -180,6 +190,30 @@
     if (hasQuestion) items.push(mk('Q:' + topic, 'Q', topic, 'question', null))
     items.forEach(function (it, i) { it.n = i })
     return items.sort(function (a, b) { return a.pri - b.pri || a.n - b.n })
+  }
+
+  // ---------- the item index (data/recall.json "items", written by tools/build.mjs with this same code) ----------
+  var LESSON_KINDS = { summary: 1, eq: 1, setup: 1, term: 1, example: 1, mistake: 1, check: 1 }
+  /** A topic's items in the index's compact form, in introduction order, without the practice question: "summary", "eq:<hash>", …
+      for lesson items (the id is L:<topic>:<that>), "<card type>:<card id>" for recall cards (the id is R:<card id>). Lesson kinds
+      and card types never share a name, so the kind tells the source. */
+  function indexTopic(topic, lesson, cards) {
+    var pre = 'L:' + topic + ':'
+    return deriveTopic(topic, lesson, cards, false).map(function (it) { return it.src === 'R' ? it.kind + ':' + it.id.slice(2) : it.id.slice(pre.length) })
+  }
+  /** A topic's items from its index entry: the ids, kinds and order deriveTopic gives, without their content (stub: true; the unit's
+      files are read before an item is shown). Entries of a kind this version does not know are skipped. */
+  function itemsFromIndex(topic, list, hasQuestion) {
+    var items = []
+    arr(list).forEach(function (e) {
+      if (typeof e !== 'string' || !e) return
+      var k = e.indexOf(':'), kind = k < 0 ? e : e.slice(0, k)
+      if (CARD_TYPES[kind]) { if (k > 0 && e.length > k + 1) items.push(mk('R:' + e.slice(k + 1), 'R', topic, kind, null, { stub: true })) }
+      else if (LESSON_KINDS[kind]) items.push(mk('L:' + topic + ':' + e, 'L', topic, kind, null, { stub: true }))
+    })
+    if (hasQuestion) items.push(mk('Q:' + topic, 'Q', topic, 'question', null))
+    items.forEach(function (it, i) { it.n = i })
+    return items
   }
 
   // ---------- item states ----------
@@ -446,7 +480,7 @@
 
   var core = { DAY_START: DAY_START, DEFAULTS: DEFAULTS, EXAMS: EXAMS, KIND: KIND, PRI: PRI, TRICKY: TRICKY, USED_CAP: USED_CAP,
     keyHash: keyHash, hash: fnv, dayOf: dayOf, dayStart: dayStart, dayFromISO: dayFromISO, isoOfDay: isoOfDay, unitOfTopic: unitOfTopic, unitOfId: unitOfId,
-    deriveLesson: deriveLesson, deriveCards: deriveCards, deriveTopic: deriveTopic, normState: normState, spread: spread, examList: examList, examCap: examCap,
+    deriveLesson: deriveLesson, deriveCards: deriveCards, deriveTopic: deriveTopic, indexTopic: indexTopic, itemsFromIndex: itemsFromIndex, normState: normState, spread: spread, examList: examList, examCap: examCap,
     schedule: schedule, preview: preview, fmtIvl: fmtIvl, retention: retention, strength: strength, strengthLabel: strengthLabel, isTricky: isTricky,
     suggestGrade: suggestGrade, autoGrade: autoGrade, dueItems: dueItems, interleave: interleave, pickNew: pickNew, buildSession: buildSession, againGap: againGap,
     estimateMinutes: estimateMinutes, pickQuestion: pickQuestion, noteUsed: noteUsed, streak: streak, lastDays: lastDays, forecast: forecast, trimLog: trimLog,
@@ -457,8 +491,9 @@
   // runtime: loading, saving, items of the added topics (no DOM)
   // =====================================================================================================================
   var MAIN = 'recall', UNITS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  function emptyData() { return { lidx: null, lidxP: null, ridx: null, ridxP: null, lessons: {}, cards: {}, lessP: {}, cardP: {}, lfail: {}, cfail: {} } }
   var R = { main: null, states: {}, home: {}, loaded: false, failed: false /* or 'newer' */, loadP: null,
-    data: { lidx: null, lidxP: null, ridx: null, ridxP: null, lessons: {}, cards: {}, unitP: {} }, items: {}, session: null }
+    data: emptyData(), items: {}, known: null, session: null }
   var clock = function () { return Date.now() }
   function now() { return clock() }
   function today() { return dayOf(now()) }
@@ -499,40 +534,105 @@
     }, function () { R.loadP = null; R.failed = true; return false })
     return R.loadP
   }
-  /** The lesson index and the recall-card index (each read once; a failed read counts as empty and is tried again next time). */
+  /** The review index data/recall.json (recall cards per topic and, from tools/build.mjs, the topics that have a lesson and every
+      topic's item ids: "items", see itemsFromIndex) and, only when it does not list the lessons (an older build, or it could not be
+      read), the lesson index data/lessons.json. Each is read once; a failed read counts as empty and is tried again next time. */
   function loadIndexes() {
     var D = R.data
-    if (!D.lidx && !D.lidxP) D.lidxP = getJson('lessons').then(function (d) { D.lidx = d && Array.isArray(d.lessons) ? d : { lessons: [] }; D.lidxP = null }, function () { D.lidxP = null })
-    if (!D.ridx && !D.ridxP) D.ridxP = getJson('recall').then(function (d) { D.ridx = isObj(d) ? d : { units: [], topics: {} }; D.ridxP = null }, function () { D.ridxP = null })
-    return Promise.all([D.lidxP, D.ridxP])
+    if (!D.ridx && !D.ridxP) D.ridxP = getJson('recall').then(function (d) { D.ridx = isObj(d) ? d : { units: [], topics: {} }; D.ridxP = null; R.items = {}; R.known = null }, function () { D.ridxP = null })
+    return Promise.resolve(D.ridxP).then(function () {
+      if (D.ridx && Array.isArray(D.ridx.lessons)) return null
+      if (!D.lidx && !D.lidxP) D.lidxP = getJson('lessons').then(function (d) { D.lidx = d && Array.isArray(d.lessons) ? d : { lessons: [] }; D.lidxP = null }, function () { D.lidxP = null })
+      return D.lidxP
+    })
   }
-  function lessonUnits() { var o = {}; arr(R.data.lidx && R.data.lidx.lessons).forEach(function (l) { if (isObj(l)) o[+l.unit || unitOfTopic(l.topic)] = 1 }); return o }
-  function hasLessonIndexed(t) { return arr(R.data.lidx && R.data.lidx.lessons).some(function (l) { return isObj(l) && l.topic === t }) }
+  /** The build's item index ({ topic: [compact items] }), or null (an older build, or data/recall.json not read). */
+  function itemIndex() { var ri = R.data.ridx; return ri && isObj(ri.items) ? ri.items : null }
+  function lessonUnits() {
+    var o = {}, ri = R.data.ridx
+    if (ri && Array.isArray(ri.lessons)) ri.lessons.forEach(function (t) { if (unitOfTopic(t)) o[unitOfTopic(t)] = 1 })
+    else arr(R.data.lidx && R.data.lidx.lessons).forEach(function (l) { if (isObj(l)) o[+l.unit || unitOfTopic(l.topic)] = 1 })
+    return o
+  }
+  function hasLessonIndexed(t) { var ri = R.data.ridx; return ri && Array.isArray(ri.lessons) ? ri.lessons.indexOf(t) >= 0 : arr(R.data.lidx && R.data.lidx.lessons).some(function (l) { return isObj(l) && l.topic === t }) }
+  /** True when the topic has a lesson (loaded, or listed by an index). */
+  function hasLesson(t) { return !!lessonOf(t) || hasLessonIndexed(t) }
   function cardUnits() { var o = {}, ri = R.data.ridx; arr(ri && ri.units).forEach(function (u) { o[+(isObj(u) ? u.unit : u)] = 1 }); if (ri && isObj(ri.topics)) Object.keys(ri.topics).forEach(function (t) { if (ri.topics[t] > 0) o[unitOfTopic(t)] = 1 }); return o }
-  /** Loads one unit's lessons and recall cards (once; a unit without files has none). */
-  function loadUnitData(u) {
+  /** A unit's full lesson file through the app's shared cache (App.lessonUnit, read once per page load for every tab), else directly. */
+  function lessonFile(u) { return typeof App.lessonUnit === 'function' ? App.lessonUnit(u) : getJson('lessons-u' + u) }
+  function dropItems(u) { Object.keys(R.items).forEach(function (t) { if (unitOfTopic(t) === u) delete R.items[t] }) }
+  /** Loads one unit's full lessons (once; a unit without lessons has none; a failed read is tried again next time). */
+  function loadLessons(u) {
     var D = R.data
-    if (D.lessons[u] && D.cards[u]) return Promise.resolve()
-    if (D.unitP[u]) return D.unitP[u]
-    D.unitP[u] = loadIndexes().then(function () {
-      var lu = lessonUnits(), cu = cardUnits()
-      return Promise.all([
-        D.lessons[u] ? null : lu[u] ? getJson('lessons-u' + u).then(function (list) { var m = {}; arr(list).forEach(function (l) { if (isObj(l) && l.topic) m[l.topic] = l }); D.lessons[u] = m }, function () { /* tried again next time */ }) : (D.lessons[u] = {}),
-        D.cards[u] ? null : cu[u] ? getJson('recall-u' + u).then(function (f) { D.cards[u] = Array.isArray(f) ? f : arr(f && f.cards) }, function () { /* tried again next time */ }) : (D.cards[u] = [])
-      ])
-    }).then(function () { delete D.unitP[u]; Object.keys(R.items).forEach(function (t) { if (unitOfTopic(t) === u) delete R.items[t] }) })
-    return D.unitP[u]
+    if (D.lessons[u]) return Promise.resolve()
+    if (D.lessP[u]) return D.lessP[u]
+    D.lessP[u] = loadIndexes().then(function () {
+      // neither index could be read just now: whether the unit has lessons is unknown, so this counts as a failed read (tried again)
+      if (!(D.ridx && Array.isArray(D.ridx.lessons)) && !D.lidx) { D.lfail[u] = 1; return null }
+      if (!lessonUnits()[u]) { D.lessons[u] = {}; return null }
+      return lessonFile(u).then(function (list) { var m = {}; arr(list).forEach(function (l) { if (isObj(l) && l.topic) m[l.topic] = l }); D.lessons[u] = m; delete D.lfail[u] }, function () { D.lfail[u] = 1 })
+    }).then(function () { delete D.lessP[u]; dropItems(u) })
+    return D.lessP[u]
   }
+  /** Loads one unit's recall cards (once; a unit without cards has none; a failed read is tried again next time). */
+  function loadCards(u) {
+    var D = R.data
+    if (D.cards[u]) return Promise.resolve()
+    if (D.cardP[u]) return D.cardP[u]
+    D.cardP[u] = loadIndexes().then(function () {
+      // data/recall.json could not be read just now: whether the unit has cards is unknown, so this counts as a failed read (tried again)
+      if (!D.ridx) { D.cfail[u] = 1; return null }
+      if (!cardUnits()[u]) { D.cards[u] = []; return null }
+      return getJson('recall-u' + u).then(function (f) { D.cards[u] = Array.isArray(f) ? f : arr(f && f.cards); delete D.cfail[u] }, function () { D.cfail[u] = 1 })
+    }).then(function () { delete D.cardP[u]; dropItems(u) })
+    return D.cardP[u]
+  }
+  /** Loads one unit's lessons and recall cards: needed to show its items (a session, a topic page), not to count them. */
+  function loadUnitData(u) { return Promise.all([loadLessons(u), loadCards(u)]).then(function () {}) }
+  function unitFull(u) { return !!(R.data.lessons[u] && R.data.cards[u]) }
+  /** The last read of one of the unit's files failed: its items come from what is loaded, as before the item index. */
+  function unitFailed(u) { return !!(R.data.lfail[u] || R.data.cfail[u]) }
   function addedTopics() { return R.main ? Object.keys(R.main.topics).sort(function (a, b) { return R.main.topics[a].at - R.main.topics[b].at || cmpTopic(a, b) }) : [] }
   function cmpTopic(a, b) { var x = a.split('.'), y = b.split('.'); return (+x[0] - +y[0]) || (+x[1] - +y[1]) }
   function activeTopics() { return addedTopics().filter(function (t) { return !R.main.topics[t].p }) }
-  /** Everything the review needs: the documents, then the data of every unit with an added topic. Never rejects. */
+  /** Every item id the index knows (once per index). */
+  function knownIds() {
+    var xi = itemIndex()
+    if (R.known && R.known.src === xi) return R.known.ids
+    var ids = {}
+    Object.keys(xi).forEach(function (t) { itemsFromIndex(t, xi[t], false).forEach(function (it) { ids[it.id] = 1 }) })
+    R.known = { src: xi, ids: ids }
+    return ids
+  }
+  /** The units whose counts the item index cannot be trusted for, so their files are read (null without an index): a unit with an
+      added topic the index does not list, or with a saved item the index does not know that was answered on or after the day the
+      index was built (then the index is older than the lesson that item came from). A saved item answered before that day that
+      matches nothing is one a lesson edit retired: kept as it is and ignored, as always. Nothing saved is ever changed here. */
+  function staleUnits() {
+    var xi = itemIndex()
+    if (!xi) return null
+    var out = {}, added = {}, known = knownIds(), built = int(R.data.ridx.day, 0)
+    addedTopics().forEach(function (t) { var u = unitOfTopic(t); added[u] = 1; if (!Array.isArray(xi[t])) out[u] = 1 })
+    Object.keys(R.states).forEach(function (id) {
+      if (known[id] || id.indexOf('Q:') === 0) return
+      var u = R.home[id] || unitOfId(id)
+      if (added[u] && !out[u] && R.states[id][LAST] >= built) out[u] = 1
+    })
+    return Object.keys(out).map(Number).filter(function (u) { return !unitFull(u) })
+  }
+  /** Everything the counts need: the documents and the review index; a unit's files only when the index cannot account for it
+      (staleUnits), or for every unit with an added topic when there is no index (an older build). A unit with an added topic whose
+      last read failed is read again (its items come from what is loaded until then), as before the index. Never rejects. */
   function ready() {
     return loadDocs().then(function (ok) {
       if (!ok) return { ok: false }
-      var units = {}
-      addedTopics().forEach(function (t) { units[unitOfTopic(t)] = 1 })
-      return loadIndexes().then(function () { return Promise.all(Object.keys(units).map(function (u) { return loadUnitData(+u) })) }).then(function () { return { ok: true } })
+      return loadIndexes().then(function () {
+        var units = staleUnits(), o = {}
+        addedTopics().forEach(function (t) { o[unitOfTopic(t)] = 1 })
+        if (!units) units = Object.keys(o).map(Number)
+        else Object.keys(o).forEach(function (u) { if (unitFailed(+u) && units.indexOf(+u) < 0) units.push(+u) })
+        return Promise.all(units.map(loadUnitData))
+      }).then(function () { return { ok: true } })
     }).catch(function (e) { if (g.console) console.error(e); return { ok: false } })
   }
   /** The generators and bank questions a topic can draw its practice question from. */
@@ -543,12 +643,15 @@
     return { gens: gens, bank: bank }
   }
   function hasQuestion(t) { var p = questionPool(t); return p.gens.length > 0 || (R.main && R.main.settings.bankQs && p.bank.length > 0) }
-  /** The review items of a topic (from what is loaded; cached until the data or the bank-question setting changes). */
+  /** The review items of a topic, cached until the data or the bank-question setting changes: derived from the unit's files once
+      both are loaded, else from the item index (the same ids, kinds and order, without content: enough to count and schedule), else
+      from whatever is loaded (no index, or a read of the unit's files failed). */
   function itemsOf(t) {
     var key = R.main && R.main.settings.bankQs ? 1 : 0, c = R.items[t]
     if (c && c.key === key) return c.items
-    var u = unitOfTopic(t), lesson = R.data.lessons[u] ? R.data.lessons[u][t] : null, cards = arr(R.data.cards[u])
-    var items = deriveTopic(t, lesson, cards, hasQuestion(t))
+    var u = unitOfTopic(t), xi = itemIndex(), items
+    if (!unitFull(u) && !unitFailed(u) && xi && Array.isArray(xi[t])) items = itemsFromIndex(t, xi[t], hasQuestion(t))
+    else items = deriveTopic(t, R.data.lessons[u] ? R.data.lessons[u][t] : null, arr(R.data.cards[u]), hasQuestion(t))
     R.items[t] = { key: key, items: items }
     return items
   }
@@ -722,12 +825,41 @@
     R.session = { key: scopeKey(sc), scope: sc, items: list.map(function (it) { return it.id }), pos: 0, seen: {}, first: {}, reviewed: prev && sc.early ? prev.reviewed.slice() : [], cur: null, again: 0, started: now(), day: today() }
     return R.session
   }
+  /** The units holding items of the list that are still index entries without their content (and whose files have not failed). */
+  function stubUnits(ids) {
+    var o = {}
+    arr(ids).forEach(function (id) { var it = itemById(id); if (it && it.stub && !unitFailed(it.unit)) o[it.unit] = 1 })
+    return Object.keys(o).map(Number)
+  }
+  function sessionReady(s) { return !stubUnits(s.items.slice(s.pos)).length }
+  function canResume(s, sc) { return !!s && s.key === scopeKey(sc) && s.day === today() && s.pos < s.items.length }
+  /** The session for a scope with the content of every item it holds. A new one is built from the counts (the item index), the files
+      of the units its items come from are read, and it is built again from the real items, until no item lacks its content (at most
+      nine rounds: each reads another unit). resume: keep the session in progress for this scope today. Only those units are read. */
+  function prepareSession(sc, prev, resume) {
+    var first = sc.topic ? [unitOfTopic(sc.topic)] : sc.unit ? [sc.unit] : []
+    return Promise.all(first.map(loadUnitData)).then(function () {
+      var keep = resume && canResume(R.session, sc), s = keep ? R.session : null
+      function round(n) {
+        if (!keep) s = newSession(sc, prev)
+        var need = stubUnits(s.items.slice(s.pos))
+        if (!need.length || n > 9) return s
+        return Promise.all(need.map(loadUnitData)).then(function () { return round(n + 1) })
+      }
+      return round(0)
+    })
+  }
 
   var api = App.Recall = {
     core: core,
     ready: ready, summary: summary, topicInfo: topicInfo, unitInfo: unitInfo, noteAnswer: noteAnswer,
     addTopic: addTopic, removeTopic: removeTopic, pauseTopic: pauseTopic, autoAdd: autoAdd, finishedTopics: finishedTopics,
+    /** The items of a topic ([] until loaded). Until the topic's unit files are read (loadTopic) they come from the item index:
+        ids, kinds and order only (stub: true), enough for every count. */
     itemsOf: function (t) { return R.loaded ? itemsOf(t) : [] }, loadTopic: function (t) { return ready().then(function () { return loadUnitData(unitOfTopic(t)) }) },
+    /** Starts or resumes the session for a scope { topic?, unit?, early? } with the content of every item it holds (reads only the
+        unit files of those items). Resolves the session. */
+    prepareSession: function (sc) { return ready().then(function () { return prepareSession(sc || {}, null, true) }) },
     settings: function () { return R.main ? R.main.settings : normSettings(null) }, setSetting: setSetting, resetAll: resetAll, clearAll: clearAll,
     /** Reads the review documents (not the lesson data). Resolves true when they are loaded. */
     load: loadDocs,
@@ -740,7 +872,7 @@
     learnedSource: null,
     /** For tests: replace the clock (a function returning ms) and drop everything loaded. */
     _setClock: function (fn) { clock = fn || function () { return Date.now() } },
-    _reset: function () { R.main = null; R.states = {}; R.home = {}; R.loaded = false; R.failed = false; R.loadP = null; R.items = {}; R.session = null; R.data = { lidx: null, lidxP: null, ridx: null, ridxP: null, lessons: {}, cards: {}, unitP: {} } },
+    _reset: function () { R.main = null; R.states = {}; R.home = {}; R.loaded = false; R.failed = false; R.loadP = null; R.items = {}; R.known = null; R.session = null; R.data = emptyData() },
     _state: function () { return R },
     _grade: function (id, gr, first) { var it = itemById(id); return it ? grade(it, gr, first !== false) : null },
     _newSession: function (sc, prev) { return newSession(sc || {}, prev) }
@@ -926,11 +1058,22 @@
     var tricky = []
     activeTopics().forEach(function (t) { itemsOf(t).forEach(function (it) { if (isTricky(R.states[it.id])) tricky.push(it) }) })
     if (tricky.length) {
+      // an item counted from the index has no text yet: its unit's files are read (only for these few items) and the text filled in
+      var later = []
       body.appendChild(h('section', { class: 'section rv-sec', 'aria-labelledby': 'rv-tricky-h' }, h('div', { class: 'section-head' }, h('h2', { id: 'rv-tricky-h', text: 'Tricky items' }), h('p', { text: 'Forgotten ' + TRICKY + ' or more times. Rereading that part of the lesson usually fixes them for good.' })),
         h('ul', { class: 'rv-list card' }, tricky.slice(0, 20).map(function (it) {
-          return h('li', null, h('span', { class: 'rv-tricky-text' }, h('span', { class: 'chip', text: it.topic + ' · ' + KIND[it.kind] }), ' ', h('span', { text: shortText(it) })),
-            h('span', { class: 'rv-acts' }, lessonOf(it.topic) ? link('#learn-' + it.topic, 'Reread the lesson', 'btn btn-sm', 'book', tName(it.topic)) : null, link('#recap-' + it.topic, 'Recap', 'btn btn-sm', null, tName(it.topic))))
+          var txt = h('span', { text: it.stub && !shortText(it) ? '…' : shortText(it) })
+          if (it.stub && !shortText(it)) later.push({ id: it.id, unit: it.unit, el: txt }) // (the big picture and the practice question need no file)
+          return h('li', null, h('span', { class: 'rv-tricky-text' }, h('span', { class: 'chip', text: it.topic + ' · ' + KIND[it.kind] }), ' ', txt),
+            h('span', { class: 'rv-acts' }, hasLesson(it.topic) ? link('#learn-' + it.topic, 'Reread the lesson', 'btn btn-sm', 'book', tName(it.topic)) : null, link('#recap-' + it.topic, 'Recap', 'btn btn-sm', null, tName(it.topic))))
         }))))
+      if (later.length) {
+        var lu = {}
+        later.forEach(function (x) { lu[x.unit] = 1 })
+        Promise.all(Object.keys(lu).map(function (u) { return loadUnitData(+u) })).then(function () {
+          later.forEach(function (x) { var it = itemById(x.id); if (x.el.isConnected) x.el.textContent = it && !it.stub ? shortText(it) : '' })
+        })
+      }
     }
 
     // memory by unit
@@ -1164,8 +1307,8 @@
     focus(H.h1)
     var seq = ++drawSeq
     body.appendChild(loadingBox('Loading the recap…'))
-    // the recap needs only the lesson data, not the saved review progress
-    loadIndexes().then(function () { return loadUnitData(tp.unit) }).then(function () { return loadDocs() }).then(function () {
+    // the recap needs only the unit's lessons (not its recall cards), and not the saved review progress
+    loadIndexes().then(function () { return loadLessons(tp.unit) }).then(function () { return loadDocs() }).then(function () {
       if (seq !== drawSeq || !page.isConnected) return
       UI.clear(body)
       body.appendChild(recapLinks(t))
@@ -1195,11 +1338,10 @@
     document.addEventListener('keydown', onKey)
     setCleanup(function () { document.removeEventListener('keydown', onKey) })
     after(el, page, body, function () {
-      var units = sc.topic ? [unitOfTopic(sc.topic)] : []
-      Promise.all(units.map(loadUnitData)).then(function () {
+      // only the unit files of the items in this session are read (prepareSession)
+      body.appendChild(loadingBox())
+      prepareSession(sc, null, true).then(function () {
         if (!page.isConnected) return
-        var s = R.session
-        if (!s || s.key !== scopeKey(sc) || s.day !== today() || s.pos >= s.items.length) s = newSession(sc)
         drawStep(ctl, true)
       })
     })
@@ -1215,6 +1357,11 @@
     if (!s.items.length) return drawEmpty(ctl)
     if (s.pos >= s.items.length) return drawEnd(ctl)
     var it = sessionItem(s.items[s.pos])
+    if (it.stub && !unitFailed(it.unit)) { // its unit's files are not read yet: read them, then draw (an item that has gone is skipped)
+      body.appendChild(loadingBox())
+      loadUnitData(it.unit).then(function () { if (ctl.page.isConnected && R.session === s) drawStep(ctl, first) })
+      return
+    }
     if (!s.cur || s.cur.id !== it.id || s.cur.pos !== s.pos) s.cur = { id: it.id, pos: s.pos, step: 0, ticks: {}, pick: null, chk: null, guessed: false, why: false }
     drawItem(ctl, it, first)
   }
@@ -1246,7 +1393,7 @@
         h('div', null, h('dt', { text: 'Streak' }), h('dd', { class: 'num', text: plural(sm.streak, 'day') }))),
       h('p', { text: next }),
       h('div', { class: 'rv-acts' },
-        more ? UI.btn('Keep going', { kind: 'primary', icon: 'play', onclick: function () { newSession(sc, s); drawStep(ctl, true) } }) : null,
+        more ? UI.btn('Keep going', { kind: 'primary', icon: 'play', onclick: function () { keepGoing(ctl, sc, s) } }) : null,
         !more && elsewhere > 0 ? link('#review-go', 'Start the daily review', 'btn btn-primary', 'play') : null,
         link('#review', 'Back to Daily review', more || elsewhere > 0 ? 'btn' : 'btn btn-primary', 'left'),
         sc.topic && !missed.length ? link('#recap-' + sc.topic, 'Recap', 'btn', 'book') : null))
@@ -1254,6 +1401,14 @@
     ctl.body.appendChild(box)
     say(ctl, 'Session done. ' + n + ' reviewed, ' + rem + ' remembered.')
     focus(h1)
+  }
+  /** "Keep going": the next session of the scope, drawn at once when its items are loaded, else after their unit files are read. */
+  function keepGoing(ctl, sc, prev) {
+    var next = newSession(sc, prev)
+    if (sessionReady(next)) return drawStep(ctl, true)
+    UI.clear(ctl.body)
+    ctl.body.appendChild(loadingBox())
+    prepareSession(sc, prev, true).then(function () { if (ctl.page.isConnected) drawStep(ctl, true) })
   }
   function topicsDue(topics) { var d = today(), n = 0; topics.forEach(function (t) { itemsOf(t).forEach(function (it) { var st = R.states[it.id]; if (st && st[DUE] <= d) n++ }) }); return n }
   /** "Worth a second look": the items missed on the first try this session, by topic, with the way back to the recap and the lesson. */
@@ -1264,7 +1419,7 @@
       h('p', { class: 'fine', text: 'You missed these on the first try. They come back soon; a two-minute recap now helps them stick.' }),
       h('ul', { class: 'rv-missed-list' }, order.map(function (t) {
         return h('li', null, h('div', { class: 'rv-missed-head' }, h('b', { text: tName(t) }),
-          h('span', { class: 'rv-acts' }, link('#recap-' + t, 'Recap', 'btn btn-sm', 'book', tName(t)), lessonOf(t) ? link('#learn-' + t, 'Lesson', 'btn btn-sm', null, tName(t)) : null)),
+          h('span', { class: 'rv-acts' }, link('#recap-' + t, 'Recap', 'btn btn-sm', 'book', tName(t)), hasLesson(t) ? link('#learn-' + t, 'Lesson', 'btn btn-sm', null, tName(t)) : null)),
           h('ul', { class: 'rv-missed-items' }, by[t].slice(0, 6).map(function (it) { return h('li', null, h('span', { class: 'chip', text: KIND[it.kind] }), ' ', h('span', { text: shortText(it) })) })))
       })))
   }
@@ -1632,7 +1787,8 @@
   // and topics the course tracker newly counts as learned through track.js: one path each, no listener here.
   if (typeof App.on === 'function') {
     // The header's count: read soon after start (after the question bank and the first page), then kept current.
-    App.on('ready', function () { setTimeout(function () { ready().then(paintNav) }, 1200) })
+    // ready() needs only the saved documents and the small review index (data/recall.json), not the lessons, so it can run early.
+    App.on('ready', function () { setTimeout(function () { ready().then(paintNav) }, 300) })
     App.on('recall', paintNavSoon)
   }
   if (g.document && g.document.addEventListener) g.document.addEventListener('visibilitychange', function () { if (!g.document.hidden && R.loaded) paintNavSoon() }) // a new day may have started

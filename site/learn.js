@@ -11,7 +11,8 @@
    and every setup is hidden until asked for (try it first, then check).
    An id the bank does not have arrives as arg.unknown (the course map opens and says so).
    Data: data/lessons.json (an index: unit overviews and one outline per lesson, written by tools/build.mjs) is read the first time the
-   tab opens; data/lessons-u<unit>.json (the full lessons of one unit) when a lesson of that unit opens. Lessons arrive topic by topic,
+   tab opens; data/lessons-u<unit>.json (the full lessons of one unit) when a lesson of that unit opens, through App.lessonUnit (app.js),
+   the one cache every tab shares, so a unit file is fetched and parsed at most once per page load. Lessons arrive topic by topic,
    so every page copes with a unit that has few or none: such a topic shows "Lesson coming soon" with its review card and practice.
    Progress is its own document, "learn", saved through Store like every other document (the person's database record, else this
    browser): { v: 1, opened: { topicId: ms of the latest visit }, done: { topicId: ms }, last: { topic, at } | null,
@@ -229,6 +230,8 @@
   // ---------- loading ----------
   var cache = { idx: null, idxP: null, units: {}, unitP: {}, prog: null, progP: null }
   function getJson(name) { return fetch('data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.json() }) }
+  /** A unit's full lesson file through the app's shared cache (App.lessonUnit: read once per page load for every tab), else directly. */
+  function lessonFile(unit) { return typeof App.lessonUnit === 'function' ? App.lessonUnit(unit) : getJson('lessons-u' + unit) }
   /** Resolves the lesson index ({ units, lessons }, empty when it cannot be read; a failed read is tried again next time). */
   function loadIndex() {
     if (cache.idx) return Promise.resolve(cache.idx)
@@ -246,7 +249,7 @@
     if (cache.units[unit]) return Promise.resolve(cache.units[unit])
     if (!idx.lessons.some(function (l) { return l.unit === unit })) return Promise.resolve({})
     if (!cache.unitP[unit]) {
-      cache.unitP[unit] = getJson('lessons-u' + unit).then(function (list) {
+      cache.unitP[unit] = lessonFile(unit).then(function (list) {
         var m = {}
         ;(Array.isArray(list) ? list : []).forEach(function (l) { if (isObj(l) && typeof l.topic === 'string') m[l.topic] = l })
         cache.units[unit] = m

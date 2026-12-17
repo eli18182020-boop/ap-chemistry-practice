@@ -13,7 +13,8 @@
    - one common mistake per topic, deduplicated, in the unit's traps box, and the unit's key terms as a glossary (fold-out).
    The lesson parts come from data/guide.json, a small extract of the lessons written by tools/build.mjs (terms, the first three
    details, equation names and forms per topic), read once when the guide first opens. If it cannot be read (an older build), the
-   unit's full lesson file data/lessons-u<unit>.json is read instead when that unit comes into view. Until either arrives, and for a
+   unit's full lesson file data/lessons-u<unit>.json is read instead when that unit comes into view (through App.lessonUnit, the
+   lesson-file cache every tab shares). Until either arrives, and for a
    topic with no lesson yet, those parts are simply absent: no link points to a lesson that does not exist.
    Progress: weak topics (the Results tab's "What you need to work on" list, see weakMap) get the same status chip and counts as on
    Results, and "Show only my weak topics" hides the rest. Each topic also gets a learning-status chip and each unit an "x of y topics
@@ -325,7 +326,7 @@
   function loadUnitExtract(unit) {
     if (LX.units[unit]) return Promise.resolve(LX.units[unit])
     if (!LX.unitP[unit]) {
-      LX.unitP[unit] = getJson('lessons-u' + unit).then(function (list) {
+      LX.unitP[unit] = (typeof App.lessonUnit === 'function' ? App.lessonUnit(unit) : getJson('lessons-u' + unit)).then(function (list) {
         var m = {}
         ;(Array.isArray(list) ? list : []).forEach(function (l) { if (l && typeof l.topic === 'string') m[l.topic] = fromLesson(l) })
         LX.units[unit] = m

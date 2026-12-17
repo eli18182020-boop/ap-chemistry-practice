@@ -8,12 +8,15 @@
 //   bank/lessons/<topic>.json   Learn-tab lessons            -> site/data/lessons-u<unit>.json (one file per unit)
 //   bank/lessons/u<unit>.json   unit overviews               -> site/data/lessons.json (index: overviews + lesson outlines)
 //                                                             + site/data/guide.json (the study guide's extract: terms, details, equations)
-//   bank/recall/u<unit>.json    Daily-review recall cards    -> site/data/recall-u<unit>.json + site/data/recall.json (index: cards per topic)
+//   bank/recall/u<unit>.json    Daily-review recall cards    -> site/data/recall-u<unit>.json + site/data/recall.json (the review index:
+//                                                             cards per topic, the topics with a lesson, and every topic's review-item
+//                                                             ids and kinds, derived by site/recall.js itself; see recallIndex below)
 // Every bank file must pass tools/validate.mjs first. Data files hold one record per line.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
+import vm from 'node:vm'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const BANK = path.join(ROOT, 'bank'), OUT = path.join(ROOT, 'site/data')
@@ -150,9 +153,31 @@ for (const r of recall.sort((a, b) => a.unit - b.unit)) {
   for (const c of r.cards) recallCount[c.topic] = (recallCount[c.topic] || 0) + 1
   fs.writeFileSync(path.join(OUT, `recall-u${r.unit}.json`), lines(r.cards))
 }
-fs.writeFileSync(path.join(OUT, 'recall.json'), JSON.stringify({ units: recall.map(r => r.unit), topics: recallCount }))
+const rindex = recallIndex(topics.topics, lessons, recall)
+fs.writeFileSync(path.join(OUT, 'recall.json'), JSON.stringify({ units: recall.map(r => r.unit), topics: recallCount, ...rindex }))
 const kb = f => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB'
 console.log(`Built site/data: ${mcq.length} multiple-choice (${sets.length} sets, ${conv.length} unit-conversion, ${mcq.filter(q => q.style === 'class').length} class-style), ${frq.length} free-response, ${notes.length} review cards`)
 console.log(`  mcq.json ${kb('mcq.json')}, frq.json ${kb('frq.json')}, notes.json ${kb('notes.json')}, sets.json ${kb('sets.json')}`)
 console.log('  per unit: ' + topics.units.map(u => `U${u.unit} ${mcq.filter(q => q.unit === u.unit).length}`).join(', '))
+console.log(`  recall.json ${kb('recall.json')} (review index: ${Object.values(rindex.items).reduce((t, l) => t + l.length, 0)} items of ${Object.keys(rindex.items).length} topics)`)
 console.log(`  lessons: ${lessons.length} of ${topics.topics.length} topics, ${overviews.length} unit overviews` + (lessons.length ? `, lessons.json ${kb('lessons.json')}, guide.json ${kb('guide.json')}` : ''))
+
+/** The Daily review's index (data/recall.json): { v, day, lessons: [topics with a lesson], items: { topic: [compact items] } }, so the
+    review counts due and new items without reading the lesson files. The items are derived by site/recall.js itself (App.Recall.core,
+    run here as tests/recall.test.mjs runs it), from exactly what the app reads: per topic, its lesson from lessons-u<unit>.json and
+    the cards of recall-u<unit>.json. day: the review's day number of this build (an item answered since then that the index does not
+    know means the index is older than the lessons, and the app reads that unit's files instead). */
+function recallIndex (topicList, lessonList, recallList) {
+  const ctx = { console, Date, Math, JSON, Promise, setTimeout, clearTimeout, Object, Array, String, Number, isFinite, parseInt, parseFloat, RegExp, Error }
+  ctx.globalThis = ctx
+  ctx.App = { views: {} }
+  vm.createContext(ctx)
+  for (const f of ['rich.js', 'recall.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', f), 'utf8'), ctx, { filename: f })
+  const core = ctx.App.Recall.core
+  const asRead = x => JSON.parse(JSON.stringify(x)) // what the app gets from the JSON files
+  const lessonOf = new Map(lessonList.map(l => [l.topic, asRead((({ kind, ...x }) => x)(l))]))
+  const cardsOf = new Map(recallList.map(r => [r.unit, asRead(r.cards)]))
+  const items = {}
+  for (const t of topicList) items[t.id] = Array.from(core.indexTopic(t.id, lessonOf.get(t.id) || null, cardsOf.get(core.unitOfTopic(t.id)) || []))
+  return { v: 1, day: core.dayOf(Date.now()), lessons: lessonList.map(l => l.topic), items }
+}

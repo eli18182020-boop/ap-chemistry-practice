@@ -510,6 +510,127 @@ await step('backup and restore', async () => {
   await dst.context().close()
 })
 
+// ---------- what is read when: the counts come from the small review index, a unit's files only when its items are shown ----------
+// A saved state with every topic of all nine units added (the real data, no fixtures): #home, the header badge and #review must not
+// read any lessons-u*.json or recall-u*.json, and still show the right numbers; a session reads only the units of its items; a recap
+// only its unit's lessons, once, even after Learn and the Study guide read them (the tabs share one lesson-file cache).
+await step('loading: counting needs no lesson or card file', async () => {
+  const vm = await import('node:vm')
+  const get = async f => { const r = await fetch(URL + f); if (!r.ok) throw new Error(f + ' ' + r.status); return f.endsWith('.json') ? r.json() : r.text() }
+  const sb = { console, Date, Math, JSON, Promise, setTimeout, clearTimeout, Object, Array, String, Number, isFinite, parseInt, parseFloat, RegExp, Error, App: { views: {} } }
+  sb.globalThis = sb
+  vm.createContext(sb)
+  for (const f of ['rich.js', 'recall.js']) vm.runInContext(await get(f), sb, { filename: f })
+  const C = sb.App.Recall.core, today = C.dayOf(Date.now())
+  const topicList = (await get('data/topics.json')).topics
+  const lessons = {}, cards = {}
+  for (let u = 1; u <= 9; u++) { for (const l of await get('data/lessons-u' + u + '.json')) lessons[l.topic] = l; const f = await get('data/recall-u' + u + '.json'); cards[u] = Array.isArray(f) ? f : f.cards }
+  // the saved documents, made from the real lessons and cards (not from the index): a few items started in every topic
+  const main = { v: 1, settings: {}, topics: {}, removed: {}, log: { [today]: [5, 4, 5], [today - 1]: [20, 18, 6] }, used: {}, ans: {}, gseq: 1, updated: 1 }
+  const docs = { recall: main }, dueBy = {}
+  let due = 0
+  topicList.forEach((t, i) => {
+    main.topics[t.id] = { at: today - 30, src: 'manual' }
+    const items = C.deriveTopic(t.id, lessons[t.id] || null, cards[t.unit] || [], false)
+    const st = [[i % 2 === 0 ? today - (i % 3) : today + 5, 4, 250, 2, 0, today - 6, 2, 0], [today + 10, 12, 250, 3, 0, today - 2, 2, 0], [i % 9 === 0 ? today - 4 : today + 30, 20, 240, 4, 0, today - 24, 2, 0]]
+    items.slice(0, 3).forEach((it, k) => {
+      const d = docs['recall-u' + t.unit] || (docs['recall-u' + t.unit] = { v: 1, unit: t.unit, s: {}, updated: 1 })
+      d.s[it.id] = st[k]
+      if (st[k][0] <= today) { due++; dueBy[t.unit] = (dueBy[t.unit] || 0) + 1 }
+    })
+  })
+  ok(due > 20 && due < 100 && Object.keys(dueBy).length === 9, 'the saved state: every topic of the nine units added, ' + due + ' reviews due in all nine units')
+  const UNITFILE = /\/data\/(lessons|recall)-u(\d+)\.json/
+  async function seeded (opts = {}) {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+    await ctx.addInitScript(d => { if (!localStorage.getItem('e2e-seeded')) { for (const k in d) localStorage.setItem('apchem-final.' + k, JSON.stringify(d[k])); localStorage.setItem('e2e-seeded', '1') } }, opts.docs || docs)
+    if (opts.noGuideExtract) await ctx.route(/\/data\/guide\.json(\?.*)?$/, route => route.fulfill({ status: 404, body: 'gone' }))
+    const p = await ctx.newPage(), reqs = []
+    let inflight = 0
+    p.on('request', r => { reqs.push(r.url()); inflight++ })
+    p.on('requestfinished', () => { inflight-- }); p.on('requestfailed', () => { inflight-- })
+    p.on('pageerror', e => errors.push('loading pageerror: ' + e.message))
+    p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push('loading console: ' + m.text()) })
+    p.idle = async () => { for (let quiet = 0, k = 0; quiet < 4 && k < 100; k++) { await p.waitForTimeout(100); quiet = inflight ? 0 : quiet + 1 } }
+    p.reqs = reqs
+    p.unitFiles = (from = 0) => reqs.slice(from).map(u => (UNITFILE.exec(u) || [])[0]).filter(Boolean).map(x => x.replace('/data/', ''))
+    return p
+  }
+  const p = await seeded()
+  await p.goto(URL + '#home'); await ready(p)
+  await p.waitForFunction(() => { const b = document.querySelector('.top-nav a[href="#review"] .nav-badge'); return b && !b.hidden }, null, { timeout: 10000 })
+  await p.waitForSelector('.rv-home:not([hidden])', { timeout: 10000 }); await p.idle()
+  ok(await text(p, '.top-nav a[href="#review"] .nav-badge') === String(due) && (await p.locator('.top-nav a[href="#review"]').getAttribute('aria-label')) === 'Daily review, ' + due + ' due', 'the header badge says ' + due + ' due (' + await text(p, '.top-nav a[href="#review"] .nav-badge') + ')')
+  ok(await text(p, '#rv-home-h') === due + ' reviews due' && /plus 10 new items/.test(await text(p, '.rv-home')), 'the home card: "' + await text(p, '#rv-home-h') + '", 10 new items (15 a day, 5 started today)')
+  eq0(p.unitFiles(), '#home and the header badge read no lessons-u*.json or recall-u*.json')
+  ok(p.reqs.filter(u => /\/data\/recall\.json/.test(u)).length === 1, 'the counts come from the small review index (recall.json, read once)')
+  await open(p, '#review'); await p.waitForSelector('.rv-main h2'); await p.idle()
+  ok((await text(p, '.rv-main h2')).startsWith(due + ' reviews due now'), 'the dashboard: ' + await text(p, '.rv-main h2'))
+  ok(/New today\s*5 of 15/i.test(await text(p, '.rv-main .rv-stats')), 'it shows 5 of 15 new items started today')
+  let unitsOk = true
+  for (let u = 1; u <= 9; u++) { const t = await text(p, '#rv-unit-' + u + ' .rv-unit-title .fine'); if (!new RegExp('· ' + dueBy[u] + ' due$').test(t)) { unitsOk = false; console.log('      unit ' + u + ': ' + t + ' (want ' + dueBy[u] + ' due)') } }
+  ok(unitsOk, 'every unit card shows its own due count')
+  ok(await p.locator('.rv-fc svg.rv-chart').count() === 1 && /1 of|due in the next two weeks/.test(await text(p, '#rv-fc-cap')), 'the forecast is drawn')
+  eq0(p.unitFiles(), '#review reads no lessons-u*.json or recall-u*.json')
+  // starting the session reads the files of the units its items come from, each once
+  const at = p.reqs.length
+  await p.locator('.rv-main a.rv-start').click()
+  await p.waitForSelector('.rv-card', { timeout: 15000 }); await p.idle()
+  const sesUnits = await p.evaluate(() => [...new Set(App.Recall._state().session.items.map(id => App.Recall.core.unitOfId(id)))].sort((a, b) => a - b))
+  const read = p.unitFiles(at).sort(), want = sesUnits.map(u => 'lessons-u' + u + '.json').concat(sesUnits.map(u => 'recall-u' + u + '.json')).sort()
+  ok(JSON.stringify(read) === JSON.stringify(want), 'Start review reads only the files of the units in the session, once each (units ' + sesUnits.join(', ') + '; read ' + read.join(' ') + ')')
+  ok(/^1 of 20$/.test(await text(p, '.rv-prog-text')), 'the session has its 20 items (' + await text(p, '.rv-prog-text') + ')')
+  await p.context().close()
+
+  // Learn, then the Study guide (its extract made unreadable, so it reads the unit's lessons too), then the recap: one read of the unit's lessons
+  const q = await seeded({ noGuideExtract: true })
+  await q.goto(URL + '#learn-8.3'); await ready(q); await q.waitForSelector('main h1'); await q.idle()
+  ok(q.unitFiles().filter(f => f === 'lessons-u8.json').length === 1, 'Learn reads lessons-u8.json for #learn-8.3')
+  await open(q, '#guide-u8'); await q.waitForSelector('#gd-u8', { timeout: 10000 }); await q.idle()
+  const beforeRecap = q.reqs.length
+  await open(q, '#recap-8.3'); await q.waitForSelector('.rv-recap-body', { timeout: 10000 }); await q.idle()
+  ok(await q.locator('.rv-recap-body h2').count() >= 2, 'the recap of 8.3 is drawn')
+  eq0(q.unitFiles(beforeRecap), 'the recap reads no unit file the other tabs already read')
+  ok(q.unitFiles().filter(f => f === 'lessons-u8.json').length === 1 && !q.unitFiles().includes('recall-u8.json'), 'lessons-u8.json was read once for Learn, the Study guide and the recap; recall-u8.json not at all (' + q.unitFiles().join(' ') + ')')
+  const beforeSession = q.reqs.length
+  await open(q, '#review-go-u8'); await q.waitForSelector('.rv-card', { timeout: 15000 }); await q.idle()
+  ok(JSON.stringify(q.unitFiles(beforeSession)) === JSON.stringify(['recall-u8.json']), 'a Unit 8 session then reads only its recall cards (' + q.unitFiles(beforeSession).join(' ') + ')')
+  await q.context().close()
+
+  // a recap opened directly reads only that unit's lessons
+  const r = await seeded()
+  await r.goto(URL + '#recap-8.3'); await ready(r); await r.waitForSelector('.rv-recap-body', { timeout: 10000 }); await r.idle()
+  ok(JSON.stringify(r.unitFiles()) === JSON.stringify(['lessons-u8.json']), '#recap-8.3 opened directly reads only lessons-u8.json (' + r.unitFiles().join(' ') + ')')
+  await r.context().close()
+
+  // tricky items (forgotten 4 or more times) on the dashboard: one whose text needs its lesson reads that unit's files (and shows the
+  // text); a tricky big picture needs no file, so nothing else is read
+  const tdocs = JSON.parse(JSON.stringify(docs))
+  const tSum = C.deriveTopic('1.1', lessons['1.1'], cards[1], false)[0]
+  const tEq = topicList.map(t => C.deriveTopic(t.id, lessons[t.id] || null, cards[t.unit] || [], false).slice(0, 3).find(it => it.kind === 'eq' || it.kind === 'term')).find(it => it && it.unit !== 1)
+  for (const it of [tSum, tEq]) tdocs['recall-u' + it.unit].s[it.id][7] = 5
+  const tp = await seeded({ docs: tdocs })
+  await tp.goto(URL + '#review'); await ready(tp); await tp.waitForSelector('#rv-tricky-h', { timeout: 10000 }); await tp.idle()
+  const trickyText = await text(tp, '.rv-list .rv-tricky-text') + ' / ' + await tp.locator('.rv-tricky-text').nth(1).innerText()
+  ok(tSum.kind === 'summary' && JSON.stringify(tp.unitFiles().sort()) === JSON.stringify(['lessons-u' + tEq.unit + '.json', 'recall-u' + tEq.unit + '.json']), 'tricky items: only the unit of the one whose text needs its lesson is read (unit ' + tEq.unit + ': ' + tp.unitFiles().join(' ') + ')')
+  ok(/Big picture/.test(trickyText) && !/…$/.test(trickyText) && (await tp.locator('.rv-tricky-text').nth(1).innerText()).length > 12, 'and both show their text: ' + trickyText)
+  await tp.context().close()
+
+  // a lesson file that cannot be read the first time (a dropped connection): the session shows what it can, and the next page reads
+  // the file again, so the counts are right again (they must not stay short for the rest of the visit)
+  const down = {}
+  const f = await seeded()
+  await f.context().route(/\/data\/lessons-u(\d)\.json(\?.*)?$/, route => { const u = /lessons-u(\d)/.exec(route.request().url())[1]; if (!down[u]) { down[u] = 1; return route.fulfill({ status: 503, body: 'down' }) } return route.continue() })
+  await f.goto(URL + '#review-go'); await ready(f); await f.waitForSelector('.rv-card', { timeout: 15000 }); await f.idle()
+  ok(Object.keys(down).length > 0 && await f.locator('.rv-card').count() === 1, 'with lesson files failing, the session still shows a card (failed: units ' + Object.keys(down).join(', ') + ')')
+  await open(f, '#review'); await f.waitForSelector('.rv-main h2'); await f.idle()
+  ok((await text(f, '.rv-main h2')).startsWith(due + ' reviews due now'), 'the next page reads the failed files again and the counts are right: ' + await text(f, '.rv-main h2'))
+  const reads = f.unitFiles().filter(x => /^lessons-u/.test(x))
+  ok(Object.keys(down).every(u => reads.filter(x => x === 'lessons-u' + u + '.json').length === 2), 'each failed file was read again once (' + reads.join(' ') + ')')
+  await f.context().close()
+})
+function eq0 (list, msg) { ok(!list.length, msg + (list.length ? ' (read ' + list.join(' ') + ')' : '')) }
+
 ok(errors.length === 0, 'no console or page errors' + (errors.length ? ':\n' + errors.join('\n') : ''))
 await browser.close()
 console.log(fails ? fails + ' FAILED' : 'review: all checks passed')

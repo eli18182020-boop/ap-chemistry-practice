@@ -98,6 +98,20 @@
     App.saveState()
   }
 
+  // ---------- one lesson-file cache for every tab ----------
+  /** The parsed data/lessons-u<unit>.json (an array of full lessons), fetched and parsed at most once per page load whichever tab
+      asks first (Learn, the Study guide, Daily review). A failed read rejects and is forgotten, so the next call tries again.
+      Callers must not change the lessons they get: every tab shares the same objects. */
+  var lessonFiles = {}
+  App.lessonUnit = function (unit) {
+    unit = +unit
+    if (!lessonFiles[unit]) {
+      lessonFiles[unit] = fetch('data/lessons-u' + unit + '.json').then(function (r) { if (!r.ok) throw new Error('lessons-u' + unit + ' ' + r.status); return r.json() })
+      lessonFiles[unit].catch(function () { delete lessonFiles[unit] })
+    }
+    return lessonFiles[unit]
+  }
+
   // ---------- events the tabs can listen to ----------
   var handlers = {}
   /** App.on(event, fn). Events: 'ready' (the bank and saved progress are loaded, just before the first page is drawn),

@@ -58,17 +58,23 @@ function makeSandbox (opts = {}) {
   }
   const ctx = { console, Date, Math, JSON, Promise, setTimeout, clearTimeout, Object, Array, String, Number, isFinite, parseInt, parseFloat, RegExp, Error }
   ctx.globalThis = ctx
-  ctx.fetch = url => files[url] === undefined ? Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error('404')) }) : Promise.resolve({ ok: true, json: () => Promise.resolve(clone(files[url])) })
+  const fetched = []
+  ctx.fetch = url => { fetched.push(url); return files[url] === undefined ? Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error('404')) }) : Promise.resolve({ ok: true, json: () => Promise.resolve(clone(files[url])) }) }
   ctx.Store = Store
   ctx.Gen = { forTopic: t => (opts.gens || { '7.3': [{ id: 'eq-k' }, { id: 'eq-q' }] })[t] || [] }
   const emitted = []
-  ctx.App = { S: { B, state: { seen: { q2: { n: 1, c: 1, last: 20000 } } }, ready: true }, views: {}, emit: (e, d) => emitted.push([e, d]), on: () => {} }
+  ctx.App = { S: { B: opts.B || B, state: { seen: { q2: { n: 1, c: 1, last: 20000 } } }, ready: true }, views: {}, emit: (e, d) => emitted.push([e, d]), on: () => {} }
+  const shared = []
+  if (opts.lessonUnit) { // the app's shared lesson-file cache (app.js App.lessonUnit), with the calls it gets
+    const memo = {}
+    ctx.App.lessonUnit = u => { shared.push(u); return memo[u] || (memo[u] = ctx.fetch('data/lessons-u' + u + '.json').then(r => { if (!r.ok) { delete memo[u]; throw new Error('404') } return r.json() })) }
+  }
   vm.createContext(ctx)
   for (const f of ['rich.js', 'recall.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', f), 'utf8'), ctx, { filename: f })
   const Rc = ctx.App.Recall
   let now = opts.now || new Date(2026, 11, 17, 10, 0).getTime()
   Rc._setClock(() => now)
-  return { ctx, Rc, C: Rc.core, store, emitted, setNow: t => { now = t }, getNow: () => now }
+  return { ctx, Rc, C: Rc.core, store, emitted, fetched, shared, setNow: t => { now = t }, getNow: () => now }
 }
 const { Rc, C, ctx } = makeSandbox()
 const I = C.IDX
@@ -495,6 +501,216 @@ async function runtime () {
   }
 }
 
+// ---------- counting from the item index (data/recall.json "items") with the real data ----------
+// The same saved states are loaded twice: with the index (nothing but the documents and recall.json may be read) and without it
+// (every unit file read, as before the index). Every count must be the same.
+const DATA = path.join(ROOT, 'site/data')
+const readData = f => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'))
+function realFiles (indexDay) {
+  const files = { 'data/lessons.json': readData('lessons.json') }
+  for (let u = 1; u <= 9; u++) for (const k of ['lessons', 'recall']) { const f = k + '-u' + u + '.json'; if (fs.existsSync(path.join(DATA, f))) files['data/' + f] = readData(f) }
+  const ri = readData('recall.json')
+  if (indexDay !== undefined) ri.day = indexDay
+  files['data/recall.json'] = ri
+  return files
+}
+function withoutIndex (files) { const f = Object.assign({}, files), ri = f['data/recall.json']; f['data/recall.json'] = { units: ri.units, topics: ri.topics }; return f }
+function realB () {
+  const tp = readData('topics.json'), mcq = readData('mcq.json')
+  const b = { units: tp.units, topics: tp.topics, topic: Object.fromEntries(tp.topics.map(t => [t.id, t])), byTopic: {}, notes: {} }
+  tp.topics.forEach(t => { b.byTopic[t.id] = [] })
+  mcq.forEach(q => { if (b.byTopic[q.topic]) b.byTopic[q.topic].push({ id: q.id, topic: q.topic, set: q.set }) })
+  return b
+}
+const RB = realB(), RFILES = realFiles(T0 - 30), ALL = RB.topics.map(t => t.id)
+const REAL_GENS = Object.fromEntries(ALL.filter((t, i) => i % 2 === 0).map(t => [t, [{ id: 'g-' + t }]]))
+const UNIT_FILES = /data\/(lessons|recall)-u\d+\.json$/
+/** The real items of a topic, as the app derives them from the files (with its practice question). */
+function realItems (t) {
+  const u = C.unitOfTopic(t), lessons = RFILES['data/lessons-u' + u + '.json'] || [], cards = RFILES['data/recall-u' + u + '.json'] || []
+  return C.deriveTopic(t, lessons.find(l => l.topic === t) || null, Array.isArray(cards) ? cards : cards.cards, true)
+}
+/** Saved documents: the topics added, and states for some items of each (due today, overdue, later, relearning, tricky). */
+function savedDocs ({ topics, paused = [], settings = {}, newToday = 0, every = 3, orphans = [], none = false }) {
+  const main = { v: 1, settings, topics: {}, removed: {}, log: {}, used: {}, ans: {}, gseq: 1, updated: 1 }
+  const docs = { recall: main }
+  topics.forEach((t, i) => { main.topics[t] = { at: T0 - 100 + (i % 7), src: 'manual' }; if (paused.includes(t)) main.topics[t].p = 1 })
+  if (newToday) main.log[T0] = [newToday, newToday, newToday]
+  main.log[T0 - 1] = [12, 10, 3]
+  const put = (id, st) => { const u = C.unitOfId(id), d = docs['recall-u' + u] || (docs['recall-u' + u] = { v: 1, unit: u, s: {}, updated: 1 }); d.s[id] = st }
+  topics.forEach((t, ti) => realItems(t).forEach((it, j) => {
+    if (none || (j + ti) % every) return
+    const k = (j + ti) % 5
+    put(it.id, k === 0 ? [T0, 5, 250, 3, 0, T0 - 5, 2, 0] : k === 1 ? [T0 - 7, 10, 230, 4, 1, T0 - 17, 2, 1] : k === 2 ? [T0 + 3 + j % 20, 12, 260, 5, 0, T0 - 9, 2, 0] : k === 3 ? [T0, 0, 230, 2, 1, T0, 1, 2] : [T0 + 20 + j % 50, 30, 200, 6, 3, T0 - 10, 2, 5])
+  }))
+  orphans.forEach(([id, last]) => put(id, [T0 - 2, 5, 250, 3, 0, last, 2, 0]))
+  return docs
+}
+/** Everything the counts show: summary, every unit and topic, the 14-day forecast and the first session. */
+function counts (Rc) {
+  const R = Rc._state(), act = Object.keys(R.main.topics).filter(t => !R.main.topics[t].p)
+  const items = [].concat(...act.map(t => Rc.itemsOf(t)))
+  // every topic of a unit with an added topic (without the index, the other units' files are never read, so their totals are unknown)
+  const units = new Set(Object.keys(R.main.topics).map(t => C.unitOfTopic(t)))
+  return { summary: Rc.summary(), units: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(u => Rc.unitInfo(u)), topics: ALL.filter(t => units.has(C.unitOfTopic(t))).map(t => [t, Rc.topicInfo(t)]),
+    forecast: C.forecast(items, R.states, Rc.core.dayOf(Date.now()) * 0 + T0, 14), session: Rc._newSession({}).items, unitSession: Rc._newSession({ unit: 3 }).items }
+}
+async function twoWays (label, docs, opts = {}) {
+  const ix = makeSandbox({ files: opts.files || RFILES, B: RB, gens: REAL_GENS, docs: clone(docs), lessonUnit: true })
+  const full = makeSandbox({ files: withoutIndex(RFILES), B: RB, gens: REAL_GENS, docs: clone(docs) })
+  const r1 = await ix.Rc.ready(), r2 = await full.Rc.ready()
+  ok(r1.ok && r2.ok, label + ': both load')
+  const unitReads = ix.fetched.filter(u => UNIT_FILES.test(u) || /lessons\.json$/.test(u))
+  if (!opts.expectReads) eq(unitReads, [], label + ': with the index, no lesson or card file is read to count')
+  else eq(unitReads.sort(), opts.expectReads.sort(), label + ': only the files of the units the index cannot account for are read')
+  const a = counts(ix.Rc), b = counts(full.Rc)
+  eq(a.summary, b.summary, label + ': summary() is the same from the index as from the files')
+  eq(a.units, b.units, label + ': unitInfo() of every unit is the same')
+  ok(J(a.topics) === J(b.topics), label + ': topicInfo() of every topic is the same' + (J(a.topics) === J(b.topics) ? '' : ' (first difference: ' + J(a.topics.find((x, i) => J(x) !== J(b.topics[i]))) + ' vs ' + J(b.topics.find((x, i) => J(x) !== J(a.topics[i]))) + ')'))
+  eq(a.forecast, b.forecast, label + ': the 14-day forecast is the same')
+  eq([a.session, a.unitSession], [b.session, b.unitSession], label + ': the session built from the index holds the same items in the same order')
+  return { ix, full, a, b }
+}
+const J = JSON.stringify
+
+async function indexRuntime () {
+  const nine = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  // 20a. the compact form round-trips: the same ids, kinds, sources and order as deriveTopic
+  {
+    const enc = C.indexTopic('7.3', lesson73(), CARDS7.cards)
+    ok(enc[0] === 'summary' && enc.includes('why:r7.3-2') && enc.every(e => !/^[LRQ]:/.test(e)), 'the index form: "summary", "<kind>:<hash>", "<card type>:<card id>" (' + enc.slice(0, 3).join(' ') + ')')
+    const pick = i => [i.id, i.kind, i.src, i.topic, i.unit, i.auto, i.pri]
+    eq(C.itemsFromIndex('7.3', enc, true).map(pick), C.deriveTopic('7.3', lesson73(), CARDS7.cards, true).map(pick), 'items from the index equal the derived items, practice question last')
+    eq(C.itemsFromIndex('7.3', ['summary', 'hologram:abc', 7, null, 'why:', 'eq:x1'], false).map(i => i.id), ['L:7.3:summary', 'L:7.3:eq:x1'], 'entries of an unknown kind or damaged ones are skipped')
+  }
+  // 20. every topic of all nine units added, reviews due today and overdue, the default 15 new items a day
+  {
+    const docs = savedDocs({ topics: ALL, settings: { newPerDay: 15 } })
+    const { ix, full, a } = await twoWays('all nine units', docs)
+    console.log('  all nine units, from the index: ' + J(a.summary))
+    ok(a.summary.due > 100 && a.summary.newToday === 15 && a.summary.notStarted > 1000 && a.summary.addedTopics === ALL.length, 'all nine units: hundreds due, 15 new allowed, the rest not started (' + J(a.summary) + ')')
+    ok(a.units.every(u => u.added === u.topics && u.due > 0 && u.label), 'every unit has its topics added, items due and a strength')
+    // starting the session reads only the units of the items in it, each file once, through the app's shared lesson cache
+    const before = ix.fetched.length
+    const ses = await ix.Rc.prepareSession({})
+    const units = [...new Set(ses.items.map(id => C.unitOfId(id)))].sort()
+    const reads = ix.fetched.slice(before).filter(u => UNIT_FILES.test(u)).sort()
+    eq(reads, units.map(u => 'data/lessons-u' + u + '.json').concat(units.map(u => 'data/recall-u' + u + '.json')).sort(), 'a session reads the lesson and card files of the units in it, once each (units ' + units.join(', ') + ')')
+    ok(units.length < 9 || ses.items.length >= 9, 'and not every unit when the session does not need it')
+    eq(ix.shared.sort(), units, 'lesson files come through App.lessonUnit, the cache every tab shares')
+    eq(ses.items, full.Rc._newSession({}).items, 'the session is the one the files give')
+    ok(ses.items.every(id => { const it = ix.Rc.itemsOf(C.unitOfId(id) && /^[LQ]:(\d+\.\d+)/.exec(id) ? /^[LQ]:(\d+\.\d+)/.exec(id)[1] : (/^R:r?(\d+\.\d+)-/.exec(id) || [])[1]).find(x => x.id === id); return it && !it.stub }), 'every item of the session has its content')
+    // grading an item counted from the index schedules it exactly like the real item, and the unit document keeps everything
+    const ids = ses.items.slice(0, 4)
+    ids.forEach((id, k) => { ix.Rc._grade(id, [3, 4, 2, 1][k]); full.Rc._grade(id, [3, 4, 2, 1][k]) })
+    eq(ids.map(id => ix.Rc._state().states[id]), ids.map(id => full.Rc._state().states[id]), 'grades give the same schedules')
+    eq(counts(ix.Rc).summary, counts(full.Rc).summary, 'and the same counts afterwards')
+    // a recap reads only its unit's lesson file; a topic page reads that unit's files; neither twice
+    const sb = makeSandbox({ files: RFILES, B: RB, gens: REAL_GENS, docs: clone(docs), lessonUnit: true })
+    await sb.Rc.ready()
+    await sb.Rc.loadTopic('8.3'); await sb.Rc.loadTopic('8.3'); await sb.Rc.loadTopic('8.5')
+    eq(sb.fetched.filter(u => UNIT_FILES.test(u)).sort(), ['data/lessons-u8.json', 'data/recall-u8.json'], 'opening topics of one unit reads that unit\'s two files once')
+    ok(sb.Rc.itemsOf('8.3').every(i => !i.stub) && sb.Rc.itemsOf('7.3').every(i => i.stub || i.kind === 'question'), 'its items have their content; other units stay counted from the index')
+  }
+  // 21. two topics per unit, some paused, a high daily limit partly used; and a limit of 0
+  {
+    const topics = nine.map(u => [u + '.1', u + '.2']).flat()
+    await twoWays('two topics per unit, paused topics, 60 new left', savedDocs({ topics, paused: ['2.1', '7.2'], settings: { newPerDay: 100 }, newToday: 40, every: 4 }))
+    const r = await twoWays('new items per day 0', savedDocs({ topics, settings: { newPerDay: 0 }, every: 2 }))
+    ok(r.a.summary.newToday === 0 && r.a.summary.due > 0, 'a limit of 0 allows no new items (' + r.a.summary.newToday + ')')
+    const fresh = await twoWays('topics added, nothing started yet', savedDocs({ topics: ['3.4', '8.3', '9.1'], none: true }))
+    ok(fresh.a.summary.due === 0 && fresh.a.summary.newToday === 15 && fresh.a.topics.find(x => x[0] === "8.3")[1].items === realItems("8.3").length, 'nothing started: 15 new items, and a topic\'s total is its real item count (' + fresh.a.topics.find(x => x[0] === '8.3')[1].items + ')')
+  }
+  // 22. exam dates cap the schedule the same way for items counted from the index
+  {
+    const settings = { newPerDay: 20, maxIvl: 365, exams: { semester: C.isoOfDay(T0 + 20), ap: C.isoOfDay(T0 + 60) } }
+    const { ix, full } = await twoWays('exam dates set', savedDocs({ topics: ['1.3', '5.2', '8.4', '9.6'], settings, every: 2 }))
+    const ids = ix.Rc._newSession({}).items.slice(0, 8)
+    ids.forEach(id => { ix.Rc._grade(id, 4); full.Rc._grade(id, 4) })
+    const st = ids.map(id => ix.Rc._state().states[id])
+    eq(st, ids.map(id => full.Rc._state().states[id]), 'Easy answers under exam dates: the same schedules from the index as from the files')
+    ok(ids.every((id, k) => st[k][0] <= T0 + (C.unitOfId(id) <= 6 ? 19 : 59)), 'each capped before its exam (' + st.map(x => x[0] - T0).join(', ') + ')')
+  }
+  // 23. a stale or missing index: never a saved entry lost, the counts corrected from the files
+  {
+    const topics = ['2.3', '4.2', '6.1', '7.3']
+    // a saved item the index does not know, answered since the index was built (T0 - 30): unit 4 is read and counted from its files
+    const late = savedDocs({ topics, every: 3, orphans: [['L:4.2:term:newone', T0 - 2], ['L:6.1:term:retired', T0 - 90]] })
+    const r = await twoWays('an unknown item answered after the index was built', late, { expectReads: ['data/lessons-u4.json', 'data/recall-u4.json'] })
+    ok(r.ix.Rc._state().states['L:4.2:term:newone'] && r.ix.Rc._state().states['L:6.1:term:retired'], 'unknown saved items are kept')
+    r.ix.Rc._grade(r.ix.Rc.itemsOf('4.2')[0].id, 3); r.ix.Rc._grade(r.ix.Rc.itemsOf('6.1')[0].id, 3)
+    ok(r.ix.store.docs['recall-u4'].s['L:4.2:term:newone'] && r.ix.store.docs['recall-u6'].s['L:6.1:term:retired'], 'and saved again with the units they belong to')
+    // a topic the index does not list (a topic added to the course after the build): its unit is read
+    const files = realFiles(T0 - 30)
+    delete files['data/recall.json'].items['6.1']
+    await twoWays('a topic missing from the index', savedDocs({ topics, every: 3 }), { files, expectReads: ['data/lessons-u6.json', 'data/recall-u6.json'] })
+    // a lesson changed since the index was built (an item it lists is gone, a new one is not listed): counted from the index until the
+    // unit is read, then from the real items; nothing saved changes
+    const changed = realFiles(T0 - 30), list = changed['data/recall.json'].items['7.3']
+    const gone = list[3]
+    list.splice(3, 1, 'term:zzzzzz')
+    const docs = savedDocs({ topics: ['7.3'], every: 2 })
+    const sb = makeSandbox({ files: changed, B: RB, gens: REAL_GENS, docs: clone(docs) })
+    await sb.Rc.ready()
+    const before = J(sb.Rc._state().states)
+    ok(sb.Rc.itemsOf('7.3').some(i => i.id === 'L:7.3:term:zzzzzz') && sb.fetched.every(u => !UNIT_FILES.test(u)), 'until the unit is read the index is used as it is')
+    await sb.Rc.loadTopic('7.3')
+    const fullSb = makeSandbox({ files: withoutIndex(RFILES), B: RB, gens: REAL_GENS, docs: clone(docs) })
+    await fullSb.Rc.ready()
+    eq([sb.Rc.summary(), sb.Rc.topicInfo('7.3')], [fullSb.Rc.summary(), fullSb.Rc.topicInfo('7.3')], 'once the unit is read the counts are the real ones')
+    ok(!sb.Rc.itemsOf('7.3').some(i => i.id === 'L:7.3:term:zzzzzz') && sb.Rc.itemsOf('7.3').some(i => i.id === 'L:' + '7.3:' + gone || i.id === 'R:' + gone.slice(gone.indexOf(':') + 1)), 'with the real items')
+    eq(J(sb.Rc._state().states), before, 'and no saved state was changed or dropped')
+    // no index at all (an older recall.json, or it could not be read): every unit with an added topic is read, as before
+    const noIdx = makeSandbox({ files: Object.assign(withoutIndex(RFILES), { 'data/recall.json': undefined }), B: RB, gens: REAL_GENS, docs: clone(savedDocs({ topics, every: 3 })) })
+    await noIdx.Rc.ready()
+    eq(noIdx.fetched.filter(u => /lessons-u|recall-u/.test(u)).sort(), ['data/lessons-u2.json', 'data/lessons-u4.json', 'data/lessons-u6.json', 'data/lessons-u7.json'], 'without recall.json the lessons of every added unit are read (no card files: none are known)')
+    ok(noIdx.Rc.topicInfo('4.2').items === realItems('4.2').filter(i => i.src !== 'R').length, 'and the counts come from them')
+  }
+  // 24. a failed read of a unit file in a session: its items come from what is loaded, as before the index (nothing loops)
+  {
+    const files = Object.assign({}, RFILES, { 'data/lessons-u5.json': undefined })
+    const sb = makeSandbox({ files, B: RB, gens: REAL_GENS, docs: clone(savedDocs({ topics: ['5.1', '5.2'], every: 2 })) })
+    await sb.Rc.ready()
+    const ses = await sb.Rc.prepareSession({})
+    ok(ses.items.length > 0 && ses.items.every(id => !/^L:/.test(id)), 'the session holds the cards and questions it can show (' + ses.items.length + ')')
+    ok(sb.fetched.filter(u => u === 'data/lessons-u5.json').length <= 2, 'and the missing file is not read in a loop')
+    ok(Object.keys(sb.Rc._state().states).some(id => /^L:5\./.test(id)), 'the saved states of its lesson items are kept')
+  }
+  // 25. a read that fails only for a while (a dropped connection): the next ready() reads it again, and the counts are right again
+  {
+    const docs = savedDocs({ topics: ['1.2', '5.1', '5.2', '9.3'], every: 2 })
+    const ref = makeSandbox({ files: withoutIndex(RFILES), B: RB, gens: REAL_GENS, docs: clone(docs) })
+    await ref.Rc.ready()
+    const want = counts(ref.Rc)
+    // a unit file fails during a session, then works: the unit is read again by the next ready() (as before the index)
+    const sb = makeSandbox({ files: RFILES, B: RB, gens: REAL_GENS, docs: clone(docs), lessonUnit: true })
+    const real = sb.ctx.fetch
+    let down = /lessons-u5\.json$/
+    sb.ctx.fetch = url => down && down.test(url) ? Promise.resolve({ ok: false, status: 503, json: () => Promise.reject(new Error('503')) }) : real(url)
+    await sb.Rc.ready()
+    await sb.Rc.prepareSession({ unit: 5 })
+    ok(sb.Rc._state().data.lfail[5], 'a unit file that cannot be read is marked as failed')
+    down = null
+    await sb.Rc.ready()
+    ok(!sb.Rc._state().data.lfail[5] && sb.fetched.filter(u => /lessons-u5\.json$/.test(u)).length === 1, 'the next ready() reads it again once it can be read')
+    eq(counts(sb.Rc).summary, want.summary, 'and the counts are the real ones again')
+    eq(counts(sb.Rc).units, want.units, 'for every unit')
+    // data/recall.json cannot be read at first: the card files are not taken to be empty for the rest of the visit
+    const sb2 = makeSandbox({ files: RFILES, B: RB, gens: REAL_GENS, docs: clone(docs), lessonUnit: true })
+    const real2 = sb2.ctx.fetch
+    let down2 = /recall\.json$/
+    sb2.ctx.fetch = url => down2 && down2.test(url) ? Promise.resolve({ ok: false, status: 503, json: () => Promise.reject(new Error('503')) }) : real2(url)
+    await sb2.Rc.ready()
+    ok(!sb2.fetched.some(u => /recall-u\d/.test(u)), 'without recall.json no card file is read')
+    down2 = null
+    await sb2.Rc.ready()
+    eq(counts(sb2.Rc).summary, want.summary, 'once recall.json can be read, the next ready() gives the real counts (the cards were not taken to be empty)')
+    eq(counts(sb2.Rc).units, want.units, 'for every unit')
+    ok(J(sb2.store.docs) === J(docs) && J(sb.store.docs) === J(docs), 'nothing saved changed')
+  }
+}
+
 await runtime()
+await indexRuntime()
 console.log(fails ? fails + ' of ' + checks + ' checks FAILED' : 'recall: all ' + checks + ' checks passed')
 process.exit(fails ? 1 : 0)
