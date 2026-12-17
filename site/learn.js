@@ -159,32 +159,49 @@
     return r
   }
   var SYM_WORDS = { the: 1, a: 1, an: 1, and: 1, or: 1, of: 1, 'in': 1, is: 1, per: 1, 'with': 1, 'for': 1, to: 1, at: 1, its: 1, which: 1, where: 1, when: 1, it: 1 }
-  /** Splits an equation's "meaning" ("P pressure (atm), V volume (L), and T temperature (K)") into [{ sym, text }] for a symbol list.
-      Splits at commas and semicolons outside brackets and tags; each piece must start with a short symbol (at most 8 visible characters,
-      not an ordinary word) then its meaning. Returns null when the text does not read as such a list (it is then shown as written). */
+  function visible(x) { return String(x).replace(/<[^>]*>/g, '') }
+  /** A short symbol such as P, ΔH°, K<sub>a</sub> or [A]<sub>0</sub>, or a few of them joined by commas, "and" or " + ": each at most
+      8 characters without its subscripts and superscripts, and not an ordinary word ("the", "mass", "number"). */
+  function symbolish(x) {
+    var base = String(x).replace(/<(sub|sup)>[\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, '')
+    return base.split(/\s*,\s*|\s+and\s+|\s+\+\s+/).every(function (b) { return !!b && b.length <= 8 && !/\s/.test(b) && !SYM_WORDS[b.toLowerCase()] && !/^[a-z]{3,}:?$/.test(b) })
+  }
+  /** Splits an equation's "meaning" into rows of a symbol list: [{ sym, text }], sym '' for a note row with no symbol.
+      Two ways of writing are read: "P = pressure (atm); V = volume (L); …" (the part before the first " = " is the symbol, at most
+      28 visible characters) and "P pressure (atm), V volume (L), and T temperature (K)" (a short symbol, at most 8 visible characters
+      and not an ordinary word, then its meaning). Rows are split at semicolons when there are any, else at commas, never inside
+      brackets or tags. A constant keeps its "= " ("R = 0.08206 …"). Returns null when fewer than two rows (or fewer than half of
+      them) have a symbol: the meaning is then shown as written. */
   function symbolList(meaning) {
-    var s = String(meaning || ''), parts = [], cur = '', depth = 0, tag = false
-    for (var i = 0; i < s.length; i++) {
-      var ch = s.charAt(i)
+    var s = String(meaning || ''), parts = [], cur = '', depth = 0, tag = false, semi = false
+    for (var i = 0, d0 = 0, t0 = false; i < s.length; i++) { // semicolons outside brackets and tags decide the separator
+      var c0 = s.charAt(i)
+      if (c0 === '<') t0 = true; else if (c0 === '>') t0 = false
+      else if (!t0 && (c0 === '(' || c0 === '[')) d0++; else if (!t0 && (c0 === ')' || c0 === ']')) d0 = Math.max(0, d0 - 1)
+      else if (!t0 && !d0 && c0 === ';') semi = true
+    }
+    for (var j = 0; j < s.length; j++) {
+      var ch = s.charAt(j)
       if (ch === '<') tag = true
       else if (ch === '>') tag = false
       else if (!tag && (ch === '(' || ch === '[')) depth++
       else if (!tag && (ch === ')' || ch === ']')) depth = Math.max(0, depth - 1)
-      if (!tag && !depth && (ch === ';' || (ch === ',' && /\s/.test(s.charAt(i + 1))))) { parts.push(cur); cur = ''; continue }
+      if (!tag && !depth && (semi ? ch === ';' : ch === ',' && /\s/.test(s.charAt(j + 1)))) { parts.push(cur); cur = ''; continue }
       cur += ch
     }
     parts.push(cur)
-    parts = parts.map(function (x) { return x.trim().replace(/^and\s+/, '') }).filter(Boolean)
+    parts = parts.map(function (x) { return x.trim().replace(/^and\s+/, '').replace(/[.;,]$/, '') }).filter(Boolean)
     if (parts.length < 2) return null
-    var out = []
-    for (var k = 0; k < parts.length; k++) {
-      var m = /^(\S+)\s+(\S[\s\S]*)$/.exec(parts[k])
-      if (!m) return null
-      var vis = m[1].replace(/<[^>]*>/g, '')
-      if (!vis || vis.length > 8 || SYM_WORDS[vis.toLowerCase()]) return null
-      out.push({ sym: m[1], text: m[2] })
-    }
-    return out
+    var syms = 0
+    var out = parts.map(function (p) {
+      var eq = /^(.+?)\s=\s(\S[\s\S]*)$/.exec(p)
+      if (eq && visible(eq[1]).length <= 28 && !/[.;:]/.test(visible(eq[1]))) { syms++; return { sym: eq[1], text: /^[−\-\d.]/.test(visible(eq[2])) ? '= ' + eq[2] : eq[2] } }
+      // "P pressure (atm)", "M is the molarity", "a, b coefficients", "M<sub>1</sub> and V<sub>1</sub> are the starting …"
+      var m = /^((?:[^\s,]+(?:,\s*|\s+and\s+|\s+\+\s+))*[^\s,]+)\s+(\S[\s\S]*)$/.exec(p)
+      if (m && symbolish(m[1])) { syms++; return { sym: m[1], text: m[2].replace(/^(?:is|are)\s+/, '') } }
+      return { sym: '', text: p }
+    })
+    return syms >= 2 && syms * 2 >= out.length ? out : null
   }
   App.Learn = { empty: empty, normalize: normalize, merge: merge, normIndex: normIndex, lessonMap: lessonMap, overviewOf: overviewOf, unitProgress: unitProgress,
     nextLesson: nextLesson, neighbours: neighbours, answersFor: answersFor, checkScore: checkScore, scoreText: scoreText, stateOf: stateOf, symbolList: symbolList, DOC: DOC,
@@ -419,7 +436,9 @@
   function symbols(meaning) {
     var list = symbolList(meaning)
     if (!list) return h('p', { class: 'ln-eq-meaning', rich: meaning })
-    return h('dl', { class: 'ln-symlist' }, list.map(function (x) { return h('div', null, h('dt', { rich: x.sym }), h('dd', { rich: x.text })) }))
+    return h('dl', { class: 'ln-symlist' }, list.map(function (x) {
+      return x.sym ? h('div', null, h('dt', { rich: x.sym }), h('dd', { rich: x.text })) : h('div', { class: 'ln-sym-note' }, h('dd', { rich: x.text }))
+    }))
   }
   /** One setup to try first: the situation, then "Show the setup" (the equation with the numbers in it), then "Show the result". */
   function setupItem(su, id) {

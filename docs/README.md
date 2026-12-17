@@ -34,7 +34,9 @@ project's `tools/capabilities.json`; `INTAKE.md` has the full data model, who ca
 1. **Structure of a test.** Section I is multiple choice (four choices, about 90 seconds each, some questions in sets
    that share a stimulus). Section II is free response: long questions worth 10 points and short questions worth
    4 points, each split into lettered parts. A full practice final is 60 multiple-choice questions plus 6 free-response
-   questions (one per unit), weighted 50/50 like the AP exam.
+   questions (one per unit), weighted 50/50 like the AP exam. The Full AP exam has the real exam's shape over Units 1–9:
+   60 multiple-choice questions, as many from each unit as the AP unit weights give it, then 7 free-response questions
+   (3 long, 4 short), AP-style questions only.
 2. **Every answer is explained.** Each choice has its own rationale: why the right one is right, and for each wrong one
    the specific mistake that leads to it. Each question also has a full worked solution and a one-sentence takeaway.
 3. **Free response is scored against a guideline.** Each part lists what earns each point, a model answer and the

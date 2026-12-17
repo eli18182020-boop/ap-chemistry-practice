@@ -71,9 +71,13 @@ await step('home layout', async () => {
     const p = await browser.newPage({ viewport: { width: w, height: 900 } })
     await p.goto(url + '#home'); await p.waitForSelector('text=Class-style MCQ final'); await p.waitForTimeout(250)
     const over = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
-    const ap = await rowsOf(p, '.cards-4'), te = await rowsOf(p, '[aria-labelledby="h-teacher"]')
+    // the five AP-format cards: the two full-length exams over three shorter cards (2+3), then 2+2 with the last card across
+    // the row (2+2+1, the 1 full width), then stacked; the three in the teacher's format: 3 across, then stacked
+    const ap = await rowsOf(p, '.cards-5'), te = await rowsOf(p, '[aria-labelledby="h-teacher"]')
     const even = rows => rows.every(n => n === rows[0])
-    ok(over <= 0 && even(ap) && even(te) && ap.reduce((a, b) => a + b, 0) === 4 && te.reduce((a, b) => a + b, 0) === 3, `${w} px wide: no sideways scroll (${over}), full rows of cards (${ap.join('+')} and ${te.join('+')})`)
+    const lastAcross = await p.$eval('.cards-5', g => { const c = g.lastElementChild.getBoundingClientRect(), r = g.getBoundingClientRect(); return c.width >= r.width - 2 })
+    const apOk = { 1280: ap.join('+') === '2+3', 820: ap.join('+') === '2+2+1' && lastAcross, 390: even(ap) && ap.length === 5 }[w]
+    ok(over <= 0 && apOk && even(te) && ap.reduce((a, b) => a + b, 0) === 5 && te.reduce((a, b) => a + b, 0) === 3, `${w} px wide: no sideways scroll (${over}), no card alone on a part-filled row (${ap.join('+')} and ${te.join('+')})`)
     const clipped = await p.$$eval('article.preset', as => as.filter(a => a.scrollWidth > a.clientWidth + 1 || [...a.querySelectorAll('.chip, .btn, .seg')].some(c => c.getBoundingClientRect().right > a.getBoundingClientRect().right + 1)).map(a => a.querySelector('h3').textContent))
     ok(clipped.length === 0, `${w} px wide: nothing sticks out of a card` + (clipped.length ? ': ' + clipped.join(', ') : ''))
     if (w !== 1280) await p.locator('section[aria-labelledby="h-start"]').screenshot({ path: SHOTS + 'classmcq-home-' + w + '.png' })

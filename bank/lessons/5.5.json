@@ -1,0 +1,763 @@
+{
+ "kind": "lesson",
+ "topic": "5.5",
+ "minutes": 25,
+ "hook": "In the air around you, every molecule is hit by other molecules about seven billion times each second. A balloon of hydrogen and oxygen holds molecules that collide just as often and could react explosively, yet the mixture can sit unchanged for years until a spark sets it off. If molecules collide so often, why do so few of those collisions produce a reaction?",
+ "goals": [
+  "Explain why reactant particles must collide for an elementary reaction to occur",
+  "Identify the two requirements for a successful collision: enough energy (at least E<sub>a</sub>) and a suitable orientation",
+  "Explain why only a small fraction of collisions leads to reaction, and connect the rate to the number of successful collisions per second",
+  "Use a Maxwell–Boltzmann distribution to estimate the fraction of particles with energy at least E<sub>a</sub> and how it changes with temperature",
+  "Justify, at the particle level, how changes in concentration, temperature and surface area change the rate"
+ ],
+ "builds": [
+  "3.5",
+  "5.1",
+  "5.4"
+ ],
+ "sections": [
+  {
+   "heading": "No collision, no reaction",
+   "body": "<p>A chemical reaction rearranges atoms: some bonds break and new ones form. Bonds are made of shared electrons, and the electrons of one particle can only interact with those of another when the two particles are very close, within about the length of a bond. So, for any step that involves two particles, <b>the particles must collide</b> before anything can happen. The collision is the moment when the electron clouds push into each other, old bonds are strained and new bonds can begin to form.</p><p>This is the <b>collision model</b> (collision theory): the rate of an elementary reaction is set by how often reactant particles collide and by what fraction of those collisions actually lead to products.</p><p>Collisions are extremely frequent. A gas molecule at 1 atm and 25 °C travels at several hundred meters per second and collides with another molecule billions of times per second. In a liquid solution, particles are packed together and jostle against their neighbors constantly; two dissolved reactant particles that meet stay next to each other, surrounded by solvent, for many collisions before they drift apart. Either way, the supply of collisions is enormous, and the rest of the story is about which collisions succeed.</p><p>Even a unimolecular step depends on collisions: the one particle that breaks apart got the energy to do so from collisions with its neighbors just before.</p>",
+   "callout": {
+    "kind": "key",
+    "text": "For an elementary reaction to happen, reactant particles must collide so that bonds can begin to break and form."
+   },
+   "covers": [
+    "5.5.A.1"
+   ]
+  },
+  {
+   "heading": "Requirement 1: enough energy",
+   "body": "<p>When two molecules approach, their electron clouds repel. The faster they are moving toward each other, the closer they get before they stop. During the collision their <b>kinetic energy is converted into potential energy</b>: the clouds are squeezed and the old bonds are stretched.</p><ul><li>If the collision energy is small, the molecules slow down, stop, and fly apart again unchanged, like a ball rolled gently up a hill that rolls back down.</li><li>If the collision energy is at least a certain minimum, the old bonds stretch far enough to break while the new bonds form, and the particles pass over the top into products.</li></ul><p>That minimum energy is the <b>activation energy</b>, E<sub>a</sub>. It is the height of the energy barrier between reactants and products (topic 5.6 draws it as a hill on an energy profile). E<sub>a</sub> is a property of the reaction pathway: it does not change when you change the temperature or the concentrations. Only a different pathway, such as one offered by a catalyst, has a different E<sub>a</sub>.</p><p>The energy that counts is the energy of the collision, mostly the kinetic energy with which the particles come together, plus any energy stored in their vibrations.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Qualitative energy profile: the energy rises from the reactants to a peak and falls to the lower products. A double-headed arrow labeled Ea spans from the reactant level to the peak. A collision must supply at least this much energy to get over the barrier.",
+     "yLabel": "Potential energy",
+     "path": [
+      {
+       "e": 50,
+       "label": "Reactants"
+      },
+      {
+       "ts": 110
+      },
+      {
+       "e": 25,
+       "label": "Products"
+      }
+     ],
+     "arrows": [
+      {
+       "label": "Ea",
+       "from": 50,
+       "to": 110,
+       "at": 0.3
+      }
+     ]
+    }
+   ],
+   "covers": [
+    "5.5.A.2"
+   ]
+  },
+  {
+   "heading": "Requirement 2: the right orientation",
+   "body": "<p>Energy is not enough. The particles must also meet in a way that brings together the atoms that need to bond. Consider the elementary step</p><p>CO(g) + NO<sub>2</sub>(g) → CO<sub>2</sub>(g) + NO(g)</p><p>An O atom has to move from NO<sub>2</sub> to the C atom of CO. That can only happen if the <b>C end</b> of CO hits one of the <b>O atoms</b> of NO<sub>2</sub>. If the O end of CO hits the N atom instead, no C–O bond can form, and the molecules bounce apart unchanged however hard they hit.</p><p>The particle diagrams show this demonstration: the same pair of molecules, two possible outcomes. Only the collision with the correct orientation produces CO<sub>2</sub> and NO.</p><ul><li>For two single atoms, orientation hardly matters: an atom looks the same from every side.</li><li>For larger molecules, only a small part of the molecule may be the reactive site, so only a small fraction of collisions is correctly lined up. This is one reason reactions of big molecules can be slow even when E<sub>a</sub> is modest, and one way enzymes speed reactions: they hold the reactants in the right orientation (topic 5.11).</li></ul>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Three boxes. Before: one CO molecule and one NO2 molecule approaching. After a collision with the correct orientation (the C end of CO hits an O of NO2): one CO2 molecule and one NO molecule. After a collision with the wrong orientation (the O end of CO hits the N of NO2): still one CO and one NO2, unchanged.",
+     "atoms": {
+      "C": {
+       "label": "C",
+       "size": 0.9,
+       "tone": 5
+      },
+      "O": {
+       "label": "O",
+       "size": 0.9,
+       "tone": 2
+      },
+      "N": {
+       "label": "N",
+       "size": 0.95,
+       "tone": 4
+      }
+     },
+     "boxes": [
+      {
+       "title": "Before the collision",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "C",
+          "O"
+         ],
+         "n": 1
+        },
+        {
+         "mol": [
+          "N",
+          "O",
+          "O"
+         ],
+         "n": 1,
+         "shape": "bent"
+        }
+       ]
+      },
+      {
+       "title": "After: C hits O (correct)",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "C",
+          "O",
+          "O"
+         ],
+         "n": 1,
+         "shape": "linear"
+        },
+        {
+         "mol": [
+          "N",
+          "O"
+         ],
+         "n": 1
+        }
+       ]
+      },
+      {
+       "title": "After: O hits N (wrong)",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "C",
+          "O"
+         ],
+         "n": 1
+        },
+        {
+         "mol": [
+          "N",
+          "O",
+          "O"
+         ],
+         "n": 1,
+         "shape": "bent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "exam",
+    "text": "When you describe a successful (effective) collision, name both requirements: energy at least equal to E<sub>a</sub> and an orientation that lets the bonds rearrange."
+   },
+   "covers": [
+    "5.5.A.2"
+   ]
+  },
+  {
+   "heading": "Only a tiny fraction of collisions succeed",
+   "body": "<p>Put the two requirements together. Of all the collisions per second, only those with enough energy <i>and</i> the right orientation are <b>effective collisions</b>, and the rate of the reaction is the number of effective collisions per liter per second (converted to moles).</p><p>How small is the fraction? A demonstration with real orders of magnitude, for a typical gas at 1 atm and 25 °C (about 0.041 M):</p><ul><li>Molecules collide about 9 × 10<sup>31</sup> times per liter per second, which is about 1.5 × 10<sup>8</sup> mol of collisions per liter per second.</li><li>If every collision reacted, all 0.041 M of reactant would be gone in about 0.041/(1.5 × 10<sup>8</sup>) ≈ 3 × 10<sup>−10</sup> s, less than a billionth of a second. Real reactions take seconds to years, so almost every collision must fail.</li><li>With E<sub>a</sub> = 50 kJ/mol, only about 2 collisions in a billion have enough energy at 25 °C; with E<sub>a</sub> = 100 kJ/mol, only about 3 in 10<sup>18</sup>. Orientation cuts the number further.</li></ul><p>The table follows those collisions through the two filters. Notice how strongly the result depends on E<sub>a</sub>: doubling the barrier from 50 to 100 kJ/mol makes the rate smaller by a factor of about 6 × 10<sup>8</sup>, almost a billion. That is why reactions with large activation energies, like H<sub>2</sub> + O<sub>2</sub> at room temperature, are imperceptibly slow even though the molecules collide constantly.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Filter table for a gas at 1 atm and 25 °C. Collisions: 1.5 × 10^8 mol per liter per second. Fraction with energy at least Ea: about 1.7 × 10^−9 for Ea = 50 kJ/mol, about 3.0 × 10^−18 for Ea = 100 kJ/mol. Fraction correctly oriented: assumed 0.1. Resulting rate: about 0.025 M/s for Ea = 50 kJ/mol and about 4 × 10^−11 M/s for Ea = 100 kJ/mol.",
+     "headers": [
+      "Filter",
+      "E<sub>a</sub> = 50 kJ/mol",
+      "E<sub>a</sub> = 100 kJ/mol"
+     ],
+     "rows": [
+      [
+       "All collisions (mol per L per s)",
+       "1.5 × 10<sup>8</sup>",
+       "1.5 × 10<sup>8</sup>"
+      ],
+      [
+       "× fraction with energy ≥ E<sub>a</sub>",
+       "1.7 × 10<sup>−9</sup>",
+       "3.0 × 10<sup>−18</sup>"
+      ],
+      [
+       "× fraction with correct orientation (assumed)",
+       "0.1",
+       "0.1"
+      ],
+      [
+       "= rate (M/s)",
+       "about 0.025",
+       "about 4 × 10<sup>−11</sup>"
+      ]
+     ],
+     "caption": "Order-of-magnitude model. The energy fractions are estimates from the Maxwell–Boltzmann distribution at 298 K; you will not be asked to calculate them."
+    }
+   ],
+   "covers": [
+    "5.5.A.2"
+   ]
+  },
+  {
+   "heading": "The Maxwell–Boltzmann distribution: who has enough energy?",
+   "body": "<p>Why do only some collisions have enough energy? Because the particles in a sample do not all have the same energy. Collisions constantly trade energy back and forth, so at any moment a few particles are nearly at rest, most have energies near the middle, and a few have far more than average. The <b>Maxwell–Boltzmann distribution</b> (topic 3.5) is the graph of this spread: kinetic energy on the x-axis, the number of particles with that energy on the y-axis.</p><p>How to read it:</p><ul><li>The curve starts at zero (no particle has exactly zero energy), rises to a peak (the most common energy) and then falls off slowly in a long tail toward high energy. It is not symmetric.</li><li>The <b>total area</b> under the curve stands for all the particles in the sample.</li><li>Draw a vertical line at E<sub>a</sub>. The <b>area to the right of that line</b> stands for the particles with energy at least E<sub>a</sub>, and the fraction of the total area that lies there estimates the fraction of collisions energetic enough to react.</li></ul><p>For most reactions E<sub>a</sub> lies far out in the tail, well past the peak, so the shaded area is a tiny fraction of the whole. That picture is the visual reason most collisions fail.</p>",
+   "figures": [
+    {
+     "type": "mb",
+     "alt": "Maxwell–Boltzmann distribution of kinetic energy at one temperature. The curve rises from zero to a peak and has a long tail at high energy. A dashed vertical line marks Ea far to the right of the peak; the small area under the tail to the right of Ea is shaded, representing the particles with enough energy to react.",
+     "xLabel": "Kinetic energy",
+     "yLabel": "Number of particles",
+     "curves": [
+      {
+       "label": "One temperature",
+       "peak": 1.0
+      }
+     ],
+     "ea": {
+      "at": 2.0,
+      "label": "E<sub>a</sub>",
+      "shade": true
+     }
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "Area to the right of E<sub>a</sub> ÷ total area = the fraction of particles (and, approximately, of collisions) with enough energy to react."
+   },
+   "covers": [
+    "5.5.A.3"
+   ]
+  },
+  {
+   "heading": "Raising the temperature: the tail grows",
+   "body": "<p>Temperature is a measure of the average kinetic energy of the particles. Heat the sample and the whole distribution shifts toward higher energy. Because the number of particles has not changed, the area under the curve stays the same, so the curve must also <b>spread out</b>: at the higher temperature the peak is farther right and <b>lower</b>, and the high-energy tail is fatter.</p><p>Look at the area to the right of E<sub>a</sub>. The fixed line now cuts off a much larger area under the hot curve. A larger fraction of collisions have energy at least E<sub>a</sub>, so a larger fraction succeeds, and the rate rises.</p><p>Here is the surprising part, as a demonstration. Warm a sample from 25 °C to 35 °C:</p><ul><li>The average kinetic energy rises only by the ratio of Kelvin temperatures, 308/298 = 1.034, about 3%.</li><li>The average speed, and so the collision frequency, rises only about 1.7%.</li><li>But for E<sub>a</sub> = 50 kJ/mol the fraction of collisions with enough energy rises from about 1.7 × 10<sup>−9</sup> to about 3.3 × 10<sup>−9</sup>, nearly doubling.</li></ul><p>The rate nearly doubles even though the particles are only 3% more energetic on average, because the tail beyond E<sub>a</sub> is extremely sensitive to temperature. <b>The main reason a higher temperature increases the rate is the larger fraction of collisions with energy ≥ E<sub>a</sub></b>; more frequent collisions are a minor contribution. The larger E<sub>a</sub> is, the more sensitive the rate is to temperature.</p>",
+   "figures": [
+    {
+     "type": "mb",
+     "alt": "Maxwell–Boltzmann distributions of kinetic energy for the same sample at a lower temperature T1 and a higher temperature T2. The T2 curve has its peak farther to the right and lower, and it is broader with a longer high-energy tail; both curves enclose the same area. A dashed vertical line marks the activation energy Ea well to the right of both peaks, and the area to the right of Ea is shaded under each curve; the shaded area is clearly larger for T2.",
+     "xLabel": "Kinetic energy",
+     "yLabel": "Number of particles",
+     "curves": [
+      {
+       "label": "T<sub>1</sub>",
+       "peak": 1.0
+      },
+      {
+       "label": "T<sub>2</sub> (higher)",
+       "peak": 1.4
+      }
+     ],
+     "ea": {
+      "at": 2.3,
+      "label": "E<sub>a</sub>",
+      "shade": true
+     }
+    },
+    {
+     "type": "table",
+     "alt": "Effect of warming from 25 °C to 35 °C, for Ea = 50 kJ/mol: average kinetic energy multiplied by 1.034; collision frequency by about 1.017; fraction of collisions with energy at least Ea by about 1.9; overall rate by about 2.",
+     "headers": [
+      "Quantity (25 °C → 35 °C, E<sub>a</sub> = 50 kJ/mol)",
+      "Multiplied by"
+     ],
+     "rows": [
+      [
+       "Average kinetic energy (∝ T in K)",
+       "1.034"
+      ],
+      [
+       "Collision frequency (∝ average speed)",
+       "about 1.017"
+      ],
+      [
+       "Fraction of collisions with energy ≥ E<sub>a</sub>",
+       "about 1.9"
+      ],
+      [
+       "Rate (product of the above effects)",
+       "about 2"
+      ]
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "A higher temperature does not lower E<sub>a</sub>. The barrier stays the same; more collisions have enough energy to get over it."
+   },
+   "covers": [
+    "5.5.A.3",
+    "5.5.A.2"
+   ]
+  },
+  {
+   "heading": "Explaining rate changes with the collision model",
+   "body": "<p>Every rate factor from topic 5.1 can now be explained by asking two questions: does the change affect <b>how many collisions</b> happen per second, or <b>what fraction</b> of them succeed?</p><ul><li><b>Higher concentration</b> (or, for a gas, higher partial pressure from adding more gas or compressing it): more particles per liter, so more collisions per second. The fraction that succeeds is unchanged. This effect appears in the rate law through the concentration terms; k does not change.</li><li><b>Greater surface area</b> of a solid reactant (powder instead of a lump): more particles exposed, so more collisions per second at the surface. The fraction is unchanged.</li><li><b>Higher temperature</b>: a much larger fraction of collisions with energy ≥ E<sub>a</sub> (main effect), plus slightly more frequent collisions. This effect appears as a larger rate constant k.</li><li><b>Catalyst</b>: a different pathway with a lower E<sub>a</sub>, so a larger fraction of collisions has enough energy at the same temperature (topic 5.11); some catalysts also improve orientation.</li></ul><p>The rate law separates these neatly. In rate = k[A][B], the concentration terms count the collisions, and k holds the fraction that succeeds (energy and orientation), which is why k changes with temperature and with a catalyst but not with concentration.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "How each change affects collisions. Higher concentration or pressure: more collisions per second, same fraction with energy at least Ea, same orientation, k unchanged, rate increases. Larger surface area: more collisions, same fraction, k unchanged, rate increases. Higher temperature: slightly more collisions, much larger fraction with enough energy, k increases, rate increases. Catalyst: same collisions, larger fraction because Ea is lower, k increases, rate increases.",
+     "headers": [
+      "Change",
+      "Collisions per second",
+      "Fraction with energy ≥ E<sub>a</sub>",
+      "k",
+      "Rate"
+     ],
+     "rows": [
+      [
+       "Higher concentration or partial pressure",
+       "increases",
+       "same",
+       "same",
+       "increases"
+      ],
+      [
+       "Larger surface area of a solid",
+       "increases",
+       "same",
+       "same",
+       "increases"
+      ],
+      [
+       "Higher temperature",
+       "increases slightly",
+       "increases a lot (main effect)",
+       "increases",
+       "increases"
+      ],
+      [
+       "Catalyst (lower-E<sub>a</sub> pathway)",
+       "same",
+       "increases",
+       "increases",
+       "increases"
+      ]
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "Write the explanation as a chain: change → what it does to the collisions (number or fraction) → more effective collisions per second → greater rate."
+   },
+   "covers": [
+    "5.5.A.1",
+    "5.5.A.2"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "Rate as effective collisions per second",
+   "eq": "rate ∝ (collisions per second) × (fraction with energy ≥ E<sub>a</sub>) × (fraction with a suitable orientation)",
+   "meaning": "collisions per second per liter (often written Z; proportional to [A][B] for A + B); fraction with energy ≥ E<sub>a</sub> (often written f; a number between 0 and 1 that grows with temperature and shrinks with E<sub>a</sub>); orientation fraction (often written p; between 0 and 1, small for complicated molecules). Dividing the effective collisions per liter per second by 6.022 × 10<sup>23</sup> gives the rate in M/s.",
+   "why": "<p>This relationship is just careful counting with filters. Start with every collision that happens in one liter in one second. A reaction event needs a collision, so the rate can never be larger than that number. Now apply the first requirement: keep only the collisions with energy at least E<sub>a</sub>; that multiplies the count by the fraction f. Apply the second requirement: of those, keep only the ones lined up correctly; that multiplies by the fraction p. What is left is the number of effective collisions per liter per second, and each one turns reactant particles into product particles. Dividing by Avogadro's number turns particles per liter per second into moles per liter per second, M/s.</p><p>The equation also shows <i>where</i> each factor of topic 5.1 acts. Concentration and surface area change the first factor only. Temperature changes the second factor a lot and the first a little. E<sub>a</sub> (changed only by a new pathway, such as a catalyst) sits in the second factor, and molecular shape sits in the third. In a rate law, the first factor becomes the concentration terms and the other two are folded into k.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "A worked funnel: 1.0 × 10^30 collisions per liter per second; times the energy fraction 2.0 × 10^−8 gives 2.0 × 10^22; times the orientation fraction 0.10 gives 2.0 × 10^21 effective collisions per liter per second; divided by 6.022 × 10^23 gives a rate of 3.3 × 10^−3 M/s.",
+     "headers": [
+      "Step",
+      "Number per liter per second"
+     ],
+     "rows": [
+      [
+       "All collisions",
+       "1.0 × 10<sup>30</sup>"
+      ],
+      [
+       "× energy fraction 2.0 × 10<sup>−8</sup>",
+       "2.0 × 10<sup>22</sup>"
+      ],
+      [
+       "× orientation fraction 0.10",
+       "2.0 × 10<sup>21</sup> effective collisions"
+      ],
+      [
+       "÷ 6.022 × 10<sup>23</sup> per mol",
+       "3.3 × 10<sup>−3</sup> mol, so rate = 3.3 × 10<sup>−3</sup> M/s"
+      ]
+     ]
+    }
+   ],
+   "when": "A model for an elementary step, used for reasoning about rates and their changes. The individual factors are not given on the AP exam and are rarely calculated there; the exam asks you to reason with them qualitatively (which factor a change affects).",
+   "forms": [
+    "effective collisions = Z × f × p",
+    "rate (M/s) = Z × f × p/(6.022 × 10<sup>23</sup>)",
+    "f = effective collisions/(Z × p)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>In a gas mixture, reactant molecules collide 1.0 × 10<sup>30</sup> times per liter per second; a fraction 2.0 × 10<sup>−8</sup> of the collisions have enough energy, and 0.10 of those are correctly oriented. Find the rate in M/s. (Unknown: the rate.)</p>",
+     "setup": "<p>rate = (1.0 × 10<sup>30</sup> L<sup>−1</sup>·s<sup>−1</sup>)(2.0 × 10<sup>−8</sup>)(0.10)/(6.022 × 10<sup>23</sup> mol<sup>−1</sup>) = (2.0 × 10<sup>21</sup> L<sup>−1</sup>·s<sup>−1</sup>)/(6.022 × 10<sup>23</sup> mol<sup>−1</sup>)</p>",
+     "result": "rate = 3.3 × 10<sup>−3</sup> M/s"
+    },
+    {
+     "situation": "<p>A reaction runs at 5.0 × 10<sup>−4</sup> M/s. The collision frequency is 3.0 × 10<sup>31</sup> per liter per second and the orientation fraction is 0.20. What fraction of collisions have enough energy? (Unknown: f.)</p>",
+     "setup": "<p>Effective collisions = (5.0 × 10<sup>−4</sup> mol·L<sup>−1</sup>·s<sup>−1</sup>)(6.022 × 10<sup>23</sup> mol<sup>−1</sup>) = 3.0 × 10<sup>20</sup> L<sup>−1</sup>·s<sup>−1</sup>; f = (3.0 × 10<sup>20</sup>)/((3.0 × 10<sup>31</sup>)(0.20))</p>",
+     "result": "f = 5.0 × 10<sup>−11</sup> (about 1 collision in 20 billion)"
+    },
+    {
+     "situation": "<p>For the elementary step A + B → products, [A] is doubled at constant temperature. Which factors change, and by how much does the rate change? (Unknown: a ratio, by reasoning.)</p>",
+     "setup": "<p>Collisions per second ∝ [A][B]: × 2. Energy fraction: unchanged (same T, same E<sub>a</sub>). Orientation fraction: unchanged. Rate ratio = 2 × 1 × 1</p>",
+     "result": "The rate doubles; the fraction of collisions that succeed is unchanged."
+    },
+    {
+     "situation": "<p>Warming a gas from 298 K to 308 K raises the collision frequency by a factor of 1.017 and the energy fraction from 1.7 × 10<sup>−9</sup> to 3.3 × 10<sup>−9</sup>. By what factor does the rate change, and which effect dominates? (Unknown: a ratio; combining two changes.)</p>",
+     "setup": "<p>rate<sub>2</sub>/rate<sub>1</sub> = (1.017)(3.3 × 10<sup>−9</sup>/1.7 × 10<sup>−9</sup>) = (1.017)(1.94)</p>",
+     "result": "about 2.0 times faster; the energy fraction (×1.94) dominates the collision frequency (×1.017)"
+    },
+    {
+     "situation": "<p>An enzyme binds two reactant molecules so that they are held in the reactive orientation, raising the orientation fraction from 0.010 to 0.50, with no change in the other factors. By what factor does the rate change? (Unknown: a ratio from the orientation factor.)</p>",
+     "setup": "<p>rate<sub>2</sub>/rate<sub>1</sub> = 0.50/0.010</p>",
+     "result": "50 times faster"
+    },
+    {
+     "situation": "<p>A mixture of the gases in A(g) + B(g) → products is compressed to one-third of its volume at constant temperature. By what factor does the rate change? (Combine with concentration = n/V.)</p>",
+     "setup": "<p>[A] × 3 and [B] × 3, so collisions per second × (3)(3); energy and orientation fractions unchanged</p>",
+     "result": "9 times faster"
+    }
+   ]
+  },
+  {
+   "name": "Average kinetic energy and absolute temperature",
+   "eq": "KE<sub>avg</sub> ∝ T (in kelvins), so KE<sub>avg,2</sub>/KE<sub>avg,1</sub> = T<sub>2</sub>/T<sub>1</sub>",
+   "meaning": "KE<sub>avg</sub> = average kinetic energy of the particles; T = absolute temperature in K (T = °C + 273); for one substance, KE = ½mv<sup>2</sup> means the average speed grows as √T",
+   "why": "<p>Kinetic molecular theory (topic 3.5) says that temperature <i>is</i> a measure of the average kinetic energy of the particles. On the Kelvin scale, zero means the lowest possible energy of motion, so twice the kelvins means twice the average kinetic energy: a direct proportion. The Celsius scale has an arbitrary zero (the freezing point of water), which is why you can never take ratios of Celsius temperatures: going from 10 °C to 20 °C is going from 283 K to 293 K, an increase of only 3.5%.</p><p>Because KE = ½mv<sup>2</sup>, the average speed of particles of one mass grows only as the square root of T. So collisions become only slightly more frequent when a sample is warmed. This relationship is the key evidence for the main idea of this topic: a 10 K rise barely changes the average energy or the collision frequency, yet it can double the rate. The doubling must come from the large change in the small high-energy tail, the fraction of collisions with energy ≥ E<sub>a</sub>.</p>",
+   "when": "Always use kelvins. The proportion holds for the average kinetic energy of any sample (gas, liquid or solid particles); the speed relation (√T) compares particles of the same mass. It says nothing directly about the fraction above E<sub>a</sub>, which rises far faster than T.",
+   "forms": [
+    "T<sub>2</sub> = T<sub>1</sub> × (KE<sub>avg,2</sub>/KE<sub>avg,1</sub>)",
+    "v<sub>2</sub>/v<sub>1</sub> = √(T<sub>2</sub>/T<sub>1</sub>) (same particles)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>A reaction mixture is warmed from 25 °C to 35 °C. By what factor does the average kinetic energy of the particles increase? (Unknown: a ratio; unit conversion.)</p>",
+     "setup": "<p>T<sub>1</sub> = 25 + 273 = 298 K; T<sub>2</sub> = 35 + 273 = 308 K; ratio = 308 K/298 K</p>",
+     "result": "1.034, an increase of only about 3.4%"
+    },
+    {
+     "situation": "<p>A student says that heating from 25 °C to 50 °C doubles the average kinetic energy. Test the claim. (Unknown: a ratio; the Celsius trap.)</p>",
+     "setup": "<p>ratio = (50 + 273) K/(25 + 273) K = 323 K/298 K</p>",
+     "result": "1.084: the average kinetic energy rises about 8%, not 100%."
+    },
+    {
+     "situation": "<p>To what Celsius temperature must a sample at 25 °C be heated to double the average kinetic energy of its particles? (Unknown: a temperature.)</p>",
+     "setup": "<p>T<sub>2</sub> = 2 × 298 K = 596 K; in °C: 596 − 273</p>",
+     "result": "T<sub>2</sub> = 596 K = 323 °C"
+    },
+    {
+     "situation": "<p>By what factor does the average speed of gas molecules increase from 298 K to 308 K, and what does that say about the collision frequency? (Combine with KE = ½mv<sup>2</sup>.)</p>",
+     "setup": "<p>v<sub>2</sub>/v<sub>1</sub> = √(308 K/298 K) = √1.034</p>",
+     "result": "1.017: speeds and collision frequency rise less than 2%, far too little to explain a doubled rate."
+    }
+   ]
+  },
+  {
+   "name": "Fraction of particles with enough energy",
+   "eq": "fraction with E ≥ E<sub>a</sub> = (area under the Maxwell–Boltzmann curve to the right of E<sub>a</sub>)/(total area under the curve)",
+   "meaning": "E = kinetic energy of a particle; E<sub>a</sub> = activation energy (kJ/mol); the area under the curve between two energies = the number of particles with energies in that range; the total area = all particles",
+   "why": "<p>A Maxwell–Boltzmann curve is a smoothed histogram. Sort the particles into energy ranges and draw a bar for each range whose height is the number of particles in it; make the ranges narrower and narrower and the tops of the bars become the curve. That is why <b>area means number of particles</b>: adding up bars is adding up particles. The particles that can react are the ones in the bars beyond E<sub>a</sub>, so the fraction that can react is that part of the area divided by the whole.</p><p>The table is a model sample of 10,000 gas particles sorted by kinetic energy at 300 K and at 400 K (calculated from the Maxwell–Boltzmann distribution). Count the bars beyond E<sub>a</sub> = 15 kJ/mol: 73 particles at 300 K but 290 at 400 K, four times as many, although the average kinetic energy rose only by 400/300 = 1.33 (from about 3.7 to 5.0 kJ/mol). The low-energy rows lose particles and every high-energy row gains them: the curve flattens and spreads, keeping the same total.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Model sample of 10,000 particles sorted by kinetic energy. At 300 K: 0–2.5 kJ/mol 4,285; 2.5–5 3,110; 5–7.5 1,495; 7.5–10 653; 10–12.5 273; 12.5–15 111; 15 or more 73. At 400 K: 3,186; 2,909; 1,792; 1,004; 538; 281; 290. Particles at or above 15 kJ/mol: 73 at 300 K, 290 at 400 K.",
+     "headers": [
+      "Kinetic energy range (kJ/mol)",
+      "Particles at 300 K",
+      "Particles at 400 K"
+     ],
+     "rows": [
+      [
+       "0 to 2.5",
+       "4,285",
+       "3,186"
+      ],
+      [
+       "2.5 to 5",
+       "3,110",
+       "2,909"
+      ],
+      [
+       "5 to 7.5",
+       "1,495",
+       "1,792"
+      ],
+      [
+       "7.5 to 10",
+       "653",
+       "1,004"
+      ],
+      [
+       "10 to 12.5",
+       "273",
+       "538"
+      ],
+      [
+       "12.5 to 15",
+       "111",
+       "281"
+      ],
+      [
+       "15 or more",
+       "73",
+       "290"
+      ],
+      [
+       "Total",
+       "10,000",
+       "10,000"
+      ]
+     ],
+     "caption": "The bars of a Maxwell–Boltzmann curve, in numbers: heating moves particles out of the low-energy rows and into the tail."
+    }
+   ],
+   "when": "Read qualitatively from a Maxwell–Boltzmann graph (compare shaded areas), or count from a table of energy ranges. E<sub>a</sub> stays at the same position when the temperature changes; it moves left only for a different pathway (a catalyst). The fraction of particles is used as an estimate of the fraction of collisions.",
+   "forms": [
+    "number with E ≥ E<sub>a</sub> = fraction × total number"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Using the table, what fraction of the particles at 300 K have kinetic energy of at least 15 kJ/mol? (Unknown: a fraction.)</p>",
+     "setup": "<p>fraction = 73/10,000</p>",
+     "result": "0.0073, that is 0.73%"
+    },
+    {
+     "situation": "<p>For E<sub>a</sub> = 15 kJ/mol, by what factor does the number of particles with enough energy increase from 300 K to 400 K? (Unknown: a ratio.)</p>",
+     "setup": "<p>ratio = 290/73</p>",
+     "result": "about 4.0 (while the average kinetic energy rises only by 1.33)"
+    },
+    {
+     "situation": "<p>A catalyst provides a pathway with E<sub>a</sub> = 10 kJ/mol instead of 15 kJ/mol. At 300 K, how many of the 10,000 particles now have enough energy, and by what factor does this number increase? (Unknown: a count; moving the E<sub>a</sub> line.)</p>",
+     "setup": "<p>Particles with E ≥ 10 kJ/mol = 273 + 111 + 73 = 457; ratio = 457/73</p>",
+     "result": "457 particles, about 6.3 times as many"
+    },
+    {
+     "situation": "<p>Compare the effect of warming from 300 K to 400 K for E<sub>a</sub> = 10 kJ/mol and for E<sub>a</sub> = 15 kJ/mol. Which barrier makes the rate more sensitive to temperature? (Unknown: a comparison of two ratios.)</p>",
+     "setup": "<p>E<sub>a</sub> = 10: (538 + 281 + 290)/457 = 1,109/457 = 2.4; E<sub>a</sub> = 15: 290/73 = 4.0</p>",
+     "result": "The larger barrier (15 kJ/mol) gives the larger increase: reactions with larger E<sub>a</sub> are more sensitive to temperature."
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "collision model (collision theory)",
+   "def": "The model in which the rate of an elementary reaction depends on how often reactant particles collide and on the fraction of those collisions that have enough energy and a suitable orientation."
+  },
+  {
+   "term": "effective (successful) collision",
+   "def": "A collision with energy at least equal to E<sub>a</sub> and an orientation that allows the bonds to rearrange, so that products form."
+  },
+  {
+   "term": "activation energy (E<sub>a</sub>)",
+   "def": "The minimum collision energy needed for a reaction to occur by a given pathway; the height of the energy barrier between reactants and the transition state."
+  },
+  {
+   "term": "orientation",
+   "def": "The way two particles are lined up when they collide; only orientations that bring the reacting atoms together can lead to products."
+  },
+  {
+   "term": "collision frequency",
+   "def": "The number of collisions per unit volume per unit time; it increases with concentration (or partial pressure) and, slightly, with temperature."
+  },
+  {
+   "term": "Maxwell–Boltzmann distribution",
+   "def": "A graph of the number of particles against kinetic energy (or speed) at a given temperature; the area under the curve represents the number of particles."
+  },
+  {
+   "term": "temperature",
+   "def": "A measure of the average kinetic energy of the particles of a sample; the average kinetic energy is proportional to the Kelvin temperature."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Explaining a temperature effect with a Maxwell–Boltzmann graph (free-response style)",
+   "problem": "<p>The rate of the reaction 2 HI(g) → H<sub>2</sub>(g) + I<sub>2</sub>(g) increases greatly when the temperature is raised from T<sub>1</sub> to T<sub>2</sub>. Using the Maxwell–Boltzmann distributions shown, explain why the rate increases. Your explanation should refer to particle collisions.</p>",
+   "figures": [
+    {
+     "type": "mb",
+     "alt": "Maxwell–Boltzmann distributions of kinetic energy for the same sample at a lower temperature T1 and a higher temperature T2. The T2 curve has its peak farther to the right and lower, and it is broader with a longer high-energy tail; both curves enclose the same area. A dashed vertical line marks the activation energy Ea well to the right of both peaks, and the area to the right of Ea is shaded under each curve; the shaded area is clearly larger for T2.",
+     "xLabel": "Kinetic energy",
+     "yLabel": "Number of particles",
+     "curves": [
+      {
+       "label": "T<sub>1</sub>",
+       "peak": 1.0
+      },
+      {
+       "label": "T<sub>2</sub> (higher)",
+       "peak": 1.4
+      }
+     ],
+     "ea": {
+      "at": 2.3,
+      "label": "E<sub>a</sub>",
+      "shade": true
+     }
+    }
+   ],
+   "steps": [
+    "<p>Identify what the graph shows: the distribution of kinetic energies at the two temperatures, with the activation energy E<sub>a</sub> marked. The shaded areas to the right of E<sub>a</sub> represent the particles with enough energy to react.</p>",
+    "<p>Claim: at T<sub>2</sub>, a greater fraction of the collisions between HI molecules have energy equal to or greater than E<sub>a</sub>.</p>",
+    "<p>Evidence: the area under the T<sub>2</sub> curve to the right of E<sub>a</sub> is larger than the area under the T<sub>1</sub> curve to the right of E<sub>a</sub>, while the total areas (total numbers of molecules) are the same.</p>",
+    "<p>Reasoning: a reaction occurs only when molecules collide with energy at least E<sub>a</sub> and a suitable orientation. With a larger fraction of collisions energetic enough, more collisions per second are effective, so the rate is greater. (The molecules also collide slightly more often at T<sub>2</sub>, but that is a minor effect.)</p>",
+    "<p>Check what not to say: E<sub>a</sub> is the same at both temperatures (the dashed line did not move), so do not claim the activation energy was lowered.</p>"
+   ],
+   "answer": "At T<sub>2</sub> a larger fraction of collisions have energy ≥ E<sub>a</sub> (larger area right of E<sub>a</sub>), so more collisions per second are effective and the rate increases."
+  },
+  {
+   "title": "Concentration or temperature: which one changes k? (free-response style)",
+   "problem": "<p>For the elementary step NO(g) + O<sub>3</sub>(g) → NO<sub>2</sub>(g) + O<sub>2</sub>(g), doubling [NO] at constant temperature doubles the rate, and raising the temperature by 10 °C at constant concentrations also roughly doubles the rate. Explain, at the particle level, why each change increases the rate, and explain why only the temperature change increases the rate constant k.</p>",
+   "steps": [
+    "<p>Doubling [NO]: twice as many NO molecules per liter means twice as many NO–O<sub>3</sub> collisions per second. The fraction of collisions with energy ≥ E<sub>a</sub> and the right orientation is unchanged, so the number of effective collisions per second doubles, and so does the rate.</p>",
+    "<p>Raising the temperature: the average kinetic energy increases, so a greater fraction of the collisions have energy ≥ E<sub>a</sub>. More effective collisions occur per second although the number of collisions has barely changed.</p>",
+    "<p>Connect to the rate law, rate = k[NO][O<sub>3</sub>]. The concentration change is already accounted for by the term [NO], so k stays the same. The temperature change increases the fraction of successful collisions, which is not a concentration term; it is contained in k, so k increases.</p>"
+   ],
+   "answer": "More [NO] gives more collisions per second with the same success fraction (k unchanged); higher temperature gives a larger fraction of collisions with energy ≥ E<sub>a</sub>, which is part of k (k increases)."
+  },
+  {
+   "title": "How small is the successful fraction? A collision count",
+   "problem": "<p>In a gas mixture at 300 K, molecules of A and B collide 3.6 × 10<sup>31</sup> times per liter per second. Only 1.0 × 10<sup>−12</sup> of these collisions have energy at least E<sub>a</sub>, and 0.25 of those are correctly oriented.</p><p>(a) What would the rate be (M/s) if every collision reacted? (b) What is the actual rate? (c) What fraction of all collisions is effective? (d) After heating, the energy fraction becomes 4.0 × 10<sup>−12</sup> and the collision frequency rises by 3%. Find the new rate.</p>",
+   "steps": [
+    "<p>Plan: rate = (collisions per liter per second) × (energy fraction) × (orientation fraction), divided by Avogadro's number to change particles into moles.</p>",
+    "<p>(a) All collisions in moles: (3.6 × 10<sup>31</sup> L<sup>−1</sup>·s<sup>−1</sup>)/(6.022 × 10<sup>23</sup> mol<sup>−1</sup>) = 6.0 × 10<sup>7</sup> M/s. A reaction this fast would be over in far less than a microsecond.</p>",
+    "<p>(b) Effective collisions: (3.6 × 10<sup>31</sup>)(1.0 × 10<sup>−12</sup>)(0.25) = 9.0 × 10<sup>18</sup> L<sup>−1</sup>·s<sup>−1</sup>. In moles: (9.0 × 10<sup>18</sup>)/(6.022 × 10<sup>23</sup>) = 1.5 × 10<sup>−5</sup> M/s.</p>",
+    "<p>(c) Effective fraction = (1.0 × 10<sup>−12</sup>)(0.25) = 2.5 × 10<sup>−13</sup>, about 1 collision in 4 trillion.</p>",
+    "<p>(d) Only the energy fraction (× 4.0) and the collision frequency (× 1.03) change: new rate = (1.5 × 10<sup>−5</sup> M/s)(4.0)(1.03) = 6.2 × 10<sup>−5</sup> M/s. Almost all of the increase comes from the energy fraction.</p>"
+   ],
+   "answer": "(a) 6.0 × 10<sup>7</sup> M/s; (b) 1.5 × 10<sup>−5</sup> M/s; (c) 2.5 × 10<sup>−13</sup>; (d) 6.2 × 10<sup>−5</sup> M/s."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "A higher temperature increases the rate because the particles collide more often.",
+   "right": "The main reason is that a larger fraction of collisions have energy ≥ E<sub>a</sub>; the increase in collision frequency is small."
+  },
+  {
+   "wrong": "A higher temperature lowers the activation energy.",
+   "right": "E<sub>a</sub> is unchanged by temperature; more particles have at least that energy. Only a new pathway (a catalyst) lowers E<sub>a</sub>."
+  },
+  {
+   "wrong": "A higher concentration gives the particles more energy, so more collisions succeed.",
+   "right": "A higher concentration only gives more collisions per second; the fraction that succeeds is unchanged."
+  },
+  {
+   "wrong": "Every collision with enough energy produces products.",
+   "right": "The particles must also have an orientation that lets the bonds rearrange; state both requirements."
+  },
+  {
+   "wrong": "Drawing the higher-temperature Maxwell–Boltzmann curve taller than the lower-temperature one.",
+   "right": "The number of particles is the same, so the area is the same: the hotter curve is lower, broader and peaks farther right."
+  },
+  {
+   "wrong": "Moving the E<sub>a</sub> line when the temperature changes.",
+   "right": "E<sub>a</sub> stays at the same energy; the curve changes. The line moves left only for a catalyzed pathway."
+  },
+  {
+   "wrong": "Taking ratios of Celsius temperatures (\"50 °C is twice as hot as 25 °C\").",
+   "right": "Average kinetic energy is proportional to Kelvin temperature: 323 K/298 K = 1.08."
+  }
+ ],
+ "details": [
+  "In most reactions only a very small fraction of collisions is effective; if every collision reacted, gas reactions would finish in about a billionth of a second.",
+  "The area under a Maxwell–Boltzmann curve represents the total number of particles, so curves for the same sample at different temperatures enclose equal areas.",
+  "A Maxwell–Boltzmann curve is not symmetric: it rises steeply from zero and has a long tail on the high-energy side.",
+  "E<sub>a</sub> usually lies far to the right of the peak, in the tail, which is why a small temperature change has a large effect on the fraction above it.",
+  "Reactions with larger activation energies are more sensitive to temperature.",
+  "For many reactions near room temperature, a 10 °C rise roughly doubles the rate; this is a rough rule, not a law.",
+  "Concentration, partial pressure and surface area change the number of collisions per second, not the fraction that succeeds; k is unchanged.",
+  "Temperature and catalysts change the fraction of collisions that succeed; that is why they change k.",
+  "Orientation matters least for collisions between single atoms and most for large molecules with small reactive sites.",
+  "A unimolecular step also depends on collisions: the reacting particle is energized by collisions with its neighbors before it reacts.",
+  "Average kinetic energy ∝ Kelvin temperature; for the same substance, average speed ∝ √T."
+ ],
+ "exam": "<p>The collision model is the language of nearly every kinetics explanation on the AP exam. Multiple-choice questions ask which change increases the fraction of effective collisions (temperature or a catalyst, not concentration), what happens to a Maxwell–Boltzmann curve when the temperature rises (lower, broader peak shifted right; same area), or why a mixture of reactants that collide often does not react (few collisions have energy ≥ E<sub>a</sub> or the right orientation).</p><p>Free-response questions ask you to \"explain\" or \"justify\" a rate change in terms of collisions, often with a Maxwell–Boltzmann graph provided or to be drawn. To earn the point: for temperature, say that a greater <i>fraction</i> (or proportion) of collisions has energy equal to or greater than the activation energy, and cite the larger area to the right of E<sub>a</sub>; for concentration, say that the frequency of collisions increases. Answers that say only \"the molecules move faster\" or \"more collisions\" for a temperature change do not earn the point. If you draw a second curve, keep the area equal, make the peak lower and farther right, and leave E<sub>a</sub> where it is.</p>",
+ "checks": [
+  {
+   "q": "<p>Which change increases the fraction of collisions that have energy equal to or greater than the activation energy?</p>",
+   "choices": [
+    "Increasing the concentration of a reactant",
+    "Grinding a solid reactant into a powder",
+    "Raising the temperature"
+   ],
+   "answer": 2,
+   "rationales": [
+    "A higher concentration increases how many collisions occur per second, but each collision has the same energy distribution, so the fraction above E<sub>a</sub> is unchanged.",
+    "More surface area exposes more particles and increases the number of collisions per second, but it does not change their energies, so the fraction above E<sub>a</sub> is the same.",
+    "Correct. A higher temperature shifts the Maxwell–Boltzmann distribution to higher energies, so a larger fraction of collisions has energy ≥ E<sub>a</sub>."
+   ]
+  },
+  {
+   "q": "<p>A sample of gas is heated from 300 K to 400 K. Which statement describes how its Maxwell–Boltzmann distribution of kinetic energies changes?</p>",
+   "choices": [
+    "The peak moves to higher energy and becomes lower, and the area under the curve stays the same.",
+    "The peak moves to higher energy and becomes taller, because the particles have more energy.",
+    "The curve does not move, but the activation energy line moves to lower energy."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. The particles spread to higher energies; because the number of particles (the area) is unchanged, the broader curve must have a lower peak.",
+    "A taller and shifted curve would enclose a larger area, which would mean more particles; heating does not add particles, so the peak must drop.",
+    "The activation energy is a property of the pathway and does not change with temperature; it is the distribution of particle energies that shifts."
+   ]
+  },
+  {
+   "q": "<p>A mixture of H<sub>2</sub>(g) and O<sub>2</sub>(g) at 25 °C shows no detectable reaction for years, although its molecules collide billions of times per second. What is the best explanation?</p>",
+   "choices": [
+    "The molecules collide too rarely for any reaction to occur.",
+    "Almost none of the collisions have energy equal to or greater than the activation energy.",
+    "The reaction is endothermic, so it cannot occur at room temperature."
+   ],
+   "answer": 1,
+   "rationales": [
+    "The collisions are very frequent; the problem is not their number but the energy and orientation they have.",
+    "Correct. The activation energy is so large that only a vanishingly small fraction of collisions are energetic enough, so the rate is imperceptibly slow.",
+    "The reaction of hydrogen with oxygen is strongly exothermic; the slowness is a matter of activation energy, not of ΔH."
+   ]
+  },
+  {
+   "q": "<p>For the elementary step A(g) + B(g) → C(g), the partial pressure of A is doubled at constant temperature. Which statement is correct?</p>",
+   "choices": [
+    "The fraction of collisions that are effective doubles.",
+    "The number of collisions per second doubles, and the fraction that are effective is unchanged.",
+    "The activation energy decreases, so the rate doubles.",
+    "The rate constant k doubles."
+   ],
+   "answer": 1,
+   "rationales": [
+    "Doubling the pressure does not change the energies or orientations of the collisions, so the fraction that succeeds stays the same.",
+    "Correct. Twice as many A particles per liter give twice as many A–B collisions per second; with the same success fraction, the rate doubles.",
+    "E<sub>a</sub> depends on the pathway, not on how many particles are present; it is unchanged.",
+    "k depends on temperature and pathway, not on concentration; the doubled rate comes from the doubled [A] term in rate = k[A][B]."
+   ]
+  },
+  {
+   "q": "<p>Two molecules collide with energy greater than the activation energy, but no reaction occurs. Which is the most likely reason?</p>",
+   "choices": [
+    "The molecules were not oriented so that the reacting atoms could bond.",
+    "The collision had too much energy for the reaction to occur.",
+    "The temperature of the sample was too low."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. A successful collision needs both enough energy and a suitable orientation; with enough energy, a wrong orientation is the remaining reason for failure.",
+    "There is no upper energy limit in the collision model; any collision with energy at least E<sub>a</sub> and a correct orientation can react.",
+    "The temperature affects how many collisions have enough energy, but this particular collision already had more than E<sub>a</sub>, so temperature is not the reason."
+   ]
+  }
+ ],
+ "summary": [
+  "Particles must collide for an elementary reaction to occur, because bonds can only break and form when particles are close enough for their electrons to interact.",
+  "A collision is effective only if it has energy at least equal to the activation energy and an orientation that lets the bonds rearrange; in most reactions only a tiny fraction of collisions qualifies.",
+  "The rate is the number of effective collisions per second: (collisions per second) × (fraction with energy ≥ E<sub>a</sub>) × (fraction correctly oriented).",
+  "On a Maxwell–Boltzmann distribution, the area to the right of E<sub>a</sub> divided by the total area estimates the fraction of collisions with enough energy.",
+  "At a higher temperature the curve is lower, broader and shifted right with the same area, so the area beyond the fixed E<sub>a</sub> is larger; this, not the slightly greater collision frequency, is the main reason the rate rises.",
+  "Concentration, pressure and surface area change the number of collisions per second (k unchanged); temperature and catalysts change the fraction that succeeds (k changes)."
+ ]
+}

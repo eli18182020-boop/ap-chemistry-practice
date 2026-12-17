@@ -1,0 +1,433 @@
+// Logic tests for the Daily review (site/recall.js, App.Recall): node tests/recall.test.mjs
+// The scheduler, item derivation, sessions and storage run here against small fakes of App, Store, fetch and Gen with a fixed clock;
+// the views are checked in the browser (tests/browser/e2e-review.mjs).
+import fs from 'node:fs'
+import path from 'node:path'
+import vm from 'node:vm'
+import { fileURLToPath } from 'node:url'
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+
+let fails = 0, checks = 0
+const ok = (cond, msg) => { checks++; if (!cond) { fails++; console.log('  FAIL: ' + msg) } }
+const eq = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), msg + ' (got ' + JSON.stringify(a) + ', want ' + JSON.stringify(b) + ')')
+const clone = x => x === null || x === undefined ? x : JSON.parse(JSON.stringify(x))
+
+// ---------- fixtures ----------
+const TOPICS = []
+for (let u = 1; u <= 9; u++) for (let k = 1; k <= 10; k++) TOPICS.push({ id: u + '.' + k, unit: u, name: 'Topic ' + u + '.' + k })
+const B = { units: [1, 2, 3, 4, 5, 6, 7, 8, 9].map(u => ({ unit: u, name: 'Unit ' + u })), topics: TOPICS, topic: Object.fromEntries(TOPICS.map(t => [t.id, t])), byTopic: {}, notes: {} }
+TOPICS.forEach(t => { B.byTopic[t.id] = [] })
+B.byTopic['7.3'] = [{ id: 'q1', topic: '7.3' }, { id: 'q2', topic: '7.3' }, { id: 'q3', topic: '7.3', set: 's1' }, { id: 'q4', topic: '7.3' }]
+B.byTopic['7.4'] = [{ id: 'q9', topic: '7.4' }]
+function lesson73 () {
+  return {
+    topic: '7.3', unit: 7,
+    summary: ['K is products over reactants.', 'Solids and liquids are left out.', 'K depends only on temperature.'],
+    equations: [{ name: 'Equilibrium constant', eq: 'K = [C]/[A]', meaning: 'brackets are equilibrium molarities', why: '<p>Because rates are equal.</p>', when: 'at equilibrium', forms: ['[C] = K[A]'],
+      setups: [{ situation: '<p>[A] = 0.10, [C] = 0.40. Find K.</p>', setup: 'K = 0.40/0.10', result: 'K = 4.0' }, { situation: '<p>K = 2, [A] = 1. Find [C].</p>', setup: '[C] = 2(1)', result: '2 M' }] }],
+    terms: [{ term: 'equilibrium', def: 'Forward and reverse rates are equal.' }, { term: 'reaction quotient', def: 'Q, the same ratio at any moment.' }, { term: 'equilibrium', def: 'A duplicate term name.' }],
+    examples: [{ title: 'Finding K', problem: '<p>Find K.</p>', steps: ['<p>Write K.</p>', '<p>Substitute.</p>'], answer: 'K = 4' }],
+    mistakes: [{ wrong: 'Solids go in K.', right: 'Pure solids are left out.' }],
+    details: ['K has no units on the exam.'], exam: '<p>Expect K expressions.</p>',
+    checks: [{ q: '<p>Which is left out of K?</p>', choices: ['gas', 'solid', 'aqueous ion'], answer: 1, rationales: ['No.', 'Correct. Solids are constant.', 'No.'] }, { q: '<p>Broken check</p>', choices: ['only one'], answer: 0 }]
+  }
+}
+const CARDS7 = { kind: 'recall', unit: 7, cards: [
+  { id: 'r7.3-1', topic: '7.3', type: 'recall', q: '<p>Write K for A ⇌ 2B.</p>', a: '<p>K = [B]<sup>2</sup>/[A].</p>', points: ['products over reactants', 'coefficient becomes exponent'], covers: ['7.3.A.1'] },
+  { id: 'r7.3-2', topic: '7.3', type: 'why', q: '<p>Why are solids left out?</p>', a: '<p>Their concentration is constant.</p>', points: ['constant concentration', 'absorbed into K'] },
+  { id: 'r7.3-3', topic: '7.3', type: 'connect', q: '<p>Q and Le Châtelier?</p>', a: '<p>Q moves toward K.</p>', points: ['Q < K', 'forward shift'], links: ['7.4'] },
+  { id: 'r7.3-4', topic: '7.3', type: 'mystery', q: '<p>Unknown type becomes recall.</p>', a: '<p>Yes.</p>' },
+  { id: 'r7.3-5', topic: '7.3', type: 'why', q: '', a: '<p>No prompt: skipped.</p>' },
+  { id: 'r7.4-1', topic: '7.4', type: 'apply', q: '<p>Set up Q.</p>', a: '<p>Q = 2.</p>', points: ['Q expression', 'compare with K'] }
+] }
+const LESSONS_INDEX = { units: [], lessons: [{ topic: '7.3', unit: 7, minutes: 20 }, { topic: '1.1', unit: 1, minutes: 20 }] }
+const LESSON11 = { topic: '1.1', unit: 1, summary: ['The mole counts particles.'], terms: [{ term: 'mole', def: '6.022 × 10<sup>23</sup> particles' }] }
+
+// ---------- the sandbox ----------
+function makeSandbox (opts = {}) {
+  const files = Object.assign({
+    'data/lessons.json': LESSONS_INDEX, 'data/lessons-u7.json': [lesson73()], 'data/lessons-u1.json': [LESSON11],
+    'data/recall.json': { units: [7], topics: { '7.3': 4, '7.4': 1 } }, 'data/recall-u7.json': CARDS7
+  }, opts.files || {})
+  const store = { docs: opts.docs || {}, saves: [], loads: [], fail: opts.fail || {} }
+  const Store = {
+    mode: () => 'local',
+    load: name => { store.loads.push(name); if (store.fail[name]) return Promise.resolve({ value: null, sure: false }); return Promise.resolve({ value: clone(store.docs[name] === undefined ? null : store.docs[name]), sure: true }) },
+    save: (name, value) => { store.saves.push(name); if (value === null) delete store.docs[name]; else store.docs[name] = clone(value) },
+    flushAll: () => {}
+  }
+  const ctx = { console, Date, Math, JSON, Promise, setTimeout, clearTimeout, Object, Array, String, Number, isFinite, parseInt, parseFloat, RegExp, Error }
+  ctx.globalThis = ctx
+  ctx.fetch = url => files[url] === undefined ? Promise.resolve({ ok: false, status: 404, json: () => Promise.reject(new Error('404')) }) : Promise.resolve({ ok: true, json: () => Promise.resolve(clone(files[url])) })
+  ctx.Store = Store
+  ctx.Gen = { forTopic: t => (opts.gens || { '7.3': [{ id: 'eq-k' }, { id: 'eq-q' }] })[t] || [] }
+  const emitted = []
+  ctx.App = { S: { B, state: { seen: { q2: { n: 1, c: 1, last: 20000 } } }, ready: true }, views: {}, emit: (e, d) => emitted.push([e, d]), on: () => {} }
+  vm.createContext(ctx)
+  for (const f of ['rich.js', 'recall.js']) vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', f), 'utf8'), ctx, { filename: f })
+  const Rc = ctx.App.Recall
+  let now = opts.now || new Date(2026, 11, 17, 10, 0).getTime()
+  Rc._setClock(() => now)
+  return { ctx, Rc, C: Rc.core, store, emitted, setNow: t => { now = t }, getNow: () => now }
+}
+const { Rc, C, ctx } = makeSandbox()
+const I = C.IDX
+const T0 = C.dayOf(new Date(2026, 11, 17, 10, 0).getTime())
+
+// 1. days start at 4:00 local time
+{
+  const d16noon = C.dayOf(new Date(2026, 11, 16, 12, 0).getTime()), d17at1 = C.dayOf(new Date(2026, 11, 17, 1, 0).getTime()), d17at359 = C.dayOf(new Date(2026, 11, 17, 3, 59).getTime()), d17at4 = C.dayOf(new Date(2026, 11, 17, 4, 0).getTime())
+  ok(d17at1 === d16noon && d17at359 === d16noon, 'a review at 1 am or 3:59 counts for the previous day')
+  ok(d17at4 === d16noon + 1 && d17at4 === T0, 'the day changes at 4:00')
+  eq(new Date(C.dayStart(T0)).getHours(), 4, 'dayStart is 4:00 local time')
+  ok(C.dayOf(C.dayStart(T0)) === T0 && C.dayOf(C.dayStart(T0) - 1) === T0 - 1, 'dayStart and dayOf agree at the boundary')
+  eq(C.dayFromISO(C.isoOfDay(T0)), T0, 'ISO dates round-trip to day numbers')
+  ok(C.dayFromISO('2026-13-40') === null || typeof C.dayFromISO('2026-13-40') === 'number', 'a malformed date does not throw')
+  ok(C.dayFromISO('') === null && C.dayFromISO('soon') === null, 'empty or non-date strings give null')
+}
+
+// 2. new items and learning
+{
+  const o = { id: 'L:7.3:term:abc', unit: 7 }
+  const a = C.schedule(null, 1, T0, o)
+  ok(a[I.PHASE] === 1 && a[I.DUE] === T0 && a[I.FAILS] === 1 && a[I.IVL] === 0, 'Again on a new item: learning, due again today, one fail')
+  const a2 = C.schedule(a, 1, T0, o)
+  ok(a2[I.FAILS] === 1, 'a second Again the same day does not count as another fail')
+  const h = C.schedule(null, 2, T0, o), gd = C.schedule(null, 3, T0, o), ez = C.schedule(null, 4, T0, o)
+  ok(h[I.DUE] === T0 + 1 && gd[I.DUE] === T0 + 1 && ez[I.DUE] === T0 + 4, 'new: Hard and Good → 1 day, Easy → 4 days')
+  ok(gd[I.PHASE] === 2 && gd[I.EASE] === 250 && gd[I.REPS] === 1 && gd[I.LAST] === T0, 'a graduated item is in review with ease 2.5')
+  const g2 = C.schedule(a, 3, T0, o)
+  ok(g2[I.DUE] === T0 + 1 && g2[I.PHASE] === 2, 'after Again, a Good answer in the same session gives 1 day')
+  eq(C.preview(null, T0, o), [0, 1, 1, 4], 'previews of a new item: a few cards, 1, 1, 4 days')
+  eq(C.fmtIvl(0) + '|' + C.fmtIvl(1) + '|' + C.fmtIvl(12) + '|' + C.fmtIvl(90) + '|' + C.fmtIvl(365), 'In a few cards|1 day|12 days|about 3 months|about 1 year', 'interval labels')
+}
+
+// 3. repeated Good from new gives roughly 1, 3, 8, 20, 50
+{
+  const o = { id: 'L:7.3:eq:seq', unit: 7, maxIvl: 3650 }
+  let s = null, d = T0
+  const ivls = []
+  for (let k = 0; k < 6; k++) { s = C.schedule(s, 3, d, o); ivls.push(s[I.IVL]); d = s[I.DUE] }
+  ok(ivls[0] === 1 && ivls[1] === 3, 'Good, Good: 1 then 3 days (' + ivls.join(', ') + ')')
+  ok(ivls[2] >= 7 && ivls[2] <= 8 && ivls[3] >= 17 && ivls[3] <= 21 && ivls[4] >= 40 && ivls[4] <= 55, 'then about 8, 19, 45 days (' + ivls.join(', ') + ')')
+  ok(ivls.every((v, i) => !i || v > ivls[i - 1]), 'each Good grows the interval')
+}
+
+// 4. review grades, lapses and relearning, ease bounds
+{
+  const o = { id: 'R:r7.3-1', unit: 7, maxIvl: 3650 }, rev = (ivl, ease, last) => [T0, ivl, ease, 4, 0, last === undefined ? T0 - ivl : last, 2, 0]
+  const hard = C.schedule(rev(10, 250), 2, T0, o), good = C.schedule(rev(10, 250), 3, T0, o), easy = C.schedule(rev(10, 250), 4, T0, o)
+  ok(hard[I.EASE] === 235 && Math.abs(hard[I.IVL] - 12) <= 1, 'Hard: ease − 0.15, about 1.2 × I (' + hard[I.IVL] + ')')
+  ok(good[I.EASE] === 250 && Math.abs(good[I.IVL] - 25) <= 2, 'Good: ease unchanged, about E × I (' + good[I.IVL] + ')')
+  ok(easy[I.EASE] === 265 && Math.abs(easy[I.IVL] - 32.5) <= 2, 'Easy: ease + 0.15, about 1.3 × E × I with the old ease (' + easy[I.IVL] + ')')
+  const small = C.schedule(rev(1, 130), 2, T0, o)
+  ok(small[I.IVL] === 2, 'Hard never gives less than I + 1')
+  const lapse = C.schedule(rev(10, 250), 1, T0, o)
+  ok(lapse[I.LAPSES] === 1 && lapse[I.EASE] === 230 && lapse[I.PHASE] === 1 && lapse[I.DUE] === T0 && lapse[I.FAILS] === 1, 'Again in review: a lapse, ease − 0.2, relearning, due today')
+  const re = C.schedule(lapse, 3, T0, o)
+  ok(re[I.IVL] === 1 && re[I.PHASE] === 2 && re[I.EASE] === 230, 'relearned with Good: 1 day, back in review, the lower ease kept')
+  const reEasy = C.schedule(lapse, 4, T0, o)
+  ok(reEasy[I.IVL] === 4, 'relearned with Easy: 4 days')
+  let s = rev(10, 140)
+  for (let k = 0; k < 6; k++) s = C.schedule(Object.assign(s.slice(), { 6: 2 }), 1, T0 + k, o)
+  ok(s[I.EASE] === 130, 'ease never falls below 1.3')
+  s = rev(10, 290)
+  for (let k = 0; k < 4; k++) s = C.schedule(s, 4, s[I.DUE], o)
+  ok(s[I.EASE] === 300, 'ease never rises above 3.0')
+  const st = C.normState([1, 2, 999, 1, 0, 1, 2, 0])
+  ok(st[I.EASE] === 300 && C.normState([1, 2]) === null && C.normState('x') === null, 'damaged saved states are repaired or dropped')
+}
+
+// 5. early reviews ("Review this topic now")
+{
+  const o = { id: 'L:7.3:term:early', unit: 7, maxIvl: 3650 }
+  const s = [T0 + 15, 20, 250, 3, 0, T0 - 5, 2, 0]
+  const g = C.schedule(s, 3, T0, o)
+  ok(g[I.IVL] === 20, 'reviewed 5 days into a 20-day interval: Good keeps the interval (never shrinks it) (' + g[I.IVL] + ')')
+  const s2 = [T0 + 5, 20, 250, 3, 0, T0 - 15, 2, 0], g2 = C.schedule(s2, 3, T0, o)
+  ok(g2[I.IVL] >= 36 && g2[I.IVL] <= 40, 'reviewed after 15 of 20 days: growth from the 15 days actually elapsed (' + g2[I.IVL] + ')')
+  const s3 = [T0 + 9, 10, 250, 3, 0, T0 - 1, 2, 0], h3 = C.schedule(s3, 2, T0, o)
+  ok(h3[I.IVL] === 10, 'Hard early: still never shorter than before')
+  const a3 = C.schedule(s3, 1, T0, o)
+  ok(a3[I.PHASE] === 1 && a3[I.DUE] === T0, 'Again early: a lapse as usual')
+}
+
+// 6. rounding and the deterministic spread
+{
+  ok(C.spread(2.5, 'x', 1) === 3 && C.spread(2.4, 'x', 1) === 2, 'below 3 days: plain rounding, no spread')
+  const vals = []
+  for (let k = 0; k < 200; k++) { const v = C.spread(100, 'id' + k, 3); vals.push(v); ok(v >= 95 && v <= 105, 'spread stays within ±5%') }
+  ok(new Set(vals).size > 5, 'different items spread differently (' + new Set(vals).size + ' values)')
+  ok(C.spread(100, 'same', 4) === C.spread(100, 'same', 4) && Number.isInteger(C.spread(37.3, 'a', 2)), 'the spread is the same for the same id and repetition, whole days')
+  const o = { id: 'det', unit: 7, maxIvl: 3650 }, s = [T0, 10, 250, 4, 0, T0 - 10, 2, 0]
+  eq(C.schedule(s, 3, T0, o), C.schedule(s, 3, T0, o), 'the same answer always gives the same schedule')
+}
+
+// 7. maximum interval
+{
+  const s = [T0, 25, 250, 4, 0, T0 - 25, 2, 0]
+  ok(C.schedule(s, 3, T0, { id: 'm', unit: 7, maxIvl: 30 })[I.IVL] === 30, 'capped at the maximum interval (30)')
+  ok(C.schedule(s, 4, T0, { id: 'm', unit: 7 })[I.IVL] <= 180, 'default cap 180 days')
+  ok(C.schedule(null, 4, T0, { id: 'm', unit: 7, maxIvl: 2 })[I.IVL] === 2, 'even a new Easy answer respects the cap')
+}
+
+// 8. exam dates
+{
+  const exams = C.examList({ exams: { semester: C.isoOfDay(T0 + 20), ap: C.isoOfDay(T0 + 60) } })
+  eq(exams.map(e => [e.key, e.day - T0, e.units.length]), [['semester', 20, 6], ['ap', 60, 9]], 'examList reads both exams')
+  const s = [T0, 10, 250, 4, 0, T0 - 10, 2, 0]
+  const u3 = C.schedule(s, 3, T0, { id: 'e', unit: 3, maxIvl: 3650, exams })
+  ok(u3[I.DUE] === T0 + 19 && u3[I.IVL] === 19, 'a Unit 3 item due after the semester final comes back the day before it (' + (u3[I.DUE] - T0) + ')')
+  const u8s = [T0, 40, 250, 4, 0, T0 - 40, 2, 0], u8 = C.schedule(u8s, 3, T0, { id: 'e', unit: 8, maxIvl: 3650, exams })
+  ok(u8[I.DUE] === T0 + 59, 'a Unit 8 item ignores the semester final but comes back before the AP exam (' + (u8[I.DUE] - T0) + ')')
+  const u8b = C.schedule(s, 3, T0, { id: 'e', unit: 8, maxIvl: 3650, exams })
+  ok(u8b[I.DUE] - T0 >= 24, 'a Unit 8 item due before the AP exam is not moved (' + (u8b[I.DUE] - T0) + ')')
+  const near = C.examList({ exams: { semester: C.isoOfDay(T0 + 3), ap: '' } })
+  ok(C.schedule(s, 3, T0, { id: 'e', unit: 3, maxIvl: 3650, exams: near })[I.DUE] - T0 > 3, 'an exam 3 days away or less does not cap anything')
+  ok(C.examCap(T0 + 30, T0, 2, [{ day: T0 + 4, units: [2] }]) === T0 + 3, 'an exam 4 days away still caps (to the day before)')
+  ok(C.schedule(null, 3, T0, { id: 'e', unit: 3, exams })[I.DUE] === T0 + 1, 'short intervals are not touched')
+}
+
+// 9. item derivation: stable ids, optional parts, removed items
+{
+  const items = C.deriveLesson('7.3', lesson73())
+  const kinds = items.map(i => i.kind)
+  eq(kinds, ['summary', 'eq', 'setup', 'setup', 'term', 'term', 'term', 'example', 'mistake', 'check'], 'every part of a lesson gives its items (the broken check is skipped)')
+  ok(items[0].id === 'L:7.3:summary' && /^L:7\.3:term:[0-9a-z]{6}$/.test(items[4].id), 'ids: source, topic, kind and a six-character hash')
+  ok(new Set(items.map(i => i.id)).size === items.length && /-2$/.test(items[6].id), 'two terms with the same name get unique ids (-2)')
+  const edited = lesson73()
+  edited.terms[0].def = 'Rewritten definition.'; edited.terms.unshift({ term: 'new term', def: 'Added first.' }); edited.summary.push('Another idea.'); edited.sections = [{ heading: 'x', body: '<p>y</p>' }]
+  const ids2 = C.deriveLesson('7.3', edited).map(i => i.id)
+  ok(items.every(i => ids2.indexOf(i.id) >= 0), 'editing a definition, adding a term or changing other parts keeps every existing id')
+  const renamed = lesson73(); renamed.terms[1].term = 'quotient, renamed'
+  ok(C.deriveLesson('7.3', renamed).map(i => i.id).indexOf(items[5].id) < 0, 'renaming a term gives a new id')
+  eq(C.keyHash('<b>Equilibrium</b>  constant'), C.keyHash('equilibrium constant'), 'the hash ignores markup, case and spacing')
+  eq(C.deriveLesson('1.1', { topic: '1.1', terms: [{ term: 'mole' }], equations: [{ name: 'no eq' }], examples: [{ title: 'x' }] }).length, 0, 'missing optional fields are tolerated (incomplete parts skipped)')
+  eq(C.deriveLesson('1.1', null).length, 0, 'no lesson: no lesson items')
+  const cards = C.deriveCards(CARDS7.cards)
+  eq(cards.map(c => c.id + ':' + c.kind), ['R:r7.3-1:recall', 'R:r7.3-2:why', 'R:r7.3-3:connect', 'R:r7.3-4:recall', 'R:r7.4-1:apply'], 'recall cards: id R:<card id>, unknown types read as recall, incomplete cards skipped')
+  const all = C.deriveTopic('7.3', lesson73(), CARDS7.cards, true)
+  eq(all.slice(0, 4).map(i => i.kind), ['summary', 'eq', 'why', 'recall'], 'a topic introduces the summary, equations and why cards first')
+  ok(all[all.length - 1].id === 'Q:7.3' && all.every(i => i.topic === '7.3'), 'one practice-question item per topic, last; only the topic\'s own cards')
+  ok(all.filter(i => i.auto).map(i => i.kind).join() === 'check,question', 'quick checks and the practice question are graded automatically')
+  eq(C.unitOfId('R:r7.3-1') + C.unitOfId('L:12.4:term:x') * 0 + C.unitOfId('Q:9.2'), 7 + 9, 'the unit of an id comes from its topic code')
+}
+
+// 10. strength, tricky items, grade suggestions
+{
+  ok(Math.abs(C.retention([T0, 10, 250, 1, 0, T0 - 10, 2, 0], T0) - 0.9) < 1e-9, 'retention is 0.9 when an item is exactly due')
+  ok(Math.abs(C.retention([T0, 10, 250, 1, 0, T0 - 20, 2, 0], T0) - 0.81) < 1e-9, 'and 0.81 one interval overdue')
+  ok(C.retention([T0, 0, 250, 1, 0, T0, 1, 1], T0) === 0.5, 'an item being relearned counts half')
+  eq([C.strengthLabel(0.9), C.strengthLabel(0.85), C.strengthLabel(0.75), C.strengthLabel(0.7), C.strengthLabel(0.69), C.strengthLabel(null)], ['Strong', 'Strong', 'Okay', 'Okay', 'Fading', null], 'labels: Strong ≥ 85%, Okay 70–85%, Fading below')
+  const items = [{ id: 'a' }, { id: 'b' }, { id: 'c' }], st = { a: [T0, 10, 250, 1, 0, T0 - 10, 2, 0], b: [T0, 0, 250, 1, 0, T0, 1, 1] }
+  const sg = C.strength(items, st, T0)
+  ok(Math.abs(sg.value - 0.7) < 1e-9 && sg.introduced === 2 && sg.label === 'Okay', 'a topic averages its introduced items only')
+  eq(C.strength(items, {}, T0), { value: null, label: null, introduced: 0 }, 'a topic with nothing introduced has no strength')
+  let s = null
+  for (let k = 0; k < 4; k++) { s = C.schedule(s, 1, T0 + k, { id: 't', unit: 7 }); s = C.schedule(s, 1, T0 + k, { id: 't', unit: 7 }) }
+  ok(s[I.FAILS] === 4 && C.isTricky(s) && !C.isTricky([T0, 1, 250, 1, 0, T0, 2, 3]), 'forgotten on 4 days → tricky (repeats on one day count once)')
+  eq([C.suggestGrade(3, 3), C.suggestGrade(2, 4), C.suggestGrade(1, 3), C.suggestGrade(0, 2), C.suggestGrade(0, 0)], [3, 2, 1, 1, null], 'ticked points suggest Good, Hard or Again')
+  eq([C.autoGrade(true, false), C.autoGrade(true, true), C.autoGrade(false, false), C.autoGrade(false, true)], [3, 2, 1, 1], 'auto grades: right Good, guessed Hard, wrong Again')
+}
+
+// 11. sessions: ordering, interleaving, new items
+{
+  const mkI = (id, topic) => ({ id, topic })
+  const items = [mkI('a1', 'A'), mkI('a2', 'A'), mkI('a3', 'A'), mkI('b1', 'B'), mkI('c1', 'C')]
+  const st = { a1: [T0, 10, 250, 1, 0, T0 - 10, 2, 0], a2: [T0 - 5, 5, 250, 1, 0, T0 - 10, 2, 0], a3: [T0 - 1, 1, 250, 1, 0, T0 - 2, 2, 0], b1: [T0 - 2, 20, 250, 1, 0, T0 - 22, 2, 0], c1: [T0 + 3, 5, 250, 1, 0, T0 - 2, 2, 0] }
+  eq(C.dueItems(items, st, T0).map(i => i.id), ['a2', 'a3', 'b1', 'a1'], 'due items: most overdue relative to the interval first; future items left out')
+  eq(C.interleave(C.dueItems(items, st, T0)).map(i => i.id), ['a2', 'b1', 'a3', 'a1'], 'interleaved: the same topic not twice in a row when avoidable')
+  eq(C.interleave([mkI('x', 'A'), mkI('y', 'A'), mkI('z', 'B'), mkI('w', 'B')]).map(i => i.topic).join(''), 'ABAB', 'interleave alternates two topics')
+  eq(C.pickNew([[mkI('n1', 'A'), mkI('n2', 'A'), mkI('n3', 'A')], [mkI('m1', 'B')]], {}, 3).map(i => i.id), ['n1', 'm1', 'n2'], 'new items are taken in turn from the topics')
+  const ses = C.buildSession({ topics: [items.filter(i => i.topic === 'A'), [mkI('b1', 'B'), mkI('b2', 'B'), mkI('b3', 'B')]], states: st, today: T0, size: 5, newLeft: 10 })
+  eq(ses.map(i => i.id), ['a2', 'b1', 'a3', 'a1', 'b2'], 'a session: due first (interleaved), then new items up to the session size')
+  eq(C.buildSession({ topics: [[mkI('n1', 'A'), mkI('n2', 'A')]], states: {}, today: T0, size: 20, newLeft: 1 }).map(i => i.id), ['n1'], 'new items stop at what today still allows')
+  eq(C.buildSession({ topics: [items.filter(i => i.topic !== 'B')], states: st, today: T0, size: 2, newLeft: 5 }).length, 2, 'never more than the session size')
+  const early = C.buildSession({ topics: [[mkI('c1', 'C'), mkI('c2', 'C')]], states: st, today: T0, size: 20, newLeft: 0, early: true })
+  eq(early.map(i => i.id), ['c1', 'c2'], 'early review: items not yet due, and new items, are included')
+  ok([3, 4, 5].indexOf(C.againGap('x', 1)) >= 0 && C.againGap('x', 1) === C.againGap('x', 1), 'Again brings an item back after 3–5 cards')
+  ok(C.estimateMinutes([{ kind: 'term' }, { kind: 'question' }, { kind: 'check' }]) === 3 && C.estimateMinutes([]) === 1, 'minutes estimate')
+}
+
+// 12. the practice question: generators and bank questions take turns and rotate
+{
+  const bank = [{ id: 'q1', last: 5 }, { id: 'q2', last: -1 }, { id: 'q4', last: 2 }]
+  const p1 = C.pickQuestion({ gens: ['g1', 'g2'], bank, used: [], includeBank: true, seed: 11 })
+  ok(p1.kind === 'gen' && p1.gen === 'g1' && p1.id === 'g.g1.11', 'first draw: a generator with the new seed')
+  let used = C.noteUsed([], 'g.g1')
+  const p2 = C.pickQuestion({ gens: ['g1', 'g2'], bank, used, includeBank: true, seed: 12 })
+  ok(p2.kind === 'bank' && p2.id === 'q2', 'after a generator: a bank question, never-answered first')
+  used = C.noteUsed(used, 'q2')
+  const p3 = C.pickQuestion({ gens: ['g1', 'g2'], bank, used, includeBank: true, seed: 13 })
+  ok(p3.kind === 'gen' && p3.gen === 'g2', 'then the other generator')
+  used = C.noteUsed(used, 'g.g2')
+  const p4 = C.pickQuestion({ gens: ['g1', 'g2'], bank, used, includeBank: true, seed: 14 })
+  ok(p4.kind === 'bank' && p4.id === 'q4', 'then the bank question answered longest ago that was not drawn recently')
+  eq(C.pickQuestion({ gens: ['g1'], bank, used: ['g.g1'], includeBank: false, seed: 3 }).kind, 'gen', 'bank questions off: generators only')
+  eq(C.pickQuestion({ gens: [], bank: [], used: [] }), null, 'nothing to draw: null')
+  const onlyBank = []
+  let u2 = []
+  for (let k = 0; k < 6; k++) { const p = C.pickQuestion({ gens: [], bank, used: u2, includeBank: true, seed: k }); onlyBank.push(p.id); u2 = C.noteUsed(u2, p.id) }
+  ok(new Set(onlyBank.slice(0, 3)).size === 3, 'without generators the bank questions rotate (' + onlyBank.join(',') + ')')
+  let cap = []
+  for (let k = 0; k < 30; k++) cap = C.noteUsed(cap, 'x' + k)
+  ok(cap.length === C.USED_CAP && cap[cap.length - 1] === 'x29', 'the used list is short and keeps the latest')
+}
+
+// 13. documents: normalising, merging, splitting, size with 3,000 items
+{
+  const m = C.normMain({ settings: { newPerDay: 999, sessionSize: 2, exams: { semester: 'nope', ap: '2027-05-07' } }, topics: { '7.3': { at: 5, src: 'auto', p: 1 }, junk: {} }, log: { 20000: [3, 2, 1], x: [1] }, used: { '7.3': ['a', 5, 'b'] } })
+  ok(m.settings.newPerDay === 100 && m.settings.sessionSize === 5 && m.settings.exams.semester === '' && m.settings.exams.ap === '2027-05-07', 'settings are kept within bounds')
+  ok(m.topics['7.3'].p === 1 && !m.topics.junk && m.log[20000][0] === 3 && !m.log.x && m.used['7.3'].join() === 'a,b' && m.v === 1, 'topics, log and used lists are repaired')
+  eq(C.normMain(null).settings, { newPerDay: 15, sessionSize: 20, maxIvl: 180, auto: true, bankQs: true, exams: { semester: '', ap: '' } }, 'defaults')
+  const a = { v: 1, unit: 7, s: { x: [T0 + 3, 3, 250, 2, 0, T0, 2, 0], y: [T0, 1, 250, 1, 0, T0 - 1, 2, 0] } }, b = { v: 1, unit: 7, s: { x: [T0 + 1, 1, 250, 1, 0, T0 - 2, 2, 0], y: [T0 + 2, 2, 250, 2, 0, T0, 2, 0], z: [T0, 0, 250, 0, 0, T0, 1, 1] } }
+  const mg = C.mergeDocs('recall-u7', a, b)
+  ok(mg.s.x[I.LAST] === T0 && mg.s.y[I.LAST] === T0 && mg.s.z, 'merging unit documents keeps the later answer of each item and items only one side has')
+  const mm = C.mergeDocs('recall', { updated: 1, topics: { '1.1': { at: 1 } }, log: { 5: [1, 1, 0] } }, { updated: 2, topics: { '2.1': { at: 2 } }, log: { 5: [3, 0, 1] }, removed: {} })
+  ok(mm.topics['1.1'] && mm.topics['2.1'] && mm.log[5].join() === '3,1,1', 'merging the main document joins topics and takes the larger daily counts')
+  // 3,000 items over every topic of the course
+  const states = {}
+  let n = 0
+  TOPICS.forEach(t => { for (let k = 0; k < 34 && n < 3000; k++, n++) states['L:' + t.id + ':term:' + C.keyHash(t.id + 'item' + k)] = [T0 + 120, 180, 287, 14, 3, T0 - 60, 2, 5] })
+  for (let k = 0; k < 60; k++) states['R:r3.' + (k % 10 + 1) + '-' + k] = [T0 + 1, 3, 250, 2, 0, T0, 2, 0]
+  const docs = C.splitUnits(states)
+  const sizes = Object.keys(docs).map(u => Buffer.byteLength(JSON.stringify({ json: JSON.stringify(docs[u]), at: Date.now() })))
+  ok(Object.keys(docs).length === 9 && Math.max(...sizes) < 40000, '3,060 items split into 9 unit documents, the largest ' + Math.max(...sizes) + ' bytes (limit about 240,000)')
+  const big = C.normMain({ topics: Object.fromEntries(TOPICS.map(t => [t.id, { at: T0, src: 'finished' }])), log: Object.fromEntries(Array.from({ length: 400 }, (_, k) => [T0 - k, [40, 35, 15]])), used: Object.fromEntries(TOPICS.map(t => [t.id, Array.from({ length: 10 }, (_, k) => 'u' + t.id + 'x-mc-' + k)])) })
+  const bigSize = Buffer.byteLength(JSON.stringify({ json: JSON.stringify(big) }))
+  ok(bigSize < 40000, 'the main document with every topic, 400 days of log and full question lists stays small (' + bigSize + ' bytes)')
+}
+
+// 14. parseRoute
+{
+  eq([Rc.parseRoute('review'), Rc.parseRoute('review-go'), Rc.parseRoute('review-go-7.3'), Rc.parseRoute('review-go-u4'), Rc.parseRoute('review-u2'), Rc.parseRoute('review-7.3'), Rc.parseRoute('recap-1.1'), Rc.parseRoute('review-9.99'), Rc.parseRoute('recap-zz'), Rc.parseRoute('learn-7.3')],
+    [{ name: 'review', arg: {} }, { name: 'review', arg: { go: true } }, { name: 'review', arg: { go: true, topic: '7.3', early: true } }, { name: 'review', arg: { go: true, unit: 4 } }, { name: 'review', arg: { unit: 2 } },
+      { name: 'review', arg: { topic: '7.3' } }, { name: 'recap', arg: { topic: '1.1' } }, { name: 'review', arg: { unknown: '9.99' } }, { name: 'review', arg: { unknown: 'zz' } }, null], 'parseRoute reads every review address')
+  ok(typeof ctx.App.views.review === 'undefined', 'without the DOM helpers no view is registered (Node)')
+}
+
+// ---------- the runtime, with the fakes ----------
+async function runtime () {
+  // 15. loading, adding topics, first session, daily limit across sessions
+  {
+    const { Rc, store, setNow, getNow, emitted } = makeSandbox()
+    const s0 = Rc.summary()
+    ok(s0.loaded === false && store.loads.length === 0, 'nothing is read until the review is asked for (lazy)')
+    const r = await Rc.ready()
+    ok(r.ok && store.loads.length === 10 && store.saves.length === 0, 'ready() reads the main document and the nine unit documents, and saves nothing')
+    ok(Rc.addTopic('7.3', 'manual') && !Rc.addTopic('9.99') && Rc.addTopic('7.3'), 'addTopic accepts bank topics only (adding twice is harmless)')
+    await Rc.loadTopic('7.3')
+    const items = Rc.itemsOf('7.3')
+    ok(items.length === 15 && items.some(i => i.id === 'Q:7.3') && items.some(i => i.id === 'R:r7.3-2'), 'the topic has its lesson items, its cards and a practice question (' + items.length + ')')
+    Rc.setSetting('newPerDay', 6)
+    let sm = Rc.summary()
+    ok(sm.due === 0 && sm.newToday === 6 && sm.addedTopics === 1, 'summary: nothing due, 6 new items available today')
+    const ti = Rc.topicInfo('7.3')
+    eq([ti.added, ti.paused, ti.items, ti.introduced, ti.due, ti.strength, ti.label, ti.nextDue], [true, false, 15, 0, 0, null, null, null], 'topicInfo of a just-added topic')
+    let ses = Rc._newSession({})
+    ok(ses.items.length === 6 && ses.items[0] === 'L:7.3:summary', 'the first session brings 6 new items, the summary first (' + ses.items.slice(0, 3).join(', ') + ')')
+    ses.items.slice(0, 4).forEach(id => Rc._grade(id, 3))
+    sm = Rc.summary()
+    ok(sm.newToday === 2, 'after 4 new items, 2 more are allowed today (' + sm.newToday + ')')
+    ses = Rc._newSession({})
+    ok(ses.items.length === 2, 'a second session that day gets only the 2 left (' + ses.items.length + ')')
+    ses.items.forEach(id => Rc._grade(id, 1))
+    ses = Rc._newSession({})
+    ok(ses.items.length === 2 && ses.items.every(id => Rc._state().states[id][6] === 1), 'items answered Again are due again today; no new items beyond the limit')
+    ok(store.docs['recall-u7'] && Object.keys(store.docs['recall-u7'].s).length === 6 && store.docs.recall.log[Rc.core.dayOf(getNow())].join() === '6,4,6', 'grades are saved: unit 7 holds 6 states, today\'s log counts 6 answers, 4 remembered, 6 new')
+    ok(emitted.some(e => e[0] === 'recall'), 'changes are announced (App.emit("recall"))')
+    // the next day
+    setNow(getNow() + 86400000)
+    sm = Rc.summary()
+    ok(sm.due === 6 && sm.newToday === 6 && sm.streak === 1, 'the next day: 6 due, 6 new allowed again, a 1-day streak (' + JSON.stringify(sm) + ')')
+    const info = Rc.topicInfo('7.3')
+    ok(info.introduced === 6 && info.due === 6 && info.label !== null && info.nextDue !== null, 'topicInfo counts introduced and due items with a strength label (' + info.label + ')')
+    eq(Rc.unitInfo(7).added, 1, 'unitInfo counts added topics')
+    // pause, remove
+    Rc.pauseTopic('7.3', true)
+    ok(Rc.summary().due === 0 && Rc.topicInfo('7.3').paused, 'a paused topic has nothing due')
+    Rc.pauseTopic('7.3', false)
+    ok(Rc.summary().due === 6, 'resumed')
+  }
+
+  // 16. storage round trip, unknown ids kept, practice-question rotation, noteAnswer, autoAdd
+  {
+    const unknown = 'L:7.3:term:zzzzzz'
+    const docs = { 'recall': { v: 1, topics: { '7.3': { at: T0 - 3, src: 'auto' } }, log: {}, used: {} }, 'recall-u7': { v: 1, unit: 7, s: { [unknown]: [T0 - 1, 3, 250, 2, 0, T0 - 4, 2, 0] } }, 'recall-u2': { v: 1, unit: 2, s: { 'L:2.1:term:abc123': [T0 + 5, 5, 250, 2, 0, T0, 2, 0] } } }
+    const { Rc, store } = makeSandbox({ docs })
+    await Rc.ready()
+    ok(Rc.summary().due === 0, 'a saved id that matches no item is ignored in the counts')
+    const id = Rc.itemsOf('7.3')[0].id
+    Rc._grade(id, 3)
+    ok(store.docs['recall-u7'].s[unknown] && store.docs['recall-u7'].s[id], 'saving a unit keeps the unknown id next to the new state')
+    ok(!store.saves.includes('recall-u2'), 'a unit that did not change is not rewritten')
+    // a fresh visit reads the same states back
+    const second = makeSandbox({ docs: store.docs })
+    await second.Rc.ready()
+    eq(second.Rc._state().states[id], Rc._state().states[id], 'round trip: a new visit reads the saved state back')
+    ok(second.Rc._state().states['L:2.1:term:abc123'], 'states of a unit without added topics are kept as well')
+    // practice question rotation through the main document
+    const R2 = second.Rc._state()
+    R2.main.used['7.3'] = second.Rc.core.noteUsed([], 'g.eq-k')
+    const pool = { gens: ['eq-k', 'eq-q'], bank: [{ id: 'q1', last: -1 }, { id: 'q2', last: 20000 }, { id: 'q4', last: -1 }] }
+    const pk = second.Rc.core.pickQuestion({ gens: pool.gens, bank: pool.bank, used: R2.main.used['7.3'], includeBank: true, seed: 5 })
+    ok(pk.kind === 'bank' && pk.id !== 'q2' && pk.id !== 'q3', 'after a generator the next draw is a bank question not in a shared set and not answered recently (' + pk.id + ')')
+    // noteAnswer pulls the practice question forward
+    second.Rc._grade('Q:7.3', 3)
+    const st = second.Rc._state().states['Q:7.3']
+    st[0] = T0 + 10; st[1] = 10
+    ok(await second.Rc.noteAnswer('7.3', false) && st[0] === T0 + 1, 'a missed question elsewhere brings the topic\'s practice question back by tomorrow')
+    ok(!(await second.Rc.noteAnswer('7.3', true)) && !(await second.Rc.noteAnswer('5.5', false)), 'a right answer, or a topic not added, changes nothing')
+    // autoAdd
+    const added = await second.Rc.autoAdd(['1.1', '7.3', '9.99'])
+    eq(added, ['1.1'], 'autoAdd adds new bank topics only')
+    second.Rc.removeTopic('1.1')
+    eq(await second.Rc.autoAdd(['1.1']), [], 'a topic removed by hand is not added back automatically')
+    ok(second.Rc.addTopic('1.1') && second.Rc._state().main.topics['1.1'], 'adding it by hand works')
+    second.Rc.setSetting('auto', false)
+    eq(await second.Rc.autoAdd(['2.2']), [], 'with automatic adding off, autoAdd adds nothing')
+    // removing deletes that topic's progress
+    second.Rc.removeTopic('7.3')
+    ok(!Object.keys(second.Rc._state().states).some(k => k.indexOf(':7.3:') > 0 || k === 'Q:7.3'), 'removing a topic deletes its item states')
+  }
+
+  // 17. a failed read never overwrites saved data
+  {
+    const docs = { 'recall': { v: 1, topics: { '7.3': { at: T0, src: 'auto' } } }, 'recall-u7': { v: 1, unit: 7, s: { 'L:7.3:summary': [T0, 1, 250, 1, 0, T0 - 1, 2, 0] } } }
+    const sb = makeSandbox({ docs: clone(docs), fail: { 'recall-u4': true } })
+    const r = await sb.Rc.ready()
+    ok(!r.ok && sb.Rc.summary().failed && !sb.Rc.addTopic('1.1'), 'when one document cannot be read, the review reports it and refuses changes')
+    sb.Rc._grade('L:7.3:summary', 3)
+    sb.Rc.resetAll()
+    ok(sb.store.saves.length === 0 && JSON.stringify(sb.store.docs) === JSON.stringify(docs), 'nothing at all is saved, so the stored progress is untouched')
+    delete sb.store.fail['recall-u4']
+    const r2 = await sb.Rc.ready()
+    ok(r2.ok && sb.Rc.summary().due === 1, 'trying again once the read works loads the real progress')
+  }
+
+  // 18. no lessons and no recall files at all
+  {
+    const sb = makeSandbox({ files: { 'data/lessons.json': undefined, 'data/recall.json': undefined, 'data/lessons-u7.json': undefined, 'data/recall-u7.json': undefined }, gens: {} })
+    const r = await sb.Rc.ready()
+    sb.Rc.addTopic('7.3'); sb.Rc.addTopic('2.2')
+    await sb.Rc.loadTopic('7.3')
+    eq([r.ok, sb.Rc.itemsOf('7.3').map(i => i.id), sb.Rc.itemsOf('2.2').length], [true, ['Q:7.3'], 0], 'without lessons or cards a topic still has its bank practice question; a topic with nothing has no items')
+    sb.Rc.setSetting('bankQs', false)
+    eq(sb.Rc.itemsOf('7.3').length, 0, 'with bank questions off and no generator, no practice-question item')
+  }
+
+  // 19. reset
+  {
+    const sb = makeSandbox()
+    await sb.Rc.ready()
+    sb.Rc.addTopic('7.3'); await sb.Rc.loadTopic('7.3')
+    sb.Rc._grade('L:7.3:summary', 3)
+    sb.Rc.setSetting('newPerDay', 9)
+    sb.Rc.resetAll()
+    ok(!sb.store.docs['recall-u7'] && Object.keys(sb.store.docs.recall.topics).length === 0 && sb.store.docs.recall.settings.newPerDay === 9, 'reset deletes the unit documents and the topics but keeps the settings')
+  }
+}
+
+await runtime()
+console.log(fails ? fails + ' of ' + checks + ' checks FAILED' : 'recall: all ' + checks + ' checks passed')
+process.exit(fails ? 1 : 0)

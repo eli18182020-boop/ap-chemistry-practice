@@ -23,7 +23,8 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     ok(await sel.count() === 1, 'adaptive: the scope select is labelled “Topics to practise”')
     const info = await page.evaluate(() => ({ opts: [...document.querySelectorAll('#ad-scope option')].map(o => o.value), groups: document.querySelectorAll('#ad-scope optgroup').length, topics: App.S.B.topics.length,
       h2: [...document.querySelectorAll('main .adaptive h2')].map(x => x.textContent) }))
-    ok(info.opts.slice(0, 8).join() === 'all,u1,u2,u3,u4,u5,u6,weak' && info.opts.length === 8 + info.topics && info.groups === 6, 'adaptive: all units, each unit, my weak topics, then every topic grouped by unit (' + info.opts.length + ' choices)')
+    ok(info.opts.slice(0, 11).join() === 'all,u1,u2,u3,u4,u5,u6,u7,u8,u9,weak' && info.opts.length === 11 + info.topics && info.groups === 9, 'adaptive: all topics in the course scope, each of the nine units, my weak topics, then every topic grouped by unit (' + info.opts.length + ' choices)')
+    ok(await page.evaluate(() => document.querySelector('#ad-scope option[value="all"]').textContent) === 'All topics, Units 1–6 (57 topics)', 'adaptive: “All topics” follows the course scope, Units 1–6 by default')
     ok(info.h2[0] === 'What to practise' && /^Question \d+$/.test(info.h2[1]) && info.h2[2] === 'Mastery board', 'adaptive: headings in order: ' + info.h2.join(' / '))
     ok(await page.locator('.ad-stat dt').allInnerTexts().then(t => t.join() === 'Topics mastered,Answered here'), 'adaptive: the stats read Topics mastered and Answered here')
   })
@@ -191,7 +192,7 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     await q.evaluate(() => { App.recordAsked(['6.4', '3.4']); App.rerender() })
     await q.waitForSelector('#ad-scope option[value="asked"]', { state: 'attached' })
     const opts = await q.evaluate(() => [...document.querySelectorAll('#ad-scope > option')].map(o => o.value + ':' + o.textContent))
-    ok(opts.length === 9 && opts[7].startsWith('weak:') && opts[8] === 'asked:Topics I asked about (2)', 'adaptive: once topics were asked about, “Topics I asked about (2)” follows My weak topics')
+    ok(opts.length === 12 && opts[10].startsWith('weak:') && opts[11] === 'asked:Topics I asked about (2)', 'adaptive: once topics were asked about, “Topics I asked about (2)” follows My weak topics')
     await q.locator('#ad-scope').focus()
     await q.locator('#ad-scope').selectOption('asked')
     await q.waitForTimeout(80)

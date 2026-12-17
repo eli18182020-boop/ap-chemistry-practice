@@ -1,11 +1,11 @@
 {
   "kind": "lesson",
   "topic": "9.3",
-  "minutes": 35,
-  "hook": "Water freezes on a cold night even though freezing lowers its entropy, and ice melts on a warm afternoon even though melting absorbs energy. Same substance, opposite changes, and the only difference is the temperature. One quantity, the Gibbs free energy, explains both and tells you which way any process wants to go.",
+  "minutes": 45,
+  "hook": "Water freezes on a cold night even though freezing lowers its entropy, and ice melts on a warm afternoon even though melting absorbs energy. Same substance, opposite changes, and the only difference is the temperature. One quantity, the Gibbs free energy, explains both and tells you which way any process tends to go.",
   "goals": [
     "Explain what ΔG° means and use its sign to decide whether a process is thermodynamically favored",
-    "Calculate ΔG° from ΔH° and ΔS° at a given temperature, with consistent units",
+    "Explain where ΔG° = ΔH° − TΔS° comes from and calculate ΔG° from ΔH° and ΔS° at any temperature, with consistent units",
     "Calculate ΔG° from standard free energies of formation",
     "Predict from the signs of ΔH° and ΔS° whether a process is favored at all, no, high or low temperatures, and calculate the crossover temperature",
     "Justify a favorability claim by identifying whether enthalpy, entropy or both drive the process"
@@ -19,14 +19,55 @@
   "sections": [
     {
       "heading": "Why energy alone or entropy alone is not enough",
-      "body": "<p>Two tendencies push physical and chemical changes along. From Unit 6: processes tend to release energy, moving to lower enthalpy (ΔH &lt; 0). From topics 9.1 and 9.2: processes tend to disperse matter and energy (ΔS &gt; 0). When both point the same way, as in the burning of methane (exothermic, and it makes gas), the outcome is obvious. But often they disagree:</p><ul><li><b>Ice melting at 25 °C</b> is endothermic (ΔH &gt; 0, unfavorable) but increases entropy (ΔS &gt; 0, favorable). It happens.</li><li><b>Water freezing at −10 °C</b> decreases entropy (ΔS &lt; 0, unfavorable) but releases energy (ΔH &lt; 0, favorable). It also happens.</li><li><b>Ammonium nitrate dissolving</b> in a cold pack is endothermic, yet the solid dissolves on its own: the large entropy increase wins.</li></ul><p>So you must weigh enthalpy and entropy against each other, and the temperature decides how much the entropy counts.</p><p>Why temperature? Energy released by the system flows into the surroundings and disperses there, raising the entropy of the surroundings. A given amount of heat makes a big difference to cold surroundings and a smaller difference to hot ones. At low temperature, releasing energy is what matters most; at high temperature, the system's own entropy change matters most. The American scientist J. Willard Gibbs combined both effects into one quantity of the system, the <b>Gibbs free energy</b>, G. (You do not need to calculate the entropy of the surroundings on the AP exam; this is the reason behind the equation in the next sections.)</p>",
+      "body": "<p>Two tendencies push physical and chemical changes along. From Unit 6: processes tend to release energy, moving to lower enthalpy (ΔH &lt; 0). From topics 9.1 and 9.2: processes tend to disperse matter and energy (ΔS &gt; 0). When both point the same way, as in the burning of propane (exothermic, and it makes more moles of gas), the outcome is obvious. But often they disagree:</p><ul><li><b>Ice melting at 25 °C</b> is endothermic (ΔH &gt; 0, unfavorable) but increases entropy (ΔS &gt; 0, favorable). It happens.</li><li><b>Water freezing at −10 °C</b> decreases entropy (ΔS &lt; 0, unfavorable) but releases energy (ΔH &lt; 0, favorable). It also happens.</li><li><b>Ammonium nitrate dissolving</b> in an instant cold pack is endothermic, yet the solid dissolves on its own: the entropy increase wins.</li></ul><p>So you must weigh enthalpy and entropy against each other, and the temperature decides how much the entropy counts. The next section shows why temperature plays that role; the rest of the lesson turns the idea into one number, the <b>Gibbs free energy change</b>, ΔG, named after the American scientist J. Willard Gibbs.</p>",
       "covers": [
         "9.3.A.4"
       ]
     },
     {
+      "heading": "The hidden partner: entropy of the surroundings",
+      "body": "<p>When a process releases heat, that energy does not vanish. It flows into the surroundings (the air, the beaker, the water bath) and spreads out among their particles, raising <b>their</b> entropy. So an exothermic process is favored partly because it disperses energy into the surroundings.</p><p>How much does that heat matter? It depends on the temperature of the surroundings. Imagine dropping 10 kJ of heat into surroundings at three temperatures (the table): at 100 K the entropy of the surroundings rises by 100 J/K, at 1000 K by only 10 J/K. Cold surroundings have little energy, so a given amount of heat makes a big relative difference to how many ways their energy can be shared; hot surroundings already have plenty, so the same heat barely matters. It is like a gift of a hundred dollars: huge to someone who has ten dollars, barely noticed by someone who has ten million. In symbols, the entropy change of the surroundings is ΔS<sub>surr</sub> = −ΔH/T (heat released by the system, −ΔH, divided by the temperature).</p><p>A process is truly favored when the total entropy, system plus surroundings, increases. Combining the two entropy changes and multiplying through by −T gives the Gibbs equation, ΔG = ΔH − TΔS, which uses only properties of the system (the full derivation is in the equation card below). This is why <b>temperature is the multiplier on the system's entropy</b>: at low T the heat term (ΔH) dominates; at high T the entropy term (TΔS) dominates. You will not be asked to calculate ΔS<sub>surr</sub> on the AP exam; it is the reason the equation works.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Entropy gained by the surroundings when 10 kJ (10,000 J) of heat flows into them: at 100 K, 100 J/K; at 300 K, 33.3 J/K; at 1000 K, 10.0 J/K. The colder the surroundings, the larger the entropy gain.",
+          "headers": [
+            "Temperature of surroundings",
+            "Heat received",
+            "ΔS<sub>surr</sub> = heat ÷ T"
+          ],
+          "rows": [
+            [
+              "100 K",
+              "10,000 J",
+              "+100 J/K"
+            ],
+            [
+              "300 K",
+              "10,000 J",
+              "+33.3 J/K"
+            ],
+            [
+              "1000 K",
+              "10,000 J",
+              "+10.0 J/K"
+            ]
+          ],
+          "caption": "The same heat disperses more \"new\" entropy into cold surroundings than into hot ones."
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Releasing heat raises the entropy of the surroundings, and that effect is largest at low temperature; ΔG packages this together with the system's own ΔS."
+      },
+      "covers": [
+        "9.3.A.4",
+        "9.3.A.5"
+      ]
+    },
+    {
       "heading": "ΔG°: the test for thermodynamic favorability",
-      "body": "<p>The <b>standard Gibbs free energy change</b>, ΔG°, is the free energy change for a process in which every reactant and product is in its <b>standard state</b>: pure solids and pure liquids, gases at 1 atm (or 1 bar), and solutes at 1 M. Values are usually given at 298 K, but the standard state does not fix the temperature; you can calculate ΔG° at any temperature.</p><p>The sign of ΔG° is the verdict:</p><ul><li><b>ΔG° &lt; 0: thermodynamically favored.</b> Starting from standard conditions, the process proceeds in the forward direction, forming products.</li><li><b>ΔG° &gt; 0: thermodynamically unfavored</b> as written. The reverse process is the favored one.</li><li><b>ΔG° = 0:</b> neither direction is favored at standard conditions; the system is at equilibrium. (Topic 9.5 connects ΔG° to the equilibrium constant K.)</li></ul><p>Older books call a favored process <b>\"spontaneous\"</b>. The AP exam prefers \"thermodynamically favored\" because \"spontaneous\" sounds like \"sudden\" or \"happening without cause\", and neither is implied. ΔG° says nothing about <b>speed</b>. Diamond turning into graphite has ΔG° = −2.9 kJ/mol at 298 K, so it is favored, yet diamonds last for millions of years, because the reaction has an enormous activation energy. How fast a favored process runs is a question for kinetics (Unit 5 and topic 9.4).</p>",
+      "body": "<p>The <b>standard Gibbs free energy change</b>, ΔG°, is the free energy change for a process in which every reactant and product is in its <b>standard state</b>: pure solids and pure liquids, gases at 1 atm (or 1 bar), and solutes at 1 M. Values are usually given at 298 K, but the standard state does not fix the temperature; you can calculate ΔG° at any temperature.</p><p>The sign of ΔG° is the verdict:</p><ul><li><b>ΔG° &lt; 0: thermodynamically favored.</b> Starting with everything in its standard state, the process tends to proceed in the forward direction, forming products.</li><li><b>ΔG° &gt; 0: thermodynamically unfavored</b> as written. The reverse process is the favored one.</li><li><b>ΔG° = 0:</b> neither direction is favored; a mixture with every species in its standard state is already at equilibrium. (Topic 9.5 connects ΔG° to the equilibrium constant K.)</li></ul><p>Older books call a favored process <b>\"spontaneous\"</b>. The AP exam prefers \"thermodynamically favored\" because \"spontaneous\" sounds like \"sudden\" or \"happening without cause\", and neither is implied. ΔG° says nothing about <b>speed</b>. Diamond turning into graphite has ΔG° = −2.9 kJ/mol at 298 K, so it is favored, yet diamonds last for millions of years, because the reaction has an enormous activation energy. How fast a favored process runs is a question for kinetics (Unit 5 and topic 9.4).</p>",
       "callout": {
         "kind": "key",
         "text": "ΔG° &lt; 0 means thermodynamically favored; it tells you the direction a process tends to go, never how fast."
@@ -38,11 +79,11 @@
     },
     {
       "heading": "Calculating ΔG° from ΔH° and ΔS°",
-      "body": "<p>The working equation (on your formula sheet) is</p><p><b>ΔG° = ΔH° − TΔS°</b></p><p>ΔH° is the enthalpy term. −TΔS° is the entropy term: a positive ΔS° makes it negative (favorable), and its size grows with temperature. Three rules keep the units consistent:</p><ol><li><b>Convert ΔS° to kJ/K.</b> ΔH° is in kJ but ΔS° is in J/K; divide ΔS° by 1000.</li><li><b>Use kelvin.</b> T = °C + 273. Celsius gives nonsense, because 0 °C is not zero temperature.</li><li><b>Keep the signs.</b> If ΔS° is negative, −TΔS° is positive. Write the substitution with parentheses: ΔG° = (−57.2) − (298)(−0.1759).</li></ol><p>ΔH° and ΔS° change only slightly with temperature, so values calculated at 298 K can be used at other temperatures. Then ΔG° versus T is a straight line with intercept ΔH° (at T = 0) and slope −ΔS°. The graph shows the decomposition of limestone, CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g), with ΔH° = +178.3 kJ/mol and ΔS° = +160.6 J/(mol·K). The line starts at +178.3 kJ/mol and falls as T rises, crossing zero at about 1110 K. Below that temperature ΔG° &gt; 0; above it ΔG° &lt; 0. That is why lime kilns run at roughly 900 °C or more.</p>",
+      "body": "<p>The working equation (on your formula sheet) is</p><p><b>ΔG° = ΔH° − TΔS°</b></p><p>ΔH° is the enthalpy term. −TΔS° is the entropy term: a positive ΔS° makes it negative (favorable), and its size grows with temperature. Three rules keep the units consistent:</p><ol><li><b>Convert ΔS° to kJ/K.</b> ΔH° is in kJ but ΔS° is in J/K; divide ΔS° by 1000.</li><li><b>Use kelvin.</b> T = °C + 273. Celsius gives nonsense, because 0 °C is not zero temperature.</li><li><b>Keep the signs.</b> If ΔS° is negative, −TΔS° is positive. Write the substitution with parentheses: ΔG° = (−57.2) − (298)(−0.1758).</li></ol><p>ΔH° and ΔS° change only slightly with temperature, so values calculated at 298 K can be used at other temperatures. Then ΔG° versus T is a straight line with intercept ΔH° (at T = 0) and slope −ΔS°. The graph shows the decomposition of limestone, CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g), with ΔH° = +178.3 kJ/mol and ΔS° = +160.6 J/(mol·K). The line starts at +178.3 kJ/mol and falls as T rises, crossing zero at about 1110 K. Below that temperature ΔG° &gt; 0; above it ΔG° &lt; 0. That is why lime kilns run at roughly 900 °C or more.</p>",
       "figures": [
         {
           "type": "xy",
-          "alt": "Graph of ΔG° in kJ/mol against temperature in K for CaCO3(s) → CaO(s) + CO2(g). The straight line starts at +178.3 kJ/mol at 0 K and decreases with slope −0.1606 kJ/K, crossing ΔG° = 0 at about 1110 K and reaching −62.6 kJ/mol at 1500 K. A dashed horizontal line marks ΔG° = 0.",
+          "alt": "Graph of ΔG° in kJ/mol against temperature in K for CaCO3(s) → CaO(s) + CO2(g). The straight line starts at +178.3 kJ/mol at 0 K and decreases with slope −0.1606 kJ/K, passing +130.4 kJ/mol at 298 K, crossing ΔG° = 0 at about 1110 K and reaching −62.6 kJ/mol at 1500 K. A dashed horizontal line marks ΔG° = 0.",
           "xLabel": "Temperature (K)",
           "yLabel": "ΔG° (kJ/mol)",
           "x": {
@@ -126,8 +167,142 @@
     },
     {
       "heading": "The four sign combinations",
-      "body": "<p>Because ΔG° = ΔH° − TΔS° and T is always positive, the signs of ΔH° and ΔS° alone tell you a lot:</p><ul><li><b>ΔH° &lt; 0 and ΔS° &gt; 0.</b> Both terms are negative, so ΔG° &lt; 0 at <b>every</b> temperature. No calculation is needed to say the process is favored. Example: combustion of propane, C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(g), which is exothermic and goes from 6 to 7 mol of gas.</li><li><b>ΔH° &gt; 0 and ΔS° &lt; 0.</b> Both terms are positive, so ΔG° &gt; 0 at every temperature: <b>never</b> favored. No calculation is needed. The reverse process is favored at all temperatures.</li><li><b>ΔH° &lt; 0 and ΔS° &lt; 0.</b> The enthalpy term favors the process and the entropy term opposes it. At <b>low</b> temperature the TΔS° term is small and ΔH° wins: favored. At high temperature the entropy term wins: unfavored. Example: water freezing, favored below 0 °C. Such a process is <b>enthalpy-driven</b>.</li><li><b>ΔH° &gt; 0 and ΔS° &gt; 0.</b> The enthalpy term opposes and the entropy term favors. At <b>high</b> temperature −TΔS° is large enough to win: favored. Example: ice melting, favored above 0 °C, and the decomposition of CaCO<sub>3</sub>. Such a process is <b>entropy-driven</b>.</li></ul><p>A memory aid: temperature is the multiplier on entropy, so high temperature favors whatever the entropy change favors.</p>",
+      "body": "<p>Because ΔG° = ΔH° − TΔS° and T is always positive, the signs of ΔH° and ΔS° alone tell you a lot. On the graphs, each case is a straight line: it starts at ΔH° when T = 0 and slopes down if ΔS° &gt; 0, up if ΔS° &lt; 0. A line that stays below the dashed zero line is favored everywhere; a line that crosses it is favored on one side only.</p><ul><li><b>ΔH° &lt; 0 and ΔS° &gt; 0.</b> Both terms are negative, so ΔG° &lt; 0 at <b>every</b> temperature. No calculation is needed to say the process is favored. Example: combustion of propane, C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(g), which is exothermic and goes from 6 to 7 mol of gas.</li><li><b>ΔH° &gt; 0 and ΔS° &lt; 0.</b> Both terms are positive, so ΔG° &gt; 0 at every temperature: <b>never</b> favored. No calculation is needed. The reverse process is favored at all temperatures. Example: 3 O<sub>2</sub>(g) → 2 O<sub>3</sub>(g).</li><li><b>ΔH° &lt; 0 and ΔS° &lt; 0.</b> The enthalpy term favors the process and the entropy term opposes it. At <b>low</b> temperature the TΔS° term is small and ΔH° wins: favored. At high temperature the entropy term wins: unfavored. Example: water freezing, favored below 0 °C. Such a process is <b>enthalpy-driven</b>.</li><li><b>ΔH° &gt; 0 and ΔS° &gt; 0.</b> The enthalpy term opposes and the entropy term favors. At <b>high</b> temperature −TΔS° is large enough to win: favored. Example: ice melting, favored above 0 °C, and the decomposition of CaCO<sub>3</sub>. Such a process is <b>entropy-driven</b>.</li></ul><p>A memory aid: temperature is the multiplier on entropy, so high temperature favors whatever direction increases entropy, and low temperature favors the exothermic direction.</p>",
       "figures": [
+        {
+          "type": "xy",
+          "alt": "Qualitative graph of ΔG° against temperature for the two cases where the signs of ΔH° and ΔS° differ, with a dashed line at ΔG° = 0. ΔH° negative, ΔS° positive: the line starts below zero and slopes down, so ΔG° is negative at every temperature. ΔH° positive, ΔS° negative: the line starts above zero and slopes up, so ΔG° is positive at every temperature. Neither line crosses zero.",
+          "xLabel": "Temperature (K)",
+          "yLabel": "ΔG°",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "y": {
+            "min": -10,
+            "max": 10,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "ΔH° −, ΔS° +: favored at all T",
+              "pts": [
+                [
+                  0,
+                  -3
+                ],
+                [
+                  10,
+                  -8
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "ΔH° +, ΔS° −: favored at no T",
+              "pts": [
+                [
+                  0,
+                  3
+                ],
+                [
+                  10,
+                  8
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "ΔG° = 0",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ]
+        },
+        {
+          "type": "xy",
+          "alt": "Qualitative graph of ΔG° against temperature for the two cases where ΔH° and ΔS° have the same sign, with a dashed line at ΔG° = 0. ΔH° negative, ΔS° negative: the line starts below zero and slopes up, crossing zero, so ΔG° is negative only at low temperature. ΔH° positive, ΔS° positive: the line starts above zero and slopes down, crossing zero, so ΔG° is negative only at high temperature. Each crossing point is a crossover temperature.",
+          "xLabel": "Temperature (K)",
+          "yLabel": "ΔG°",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "y": {
+            "min": -8,
+            "max": 14,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "ΔH° −, ΔS° −: favored at low T",
+              "pts": [
+                [
+                  0,
+                  -4
+                ],
+                [
+                  10,
+                  12
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "ΔH° +, ΔS° +: favored at high T",
+              "pts": [
+                [
+                  0,
+                  6
+                ],
+                [
+                  10,
+                  -2
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "ΔG° = 0",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10,
+                  0
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 2.5,
+              "y": 0,
+              "text": "crossover"
+            },
+            {
+              "x": 7.5,
+              "y": 0,
+              "text": "crossover"
+            }
+          ]
+        },
         {
           "type": "table",
           "alt": "The four sign combinations. ΔH° negative and ΔS° positive: favored at all temperatures. ΔH° positive and ΔS° negative: favored at no temperature. ΔH° negative and ΔS° negative: favored only at low temperature, below ΔH°/ΔS°, enthalpy-driven. ΔH° positive and ΔS° positive: favored only at high temperature, above ΔH°/ΔS°, entropy-driven.",
@@ -173,7 +348,76 @@
     },
     {
       "heading": "The crossover temperature",
-      "body": "<p>When ΔH° and ΔS° have the <b>same sign</b>, there is one temperature where the two terms exactly balance and ΔG° = 0. Set ΔH° − TΔS° = 0 and solve:</p><p><b>T = ΔH° / ΔS°</b> (with ΔH° and ΔS° in the same energy unit)</p><p>On one side of this temperature the process is favored; on the other side the reverse is favored. Decide which side by the sign case: for ΔH° &gt; 0, ΔS° &gt; 0 it is favored <i>above</i> the crossover; for ΔH° &lt; 0, ΔS° &lt; 0 it is favored <i>below</i>.</p><p>For a phase change, the crossover temperature is the transition temperature itself. For melting ice, ΔH° = +6.01 kJ/mol and ΔS° = +22.0 J/(mol·K), so T = 6.01 kJ/mol ÷ 0.0220 kJ/(mol·K) = 273 K, the normal melting point. Check either side:</p><ul><li>At 298 K: ΔG° = 6.01 − (298)(0.0220) = −0.55 kJ/mol. Melting is favored; ice melts at 25 °C.</li><li>At 263 K: ΔG° = 6.01 − (263)(0.0220) = +0.22 kJ/mol. Melting is unfavored, so freezing is favored; water freezes at −10 °C.</li></ul><p>Using 298 K data for vaporizing water (ΔH° = +44.0 kJ/mol, ΔS° = +118.9 J/(mol·K)) gives T = 370 K, close to the true boiling point of 373 K. The small difference reminds you that ΔH° and ΔS° are only approximately constant with temperature.</p><p>If ΔH° and ΔS° have <b>opposite signs</b>, ΔH°/ΔS° is negative, which is impossible for a kelvin temperature: there is no crossover, and the process is favored at all temperatures or at none.</p>",
+      "body": "<p>When ΔH° and ΔS° have the <b>same sign</b>, there is one temperature where the two terms exactly balance and ΔG° = 0. Set ΔH° − TΔS° = 0 and solve:</p><p><b>T = ΔH° / ΔS°</b> (with ΔH° and ΔS° in the same energy unit)</p><p>On one side of this temperature the process is favored; on the other side the reverse is favored. Decide which side by the sign case: for ΔH° &gt; 0, ΔS° &gt; 0 it is favored <i>above</i> the crossover; for ΔH° &lt; 0, ΔS° &lt; 0 it is favored <i>below</i>.</p><p>For a phase change, the crossover temperature is the transition temperature itself. For melting ice, ΔH° = +6.01 kJ/mol and ΔS° = +22.0 J/(mol·K), so T = 6.01 kJ/mol ÷ 0.0220 kJ/(mol·K) = 273 K, the normal melting point. The graph shows ΔG° for melting and for freezing on either side:</p><ul><li>At 298 K: ΔG°(melting) = 6.01 − (298)(0.0220) = −0.55 kJ/mol. Melting is favored; ice melts at 25 °C.</li><li>At 263 K: ΔG°(melting) = 6.01 − (263)(0.0220) = +0.22 kJ/mol. Melting is unfavored, so freezing (ΔG° = −0.22 kJ/mol) is favored; water freezes at −10 °C.</li></ul><p>Using 298 K data for vaporizing water (ΔH° = +44.0 kJ/mol, ΔS° = +118.9 J/(mol·K)) gives T = 370 K, close to the true boiling point of 373 K. The small difference reminds you that ΔH° and ΔS° are only approximately constant with temperature.</p><p>If ΔH° and ΔS° have <b>opposite signs</b>, ΔH°/ΔS° is negative, which is impossible for a kelvin temperature: there is no crossover, and the process is favored at all temperatures or at none.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "ΔG° in kJ/mol against temperature from 230 to 320 K for melting ice (solid line, falling from +0.95 at 230 K to −1.03 at 320 K) and for freezing water (dashed line, rising from −0.95 to +1.03). The two lines cross at ΔG° = 0 at 273 K. Below 273 K freezing has the negative ΔG°; above 273 K melting does.",
+          "xLabel": "Temperature (K)",
+          "yLabel": "ΔG° (kJ/mol)",
+          "x": {
+            "min": 230,
+            "max": 320,
+            "ticks": [
+              230,
+              250,
+              270,
+              290,
+              310
+            ]
+          },
+          "y": {
+            "min": -1.2,
+            "max": 1.2,
+            "ticks": [
+              -1,
+              -0.5,
+              0,
+              0.5,
+              1
+            ]
+          },
+          "series": [
+            {
+              "name": "Melting: H<sub>2</sub>O(s) → H<sub>2</sub>O(l)",
+              "pts": [
+                [
+                  230,
+                  0.95
+                ],
+                [
+                  320,
+                  -1.03
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Freezing: H<sub>2</sub>O(l) → H<sub>2</sub>O(s)",
+              "pts": [
+                [
+                  230,
+                  -0.95
+                ],
+                [
+                  320,
+                  1.03
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 273,
+              "y": 0,
+              "text": "273 K"
+            }
+          ],
+          "grid": true
+        }
+      ],
       "callout": {
         "kind": "tip",
         "text": "Crossover T = ΔH°/ΔS° with ΔS° in kJ/K: 178.3 ÷ 0.1606 = 1110 K. Dividing by 160.6 instead gives 1.11 K, an absurd answer that signals a unit error."
@@ -185,14 +429,112 @@
     },
     {
       "heading": "ΔG° from free energies of formation",
-      "body": "<p>There is a second way to get ΔG°, exactly parallel to the enthalpy method of topic 6.8. The <b>standard free energy of formation</b>, ΔG°<sub>f</sub>, is the free energy change when 1 mol of a compound forms from its elements in their standard states. Then</p><p><b>ΔG°<sub>rxn</sub> = ΣΔG°<sub>f</sub>(products) − ΣΔG°<sub>f</sub>(reactants)</b></p><p>with each value multiplied by its coefficient. Things to remember:</p><ul><li>ΔG°<sub>f</sub> of an element in its <b>standard state is zero</b>: O<sub>2</sub>(g), H<sub>2</sub>(g), N<sub>2</sub>(g), C(s, graphite), Br<sub>2</sub>(l), Na(s). Other forms of an element are not zero: C(s, diamond) has ΔG°<sub>f</sub> = +2.9 kJ/mol and O<sub>3</sub>(g) has +163.2 kJ/mol. (Contrast S°, which is never zero.)</li><li>ΔG°<sub>f</sub> values are in kJ/mol, so no J-to-kJ conversion is needed.</li><li>Tabulated ΔG°<sub>f</sub> values are for <b>298 K</b>. This method gives ΔG° at 298 K only. For any other temperature, use ΔG° = ΔH° − TΔS°.</li></ul><p>Both methods give the same answer at 298 K (to within rounding of the tabulated data). For limestone: ΔG° = [(−604.0) + (−394.4)] − (−1128.8) = +130.4 kJ/mol, matching 178.3 − (298)(0.1606) = +130.4 kJ/mol.</p><p>ΔG° behaves like ΔH° when equations are manipulated: doubling the coefficients doubles ΔG°, reversing the reaction changes its sign, and adding reactions adds their ΔG° values, because G is a state function.</p>",
+      "body": "<p>There is a second way to get ΔG°, exactly parallel to the enthalpy method of topic 6.8. The <b>standard free energy of formation</b>, ΔG°<sub>f</sub>, is the free energy change when 1 mol of a compound forms from its elements in their standard states. Then</p><p><b>ΔG°<sub>rxn</sub> = ΣΔG°<sub>f</sub>(products) − ΣΔG°<sub>f</sub>(reactants)</b></p><p>with each value multiplied by its coefficient. The free-energy ladder below shows why it works for methane combustion: put the elements at zero, the reactants sit at −50.7 kJ and the products at −868.6 kJ, and ΔG° is the drop between them, −817.9 kJ. Things to remember:</p><ul><li>ΔG°<sub>f</sub> of an element in its <b>standard state is zero</b>: O<sub>2</sub>(g), H<sub>2</sub>(g), N<sub>2</sub>(g), C(s, graphite), Br<sub>2</sub>(l), Na(s). Other forms of an element are not zero: C(s, diamond) has ΔG°<sub>f</sub> = +2.9 kJ/mol and O<sub>3</sub>(g) has +163.2 kJ/mol. (Contrast S°, which is never zero.)</li><li>ΔG°<sub>f</sub> values are in kJ/mol, so no J-to-kJ conversion is needed.</li><li>Tabulated ΔG°<sub>f</sub> values are for <b>298 K</b>. This method gives ΔG° at 298 K only. For any other temperature, use ΔG° = ΔH° − TΔS°.</li></ul><p>Both methods give the same answer at 298 K (to within rounding of the tabulated data). For limestone: ΔG° = [(−604.0) + (−394.4)] − (−1128.8) = +130.4 kJ/mol, matching 178.3 − (298)(0.1606) = +130.4 kJ/mol.</p><p>ΔG° behaves like ΔH° when equations are manipulated: doubling the coefficients doubles ΔG°, reversing the reaction changes its sign, and adding reactions adds their ΔG° values, because G is a state function.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Free-energy ladder for CH4(g) + 2 O2(g) → CO2(g) + 2 H2O(l) at 298 K. The elements C(graphite), 2 H2 and 2 O2 are drawn as a level at 0 kJ. The reactants CH4 plus 2 O2 are a level at −50.7 kJ. The products CO2 plus 2 H2O(l) are a much lower level at −868.6 kJ. A dashed vertical line from −50.7 to −868.6 kJ shows ΔG° = −817.9 kJ.",
+          "xLabel": "Reaction progress",
+          "yLabel": "Free energy relative to the elements (kJ)",
+          "x": {
+            "min": 0,
+            "max": 6,
+            "ticks": "none"
+          },
+          "y": {
+            "min": -1000,
+            "max": 100,
+            "ticks": [
+              -1000,
+              -800,
+              -600,
+              -400,
+              -200,
+              0
+            ]
+          },
+          "series": [
+            {
+              "name": "Elements: C(graphite) + 2 H<sub>2</sub> + 2 O<sub>2</sub>",
+              "pts": [
+                [
+                  0.3,
+                  0
+                ],
+                [
+                  5.7,
+                  0
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            },
+            {
+              "name": "Reactants: CH<sub>4</sub> + 2 O<sub>2</sub>",
+              "pts": [
+                [
+                  0.5,
+                  -50.7
+                ],
+                [
+                  2.3,
+                  -50.7
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Products: CO<sub>2</sub> + 2 H<sub>2</sub>O(l)",
+              "pts": [
+                [
+                  3.7,
+                  -868.6
+                ],
+                [
+                  5.5,
+                  -868.6
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "ΔG° = −817.9 kJ",
+              "pts": [
+                [
+                  3,
+                  -50.7
+                ],
+                [
+                  3,
+                  -868.6
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 1.4,
+              "y": -50.7,
+              "text": "−50.7"
+            },
+            {
+              "x": 4.6,
+              "y": -868.6,
+              "text": "−868.6"
+            }
+          ],
+          "grid": true
+        }
+      ],
       "covers": [
         "9.3.A.3"
       ]
     },
     {
       "heading": "Writing the favorability argument",
-      "body": "<p>AP readers report that students often write \"both enthalpy and entropy drive the reaction\" simply because both appear in the equation. Instead, decide for each term whether it <b>favors</b> or <b>opposes</b> the process, then say which one <b>dominates</b> at the temperature in question. A strong answer:</p><ol><li>States the sign of ΔH° and whether it is favorable (negative) or unfavorable (positive).</li><li>States the sign of ΔS°, with particle-level evidence if asked (moles of gas, phases), and whether it is favorable (positive) or unfavorable (negative).</li><li>Compares magnitudes at the given T: is |ΔH°| larger or smaller than |TΔS°|?</li><li>Concludes the sign of ΔG° and names the driving factor.</li></ol><p>Connect to observations when a question gives them. If dissolving a salt makes the solution <b>colder</b>, the process is endothermic (ΔH° &gt; 0, unfavorable); if it dissolves anyway, ΔG° &lt; 0, so the process must be <b>entropy-driven</b>, with TΔS° larger than ΔH°. If a reaction gives off heat but consumes gas, it is enthalpy-driven and will stop being favored if the temperature is raised enough.</p>",
+      "body": "<p>AP readers report that students often write \"both enthalpy and entropy drive the reaction\" simply because both appear in the equation. Instead, decide for each term whether it <b>favors</b> or <b>opposes</b> the process, then say which one <b>dominates</b> at the temperature in question. A strong answer:</p><ol><li>States the sign of ΔH° and whether it is favorable (negative) or unfavorable (positive).</li><li>States the sign of ΔS°, with particle-level evidence if asked (moles of gas, phases), and whether it is favorable (positive) or unfavorable (negative).</li><li>Compares magnitudes at the given T: is |ΔH°| larger or smaller than |TΔS°|?</li><li>Concludes the sign of ΔG° and names the driving factor.</li></ol><p>Connect to observations when a question gives them. If dissolving a salt makes the solution <b>colder</b>, the process is endothermic (ΔH° &gt; 0, unfavorable); if it dissolves anyway, ΔG° &lt; 0, so the process must be <b>entropy-driven</b>, with TΔS° larger than ΔH°. If a reaction gives off heat but consumes gas, it is enthalpy-driven and will stop being favored if the temperature is raised enough.</p><p>Finally, never let \"favored\" slide into \"fast\" or \"complete\". A favored process may be immeasurably slow (topic 9.4), and every reaction, favored or not, reaches an equilibrium mixture containing some reactants and some products (topic 9.5).</p>",
       "callout": {
         "kind": "exam",
         "text": "\"Explain why the process is thermodynamically favored only at high temperature\" earns credit for: ΔH° &gt; 0 opposes, ΔS° &gt; 0 favors, and at high T the magnitude of TΔS° exceeds ΔH°, making ΔG° negative."
@@ -200,6 +542,211 @@
       "covers": [
         "9.3.A.4",
         "9.3.A.2"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Gibbs free energy change",
+      "eq": "ΔG° = ΔH° − TΔS°",
+      "meaning": "ΔG° = standard free energy change (kJ/mol of reaction); ΔH° = standard enthalpy change (kJ/mol); T = absolute temperature (K); ΔS° = standard entropy change, converted to kJ/(mol·K)",
+      "why": "<p>Start with the rule that decides everything: a process is favored when it increases the <b>total</b> entropy, ΔS<sub>total</sub> = ΔS<sub>system</sub> + ΔS<sub>surroundings</sub> &gt; 0.</p><p><b>Step 1: entropy of the surroundings.</b> At constant temperature and pressure, the heat the system releases is −ΔH, and the surroundings absorb it. Heat q spread into surroundings at temperature T raises their entropy by q/T (the graph shows how the same heat counts for less as T rises). So ΔS<sub>surr</sub> = −ΔH/T.</p><p><b>Step 2: total entropy.</b> ΔS<sub>total</sub> = ΔS − ΔH/T, where ΔS and ΔH belong to the system.</p><p><b>Step 3: multiply by −T.</b> −TΔS<sub>total</sub> = ΔH − TΔS. Gibbs named this combination ΔG. Because T is positive, multiplying by −T flips the inequality: ΔS<sub>total</sub> &gt; 0 is exactly the same statement as ΔG &lt; 0.</p><p>So ΔG is the total entropy change in disguise, expressed in energy units and calculated from the system alone. It also shows why T multiplies ΔS: dividing the heat term by T (step 1) is the same as multiplying the system's entropy term by T after step 3. With every species in its standard state, the symbols get the ° mark: ΔG° = ΔH° − TΔS°.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of the entropy gained by the surroundings when 10 kJ of heat flows into them, against the temperature of the surroundings. The curve falls steeply: 100 J/K at 100 K, 50 J/K at 200 K, 33.3 J/K at 300 K, 20 J/K at 500 K and 10 J/K at 1000 K.",
+          "xLabel": "Temperature of surroundings (K)",
+          "yLabel": "ΔS<sub>surr</sub> for 10 kJ of heat (J/K)",
+          "x": {
+            "min": 0,
+            "max": 1000,
+            "ticks": [
+              0,
+              200,
+              400,
+              600,
+              800,
+              1000
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 110,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "series": [
+            {
+              "name": "ΔS<sub>surr</sub> = 10,000 J ÷ T",
+              "pts": [
+                [
+                  100,
+                  100.0
+                ],
+                [
+                  150,
+                  66.7
+                ],
+                [
+                  200,
+                  50.0
+                ],
+                [
+                  300,
+                  33.3
+                ],
+                [
+                  400,
+                  25.0
+                ],
+                [
+                  500,
+                  20.0
+                ],
+                [
+                  700,
+                  14.3
+                ],
+                [
+                  1000,
+                  10.0
+                ]
+              ],
+              "mode": "curve+points"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Any process at constant temperature and pressure, at any temperature, as long as ΔH° and ΔS° are known; the AP exam treats 298 K values of ΔH° and ΔS° as constant at other temperatures. ΔS° must be in kJ/K and T in kelvin. It gives ΔG° for standard states only.",
+      "forms": [
+        "ΔH° = ΔG° + TΔS°",
+        "ΔS° = (ΔH° − ΔG°) / T",
+        "T = (ΔH° − ΔG°) / ΔS°"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Ammonia synthesis at 25 °C: N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g), ΔH° = −92.2 kJ/mol, ΔS° = −198.7 J/(mol·K). Find ΔG°.</p>",
+          "setup": "T = 25 + 273 = 298 K; ΔS° = −0.1987 kJ/(mol·K); ΔG° = (−92.2) − (298)(−0.1987) = −92.2 + 59.2",
+          "result": "ΔG° = −33.0 kJ/mol: favored at 298 K"
+        },
+        {
+          "situation": "<p>The same reaction at 700 K, a typical industrial temperature.</p>",
+          "setup": "ΔG° = (−92.2) − (700)(−0.1987) = −92.2 + 139.1",
+          "result": "ΔG° = +46.9 kJ/mol: unfavored at 700 K under standard conditions (the unfavorable entropy term now dominates)"
+        },
+        {
+          "situation": "<p>Unknown ΔS°: methane combustion forming liquid water has ΔH° = −890.3 kJ/mol and ΔG° = −817.9 kJ/mol at 298 K. Find ΔS°.</p>",
+          "setup": "ΔS° = (ΔH° − ΔG°)/T = [(−890.3) − (−817.9)] / 298 K = −72.4/298",
+          "result": "ΔS° = −0.243 kJ/(mol·K) = −243 J/(mol·K)"
+        },
+        {
+          "situation": "<p>From tables, two steps: for CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g), ΔH°<sub>f</sub> (kJ/mol): CaCO<sub>3</sub> −1206.9, CaO −635.1, CO<sub>2</sub> −393.5; S° (J/(mol·K)): 92.9, 39.8, 213.7. Find ΔG° at 298 K.</p>",
+          "setup": "ΔH° = (−635.1 − 393.5) − (−1206.9) = +178.3 kJ/mol; ΔS° = (39.8 + 213.7) − 92.9 = +160.6 J/(mol·K) = +0.1606 kJ/(mol·K); ΔG° = 178.3 − (298)(0.1606)",
+          "result": "ΔG° = +130.4 kJ/mol: not favored at 298 K"
+        },
+        {
+          "situation": "<p>A mass: what is ΔG for decomposing 50.0 g of CaCO<sub>3</sub> (M = 100.09 g/mol) at 1500 K, using the values above?</p>",
+          "setup": "ΔG°(1500 K) = 178.3 − (1500)(0.1606) = −62.6 kJ/mol; n = 50.0 ÷ 100.09 = 0.4996 mol; ΔG = (0.4996)(−62.6)",
+          "result": "ΔG = −31.3 kJ for the sample"
+        },
+        {
+          "situation": "<p>Unknown T: at what temperature does the limestone decomposition reach ΔG° = −10.0 kJ/mol?</p>",
+          "setup": "T = (ΔH° − ΔG°)/ΔS° = [178.3 − (−10.0)] / 0.1606",
+          "result": "T = 1172 K, about 1170 K"
+        }
+      ]
+    },
+    {
+      "name": "Crossover temperature",
+      "eq": "T = ΔH° / ΔS°  (the temperature at which ΔG° = 0)",
+      "meaning": "T = crossover temperature (K); ΔH° = standard enthalpy change (kJ/mol); ΔS° = standard entropy change (kJ/(mol·K)); both must use the same energy unit",
+      "why": "<p>On a graph of ΔG° against T, the Gibbs equation is a straight line. The process switches from unfavored to favored (or the reverse) exactly where the line crosses ΔG° = 0. Find that point by setting ΔG° = 0 in ΔG° = ΔH° − TΔS°: 0 = ΔH° − TΔS°, so TΔS° = ΔH° and T = ΔH°/ΔS°.</p><p>Physically, this is the temperature where the enthalpy push and the entropy push are exactly equal in size. For a phase change it is the melting or boiling point: at the normal boiling point, liquid and vapor at 1 atm coexist with no tendency to change either way, which is what ΔG° = 0 means. A temperature must be positive in kelvin, so a crossover exists only when ΔH° and ΔS° have the same sign. Which side is favored follows from the sign case: entropy wins above the crossover, enthalpy wins below it.</p>",
+      "when": "Only when ΔH° and ΔS° have the same sign. It assumes ΔH° and ΔS° are constant with temperature, so the result is an estimate (370 K for water's boiling point from 298 K data, versus the true 373 K). Use it to find the temperature range over which a process is favored.",
+      "forms": [
+        "ΔS° = ΔH° / T (at a phase transition)",
+        "ΔH° = T × ΔS°"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Limestone: ΔH° = +178.3 kJ/mol, ΔS° = +160.6 J/(mol·K). Above what temperature is decomposition favored?</p>",
+          "setup": "T = 178.3 kJ/mol ÷ 0.1606 kJ/(mol·K)",
+          "result": "1110 K; favored above it (both signs positive: entropy-driven)"
+        },
+        {
+          "situation": "<p>Estimate the normal boiling point of bromine: Br<sub>2</sub>(l) → Br<sub>2</sub>(g), ΔH° = +30.9 kJ/mol; S° of Br<sub>2</sub>(l) 152.2 and Br<sub>2</sub>(g) 245.5 J/(mol·K).</p>",
+          "setup": "ΔS° = 245.5 − 152.2 = 93.3 J/(mol·K) = 0.0933 kJ/(mol·K); T = 30.9 ÷ 0.0933",
+          "result": "T ≈ 331 K (the measured boiling point is 332 K)"
+        },
+        {
+          "situation": "<p>NO<sub>2</sub> dimerization: 2 NO<sub>2</sub>(g) → N<sub>2</sub>O<sub>4</sub>(g), ΔH° = −57.2 kJ/mol, ΔS° = −175.8 J/(mol·K). Over what range is it favored?</p>",
+          "setup": "T = (−57.2) ÷ (−0.1758)",
+          "result": "325 K; favored below 325 K (both signs negative: enthalpy-driven)"
+        },
+        {
+          "situation": "<p>Unknown ΔS°: ethanol boils at 351 K with ΔH°<sub>vap</sub> = 38.6 kJ/mol. Estimate ΔS°<sub>vap</sub>.</p>",
+          "setup": "ΔS° = ΔH°/T = 38.6 kJ/mol ÷ 351 K = 0.110 kJ/(mol·K)",
+          "result": "ΔS°<sub>vap</sub> ≈ +110 J/(mol·K)"
+        },
+        {
+          "situation": "<p>Melting ice: ΔH° = +6.01 kJ/mol, ΔS° = +22.0 J/(mol·K).</p>",
+          "setup": "T = 6.01 ÷ 0.0220",
+          "result": "273 K, the normal melting point"
+        },
+        {
+          "situation": "<p>A trap: ΔH° = −100. kJ/mol and ΔS° = +50.0 J/(mol·K). Find the crossover temperature.</p>",
+          "setup": "T = (−100.) ÷ (+0.0500) = −2000 K, which is impossible",
+          "result": "No crossover: the signs differ, so the process is favored at all temperatures"
+        }
+      ]
+    },
+    {
+      "name": "ΔG° from free energies of formation",
+      "eq": "ΔG°<sub>rxn</sub> = ΣnΔG°<sub>f</sub>(products) − ΣnΔG°<sub>f</sub>(reactants)",
+      "meaning": "ΔG°<sub>rxn</sub> = standard free energy change for the reaction as written (kJ/mol of reaction); n = coefficient (mol); ΔG°<sub>f</sub> = standard free energy of formation of each species at 298 K (kJ/mol), zero for elements in their standard states",
+      "why": "<p>Free energy, like enthalpy, has no measurable absolute value, so we measure everything relative to the elements in their standard states, which are assigned ΔG°<sub>f</sub> = 0. Because G is a state function, we may take any path from reactants to products, so take this imaginary one through the elements:</p><ol><li>Take the reactants apart into their elements. That is the reverse of forming them, so it contributes −ΣnΔG°<sub>f</sub>(reactants).</li><li>Build the products from those same elements, contributing +ΣnΔG°<sub>f</sub>(products).</li></ol><p>The same atoms are present on both sides of a balanced equation, so the elements match up, and adding the two steps gives the equation. The free-energy ladder in the section above is this path drawn as levels: the elements at zero, the reactants and products at their total ΔG°<sub>f</sub>, and ΔG° as the drop from one to the other.</p>",
+      "when": "At 298 K (the temperature of the ΔG°<sub>f</sub> table) only. For any other temperature use ΔG° = ΔH° − TΔS°. Elements in their standard states contribute zero; other allotropes, such as diamond or ozone, do not.",
+      "forms": [
+        "ΔG°<sub>f</sub>(one product) = [ΔG°<sub>rxn</sub> + ΣnΔG°<sub>f</sub>(reactants) − ΣnΔG°<sub>f</sub>(other products)] ÷ n of that product",
+        "ΔG°(reverse) = −ΔG°; ΔG°(c × reaction) = c × ΔG°; ΔG°(1 + 2) = ΔG°<sub>1</sub> + ΔG°<sub>2</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l); ΔG°<sub>f</sub> (kJ/mol): CH<sub>4</sub> −50.7, CO<sub>2</sub> −394.4, H<sub>2</sub>O(l) −237.1.</p>",
+          "setup": "ΔG° = [(−394.4) + 2(−237.1)] − [(−50.7) + 2(0)] = −868.6 + 50.7",
+          "result": "ΔG° = −817.9 kJ/mol: favored"
+        },
+        {
+          "situation": "<p>N<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 NO(g); ΔG°<sub>f</sub> of NO(g) = +86.6 kJ/mol.</p>",
+          "setup": "ΔG° = 2(+86.6) − (0 + 0)",
+          "result": "ΔG° = +173.2 kJ/mol: not favored at 298 K"
+        },
+        {
+          "situation": "<p>Unknown ΔG°<sub>f</sub>: 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l) has ΔG° = −474.2 kJ/mol. Find ΔG°<sub>f</sub> of H<sub>2</sub>O(l).</p>",
+          "setup": "−474.2 = 2ΔG°<sub>f</sub>(H<sub>2</sub>O) − (0 + 0), so ΔG°<sub>f</sub> = −474.2 ÷ 2",
+          "result": "ΔG°<sub>f</sub>(H<sub>2</sub>O, l) = −237.1 kJ/mol"
+        },
+        {
+          "situation": "<p>An allotrope: C(s, diamond) → C(s, graphite); ΔG°<sub>f</sub> of diamond = +2.9 kJ/mol.</p>",
+          "setup": "ΔG° = 0 − (+2.9) (graphite is the standard state)",
+          "result": "ΔG° = −2.9 kJ/mol: favored, though immeasurably slow"
+        },
+        {
+          "situation": "<p>Reversed: CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l) → CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g).</p>",
+          "setup": "ΔG° = −(−817.9 kJ/mol)",
+          "result": "ΔG° = +817.9 kJ/mol: needs an outside energy source (topic 9.7)"
+        },
+        {
+          "situation": "<p>Check both methods agree for limestone: ΔG°<sub>f</sub> (kJ/mol) CaCO<sub>3</sub> −1128.8, CaO −604.0, CO<sub>2</sub> −394.4.</p>",
+          "setup": "ΔG° = [(−604.0) + (−394.4)] − (−1128.8)",
+          "result": "ΔG° = +130.4 kJ/mol, the same as ΔH° − TΔS° at 298 K"
+        }
       ]
     }
   ],
@@ -223,6 +770,10 @@
     {
       "term": "spontaneous",
       "def": "The older word for thermodynamically favored; avoided because it wrongly suggests \"sudden\" or \"without cause\"."
+    },
+    {
+      "term": "entropy of the surroundings (ΔS<sub>surr</sub>)",
+      "def": "The entropy change of everything outside the system, caused by heat flowing in or out; equal to −ΔH/T at constant temperature and pressure."
     },
     {
       "term": "standard free energy of formation (ΔG°<sub>f</sub>)",
@@ -278,10 +829,10 @@
         }
       ],
       "steps": [
+        "<p>Plan: what do I know? ΔH°<sub>f</sub> and S° values. What do I need? ΔG° at a stated temperature, which needs ΔH° and ΔS° first (ΔG° = ΔH° − TΔS°), then the crossover T = ΔH°/ΔS°.</p>",
         "<p>(a) Enthalpy, products minus reactants: ΔH° = [(−635.1) + (−393.5)] − (−1206.9) = −1028.6 + 1206.9 = +178.3 kJ/mol. Endothermic: the enthalpy term is unfavorable.</p>",
         "<p>Entropy, products minus reactants: ΔS° = (39.8 + 213.7) − 92.9 = +160.6 J/(mol·K). Positive, as expected when a solid produces a gas: the entropy term is favorable.</p>",
-        "<p>(b) Convert ΔS° to kJ: +160.6 J/(mol·K) ÷ 1000 = +0.1606 kJ/(mol·K).</p>",
-        "<p>Substitute with T in kelvin: ΔG° = ΔH° − TΔS° = 178.3 − (298)(0.1606) = 178.3 − 47.9 = +130.4 kJ/mol.</p>",
+        "<p>(b) Convert ΔS° to kJ: +160.6 J/(mol·K) ÷ 1000 = +0.1606 kJ/(mol·K). Substitute with T in kelvin: ΔG° = 178.3 − (298)(0.1606) = 178.3 − 47.9 = +130.4 kJ/mol.</p>",
         "<p>ΔG° &gt; 0, so at 298 K the decomposition is <b>not</b> thermodynamically favored. (The reverse reaction, CaO absorbing CO<sub>2</sub>, is favored at room temperature.)</p>",
         "<p>(c) The signs are ΔH° &gt; 0 and ΔS° &gt; 0, so the reaction becomes favored at high temperature. Crossover: T = ΔH°/ΔS° = 178.3 kJ/mol ÷ 0.1606 kJ/(mol·K) = 1110 K (about 837 °C).</p>",
         "<p>Check above the crossover, at 1500 K: ΔG° = 178.3 − (1500)(0.1606) = 178.3 − 240.9 = −62.6 kJ/mol, negative as expected.</p>"
@@ -289,7 +840,7 @@
       "answer": "ΔH° = +178.3 kJ/mol, ΔS° = +160.6 J/(mol·K); ΔG°<sub>298</sub> = +130.4 kJ/mol (not favored); favored above about 1110 K."
     },
     {
-      "title": "ΔG° from free energies of formation",
+      "title": "ΔG° from free energies of formation, and what drives it",
       "problem": "<p>Calculate ΔG° at 298 K for the combustion of methane, CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l), given ΔG°<sub>f</sub> values (kJ/mol): CH<sub>4</sub>(g) −50.7, CO<sub>2</sub>(g) −394.4, H<sub>2</sub>O(l) −237.1. Then explain whether enthalpy or entropy drives the reaction, given ΔH° = −890.3 kJ/mol.</p>",
       "steps": [
         "<p>O<sub>2</sub>(g) is an element in its standard state, so its ΔG°<sub>f</sub> = 0.</p>",
@@ -302,22 +853,34 @@
       "answer": "ΔG° = −817.9 kJ/mol; favored and enthalpy-driven (ΔH° strongly negative outweighs the unfavorable negative ΔS°)."
     },
     {
-      "title": "Why heating turns a favored reaction unfavored (free-response style)",
-      "problem": "<p>For the dimerization of nitrogen dioxide, 2 NO<sub>2</sub>(g) → N<sub>2</sub>O<sub>4</sub>(g), ΔH° = −57.2 kJ/mol and ΔS° = −175.9 J/(mol·K). (a) Determine whether the reaction is thermodynamically favored at 298 K. (b) Explain, in terms of enthalpy and entropy, why the reaction is not favored at 400 K.</p>",
+      "title": "Reading the sign case without a calculation",
+      "problem": "<p>For each process, decide the signs of ΔH° and ΔS° and the temperatures at which it is thermodynamically favored. (a) 2 H<sub>2</sub>O<sub>2</sub>(l) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g), which releases heat. (b) 3 O<sub>2</sub>(g) → 2 O<sub>3</sub>(g), which absorbs heat. (c) H<sub>2</sub>O(g) → H<sub>2</sub>O(l). (d) I<sub>2</sub>(s) → I<sub>2</sub>(g).</p>",
       "steps": [
-        "<p>(a) Convert: ΔS° = −0.1759 kJ/(mol·K). ΔG° = (−57.2) − (298)(−0.1759) = −57.2 + 52.4 = −4.8 kJ/mol. ΔG° &lt; 0, so the reaction is thermodynamically favored at 298 K.</p>",
+        "<p>Strategy: get ΔH° from the information given (heat released means ΔH° &lt; 0; bonds or attractions broken means ΔH° &gt; 0), get ΔS° from moles of gas or phase, then use the four-case table.</p>",
+        "<p>(a) ΔH° &lt; 0 (heat released). Gas goes from 0 to 1 mol, so ΔS° &gt; 0. Both favorable: <b>favored at all temperatures</b>.</p>",
+        "<p>(b) ΔH° &gt; 0 (heat absorbed). Gas goes from 3 to 2 mol, so ΔS° &lt; 0. Both unfavorable: <b>favored at no temperature</b>; ozone must be made with an outside energy source such as an electric discharge or ultraviolet light.</p>",
+        "<p>(c) Condensation forms intermolecular attractions, so ΔH° &lt; 0; gas becomes liquid, so ΔS° &lt; 0. <b>Favored only at low temperature</b>, below the boiling point (enthalpy-driven).</p>",
+        "<p>(d) Sublimation must overcome the attractions between I<sub>2</sub> molecules, so ΔH° &gt; 0; solid becomes gas, so ΔS° &gt; 0. <b>Favored only at high temperature</b>, above the crossover (entropy-driven).</p>"
+      ],
+      "answer": "(a) −, +: all T; (b) +, −: no T; (c) −, −: low T only; (d) +, +: high T only."
+    },
+    {
+      "title": "Why heating turns a favored reaction unfavored (free-response style)",
+      "problem": "<p>For the dimerization of nitrogen dioxide, 2 NO<sub>2</sub>(g) → N<sub>2</sub>O<sub>4</sub>(g), ΔH° = −57.2 kJ/mol and ΔS° = −175.8 J/(mol·K). (a) Determine whether the reaction is thermodynamically favored at 298 K. (b) Explain, in terms of enthalpy and entropy, why the reaction is not favored at 400 K.</p>",
+      "steps": [
+        "<p>(a) Convert: ΔS° = −0.1758 kJ/(mol·K). ΔG° = (−57.2) − (298)(−0.1758) = −57.2 + 52.4 = −4.8 kJ/mol. ΔG° &lt; 0, so the reaction is thermodynamically favored at 298 K.</p>",
         "<p>(b) <b>Enthalpy:</b> ΔH° &lt; 0. Forming an N–N bond releases energy, so the enthalpy term favors the reaction.</p>",
         "<p><b>Entropy:</b> ΔS° &lt; 0. Two moles of gas become one, so matter is less dispersed and the entropy term (−TΔS°, which is positive) opposes the reaction.</p>",
-        "<p><b>Comparison at 400 K:</b> −TΔS° = −(400)(−0.1759) = +70.4 kJ/mol, which is larger in magnitude than ΔH° = −57.2 kJ/mol, so ΔG° = −57.2 + 70.4 = +13.2 kJ/mol &gt; 0.</p>",
-        "<p><b>Conclusion:</b> the reaction is enthalpy-driven; raising T increases the size of the unfavorable TΔS° term until it outweighs ΔH°. The crossover is T = (−57.2)/(−0.1759) = 325 K, so the reaction is favored only below about 325 K. (This is why a sealed tube of the gas turns a deeper brown, more NO<sub>2</sub>, when warmed.)</p>"
+        "<p><b>Comparison at 400 K:</b> −TΔS° = −(400)(−0.1758) = +70.3 kJ/mol, which is larger in magnitude than ΔH° = −57.2 kJ/mol, so ΔG° = −57.2 + 70.3 = +13.1 kJ/mol &gt; 0.</p>",
+        "<p><b>Conclusion:</b> the reaction is enthalpy-driven; raising T increases the size of the unfavorable TΔS° term until it outweighs ΔH°. The crossover is T = (−57.2)/(−0.1758) = 325 K, so the reaction is favored only below about 325 K. (This is why a sealed tube of the gas turns a deeper brown, more NO<sub>2</sub>, when warmed.)</p>"
       ],
-      "answer": "(a) ΔG° = −4.8 kJ/mol, favored. (b) ΔH° &lt; 0 favors, ΔS° &lt; 0 opposes; at 400 K, |TΔS°| = 70.4 kJ/mol exceeds |ΔH°| = 57.2 kJ/mol, so ΔG° &gt; 0."
+      "answer": "(a) ΔG° = −4.8 kJ/mol, favored. (b) ΔH° &lt; 0 favors, ΔS° &lt; 0 opposes; at 400 K, |TΔS°| = 70.3 kJ/mol exceeds |ΔH°| = 57.2 kJ/mol, so ΔG° &gt; 0."
     }
   ],
   "mistakes": [
     {
-      "wrong": "ΔG° = −57.2 − (298)(−175.9) = +52,361 kJ/mol",
-      "right": "Convert ΔS° to kJ first: −175.9 J/(mol·K) = −0.1759 kJ/(mol·K), giving ΔG° = −4.8 kJ/mol."
+      "wrong": "ΔG° = −57.2 − (298)(−175.8) = +52,331 kJ/mol",
+      "right": "Convert ΔS° to kJ first: −175.8 J/(mol·K) = −0.1758 kJ/(mol·K), giving ΔG° = −4.8 kJ/mol."
     },
     {
       "wrong": "Using T = 25 in ΔG° = ΔH° − TΔS°.",
@@ -350,11 +913,15 @@
     {
       "wrong": "For ΔH° &lt; 0 and ΔS° &lt; 0, saying the reaction is favored at high temperature.",
       "right": "At high T the unfavorable −TΔS° term grows and wins; this case is favored only at low temperature, below ΔH°/ΔS°."
+    },
+    {
+      "wrong": "An endothermic process cannot be thermodynamically favored.",
+      "right": "It can, if ΔS° &gt; 0 and T is high enough that TΔS° exceeds ΔH° (ice melting at 25 °C, a salt dissolving and cooling the water)."
     }
   ],
   "details": [
     "ΔG° is in kJ/mol, meaning per mole of reaction as written; doubling the equation doubles ΔG°, and reversing it changes the sign.",
-    "ΔG° &lt; 0: favored; ΔG° &gt; 0: unfavored (the reverse is favored); ΔG° = 0: at equilibrium under standard conditions.",
+    "ΔG° &lt; 0: favored; ΔG° &gt; 0: unfavored (the reverse is favored); ΔG° = 0: a standard-state mixture is at equilibrium.",
     "\"Thermodynamically favored\" is the AP term; \"spontaneous\" is the historical term for the same thing.",
     "Standard state: pure solids and liquids, gases at 1 atm, solutes at 1 M. Temperature is not part of the definition; data tables use 298 K.",
     "In ΔG° = ΔH° − TΔS°, T is in kelvin and ΔS° must be converted from J/K to kJ/K.",
@@ -366,7 +933,9 @@
     "ΔG° from ΔG°<sub>f</sub> values is valid at 298 K; ΔG° = ΔH° − TΔS° works at any temperature (assuming ΔH° and ΔS° are roughly constant).",
     "G is a state function, so ΔG° values add when reactions are added, just like ΔH° in Hess's law.",
     "Thermodynamic favorability says nothing about rate: diamond → graphite (ΔG° = −2.9 kJ/mol) is favored but immeasurably slow at room conditions.",
-    "An endothermic process that occurs on its own (a salt dissolving and making the solution colder) must be entropy-driven."
+    "An endothermic process that occurs on its own (a salt dissolving and making the solution colder) must be entropy-driven.",
+    "Releasing heat raises the entropy of the surroundings (ΔS<sub>surr</sub> = −ΔH/T); this is the hidden reason exothermic changes are favored, and why that advantage shrinks at high T.",
+    "ΔG° describes a mixture with every species in its standard state; how far a real reaction goes also depends on concentrations and K (topics 9.5 and 9.10)."
   ],
   "exam": "<p>Gibbs free energy is one of the most heavily tested ideas in Unit 9 and is a favorite of long free-response questions. Expect to: calculate ΔH° and ΔS° from tables and then ΔG° at a stated temperature (show the J-to-kJ conversion and the kelvin temperature); calculate ΔG° from ΔG°<sub>f</sub> values; state whether a process is thermodynamically favored and justify with the sign of ΔG°; determine the temperature range over which a process is favored (crossover T = ΔH°/ΔS°); and explain, without calculating, why a process is favored only at high or only at low temperature. Multiple-choice items give sign combinations, a ΔG°-versus-T graph, or an observation (a solution gets colder yet the salt dissolves) and ask which factor drives the process. To earn a justification point, connect the sign of ΔG° to favorability explicitly, and when asked what drives a process, say which of ΔH° and ΔS° is favorable, which is unfavorable, and which term is larger at that temperature. Never claim that \"favored\" means fast.</p>",
   "checks": [
@@ -414,7 +983,7 @@
       "rationales": [
         "ΔG° is negative, so the conversion is favored; the issue is not thermodynamics.",
         "Correct. Favorability (ΔG° &lt; 0) says nothing about rate; breaking the strong covalent network requires a huge activation energy.",
-        "Equilibrium at standard conditions requires ΔG° = 0 exactly; −2.9 kJ/mol is small but negative, so graphite is favored.",
+        "A standard-state mixture is at equilibrium only when ΔG° = 0 exactly; −2.9 kJ/mol is small but negative, so graphite is favored.",
         "ΔG° applies to any process, including solid-state changes and phase changes."
       ]
     },
@@ -467,7 +1036,8 @@
   ],
   "summary": [
     "ΔG° &lt; 0 means a process is thermodynamically favored (the older word is \"spontaneous\"); ΔG° says nothing about rate.",
-    "ΔG° = ΔH° − TΔS°, with ΔS° converted to kJ/K and T in kelvin.",
+    "ΔG = ΔH − TΔS is the total entropy change (system plus surroundings) in disguise: ΔG &lt; 0 exactly when the total entropy increases.",
+    "Calculate ΔG° = ΔH° − TΔS° with ΔS° converted to kJ/K and T in kelvin.",
     "ΔG°<sub>rxn</sub> = ΣΔG°<sub>f</sub>(products) − ΣΔG°<sub>f</sub>(reactants) at 298 K; ΔG°<sub>f</sub> of an element in its standard state is zero.",
     "ΔH° &lt; 0 and ΔS° &gt; 0: favored at all T; ΔH° &gt; 0 and ΔS° &lt; 0: never favored.",
     "ΔH° &lt; 0 and ΔS° &lt; 0: favored only at low T (enthalpy-driven); ΔH° &gt; 0 and ΔS° &gt; 0: favored only at high T (entropy-driven).",

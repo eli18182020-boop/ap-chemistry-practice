@@ -190,8 +190,9 @@ no names.
 ## Building a class-style test in the app
 
 `kind: "class"` in the engine: 23 multiple-choice questions, one focus unit (about two thirds) plus review questions
-from the earlier units (about one third), class-style questions preferred, no free response, one point each. With no
-focus unit it is a class-style final over Units 1–6.
+from the earlier units (about one third), class-style questions preferred, no free response, one point each. The focus
+unit can be any of Units 1–9 (a unit whose questions are still being written says so on the card). With no focus unit it
+is a class-style final over Units 1–6, the semester final, whatever the course scope chosen on the Practice page.
 
 `kind: "classfrq"` (the **Class-style FRQ final** card): free response only, no multiple choice. `Engine.pickClassFrqs`
 chooses 8 questions: at least one from each of Units 1–6, class-style questions (`"style": "class"`) first and a unit's

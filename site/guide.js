@@ -60,7 +60,8 @@
     return { label: label, eq: s, note: note }
   }
   /** The equations of a review card for the guide: every formula except the worked examples ("Example: …"). */
-  function guideFormulas(note) { return (note && note.formulas || []).filter(function (f) { return !/^\s*Example\s*:/i.test(plain(f)) }) }
+  // worked examples ("Example: …" or "Example (weak base): …") stay in the review card
+  function guideFormulas(note) { return (note && note.formulas || []).filter(function (f) { return !/^\s*Example\s*(\([^)]*\))?\s*:/i.test(plain(f)) }) }
   /** How alike two mistakes are: the share of the shorter one's words (4+ letters) that the other also uses. */
   function overlap(a, b) {
     var A = {}, B = {}, na = 0, nb = 0, both = 0

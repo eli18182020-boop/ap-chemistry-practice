@@ -1,0 +1,1258 @@
+{
+  "kind": "lesson",
+  "topic": "1.5",
+  "minutes": 45,
+  "hook": "Sodium gives up one electron so easily that the metal reacts violently with water, yet pulling a second electron off a sodium ion takes about nine times as much energy. Why are some electrons so easy to remove and others so hard? The answer is where each electron sits in the atom and how strongly the nucleus pulls on it.",
+  "goals": [
+    "Identify the numbers of protons, neutrons and electrons in an atom or ion",
+    "Explain with Coulomb's law how charge and distance set the strength of the attraction between a nucleus and an electron",
+    "Represent the ground-state electron configuration and orbital diagram of an atom or ion using the Aufbau principle, the Pauli principle and Hund's rule",
+    "Distinguish core electrons from valence electrons and estimate the effective nuclear charge",
+    "Explain differences in ionization energy, and the large jump in successive ionization energies, in terms of distance from the nucleus and effective nuclear charge"
+  ],
+  "builds": [
+    "1.2"
+  ],
+  "sections": [
+    {
+      "heading": "What an atom is made of",
+      "body": "<p>Every atom has two parts. At the center is the <b>nucleus</b>, which holds almost all of the mass but only a tiny fraction of the volume: if an atom were a football stadium, the nucleus would be a pea at midfield. The nucleus contains <b>protons</b>, each with a charge of +1, and <b>neutrons</b>, which have no charge. Around the nucleus, filling the rest of the atom, are the <b>electrons</b>, each with a charge of −1 and a mass about 1/1836 of a proton's.</p><p>Three numbers describe an atom:</p><ul><li>The <b>atomic number</b> Z is the number of protons. It defines the element: every atom with 6 protons is carbon.</li><li>The <b>mass number</b> A is the number of protons plus neutrons. Atoms of one element with different numbers of neutrons are isotopes (topic 1.2): carbon-12 has 6 neutrons and carbon-14 has 8.</li><li>A neutral atom has as many electrons as protons. An <b>ion</b> forms when an atom gains or loses electrons, and only electrons: the nucleus is untouched. A <b>cation</b> (positive ion) has fewer electrons than protons; an <b>anion</b> (negative ion) has more.</li></ul><p>Why do electrons stay with the nucleus at all? Opposite charges attract. The positive nucleus pulls on every negative electron, and that attraction, described by Coulomb's law, explains nearly everything in the rest of this unit.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of the three subatomic particles. Proton: in the nucleus, charge +1, mass 1.007 amu. Neutron: in the nucleus, charge 0, mass 1.009 amu. Electron: outside the nucleus, charge −1, mass 0.000549 amu.",
+          "headers": [
+            "Particle",
+            "Where it is",
+            "Relative charge",
+            "Mass (amu)"
+          ],
+          "rows": [
+            [
+              "proton",
+              "nucleus",
+              "+1",
+              "1.007"
+            ],
+            [
+              "neutron",
+              "nucleus",
+              "0",
+              "1.009"
+            ],
+            [
+              "electron",
+              "around the nucleus",
+              "−1",
+              "0.000549"
+            ]
+          ],
+          "caption": "Protons and neutrons have nearly the same mass; an electron's mass is about 1/1836 of a proton's."
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "The number of protons fixes the element. Forming an ion changes only the number of electrons."
+      },
+      "covers": [
+        "1.5.A.1"
+      ]
+    },
+    {
+      "heading": "Coulomb's law: charge and distance",
+      "body": "<p>The force between two charged particles is described by <b>Coulomb's law</b>:</p><p>F ∝ q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup></p><p>where q<sub>1</sub> and q<sub>2</sub> are the two charges and r is the distance between them. Two consequences run through the whole unit:</p><ul><li><b>Bigger charges, stronger force.</b> A nucleus with more protons pulls harder on an electron at the same distance. Double the nuclear charge and the attraction doubles.</li><li><b>Closer, much stronger.</b> The force depends on 1/r<sup>2</sup>, so halving the distance makes it four times as strong, and doubling the distance cuts it to one quarter.</li></ul><p>Opposite charges attract; like charges repel. Inside an atom both happen at once: the nucleus attracts each electron, and the electrons repel one another.</p><p>Attraction also means energy. To pull an electron away from the nucleus, you must do work against the attraction, so an electron that is held strongly (close to a highly charged nucleus) is <b>lower in energy</b> and needs <b>more energy to remove</b>. The graph shows both effects: the curve for a +2 charge is twice as high as the curve for +1 at every distance, and on either curve, going from distance 1 to distance 2 drops the force to one quarter. On the AP exam you use Coulomb's law qualitatively or as ratios: you compare charges and distances and decide which attraction is stronger; no constant is needed.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of attractive force on an electron versus distance from a nucleus, in relative units, for nuclear charges +1 and +2. Both curves fall steeply as distance increases. The +2 curve is twice as high as the +1 curve at every distance. Point A on the +1 curve at distance 1 has force 1; point B at distance 2 has force 0.25, one quarter as large.",
+          "xLabel": "Distance from nucleus, r (relative units)",
+          "yLabel": "Force (relative units)",
+          "x": {
+            "min": 0,
+            "max": 3,
+            "ticks": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5,
+              3
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 8,
+            "ticks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "series": [
+            {
+              "name": "Nuclear charge +1",
+              "pts": [
+                [
+                  0.5,
+                  4
+                ],
+                [
+                  0.75,
+                  1.778
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  1.5,
+                  0.444
+                ],
+                [
+                  2,
+                  0.25
+                ],
+                [
+                  2.5,
+                  0.16
+                ],
+                [
+                  3,
+                  0.111
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Nuclear charge +2",
+              "pts": [
+                [
+                  0.5,
+                  8
+                ],
+                [
+                  0.75,
+                  3.556
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1.5,
+                  0.889
+                ],
+                [
+                  2,
+                  0.5
+                ],
+                [
+                  2.5,
+                  0.32
+                ],
+                [
+                  3,
+                  0.222
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 1,
+              "y": 1,
+              "text": "A"
+            },
+            {
+              "x": 2,
+              "y": 0.25,
+              "text": "B"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "In every Coulomb argument, name both factors: the charge (protons and shielding) and the distance (which shell)."
+      },
+      "covers": [
+        "1.5.A.2"
+      ]
+    },
+    {
+      "heading": "Shells: electrons at different distances",
+      "body": "<p>Electrons are not all the same distance from the nucleus. They are arranged in <b>shells</b> (energy levels), numbered n = 1, 2, 3, … outward. The evidence is experimental: when you measure the energy needed to remove each electron (the ionization energies at the end of this lesson, and the photoelectron spectra of topic 1.6), the electrons fall into groups with very different energies.</p><p>The shell model in plain words:</p><ul><li>A higher shell number means the electrons spend most of their time <b>farther from the nucleus</b>.</li><li>Farther electrons are attracted less (Coulomb's law), so they are <b>higher in energy</b> and <b>easier to remove</b>.</li><li>Each shell holds a limited number of electrons: 2 in n = 1, 8 in n = 2, 18 in n = 3 and 32 in n = 4 (the equations below show where these numbers come from).</li></ul><p>Picture the shells as the layers of an onion, but fuzzy. An electron does not travel in a fixed circular path like a planet. Quantum mechanics only tells us where an electron is likely to be found, so a shell is a region where its electrons are most probably found, at a typical distance from the nucleus.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of the first four shells. Shell 1 is closest to the nucleus, lowest in energy, and holds 2 electrons. Shell 2 is farther and higher in energy and holds 8. Shell 3 is farther still and holds 18. Shell 4 is farthest and highest in energy and holds 32.",
+          "headers": [
+            "Shell (n)",
+            "Distance from nucleus",
+            "Energy of its electrons",
+            "Maximum electrons"
+          ],
+          "rows": [
+            [
+              "1",
+              "closest",
+              "lowest (hardest to remove)",
+              "2"
+            ],
+            [
+              "2",
+              "farther",
+              "higher",
+              "8"
+            ],
+            [
+              "3",
+              "farther still",
+              "higher still",
+              "18"
+            ],
+            [
+              "4",
+              "farthest of these",
+              "highest (easiest to remove)",
+              "32"
+            ]
+          ]
+        }
+      ],
+      "covers": [
+        "1.5.A.3"
+      ]
+    },
+    {
+      "heading": "Subshells and orbitals",
+      "body": "<p>Each shell is split into <b>subshells</b> (sublevels), labeled s, p, d and f. Shell n contains n kinds of subshell: shell 1 has only 1s; shell 2 has 2s and 2p; shell 3 has 3s, 3p and 3d; shell 4 has 4s, 4p, 4d and 4f.</p><p>Each subshell is made of <b>orbitals</b>, regions of space where an electron is likely to be found. <b>One orbital holds at most two electrons.</b></p><ul><li>An s subshell has 1 orbital (spherical), so it holds 2 electrons.</li><li>A p subshell has 3 orbitals (dumbbells along three perpendicular axes), so it holds 6.</li><li>A d subshell has 5 orbitals and holds 10; an f subshell has 7 orbitals and holds 14.</li></ul><p><b>Within one shell, the subshells differ in energy: s &lt; p &lt; d &lt; f</b> (in every atom with more than one electron). An s electron spends part of its time very close to the nucleus, inside the inner electrons, where it feels more of the nuclear charge, so it is held more tightly. A p electron spends less time that close, and a d electron less still. That is why a 2p electron is easier to remove than a 2s electron of the same atom, and why 2s and 2p give separate peaks in a photoelectron spectrum (topic 1.6).</p><p>You will not be asked to assign quantum numbers to electrons; labels such as 2p and 3d are all you need.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of subshell types. s: 1 orbital, holds 2 electrons, first appears in shell 1. p: 3 orbitals, holds 6, first appears in shell 2. d: 5 orbitals, holds 10, first appears in shell 3. f: 7 orbitals, holds 14, first appears in shell 4.",
+          "headers": [
+            "Subshell",
+            "Number of orbitals",
+            "Maximum electrons",
+            "First appears in shell"
+          ],
+          "rows": [
+            [
+              "s",
+              "1",
+              "2",
+              "n = 1"
+            ],
+            [
+              "p",
+              "3",
+              "6",
+              "n = 2"
+            ],
+            [
+              "d",
+              "5",
+              "10",
+              "n = 3"
+            ],
+            [
+              "f",
+              "7",
+              "14",
+              "n = 4"
+            ]
+          ]
+        }
+      ],
+      "covers": [
+        "1.5.A.3"
+      ]
+    },
+    {
+      "heading": "The Aufbau principle and the periodic table",
+      "body": "<p>To build the <b>ground-state</b> (lowest-energy) configuration of an atom, add electrons one at a time to the <b>lowest-energy subshell that still has room</b>. This is the <b>Aufbau principle</b> (German for “building up”). The order of subshell energies is</p><p>1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p → 6s → 4f → 5d → 6p</p><p>Notice the surprise: <b>4s fills before 3d</b>. In potassium and calcium a 4s electron is lower in energy than a 3d electron would be, because the 4s orbital penetrates close to the nucleus and the 3d orbital does not. So potassium is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>1</sup>, not …3p<sup>6</sup>3d<sup>1</sup>.</p><p>You do not need to memorize the order, because <b>the periodic table is the map</b>. Read across each period from left to right; the block you are in names the subshell being filled:</p><ul><li>Groups 1–2 (s block): the ns subshell, where n is the period number.</li><li>Groups 13–18 (p block): the np subshell. Helium is the exception: it sits above the p block but is 1s<sup>2</sup>.</li><li>Groups 3–12 (d block): the (n−1)d subshell, one shell behind the period: period 4 fills 3d.</li><li>The two rows printed below the table (f block): the (n−2)f subshell.</li></ul><p>Configuration notation lists each subshell with its number of electrons as a superscript: oxygen (8 electrons) is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>4</sup>, and iron (26) is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>2</sup>3d<sup>6</sup>. Always check that the superscripts add up to the number of electrons. Some books write 3d before 4s for iron; both orders describe the same occupied subshells. A few elements, chromium and copper the best known, do not follow the filling order; writing these exceptions is not assessed.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table showing which subshells fill in each period. Period 1: 1s, hydrogen to helium, 2 elements. Period 2: 2s then 2p, lithium to neon, 8 elements. Period 3: 3s then 3p, sodium to argon, 8 elements. Period 4: 4s, then 3d, then 4p, potassium to krypton, 18 elements. Period 5: 5s, then 4d, then 5p, rubidium to xenon, 18 elements.",
+          "headers": [
+            "Period",
+            "Subshells filled, in order",
+            "Elements",
+            "Number of elements"
+          ],
+          "rows": [
+            [
+              "1",
+              "1s",
+              "H to He",
+              "2"
+            ],
+            [
+              "2",
+              "2s, 2p",
+              "Li to Ne",
+              "8"
+            ],
+            [
+              "3",
+              "3s, 3p",
+              "Na to Ar",
+              "8"
+            ],
+            [
+              "4",
+              "4s, 3d, 4p",
+              "K to Kr",
+              "18"
+            ],
+            [
+              "5",
+              "5s, 4d, 5p",
+              "Rb to Xe",
+              "18"
+            ]
+          ],
+          "caption": "The length of each period is the number of electrons its subshells hold."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Walk through the periodic table to the element, writing each block's subshell as you pass it; the last subshell gets only as many electrons as you need."
+      },
+      "covers": [
+        "1.5.A.3"
+      ]
+    },
+    {
+      "heading": "Orbital diagrams: the Pauli principle and Hund's rule",
+      "body": "<p>An <b>orbital diagram</b> draws each orbital as a box and each electron as a half-arrow. The arrow's direction shows the electron's <b>spin</b>, which has two possible values (drawn up and down). Two rules decide how the boxes fill:</p><ul><li><b>Pauli exclusion principle:</b> an orbital holds at most two electrons, and those two must have opposite spins. Two parallel arrows in one box are never allowed.</li><li><b>Hund's rule:</b> when electrons enter a subshell with several orbitals (p, d or f), they occupy separate orbitals with parallel spins before any orbital receives a second electron. The reason is Coulombic: electrons in different orbitals are farther apart and repel each other less, so this arrangement is lower in energy.</li></ul><p>Nitrogen shows Hund's rule: its three 2p electrons sit one in each 2p orbital, all with the same spin. Oxygen's fourth 2p electron has no empty orbital left, so it pairs up, with opposite spin. That paired electron is repelled by its partner, which is why oxygen's first ionization energy is a little lower than nitrogen's (topic 1.7).</p><p>A configuration that places an electron in a higher subshell while a lower one still has room, such as 1s<sup>2</sup>2s<sup>1</sup>2p<sup>1</sup> for beryllium, is an <b>excited state</b>. It has the right number of electrons; it just is not the lowest-energy arrangement.</p>",
+      "figures": [
+        {
+          "type": "orbitals",
+          "alt": "Four orbital diagrams. Nitrogen ground state: 1s paired, 2s paired, 2p with one up arrow in each of the three boxes. Oxygen ground state: 1s paired, 2s paired, 2p with a pair in the first box and one up arrow in each of the other two. A nitrogen diagram that breaks Hund's rule: 2p with a pair in the first box, one arrow in the second and the third box empty. A diagram that breaks the Pauli principle: 2p with two parallel up arrows in the first box and one up arrow in the second.",
+          "rows": [
+            {
+              "label": "N (ground state)",
+              "subshells": [
+                {
+                  "name": "1s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "2s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "2p",
+                  "boxes": [
+                    "u",
+                    "u",
+                    "u"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "O (ground state)",
+              "subshells": [
+                {
+                  "name": "1s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "2s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "2p",
+                  "boxes": [
+                    "ud",
+                    "u",
+                    "u"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "N: breaks Hund's rule",
+              "subshells": [
+                {
+                  "name": "1s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "2s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "2p",
+                  "boxes": [
+                    "ud",
+                    "u",
+                    ""
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "N: breaks the Pauli principle",
+              "subshells": [
+                {
+                  "name": "1s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "2s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "2p",
+                  "boxes": [
+                    "uu",
+                    "u",
+                    ""
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "covers": [
+        "1.5.A.3"
+      ]
+    },
+    {
+      "heading": "Core and valence electrons, shielding and effective nuclear charge",
+      "body": "<p>The electrons of an atom fall into two groups:</p><ul><li><b>Core electrons</b> are in the inner, filled shells. They are close to the nucleus, held very tightly, and almost never take part in chemistry.</li><li><b>Valence electrons</b> are in the outermost occupied shell (for main-group elements, the s and p electrons with the highest n). They are farthest out and held most weakly, and they are the electrons that are lost, gained or shared in reactions.</li></ul><p>Chlorine, 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>5</sup>, has 10 core electrons (shells 1 and 2) and 7 valence electrons (3s<sup>2</sup>3p<sup>5</sup>). Its core is the configuration of neon, so we abbreviate: Cl = [Ne]3s<sup>2</sup>3p<sup>5</sup>. This <b>noble-gas shorthand</b> writes the previous noble gas in brackets, then the electrons beyond it. Iron is [Ar]4s<sup>2</sup>3d<sup>6</sup>; for transition metals the d electrons beyond the noble-gas core also take part in chemistry.</p><p><b>Shielding.</b> A valence electron does not feel the full charge of the nucleus. The core electrons sit between it and the nucleus, and their negative charge cancels much of the positive charge. The net positive charge a valence electron actually feels is the <b>effective nuclear charge</b>, Z<sub>eff</sub>. In the simple shell model,</p><p>Z<sub>eff</sub> ≈ (number of protons) − (number of core electrons)</p><p>For chlorine that is 17 − 10 = +7; for sodium, 11 − 10 = +1. Electrons in the same shell shield each other only slightly, so they are not subtracted.</p>",
+      "callout": {
+        "kind": "key",
+        "text": "Valence electrons are in the outermost shell, and Z<sub>eff</sub> ≈ protons − core electrons. Together with distance, these explain every trend in topic 1.7."
+      },
+      "covers": [
+        "1.5.A.3",
+        "1.5.A.4"
+      ]
+    },
+    {
+      "heading": "Electron configurations of ions",
+      "body": "<p>An ion has the same nucleus as its atom and a different number of electrons, so <b>count the electrons first</b>, then fill or empty subshells.</p><ul><li><b>Anions</b> add electrons to the next available place in the filling order. S (16 electrons) is [Ne]3s<sup>2</sup>3p<sup>4</sup>; S<sup>2−</sup> (18 electrons) is [Ne]3s<sup>2</sup>3p<sup>6</sup>, the same as argon.</li><li><b>Main-group cations</b> lose electrons from the outermost shell. Na (11 electrons) is [Ne]3s<sup>1</sup>; Na<sup>+</sup> (10 electrons) is 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>, the same as neon.</li><li><b>Transition-metal cations lose their 4s electrons before any 3d electrons.</b> Fe is [Ar]4s<sup>2</sup>3d<sup>6</sup>, so Fe<sup>2+</sup> is [Ar]3d<sup>6</sup> (not [Ar]4s<sup>2</sup>3d<sup>4</sup>) and Fe<sup>3+</sup> is [Ar]3d<sup>5</sup>.</li></ul><p>Why does 4s fill first but empty first? Electrons are removed from the shell with the <b>highest n</b>, because those electrons are, on average, farthest from the nucleus and most weakly held. Once the 3d subshell contains electrons, the 3d orbitals drop below 4s in energy, and the 4s electrons (n = 4) are the outermost ones. The rule: <b>fill 4s before 3d; empty 4s before 3d.</b></p><p>Species with the same number of electrons, such as S<sup>2−</sup>, Cl<sup>−</sup>, Ar, K<sup>+</sup> and Ca<sup>2+</sup> (18 electrons each, all 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>), are <b>isoelectronic</b>. Their configurations are identical, but their nuclei are not, which decides their sizes (topic 1.7).</p>",
+      "figures": [
+        {
+          "type": "orbitals",
+          "alt": "Orbital diagrams of the 4s and 3d subshells, with the argon core not shown. Fe: 4s paired; 3d has a pair in the first box and one up arrow in each of the other four. Fe2+: 4s empty; 3d unchanged, a pair and four single arrows. Fe3+: 4s empty; 3d has one up arrow in each of the five boxes.",
+          "rows": [
+            {
+              "label": "Fe = [Ar]4s<sup>2</sup>3d<sup>6</sup>",
+              "subshells": [
+                {
+                  "name": "4s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "3d",
+                  "boxes": [
+                    "ud",
+                    "u",
+                    "u",
+                    "u",
+                    "u"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Fe<sup>2+</sup> = [Ar]3d<sup>6</sup>",
+              "subshells": [
+                {
+                  "name": "4s",
+                  "boxes": [
+                    ""
+                  ]
+                },
+                {
+                  "name": "3d",
+                  "boxes": [
+                    "ud",
+                    "u",
+                    "u",
+                    "u",
+                    "u"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Fe<sup>3+</sup> = [Ar]3d<sup>5</sup>",
+              "subshells": [
+                {
+                  "name": "4s",
+                  "boxes": [
+                    ""
+                  ]
+                },
+                {
+                  "name": "3d",
+                  "boxes": [
+                    "u",
+                    "u",
+                    "u",
+                    "u",
+                    "u"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "The most common configuration error on the exam: removing 3d electrons from a transition metal before the 4s electrons."
+      },
+      "covers": [
+        "1.5.A.1",
+        "1.5.A.3"
+      ]
+    },
+    {
+      "heading": "Ionization energy: Coulomb's law at work",
+      "body": "<p>The <b>ionization energy</b> (IE) is the minimum energy needed to remove an electron from a gaseous atom or ion in its ground state. For the first ionization energy:</p><p>X(g) → X<sup>+</sup>(g) + e<sup>−</sup></p><p>It is always positive, because energy must be supplied to pull an electron away from a nucleus that attracts it. Coulomb's law predicts which electrons are harder to remove:</p><ul><li><b>Distance (shell).</b> An electron in a lower shell is closer to the nucleus and attracted more strongly. In sodium, a 2p electron (n = 2) is far harder to remove than the 3s electron (n = 3).</li><li><b>Effective nuclear charge.</b> Sodium's 3s electron is shielded by 10 core electrons and feels about +1; a 2p electron is shielded only by the two 1s electrons and feels about 11 − 2 = +9. Both factors point the same way.</li><li><b>Subshell.</b> Within one shell, an s electron is held a little more tightly than a p electron, because it penetrates closer to the nucleus.</li><li><b>Same subshell, different atoms.</b> Compare a 2p electron of fluorine with one of nitrogen: same shell, same core (1s<sup>2</sup>), but fluorine has 9 protons and nitrogen 7. Fluorine's larger Z<sub>eff</sub> (+7 versus +5) holds its 2p electrons more strongly, so its first IE (1681 kJ/mol) is greater than nitrogen's (1402 kJ/mol).</li></ul>",
+      "callout": {
+        "kind": "exam",
+        "text": "A complete ionization-energy explanation names the electron's shell (distance), the protons and shielding (Z<sub>eff</sub>), and then states which Coulombic attraction is stronger."
+      },
+      "covers": [
+        "1.5.A.4"
+      ]
+    },
+    {
+      "heading": "Successive ionization energies and the big jump",
+      "body": "<p>An atom can lose more than one electron, one at a time. The energies to remove the first, second, third, … electrons are the <b>successive ionization energies</b>: IE<sub>1</sub> for X → X<sup>+</sup>, IE<sub>2</sub> for X<sup>+</sup> → X<sup>2+</sup>, and so on. Two patterns always appear:</p><ol><li><b>Each IE is larger than the one before.</b> Each electron removed leaves a more positive ion with fewer electrons, so the remaining electrons repel each other less and are pulled closer to the nucleus. The next one is harder to remove.</li><li><b>One huge jump appears when the first core electron is removed.</b> For magnesium (graph below), IE<sub>1</sub> = 738 and IE<sub>2</sub> = 1451 kJ/mol, but IE<sub>3</sub> = 7733 kJ/mol, more than five times IE<sub>2</sub>. The first two electrons come from 3s. The third must come from 2p: one shell closer to the nucleus and shielded only by the 1s electrons, so it feels an effective nuclear charge of about +10 instead of +2.</li></ol><p>So <b>the number of electrons removed before the big jump equals the number of valence electrons</b>, which identifies the group. This pattern is experimental evidence that core and valence electrons really are in different shells, and it explains why magnesium forms Mg<sup>2+</sup> but never Mg<sup>3+</sup> in compounds (topic 1.8).</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Successive ionization energies of magnesium plotted against the number of the electron removed: 1st 738, 2nd 1451, 3rd 7733, 4th 10543, 5th 13630 kilojoules per mole. The first two points are low; there is a steep jump between the second and third.",
+          "xLabel": "Electron removed (1st, 2nd, …)",
+          "yLabel": "Ionization energy (kJ/mol)",
+          "x": {
+            "min": 0,
+            "max": 6,
+            "ticks": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14000,
+            "ticks": [
+              0,
+              2000,
+              4000,
+              6000,
+              8000,
+              10000,
+              12000,
+              14000
+            ]
+          },
+          "series": [
+            {
+              "name": "Mg",
+              "pts": [
+                [
+                  1,
+                  738
+                ],
+                [
+                  2,
+                  1451
+                ],
+                [
+                  3,
+                  7733
+                ],
+                [
+                  4,
+                  10543
+                ],
+                [
+                  5,
+                  13630
+                ]
+              ],
+              "mode": "line+points"
+            }
+          ],
+          "marks": [
+            {
+              "x": 3,
+              "y": 7733,
+              "text": "first core electron"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "covers": [
+        "1.5.A.4"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Coulomb's law",
+      "eq": "F ∝ q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>",
+      "meaning": "F = size of the electrostatic force between two charged particles; q<sub>1</sub>, q<sub>2</sub> = their charges (in units of the electron's charge, e.g. +11 for a sodium nucleus, −1 for an electron); r = distance between them (pm); ∝ means “is proportional to”, so the law is used for comparisons and ratios",
+      "why": "<p>Think of a charge sending out its influence evenly in every direction. At distance r that influence is spread over the surface of a sphere of area 4πr<sup>2</sup>. Double the distance and the same influence covers four times the area, so at any one spot the force is one quarter as strong: that is where 1/r<sup>2</sup> comes from. The charges enter as a product because each charge acts on the other: double one charge and every bit of the other is pulled twice as hard; double both and the force is four times as large.</p><p>For an atom, q<sub>1</sub> is the nuclear charge (or, better, the effective nuclear charge), q<sub>2</sub> is the electron's −1, and r is roughly the size of the electron's shell. The sign of the product gives the direction: negative (opposite charges) means attraction, positive means repulsion. Because only ratios are needed, you can compare two cases by writing F<sub>2</sub>/F<sub>1</sub>; the constant cancels. The table shows the effect of each kind of change.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of how the force changes. Doubling the distance makes the force one quarter as large. Halving the distance makes it four times as large. Doubling one charge doubles it. Doubling both charges makes it four times as large. Doubling one charge and doubling the distance makes it half as large.",
+          "headers": [
+            "Change",
+            "Calculation",
+            "New force"
+          ],
+          "rows": [
+            [
+              "r doubled",
+              "1/2<sup>2</sup>",
+              "¼ of the original"
+            ],
+            [
+              "r halved",
+              "1/(½)<sup>2</sup>",
+              "4 times the original"
+            ],
+            [
+              "one charge doubled",
+              "2",
+              "2 times the original"
+            ],
+            [
+              "both charges doubled",
+              "2 × 2",
+              "4 times the original"
+            ],
+            [
+              "one charge doubled and r doubled",
+              "2/2<sup>2</sup>",
+              "½ of the original"
+            ]
+          ]
+        }
+      ],
+      "when": "Applies to any two charged particles: nucleus and electron, electron and electron, cation and anion. On the AP exam it is used qualitatively or as a ratio between two cases; the constant is never needed. In atoms with many electrons, use the effective nuclear charge in place of the full nuclear charge to account for shielding.",
+      "forms": [
+        "F<sub>2</sub>/F<sub>1</sub> = [(q<sub>1</sub>q<sub>2</sub>)<sub>case 2</sub> / (q<sub>1</sub>q<sub>2</sub>)<sub>case 1</sub>] × (r<sub>1</sub>/r<sub>2</sub>)<sup>2</sup>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>An electron moves from distance r to distance 2r from the same nucleus. By what factor does the attraction change?</p>",
+          "setup": "F<sub>2</sub>/F<sub>1</sub> = (r/2r)<sup>2</sup> = (½)<sup>2</sup>",
+          "result": "¼: the attraction is one quarter as strong"
+        },
+        {
+          "situation": "<p>A valence electron of sodium feels an effective nuclear charge of about +1, and one of chlorine about +7. If they were at the same distance, how would the attractions compare?</p>",
+          "setup": "F<sub>Cl</sub>/F<sub>Na</sub> = [(+7)(−1)] / [(+1)(−1)] = 7",
+          "result": "7 times stronger for chlorine (and chlorine's valence electrons are also closer, so the real difference is even larger)"
+        },
+        {
+          "situation": "<p>Competing factors: going down a group, an element's valence electron feels about the same Z<sub>eff</sub> but is farther away. Compare an electron feeling +1 at 1.5r with one feeling +1 at r. Then compare +2 at 1.5r with +1 at r.</p>",
+          "setup": "First: (1/1.5)<sup>2</sup> = 0.444. Second: 2 × (1/1.5)<sup>2</sup> = 0.889",
+          "result": "0.44 times and 0.89 times the original force: distance can outweigh a larger charge"
+        },
+        {
+          "situation": "<p>Ion pairs: Na<sup>+</sup> and Cl<sup>−</sup> are 283 pm apart (center to center); Mg<sup>2+</sup> and O<sup>2−</sup> are 212 pm apart. How many times stronger is the Mg<sup>2+</sup>–O<sup>2−</sup> attraction?</p>",
+          "setup": "F<sub>MgO</sub>/F<sub>NaCl</sub> = [(2)(2)/(1)(1)] × (283 pm/212 pm)<sup>2</sup> = 4 × 1.78",
+          "result": "about 7.1 times stronger (one reason MgO melts far higher than NaCl, Unit 2)"
+        }
+      ]
+    },
+    {
+      "name": "Counting protons, neutrons and electrons",
+      "eq": "protons = Z;  neutrons = A − Z;  electrons = Z − (charge)",
+      "meaning": "Z = atomic number (from the periodic table); A = mass number = protons + neutrons (written as in <sup>37</sup>Cl or chlorine-37); charge = the ion's charge with its sign (+3 for a 3+ ion, −2 for a 2− ion, 0 for a neutral atom)",
+      "why": "<p>Each equation is a counting statement. The mass number counts every particle in the nucleus, protons plus neutrons, so taking away the protons (Z) leaves the neutrons. For electrons, add up the charge: every proton contributes +1 and every electron −1, so charge = protons − electrons. For a neutral atom the charge is 0, so electrons = protons. Rearranged, electrons = Z − charge. A 3+ ion therefore has three fewer electrons than protons, and subtracting a negative charge adds electrons: for a 2− ion, electrons = Z − (−2) = Z + 2.</p>",
+      "when": "Always true. Use the atomic number, not the atomic mass: chlorine's 35.45 is an average over isotopes, not a mass number. Only the electron count changes when an ion forms; chemical reactions never change protons or neutrons.",
+      "forms": [
+        "A = Z + neutrons",
+        "charge = Z − electrons",
+        "Z = electrons + charge"
+      ],
+      "setups": [
+        {
+          "situation": "<p>How many protons, neutrons and electrons are in <sup>56</sup>Fe<sup>3+</sup>?</p>",
+          "setup": "protons = 26; neutrons = 56 − 26 = 30; electrons = 26 − (+3) = 23",
+          "result": "26 protons, 30 neutrons, 23 electrons"
+        },
+        {
+          "situation": "<p>How many protons, neutrons and electrons are in <sup>34</sup>S<sup>2−</sup>?</p>",
+          "setup": "protons = 16; neutrons = 34 − 16 = 18; electrons = 16 − (−2) = 18",
+          "result": "16 protons, 18 neutrons, 18 electrons"
+        },
+        {
+          "situation": "<p>A particle has 20 protons, 20 neutrons and 18 electrons. Write its symbol with mass number and charge.</p>",
+          "setup": "Z = 20 → Ca; A = 20 + 20 = 40; charge = 20 − 18 = +2",
+          "result": "<sup>40</sup>Ca<sup>2+</sup>"
+        },
+        {
+          "situation": "<p>A 1− ion has 54 electrons and 74 neutrons. Identify it.</p>",
+          "setup": "Z = electrons + charge = 54 + (−1) = 53 → I; A = 53 + 74 = 127",
+          "result": "<sup>127</sup>I<sup>−</sup>"
+        }
+      ]
+    },
+    {
+      "name": "Electron capacities of subshells and shells",
+      "eq": "subshell capacity = 2 × (number of orbitals): s 2, p 6, d 10, f 14;  shell n holds up to 2n<sup>2</sup>",
+      "meaning": "number of orbitals: s 1, p 3, d 5, f 7; n = shell number (1, 2, 3, …); in a configuration, the sum of all the superscripts = total number of electrons",
+      "why": "<p>The Pauli principle allows two electrons (with opposite spins) in each orbital, so a subshell holds twice as many electrons as it has orbitals: 2 × 1 = 2 for s, 2 × 3 = 6 for p, 2 × 5 = 10 for d, 2 × 7 = 14 for f. The orbital counts are the odd numbers 1, 3, 5, 7.</p><p>Shell n contains the first n of these subshells, and adding up odd numbers gives perfect squares: shell 1 has 1 orbital, shell 2 has 1 + 3 = 4, shell 3 has 1 + 3 + 5 = 9, and shell 4 has 1 + 3 + 5 + 7 = 16. So shell n has n<sup>2</sup> orbitals and holds 2n<sup>2</sup> electrons: 2, 8, 18, 32, as the table shows. The lengths of the periods (2, 8, 8, 18, 18, 32) come from these capacities combined with the filling order: period 3 has only 8 elements because the 3d subshell is not filled until period 4, after 4s.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table building shell capacities. Shell 1: subshell 1s, 1 orbital, 2 electrons. Shell 2: 2s and 2p, 1 + 3 = 4 orbitals, 8 electrons. Shell 3: 3s, 3p, 3d, 1 + 3 + 5 = 9 orbitals, 18 electrons. Shell 4: 4s, 4p, 4d, 4f, 1 + 3 + 5 + 7 = 16 orbitals, 32 electrons.",
+          "headers": [
+            "Shell n",
+            "Subshells",
+            "Orbitals",
+            "Maximum electrons = 2n<sup>2</sup>"
+          ],
+          "rows": [
+            [
+              "1",
+              "1s",
+              "1",
+              "2"
+            ],
+            [
+              "2",
+              "2s, 2p",
+              "1 + 3 = 4",
+              "8"
+            ],
+            [
+              "3",
+              "3s, 3p, 3d",
+              "1 + 3 + 5 = 9",
+              "18"
+            ],
+            [
+              "4",
+              "4s, 4p, 4d, 4f",
+              "1 + 3 + 5 + 7 = 16",
+              "32"
+            ]
+          ]
+        }
+      ],
+      "when": "These are maximums: a subshell can be partly filled (2p<sup>4</sup>), but a superscript larger than the capacity (2p<sup>7</sup>, 3d<sup>11</sup>) is impossible. The capacity 2n<sup>2</sup> of a shell is not the number of elements in period n, because shells fill out of order after 3p.",
+      "forms": [
+        "total electrons = sum of the superscripts",
+        "for a neutral atom, sum of the superscripts = Z",
+        "for an ion, Z = (sum of the superscripts) + charge"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Check that iron's configuration, 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>2</sup>3d<sup>6</sup>, has the right number of electrons.</p>",
+          "setup": "2 + 2 + 6 + 2 + 6 + 2 + 6 = 26 = Z of Fe",
+          "result": "26 electrons: correct for a neutral Fe atom"
+        },
+        {
+          "situation": "<p>Identify the neutral atom with the configuration 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>4s<sup>2</sup>3d<sup>10</sup>4p<sup>3</sup>.</p>",
+          "setup": "2 + 2 + 6 + 2 + 6 + 2 + 10 + 3 = 33",
+          "result": "Z = 33: arsenic (As)"
+        },
+        {
+          "situation": "<p>A 3+ ion has the configuration [Ar]3d<sup>5</sup>. Which element is it?</p>",
+          "setup": "electrons = 18 + 5 = 23; Z = 23 + 3 = 26",
+          "result": "Fe<sup>3+</sup>"
+        },
+        {
+          "situation": "<p>How many electrons are in the n = 3 shell of a zinc atom, [Ar]4s<sup>2</sup>3d<sup>10</sup>, and is that shell full?</p>",
+          "setup": "3s<sup>2</sup> + 3p<sup>6</sup> + 3d<sup>10</sup> = 2 + 6 + 10 = 18; capacity 2(3)<sup>2</sup> = 18",
+          "result": "18 electrons: the third shell is full"
+        },
+        {
+          "situation": "<p>How many unpaired electrons does a ground-state phosphorus atom have?</p>",
+          "setup": "P = [Ne]3s<sup>2</sup>3p<sup>3</sup>; 3 electrons in 3 p orbitals, one per orbital (Hund's rule)",
+          "result": "3 unpaired electrons"
+        }
+      ]
+    },
+    {
+      "name": "Effective nuclear charge",
+      "eq": "Z<sub>eff</sub> ≈ Z − (number of core electrons)",
+      "meaning": "Z<sub>eff</sub> = net positive charge felt by a valence electron; Z = number of protons (atomic number); core electrons = electrons in the shells inside the valence shell",
+      "why": "<p>Stand at a valence electron and look toward the nucleus. Between you and it lie the core electrons, a cloud of negative charge wrapped around the nucleus. From outside, a ball of charge acts as if all of it sat at the center, so the core's negative charge cancels an equal amount of the nucleus's positive charge. What is left is what the valence electron feels: Z minus the core electrons. Other electrons in the same shell are, on average, no closer to the nucleus than the electron itself, so they shield it only slightly, and the simple model ignores them.</p><p>The table shows why this matters. Across period 2 the core stays 1s<sup>2</sup> while protons are added, so Z<sub>eff</sub> climbs from +1 (Li) to +7 (F). Down group 1, from Li to Na to K, each new shell brings a full layer of core electrons along with the extra protons, so Z<sub>eff</sub> stays at +1 while the distance grows.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of effective nuclear charge. Lithium: Z 3, 2 core electrons, Zeff +1, valence shell 2. Carbon: Z 6, 2 core, +4, shell 2. Fluorine: Z 9, 2 core, +7, shell 2. Sodium: Z 11, 10 core, +1, shell 3. Chlorine: Z 17, 10 core, +7, shell 3. Potassium: Z 19, 18 core, +1, shell 4.",
+          "headers": [
+            "Atom",
+            "Z",
+            "Core electrons",
+            "Z<sub>eff</sub> ≈ Z − core",
+            "Valence shell"
+          ],
+          "rows": [
+            [
+              "Li",
+              "3",
+              "2",
+              "+1",
+              "n = 2"
+            ],
+            [
+              "C",
+              "6",
+              "2",
+              "+4",
+              "n = 2"
+            ],
+            [
+              "F",
+              "9",
+              "2",
+              "+7",
+              "n = 2"
+            ],
+            [
+              "Na",
+              "11",
+              "10",
+              "+1",
+              "n = 3"
+            ],
+            [
+              "Cl",
+              "17",
+              "10",
+              "+7",
+              "n = 3"
+            ],
+            [
+              "K",
+              "19",
+              "18",
+              "+1",
+              "n = 4"
+            ]
+          ]
+        }
+      ],
+      "when": "A simple estimate for valence electrons. The true effective charge is somewhat smaller (core shielding is not perfect and valence electrons shield each other a little), but the estimate gets every AP comparison right. For an inner electron, subtract only the electrons in shells inside it: a 2p electron of Na feels about 11 − 2 = +9.",
+      "forms": [
+        "core electrons = Z − valence electrons",
+        "for a neutral main-group atom, Z<sub>eff</sub> ≈ number of valence electrons"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Estimate Z<sub>eff</sub> for the valence electrons of sulfur.</p>",
+          "setup": "S = [Ne]3s<sup>2</sup>3p<sup>4</sup>: Z<sub>eff</sub> ≈ 16 − 10",
+          "result": "+6"
+        },
+        {
+          "situation": "<p>Compare the Z<sub>eff</sub> felt by a 3s electron and by a 2p electron of magnesium, and connect it to the big jump between IE<sub>2</sub> and IE<sub>3</sub>.</p>",
+          "setup": "3s: 12 − 10 (shells 1 and 2 inside) = +2; 2p: 12 − 2 (only shell 1 inside) = +10",
+          "result": "+2 versus +10, and the 2p electron is also closer: IE<sub>3</sub> (7733 kJ/mol) is more than five times IE<sub>2</sub> (1451 kJ/mol)"
+        },
+        {
+          "situation": "<p>Combine with Coulomb's law: why is the first IE of potassium (419 kJ/mol) lower than that of sodium (496 kJ/mol)?</p>",
+          "setup": "Na: 11 − 10 = +1 in n = 3; K: 19 − 18 = +1 in n = 4. Same charge, larger r for K, so F<sub>K</sub> &lt; F<sub>Na</sub>",
+          "result": "Equal Z<sub>eff</sub>, but potassium's valence electron is farther away, so it is held less strongly"
+        },
+        {
+          "situation": "<p>Isoelectronic species: compare the outer (n = 3) electrons of Ca<sup>2+</sup> and Ar, both 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>.</p>",
+          "setup": "Ca<sup>2+</sup>: 20 − 10 = +10; Ar: 18 − 10 = +8",
+          "result": "Ca<sup>2+</sup> holds its outer electrons more strongly, so it is smaller and harder to ionize"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "nucleus",
+      "def": "The tiny, dense center of an atom, containing its protons and neutrons and almost all of its mass."
+    },
+    {
+      "term": "atomic number (Z)",
+      "def": "The number of protons in the nucleus; it identifies the element."
+    },
+    {
+      "term": "mass number (A)",
+      "def": "The number of protons plus neutrons in a nucleus."
+    },
+    {
+      "term": "ion (cation, anion)",
+      "def": "An atom or group of atoms with a net charge because electrons were lost (cation, positive) or gained (anion, negative)."
+    },
+    {
+      "term": "Coulomb's law",
+      "def": "The force between two charges is proportional to the product of the charges divided by the square of the distance between them: F ∝ q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>."
+    },
+    {
+      "term": "shell (energy level)",
+      "def": "A group of electrons with similar average distance from the nucleus and similar energy, labeled n = 1, 2, 3, …; higher n is farther out and higher in energy."
+    },
+    {
+      "term": "subshell (sublevel)",
+      "def": "A division of a shell, labeled s, p, d or f, holding at most 2, 6, 10 or 14 electrons."
+    },
+    {
+      "term": "orbital",
+      "def": "A region of space in which an electron is likely to be found; each holds at most two electrons, with opposite spins."
+    },
+    {
+      "term": "electron configuration",
+      "def": "A list of the occupied subshells of an atom or ion with the number of electrons in each, such as 1s<sup>2</sup>2s<sup>2</sup>2p<sup>4</sup>."
+    },
+    {
+      "term": "ground state",
+      "def": "The lowest-energy arrangement of an atom's electrons; any arrangement that leaves a lower subshell with room while a higher one is occupied is an excited state."
+    },
+    {
+      "term": "Aufbau principle",
+      "def": "Electrons occupy the lowest-energy subshells available first: 1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, …"
+    },
+    {
+      "term": "Pauli exclusion principle",
+      "def": "An orbital can hold at most two electrons, and they must have opposite spins."
+    },
+    {
+      "term": "Hund's rule",
+      "def": "Electrons fill the orbitals of a subshell singly, with parallel spins, before any orbital receives a second electron."
+    },
+    {
+      "term": "core electrons",
+      "def": "The electrons in the inner, filled shells of an atom, close to the nucleus and not involved in bonding."
+    },
+    {
+      "term": "valence electrons",
+      "def": "The electrons in the outermost occupied shell of an atom (for main-group elements, the highest-n s and p electrons); they take part in bonding."
+    },
+    {
+      "term": "shielding",
+      "def": "The reduction of the nuclear attraction felt by an electron because other electrons, chiefly inner (core) electrons, lie between it and the nucleus."
+    },
+    {
+      "term": "effective nuclear charge (Z<sub>eff</sub>)",
+      "def": "The net positive charge felt by an electron after shielding; for valence electrons, approximately protons minus core electrons."
+    },
+    {
+      "term": "ionization energy",
+      "def": "The minimum energy needed to remove an electron from a gaseous atom or ion in its ground state; always positive."
+    },
+    {
+      "term": "successive ionization energies",
+      "def": "The energies to remove the first, second, third, … electrons one after another; each is larger than the last, with a large jump when a core electron is removed."
+    },
+    {
+      "term": "isoelectronic",
+      "def": "Having the same number of electrons and the same electron configuration, as Na<sup>+</sup>, Ne and F<sup>−</sup> do."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Sulfur and the sulfide ion",
+      "problem": "<p>Write the ground-state electron configurations of a sulfur atom and of the sulfide ion, S<sup>2−</sup>. Draw the orbital diagram of the valence shell of each, and state the number of core electrons, valence electrons and unpaired electrons in the sulfur atom.</p>",
+      "figures": [
+        {
+          "type": "orbitals",
+          "alt": "Valence-shell orbital diagrams. S: 3s paired; 3p has a pair in the first box and one up arrow in each of the other two. S2−: 3s paired; 3p has a pair in all three boxes.",
+          "rows": [
+            {
+              "label": "S: [Ne]3s<sup>2</sup>3p<sup>4</sup>",
+              "subshells": [
+                {
+                  "name": "3s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "3p",
+                  "boxes": [
+                    "ud",
+                    "u",
+                    "u"
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "S<sup>2−</sup>: [Ne]3s<sup>2</sup>3p<sup>6</sup>",
+              "subshells": [
+                {
+                  "name": "3s",
+                  "boxes": [
+                    "ud"
+                  ]
+                },
+                {
+                  "name": "3p",
+                  "boxes": [
+                    "ud",
+                    "ud",
+                    "ud"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "<p><b>Count electrons first.</b> Sulfur's atomic number is 16, so the atom has 16 electrons. The ion has 16 − (−2) = 18 electrons.</p>",
+        "<p><b>Fill in Aufbau order</b> (walk across the periodic table to sulfur, in period 3, group 16): 1s<sup>2</sup> (2 so far), 2s<sup>2</sup> (4), 2p<sup>6</sup> (10), 3s<sup>2</sup> (12), 3p<sup>4</sup> (16). S = 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>4</sup> = [Ne]3s<sup>2</sup>3p<sup>4</sup>. Check: 2 + 2 + 6 + 2 + 4 = 16.</p>",
+        "<p><b>Core and valence.</b> The outermost shell is n = 3, holding 3s<sup>2</sup>3p<sup>4</sup>: 6 valence electrons. The 10 electrons of shells 1 and 2 (the neon core) are core electrons.</p>",
+        "<p><b>Orbital diagram.</b> The 3s orbital holds a pair. In 3p, Hund's rule puts the first three electrons one per orbital with parallel spins; the fourth must pair up in one orbital with opposite spin (Pauli). So sulfur has 2 unpaired electrons.</p>",
+        "<p><b>The anion.</b> Add the 2 extra electrons to the next available place, the half-empty 3p orbitals: S<sup>2−</sup> = [Ne]3s<sup>2</sup>3p<sup>6</sup>, isoelectronic with argon, with no unpaired electrons.</p>"
+      ],
+      "answer": "S = 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>4</sup> (10 core, 6 valence, 2 unpaired); S<sup>2−</sup> = 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>6</sup>"
+    },
+    {
+      "title": "A transition-metal ion: cobalt(II)",
+      "problem": "<p>Write the ground-state electron configurations of Co (Z = 27) and Co<sup>2+</sup>, and find the number of unpaired electrons in Co<sup>2+</sup>.</p>",
+      "steps": [
+        "<p><b>Count electrons.</b> Co has 27 electrons; Co<sup>2+</sup> has 27 − 2 = 25.</p>",
+        "<p><b>Fill the atom.</b> Argon's core holds 18. Cobalt is in period 4, in the d block, so after [Ar] come 4s<sup>2</sup> (20) and then 3d (7 more, to reach 27): Co = [Ar]4s<sup>2</sup>3d<sup>7</sup>.</p>",
+        "<p><b>Empty the outermost shell first.</b> The 4s electrons have n = 4, the highest shell, so they are farthest from the nucleus and are removed first: Co<sup>2+</sup> = [Ar]3d<sup>7</sup>. Check: 18 + 7 = 25. (The tempting [Ar]4s<sup>2</sup>3d<sup>5</sup> removes 3d electrons first and is wrong.)</p>",
+        "<p><b>Unpaired electrons.</b> Seven electrons in five 3d orbitals: by Hund's rule the first five go in singly, and the sixth and seventh pair up in two of them. That leaves 5 − 2 = 3 orbitals with a single electron.</p>"
+      ],
+      "answer": "Co = [Ar]4s<sup>2</sup>3d<sup>7</sup>; Co<sup>2+</sup> = [Ar]3d<sup>7</sup>, with 3 unpaired electrons"
+    },
+    {
+      "title": "Reading successive ionization energies",
+      "problem": "<p>An element X in period 3 has these successive ionization energies (kJ/mol): 578, 1817, 2745, 11577, 14842. Identify X, and explain the large difference between the third and fourth values.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Successive ionization energies of element X and the increase from each to the next. IE1 578; IE2 1817, an increase of 1239; IE3 2745, an increase of 928; IE4 11577, an increase of 8832; IE5 14842, an increase of 3265. All in kilojoules per mole.",
+          "headers": [
+            "Electron removed",
+            "IE (kJ/mol)",
+            "Increase from the previous IE (kJ/mol)"
+          ],
+          "rows": [
+            [
+              "1st",
+              "578",
+              "—"
+            ],
+            [
+              "2nd",
+              "1817",
+              "1239"
+            ],
+            [
+              "3rd",
+              "2745",
+              "928"
+            ],
+            [
+              "4th",
+              "11577",
+              "8832"
+            ],
+            [
+              "5th",
+              "14842",
+              "3265"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "<p><b>What do I know and need?</b> Every IE is larger than the last, so a rise by itself means nothing. I need the one <i>much larger</i> rise, which marks the first core electron.</p>",
+        "<p><b>Find the jump.</b> The increases are 1239, 928, 8832 and 3265 kJ/mol. The huge one, 8832, comes between IE<sub>3</sub> and IE<sub>4</sub>.</p>",
+        "<p><b>Translate to valence electrons.</b> Three electrons come off before the jump, so X has 3 valence electrons: group 13. In period 3 that is aluminum, [Ne]3s<sup>2</sup>3p<sup>1</sup>.</p>",
+        "<p><b>Explain the jump with Coulomb's law.</b> The first three electrons are the n = 3 valence electrons (3p<sup>1</sup>, then 3s<sup>2</sup>), shielded by 10 core electrons. The fourth must come from the 2p subshell, which is in the n = 2 shell, closer to the nucleus, and shielded only by the two 1s electrons, so it feels a much larger effective nuclear charge (about 13 − 2 = +11 versus 13 − 10 = +3). The much stronger attraction requires much more energy to overcome.</p>"
+      ],
+      "answer": "Aluminum: three valence electrons, and the fourth electron is a core 2p electron, closer to the nucleus and far less shielded"
+    },
+    {
+      "title": "Writing the explanation the way the exam wants it",
+      "problem": "<p>The first ionization energy of potassium is 419 kJ/mol and that of sodium is 496 kJ/mol. Explain this difference in terms of atomic structure.</p>",
+      "steps": [
+        "<p><b>Identify the electrons being compared.</b> Na = [Ne]3s<sup>1</sup>: the electron removed is in the n = 3 shell. K = [Ar]4s<sup>1</sup>: the electron removed is in the n = 4 shell.</p>",
+        "<p><b>Compare the effective nuclear charge.</b> Na has 11 protons and 10 core electrons; K has 19 protons and 18 core electrons. Each valence electron feels about the same effective nuclear charge, +1. The extra protons in potassium are cancelled by its extra shell of core electrons.</p>",
+        "<p><b>Compare the distance.</b> Potassium's valence electron is in a higher shell, so it is, on average, farther from the nucleus.</p>",
+        "<p><b>Conclude with Coulomb's law.</b> With about the same effective charge and a greater distance, the attraction between the nucleus and potassium's valence electron is weaker, so less energy is needed to remove it.</p>"
+      ],
+      "answer": "Potassium's 4s electron is farther from the nucleus than sodium's 3s electron with a similar effective nuclear charge, so it is attracted less strongly and is removed with less energy."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Writing Fe<sup>2+</sup> as [Ar]4s<sup>2</sup>3d<sup>4</sup>.",
+      "right": "Transition metals lose their 4s electrons first: Fe<sup>2+</sup> is [Ar]3d<sup>6</sup>. Fill 4s before 3d, but empty 4s before 3d."
+    },
+    {
+      "wrong": "A 2+ ion has two more electrons than protons, or an ion has a different number of protons than its atom.",
+      "right": "A positive ion has fewer electrons than protons (electrons = Z − charge), and forming an ion never changes the nucleus."
+    },
+    {
+      "wrong": "Writing potassium as [Ne]3s<sup>2</sup>3p<sup>6</sup>3d<sup>1</sup>.",
+      "right": "4s fills before 3d: potassium is [Ar]4s<sup>1</sup>. The periodic table shows it, since K is in the s block of period 4."
+    },
+    {
+      "wrong": "A big jump between IE<sub>3</sub> and IE<sub>4</sub> means the atom has four valence electrons.",
+      "right": "The jump comes when the first core electron is removed, so three electrons came off before it: three valence electrons."
+    },
+    {
+      "wrong": "The second electron of sodium is hard to remove because Na<sup>+</sup> has a stable noble-gas configuration (or a full octet).",
+      "right": "Argue with Coulomb's law: the next electron is a 2p core electron, closer to the nucleus and shielded only by 1s<sup>2</sup>, so it feels a much greater effective nuclear charge."
+    },
+    {
+      "wrong": "Drawing two electrons in one 2p orbital while another 2p orbital is empty, or two parallel arrows in one box.",
+      "right": "Hund's rule: one electron per orbital with parallel spins before pairing. Pauli: a pair in one orbital must have opposite spins."
+    },
+    {
+      "wrong": "Using the atomic mass as the mass number (chlorine has 35.45 − 17 = 18.45 neutrons).",
+      "right": "Neutrons = mass number − Z for a specific isotope (<sup>35</sup>Cl has 18, <sup>37</sup>Cl has 20). The atomic mass is a weighted average, not a mass number."
+    },
+    {
+      "wrong": "The valence electrons of chlorine are shielded by the other six valence electrons, so Z<sub>eff</sub> = 17 − 16 = +1.",
+      "right": "Only the electrons inside the valence shell shield effectively: Z<sub>eff</sub> ≈ 17 − 10 = +7. Electrons in the same shell barely shield each other."
+    }
+  ],
+  "details": [
+    "Almost all of an atom's mass is in the nucleus: an electron's mass is about 1/1836 of a proton's.",
+    "Protons and neutrons each have a mass of about 1 amu, which is why the mass number is close to the mass of an isotope in amu.",
+    "The superscripts of a configuration must add up to the number of electrons: Z for a neutral atom, Z − charge for an ion.",
+    "Helium (1s<sup>2</sup>) is placed in group 18 above the p block, but it has no p electrons; its 2 valence electrons fill the first shell.",
+    "In the d block the subshell filled is one shell behind the period (period 4 fills 3d); in the f block it is two behind (period 6 fills 4f).",
+    "An orbital diagram with an electron in a higher subshell while a lower one has room (such as 1s<sup>2</sup>2s<sup>1</sup>2p<sup>1</sup>) shows an excited state, not an impossible one; two parallel arrows in one box is impossible.",
+    "Ionization energy is defined for gaseous atoms or ions, so that no other forces are involved, and it is always positive (energy is absorbed).",
+    "Successive ionization energies always increase (IE<sub>1</sub> &lt; IE<sub>2</sub> &lt; IE<sub>3</sub> …); the big jump, not the increase itself, reveals the number of valence electrons.",
+    "An s orbital is spherical and a p orbital is dumbbell-shaped; the exam does not ask you to draw d or f orbital shapes.",
+    "Isoelectronic species (S<sup>2−</sup>, Cl<sup>−</sup>, Ar, K<sup>+</sup>, Ca<sup>2+</sup>) have identical configurations but different numbers of protons.",
+    "Transition-metal cations of period 4 have no 4s electrons left: Zn<sup>2+</sup> is [Ar]3d<sup>10</sup> and Cu<sup>2+</sup> is [Ar]3d<sup>9</sup>.",
+    "Assigning quantum numbers and writing the configurations of exceptions such as Cr and Cu are not assessed on the AP exam."
+  ],
+  "exam": "<p>Multiple-choice questions ask you to pick the correct ground-state configuration of an atom or ion (the traps are a transition-metal ion that lost 3d electrons first, an anion or cation with the wrong electron count, and an excited state), to choose the orbital diagram that obeys Hund's rule and the Pauli principle, to count protons, neutrons and electrons, or to identify an element's group from a table of successive ionization energies. Coulomb's law appears as a ratio (“the distance doubles, so the force…”).</p><p>In free-response questions the typical task is <i>explain</i>: why one electron is harder to remove than another, why there is a large jump between two successive ionization energies, or why an element forms a particular ion. To earn the point, identify the electrons involved (their shell or subshell), compare their distance from the nucleus and the effective nuclear charge (protons and shielding), and conclude which Coulombic attraction is stronger. “It has a full octet” or “noble-gas configurations are stable” earns nothing.</p>",
+  "checks": [
+    {
+      "q": "<p>Which is the ground-state electron configuration of Ni<sup>2+</sup> (nickel, Z = 28)?</p>",
+      "choices": [
+        "[Ar]4s<sup>2</sup>3d<sup>6</sup>",
+        "[Ar]3d<sup>8</sup>",
+        "[Ar]4s<sup>2</sup>3d<sup>8</sup>",
+        "[Ar]4s<sup>1</sup>3d<sup>7</sup>"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This removes two 3d electrons and keeps the 4s pair, but transition metals lose their 4s electrons (the highest shell, n = 4) first.",
+        "Correct. Ni is [Ar]4s<sup>2</sup>3d<sup>8</sup> with 28 electrons; Ni<sup>2+</sup> has 26, and the two removed come from 4s, leaving [Ar]3d<sup>8</sup>.",
+        "This is the neutral nickel atom (28 electrons); the 2+ ion has two fewer electrons.",
+        "This has the right number of electrons (26) but removes one 4s and one 3d electron; both electrons removed come from 4s."
+      ]
+    },
+    {
+      "q": "<p>An element has successive ionization energies of 496, 4562, 6910 and 9543 kJ/mol. In which group is it?</p>",
+      "choices": [
+        "Group 1",
+        "Group 2",
+        "Group 13",
+        "Group 14"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. The huge jump comes between IE<sub>1</sub> and IE<sub>2</sub> (496 to 4562), so only one electron is a valence electron; the second is a core electron.",
+        "A group 2 element would show its big jump between IE<sub>2</sub> and IE<sub>3</sub>; here IE<sub>2</sub> is already about nine times IE<sub>1</sub>.",
+        "A group 13 element would have three fairly small values before the jump; here the jump comes after the first.",
+        "This counts all four values as valence electrons; but every IE is larger than the last, and only the one big jump matters, after the first value."
+      ]
+    },
+    {
+      "q": "<p>The distance between an electron and a nucleus is tripled, with no change in charge. What happens to the attractive force between them?</p>",
+      "choices": [
+        "It becomes one third as large.",
+        "It becomes three times as large.",
+        "It becomes one ninth as large."
+      ],
+      "answer": 2,
+      "rationales": [
+        "This treats the force as proportional to 1/r, but Coulomb's law has 1/r<sup>2</sup>, so tripling r divides the force by 3<sup>2</sup> = 9.",
+        "A larger distance weakens the attraction; it cannot make it stronger.",
+        "Correct. F ∝ 1/r<sup>2</sup>, so F<sub>new</sub>/F<sub>old</sub> = (1/3)<sup>2</sup> = 1/9."
+      ]
+    },
+    {
+      "q": "<p>Which statement best explains why removing a 2p electron from a sodium atom requires far more energy than removing its 3s electron?</p>",
+      "choices": [
+        "The 2p subshell has more electrons than the 3s subshell, so each 2p electron is more stable.",
+        "The 3s electron is attracted by fewer protons than the 2p electrons.",
+        "Removing a 2p electron would break up a stable octet.",
+        "A 2p electron is closer to the nucleus and is shielded by fewer electrons, so it feels a stronger attraction."
+      ],
+      "answer": 3,
+      "rationales": [
+        "The number of electrons in a subshell does not make each one harder to remove; the attraction to the nucleus does.",
+        "Every electron in the atom is attracted by the same 11 protons; the difference is shielding and distance, not the number of protons.",
+        "“Stable octet” is not a Coulombic explanation and earns no credit; the reason is distance and effective nuclear charge.",
+        "Correct. The 2p electron is in the n = 2 shell, closer to the nucleus, and shielded only by the 1s electrons (Z<sub>eff</sub> about +9 versus +1 for 3s), so the attraction is much stronger."
+      ]
+    },
+    {
+      "q": "<p>A student writes the orbital diagram of a carbon atom as: 1s ↑↓, 2s ↑↓, 2p ↑↓ in one orbital with the other two 2p orbitals empty. What is wrong with it?</p>",
+      "choices": [
+        "It breaks Hund's rule: the two 2p electrons should be in separate orbitals with parallel spins.",
+        "It breaks the Pauli principle: two electrons can never share an orbital.",
+        "It has the wrong number of electrons for carbon."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Electrons spread out over the 2p orbitals singly, with parallel spins, before any pairing, because separated electrons repel each other less.",
+        "The Pauli principle allows two electrons in one orbital as long as their spins are opposite, which they are here; the problem is pairing too early.",
+        "The diagram shows 2 + 2 + 2 = 6 electrons, which is correct for carbon; only the arrangement in 2p is wrong."
+      ]
+    }
+  ],
+  "summary": [
+    "An atom is a tiny positive nucleus of protons and neutrons surrounded by electrons; ions differ from atoms only in their number of electrons.",
+    "Coulomb's law, F ∝ q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>: a larger charge and a smaller distance give a stronger attraction, and a more strongly held electron takes more energy to remove.",
+    "Electrons occupy shells (n = 1, 2, 3, …) divided into s, p, d and f subshells holding 2, 6, 10 and 14 electrons; one orbital holds two electrons of opposite spin.",
+    "Ground-state configurations follow the Aufbau order read from the periodic table (4s before 3d), with Hund's rule and the Pauli principle in orbital diagrams.",
+    "Anions add electrons to the next available subshell; cations lose electrons from the highest shell first, so transition metals lose 4s before 3d.",
+    "Core electrons shield the valence electrons: Z<sub>eff</sub> ≈ protons − core electrons.",
+    "Ionization energy is larger for electrons that are closer to the nucleus and feel a greater effective nuclear charge; successive ionization energies rise steadily and then jump when the first core electron is removed."
+  ]
+}

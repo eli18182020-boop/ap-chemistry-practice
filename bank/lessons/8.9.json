@@ -1,0 +1,996 @@
+{
+  "kind": "lesson",
+  "topic": "8.9",
+  "minutes": 35,
+  "hook": "A hospital lab needs a solution that holds pH 7.40 like blood; a biology lab needs one that holds pH 4.50 for an enzyme. How do chemists dial in a buffer at exactly the pH they want before mixing a single drop? One short equation, which is nothing more than K<sub>a</sub> written in logarithms, does it.",
+  "goals": [
+    "Explain, starting from the K<sub>a</sub> expression, why the pH of a buffer is set by the pK<sub>a</sub> and the ratio [A<sup>−</sup>]/[HA]",
+    "Calculate the pH of a buffer from the concentrations or the moles of its conjugate acid–base pair, including buffers made by mixing two solutions",
+    "Calculate the pH of a buffer made by partly neutralizing a weak acid with a strong base or a weak base with a strong acid",
+    "Choose a weak acid and calculate the base-to-acid ratio (or the mass of salt) needed for a buffer of a target pH",
+    "Explain why adding a small amount of strong acid or base changes the pH of a buffer only slightly",
+    "Identify mixtures for which the Henderson–Hasselbalch equation does not apply"
+  ],
+  "builds": [
+    "8.3",
+    "8.4",
+    "8.7",
+    "8.8"
+  ],
+  "sections": [
+    {
+      "heading": "What sets the pH of a buffer?",
+      "body": "<p>From topic 8.8 you know what a buffer is: a solution that contains <b>large amounts of both members of a weak conjugate acid–base pair</b>, for example acetic acid (CH<sub>3</sub>COOH, the acid member HA) and acetate ion (CH<sub>3</sub>COO<sup>−</sup>, the base member A<sup>−</sup>, usually added as sodium acetate). The question of this topic is: <i>what is its pH, and how do you choose it?</i></p><p>Both members sit in the same water, so they are linked by one equilibrium, the ionization of the weak acid:</p><p>HA(aq) + H<sub>2</sub>O(l) ⇌ H<sub>3</sub>O<sup>+</sup>(aq) + A<sup>−</sup>(aq)&nbsp;&nbsp;&nbsp;K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]</p><p>K<sub>a</sub> is fixed at a given temperature. So if you know how much HA and how much A<sup>−</sup> are present, only one value of [H<sub>3</sub>O<sup>+</sup>] can satisfy the expression. Solve for it:</p><p><b>[H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × [HA]/[A<sup>−</sup>]</b></p><p>Read that sentence slowly, because the whole topic is in it. The hydronium concentration equals K<sub>a</sub> multiplied by the ratio of acid to base. More acid relative to base means more H<sub>3</sub>O<sup>+</sup> and a lower pH; more base relative to acid means less H<sub>3</sub>O<sup>+</sup> and a higher pH; equal amounts mean [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> exactly.</p><p>At the particle level, picture a crowd of HA molecules and a crowd of A<sup>−</sup> ions with only a few H<sub>3</sub>O<sup>+</sup> ions among them. HA molecules keep handing protons to water, and A<sup>−</sup> ions keep taking protons back from H<sub>3</sub>O<sup>+</sup>. Where this tug-of-war settles depends on how many players are on each side, which is the ratio.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Two solution boxes; water molecules are not drawn. Left, a weak acid alone: 9 intact HA molecules, 1 H3O+ ion and 1 A− ion. Right, a buffer: 6 HA molecules and 6 A− ions and no visible H3O+. The buffer has a large reservoir of both the acid member and the base member.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 1.0,
+              "tone": 2
+            },
+            "Am": {
+              "label": "A<sup>−</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            },
+            "O": {
+              "label": "O",
+              "size": 0.9,
+              "tone": 5
+            }
+          },
+          "boxes": [
+            {
+              "title": "Weak acid alone",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 9
+                },
+                {
+                  "mol": [
+                    "O",
+                    "H",
+                    "H",
+                    "H"
+                  ],
+                  "n": 1,
+                  "shape": "trigonal"
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "title": "Buffer (HA + A<sup>−</sup>)",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "In a buffer, [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × [HA]/[A<sup>−</sup>]: the pH is set by the acid's K<sub>a</sub> and by the <b>ratio</b> of acid to base."
+      },
+      "covers": [
+        "8.9.A.1"
+      ]
+    },
+    {
+      "heading": "Why the starting amounts can go straight into the ratio",
+      "body": "<p>In topic 8.3 a weak acid alone needed an ICE table, because the acid ionizes a little and you had to find that little bit, x. In a buffer you can skip the ICE table. Here is why.</p><p>The A<sup>−</sup> already present is a product of the ionization above. By Le Châtelier's principle, adding a product pushes the equilibrium to the left, so the acid ionizes even <i>less</i> than it would alone (the <b>common-ion effect</b>). The amount x that ionizes becomes tiny compared with the large amounts of HA and A<sup>−</sup> you put in.</p><p>The table shows the size of the effect for acetic acid (K<sub>a</sub> = 1.8 × 10<sup>−5</sup>). Alone, 0.10 M acetic acid ionizes 1.3%. With 0.10 M acetate added, only 0.018% of it ionizes, so [HA] stays 0.10 M and [A<sup>−</sup>] stays 0.10 M to well beyond the number of digits you report.</p><p>That is why, for a buffer, you put the amounts you <b>mixed</b> (after any reaction, see below) directly into the ratio. The approximation is excellent whenever both members are present in substantial amounts, which on the AP exam they always are when a question calls the solution a buffer.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Comparison for acetic acid, Ka = 1.8 × 10^−5. Weak acid alone: initial HA 0.10 M, initial A− 0, x = 1.3 × 10^−3 M, 1.3% of the acid ionized, pH 2.88. Buffer: initial HA 0.10 M, initial A− 0.10 M, x = 1.8 × 10^−5 M, 0.018% ionized, pH 4.74.",
+          "headers": [
+            "Solution",
+            "[HA] mixed",
+            "[A<sup>−</sup>] mixed",
+            "x = [H<sub>3</sub>O<sup>+</sup>]",
+            "% of HA ionized",
+            "pH"
+          ],
+          "rows": [
+            [
+              "Acetic acid alone",
+              "0.10 M",
+              "0",
+              "1.3 × 10<sup>−3</sup> M",
+              "1.3%",
+              "2.88"
+            ],
+            [
+              "Buffer",
+              "0.10 M",
+              "0.10 M",
+              "1.8 × 10<sup>−5</sup> M",
+              "0.018%",
+              "4.74"
+            ]
+          ],
+          "caption": "The common ion A<sup>−</sup> suppresses ionization about 70-fold, so the mixed amounts are the equilibrium amounts."
+        }
+      ],
+      "covers": [
+        "8.9.A.1"
+      ]
+    },
+    {
+      "heading": "From [H<sub>3</sub>O<sup>+</sup>] to pH: the Henderson–Hasselbalch equation",
+      "body": "<p>Chemists prefer pH to [H<sub>3</sub>O<sup>+</sup>], so take −log of both sides of [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × [HA]/[A<sup>−</sup>]. The log of a product is the sum of the logs, and −log of a fraction equals +log of the flipped fraction. The result is the <b>Henderson–Hasselbalch equation</b>, printed on the AP equation sheet:</p><p><b>pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA])</b></p><p>(You will not be asked to derive it; you have just seen that it is the K<sub>a</sub> expression in disguise, which is why it works.) It splits the pH into two parts:</p><ul><li><b>pK<sub>a</sub></b>, set by which acid you chose: it is the \"center\" of the buffer.</li><li><b>log of the base-to-acid ratio</b>, set by how much of each member you added: it moves the pH above or below that center.</li></ul><p>Three cases cover every buffer:</p><ul><li>[A<sup>−</sup>] = [HA]: log 1 = 0, so <b>pH = pK<sub>a</sub></b>.</li><li>More base than acid: the ratio is greater than 1, the log is positive, so pH &gt; pK<sub>a</sub>.</li><li>More acid than base: the ratio is less than 1, the log is negative, so pH &lt; pK<sub>a</sub>.</li></ul><p>Because the ratio sits inside a logarithm, every tenfold change in the ratio moves the pH by exactly one unit, and doubling the ratio moves it by only 0.30. The table makes the pattern visible.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Base-to-acid ratio and the resulting pH relative to pKa: ratio 0.10 gives pKa − 1.00; ratio 0.50 gives pKa − 0.30; ratio 1.0 gives pKa; ratio 2.0 gives pKa + 0.30; ratio 10 gives pKa + 1.00. For an acetate buffer (pKa 4.74) these are pH 3.74, 4.44, 4.74, 5.04 and 5.74.",
+          "headers": [
+            "[A<sup>−</sup>]/[HA]",
+            "log(ratio)",
+            "pH",
+            "Acetate buffer (pK<sub>a</sub> 4.74)"
+          ],
+          "rows": [
+            [
+              "0.10 (1 : 10)",
+              "−1.00",
+              "pK<sub>a</sub> − 1.00",
+              "3.74"
+            ],
+            [
+              "0.50 (1 : 2)",
+              "−0.30",
+              "pK<sub>a</sub> − 0.30",
+              "4.44"
+            ],
+            [
+              "1.0 (1 : 1)",
+              "0",
+              "pK<sub>a</sub>",
+              "4.74"
+            ],
+            [
+              "2.0 (2 : 1)",
+              "+0.30",
+              "pK<sub>a</sub> + 0.30",
+              "5.04"
+            ],
+            [
+              "10 (10 : 1)",
+              "+1.00",
+              "pK<sub>a</sub> + 1.00",
+              "5.74"
+            ]
+          ],
+          "caption": "A tenfold change in the ratio shifts the pH by one unit; a twofold change by only 0.30."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Before calculating, predict: more base than acid means pH above pK<sub>a</sub>, more acid means below, and by less than 1 unit if the ratio is between 0.1 and 10. The prediction catches an upside-down ratio instantly."
+      },
+      "covers": [
+        "8.9.A.1"
+      ]
+    },
+    {
+      "heading": "Moles work just as well as molarity",
+      "body": "<p>Both members of the pair are dissolved in the <b>same</b> solution, so they share one volume V. Write each concentration as moles over volume:</p><p>[A<sup>−</sup>]/[HA] = (n<sub>A<sup>−</sup></sub>/V)/(n<sub>HA</sub>/V) = n<sub>A<sup>−</sup></sub>/n<sub>HA</sub></p><p>The V cancels. So you may put the <b>mole ratio</b> straight into the Henderson–Hasselbalch equation, and you never have to work out the final volume of a mixture.</p><p><b>Demonstration: diluting a buffer.</b> Imagine pouring 100 mL of a buffer that is 0.20 M HA and 0.10 M A<sup>−</sup> into a flask and adding water up to 200 mL. Both concentrations halve, to 0.10 M and 0.050 M, but the moles do not change and the ratio stays 0.50. The pH stays the same (pK<sub>a</sub> − 0.30). Compare a weak acid alone, whose pH rises when you dilute it. This is one more way a buffer holds its pH steady. (A buffer diluted enormously eventually fails, because the approximation of the previous section needs substantial amounts of both members.)</p><p><b>Mixing two stock solutions.</b> When the acid comes from one bottle and the salt from another, find each number of moles as n = M × V (with V in liters) and use the mole ratio. Do not put the two stock molarities into the ratio unless equal volumes were mixed.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "If 40.0 mL of 0.250 M acid is mixed with 60.0 mL of 0.100 M salt, the ratio is (0.0600 L × 0.100 M)/(0.0400 L × 0.250 M) = 0.600, not 0.100/0.250. Convert each to moles first."
+      },
+      "covers": [
+        "8.9.A.1"
+      ]
+    },
+    {
+      "heading": "Buffers made by partial neutralization: react first, then use the ratio",
+      "body": "<p>In a lab, a buffer is often made by adding a strong base to a weak acid, but <b>fewer moles of base than of acid</b>. The strong base does not just sit there: OH<sup>−</sup> reacts essentially completely with the weak acid,</p><p>HA(aq) + OH<sup>−</sup>(aq) → A<sup>−</sup>(aq) + H<sub>2</sub>O(l)</p><p>and each OH<sup>−</sup> converts exactly one HA into one A<sup>−</sup>. So the method is always the same two moves:</p><ol><li><b>Stoichiometry first</b>, in moles: OH<sup>−</sup> is the limiting reactant and is used up; n<sub>HA</sub> falls by n<sub>OH<sup>−</sup></sub> and n<sub>A<sup>−</sup></sub> rises by the same amount. A before–change–after table keeps this tidy.</li><li><b>Then equilibrium</b>: put the moles left into pH = pK<sub>a</sub> + log(n<sub>A<sup>−</sup></sub>/n<sub>HA</sub>).</li></ol><p>The table shows 50.0 mL of 0.200 M acetic acid (0.0100 mol) with 25.0 mL of 0.100 M NaOH (0.00250 mol). The result is a buffer with three times as much acid as base, so pH = 4.74 + log(1/3) = 4.26.</p><p>A special case: if exactly <b>half</b> of the acid is neutralized, n<sub>A<sup>−</sup></sub> = n<sub>HA</sub> and pH = pK<sub>a</sub>. That is the half-equivalence point of a titration (next section).</p><p>The same logic works for a weak base partly neutralized by a strong acid: NH<sub>3</sub>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → NH<sub>4</sub><sup>+</sup>(aq) + H<sub>2</sub>O(l). Check the boundary every time: if the strong base equals or exceeds the weak acid, no HA is left and the solution is not a buffer, so the equation does not apply.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Before–change–after table in moles for HA + OH− → A− + H2O. Before: HA 0.0100 mol, OH− 0.00250 mol, A− 0. Change: HA −0.00250, OH− −0.00250, A− +0.00250. After: HA 0.00750 mol, OH− 0 (limiting), A− 0.00250 mol.",
+          "headers": [
+            "Stage",
+            "HA",
+            "OH<sup>−</sup>",
+            "A<sup>−</sup>"
+          ],
+          "rows": [
+            [
+              "Before (mol)",
+              "0.0100",
+              "0.00250",
+              "0"
+            ],
+            [
+              "Change (mol)",
+              "−0.00250",
+              "−0.00250",
+              "+0.00250"
+            ],
+            [
+              "After (mol)",
+              "0.00750",
+              "0",
+              "0.00250"
+            ]
+          ],
+          "caption": "Then pH = 4.74 + log(0.00250/0.00750) = 4.26."
+        }
+      ],
+      "covers": [
+        "8.9.A.1"
+      ]
+    },
+    {
+      "heading": "The buffer region of a titration curve",
+      "body": "<p>A titration of a weak acid with a strong base is a partial neutralization that keeps going. Between the start and the equivalence point, every drop of NaOH turns some HA into A<sup>−</sup>, so the flask contains a buffer, and the Henderson–Hasselbalch equation gives its pH. That is why the curve is so flat in this <b>buffer region</b>: the pH depends on the log of the ratio, and the log changes slowly.</p><p>The graph shows 25.0 mL of 0.100 M acetic acid titrated with 0.100 M NaOH. The equivalence point is at 25.0 mL, so at 12.5 mL half of the acid has been converted: n<sub>A<sup>−</sup></sub> = n<sub>HA</sub>, and <b>pH = pK<sub>a</sub></b> = 4.74 (point H). Reading the pH at the half-equivalence point is the standard way to find the pK<sub>a</sub>, and then K<sub>a</sub> = 10<sup>−pKa</sup>, of an unknown weak acid.</p><p>Check the equation against the curve: at 2.5 mL, one tenth of the acid is converted, ratio 1/9, pH ≈ 4.74 − 0.95 = 3.79 (the curve reads 3.80); at 22.5 mL, ratio 9/1, pH ≈ 5.69. Near the very start (almost no A<sup>−</sup>) and at the equivalence point (almost no HA) the equation fails, because one member is no longer present in a substantial amount: there you use the K<sub>a</sub> of the acid alone or the K<sub>b</sub> of A<sup>−</sup> (topics 8.3 and 8.5).</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Titration curve of 25.0 mL of 0.100 M acetic acid with 0.100 M NaOH. pH starts at 2.88, rises quickly, then flattens in the buffer region from about 3.8 at 2.5 mL to about 5.6 at 22 mL. Point H at 12.5 mL, pH 4.74, is the half-equivalence point where pH = pKa. The curve rises steeply near 25.0 mL (equivalence point E, pH 8.72) and levels off near 12.5 at 50 mL.",
+          "xLabel": "Volume of 0.100 M NaOH added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 50,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  2.88
+                ],
+                [
+                  1,
+                  3.41
+                ],
+                [
+                  2.5,
+                  3.8
+                ],
+                [
+                  5,
+                  4.14
+                ],
+                [
+                  7.5,
+                  4.38
+                ],
+                [
+                  10,
+                  4.57
+                ],
+                [
+                  12.5,
+                  4.75
+                ],
+                [
+                  15,
+                  4.92
+                ],
+                [
+                  17.5,
+                  5.11
+                ],
+                [
+                  20,
+                  5.35
+                ],
+                [
+                  22,
+                  5.61
+                ],
+                [
+                  23,
+                  5.81
+                ],
+                [
+                  24,
+                  6.13
+                ],
+                [
+                  24.5,
+                  6.44
+                ],
+                [
+                  24.9,
+                  7.14
+                ],
+                [
+                  25,
+                  8.72
+                ],
+                [
+                  25.1,
+                  10.3
+                ],
+                [
+                  25.5,
+                  11.0
+                ],
+                [
+                  26,
+                  11.29
+                ],
+                [
+                  27,
+                  11.59
+                ],
+                [
+                  28,
+                  11.75
+                ],
+                [
+                  30,
+                  11.96
+                ],
+                [
+                  35,
+                  12.22
+                ],
+                [
+                  40,
+                  12.36
+                ],
+                [
+                  45,
+                  12.46
+                ],
+                [
+                  50,
+                  12.52
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 12.5,
+              "y": 4.74,
+              "text": "H"
+            },
+            {
+              "x": 25,
+              "y": 8.72,
+              "text": "E"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "\"The pH at the half-equivalence point is 4.74; determine K<sub>a</sub>.\" Earn the point by stating that [HA] = [A<sup>−</sup>] there, so pH = pK<sub>a</sub>, and K<sub>a</sub> = 10<sup>−4.74</sup> = 1.8 × 10<sup>−5</sup>."
+      },
+      "covers": [
+        "8.9.A.1"
+      ]
+    },
+    {
+      "heading": "Weak-base buffers: use the pK<sub>a</sub> of the conjugate acid",
+      "body": "<p>A buffer can also be built from a weak base and its conjugate acid, such as ammonia and ammonium chloride. The equation still works, as long as you remember what \"A<sup>−</sup>\" and \"HA\" mean: they are <b>roles</b>, not charges. The acid member is whichever species has the extra proton (NH<sub>4</sub><sup>+</sup>); the base member is the one without it (NH<sub>3</sub>). So</p><p>pH = pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) + log([NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>])</p><p>Tables usually list K<sub>b</sub> for the base, not K<sub>a</sub> for its conjugate acid. Convert with the relation from topic 8.3: for a conjugate pair K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub>, so pK<sub>a</sub> + pK<sub>b</sub> = 14.00 at 25 °C. For ammonia, K<sub>b</sub> = 1.8 × 10<sup>−5</sup>, pK<sub>b</sub> = 4.74, and pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 14.00 − 4.74 = 9.26. An equimolar NH<sub>3</sub>/NH<sub>4</sub><sup>+</sup> buffer therefore has pH 9.26: basic, as a buffer made from a base should be.</p><p>An equivalent route is to work with OH<sup>−</sup>: pOH = pK<sub>b</sub> + log([NH<sub>4</sub><sup>+</sup>]/[NH<sub>3</sub>]), then pH = 14.00 − pOH. Both routes give the same number; choose one and stay with it.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "Putting pK<sub>b</sub> = 4.74 into pH = pK<sub>a</sub> + log(…) for an ammonia buffer gives an acidic pH near 5 for a solution that is clearly basic. If a base buffer comes out acidic, you used pK<sub>b</sub> by mistake."
+      },
+      "covers": [
+        "8.9.A.1"
+      ]
+    },
+    {
+      "heading": "Why a small addition barely moves the pH",
+      "body": "<p>The Henderson–Hasselbalch equation also explains <i>why</i> a buffer resists pH change. Added strong acid or base is converted into the weak member of the pair (topic 8.8):</p><ul><li>added H<sub>3</sub>O<sup>+</sup>: A<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HA + H<sub>2</sub>O, so A<sup>−</sup> goes down a little and HA up a little;</li><li>added OH<sup>−</sup>: HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O, so HA goes down a little and A<sup>−</sup> up a little.</li></ul><p>The pH depends only on the <b>ratio</b>, and when both amounts are large, a small shift barely changes the ratio. On top of that, the ratio sits inside a logarithm, which shrinks its effect further.</p><p><b>See it with numbers.</b> (You will not be asked to calculate a pH change like this on the exam; the numbers are here so you can see the reason.) Take 1.0 L of buffer with 0.50 mol HA and 0.50 mol A<sup>−</sup> and add 0.010 mol HCl. The moles become 0.49 mol A<sup>−</sup> and 0.51 mol HA; the ratio moves from 1.00 to 0.96, and log(0.96) is only −0.02. The pH drops by about 0.02 unit. The same 0.010 mol HCl in 1.0 L of pure water makes [H<sub>3</sub>O<sup>+</sup>] = 0.010 M and drops the pH from 7.00 to 2.00, five whole units.</p><p>So the change in pH is <b>much smaller</b> with the buffer than without it, but it is not zero. A buffer resists change; it does not freeze the pH.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Adding 0.010 mol HCl to 1.0 L of two solutions. Buffer with 0.50 mol HA and 0.50 mol A−: ratio changes from 1.00 to 0.96, pH changes from 4.74 to 4.72, a change of about 0.02. Pure water: pH changes from 7.00 to 2.00, a change of 5.00.",
+          "headers": [
+            "1.0 L of …",
+            "Before adding HCl",
+            "After adding 0.010 mol HCl",
+            "pH change"
+          ],
+          "rows": [
+            [
+              "Acetate buffer, 0.50 mol HA + 0.50 mol A<sup>−</sup>",
+              "ratio 1.00, pH 4.74",
+              "ratio 0.49/0.51 = 0.96, pH 4.72",
+              "about −0.02"
+            ],
+            [
+              "Pure water",
+              "pH 7.00",
+              "[H<sub>3</sub>O<sup>+</sup>] = 0.010 M, pH 2.00",
+              "−5.00"
+            ]
+          ]
+        }
+      ],
+      "covers": [
+        "8.9.A.1"
+      ]
+    },
+    {
+      "heading": "Designing a buffer for a target pH",
+      "body": "<p>Turning the equation around tells you how to make a buffer of any pH you need. Solve it for the ratio:</p><p>[A<sup>−</sup>]/[HA] = 10<sup>(pH − pKa)</sup></p><p>The recipe has three steps.</p><ol><li><b>Choose the acid.</b> Pick a weak acid whose pK<sub>a</sub> is as close as possible to the target pH, and certainly within 1 unit. Why? Within ±1 unit the ratio lies between 0.1 and 10, so both members are present in substantial amounts and the buffer can neutralize both added acid and added base. An acid with pK<sub>a</sub> 9.26 could in principle give pH 5.00, but the ratio would have to be about 10<sup>−4</sup>: almost no base, so the first drop of acid would overwhelm it.</li><li><b>Calculate the ratio</b> from 10<sup>(pH − pKa)</sup>.</li><li><b>Choose the amounts.</b> Any amounts with that ratio give the target pH; larger amounts make a buffer that can absorb more acid or base (buffer capacity, topic 8.10).</li></ol><p>For a polyprotic acid, each proton gives its own conjugate pair with its own pK<sub>a</sub>; choose the pair whose pK<sub>a</sub> matches. Near pH 7, for example, the useful pair is H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup>, which uses K<sub>a2</sub> of phosphoric acid.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Common buffer pairs at 25 °C with their pKa and useful range (pKa ± 1). HCOOH/HCOO−: pKa 3.74, range 2.74–4.74. CH3COOH/CH3COO−: 4.74, 3.74–5.74. H2CO3/HCO3−: 6.37, 5.37–7.37. H2PO4−/HPO4 2−: 7.21, 6.21–8.21. NH4+/NH3: 9.26, 8.26–10.26. HCO3−/CO3 2−: 10.32, 9.32–11.32.",
+          "headers": [
+            "Acid member / base member",
+            "K<sub>a</sub> of acid member",
+            "pK<sub>a</sub>",
+            "Useful pH range"
+          ],
+          "rows": [
+            [
+              "HCOOH / HCOO<sup>−</sup>",
+              "1.8 × 10<sup>−4</sup>",
+              "3.74",
+              "2.74–4.74"
+            ],
+            [
+              "CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>−</sup>",
+              "1.8 × 10<sup>−5</sup>",
+              "4.74",
+              "3.74–5.74"
+            ],
+            [
+              "H<sub>2</sub>CO<sub>3</sub> / HCO<sub>3</sub><sup>−</sup>",
+              "4.3 × 10<sup>−7</sup>",
+              "6.37",
+              "5.37–7.37"
+            ],
+            [
+              "H<sub>2</sub>PO<sub>4</sub><sup>−</sup> / HPO<sub>4</sub><sup>2−</sup>",
+              "6.2 × 10<sup>−8</sup>",
+              "7.21",
+              "6.21–8.21"
+            ],
+            [
+              "NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub>",
+              "5.6 × 10<sup>−10</sup>",
+              "9.26",
+              "8.26–10.26"
+            ],
+            [
+              "HCO<sub>3</sub><sup>−</sup> / CO<sub>3</sub><sup>2−</sup>",
+              "4.8 × 10<sup>−11</sup>",
+              "10.32",
+              "9.32–11.32"
+            ]
+          ],
+          "caption": "Pick the row whose pK<sub>a</sub> is closest to the pH you need. Example: pH 7.40 → phosphate, ratio [HPO<sub>4</sub><sup>2−</sup>]/[H<sub>2</sub>PO<sub>4</sub><sup>−</sup>] = 10<sup>0.19</sup> = 1.5."
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "The acid you choose sets the neighborhood of the pH (pK<sub>a</sub>); the ratio fine-tunes it; the amounts set the capacity."
+      },
+      "covers": [
+        "8.9.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Henderson–Hasselbalch equation",
+      "eq": "pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA])",
+      "meaning": "pH of the buffer; pK<sub>a</sub> = −log K<sub>a</sub> of the acid member of the pair (unitless); [A<sup>−</sup>] and [HA] are the concentrations (M) of the base member and the acid member, or their amounts in moles, because both share one volume",
+      "why": "<p>Start from what you already trust, the equilibrium constant of the weak acid: K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]. Multiply both sides by [HA]/[A<sup>−</sup>] to isolate the hydronium ion: [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub>[HA]/[A<sup>−</sup>]. Now take −log of each side. Because log(a × b) = log a + log b, the right side splits into −log K<sub>a</sub> − log([HA]/[A<sup>−</sup>]). The first term is pK<sub>a</sub>. The second is −log of a fraction, which equals +log of the upside-down fraction. So pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA]).</p><p>Two \"what must be true\" checks confirm it. If the amounts are equal the log term is zero and pH = pK<sub>a</sub>, exactly the half-equivalence result. If you add more base member, the pH should rise, and the log term grows. The graph shows pH against log of the ratio for an acetate buffer: a straight line of slope 1 through pK<sub>a</sub>, so each tenfold change in the ratio is one pH unit. The equation can be used with the mixed amounts because the common ion keeps the acid's own ionization negligible.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Straight line of pH versus log of the ratio [A−]/[HA] for an acetate buffer with pKa 4.74. At log ratio −1 (ratio 0.1) pH is 3.74, point P; at log ratio 0 (ratio 1) pH is 4.74, point Q; at log ratio +1 (ratio 10) pH is 5.74, point R. The slope is 1.",
+          "xLabel": "log([A<sup>−</sup>]/[HA])",
+          "yLabel": "pH",
+          "x": {
+            "min": -1.5,
+            "max": 1.5,
+            "ticks": [
+              -1.5,
+              -1,
+              -0.5,
+              0,
+              0.5,
+              1,
+              1.5
+            ]
+          },
+          "y": {
+            "min": 3,
+            "max": 6.5,
+            "ticks": [
+              3,
+              3.5,
+              4,
+              4.5,
+              5,
+              5.5,
+              6,
+              6.5
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  -1.5,
+                  3.24
+                ],
+                [
+                  1.5,
+                  6.24
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "marks": [
+            {
+              "x": -1,
+              "y": 3.74,
+              "text": "P"
+            },
+            {
+              "x": 0,
+              "y": 4.74,
+              "text": "Q"
+            },
+            {
+              "x": 1,
+              "y": 5.74,
+              "text": "R"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it for a solution that contains substantial amounts of both members of a weak conjugate pair (ratio roughly between 0.1 and 10), including a weak acid partly neutralized by a strong base. Do not use it for a weak acid alone, a conjugate base alone, a mixture with excess strong acid or base, or a strong acid with its salt (such as HCl with NaCl). The pK<sub>a</sub> must be the one for the temperature of the solution (tables give 25 °C values).",
+      "forms": [
+        "[A<sup>−</sup>]/[HA] = 10<sup>(pH − pKa)</sup>",
+        "pK<sub>a</sub> = pH − log([A<sup>−</sup>]/[HA])",
+        "[H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × [HA]/[A<sup>−</sup>]",
+        "[A<sup>−</sup>] = [HA] × 10<sup>(pH − pKa)</sup>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A buffer is 0.20 M HCOOH and 0.30 M HCOONa. K<sub>a</sub> of formic acid = 1.8 × 10<sup>−4</sup>. Find the pH.</p>",
+          "setup": "pK<sub>a</sub> = −log(1.8 × 10<sup>−4</sup>) = 3.74; pH = 3.74 + log(0.30/0.20)",
+          "result": "pH = 3.92 (more base than acid, so above pK<sub>a</sub>)"
+        },
+        {
+          "situation": "<p>A 2.00 L solution contains 0.250 mol CH<sub>3</sub>COOH and 0.400 mol CH<sub>3</sub>COONa (pK<sub>a</sub> 4.74). Find the pH without calculating any molarity.</p>",
+          "setup": "pH = 4.74 + log(0.400 mol / 0.250 mol)",
+          "result": "pH = 4.94 (the 2.00 L cancels)"
+        },
+        {
+          "situation": "<p>What ratio [CH<sub>3</sub>COO<sup>−</sup>]/[CH<sub>3</sub>COOH] gives an acetate buffer of pH 5.00 (pK<sub>a</sub> 4.74)?</p>",
+          "setup": "[A<sup>−</sup>]/[HA] = 10<sup>(5.00 − 4.74)</sup> = 10<sup>0.26</sup>",
+          "result": "ratio = 1.8 (1.8 mol acetate per mol acetic acid)"
+        },
+        {
+          "situation": "<p>A buffer made from 0.15 M of an unknown weak acid HX and 0.050 M NaX has a measured pH of 3.40. Find pK<sub>a</sub> and K<sub>a</sub> of HX.</p>",
+          "setup": "pK<sub>a</sub> = 3.40 − log(0.050/0.15) = 3.40 + 0.48; K<sub>a</sub> = 10<sup>−3.88</sup>",
+          "result": "pK<sub>a</sub> = 3.88, K<sub>a</sub> = 1.3 × 10<sup>−4</sup>"
+        },
+        {
+          "situation": "<p>How many grams of sodium acetate (CH<sub>3</sub>COONa, 82.03 g/mol) must be dissolved in 0.500 L of 0.100 M acetic acid (pK<sub>a</sub> 4.74) to make a buffer of pH 4.50? Assume no volume change.</p>",
+          "setup": "ratio = 10<sup>(4.50 − 4.74)</sup> = 0.575; n<sub>HA</sub> = 0.500 L × 0.100 M = 0.0500 mol; n<sub>A<sup>−</sup></sub> = 0.575 × 0.0500 mol = 0.0288 mol; mass = 0.0288 mol × 82.03 g/mol",
+          "result": "2.36 g of sodium acetate"
+        },
+        {
+          "situation": "<p>In the titration of 25.00 mL of a weak acid with NaOH, the equivalence point is reached at 18.40 mL. The pH after 9.20 mL of NaOH is 4.20. Find K<sub>a</sub>.</p>",
+          "setup": "9.20 mL = ½ × 18.40 mL → half-equivalence, [HA] = [A<sup>−</sup>], pH = pK<sub>a</sub> = 4.20; K<sub>a</sub> = 10<sup>−4.20</sup>",
+          "result": "K<sub>a</sub> = 6.3 × 10<sup>−5</sup>"
+        },
+        {
+          "situation": "<p>Find [H<sub>3</sub>O<sup>+</sup>] and pH of a buffer that is 0.20 M in a weak acid (K<sub>a</sub> = 1.8 × 10<sup>−5</sup>) and 0.10 M in its sodium salt, using the non-log form.</p>",
+          "setup": "[H<sub>3</sub>O<sup>+</sup>] = (1.8 × 10<sup>−5</sup>)(0.20/0.10); pH = −log(3.6 × 10<sup>−5</sup>)",
+          "result": "[H<sub>3</sub>O<sup>+</sup>] = 3.6 × 10<sup>−5</sup> M, pH = 4.44"
+        }
+      ]
+    },
+    {
+      "name": "Partial neutralization: react first, then take the ratio",
+      "eq": "n<sub>A<sup>−</sup>, after</sub> = n<sub>A<sup>−</sup>, before</sub> + n<sub>OH<sup>−</sup></sub>&nbsp;&nbsp;and&nbsp;&nbsp;n<sub>HA, after</sub> = n<sub>HA, before</sub> − n<sub>OH<sup>−</sup></sub>",
+      "meaning": "n = amount in moles (n = M × V, V in liters); n<sub>OH<sup>−</sup></sub> = moles of strong base added, which must be less than n<sub>HA, before</sub> for the result to be a buffer; for added strong acid swap the signs (HA gains, A<sup>−</sup> loses n<sub>H<sub>3</sub>O<sup>+</sup></sub>)",
+      "why": "<p>The reaction HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O is the reverse of the base ionization of A<sup>−</sup>, so its equilibrium constant is K<sub>a</sub>/K<sub>w</sub>. For acetic acid that is (1.8 × 10<sup>−5</sup>)/(1.0 × 10<sup>−14</sup>) = 1.8 × 10<sup>9</sup>, enormous, so the reaction goes essentially to completion and the strong base is the limiting reactant. The coefficients are all 1, so <b>every OH<sup>−</sup> removes one HA and creates one A<sup>−</sup></b>: that one-for-one bookkeeping is the whole equation. Only after this reaction is finished does the weak-acid equilibrium matter, and then the Henderson–Hasselbalch equation applies to the moles that are left. The before–change–after table is the picture: the OH<sup>−</sup> column empties, the HA column loses that amount, the A<sup>−</sup> column gains it. If you skip this step and put the original amounts into the equation, you are describing a solution that no longer exists.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "General before–change–after table for adding b mol of strong base to a mol of weak acid HA, with b less than a. Before: HA a, OH− b, A− 0. Change: −b, −b, +b. After: HA a − b, OH− 0, A− b.",
+          "headers": [
+            "Stage",
+            "HA",
+            "OH<sup>−</sup>",
+            "A<sup>−</sup>"
+          ],
+          "rows": [
+            [
+              "Before (mol)",
+              "a",
+              "b",
+              "0"
+            ],
+            [
+              "Change (mol)",
+              "−b",
+              "−b",
+              "+b"
+            ],
+            [
+              "After (mol)",
+              "a − b",
+              "0",
+              "b"
+            ]
+          ],
+          "caption": "Then pH = pK<sub>a</sub> + log[b/(a − b)]. If b = a/2, pH = pK<sub>a</sub>."
+        }
+      ],
+      "when": "Use whenever a strong acid or base is mixed with a weak acid, a weak base or a buffer. It produces a buffer only when the strong reagent is the limiting reactant and some of the weak species is left. If n<sub>OH<sup>−</sup></sub> = n<sub>HA</sub>, only A<sup>−</sup> remains (a weak-base solution, use K<sub>b</sub>); if n<sub>OH<sup>−</sup></sub> &gt; n<sub>HA</sub>, the excess OH<sup>−</sup> sets the pH.",
+      "forms": [
+        "pH = pK<sub>a</sub> + log[n<sub>OH<sup>−</sup></sub>/(n<sub>HA, before</sub> − n<sub>OH<sup>−</sup></sub>)] (no A<sup>−</sup> at the start)",
+        "n<sub>OH<sup>−</sup></sub> needed for a ratio r: n<sub>OH<sup>−</sup></sub> = n<sub>HA, before</sub> × r/(1 + r)",
+        "Weak base + strong acid: n<sub>BH<sup>+</sup></sub> = n<sub>H<sub>3</sub>O<sup>+</sup></sub>, n<sub>B</sub> = n<sub>B, before</sub> − n<sub>H<sub>3</sub>O<sup>+</sup></sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>0.100 mol of a weak acid HA is mixed with 0.040 mol NaOH. Express the pH in terms of pK<sub>a</sub>.</p>",
+          "setup": "after: n<sub>HA</sub> = 0.100 − 0.040 = 0.060 mol, n<sub>A<sup>−</sup></sub> = 0.040 mol; pH = pK<sub>a</sub> + log(0.040/0.060)",
+          "result": "pH = pK<sub>a</sub> − 0.18"
+        },
+        {
+          "situation": "<p>50.0 mL of 0.200 M CH<sub>3</sub>COOH (pK<sub>a</sub> 4.74) is mixed with 25.0 mL of 0.100 M NaOH. Find the pH.</p>",
+          "setup": "n<sub>HA</sub> = 0.0500 L × 0.200 M = 0.0100 mol; n<sub>OH<sup>−</sup></sub> = 0.0250 L × 0.100 M = 0.00250 mol; after: 0.00750 mol HA, 0.00250 mol A<sup>−</sup>; pH = 4.74 + log(0.00250/0.00750)",
+          "result": "pH = 4.26"
+        },
+        {
+          "situation": "<p>0.0300 mol NH<sub>3</sub> is mixed with 0.0100 mol HCl (pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup> = 9.26). Find the pH.</p>",
+          "setup": "NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O; after: 0.0200 mol NH<sub>3</sub>, 0.0100 mol NH<sub>4</sub><sup>+</sup>; pH = 9.26 + log(0.0200/0.0100)",
+          "result": "pH = 9.56"
+        },
+        {
+          "situation": "<p>What volume of 1.00 M NaOH must be added to 0.100 mol of acetic acid (pK<sub>a</sub> 4.74) to make a buffer of pH 5.00?</p>",
+          "setup": "r = 10<sup>(5.00 − 4.74)</sup> = 1.82; n<sub>OH<sup>−</sup></sub> = 0.100 mol × 1.82/(1 + 1.82) = 0.0645 mol; V = 0.0645 mol ÷ 1.00 M",
+          "result": "V = 0.0645 L = 64.5 mL of NaOH"
+        },
+        {
+          "situation": "<p>A student mixes 0.020 mol CH<sub>3</sub>COOH with 0.020 mol NaOH and plans to use the Henderson–Hasselbalch equation. Is that valid?</p>",
+          "setup": "after: n<sub>HA</sub> = 0.020 − 0.020 = 0, n<sub>A<sup>−</sup></sub> = 0.020 mol; log(0.020/0) is undefined",
+          "result": "Not valid: no HA remains, so it is not a buffer; the pH comes from K<sub>b</sub> of CH<sub>3</sub>COO<sup>−</sup> (basic solution)"
+        }
+      ]
+    },
+    {
+      "name": "Weak-base buffer: pK<sub>a</sub> of the conjugate acid",
+      "eq": "pH = pK<sub>a</sub>(BH<sup>+</sup>) + log([B]/[BH<sup>+</sup>]), with pK<sub>a</sub>(BH<sup>+</sup>) = 14.00 − pK<sub>b</sub>(B) at 25 °C",
+      "meaning": "B = the weak base (base member, such as NH<sub>3</sub>); BH<sup>+</sup> = its conjugate acid (acid member, such as NH<sub>4</sub><sup>+</sup>); pK<sub>b</sub> = −log K<sub>b</sub> of the base; concentrations in M or amounts in mol",
+      "why": "<p>The Henderson–Hasselbalch equation never cared about charges, only about which member carries the extra proton. In an NH<sub>3</sub>/NH<sub>4</sub><sup>+</sup> buffer the acid member is NH<sub>4</sub><sup>+</sup>, whose ionization NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + NH<sub>3</sub> has exactly the form HA ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup>. So the same derivation gives pH = pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) + log([NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>]).</p><p>The only new step is getting pK<sub>a</sub> of the conjugate acid from the K<sub>b</sub> you are usually given. Add the base reaction (B + H<sub>2</sub>O ⇌ BH<sup>+</sup> + OH<sup>−</sup>, constant K<sub>b</sub>) to the acid reaction of its conjugate (BH<sup>+</sup> + H<sub>2</sub>O ⇌ B + H<sub>3</sub>O<sup>+</sup>, constant K<sub>a</sub>): B and BH<sup>+</sup> cancel and what is left is 2H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>, whose constant is K<sub>w</sub>. Adding reactions multiplies their constants, so K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub>, and taking −log gives pK<sub>a</sub> + pK<sub>b</sub> = 14.00 at 25 °C.</p>",
+      "when": "Use for any buffer made of a weak base and its conjugate acid (NH<sub>3</sub>/NH<sub>4</sub>Cl, an amine and its hydrochloride salt). The value 14.00 is pK<sub>w</sub> at 25 °C only. The base member goes on top of the ratio.",
+      "forms": [
+        "pK<sub>a</sub>(BH<sup>+</sup>) = 14.00 − pK<sub>b</sub>",
+        "pOH = pK<sub>b</sub> + log([BH<sup>+</sup>]/[B]), then pH = 14.00 − pOH",
+        "[B]/[BH<sup>+</sup>] = 10<sup>(pH − pKa)</sup>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Ammonia has K<sub>b</sub> = 1.8 × 10<sup>−5</sup>. Find pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup> at 25 °C.</p>",
+          "setup": "pK<sub>b</sub> = −log(1.8 × 10<sup>−5</sup>) = 4.74; pK<sub>a</sub> = 14.00 − 4.74",
+          "result": "pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 9.26"
+        },
+        {
+          "situation": "<p>Find the pH of a buffer that is 0.15 M NH<sub>3</sub> and 0.25 M NH<sub>4</sub>Cl.</p>",
+          "setup": "pH = 9.26 + log(0.15/0.25)",
+          "result": "pH = 9.04 (more acid member than base member, so below 9.26)"
+        },
+        {
+          "situation": "<p>Solve the same buffer (0.15 M NH<sub>3</sub>, 0.25 M NH<sub>4</sub>Cl) by the pOH route to check.</p>",
+          "setup": "pOH = 4.74 + log(0.25/0.15) = 4.96; pH = 14.00 − 4.96",
+          "result": "pH = 9.04, the same answer"
+        },
+        {
+          "situation": "<p>Methylamine, CH<sub>3</sub>NH<sub>2</sub>, has K<sub>b</sub> = 4.4 × 10<sup>−4</sup>. What ratio [CH<sub>3</sub>NH<sub>2</sub>]/[CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>] gives pH 10.30?</p>",
+          "setup": "pK<sub>b</sub> = 3.36, pK<sub>a</sub> = 14.00 − 3.36 = 10.64; ratio = 10<sup>(10.30 − 10.64)</sup>",
+          "result": "ratio = 0.46"
+        },
+        {
+          "situation": "<p>A student computes the pH of a buffer that is 0.20 M NH<sub>3</sub> and 0.10 M NH<sub>4</sub>Cl as 4.74 + log(0.20/0.10). Find the error.</p>",
+          "setup": "4.74 + 0.30 = 5.04 is acidic for an ammonia buffer → pK<sub>b</sub> was used; correct: 9.26 + log(0.20/0.10)",
+          "result": "pH = 9.56, not 5.04"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "buffer",
+      "def": "A solution containing substantial amounts of both members of a weak conjugate acid–base pair, so that it resists changes in pH when small amounts of strong acid or base are added."
+    },
+    {
+      "term": "Henderson–Hasselbalch equation",
+      "def": "pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA]); the K<sub>a</sub> expression in logarithmic form, used to find the pH of a buffer."
+    },
+    {
+      "term": "acid member (HA)",
+      "def": "The member of the conjugate pair that has the extra proton (CH<sub>3</sub>COOH, NH<sub>4</sub><sup>+</sup>, H<sub>2</sub>PO<sub>4</sub><sup>−</sup>); it goes in the denominator of the ratio."
+    },
+    {
+      "term": "base member (A<sup>−</sup>)",
+      "def": "The member of the conjugate pair without the extra proton (CH<sub>3</sub>COO<sup>−</sup>, NH<sub>3</sub>, HPO<sub>4</sub><sup>2−</sup>); it goes in the numerator of the ratio."
+    },
+    {
+      "term": "pK<sub>a</sub>",
+      "def": "−log K<sub>a</sub>; the pH of a buffer with equal amounts of acid and base members. A smaller pK<sub>a</sub> means a stronger acid."
+    },
+    {
+      "term": "buffer ratio",
+      "def": "[A<sup>−</sup>]/[HA], equal to the mole ratio n<sub>A<sup>−</sup></sub>/n<sub>HA</sub> because both members share one volume; it sets how far the pH lies from pK<sub>a</sub>."
+    },
+    {
+      "term": "common-ion effect",
+      "def": "The suppression of a weak acid's ionization by its conjugate base already in solution (Le Châtelier); it is why the mixed amounts can be used directly in a buffer."
+    },
+    {
+      "term": "partial neutralization",
+      "def": "Adding fewer moles of strong base than of weak acid (or strong acid than weak base), so that both members of the pair remain: a way to make a buffer."
+    },
+    {
+      "term": "half-equivalence point",
+      "def": "The point in a titration where half of the weak acid (or base) has been neutralized, so [HA] = [A<sup>−</sup>] and pH = pK<sub>a</sub>."
+    },
+    {
+      "term": "useful buffer range",
+      "def": "Roughly pK<sub>a</sub> ± 1, where the ratio lies between 0.1 and 10 and both members are present in substantial amounts."
+    }
+  ],
+  "examples": [
+    {
+      "title": "pH of a buffer made by mixing two solutions",
+      "problem": "<p>A student mixes 40.0 mL of 0.250 M CH<sub>3</sub>COOH with 60.0 mL of 0.100 M CH<sub>3</sub>COONa. K<sub>a</sub> of acetic acid = 1.8 × 10<sup>−5</sup>. Calculate the pH of the mixture.</p>",
+      "steps": [
+        "<p><b>What do I have?</b> A weak acid and a salt of its conjugate base, with no strong acid or base, so there is no reaction to do first: this is a buffer and the Henderson–Hasselbalch equation applies.</p>",
+        "<p><b>Moles of each member</b> (n = M × V, V in liters): n<sub>HA</sub> = 0.0400 L × 0.250 M = 0.0100 mol; n<sub>A<sup>−</sup></sub> = 0.0600 L × 0.100 M = 0.00600 mol. The Na<sup>+</sup> is a spectator.</p>",
+        "<p><b>Predict.</b> There is more acid than base, so the pH must be a little below pK<sub>a</sub>.</p>",
+        "<p><b>pK<sub>a</sub>:</b> −log(1.8 × 10<sup>−5</sup>) = 4.74.</p>",
+        "<p><b>Substitute the mole ratio</b> (the shared 100.0 mL cancels): pH = 4.74 + log(0.00600/0.0100) = 4.74 + log(0.600) = 4.74 − 0.22 = 4.52.</p>",
+        "<p><b>Check:</b> below 4.74, as predicted. Using molarities in the 100.0 mL mixture (0.0600 M and 0.100 M) gives the same ratio, 0.600, and the same pH.</p>"
+      ],
+      "answer": "pH = 4.52"
+    },
+    {
+      "title": "A buffer made by partial neutralization",
+      "problem": "<p>20.0 mL of 0.100 M NaOH is added to 40.0 mL of 0.150 M benzoic acid, C<sub>6</sub>H<sub>5</sub>COOH (K<sub>a</sub> = 6.3 × 10<sup>−5</sup>). Calculate the pH of the resulting solution.</p>",
+      "steps": [
+        "<p><b>What happens first?</b> A strong base meets a weak acid, so they react essentially completely: C<sub>6</sub>H<sub>5</sub>COOH(aq) + OH<sup>−</sup>(aq) → C<sub>6</sub>H<sub>5</sub>COO<sup>−</sup>(aq) + H<sub>2</sub>O(l).</p>",
+        "<p><b>Moles before:</b> n<sub>HA</sub> = 0.0400 L × 0.150 M = 0.00600 mol; n<sub>OH<sup>−</sup></sub> = 0.0200 L × 0.100 M = 0.00200 mol. OH<sup>−</sup> is the limiting reactant.</p>",
+        "<p><b>Moles after:</b> HA: 0.00600 − 0.00200 = 0.00400 mol; A<sup>−</sup>: 0 + 0.00200 = 0.00200 mol; OH<sup>−</sup>: 0. Both members remain in substantial amounts, so this is a buffer.</p>",
+        "<p><b>pK<sub>a</sub>:</b> −log(6.3 × 10<sup>−5</sup>) = 4.20.</p>",
+        "<p><b>Henderson–Hasselbalch with the moles after reaction:</b> pH = 4.20 + log(0.00200/0.00400) = 4.20 − 0.30 = 3.90.</p>",
+        "<p><b>Check:</b> one third of the acid was neutralized (less than half), so more acid than base remains and the pH must be below pK<sub>a</sub>. It is.</p>"
+      ],
+      "answer": "pH = 3.90"
+    },
+    {
+      "title": "Designing an ammonia buffer of pH 9.00",
+      "problem": "<p>A technician needs a buffer of pH 9.00 and has 500. mL of 0.200 M NH<sub>3</sub> and solid NH<sub>4</sub>Cl (53.49 g/mol). K<sub>b</sub> of NH<sub>3</sub> = 1.8 × 10<sup>−5</sup>. What mass of NH<sub>4</sub>Cl must be dissolved in the ammonia solution? Assume the volume does not change.</p>",
+      "steps": [
+        "<p><b>Is this pair suitable?</b> The acid member is NH<sub>4</sub><sup>+</sup>: pK<sub>a</sub> = 14.00 − pK<sub>b</sub> = 14.00 − 4.74 = 9.26. The target 9.00 is within 1 unit of 9.26, so yes.</p>",
+        "<p><b>Which ratio is needed?</b> [NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>] = 10<sup>(9.00 − 9.26)</sup> = 10<sup>−0.26</sup> = 0.550. A pH below pK<sub>a</sub> needs more acid member than base member, and indeed the ratio is less than 1.</p>",
+        "<p><b>Moles of base member present:</b> n<sub>NH<sub>3</sub></sub> = 0.500 L × 0.200 M = 0.100 mol.</p>",
+        "<p><b>Moles of acid member needed:</b> n<sub>NH<sub>4</sub><sup>+</sup></sub> = 0.100 mol ÷ 0.550 = 0.182 mol.</p>",
+        "<p><b>Convert to grams:</b> 0.182 mol × 53.49 g/mol = 9.73 g of NH<sub>4</sub>Cl.</p>",
+        "<p><b>Check by substituting back:</b> pH = 9.26 + log(0.100/0.182) = 9.26 − 0.26 = 9.00.</p>"
+      ],
+      "answer": "About 9.73 g of NH<sub>4</sub>Cl"
+    },
+    {
+      "title": "Explaining why the pH barely changes (free-response style)",
+      "problem": "<p>A 1.0 L buffer contains 0.50 mol CH<sub>3</sub>COOH and 0.50 mol CH<sub>3</sub>COONa (pK<sub>a</sub> 4.74). A student adds 0.010 mol HCl and observes that the pH changes by only a few hundredths. Using the Henderson–Hasselbalch equation, explain this observation. Include a net ionic equation.</p>",
+      "steps": [
+        "<p><b>Name the reaction (evidence of what happens to the added acid):</b> the added H<sub>3</sub>O<sup>+</sup> reacts essentially completely with the base member: CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l). The strong acid is replaced by the weak acid CH<sub>3</sub>COOH.</p>",
+        "<p><b>Connect to the equation:</b> pH = pK<sub>a</sub> + log([CH<sub>3</sub>COO<sup>−</sup>]/[CH<sub>3</sub>COOH]). The pK<sub>a</sub> does not change, so the pH can change only through the ratio.</p>",
+        "<p><b>Reason about the ratio:</b> the 0.010 mol HCl is small compared with the 0.50 mol of each component. The amounts become 0.49 mol CH<sub>3</sub>COO<sup>−</sup> and 0.51 mol CH<sub>3</sub>COOH, so the ratio changes only from 1.00 to about 0.96.</p>",
+        "<p><b>Conclude:</b> because the ratio, and its logarithm (log 0.96 ≈ −0.02), changes very little, the pH decreases only slightly, from 4.74 to about 4.72. (Without the buffer the same HCl in water would lower the pH by about 5 units.)</p>"
+      ],
+      "answer": "The H<sub>3</sub>O<sup>+</sup> is consumed by CH<sub>3</sub>COO<sup>−</sup>; since both components are present in large amounts, [CH<sub>3</sub>COO<sup>−</sup>]/[CH<sub>3</sub>COOH] (and so the pH) changes only slightly."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "pH = pK<sub>a</sub> + log([HA]/[A<sup>−</sup>]) (ratio upside down).",
+      "right": "It is base over acid, [A<sup>−</sup>]/[HA]. Check: more acid than base must give pH below pK<sub>a</sub>."
+    },
+    {
+      "wrong": "Using pK<sub>b</sub> of NH<sub>3</sub> (4.74) in place of pK<sub>a</sub> for an NH<sub>3</sub>/NH<sub>4</sub><sup>+</sup> buffer, which gives an acidic pH.",
+      "right": "Use pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 14.00 − 4.74 = 9.26, with NH<sub>3</sub> on top of the ratio."
+    },
+    {
+      "wrong": "Putting the original moles of weak acid and NaOH into the equation.",
+      "right": "React the strong base first (it is used up); then use n<sub>HA</sub> − n<sub>OH<sup>−</sup></sub> and n<sub>A<sup>−</sup></sub> + n<sub>OH<sup>−</sup></sub>."
+    },
+    {
+      "wrong": "Using the two stock molarities when different volumes of the acid and salt solutions were mixed.",
+      "right": "Convert each to moles (M × V) and use the mole ratio; the final volume cancels."
+    },
+    {
+      "wrong": "Using K<sub>a</sub> itself (1.8 × 10<sup>−5</sup>) in place of pK<sub>a</sub> in the equation.",
+      "right": "The equation needs pK<sub>a</sub> = −log K<sub>a</sub> (4.74); the non-log form [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub>[HA]/[A<sup>−</sup>] uses K<sub>a</sub>."
+    },
+    {
+      "wrong": "Using Henderson–Hasselbalch for a weak acid alone, for equal moles of weak acid and NaOH, or for HCl with NaCl.",
+      "right": "It needs substantial amounts of both members of a weak pair. Weak acid alone: K<sub>a</sub> and ICE; conjugate base alone: K<sub>b</sub>; strong acid + its salt: not a buffer."
+    },
+    {
+      "wrong": "Diluting a buffer with water makes it less acidic, just like diluting a weak acid.",
+      "right": "Dilution leaves the mole ratio, and so the pH, essentially unchanged (it lowers the capacity of each milliliter, topic 8.10)."
+    },
+    {
+      "wrong": "Choosing a buffer system only by whether some ratio can reach the target, such as an NH<sub>4</sub><sup>+</sup>/NH<sub>3</sub> buffer for pH 5.",
+      "right": "Choose an acid with pK<sub>a</sub> within about 1 unit of the target so that the ratio lies between 0.1 and 10."
+    }
+  ],
+  "details": [
+    "The Henderson–Hasselbalch equation is on the AP equation sheet as pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA]); you will not be asked to derive it or to calculate the pH change caused by adding acid or base to a buffer.",
+    "\"A<sup>−</sup>\" and \"HA\" are roles, not charges: in NH<sub>4</sub><sup>+</sup>/NH<sub>3</sub> the acid member is a cation and the base member is neutral; in H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup> both are anions.",
+    "Useful log values: log 2 = 0.30, log 0.5 = −0.30, log 3 = 0.48, log 10 = 1. A 2 : 1 base-to-acid ratio gives pK<sub>a</sub> + 0.30.",
+    "The mole ratio may replace the concentration ratio because both members are in the same volume; you never need the total volume of the mixture for the pH of a buffer.",
+    "At the half-equivalence point of a weak acid–strong base titration, pH = pK<sub>a</sub>; for a weak base–strong acid titration the pH there equals pK<sub>a</sub> of the conjugate acid BH<sup>+</sup>.",
+    "The spectator ion of the salt (Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup>) does not enter the equation; sodium acetate simply supplies CH<sub>3</sub>COO<sup>−</sup>.",
+    "pK<sub>a</sub> + pK<sub>b</sub> = 14.00 and K<sub>a</sub> × K<sub>b</sub> = 1.0 × 10<sup>−14</sup> hold at 25 °C; tabulated K<sub>a</sub> values are 25 °C values unless stated.",
+    "Significant figures: a pK<sub>a</sub> from a K<sub>a</sub> with two significant figures has two decimal places (1.8 × 10<sup>−5</sup> → 4.74); report the buffer pH to the same number of decimal places as the data allow.",
+    "A buffer works best (equal capacity against acid and base) when the ratio is 1, that is, when pH = pK<sub>a</sub>; it is useful roughly from pK<sub>a</sub> − 1 to pK<sub>a</sub> + 1.",
+    "For a polyprotic acid, pick the conjugate pair whose pK<sub>a</sub> is near the target: H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup> (pK<sub>a2</sub> = 7.21) for pH near 7, HCO<sub>3</sub><sup>−</sup>/CO<sub>3</sub><sup>2−</sup> (pK<sub>a2</sub> = 10.32) for pH near 10.",
+    "A buffer's pH changes slightly, not at all, when acid or base is added; the equation shows that only a change in the ratio can move it.",
+    "The pH of a buffer comes out the same whether you use concentrations or moles, and whether you go through pH (with pK<sub>a</sub>) or through pOH (with pK<sub>b</sub>) for a base buffer."
+  ],
+  "exam": "<p>Multiple-choice questions give the K<sub>a</sub> (or pK<sub>a</sub>) and the amounts of a conjugate pair and ask for the pH, often as a choice among values like pK<sub>a</sub> ± 0.30; or they give a target pH and ask which acid or which ratio to use; or they ask which mixture is a buffer with pH equal to pK<sub>a</sub> (equal moles of HA and A<sup>−</sup>, or a weak acid half-neutralized by NaOH). Many can be answered without a calculator by asking whether there is more base or more acid.</p><p>In free-response questions, buffers usually appear inside a titration problem: determine K<sub>a</sub> from the pH at the half-equivalence point, calculate the pH after part of the base has been added (react first, then use the equation), or explain why the pH changes little in the buffer region. To earn the points, show the stoichiometry in moles before using the equation, write the ratio with the base member on top, and state the reasoning (\"[HA] = [A<sup>−</sup>] at the half-equivalence point, so pH = pK<sub>a</sub>\").</p>",
+  "checks": [
+    {
+      "q": "<p>A buffer contains 0.30 M of a weak acid HA and 0.10 M NaA. The pK<sub>a</sub> of HA is 5.00. What is the pH?</p>",
+      "choices": [
+        "5.48",
+        "4.52",
+        "5.00",
+        "4.70"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This uses the ratio upside down, [HA]/[A<sup>−</sup>] = 3. With more acid than base the pH must be below pK<sub>a</sub>.",
+        "Correct. pH = 5.00 + log(0.10/0.30) = 5.00 − 0.48 = 4.52, below pK<sub>a</sub> because the acid member is in excess.",
+        "pH = pK<sub>a</sub> only when the two members are present in equal amounts; here they are in a 3 : 1 ratio.",
+        "This subtracts log 2 (0.30) as if the ratio were 1 : 2; the ratio is 1 : 3, so the log term is −0.48."
+      ]
+    },
+    {
+      "q": "<p>100 mL of an acetate buffer (0.20 M CH<sub>3</sub>COOH, 0.20 M CH<sub>3</sub>COONa) is diluted with water to 200 mL. How does its pH change?</p>",
+      "choices": [
+        "It increases by about 0.30",
+        "It decreases by about 0.30",
+        "It stays essentially the same"
+      ],
+      "answer": 2,
+      "rationales": [
+        "Dilution halves both concentrations; it does not change only one of them, so the ratio, and the pH, cannot move.",
+        "This would need the base member to drop relative to the acid member; dilution affects both equally.",
+        "Correct. Both members are diluted by the same factor, the ratio [A<sup>−</sup>]/[HA] stays 1, and the pH stays at pK<sub>a</sub>."
+      ]
+    },
+    {
+      "q": "<p>Which conjugate pair is the best choice for preparing a buffer of pH 7.2?</p>",
+      "choices": [
+        "HCOOH / HCOO<sup>−</sup> (pK<sub>a</sub> 3.74)",
+        "CH<sub>3</sub>COOH / CH<sub>3</sub>COO<sup>−</sup> (pK<sub>a</sub> 4.74)",
+        "H<sub>2</sub>PO<sub>4</sub><sup>−</sup> / HPO<sub>4</sub><sup>2−</sup> (pK<sub>a</sub> 7.21)",
+        "NH<sub>4</sub><sup>+</sup> / NH<sub>3</sub> (pK<sub>a</sub> 9.26)"
+      ],
+      "answer": 2,
+      "rationales": [
+        "pH 7.2 is more than 3 units above 3.74; the ratio would need to be about 3000 : 1, leaving almost no acid member to neutralize added base.",
+        "pH 7.2 is about 2.5 units above 4.74, so the ratio would be about 300 : 1: far outside the useful range of pK<sub>a</sub> ± 1.",
+        "Correct. Its pK<sub>a</sub> is almost exactly the target, so a ratio near 1 works and both members are present in large amounts.",
+        "pH 7.2 is about 2 units below 9.26; the ratio would be about 1 : 100, so the buffer would have almost no base member to neutralize added acid."
+      ]
+    },
+    {
+      "q": "<p>0.20 mol NH<sub>3</sub> and 0.10 mol HCl are dissolved together in water to make 1.0 L. K<sub>b</sub> of NH<sub>3</sub> = 1.8 × 10<sup>−5</sup>. What is the pH?</p>",
+      "choices": [
+        "9.26",
+        "9.56",
+        "4.74",
+        "13.00"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. HCl converts 0.10 mol NH<sub>3</sub> into NH<sub>4</sub><sup>+</sup>, leaving 0.10 mol of each; equal amounts give pH = pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 14.00 − 4.74 = 9.26.",
+        "This puts the original 0.20 mol NH<sub>3</sub> into the ratio without reacting the HCl first; after the reaction only 0.10 mol NH<sub>3</sub> remains.",
+        "This is pK<sub>b</sub>; the Henderson–Hasselbalch equation in terms of pH needs pK<sub>a</sub> of the acid member NH<sub>4</sub><sup>+</sup>, and an ammonia buffer must be basic.",
+        "This treats NH<sub>3</sub> as a strong base with 0.10 M OH<sup>−</sup> left over; NH<sub>3</sub> is weak and the HCl has been consumed, leaving a buffer."
+      ]
+    },
+    {
+      "q": "<p>For which mixture, each dissolved in 1.0 L of water, can the pH be found with the Henderson–Hasselbalch equation?</p>",
+      "choices": [
+        "0.10 mol HCl + 0.10 mol NaCl",
+        "0.10 mol CH<sub>3</sub>COOH + 0.10 mol NaOH",
+        "0.10 mol CH<sub>3</sub>COOH alone",
+        "0.10 mol CH<sub>3</sub>COOH + 0.050 mol NaOH"
+      ],
+      "answer": 3,
+      "rationales": [
+        "HCl is a strong acid and Cl<sup>−</sup> is a negligible base, so this is not a buffer; the pH is simply −log(0.10) = 1.00.",
+        "Equal moles react completely, leaving only CH<sub>3</sub>COO<sup>−</sup>; with no acid member left the ratio is undefined, so use K<sub>b</sub> of acetate instead.",
+        "A weak acid alone has almost no A<sup>−</sup>; its pH comes from K<sub>a</sub> and an ICE table (topic 8.3).",
+        "Correct. Half of the acid is neutralized, leaving 0.050 mol each of CH<sub>3</sub>COOH and CH<sub>3</sub>COO<sup>−</sup>: a buffer with pH = pK<sub>a</sub>."
+      ]
+    }
+  ],
+  "summary": [
+    "In a buffer, the K<sub>a</sub> expression rearranges to [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub>[HA]/[A<sup>−</sup>], and taking −log gives pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA]).",
+    "The mixed amounts can be used directly because the common ion suppresses the acid's own ionization; moles may replace concentrations because both members share one volume.",
+    "Equal amounts give pH = pK<sub>a</sub>; more base gives pH above pK<sub>a</sub>, more acid below; each tenfold change in the ratio is one pH unit.",
+    "When a strong base (or acid) is added, react it completely first, then put the moles left into the equation; half-neutralization gives pH = pK<sub>a</sub>, the half-equivalence point.",
+    "For a weak-base buffer use pK<sub>a</sub> of the conjugate acid, pK<sub>a</sub> = 14.00 − pK<sub>b</sub> at 25 °C, with the base on top of the ratio.",
+    "Small additions of acid or base change the ratio, and therefore the pH, only slightly, so the pH change is much smaller than without the buffer.",
+    "To make a buffer of a target pH, choose an acid with pK<sub>a</sub> within about 1 unit, then set [A<sup>−</sup>]/[HA] = 10<sup>(pH − pKa)</sup>."
+  ]
+}

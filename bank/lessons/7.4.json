@@ -1,0 +1,956 @@
+{
+  "kind": "lesson",
+  "topic": "7.4",
+  "minutes": 40,
+  "hook": "Every equilibrium constant in a data table started as laboratory data, and the most direct way to get one is to let a mixture settle and find out what is in it. How do you turn a few measured amounts, sometimes just one, into the number that describes every equilibrium mixture of that reaction at that temperature?",
+  "goals": [
+    "Calculate K<sub>c</sub> from equilibrium concentrations and K<sub>p</sub> from equilibrium partial pressures",
+    "Convert moles and volumes to molarities, and moles, mole fractions or total pressure to partial pressures, before substituting",
+    "Use an ICE (RICE) table to find all equilibrium amounts from initial amounts and one measured equilibrium amount",
+    "Calculate K from a total-pressure measurement or from a spectrophotometric (Beer's law) measurement",
+    "Justify why K for a reaction as written depends only on temperature, not on starting amounts, volume or a catalyst"
+  ],
+  "builds": [
+    "7.3",
+    "7.1",
+    "4.5",
+    "3.4",
+    "3.13"
+  ],
+  "sections": [
+    {
+      "heading": "What it means to calculate K",
+      "body": "<p>In topic 7.3 you learned to write the expression for K. To get its <i>value</i>, you need data: let the reaction reach equilibrium, find out how much of each substance is present, and substitute those numbers into the expression. That is the whole idea of this topic.</p><p>Why must the numbers be <b>equilibrium</b> values? Because K is defined as the value of Q when the system is at equilibrium. If you substitute concentrations measured before the mixture settled (or the starting amounts), you get a value of Q, which can be anything. Only once every concentration has stopped changing does the ratio equal K.</p><p>Every K calculation follows the same plan:</p><ol><li>Write the balanced equation and the expression for the constant asked for (K<sub>c</sub> or K<sub>p</sub>). Leave out solids and pure liquids.</li><li>Get every quantity in the expression <b>at equilibrium</b>, in the right form: molarity for K<sub>c</sub>, partial pressure for K<sub>p</sub>. If only some are known, use an ICE table to find the rest.</li><li>Substitute, raising each value to its coefficient, and calculate. Report K without units.</li><li>Check that the answer makes sense. As a rough guide, an equilibrium mixture rich in products usually gives K &gt; 1 and one rich in reactants usually gives K &lt; 1; when the numbers of particles on the two sides differ, the concentrations matter too (worked example 3 shows a case with K &gt; 1 where most of the reactant is left).</li></ol>",
+      "callout": {
+        "kind": "key",
+        "text": "Only equilibrium amounts go into K. Initial amounts, or amounts measured while the mixture is still changing, give Q, not K."
+      },
+      "covers": [
+        "7.4.A.1"
+      ]
+    },
+    {
+      "heading": "Getting the right numbers into the expression",
+      "body": "<p>Most mistakes in K calculations happen before the expression is even used, because the data come in a different form from the one the expression needs.</p><ul><li><b>Moles in a flask → molarity.</b> Square brackets mean mol/L. Divide each amount by the volume of the container: 0.30 mol in a 2.0 L flask is 0.15 M. Every gas fills the whole container, so all gases share the same volume. (Only when the total exponents on top and bottom are equal, as in H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI, do the volumes cancel; never rely on that without checking.)</li><li><b>Grams → moles → molarity.</b> Divide by the molar mass first (n = m/M), then by the volume.</li><li><b>Moles of a gas → partial pressure.</b> Use P = nRT/V with T in kelvin and R = 0.08206 L·atm/(mol·K).</li><li><b>Mole fraction and total pressure → partial pressure.</b> P<sub>X</sub> = X<sub>X</sub> × P<sub>total</sub>.</li><li><b>Total pressure alone</b> is never a partial pressure; you must split it among the gases (sections below).</li></ul><p>Then substitute each value raised to its coefficient. Units are dropped: K is written as a pure number in AP Chemistry, but the numbers you substitute must still be in M (for K<sub>c</sub>) or atm (for K<sub>p</sub>), because K values in tables are based on those units.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of data forms and what to do with them. Moles of a species in a container of known volume: divide by the volume in liters to get molarity for Kc. Mass: divide by molar mass, then by volume. Moles of a gas at a known temperature: use P equals nRT over V to get partial pressure for Kp. Mole fraction and total pressure: multiply to get partial pressure. Total pressure only: use an ICE table to split it into partial pressures.",
+          "headers": [
+            "You are given",
+            "Do this first",
+            "Result, for"
+          ],
+          "rows": [
+            [
+              "moles and the container volume",
+              "[X] = n/V",
+              "molarity, for K<sub>c</sub>"
+            ],
+            [
+              "grams",
+              "n = m/M, then [X] = n/V",
+              "molarity, for K<sub>c</sub>"
+            ],
+            [
+              "moles of gas, V and T",
+              "P<sub>X</sub> = n<sub>X</sub>RT/V",
+              "partial pressure, for K<sub>p</sub>"
+            ],
+            [
+              "mole fraction and P<sub>total</sub>",
+              "P<sub>X</sub> = X<sub>X</sub>P<sub>total</sub>",
+              "partial pressure, for K<sub>p</sub>"
+            ],
+            [
+              "only the total pressure",
+              "ICE table in pressures; P<sub>total</sub> = sum of partial pressures",
+              "partial pressures, for K<sub>p</sub>"
+            ]
+          ],
+          "caption": "Convert the data into the quantity the expression needs before substituting."
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Moles are not molarity. Unless the container is exactly 1.00 L, divide every amount by the volume before using K<sub>c</sub>."
+      },
+      "covers": [
+        "7.4.A.1"
+      ]
+    },
+    {
+      "heading": "Direct calculation, and proof that K depends only on temperature",
+      "body": "<p>When every equilibrium concentration is measured, the calculation is a single substitution. The table shows four experiments on N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) at the same temperature, T<sub>1</sub>, each started differently, one from the product side. For experiment 1:</p><p>K<sub>c</sub> = [NO<sub>2</sub>]<sup>2</sup>/[N<sub>2</sub>O<sub>4</sub>] = (0.0801)<sup>2</sup>/0.0600 = 0.107</p><p>The equilibrium concentrations are different in every experiment, yet K<sub>c</sub> comes out the same, 0.107, within the rounding of the data. This is the experimental meaning of \"constant\": <b>for a given reaction as written at a given temperature, K has one value, whatever the starting amounts, the direction of approach or the volume of the container</b>. Adding a catalyst does not change it either; a catalyst only speeds up both directions equally, so equilibrium arrives sooner at the same composition.</p><p>The last row is different: at a higher temperature, T<sub>2</sub>, the same reaction gives K<sub>c</sub> = 0.360. Temperature is the <b>only</b> thing that changes the value of K for a reaction as written, because it changes the forward and reverse rate constants by different factors. (For this endothermic reaction K grows with temperature; topic 7.10 explains the pattern.)</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Equilibrium data for N2O4 forming 2 NO2. At temperature T1: experiment 1 starting with 0.100 M N2O4 gives 0.0600 M N2O4 and 0.0801 M NO2, K = 0.107. Experiment 2 starting with 0.300 M N2O4 gives 0.223 and 0.154, K = 0.106. Experiment 3 starting with 0.100 M NO2 gives 0.0244 and 0.0511, K = 0.107. Experiment 4 starting with 0.050 M of each gives 0.0416 and 0.0667, K = 0.107. At the higher temperature T2, starting with 0.100 M N2O4 gives 0.0400 and 0.120, K = 0.360.",
+          "headers": [
+            "Exp.",
+            "Temperature",
+            "Start",
+            "[N<sub>2</sub>O<sub>4</sub>] (M)",
+            "[NO<sub>2</sub>] (M)",
+            "K<sub>c</sub> = [NO<sub>2</sub>]<sup>2</sup>/[N<sub>2</sub>O<sub>4</sub>]"
+          ],
+          "rows": [
+            [
+              "1",
+              "T<sub>1</sub>",
+              "0.100 M N<sub>2</sub>O<sub>4</sub>",
+              "0.0600",
+              "0.0801",
+              "0.107"
+            ],
+            [
+              "2",
+              "T<sub>1</sub>",
+              "0.300 M N<sub>2</sub>O<sub>4</sub>",
+              "0.223",
+              "0.154",
+              "0.106"
+            ],
+            [
+              "3",
+              "T<sub>1</sub>",
+              "0.100 M NO<sub>2</sub>",
+              "0.0244",
+              "0.0511",
+              "0.107"
+            ],
+            [
+              "4",
+              "T<sub>1</sub>",
+              "0.050 M of each",
+              "0.0416",
+              "0.0667",
+              "0.107"
+            ],
+            [
+              "5",
+              "T<sub>2</sub> (higher)",
+              "0.100 M N<sub>2</sub>O<sub>4</sub>",
+              "0.0400",
+              "0.120",
+              "0.360"
+            ]
+          ],
+          "caption": "Equilibrium concentrations change with the starting mixture; K changes only with temperature."
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "For a reaction as written, K depends only on temperature. Different starting amounts give different equilibrium concentrations but the same K."
+      },
+      "covers": [
+        "7.4.A.1"
+      ]
+    },
+    {
+      "heading": "Knowing only one equilibrium amount: the ICE table",
+      "body": "<p>Often an experiment measures just one equilibrium amount (a color gives one concentration, a pressure gauge gives the total). The stoichiometry fills in the rest, organized in an <b>ICE table</b> (some books add an R row for the reaction and call it RICE):</p><ul><li><b>I</b>nitial: the concentrations (or pressures) when the substances are mixed, before any reaction.</li><li><b>C</b>hange: how much each one changes on the way to equilibrium. Because atoms are conserved, the changes are in the ratio of the coefficients. Call the net amount of reaction per liter x; then each species changes by its coefficient times x, negative for the side being used up and positive for the side being formed.</li><li><b>E</b>quilibrium: Initial + Change, for every species.</li></ul><p>The particle picture shows why the change row works, for X<sub>2</sub>(g) ⇌ 2 X(g) in a 1.00 L flask where each particle stands for 0.010 mol. The flask starts with 10 X<sub>2</sub> molecules (0.100 M). At equilibrium there are 4 free X atoms (0.040 M). Each X<sub>2</sub> that splits makes 2 X, so making 4 X used only 2 X<sub>2</sub>: 8 X<sub>2</sub> remain (0.080 M). In ICE language: +2x = 0.040 M, so x = 0.020 M, and [X<sub>2</sub>] = 0.100 − 0.020 = 0.080 M. Then</p><p>K<sub>c</sub> = [X]<sup>2</sup>/[X<sub>2</sub>] = (0.040)<sup>2</sup>/0.080 = 0.020</p><p>Find x from the species whose initial and equilibrium values are both known, then use x to complete the equilibrium row. Only the E row goes into K.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Two boxes for X2 forming 2 X in a 1.00 liter flask, each particle representing 0.010 mol. Initial: 10 X2 molecules. Equilibrium: 8 X2 molecules and 4 single X atoms. Twenty X atoms in each box.",
+          "atoms": {
+            "X": {
+              "label": "X",
+              "size": 0.8,
+              "tone": 2
+            }
+          },
+          "boxes": [
+            {
+              "title": "Initial: 10 X<sub>2</sub>",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "X",
+                    "X"
+                  ],
+                  "n": 10
+                }
+              ]
+            },
+            {
+              "title": "Equilibrium: 8 X<sub>2</sub>, 4 X",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "X",
+                    "X"
+                  ],
+                  "n": 8
+                },
+                {
+                  "mol": [
+                    "X"
+                  ],
+                  "n": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "alt": "ICE table for X2 forming 2 X. Initial: X2 0.100 M, X 0. Change: X2 minus x, X plus 2x. Equilibrium: X2 0.100 minus x, X 2x, which equals 0.040 M, so x = 0.020 M and X2 = 0.080 M.",
+          "headers": [
+            "Row",
+            "X<sub>2</sub>(g)",
+            "2 X(g)"
+          ],
+          "rows": [
+            [
+              "I (M)",
+              "0.100",
+              "0"
+            ],
+            [
+              "C (M)",
+              "−x",
+              "+2x"
+            ],
+            [
+              "E (M)",
+              "0.100 − x = 0.080",
+              "2x = 0.040"
+            ]
+          ],
+          "caption": "2x = 0.040 M gives x = 0.020 M; K<sub>c</sub> = (0.040)<sup>2</sup>/0.080 = 0.020."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Write the change row straight from the coefficients before looking at any numbers: −x and +2x for X<sub>2</sub> ⇌ 2 X; −x, −3x, +2x for N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub>."
+      },
+      "covers": [
+        "7.4.A.1"
+      ]
+    },
+    {
+      "heading": "ICE tables in pressures, and using the total pressure",
+      "body": "<p>For gases in a rigid container at constant temperature, partial pressure is proportional to moles (P = nRT/V with RT/V fixed). So an ICE table can be written directly in atm, and the pressure changes follow the coefficients just as concentrations do.</p><p>That makes a pressure gauge a powerful tool. The total pressure is the sum of the partial pressures, so if the reaction changes the number of moles of gas, the total pressure tells you x. Take N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) started with 1.00 atm of N<sub>2</sub>O<sub>4</sub>, where the total pressure levels off at 1.30 atm:</p><ul><li>Equilibrium row: P<sub>N<sub>2</sub>O<sub>4</sub></sub> = 1.00 − x, P<sub>NO<sub>2</sub></sub> = 2x.</li><li>Total: (1.00 − x) + 2x = 1.00 + x = 1.30 atm, so x = 0.30 atm.</li><li>P<sub>N<sub>2</sub>O<sub>4</sub></sub> = 0.70 atm and P<sub>NO<sub>2</sub></sub> = 0.60 atm, so K<sub>p</sub> = (0.60)<sup>2</sup>/0.70 = 0.51.</li></ul><p>The total rose by exactly x because each reaction event turns 1 mole of gas into 2, a net gain of 1. In general, the total pressure changes by x times (moles of gas formed − moles of gas used) per event. If that number is zero, as for H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI, the total pressure never changes and cannot be used to find x.</p><p>A solid that gives off gases is a special case. For NH<sub>4</sub>HS(s) ⇌ NH<sub>3</sub>(g) + H<sub>2</sub>S(g) started from the solid alone, the two gases form in a 1 : 1 ratio, so each has half the total pressure, and K<sub>p</sub> = P<sub>NH<sub>3</sub></sub> × P<sub>H<sub>2</sub>S</sub>.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "ICE table in atmospheres for N2O4 forming 2 NO2. Initial: N2O4 1.00 atm, NO2 0. Change: minus x and plus 2x. Equilibrium: 1.00 minus x and 2x. The total pressure 1.00 plus x equals 1.30 atm, so x = 0.30 atm, giving 0.70 atm N2O4 and 0.60 atm NO2.",
+          "headers": [
+            "Row",
+            "N<sub>2</sub>O<sub>4</sub>(g)",
+            "2 NO<sub>2</sub>(g)",
+            "Total"
+          ],
+          "rows": [
+            [
+              "I (atm)",
+              "1.00",
+              "0",
+              "1.00"
+            ],
+            [
+              "C (atm)",
+              "−x",
+              "+2x",
+              "+x"
+            ],
+            [
+              "E (atm)",
+              "1.00 − x = 0.70",
+              "2x = 0.60",
+              "1.00 + x = 1.30"
+            ]
+          ],
+          "caption": "The total-pressure column gives x = 0.30 atm; K<sub>p</sub> = (0.60)<sup>2</sup>/0.70 = 0.51."
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Never put the total pressure into K<sub>p</sub> as if it were a partial pressure. Split it into the partial pressures first."
+      },
+      "covers": [
+        "7.4.A.1"
+      ]
+    },
+    {
+      "heading": "Starting from the product side or from a mixture",
+      "body": "<p>The signs in the change row depend on which way the net reaction goes, and the data tell you.</p><ul><li><b>Only reactants at the start:</b> the reaction must go forward (Q = 0 &lt; K). Reactants −, products +.</li><li><b>Only products at the start:</b> it must go in reverse. Products −, reactants +. For example, 2 HI(g) ⇌ H<sub>2</sub>(g) + I<sub>2</sub>(g) started from HI alone: HI −2x, H<sub>2</sub> +x, I<sub>2</sub> +x.</li><li><b>A mixture of everything:</b> look at the measured species. If its amount went up, it was being formed; if it went down, it was being used. (Or calculate Q and compare it with K, if K is known.)</li></ul><p>For instance, at a certain temperature a flask of N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g) starts with 0.100 M N<sub>2</sub>, 0.100 M H<sub>2</sub> and 0.200 M NH<sub>3</sub>, and at equilibrium [NH<sub>3</sub>] = 0.160 M. Ammonia decreased, so the net reaction went in reverse: NH<sub>3</sub> −2x, N<sub>2</sub> +x, H<sub>2</sub> +3x. Then 2x = 0.040 M, x = 0.020 M, [N<sub>2</sub>] = 0.120 M, [H<sub>2</sub>] = 0.160 M, and</p><p>K<sub>c</sub> = (0.160)<sup>2</sup>/((0.120)(0.160)<sup>3</sup>) = 52</p><p>(This flask is at a different temperature from the ammonia examples in the equations below, which is why its K is different.) The sign convention does not change the rule that matters: Equilibrium = Initial + Change for every species, and only the equilibrium row goes into K.</p>",
+      "covers": [
+        "7.4.A.1"
+      ]
+    },
+    {
+      "heading": "Measuring an equilibrium concentration with light",
+      "body": "<p>A classic AP laboratory finds K for the formation of the blood-red iron(III) thiocyanate ion:</p><p>Fe<sup>3+</sup>(aq) + SCN<sup>−</sup>(aq) ⇌ FeSCN<sup>2+</sup>(aq)</p><p>Only FeSCN<sup>2+</sup> absorbs strongly at the wavelength used, so a spectrophotometer measures its concentration through Beer's law (topic 3.13), A = εbc, where A is the absorbance, ε the molar absorptivity, b the path length and c the concentration. The procedure has three steps, each with its own equation:</p><ol><li><b>Mixing dilutes.</b> When two solutions are combined, each reactant spreads into the total volume: initial concentration = (stock molarity × volume used) ÷ total volume.</li><li><b>Beer's law gives the one equilibrium value.</b> [FeSCN<sup>2+</sup>] = A/(εb).</li><li><b>An ICE table gives the rest.</b> Each FeSCN<sup>2+</sup> formed used one Fe<sup>3+</sup> and one SCN<sup>−</sup>, so both decrease by x = [FeSCN<sup>2+</sup>]<sub>eq</sub>.</li></ol><p>Repeating the measurement with different starting mixtures at the same temperature gives different equilibrium concentrations but, within experimental error, the same K: the same lesson as the N<sub>2</sub>O<sub>4</sub> table, now from the lab bench. Worked example 3 goes through a full set of data.</p>",
+      "covers": [
+        "7.4.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "K<sub>c</sub> from equilibrium concentrations",
+      "eq": "K<sub>c</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>) with equilibrium molarities, where [X] = n<sub>X</sub>/V",
+      "meaning": "[X] = equilibrium molar concentration of X (mol/L); n<sub>X</sub> = equilibrium moles of X; V = volume of the container or solution (L); a, b, c, d = coefficients; only (g) and (aq) species appear; K<sub>c</sub> has no units in AP usage.",
+      "why": "<p>K is defined as the value the reaction quotient takes when the forward and reverse rates are equal. So the only way to find it is to let a mixture reach that state, measure what is present, and evaluate Q. Nothing about the expression changes; only the data must be taken at equilibrium.</p><p>The division by V matters because the rates that balance at equilibrium depend on how crowded the particles are (moles per liter), not on how many there are in total. Two flasks with the same moles but different volumes are different mixtures with different rates. Substituting moles instead of molarities works only in the special case where the volume factors cancel, when the sum of the exponents on top equals the sum on the bottom.</p>",
+      "when": "Use only data taken after all concentrations have stopped changing, at the temperature for which K is wanted. Use molarities (not moles, grams or pressures). The result applies only to the equation as written.",
+      "forms": [
+        "[C] = (K<sub>c</sub>[A]<sup>a</sup>[B]<sup>b</sup>/[D]<sup>d</sup>)<sup>1/c</sup>",
+        "for A ⇌ B: [B] = K<sub>c</sub>[A]"
+      ],
+      "setups": [
+        {
+          "situation": "<p>PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g): at equilibrium a 2.00 L flask holds 0.300 mol PCl<sub>5</sub>, 0.100 mol PCl<sub>3</sub> and 0.200 mol Cl<sub>2</sub>. Calculate K<sub>c</sub>.</p>",
+          "setup": "[PCl<sub>5</sub>] = 0.150 M, [PCl<sub>3</sub>] = 0.0500 M, [Cl<sub>2</sub>] = 0.100 M; K<sub>c</sub> = (0.0500)(0.100)/0.150",
+          "result": "K<sub>c</sub> = 0.0333"
+        },
+        {
+          "situation": "<p>2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g): equilibrium concentrations are [SO<sub>2</sub>] = 0.040 M, [O<sub>2</sub>] = 0.040 M, [SO<sub>3</sub>] = 0.160 M. Calculate K<sub>c</sub>.</p>",
+          "setup": "K<sub>c</sub> = (0.160)<sup>2</sup>/((0.040)<sup>2</sup>(0.040)) = 0.0256/(6.4 × 10<sup>−5</sup>)",
+          "result": "K<sub>c</sub> = 4.0 × 10<sup>2</sup>"
+        },
+        {
+          "situation": "<p>NH<sub>4</sub>HS(s) ⇌ NH<sub>3</sub>(g) + H<sub>2</sub>S(g): at equilibrium [NH<sub>3</sub>] = [H<sub>2</sub>S] = 0.0200 M, with solid remaining. Calculate K<sub>c</sub>.</p>",
+          "setup": "K<sub>c</sub> = [NH<sub>3</sub>][H<sub>2</sub>S] = (0.0200)(0.0200) (the solid is left out)",
+          "result": "K<sub>c</sub> = 4.00 × 10<sup>−4</sup>"
+        },
+        {
+          "situation": "<p>A particulate diagram of X<sub>2</sub>(g) + Y<sub>2</sub>(g) ⇌ 2 XY(g) at equilibrium in a 1.0 L box shows 2 X<sub>2</sub>, 2 Y<sub>2</sub> and 6 XY particles, each standing for 0.10 mol. Calculate K<sub>c</sub>.</p>",
+          "setup": "[X<sub>2</sub>] = [Y<sub>2</sub>] = 0.20 M, [XY] = 0.60 M; K<sub>c</sub> = (0.60)<sup>2</sup>/((0.20)(0.20))",
+          "result": "K<sub>c</sub> = 9.0"
+        },
+        {
+          "situation": "<p>Rearranged form: for N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g), K<sub>c</sub> = 0.50 at a certain temperature. An equilibrium mixture has [N<sub>2</sub>] = 0.40 M and [H<sub>2</sub>] = 0.60 M. Find [NH<sub>3</sub>].</p>",
+          "setup": "[NH<sub>3</sub>]<sup>2</sup> = K<sub>c</sub>[N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup> = (0.50)(0.40)(0.60)<sup>3</sup> = 0.0432",
+          "result": "[NH<sub>3</sub>] = 0.21 M"
+        }
+      ]
+    },
+    {
+      "name": "K<sub>p</sub> from equilibrium partial pressures",
+      "eq": "K<sub>p</sub> = (P<sub>C</sub>)<sup>c</sup>(P<sub>D</sub>)<sup>d</sup> / ((P<sub>A</sub>)<sup>a</sup>(P<sub>B</sub>)<sup>b</sup>) with equilibrium partial pressures, where P<sub>X</sub> = n<sub>X</sub>RT/V = X<sub>X</sub>P<sub>total</sub>",
+      "meaning": "P<sub>X</sub> = equilibrium partial pressure of gas X (atm); n<sub>X</sub> = moles of X; R = 0.08206 L·atm/(mol·K); T in K; V in L; X<sub>X</sub> = mole fraction; P<sub>total</sub> = total pressure (atm); only gases appear; K<sub>p</sub> has no units in AP usage.",
+      "why": "<p>The logic is the same as for K<sub>c</sub>, with partial pressure as the measure of how crowded each gas is. The extra work is getting partial pressures from whatever was measured. Each gas in a mixture exerts its own pressure as if it were alone (Dalton's law, Unit 3), so its partial pressure follows from its own moles with the ideal gas law, or from its share of the total: a gas that is 40% of the molecules exerts 40% of the total pressure.</p><p>A total pressure by itself is a sum of several partial pressures and cannot be substituted for any one of them; it must be split using the stoichiometry (next equation).</p>",
+      "when": "Only for gases, with all values at equilibrium and at the temperature of interest. Use atm. Compare or combine only with other K<sub>p</sub> values, never with K<sub>c</sub>.",
+      "forms": [
+        "P<sub>X</sub> = n<sub>X</sub>RT/V",
+        "P<sub>X</sub> = X<sub>X</sub>P<sub>total</sub>",
+        "P<sub>C</sub> = (K<sub>p</sub>(P<sub>A</sub>)<sup>a</sup>(P<sub>B</sub>)<sup>b</sup>/(P<sub>D</sub>)<sup>d</sup>)<sup>1/c</sup>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g) at equilibrium: P<sub>SO<sub>2</sub></sub> = 0.30 atm, P<sub>O<sub>2</sub></sub> = 0.15 atm, P<sub>SO<sub>3</sub></sub> = 0.70 atm. Calculate K<sub>p</sub>.</p>",
+          "setup": "K<sub>p</sub> = (0.70)<sup>2</sup>/((0.30)<sup>2</sup>(0.15)) = 0.49/0.0135",
+          "result": "K<sub>p</sub> = 36"
+        },
+        {
+          "situation": "<p>2 NOCl(g) ⇌ 2 NO(g) + Cl<sub>2</sub>(g) at equilibrium in a 1.00 L flask at 500. K: 0.0400 mol NOCl, 0.0100 mol NO and 0.00500 mol Cl<sub>2</sub>. Calculate K<sub>p</sub>.</p>",
+          "setup": "<p>RT/V = (0.08206)(500.)/1.00 = 41.03 atm/mol: P<sub>NOCl</sub> = 1.641 atm, P<sub>NO</sub> = 0.4103 atm, P<sub>Cl<sub>2</sub></sub> = 0.2052 atm.</p><p>K<sub>p</sub> = (0.4103)<sup>2</sup>(0.2052)/(1.641)<sup>2</sup></p>",
+          "result": "K<sub>p</sub> = 0.0128"
+        },
+        {
+          "situation": "<p>H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g): an equilibrium mixture at a total pressure of 2.00 atm is 80.0% HI, 10.0% H<sub>2</sub> and 10.0% I<sub>2</sub> by moles. Calculate K<sub>p</sub>.</p>",
+          "setup": "P<sub>HI</sub> = 0.800 × 2.00 = 1.60 atm; P<sub>H<sub>2</sub></sub> = P<sub>I<sub>2</sub></sub> = 0.200 atm; K<sub>p</sub> = (1.60)<sup>2</sup>/((0.200)(0.200))",
+          "result": "K<sub>p</sub> = 64.0"
+        },
+        {
+          "situation": "<p>CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g): at equilibrium at 800 °C the container holds both solids and CO<sub>2</sub> at 0.25 atm. Calculate K<sub>p</sub>.</p>",
+          "setup": "K<sub>p</sub> = P<sub>CO<sub>2</sub></sub> (both solids are left out)",
+          "result": "K<sub>p</sub> = 0.25"
+        }
+      ]
+    },
+    {
+      "name": "The ICE table: equilibrium = initial + change",
+      "eq": "[X]<sub>eq</sub> = [X]<sub>initial</sub> + Δ[X], with Δ[X] = −(coefficient)x for the side used up and +(coefficient)x for the side formed",
+      "meaning": "[X] in M (or P<sub>X</sub> in atm for gases at constant V and T); x = net amount of reaction per liter (M) or per unit of pressure (atm), the same for every species; coefficient = the species' coefficient in the balanced equation.",
+      "why": "<p>Atoms are neither created nor destroyed, so the species cannot change independently. If the net reaction runs forward by x mol/L, every species changes by its coefficient times x: for N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub>, N<sub>2</sub> by −x, H<sub>2</sub> by −3x and NH<sub>3</sub> by +2x. One unknown, x, describes the whole change, so a single measured equilibrium value is enough to find it.</p><p>The initial and equilibrium rows are not in the coefficient ratio (they depend on what was mixed); only the change row is. And x is not itself a concentration of anything; it is a bookkeeping number that turns into concentrations only after multiplying by the coefficients.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Concentration versus time for N2 plus 3 H2 forming 2 NH3, starting from 0.250 molar N2 and 0.750 molar H2 with no NH3. N2 falls by 0.050 to 0.200 molar, H2 falls by 0.150 to 0.600 molar, and NH3 rises by 0.100 to 0.100 molar; all three curves level off at the same time. The changes are in the ratio 1 to 3 to 2.",
+          "xLabel": "Time",
+          "yLabel": "Concentration (M)",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 0.8,
+            "ticks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8
+            ]
+          },
+          "series": [
+            {
+              "name": "[H<sub>2</sub>]: −3x",
+              "pts": [
+                [
+                  0,
+                  0.75
+                ],
+                [
+                  1,
+                  0.693
+                ],
+                [
+                  2,
+                  0.656
+                ],
+                [
+                  3,
+                  0.633
+                ],
+                [
+                  4,
+                  0.619
+                ],
+                [
+                  5,
+                  0.611
+                ],
+                [
+                  6,
+                  0.605
+                ],
+                [
+                  7,
+                  0.602
+                ],
+                [
+                  8,
+                  0.6
+                ],
+                [
+                  10,
+                  0.6
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "[N<sub>2</sub>]: −x",
+              "pts": [
+                [
+                  0,
+                  0.25
+                ],
+                [
+                  1,
+                  0.231
+                ],
+                [
+                  2,
+                  0.2187
+                ],
+                [
+                  3,
+                  0.211
+                ],
+                [
+                  4,
+                  0.2063
+                ],
+                [
+                  5,
+                  0.2037
+                ],
+                [
+                  6,
+                  0.2017
+                ],
+                [
+                  7,
+                  0.2007
+                ],
+                [
+                  8,
+                  0.2
+                ],
+                [
+                  10,
+                  0.2
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            },
+            {
+              "name": "[NH<sub>3</sub>]: +2x",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0.038
+                ],
+                [
+                  2,
+                  0.0626
+                ],
+                [
+                  3,
+                  0.078
+                ],
+                [
+                  4,
+                  0.0874
+                ],
+                [
+                  5,
+                  0.0926
+                ],
+                [
+                  6,
+                  0.0966
+                ],
+                [
+                  7,
+                  0.0986
+                ],
+                [
+                  8,
+                  0.1
+                ],
+                [
+                  10,
+                  0.1
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Any reaction approaching equilibrium from any starting mixture, as long as nothing is added or removed during the approach. Write it in molarities for K<sub>c</sub> (or in partial pressures for K<sub>p</sub> in a rigid container at constant temperature); never mix moles in one row and molarities in another. Include only species that appear in K.",
+      "forms": [
+        "x = Δ[X]/(coefficient of X)",
+        "[X]<sub>eq</sub> = [X]<sub>initial</sub> ± (coefficient)x"
+      ],
+      "setups": [
+        {
+          "situation": "<p>N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g): 0.500 mol N<sub>2</sub> and 1.50 mol H<sub>2</sub> are placed in a 2.00 L flask at a fixed temperature. At equilibrium the flask contains 0.200 mol NH<sub>3</sub> (the graph). Calculate K<sub>c</sub>.</p>",
+          "setup": "<p>I: 0.250, 0.750, 0 M. [NH<sub>3</sub>]<sub>eq</sub> = 0.100 M = 2x, so x = 0.0500 M.</p><p>E: [N<sub>2</sub>] = 0.250 − 0.0500 = 0.200 M; [H<sub>2</sub>] = 0.750 − 0.150 = 0.600 M. K<sub>c</sub> = (0.100)<sup>2</sup>/((0.200)(0.600)<sup>3</sup>)</p>",
+          "result": "K<sub>c</sub> = 0.231"
+        },
+        {
+          "situation": "<p>2 HI(g) ⇌ H<sub>2</sub>(g) + I<sub>2</sub>(g) starts with 0.500 M HI only. At equilibrium [I<sub>2</sub>] = 0.0550 M. Calculate K<sub>c</sub>.</p>",
+          "setup": "x = 0.0550 M; [H<sub>2</sub>] = 0.0550 M; [HI] = 0.500 − 2(0.0550) = 0.390 M; K<sub>c</sub> = (0.0550)(0.0550)/(0.390)<sup>2</sup>",
+          "result": "K<sub>c</sub> = 0.0199 (about 1/50, the reverse of H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI with K = 50; topic 7.6)"
+        },
+        {
+          "situation": "<p>PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g) starts with 0.200 M PCl<sub>5</sub>; 25.0% of it has decomposed at equilibrium. Calculate K<sub>c</sub>.</p>",
+          "setup": "x = 0.250 × 0.200 M = 0.0500 M; [PCl<sub>5</sub>] = 0.150 M, [PCl<sub>3</sub>] = [Cl<sub>2</sub>] = 0.0500 M; K<sub>c</sub> = (0.0500)<sup>2</sup>/0.150",
+          "result": "K<sub>c</sub> = 0.0167"
+        },
+        {
+          "situation": "<p>N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub> starts with 0.100 M N<sub>2</sub>, 0.100 M H<sub>2</sub> and 0.200 M NH<sub>3</sub>; at equilibrium [NH<sub>3</sub>] = 0.160 M. Calculate K<sub>c</sub>.</p>",
+          "setup": "NH<sub>3</sub> fell, so reverse: −2x = −0.040 M, x = 0.020 M; [N<sub>2</sub>] = 0.120 M, [H<sub>2</sub>] = 0.100 + 0.060 = 0.160 M; K<sub>c</sub> = (0.160)<sup>2</sup>/((0.120)(0.160)<sup>3</sup>)",
+          "result": "K<sub>c</sub> = 52"
+        }
+      ]
+    },
+    {
+      "name": "Finding x from the total pressure",
+      "eq": "P<sub>total, eq</sub> = sum of equilibrium partial pressures = P<sub>total, initial</sub> + (Δn<sub>gas</sub>)x",
+      "meaning": "Pressures in atm, in a rigid container at constant temperature; x in atm from the ICE table; Δn<sub>gas</sub> = moles of gaseous products − moles of gaseous reactants in the balanced equation (the change in moles of gas per reaction event).",
+      "why": "<p>By Dalton's law the total pressure is the sum of the partial pressures, so adding up the equilibrium row of a pressure ICE table gives the total in terms of x. Each reaction event changes the moles of gas by Δn<sub>gas</sub>, and pressure is proportional to moles at constant V and T, so the total pressure changes by Δn<sub>gas</sub> times x. Measure the total pressure at equilibrium, solve for x, and the whole equilibrium row follows.</p><p>This only works when Δn<sub>gas</sub> is not zero; if the moles of gas are the same on both sides, the total pressure stays constant whatever happens and tells you nothing about x.</p>",
+      "when": "Gas-phase reactions (or a solid giving off gases) in a rigid container at constant temperature, with Δn<sub>gas</sub> ≠ 0. Solids and liquids contribute no pressure.",
+      "forms": [
+        "x = (P<sub>total, eq</sub> − P<sub>total, initial</sub>)/Δn<sub>gas</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) starts with 1.00 atm N<sub>2</sub>O<sub>4</sub>; the total pressure at equilibrium is 1.30 atm. Calculate K<sub>p</sub>.</p>",
+          "setup": "Δn<sub>gas</sub> = 2 − 1 = +1: 1.00 + x = 1.30, x = 0.30 atm; K<sub>p</sub> = (0.60)<sup>2</sup>/0.70",
+          "result": "K<sub>p</sub> = 0.51"
+        },
+        {
+          "situation": "<p>2 NOCl(g) ⇌ 2 NO(g) + Cl<sub>2</sub>(g) starts with 2.00 atm NOCl; the total pressure at equilibrium is 2.24 atm. Calculate K<sub>p</sub>.</p>",
+          "setup": "Δn<sub>gas</sub> = 3 − 2 = +1: 2.00 + x = 2.24, x = 0.24 atm; P<sub>NOCl</sub> = 2.00 − 2x = 1.52, P<sub>NO</sub> = 2x = 0.48, P<sub>Cl<sub>2</sub></sub> = x = 0.24 atm; K<sub>p</sub> = (0.48)<sup>2</sup>(0.24)/(1.52)<sup>2</sup>",
+          "result": "K<sub>p</sub> = 0.024"
+        },
+        {
+          "situation": "<p>N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g) starts with 1.00 atm N<sub>2</sub> and 3.00 atm H<sub>2</sub>; the total pressure falls to 3.60 atm. Calculate K<sub>p</sub>.</p>",
+          "setup": "Δn<sub>gas</sub> = 2 − 4 = −2: 4.00 − 2x = 3.60, x = 0.20 atm; P<sub>N<sub>2</sub></sub> = 0.80, P<sub>H<sub>2</sub></sub> = 2.40, P<sub>NH<sub>3</sub></sub> = 0.40 atm; K<sub>p</sub> = (0.40)<sup>2</sup>/((0.80)(2.40)<sup>3</sup>)",
+          "result": "K<sub>p</sub> = 0.014"
+        },
+        {
+          "situation": "<p>Solid NH<sub>4</sub>HS is placed in an evacuated flask: NH<sub>4</sub>HS(s) ⇌ NH<sub>3</sub>(g) + H<sub>2</sub>S(g). The total pressure at equilibrium is 0.660 atm. Calculate K<sub>p</sub>.</p>",
+          "setup": "P<sub>total</sub> = x + x = 0.660 atm, x = 0.330 atm; K<sub>p</sub> = (0.330)(0.330)",
+          "result": "K<sub>p</sub> = 0.109 (not (0.660)<sup>2</sup>)"
+        }
+      ]
+    },
+    {
+      "name": "Beer's law gives an equilibrium concentration",
+      "eq": "A = εbc, so c = A/(εb); and on mixing, initial concentration = (stock molarity × volume used)/(total volume)",
+      "meaning": "A = absorbance (no units); ε = molar absorptivity (M<sup>−1</sup> cm<sup>−1</sup>); b = path length (cm); c = molar concentration of the absorbing species (M).",
+      "why": "<p>Light passing through a colored solution is absorbed by the colored particles it meets. Twice the concentration means twice as many absorbing particles along the light's path, and a cuvette twice as long does the same, so absorbance is proportional to both: A = εbc. The constant ε measures how strongly one mole of that species absorbs at the chosen wavelength. Read A from the instrument, divide by εb, and you have the equilibrium concentration of the colored species without disturbing the equilibrium.</p><p>The mixing step is conservation of moles: the moles taken from the stock (molarity × volume) are spread through the total volume of the mixture, so the concentration before any reaction is lower than the stock concentration.</p>",
+      "when": "For a species that absorbs at the chosen wavelength while the others do not (or are corrected for), at concentrations where the calibration line is straight. Initial concentrations must be calculated after mixing, using the total volume.",
+      "forms": [
+        "c = A/(εb)",
+        "ε = A/(bc)",
+        "M<sub>initial</sub> = M<sub>stock</sub>V<sub>stock</sub>/V<sub>total</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>An equilibrium mixture of Fe<sup>3+</sup>, SCN<sup>−</sup> and FeSCN<sup>2+</sup> has an absorbance of 0.425 in a 1.00 cm cuvette; ε for FeSCN<sup>2+</sup> is 4700 M<sup>−1</sup> cm<sup>−1</sup>. Find [FeSCN<sup>2+</sup>].</p>",
+          "setup": "c = A/(εb) = 0.425/((4700 M<sup>−1</sup> cm<sup>−1</sup>)(1.00 cm))",
+          "result": "[FeSCN<sup>2+</sup>] = 9.04 × 10<sup>−5</sup> M"
+        },
+        {
+          "situation": "<p>5.00 mL of 2.00 × 10<sup>−3</sup> M Fe(NO<sub>3</sub>)<sub>3</sub> is mixed with 5.00 mL of 2.00 × 10<sup>−3</sup> M KSCN. What is the initial [Fe<sup>3+</sup>] in the ICE table?</p>",
+          "setup": "(2.00 × 10<sup>−3</sup> M)(5.00 mL)/(10.00 mL)",
+          "result": "1.00 × 10<sup>−3</sup> M (the same for SCN<sup>−</sup>)"
+        },
+        {
+          "situation": "<p>A calibration line for FeSCN<sup>2+</sup> (1.00 cm cell) has slope 4700 M<sup>−1</sup>. A sample reads A = 0.329. Find the concentration.</p>",
+          "setup": "c = A/slope = 0.329/4700 M<sup>−1</sup>",
+          "result": "7.00 × 10<sup>−5</sup> M"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "equilibrium constant (K)",
+      "def": "The value of the reaction quotient when a reaction is at equilibrium; for a given reaction as written it depends only on temperature."
+    },
+    {
+      "term": "equilibrium concentration",
+      "def": "The molar concentration of a species after the system has reached equilibrium and stopped changing; the only kind of value substituted into K."
+    },
+    {
+      "term": "ICE (RICE) table",
+      "def": "A table of Initial amounts, Changes and Equilibrium amounts for every species in K, written under the balanced (Reaction) equation."
+    },
+    {
+      "term": "x (in an ICE table)",
+      "def": "The net amount of reaction per liter (or per atm) on the way to equilibrium; each species changes by its coefficient times x."
+    },
+    {
+      "term": "partial pressure",
+      "def": "The pressure a gas in a mixture would exert if it alone occupied the container; P<sub>X</sub> = n<sub>X</sub>RT/V = X<sub>X</sub>P<sub>total</sub>."
+    },
+    {
+      "term": "mole fraction",
+      "def": "The moles of one component divided by the total moles of gas; it equals that gas's share of the total pressure."
+    },
+    {
+      "term": "percent decomposed (percent reacted)",
+      "def": "The fraction of a starting substance that has reacted at equilibrium, times 100%; it gives x directly (x = fraction × initial concentration)."
+    },
+    {
+      "term": "absorbance",
+      "def": "A measure of how much light a sample absorbs at one wavelength; proportional to the concentration of the absorbing species (Beer's law, A = εbc)."
+    },
+    {
+      "term": "molar absorptivity (ε)",
+      "def": "The constant in Beer's law that measures how strongly a species absorbs light at a given wavelength, in M<sup>−1</sup> cm<sup>−1</sup>."
+    }
+  ],
+  "examples": [
+    {
+      "title": "K<sub>c</sub> from initial amounts and one equilibrium amount",
+      "problem": "<p>1.00 mol of SO<sub>2</sub> and 0.600 mol of O<sub>2</sub> are placed in a 5.00 L vessel at a constant temperature, where they react: 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g). At equilibrium the vessel contains 0.800 mol of SO<sub>3</sub>. Calculate K<sub>c</sub>.</p>",
+      "steps": [
+        "<p>What is asked: K<sub>c</sub>, so I need equilibrium <i>molarities</i> of all three gases. What is known: initial moles of SO<sub>2</sub> and O<sub>2</sub>, and the equilibrium moles of SO<sub>3</sub>. The link: an ICE table, because only one equilibrium amount is given.</p>",
+        "<p>Convert to molarity by dividing by 5.00 L: [SO<sub>2</sub>]<sub>0</sub> = 0.200 M, [O<sub>2</sub>]<sub>0</sub> = 0.120 M, [SO<sub>3</sub>]<sub>0</sub> = 0, and [SO<sub>3</sub>]<sub>eq</sub> = 0.160 M.</p>",
+        "<p>Change row from the coefficients: SO<sub>2</sub> −2x, O<sub>2</sub> −x, SO<sub>3</sub> +2x (only reactants at the start, so the reaction goes forward).</p>",
+        "<p>Find x from SO<sub>3</sub>: 0 + 2x = 0.160 M, so x = 0.0800 M.</p>",
+        "<p>Complete the equilibrium row: [SO<sub>2</sub>] = 0.200 − 2(0.0800) = 0.040 M; [O<sub>2</sub>] = 0.120 − 0.0800 = 0.040 M; [SO<sub>3</sub>] = 0.160 M.</p>",
+        "<p>Substitute into K<sub>c</sub> = [SO<sub>3</sub>]<sup>2</sup>/([SO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>]) = (0.160)<sup>2</sup>/((0.040)<sup>2</sup>(0.040)) = 0.0256/0.000064 = 4.0 × 10<sup>2</sup>.</p>",
+        "<p>Sense check: at equilibrium there is four times as much SO<sub>3</sub> as SO<sub>2</sub>, a mixture rich in product, so K &gt; 1 is reasonable.</p>"
+      ],
+      "figures": [
+        {
+          "type": "table",
+          "alt": "ICE table in molarity for 2 SO2 plus O2 forming 2 SO3. Initial: 0.200, 0.120, 0. Change: minus 2x, minus x, plus 2x. Equilibrium: 0.200 minus 2x = 0.040, 0.120 minus x = 0.040, 2x = 0.160, with x = 0.0800 M.",
+          "headers": [
+            "Row",
+            "2 SO<sub>2</sub>(g)",
+            "O<sub>2</sub>(g)",
+            "2 SO<sub>3</sub>(g)"
+          ],
+          "rows": [
+            [
+              "I (M)",
+              "0.200",
+              "0.120",
+              "0"
+            ],
+            [
+              "C (M)",
+              "−2x",
+              "−x",
+              "+2x"
+            ],
+            [
+              "E (M)",
+              "0.200 − 2x = 0.040",
+              "0.120 − x = 0.040",
+              "2x = 0.160"
+            ]
+          ],
+          "caption": "x = 0.0800 M from the SO<sub>3</sub> column."
+        }
+      ],
+      "answer": "K<sub>c</sub> = 4.0 × 10<sup>2</sup> (equilibrium: 0.040 M SO<sub>2</sub>, 0.040 M O<sub>2</sub>, 0.160 M SO<sub>3</sub>)"
+    },
+    {
+      "title": "K<sub>p</sub> from a pressure gauge",
+      "problem": "<p>Pure PCl<sub>5</sub>(g) is sealed in a rigid container at 1.50 atm and heated to a constant temperature, where PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g). The total pressure rises and levels off at 2.10 atm. (a) Calculate K<sub>p</sub>. (b) What percent of the PCl<sub>5</sub> decomposed? (c) A second container at the same temperature starts with 3.00 atm of PCl<sub>5</sub>. Will its K<sub>p</sub> be larger, smaller or the same?</p>",
+      "steps": [
+        "<p>Plan: K<sub>p</sub> needs three equilibrium partial pressures, but only the total is measured. In a rigid container at constant temperature, pressures behave like amounts, so I can build an ICE table in atm and use the total to find x.</p>",
+        "<p>ICE rows: PCl<sub>5</sub> 1.50 − x, PCl<sub>3</sub> x, Cl<sub>2</sub> x. Total at equilibrium: (1.50 − x) + x + x = 1.50 + x.</p>",
+        "<p>Set the total equal to the measurement: 1.50 + x = 2.10 atm, so x = 0.60 atm. Then P<sub>PCl<sub>5</sub></sub> = 0.90 atm, P<sub>PCl<sub>3</sub></sub> = P<sub>Cl<sub>2</sub></sub> = 0.60 atm.</p>",
+        "<p>(a) K<sub>p</sub> = P<sub>PCl<sub>3</sub></sub>P<sub>Cl<sub>2</sub></sub>/P<sub>PCl<sub>5</sub></sub> = (0.60)(0.60)/0.90 = 0.40.</p>",
+        "<p>(b) Percent decomposed = x/initial × 100% = 0.60/1.50 × 100% = 40.%.</p>",
+        "<p>(c) The same. K depends only on temperature for a given reaction; the second container reaches different equilibrium pressures, but their ratio in the K<sub>p</sub> expression is again 0.40.</p>"
+      ],
+      "answer": "(a) K<sub>p</sub> = 0.40; (b) 40.% decomposed; (c) the same K<sub>p</sub>, because the temperature is the same"
+    },
+    {
+      "title": "Finding K in the iron(III) thiocyanate lab",
+      "problem": "<p>A student mixes 5.00 mL of 2.00 × 10<sup>−3</sup> M Fe(NO<sub>3</sub>)<sub>3</sub> with 5.00 mL of 2.00 × 10<sup>−3</sup> M KSCN. After equilibrium is reached, Fe<sup>3+</sup>(aq) + SCN<sup>−</sup>(aq) ⇌ FeSCN<sup>2+</sup>(aq), the absorbance in a 1.00 cm cuvette is 0.560. The molar absorptivity of FeSCN<sup>2+</sup> is 4700 M<sup>−1</sup> cm<sup>−1</sup>, and the other species do not absorb at this wavelength. Calculate K<sub>c</sub>.</p>",
+      "steps": [
+        "<p>Plan: K<sub>c</sub> = [FeSCN<sup>2+</sup>]/([Fe<sup>3+</sup>][SCN<sup>−</sup>]). Beer's law gives one equilibrium concentration; the ICE table gives the other two; but first the initial concentrations must be corrected for mixing.</p>",
+        "<p>Dilution on mixing (total volume 10.00 mL): [Fe<sup>3+</sup>]<sub>0</sub> = (2.00 × 10<sup>−3</sup> M)(5.00 mL)/(10.00 mL) = 1.00 × 10<sup>−3</sup> M, and [SCN<sup>−</sup>]<sub>0</sub> = 1.00 × 10<sup>−3</sup> M. (K<sup>+</sup> and NO<sub>3</sub><sup>−</sup> are spectators and do not appear.)</p>",
+        "<p>Beer's law: [FeSCN<sup>2+</sup>]<sub>eq</sub> = A/(εb) = 0.560/((4700)(1.00)) = 1.19 × 10<sup>−4</sup> M. This is x.</p>",
+        "<p>ICE: each FeSCN<sup>2+</sup> used one Fe<sup>3+</sup> and one SCN<sup>−</sup>, so [Fe<sup>3+</sup>]<sub>eq</sub> = [SCN<sup>−</sup>]<sub>eq</sub> = 1.00 × 10<sup>−3</sup> − 1.19 × 10<sup>−4</sup> = 8.81 × 10<sup>−4</sup> M.</p>",
+        "<p>Substitute: K<sub>c</sub> = (1.19 × 10<sup>−4</sup>)/((8.81 × 10<sup>−4</sup>)(8.81 × 10<sup>−4</sup>)) = 1.5 × 10<sup>2</sup>.</p>",
+        "<p>Interpretation: K is greater than 1, yet only 1.19 × 10<sup>−4</sup> ÷ 1.00 × 10<sup>−3</sup> = 12% of the Fe<sup>3+</sup> has been converted, because the solutions are very dilute. When two particles combine into one, the fraction converted depends on the concentrations as well as on K, so K alone does not tell you what fraction reacts.</p>"
+      ],
+      "answer": "K<sub>c</sub> ≈ 1.5 × 10<sup>2</sup> ([FeSCN<sup>2+</sup>] = 1.19 × 10<sup>−4</sup> M, [Fe<sup>3+</sup>] = [SCN<sup>−</sup>] = 8.81 × 10<sup>−4</sup> M)"
+    },
+    {
+      "title": "Justifying that K does not change (free-response style)",
+      "problem": "<p>Using the N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) data in this lesson, a student who measured K<sub>c</sub> = 0.107 in experiment 1 (starting with 0.100 M N<sub>2</sub>O<sub>4</sub>) predicts that experiment 2, started with three times as much N<sub>2</sub>O<sub>4</sub> at the same temperature, will give a value of K<sub>c</sub> three times larger. Do you agree? Justify your answer.</p>",
+      "steps": [
+        "<p>Claim: I disagree; K<sub>c</sub> will be the same, about 0.107.</p>",
+        "<p>Reasoning from principle: for a given reaction as written, the equilibrium constant depends only on temperature. Starting with more N<sub>2</sub>O<sub>4</sub> changes the equilibrium concentrations of both N<sub>2</sub>O<sub>4</sub> and NO<sub>2</sub>, but they adjust so that [NO<sub>2</sub>]<sup>2</sup>/[N<sub>2</sub>O<sub>4</sub>] has the same value.</p>",
+        "<p>Evidence from data: in experiment 2, [N<sub>2</sub>O<sub>4</sub>] = 0.223 M and [NO<sub>2</sub>] = 0.154 M, so K<sub>c</sub> = (0.154)<sup>2</sup>/0.223 = 0.106, equal to 0.107 within the precision of the data. Note that [NO<sub>2</sub>] did not triple (0.0801 → 0.154) because it enters K squared.</p>",
+        "<p>What would change K: only a change in temperature, as experiment 5 at T<sub>2</sub> shows (K<sub>c</sub> = 0.360).</p>"
+      ],
+      "answer": "Disagree: K<sub>c</sub> depends only on temperature; experiment 2 gives (0.154)<sup>2</sup>/0.223 = 0.106 ≈ 0.107."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Substituting the initial concentrations (or a mixture's values before it has settled) into K.",
+      "right": "Only equilibrium values give K; anything else gives Q. Use the E row of the ICE table."
+    },
+    {
+      "wrong": "Ignoring the coefficients in the change row: if 0.040 M of X forms in X<sub>2</sub> ⇌ 2 X, writing that 0.040 M of X<sub>2</sub> reacted.",
+      "right": "Changes follow the coefficients: +2x = 0.040 M gives x = 0.020 M, so only 0.020 M of X<sub>2</sub> reacted."
+    },
+    {
+      "wrong": "Using moles directly in K<sub>c</sub> when the container is not 1.00 L.",
+      "right": "Divide every amount by the volume first; brackets mean mol/L."
+    },
+    {
+      "wrong": "Forgetting to raise a value to its coefficient, e.g. writing 0.160 instead of (0.160)<sup>2</sup> for 2 SO<sub>3</sub>.",
+      "right": "Each concentration or pressure is raised to the power of its coefficient in the balanced equation."
+    },
+    {
+      "wrong": "Putting the total pressure into K<sub>p</sub>, e.g. K<sub>p</sub> = (0.660)<sup>2</sup> for NH<sub>4</sub>HS(s) at a total pressure of 0.660 atm.",
+      "right": "Split the total into partial pressures with the stoichiometry: each gas is 0.330 atm, so K<sub>p</sub> = (0.330)<sup>2</sup> = 0.109."
+    },
+    {
+      "wrong": "Using the stock concentrations in the ICE table after mixing two solutions.",
+      "right": "Mixing dilutes each solution: initial concentration = stock molarity × volume used ÷ total volume."
+    },
+    {
+      "wrong": "Writing the change row with the wrong signs when the reaction starts from products or from a mixture.",
+      "right": "Decide the direction first: a species that increased was formed (+), one that decreased was used (−); the other species follow with the coefficients."
+    },
+    {
+      "wrong": "Thinking that K changes when more reactant is added, the volume is changed or a catalyst is used.",
+      "right": "Those change the equilibrium concentrations (or only the time to reach them), not K. For a reaction as written, only temperature changes K."
+    },
+    {
+      "wrong": "Using partial pressures to calculate K<sub>c</sub>, or molarities to calculate K<sub>p</sub>.",
+      "right": "Match the data to the constant: molarities for K<sub>c</sub>, partial pressures in atm for K<sub>p</sub>; the two constants are generally different numbers."
+    }
+  ],
+  "details": [
+    "K is reported without units in AP Chemistry, but the values substituted must be in M for K<sub>c</sub> and atm for K<sub>p</sub>.",
+    "Only species that appear in K need columns in an ICE table; leave out solids, pure liquids and spectator ions.",
+    "The change row is always in the ratio of the coefficients; the initial and equilibrium rows generally are not.",
+    "Find x from the species whose initial and equilibrium values are both known; every equilibrium value calculated from x must come out zero or positive.",
+    "In a rigid container at constant temperature, partial pressures are proportional to moles, so an ICE table can be written directly in atm.",
+    "The total pressure changes by Δn<sub>gas</sub> × x; if the moles of gas are equal on both sides (as in H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI), the total pressure cannot reveal x.",
+    "For H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI the volume cancels out of K<sub>c</sub>, so moles give the right answer; for reactions with unequal exponent sums it does not.",
+    "Percent decomposed = x ÷ initial amount × 100%; it gives x directly.",
+    "For a reaction as written, K depends only on temperature; a catalyst, an inert gas, a change of volume or added reactant does not change it.",
+    "For an endothermic reaction K increases as temperature rises, and for an exothermic reaction it decreases (explained in topic 7.10).",
+    "Keep at least one extra digit in intermediate values and round K only at the end, to the significant figures of the data.",
+    "Equilibrium data must be taken after the measured property (color, pressure, absorbance) has stopped changing.",
+    "A sense check: an equilibrium mixture rich in products usually gives K &gt; 1 and one rich in reactants K &lt; 1, but when the numbers of particles on the two sides differ, the fraction converted also depends on the concentrations."
+  ],
+  "exam": "<p>Calculating K is one of the most common equilibrium tasks on the AP exam. In multiple choice you may be given equilibrium concentrations or pressures directly, a particulate diagram with a stated volume, or initial amounts plus one equilibrium amount; the wrong choices come from using initial values, ignoring coefficients, forgetting exponents, or using moles instead of molarity. Another favorite asks what happens to K when a reactant is added or the volume is changed (nothing) or when the temperature changes (K changes).</p><p>In free response, a typical part reads \"Calculate the value of K<sub>p</sub>\" after giving an initial pressure and a final total pressure, or \"Calculate K<sub>c</sub>\" after a spectrophotometric measurement. To earn full credit, write the expression, show the ICE reasoning (how x was found and how each equilibrium value follows from it), substitute numbers with their exponents, and report K without units. If an earlier part's answer is used, use your own value consistently; graders follow it. Justifications that K is unchanged must say that K depends only on temperature.</p>",
+  "checks": [
+    {
+      "q": "<p>A student wants to calculate K<sub>c</sub> for a reaction. Which concentrations must be substituted into the K<sub>c</sub> expression?</p>",
+      "choices": [
+        "The initial concentrations of all species",
+        "The concentrations after the system has stopped changing",
+        "The changes in concentration from the ICE table"
+      ],
+      "answer": 1,
+      "rationales": [
+        "Initial concentrations give an initial Q, which is not K unless the mixture happened to start at equilibrium.",
+        "Correct. K is the value of Q at equilibrium, so only equilibrium concentrations (the E row) are substituted.",
+        "The change row is used to find the equilibrium values; substituting the changes themselves is not the K expression."
+      ]
+    },
+    {
+      "q": "<p>For N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g) started with only N<sub>2</sub> and H<sub>2</sub>, [NH<sub>3</sub>] at equilibrium is 0.30 M. By how much did [H<sub>2</sub>] decrease?</p>",
+      "choices": [
+        "0.30 M",
+        "0.15 M",
+        "0.45 M",
+        "0.90 M"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This ignores the coefficients; H<sub>2</sub> and NH<sub>3</sub> do not change by the same amount.",
+        "0.15 M is x (and the decrease in N<sub>2</sub>), not the decrease in H<sub>2</sub>, which is 3x.",
+        "Correct. +2x = 0.30 M gives x = 0.15 M, and H<sub>2</sub> changes by −3x = −0.45 M.",
+        "This multiplies the 0.30 M by 3 instead of multiplying x by 3; the change in NH<sub>3</sub> is 2x, not x."
+      ]
+    },
+    {
+      "q": "<p>The diagram shows an equilibrium mixture for X<sub>2</sub>(g) + Y<sub>2</sub>(g) ⇌ 2 XY(g) in a 1.0 L container. Each particle represents 0.10 mol. What is K<sub>c</sub>?</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "An equilibrium mixture in a 1.0 liter box: 2 X2 molecules, 2 Y2 molecules and 6 XY molecules.",
+          "atoms": {
+            "X": {
+              "label": "X",
+              "size": 0.7,
+              "tone": 1
+            },
+            "Y": {
+              "label": "Y",
+              "size": 0.85,
+              "tone": 4
+            }
+          },
+          "boxes": [
+            {
+              "title": "Equilibrium, 1.0 L",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "X",
+                    "Y"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "X",
+                    "X"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "Y",
+                    "Y"
+                  ],
+                  "n": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "choices": [
+        "9.0",
+        "15",
+        "1.5"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. [X<sub>2</sub>] = [Y<sub>2</sub>] = 0.20 M and [XY] = 0.60 M, so K<sub>c</sub> = (0.60)<sup>2</sup>/((0.20)(0.20)) = 9.0.",
+        "This uses 0.60/(0.20 × 0.20) = 15, forgetting to square [XY] for its coefficient of 2.",
+        "This divides 6 by (2 + 2), adding the reactant terms and ignoring the exponent; terms are multiplied and [XY] is squared."
+      ]
+    },
+    {
+      "q": "<p>Two flasks of the same reaction are at the same temperature. Flask 2 started with twice as much of each reactant as flask 1. How do their equilibrium constants compare?</p>",
+      "choices": [
+        "K for flask 2 is twice K for flask 1.",
+        "K for flask 2 is half K for flask 1.",
+        "The two values of K are the same."
+      ],
+      "answer": 2,
+      "rationales": [
+        "Starting amounts change the equilibrium concentrations, not K; the concentrations adjust so that the ratio in K is unchanged.",
+        "More reactant does not lower K; K for a reaction as written depends only on temperature.",
+        "Correct. At the same temperature the same reaction has the same K, whatever the starting amounts."
+      ]
+    },
+    {
+      "q": "<p>Solid NH<sub>4</sub>HS is placed in an evacuated rigid flask and allowed to reach equilibrium: NH<sub>4</sub>HS(s) ⇌ NH<sub>3</sub>(g) + H<sub>2</sub>S(g). The total pressure is 0.50 atm. What is K<sub>p</sub>?</p>",
+      "choices": [
+        "0.25",
+        "0.063",
+        "0.50",
+        "0.13"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This squares the total pressure, (0.50)<sup>2</sup>, using it as if it were each partial pressure.",
+        "Correct. The gases form 1 : 1, so each partial pressure is 0.25 atm, and K<sub>p</sub> = (0.25)(0.25) = 0.063.",
+        "The total pressure is the sum of two partial pressures; it is not K<sub>p</sub>.",
+        "This is 0.25 × 0.50, mixing one partial pressure with the total; each factor must be a partial pressure."
+      ]
+    },
+    {
+      "q": "<p>0.400 mol of A(g) is placed in a 2.00 L flask and reacts: A(g) ⇌ 2 B(g). At equilibrium the flask contains 0.200 mol of B. What is K<sub>c</sub>?</p>",
+      "choices": [
+        "0.13",
+        "0.10",
+        "0.067"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This uses moles instead of molarities: (0.200)<sup>2</sup>/0.300. The flask is 2.00 L, so divide by the volume first.",
+        "This ignores the coefficient: it takes 0.100 M of A as reacting. Since +2x = 0.100 M, only x = 0.050 M of A reacts.",
+        "Correct. [A]<sub>0</sub> = 0.200 M, [B] = 0.100 M = 2x, x = 0.050 M, [A] = 0.150 M; K<sub>c</sub> = (0.100)<sup>2</sup>/0.150 = 0.067."
+      ]
+    }
+  ],
+  "summary": [
+    "K is calculated by substituting equilibrium concentrations (for K<sub>c</sub>) or equilibrium partial pressures (for K<sub>p</sub>) into the expression, each raised to its coefficient.",
+    "Convert data first: moles ÷ volume for molarity; P = nRT/V or P<sub>X</sub> = X<sub>X</sub>P<sub>total</sub> for partial pressures.",
+    "When only one equilibrium amount is known, an ICE table finds the rest: the changes are coefficient × x, and equilibrium = initial + change.",
+    "A total pressure measurement gives x through P<sub>total</sub> = sum of the partial pressures, when the moles of gas change.",
+    "Beer's law, A = εbc, can supply the one equilibrium concentration of a colored species; correct the initial concentrations for dilution on mixing.",
+    "For a reaction as written, K depends only on temperature: different starting amounts give different equilibrium concentrations but the same K.",
+    "K is reported without units, and it applies only to the equation as written at that temperature."
+  ]
+}

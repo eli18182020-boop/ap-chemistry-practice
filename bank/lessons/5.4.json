@@ -1,0 +1,720 @@
+{
+ "kind": "lesson",
+ "topic": "5.4",
+ "minutes": 25,
+ "hook": "The balanced equation for burning propane, C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O, would need six molecules to crash into each other at the same instant if it happened in one go, and that essentially never happens. Real reactions are built from simple one-event steps. What are those steps, and why can you write their rate laws just by looking at them?",
+ "goals": [
+  "Distinguish an elementary reaction (one molecular event) from an overall balanced equation",
+  "Identify the molecularity of an elementary step as unimolecular, bimolecular or termolecular",
+  "Represent an elementary step with its rate law, using the coefficients of its reactants as the orders",
+  "Explain, by counting particles and collisions, why the rate law of an elementary step follows its stoichiometry",
+  "Explain why elementary steps in which three or more particles collide at once are rare",
+  "Justify whether an overall reaction could occur in a single elementary step, using its experimental rate law"
+ ],
+ "builds": [
+  "5.1",
+  "5.2",
+  "3.5"
+ ],
+ "sections": [
+  {
+   "heading": "The overall equation is bookkeeping, not a movie",
+   "body": "<p>A balanced equation tells you the <b>totals</b>: which substances are used up, which are made, and in what mole ratio. It does not tell you what the individual particles actually do. For most reactions, reactants become products through a sequence of small events, each involving only one or two particles. The full sequence is called the <b>mechanism</b> (topic 5.7).</p><p>Each individual event in that sequence is an <b>elementary reaction</b>, also called an <b>elementary step</b>: an equation that describes <i>exactly</i> what happens to the particles in one molecular event. If an equation is elementary, then</p><ul><li>the particles on the left are the ones that actually meet (or the one particle that falls apart or rearranges), and</li><li>the particles on the right are what come out of that single event.</li></ul><p>Compare two equations for nitrogen dioxide. The overall reaction NO<sub>2</sub>(g) + CO(g) → NO(g) + CO<sub>2</sub>(g) looks simple, yet experiments show that at low temperature its rate does not depend on [CO] at all, so it cannot be one event in which an NO<sub>2</sub> molecule hits a CO molecule. It actually goes through two steps, the first of which is the elementary step NO<sub>2</sub>(g) + NO<sub>2</sub>(g) → NO<sub>3</sub>(g) + NO(g): two NO<sub>2</sub> molecules collide, and an O atom moves from one to the other.</p><p>You cannot tell by looking whether an equation is elementary. On the exam an equation is elementary only when the question <b>says so</b> (\"the following elementary reaction\", \"step 1 of the mechanism\"). Everything in this topic applies only to such equations.</p>",
+   "callout": {
+    "kind": "key",
+    "text": "An elementary step describes one molecular event exactly as written; an overall equation only records the totals."
+   },
+   "covers": [
+    "5.4.A.1"
+   ]
+  },
+  {
+   "heading": "Molecularity: how many particles take part in the event",
+   "body": "<p>The <b>molecularity</b> of an elementary step is the number of reactant particles (molecules, atoms or ions) that take part in the event. You count only the left side of the arrow, and you count every particle, so a coefficient of 2 means two particles.</p><ul><li><b>Unimolecular</b> (one particle): a single particle breaks apart or rearranges, for example O<sub>3</sub>(g) → O<sub>2</sub>(g) + O(g). The particle got its extra energy from earlier collisions, but the step itself involves only that particle.</li><li><b>Bimolecular</b> (two particles): two particles collide and react, for example NO(g) + O<sub>3</sub>(g) → NO<sub>2</sub>(g) + O<sub>2</sub>(g), or two of the same kind, 2 NO<sub>2</sub>(g) → NO<sub>3</sub>(g) + NO(g), which means NO<sub>2</sub> + NO<sub>2</sub>.</li><li><b>Termolecular</b> (three particles): three particles collide at the same instant, for example 2 I(g) + H<sub>2</sub>(g) → 2 HI(g). These are rare (see below).</li></ul><p>The products do not affect the molecularity. O<sub>3</sub> → O<sub>2</sub> + O makes two particles but is unimolecular, because only one particle went in. The particle diagrams show the two common kinds: one ozone molecule falling apart on its own, and one NO molecule and one O<sub>3</sub> molecule meeting and exchanging an O atom.</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Four boxes. Unimolecular step, before: one O3 molecule. After: one O2 molecule and one O atom. Bimolecular step, before: one NO molecule and one O3 molecule. After: one NO2 molecule and one O2 molecule.",
+     "atoms": {
+      "O": {
+       "label": "O",
+       "size": 0.9,
+       "tone": 2
+      },
+      "N": {
+       "label": "N",
+       "size": 0.95,
+       "tone": 4
+      }
+     },
+     "boxes": [
+      {
+       "title": "Unimolecular: before",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "O",
+          "O",
+          "O"
+         ],
+         "n": 1,
+         "shape": "bent"
+        }
+       ]
+      },
+      {
+       "title": "Unimolecular: after",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "O",
+          "O"
+         ],
+         "n": 1
+        },
+        {
+         "mol": [
+          "O"
+         ],
+         "n": 1
+        }
+       ]
+      },
+      {
+       "title": "Bimolecular: before",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "N",
+          "O"
+         ],
+         "n": 1
+        },
+        {
+         "mol": [
+          "O",
+          "O",
+          "O"
+         ],
+         "n": 1,
+         "shape": "bent"
+        }
+       ]
+      },
+      {
+       "title": "Bimolecular: after",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "N",
+          "O",
+          "O"
+         ],
+         "n": 1,
+         "shape": "bent"
+        },
+        {
+         "mol": [
+          "O",
+          "O"
+         ],
+         "n": 1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "covers": [
+    "5.4.A.1"
+   ]
+  },
+  {
+   "heading": "Why a unimolecular step is first order",
+   "body": "<p>Think about a large group of identical energized O<sub>3</sub> molecules, each able to fall apart on its own. Nothing about one molecule depends on the others: in any one second, each molecule has the same small chance of breaking apart. (Radioactive nuclei behave the same way, which is why radioactive decay is first order, topic 5.3.)</p><p>If each molecule has, say, a 1-in-10 chance per second, then 1,000 molecules give about 100 breakups per second, 2,000 give about 200, and 4,000 give about 400. The number reacting per second is a fixed fraction of the number present. Divide by the volume and Avogadro's number and the same statement becomes:</p><p><b>rate = k[A]</b> for the unimolecular step A → products.</p><p>Here k (units s<sup>−1</sup>) is that fixed fraction per second. It depends on temperature, because temperature controls how many molecules have enough energy to break apart, but not on how many molecules there are. The table shows the pattern: doubling the number of molecules doubles the number reacting each second.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Table for a unimolecular step in which each molecule has a 1-in-10 chance of reacting per second. 1,000 molecules give 100 reacting per second; 2,000 give 200; 4,000 give 400. The rate is proportional to the number present.",
+     "headers": [
+      "Molecules of A present",
+      "Chance per molecule per second",
+      "Molecules reacting per second"
+     ],
+     "rows": [
+      [
+       "1,000",
+       "1 in 10",
+       "100"
+      ],
+      [
+       "2,000",
+       "1 in 10",
+       "200"
+      ],
+      [
+       "4,000",
+       "1 in 10",
+       "400"
+      ]
+     ],
+     "caption": "Each molecule acts alone, so the rate is proportional to [A]: first order."
+    }
+   ],
+   "covers": [
+    "5.4.A.1"
+   ]
+  },
+  {
+   "heading": "Why a bimolecular step is second order: counting collisions",
+   "body": "<p>A bimolecular step happens only when two particles collide. So its rate is proportional to how often the right pairs of particles meet, and that is proportional to <b>how many possible pairs</b> there are.</p><p><b>Two different particles, A + B.</b> Every A can meet every B, so the number of A–B pairs is (number of A) × (number of B). Double the A and the pairs double; double the B and the pairs double; double both and the pairs quadruple. Therefore <b>rate = k[A][B]</b>: first order in each, second order overall.</p><p><b>Two identical particles, A + A (written 2 A).</b> With N particles of A, each can pair with N − 1 others, and each pair is counted twice, so there are N(N − 1)/2 pairs. For the enormous numbers in a real sample, N − 1 is the same as N, so the pairs are proportional to N<sup>2</sup>. The table shows the pattern appearing as N grows: doubling 10 particles multiplies the pairs by 4.2, but doubling 1,000 particles multiplies them by 4.002. So <b>rate = k[A]<sup>2</sup></b>.</p><p>This is the core idea of the topic: <b>each particle that must be present in the collision contributes one factor of its concentration</b>. That is why the order of each reactant in an elementary step equals its coefficient in that step.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Number of distinct A–A pairs for N particles: N = 10 gives 45 pairs and N = 20 gives 190 pairs, a ratio of 4.22; N = 1,000 gives 499,500 pairs and N = 2,000 gives 1,999,000 pairs, a ratio of 4.002. For large N, doubling N quadruples the pairs.",
+     "headers": [
+      "Particles of A (N)",
+      "Possible A–A pairs, N(N − 1)/2",
+      "Pairs ÷ pairs at half the N"
+     ],
+     "rows": [
+      [
+       "10",
+       "45",
+       "—"
+      ],
+      [
+       "20",
+       "190",
+       "4.22"
+      ],
+      [
+       "1,000",
+       "499,500",
+       "—"
+      ],
+      [
+       "2,000",
+       "1,999,000",
+       "4.002"
+      ]
+     ],
+     "caption": "For real numbers of particles (about 10<sup>20</sup> or more), doubling [A] multiplies the A–A collision rate by 4: rate ∝ [A]<sup>2</sup>."
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "Each particle that must be in the collision contributes one factor of its concentration to the rate law."
+   },
+   "covers": [
+    "5.4.A.1"
+   ]
+  },
+  {
+   "heading": "Writing the rate law of any elementary step",
+   "body": "<p>Put the two arguments together and you get one rule. For an elementary step</p><p><b>for the elementary step a A + b B → products, rate = k[A]<sup>a</sup>[B]<sup>b</sup></b></p><ul><li>The order with respect to each reactant equals its coefficient <i>in that step</i>.</li><li>The overall order equals the molecularity: unimolecular steps are first order, bimolecular steps are second order, termolecular steps are third order.</li><li>Only species on the left side of that step appear. Products of the step never appear in its rate law.</li><li>The units of k follow from the order (topic 5.2): s<sup>−1</sup> for unimolecular, M<sup>−1</sup>·s<sup>−1</sup> for bimolecular, M<sup>−2</sup>·s<sup>−1</sup> for termolecular.</li></ul><p><b>The reverse step is elementary too.</b> If A + B → C is one event, then C → A + B is the same event run backward, so it is also elementary, with its own rate constant: rate<sub>forward</sub> = k<sub>f</sub>[A][B] and rate<sub>reverse</sub> = k<sub>r</sub>[C]. You will use this in topic 5.9, when a fast step goes back and forth.</p><p>This is the only situation in kinetics where you may read orders from coefficients. For an overall reaction, the orders must be measured (topic 5.2).</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Summary of elementary steps. A → products: unimolecular, rate = k[A], first order, k in s^−1. A + B → products: bimolecular, rate = k[A][B], second order, k in M^−1·s^−1. 2A → products: bimolecular, rate = k[A]^2, second order, M^−1·s^−1. 2A + B → products: termolecular, rate = k[A]^2[B], third order, M^−2·s^−1.",
+     "headers": [
+      "Elementary step",
+      "Molecularity",
+      "Rate law",
+      "Overall order",
+      "Units of k"
+     ],
+     "rows": [
+      [
+       "A → products",
+       "unimolecular",
+       "k[A]",
+       "1",
+       "s<sup>−1</sup>"
+      ],
+      [
+       "A + B → products",
+       "bimolecular",
+       "k[A][B]",
+       "2",
+       "M<sup>−1</sup>·s<sup>−1</sup>"
+      ],
+      [
+       "2 A → products",
+       "bimolecular",
+       "k[A]<sup>2</sup>",
+       "2",
+       "M<sup>−1</sup>·s<sup>−1</sup>"
+      ],
+      [
+       "2 A + B → products",
+       "termolecular (rare)",
+       "k[A]<sup>2</sup>[B]",
+       "3",
+       "M<sup>−2</sup>·s<sup>−1</sup>"
+      ],
+      [
+       "A + B + C → products",
+       "termolecular (rare)",
+       "k[A][B][C]",
+       "3",
+       "M<sup>−2</sup>·s<sup>−1</sup>"
+      ]
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Coefficients become exponents only for a step that is stated to be elementary. For an overall equation, the orders come from experiment."
+   },
+   "covers": [
+    "5.4.A.1"
+   ]
+  },
+  {
+   "heading": "Why termolecular steps are rare",
+   "body": "<p>A collision is extremely brief: two gas molecules are close enough to interact for only about 10<sup>−13</sup> s. A molecule in air at 1 atm and 25 °C collides about 7 × 10<sup>9</sup> times per second, so it spends only about (7 × 10<sup>9</sup> s<sup>−1</sup>)(10<sup>−13</sup> s) ≈ 7 × 10<sup>−4</sup> of its time, less than one part in a thousand, in contact with a partner.</p><p>For a termolecular step, a <b>third</b> particle must arrive during that tiny window. Roughly speaking, only about 1 in 1,000 two-particle encounters has a third particle join it, so three-body encounters are about a thousand times less frequent than two-body ones. And that is before the other requirements: all three must also bring enough energy and be lined up correctly at once (topic 5.5). Four particles colliding at once is so improbable that it is never proposed.</p><p>The argument is about <b>probability</b>, not about energy. A termolecular step does not need more energy; it needs an unlikely coincidence. That is why mechanisms are built almost entirely from unimolecular and bimolecular steps, and why an overall equation with four or more reactant particles (such as 2 NO + 2 H<sub>2</sub> → N<sub>2</sub> + 2 H<sub>2</sub>O) cannot be a single elementary step.</p><p>Termolecular steps are not impossible. A common case is a third molecule (often written M) that carries away energy when two atoms join, as in O(g) + O<sub>2</sub>(g) + M → O<sub>3</sub>(g) + M; without M the new molecule would have so much energy that it would fall apart again.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Rough frequencies for one molecule in air at 1 atm and 25 °C: collisions with one partner about 7 × 10^9 per second; encounters in which a third molecule arrives during the 10^−13 s collision about 5 × 10^6 per second, roughly a thousand times fewer; four-body encounters roughly a thousand times fewer again, never significant.",
+     "headers": [
+      "Kind of encounter (one molecule, air at 1 atm, 25 °C)",
+      "Rough frequency"
+     ],
+     "rows": [
+      [
+       "Two-body collision",
+       "about 7 × 10<sup>9</sup> per second"
+      ],
+      [
+       "Three-body encounter (a third molecule arrives during the 10<sup>−13</sup> s collision)",
+       "about 5 × 10<sup>6</sup> per second (about 1,000 times fewer)"
+      ],
+      [
+       "Four-body encounter",
+       "roughly 1,000 times fewer again: never significant"
+      ]
+     ],
+     "caption": "Order-of-magnitude estimates: the point is the factor of about 1,000 lost for each extra particle."
+    }
+   ],
+   "callout": {
+    "kind": "exam",
+    "text": "To explain why termolecular steps are rare, say that a simultaneous collision of three particles (with enough energy and the correct orientation) is very improbable. Do not say it needs too much energy."
+   },
+   "covers": [
+    "5.4.A.2"
+   ]
+  },
+  {
+   "heading": "Elementary or not? Using the rule as evidence",
+   "body": "<p>The exam often turns the rule around. You are given an overall reaction and its experimental rate law and asked whether the reaction could happen in one step.</p><ol><li>Write the rate law the reaction <i>would</i> have if it were a single elementary step (coefficients as exponents).</li><li>Compare with the experimental rate law.</li></ol><ul><li><b>They differ:</b> the reaction cannot be a single elementary step; it must have a mechanism with more than one step. Example: 2 NO<sub>2</sub>(g) + F<sub>2</sub>(g) → 2 NO<sub>2</sub>F(g) has the experimental rate law rate = k[NO<sub>2</sub>][F<sub>2</sub>], not k[NO<sub>2</sub>]<sup>2</sup>[F<sub>2</sub>], so it is not one termolecular event.</li><li><b>They match:</b> a single step is <i>consistent</i> with the data, but not proven. H<sub>2</sub>(g) + I<sub>2</sub>(g) → 2 HI(g) has rate = k[H<sub>2</sub>][I<sub>2</sub>], which matches its coefficients, yet good evidence shows that it goes mainly through I atoms. Different mechanisms can give the same rate law.</li></ul><p>A second, independent clue is the number of reactant particles. If the overall equation has four or more particles on the left, a single step would need a four-body collision, which is not reasonable, so the reaction must go through several steps whatever the rate law says.</p>",
+   "callout": {
+    "kind": "tip",
+    "text": "Different rate law → definitely not one step. Same rate law → possibly one step (consistent, not proven)."
+   },
+   "covers": [
+    "5.4.A.1",
+    "5.4.A.2"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "Rate law of an elementary step",
+   "eq": "For the elementary step a A + b B → products: rate = k[A]<sup>a</sup>[B]<sup>b</sup>, overall order = a + b = molecularity",
+   "meaning": "rate in M/s (rate of the step); [A], [B] = molar concentrations of the reactants of the step (M); a, b = coefficients of A and B in that step; k = rate constant of the step (s<sup>−1</sup> for a + b = 1, M<sup>−1</sup>·s<sup>−1</sup> for 2, M<sup>−2</sup>·s<sup>−1</sup> for 3)",
+   "why": "<p>Start from what an elementary step is: one event, involving exactly the particles on its left side. The rate of that event is the number of such events per liter per second.</p><p><b>One particle.</b> If the event needs only one A particle, each A has the same chance per second of reacting, independent of the others. The number of events per second is that chance times the number of A particles, so rate ∝ [A].</p><p><b>Two particles.</b> If the event needs an A to meet a B, the number of events per second is proportional to the number of A–B pairs that could meet, (number of A) × (number of B), so rate ∝ [A][B]. If it needs two A particles, the number of A–A pairs is proportional to (number of A)<sup>2</sup>, so rate ∝ [A]<sup>2</sup>.</p><p><b>General pattern.</b> Each particle the event requires multiplies the number of possible combinations by one more factor of its concentration. So a particles of A and b particles of B give [A]<sup>a</sup>[B]<sup>b</sup>. Turning the proportion into an equation introduces the rate constant k, which contains everything that does not depend on concentration: how often a meeting has enough energy and the right orientation, which depends on temperature (topics 5.5 and 5.6).</p><p>The graph shows the difference you would see in an experiment. For a unimolecular step, doubling [A] doubles the rate (a straight line). For the bimolecular step 2 A → products, doubling [A] multiplies the rate by four (a parabola).</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Relative rate versus relative concentration of A. For a unimolecular step the rate is a straight line through the origin: at [A] = 1 the rate is 1, at [A] = 2 the rate is 2. For the bimolecular step 2A → products the rate is a parabola: at [A] = 1 the rate is 1, at [A] = 2 the rate is 4.",
+     "xLabel": "Relative [A]",
+     "yLabel": "Relative rate",
+     "x": {
+      "min": 0,
+      "max": 2,
+      "ticks": [
+       0,
+       0.5,
+       1,
+       1.5,
+       2
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 4,
+      "ticks": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "series": [
+      {
+       "name": "A → products: rate = k[A]",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         0.5,
+         0.5
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1.5,
+         1.5
+        ],
+        [
+         2,
+         2
+        ]
+       ],
+       "mode": "line"
+      },
+      {
+       "name": "2 A → products: rate = k[A]<sup>2</sup>",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         0.25,
+         0.0625
+        ],
+        [
+         0.5,
+         0.25
+        ],
+        [
+         0.75,
+         0.5625
+        ],
+        [
+         1,
+         1
+        ],
+        [
+         1.25,
+         1.5625
+        ],
+        [
+         1.5,
+         2.25
+        ],
+        [
+         1.75,
+         3.0625
+        ],
+        [
+         2,
+         4
+        ]
+       ],
+       "mode": "curve",
+       "dash": true
+      }
+     ],
+     "marks": [
+      {
+       "x": 2,
+       "y": 2,
+       "text": "×2"
+      },
+      {
+       "x": 2,
+       "y": 4,
+       "text": "×4"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "Only for a step that is stated to be elementary (or is one step of a mechanism). It never applies to an overall equation whose mechanism is unknown: there the orders must come from experiment. Products of the step never appear in it. k is for one temperature.",
+   "forms": [
+    "k = rate/([A]<sup>a</sup>[B]<sup>b</sup>)",
+    "[A]<sup>a</sup> = rate/(k[B]<sup>b</sup>)",
+    "rate<sub>2</sub>/rate<sub>1</sub> = ([A]<sub>2</sub>/[A]<sub>1</sub>)<sup>a</sup>([B]<sub>2</sub>/[B]<sub>1</sub>)<sup>b</sup>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>The elementary step NO(g) + O<sub>3</sub>(g) → NO<sub>2</sub>(g) + O<sub>2</sub>(g) has k = 1.1 × 10<sup>7</sup> M<sup>−1</sup>·s<sup>−1</sup> at 25 °C. In polluted air, [NO] = 2.0 × 10<sup>−9</sup> M and [O<sub>3</sub>] = 1.5 × 10<sup>−9</sup> M. Find the rate. (Unknown: the rate.)</p>",
+     "setup": "<p>Bimolecular, one of each: rate = k[NO][O<sub>3</sub>] = (1.1 × 10<sup>7</sup> M<sup>−1</sup>·s<sup>−1</sup>)(2.0 × 10<sup>−9</sup> M)(1.5 × 10<sup>−9</sup> M)</p>",
+     "result": "rate = 3.3 × 10<sup>−11</sup> M/s"
+    },
+    {
+     "situation": "<p>At a certain high temperature, the unimolecular rearrangement of cyclopropane into propene proceeds at 4.2 × 10<sup>−6</sup> M/s when [cyclopropane] = 0.050 M. Find k with units. (Unknown: k.)</p>",
+     "setup": "<p>rate = k[C<sub>3</sub>H<sub>6</sub>], so k = rate/[C<sub>3</sub>H<sub>6</sub>] = (4.2 × 10<sup>−6</sup> M/s)/(0.050 M)</p>",
+     "result": "k = 8.4 × 10<sup>−5</sup> s<sup>−1</sup>"
+    },
+    {
+     "situation": "<p>For the elementary step 2 NO<sub>2</sub>(g) → NO<sub>3</sub>(g) + NO(g), [NO<sub>2</sub>] is tripled. By what factor does the rate change? (Unknown: a ratio.)</p>",
+     "setup": "<p>rate = k[NO<sub>2</sub>]<sup>2</sup>, so rate<sub>2</sub>/rate<sub>1</sub> = (3)<sup>2</sup></p>",
+     "result": "The rate increases by a factor of 9."
+    },
+    {
+     "situation": "<p>The gases of the elementary step A(g) + B(g) → C(g) are in a rigid container. The same gas mixture is moved into a container of half the volume at the same temperature. By what factor does the rate change? (Combine with concentration = n/V.)</p>",
+     "setup": "<p>Half the volume with the same moles: [A] and [B] each double. rate<sub>2</sub>/rate<sub>1</sub> = (2)(2)</p>",
+     "result": "The rate increases by a factor of 4."
+    },
+    {
+     "situation": "<p>Suppose 2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g) occurred as one termolecular step. A trial with [NO] = 0.0050 M and [O<sub>2</sub>] = 0.010 M has a rate of 1.8 × 10<sup>−3</sup> M/s. Find k with units. (Unknown: k of a third-order step.)</p>",
+     "setup": "<p>rate = k[NO]<sup>2</sup>[O<sub>2</sub>], so k = (1.8 × 10<sup>−3</sup> M/s)/((0.0050 M)<sup>2</sup>(0.010 M)) = (1.8 × 10<sup>−3</sup> M/s)/(2.5 × 10<sup>−7</sup> M<sup>3</sup>)</p>",
+     "result": "k = 7.2 × 10<sup>3</sup> M<sup>−2</sup>·s<sup>−1</sup>"
+    },
+    {
+     "situation": "<p>For the elementary step 2 NO<sub>2</sub>(g) → NO<sub>3</sub>(g) + NO(g) with k = 0.50 M<sup>−1</sup>·s<sup>−1</sup> and [NO<sub>2</sub>] = 0.040 M, find the rate of the step and the rate at which NO<sub>2</sub> disappears. (Combine with the coefficient relationship of topic 5.1.)</p>",
+     "setup": "<p>rate = k[NO<sub>2</sub>]<sup>2</sup> = (0.50 M<sup>−1</sup>·s<sup>−1</sup>)(0.040 M)<sup>2</sup> = 8.0 × 10<sup>−4</sup> M/s. Two NO<sub>2</sub> are used per event: −Δ[NO<sub>2</sub>]/Δt = 2 × (8.0 × 10<sup>−4</sup> M/s)</p>",
+     "result": "rate = 8.0 × 10<sup>−4</sup> M/s; NO<sub>2</sub> disappears at 1.6 × 10<sup>−3</sup> M/s"
+    }
+   ]
+  },
+  {
+   "name": "Forward and reverse rates of a reversible elementary step",
+   "eq": "For the elementary step A + B ⇌ C: rate<sub>forward</sub> = k<sub>f</sub>[A][B] and rate<sub>reverse</sub> = k<sub>r</sub>[C]",
+   "meaning": "k<sub>f</sub> = rate constant of the forward step (here M<sup>−1</sup>·s<sup>−1</sup>); k<sub>r</sub> = rate constant of the reverse step (here s<sup>−1</sup>); [A], [B], [C] in M; both rates in M/s",
+   "why": "<p>An elementary step is a single molecular event. Any such event can also run backward: if an A and a B can collide and join into C, then a C with enough energy can come apart into A and B, passing through the same arrangement of atoms in the opposite direction. So the reverse of an elementary step is also elementary, and its rate law is written from <i>its</i> reactants, which are the forward products. Here the reverse step C → A + B is unimolecular, so its rate is k<sub>r</sub>[C].</p><p>The two directions have different rate constants because their barriers are different (topic 5.6): the climb from A + B to the top of the barrier is not the same height as the climb from C. When both directions run at once, the net change goes in the direction of the faster one. When the two rates become equal, k<sub>f</sub>[A][B] = k<sub>r</sub>[C], and rearranging gives [C]/([A][B]) = k<sub>f</sub>/k<sub>r</sub>, a constant. That is a first look at an equilibrium constant (Unit 7) and the tool behind the pre-equilibrium approximation (topic 5.9).</p>",
+   "when": "Only for an elementary step (or a step of a mechanism), at one temperature. Each direction gets its own rate law from its own reactants. For an overall reaction, rate laws in each direction must come from experiment.",
+   "forms": [
+    "At equal rates: k<sub>f</sub>[A][B] = k<sub>r</sub>[C]",
+    "[C]/([A][B]) = k<sub>f</sub>/k<sub>r</sub>",
+    "[C] = (k<sub>f</sub>/k<sub>r</sub>)[A][B]"
+   ],
+   "setups": [
+    {
+     "situation": "<p>For the elementary step 2 NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g), write the rate law of each direction and give the molecularity of each. (Unknown: two rate laws.)</p>",
+     "setup": "<p>Forward reactants: NO<sub>2</sub> + NO<sub>2</sub> (bimolecular). Reverse reactant: N<sub>2</sub>O<sub>4</sub> (unimolecular).</p>",
+     "result": "rate<sub>f</sub> = k<sub>f</sub>[NO<sub>2</sub>]<sup>2</sup>; rate<sub>r</sub> = k<sub>r</sub>[N<sub>2</sub>O<sub>4</sub>]"
+    },
+    {
+     "situation": "<p>For A + B ⇌ C (elementary), k<sub>f</sub> = 2.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup> and k<sub>r</sub> = 5.0 s<sup>−1</sup>. At one moment [A] = [B] = 0.010 M and [C] = 0.030 M. Find both rates and the direction of net change. (Unknown: direction.)</p>",
+     "setup": "<p>rate<sub>f</sub> = (2.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup>)(0.010 M)(0.010 M) = 0.20 M/s; rate<sub>r</sub> = (5.0 s<sup>−1</sup>)(0.030 M) = 0.15 M/s</p>",
+     "result": "Forward is faster (0.20 &gt; 0.15 M/s): net formation of C."
+    },
+    {
+     "situation": "<p>For the same step, what [C] makes the two rates equal when [A] = [B] = 0.010 M? (Unknown: a concentration.)</p>",
+     "setup": "<p>k<sub>f</sub>[A][B] = k<sub>r</sub>[C] → [C] = (2.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup>)(0.010 M)(0.010 M)/(5.0 s<sup>−1</sup>)</p>",
+     "result": "[C] = 0.040 M"
+    },
+    {
+     "situation": "<p>For the same step, find k<sub>f</sub>/k<sub>r</sub>, with units. (Unknown: the ratio that will become K in Unit 7.)</p>",
+     "setup": "<p>k<sub>f</sub>/k<sub>r</sub> = (2.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup>)/(5.0 s<sup>−1</sup>)</p>",
+     "result": "k<sub>f</sub>/k<sub>r</sub> = 4.0 × 10<sup>2</sup> M<sup>−1</sup> (check: 0.040/(0.010 × 0.010) = 400)"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "elementary reaction (elementary step)",
+   "def": "A reaction equation that describes exactly what happens to the particles in a single molecular event; its rate law can be written from its coefficients."
+  },
+  {
+   "term": "overall reaction",
+   "def": "The balanced equation for the net change; it records totals and is usually the sum of several elementary steps, so its coefficients do not give the orders."
+  },
+  {
+   "term": "molecularity",
+   "def": "The number of reactant particles that take part in an elementary step: one (unimolecular), two (bimolecular) or three (termolecular)."
+  },
+  {
+   "term": "unimolecular step",
+   "def": "An elementary step in which a single particle breaks apart or rearranges; rate = k[A], first order."
+  },
+  {
+   "term": "bimolecular step",
+   "def": "An elementary step in which two particles collide and react; rate = k[A][B] or k[A]<sup>2</sup>, second order."
+  },
+  {
+   "term": "termolecular step",
+   "def": "An elementary step that requires three particles to collide at the same instant; third order and rare because such collisions are improbable."
+  },
+  {
+   "term": "mechanism",
+   "def": "The sequence of elementary steps by which reactants are converted into products (topic 5.7)."
+  },
+  {
+   "term": "third body (M)",
+   "def": "A molecule that takes part in a collision only to carry away excess energy, for example O + O<sub>2</sub> + M → O<sub>3</sub> + M."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Molecularity and rate laws of four elementary steps",
+   "problem": "<p>Each equation is an elementary step. Give its molecularity, its rate law and the units of its rate constant (concentrations in M, time in s).</p><ol><li>O<sub>3</sub>(g) → O<sub>2</sub>(g) + O(g)</li><li>O(g) + O<sub>3</sub>(g) → 2 O<sub>2</sub>(g)</li><li>2 NO<sub>2</sub>(g) → NO<sub>3</sub>(g) + NO(g)</li><li>2 I(g) + H<sub>2</sub>(g) → 2 HI(g)</li></ol>",
+   "steps": [
+    "<p>Decide what you are allowed to do. Each equation is stated to be elementary, so the orders are the coefficients of the reactants of that step, and the products are ignored.</p>",
+    "<p>Step 1: one particle (O<sub>3</sub>) goes in, so it is unimolecular. rate = k[O<sub>3</sub>], first order, k in s<sup>−1</sup>. The two particles that come out do not matter.</p>",
+    "<p>Step 2: two different particles collide (O and O<sub>3</sub>): bimolecular. rate = k[O][O<sub>3</sub>], second order, k in M<sup>−1</sup>·s<sup>−1</sup>. The 2 in front of the product O<sub>2</sub> plays no part.</p>",
+    "<p>Step 3: the coefficient 2 means two NO<sub>2</sub> molecules collide: bimolecular. rate = k[NO<sub>2</sub>]<sup>2</sup>, second order, k in M<sup>−1</sup>·s<sup>−1</sup>.</p>",
+    "<p>Step 4: two I atoms and one H<sub>2</sub> molecule must meet at once: termolecular. rate = k[I]<sup>2</sup>[H<sub>2</sub>], third order, k in M<sup>−2</sup>·s<sup>−1</sup>. It is a real but unusual kind of step, because a three-body collision is improbable.</p>"
+   ],
+   "answer": "1: unimolecular, k[O<sub>3</sub>], s<sup>−1</sup>; 2: bimolecular, k[O][O<sub>3</sub>], M<sup>−1</sup>·s<sup>−1</sup>; 3: bimolecular, k[NO<sub>2</sub>]<sup>2</sup>, M<sup>−1</sup>·s<sup>−1</sup>; 4: termolecular, k[I]<sup>2</sup>[H<sub>2</sub>], M<sup>−2</sup>·s<sup>−1</sup>."
+  },
+  {
+   "title": "Calculating with the rate law of an elementary step",
+   "problem": "<p>The elementary step NO(g) + NO<sub>3</sub>(g) → 2 NO<sub>2</sub>(g) proceeds at 1.6 × 10<sup>−6</sup> M/s when [NO] = 2.0 × 10<sup>−8</sup> M and [NO<sub>3</sub>] = 5.0 × 10<sup>−9</sup> M.</p><p>(a) Write the rate law and find k with units. (b) At what rate does NO<sub>2</sub> appear? (c) What is the rate if [NO] is doubled and [NO<sub>3</sub>] is halved at the same time?</p>",
+   "steps": [
+    "<p>What I know: the step is elementary, both reactant concentrations and the rate. What I need: k. The connection: for an elementary step the rate law comes from the coefficients, one NO and one NO<sub>3</sub>, so rate = k[NO][NO<sub>3</sub>].</p>",
+    "<p>(a) Solve for k: k = rate/([NO][NO<sub>3</sub>]) = (1.6 × 10<sup>−6</sup> M/s)/((2.0 × 10<sup>−8</sup> M)(5.0 × 10<sup>−9</sup> M)) = (1.6 × 10<sup>−6</sup> M/s)/(1.0 × 10<sup>−16</sup> M<sup>2</sup>) = 1.6 × 10<sup>10</sup> M<sup>−1</sup>·s<sup>−1</sup>. The units M<sup>−1</sup>·s<sup>−1</sup> are those of a second-order rate constant, as a bimolecular step must have.</p>",
+    "<p>(b) Each event makes two NO<sub>2</sub> molecules, so NO<sub>2</sub> appears twice as fast as the step occurs (topic 5.1): Δ[NO<sub>2</sub>]/Δt = 2 × 1.6 × 10<sup>−6</sup> M/s = 3.2 × 10<sup>−6</sup> M/s.</p>",
+    "<p>(c) Use ratios: rate<sub>2</sub>/rate<sub>1</sub> = (2)<sup>1</sup> × (½)<sup>1</sup> = 1. The rate is unchanged, 1.6 × 10<sup>−6</sup> M/s: the number of NO–NO<sub>3</sub> pairs is the same.</p>",
+    "<p>Check: a very large k is reasonable here, because NO<sub>3</sub> is a highly reactive radical that reacts on almost every suitable collision.</p>"
+   ],
+   "answer": "(a) rate = k[NO][NO<sub>3</sub>], k = 1.6 × 10<sup>10</sup> M<sup>−1</sup>·s<sup>−1</sup>; (b) 3.2 × 10<sup>−6</sup> M/s; (c) unchanged, 1.6 × 10<sup>−6</sup> M/s."
+  },
+  {
+   "title": "Justifying that a reaction is not a single step (free-response style)",
+   "problem": "<p>The reaction 2 NO(g) + 2 H<sub>2</sub>(g) → N<sub>2</sub>(g) + 2 H<sub>2</sub>O(g) has the experimental rate law rate = k[NO]<sup>2</sup>[H<sub>2</sub>]. A student claims that the reaction occurs in a single elementary step. Give two reasons why the claim is not reasonable.</p>",
+   "steps": [
+    "<p>Plan: an elementary step's rate law follows its coefficients, and an elementary step must be a plausible collision. Test the claim against both.</p>",
+    "<p>Reason 1 (rate law). If the equation were a single elementary step, its rate law would be rate = k[NO]<sup>2</sup>[H<sub>2</sub>]<sup>2</sup>, second order in H<sub>2</sub> and fourth order overall. The experimental rate law is first order in H<sub>2</sub> and third order overall. The predicted and observed rate laws differ, so the reaction is not one elementary step.</p>",
+    "<p>Reason 2 (molecularity). A single step would require four molecules (two NO and two H<sub>2</sub>) to collide at the same instant with enough energy and the correct orientation. Such a collision is extremely improbable, so a four-particle elementary step is not reasonable.</p>",
+    "<p>Conclusion: the reaction must occur through a mechanism of two or more steps, each unimolecular or bimolecular (or, rarely, termolecular).</p>"
+   ],
+   "answer": "If elementary, the rate law would be k[NO]<sup>2</sup>[H<sub>2</sub>]<sup>2</sup>, which disagrees with the observed first order in H<sub>2</sub>; and a simultaneous four-molecule collision is extremely improbable."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Writing the rate law of an overall reaction from its coefficients, for example rate = k[NO<sub>2</sub>]<sup>2</sup>[F<sub>2</sub>] for 2 NO<sub>2</sub> + F<sub>2</sub> → 2 NO<sub>2</sub>F.",
+   "right": "Coefficients give orders only for a step stated to be elementary. For an overall reaction, the orders come from experimental data."
+  },
+  {
+   "wrong": "Writing rate = k[A] for the elementary step 2 A → products.",
+   "right": "The coefficient 2 means two A particles must collide, so rate = k[A]<sup>2</sup>."
+  },
+  {
+   "wrong": "Including a product of the step in its rate law, such as rate = k[O<sub>3</sub>][O<sub>2</sub>] for O<sub>3</sub> → O<sub>2</sub> + O.",
+   "right": "Only the reactants of the step appear: rate = k[O<sub>3</sub>]."
+  },
+  {
+   "wrong": "Counting the products to get the molecularity: calling O<sub>3</sub> → O<sub>2</sub> + O bimolecular because it makes two particles.",
+   "right": "Molecularity counts only the reactant particles. One particle goes in, so the step is unimolecular."
+  },
+  {
+   "wrong": "Saying termolecular steps are rare because they need more energy.",
+   "right": "They are rare because three particles meeting at the same instant (with enough energy and the right orientation) is very improbable."
+  },
+  {
+   "wrong": "Concluding that a reaction is elementary because its experimental rate law matches its coefficients.",
+   "right": "A match is consistent with a single step but does not prove it; a mismatch proves the reaction is not a single step."
+  },
+  {
+   "wrong": "Thinking that the rate of the step and the rate of disappearance of a reactant are always the same number.",
+   "right": "For 2 NO<sub>2</sub> → NO<sub>3</sub> + NO, two NO<sub>2</sub> are used per event, so NO<sub>2</sub> disappears at twice the rate of the step."
+  }
+ ],
+ "details": [
+  "On the exam an equation is elementary only when the question says so (\"elementary step\", \"step 1 of the mechanism\"); never assume it.",
+  "Molecularity is always a whole number (1, 2 or 3); reaction orders of overall reactions can be 0 or even fractions, but an elementary step's orders are its coefficients.",
+  "A zero order cannot occur for a reactant of an elementary step: every reactant of the step takes part in the event, so it must appear in the rate law.",
+  "Overall order of an elementary step = molecularity: unimolecular → first order (k in s<sup>−1</sup>), bimolecular → second order (M<sup>−1</sup>·s<sup>−1</sup>), termolecular → third order (M<sup>−2</sup>·s<sup>−1</sup>).",
+  "2 A → products and A + A → products are the same bimolecular step; both give rate = k[A]<sup>2</sup>.",
+  "The reverse of an elementary step is also elementary; its rate law uses the forward products as reactants, with its own rate constant.",
+  "A unimolecular step still needs energy from earlier collisions; \"unimolecular\" describes only the step itself, in which one energized particle reacts.",
+  "Elementary steps with four or more reactant particles are never proposed; an overall equation with four or more reactant particles must have a multistep mechanism.",
+  "A third body M in a step such as O + O<sub>2</sub> + M → O<sub>3</sub> + M takes away energy and is unchanged; it is counted in the molecularity (termolecular).",
+  "The rate constant k of a step depends on temperature (and on the step), never on concentrations.",
+  "Unimolecular steps behave like radioactive decay: a constant fraction of the particles reacts per unit time, which is the meaning of first order."
+ ],
+ "exam": "<p>Multiple-choice questions give an elementary step and ask for its rate law, its molecularity, the units of k, or how the rate changes when a concentration changes; others ask which statement explains why a step involving three particles is unlikely (answer: the probability of a simultaneous three-particle collision is low). A frequent trap is an overall reaction whose coefficients do not match the data: choose the answer that says the orders must be determined experimentally.</p><p>In free-response questions this topic is almost always part of a mechanism question (topics 5.7–5.9): you write the rate law of a given step (\"write the rate law for step 1\"), or you justify why a reaction cannot be a single step. To earn the point, write the rate law with the coefficients of that step as exponents and only its reactants, or compare the rate law predicted for a single step with the experimental one and say explicitly that they differ. If you argue from molecularity, say that a collision of three or more particles at once is improbable.</p>",
+ "checks": [
+  {
+   "q": "<p>What is the rate law for the elementary step 2 NO(g) + Br<sub>2</sub>(g) → 2 NOBr(g)?</p>",
+   "choices": [
+    "rate = k[NO][Br<sub>2</sub>]",
+    "rate = k[NO]<sup>2</sup>[Br<sub>2</sub>]",
+    "rate = k[NOBr]<sup>2</sup>",
+    "The rate law cannot be written without experimental data."
+   ],
+   "answer": 1,
+   "rationales": [
+    "This ignores the coefficient 2: in an elementary step two NO molecules take part in the collision, so [NO] must be squared.",
+    "Correct. For an elementary step, each reactant's order equals its coefficient: two NO and one Br<sub>2</sub> collide, so rate = k[NO]<sup>2</sup>[Br<sub>2</sub>].",
+    "Products never appear in the rate law of an elementary step; the rate depends on the particles that collide.",
+    "Experimental data are needed for an overall reaction, but this equation is stated to be elementary, so its rate law follows from its coefficients."
+   ]
+  },
+  {
+   "q": "<p>Which statement best explains why elementary steps involving three particles are uncommon?</p>",
+   "choices": [
+    "The probability that three particles collide at the same instant with suitable energy and orientation is very low.",
+    "Three particles colliding need a larger activation energy than two.",
+    "Three-particle steps always have rate constants equal to zero."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. A collision lasts only about 10<sup>−13</sup> s, so a third particle arriving at the same moment, with the right energy and orientation, is a rare coincidence.",
+    "The rarity is not about energy; the required energy is a property of each step and need not be larger for three particles.",
+    "Termolecular steps do occur (for example O + O<sub>2</sub> + M → O<sub>3</sub> + M), so their rate constants are not zero; they are simply uncommon."
+   ]
+  },
+  {
+   "q": "<p>For the elementary step A(g) + B(g) → C(g), the concentration of A is doubled and the concentration of B is tripled. By what factor does the rate change?</p>",
+   "choices": [
+    "5",
+    "6",
+    "12",
+    "36"
+   ],
+   "answer": 1,
+   "rationales": [
+    "Adding the factors (2 + 3) is the error here: the rate law is a product, rate = k[A][B], so the factors multiply.",
+    "Correct. rate = k[A][B], so the rate changes by 2 × 3 = 6: twice as many A and three times as many B give six times as many A–B pairs.",
+    "This squares the change in A as if A had a coefficient of 2; A and B each appear once in the step, so both are first order.",
+    "This squares both changes; the step is first order in A and first order in B, so neither factor is squared."
+   ]
+  },
+  {
+   "q": "<p>The overall reaction 2 H<sub>2</sub>(g) + 2 NO(g) → N<sub>2</sub>(g) + 2 H<sub>2</sub>O(g) has the experimental rate law rate = k[H<sub>2</sub>][NO]<sup>2</sup>. Which conclusion is justified?</p>",
+   "choices": [
+    "The reaction is a single termolecular step, because the rate law is third order.",
+    "The reaction is a single elementary step, because the rate law contains only reactants.",
+    "The reaction cannot be a single elementary step, because a single step would give rate = k[H<sub>2</sub>]<sup>2</sup>[NO]<sup>2</sup>."
+   ],
+   "answer": 2,
+   "rationales": [
+    "A third-order rate law does not make the overall equation an elementary step; written as one step, this equation needs four colliding molecules and would be fourth order.",
+    "Every rate law contains reactants; that does not show the reaction is elementary. The orders disagree with the coefficients, which rules out a single step.",
+    "Correct. If the equation were elementary, its rate law would follow its coefficients and be second order in H<sub>2</sub>; the data show first order, so the reaction must have a multistep mechanism."
+   ]
+  },
+  {
+   "q": "<p>Which elementary step is unimolecular?</p>",
+   "choices": [
+    "N<sub>2</sub>O<sub>4</sub>(g) → 2 NO<sub>2</sub>(g)",
+    "2 NO<sub>2</sub>(g) → N<sub>2</sub>O<sub>4</sub>(g)",
+    "Cl(g) + O<sub>3</sub>(g) → ClO(g) + O<sub>2</sub>(g)"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Only one reactant particle, N<sub>2</sub>O<sub>4</sub>, takes part; the two particles formed do not affect the molecularity.",
+    "Two NO<sub>2</sub> molecules must collide here, so this step is bimolecular, even though it makes only one particle.",
+    "A Cl atom and an O<sub>3</sub> molecule collide, so two reactant particles take part: this step is bimolecular."
+   ]
+  }
+ ],
+ "summary": [
+  "An elementary step describes one molecular event exactly as written; an overall equation only records the totals of a usually multistep mechanism.",
+  "Molecularity is the number of reactant particles in an elementary step: unimolecular, bimolecular or termolecular.",
+  "For an elementary step, and only for one, the order of each reactant equals its coefficient: rate = k[A]<sup>a</sup>[B]<sup>b</sup>, and the overall order equals the molecularity.",
+  "The reason is counting: one particle acting alone gives rate ∝ [A]; a collision of two particles gives rate ∝ the number of possible pairs, [A][B] or [A]<sup>2</sup>.",
+  "Termolecular steps are rare because three particles colliding at the same instant with enough energy and the right orientation is very improbable; four-particle steps do not occur.",
+  "If the experimental rate law differs from the one predicted for a single step, the reaction is not elementary; if it matches, a single step is consistent but not proven."
+ ]
+}

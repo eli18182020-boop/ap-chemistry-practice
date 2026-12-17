@@ -1,0 +1,760 @@
+{
+  "kind": "lesson",
+  "topic": "1.6",
+  "minutes": 35,
+  "hook": "Nobody can watch an electron orbit a nucleus, so how do we know that sodium has electrons in three shells and four subshells, with exactly 2, 2, 6 and 1 in them? We knock the electrons out with light and measure how hard each one was held. The result, a photoelectron spectrum, is the most direct evidence for the shell model.",
+  "goals": [
+    "Explain how photoelectron spectroscopy measures binding energies using conservation of energy",
+    "Relate the position of each peak to the binding energy of a subshell and explain it with distance from the nucleus and effective nuclear charge",
+    "Relate the relative height of each peak to the number of electrons in that subshell",
+    "Determine the electron configuration and identity of an element from its photoelectron spectrum, and predict the spectrum from a configuration",
+    "Explain differences between the spectra of two elements in terms of Coulombic attraction"
+  ],
+  "builds": [
+    "1.5"
+  ],
+  "sections": [
+    {
+      "heading": "Knocking electrons out to see how tightly they are held",
+      "body": "<p>In <b>photoelectron spectroscopy</b> (PES), a sample of gaseous atoms is hit with photons of a single, known, high energy (ultraviolet light or X-rays). When a photon strikes an electron, it gives the electron all of its energy. If that energy is more than the energy holding the electron in the atom, the electron flies out. An ejected electron is called a <b>photoelectron</b>.</p><p>Follow the energy. The photon's energy is split into two parts:</p><ul><li>the <b>binding energy</b> (BE): the energy needed to pull the electron free from the nucleus's attraction;</li><li>the <b>kinetic energy</b> (KE) the electron still has as it leaves.</li></ul><p>So photon energy = BE + KE. The instrument measures the KE of each photoelectron and calculates BE = photon energy − KE. A tightly held electron uses up most of the photon's energy getting free and leaves slowly; a loosely held one leaves fast.</p><p>The table is a thought experiment with neon and photons of 100.0 MJ/mol (that is, 100.0 MJ for a mole of photons). Photoelectrons come out with only three different kinetic energies, so neon's electrons are held with only three different binding energies: one for each occupied subshell. Counting how many electrons come out at each energy gives the spectrum.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Thought experiment: photons of 100.0 megajoules per mole strike neon atoms. Electrons from 1s have binding energy 84.0 and leave with kinetic energy 16.0. Electrons from 2s have binding energy 4.68 and kinetic energy 95.32. Electrons from 2p have binding energy 2.08 and kinetic energy 97.92. All values in megajoules per mole.",
+          "headers": [
+            "Subshell of Ne",
+            "Photon energy (MJ/mol)",
+            "Binding energy (MJ/mol)",
+            "Kinetic energy of photoelectron (MJ/mol)"
+          ],
+          "rows": [
+            [
+              "1s",
+              "100.0",
+              "84.0",
+              "16.0"
+            ],
+            [
+              "2s",
+              "100.0",
+              "4.68",
+              "95.32"
+            ],
+            [
+              "2p",
+              "100.0",
+              "2.08",
+              "97.92"
+            ]
+          ],
+          "caption": "Same photon energy for every electron; the most tightly held electrons leave with the least kinetic energy."
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Photon energy = binding energy + kinetic energy. PES measures the kinetic energy and reports the binding energy."
+      },
+      "covers": [
+        "1.6.A.1"
+      ]
+    },
+    {
+      "heading": "Reading the axes of a spectrum",
+      "body": "<p>A photoelectron spectrum is a graph with two axes, and both carry meaning:</p><ul><li><b>x-axis: binding energy</b>, in MJ/mol (1 MJ/mol = 1000 kJ/mol). On AP spectra the binding energy <b>increases toward the left</b>, so the most tightly held electrons (1s) are at the far left and the valence electrons are at the far right. The axis is often stretched (logarithmic, or broken) so that core peaks near 100 MJ/mol and valence peaks below 1 MJ/mol fit on one graph. Always read the numbers before assigning peaks.</li><li><b>y-axis: relative number of electrons</b>. The height of a peak is proportional to how many electrons have that binding energy.</li></ul><p>Each peak is one <b>subshell</b>: all the electrons in a subshell are held with the same energy (in this model), so they come out with the same kinetic energy and pile up into one peak. The spectrum of neon below has three peaks, for 1s, 2s and 2p, with heights in the ratio 2 : 2 : 6.</p>",
+      "figures": [
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum of neon. Binding energy axis increases to the left. Three peaks: 84.0 MJ/mol with height 2 (1s), 4.68 MJ/mol with height 2 (2s), and 2.08 MJ/mol with height 6 (2p), three times as tall as the others.",
+          "peaks": [
+            {
+              "be": 84.0,
+              "n": 2
+            },
+            {
+              "be": 4.68,
+              "n": 2
+            },
+            {
+              "be": 2.08,
+              "n": 6
+            }
+          ],
+          "showBE": true
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "The x-axis runs backward compared with most graphs: high binding energy on the left. Check the axis numbers every time."
+      },
+      "covers": [
+        "1.6.A.1"
+      ]
+    },
+    {
+      "heading": "Peak position: binding energy and Coulomb's law",
+      "body": "<p>Why are the peaks where they are? Binding energy is the energy needed to overcome the attraction between an electron and the nucleus, so Coulomb's law (topic 1.5) predicts it. An electron has a <b>large binding energy</b> when it is <b>close to the nucleus</b> and feels a <b>large effective nuclear charge</b>.</p><ul><li><b>Different shells, big gaps.</b> 1s electrons are closest to the nucleus and shielded by nothing, so the 1s peak always has the largest binding energy. Each higher shell is farther out and more shielded, so its peaks are at much lower energy. In neon, 1s is at 84.0 MJ/mol but 2s is at only 4.68.</li><li><b>Same shell, small gap.</b> The s and p peaks of one shell are fairly close, with s at the higher binding energy: an s electron penetrates closer to the nucleus than a p electron of the same shell. Neon's 2s is at 4.68 and 2p at 2.08 MJ/mol.</li><li><b>Lowest peak = first ionization energy.</b> The peak with the smallest binding energy (farthest right) belongs to the most loosely held electrons, the ones removed first. Sodium's 3s peak at 0.50 MJ/mol matches its first ionization energy, 496 kJ/mol.</li></ul><p>So a PES spectrum is a picture of the shell model: clusters of peaks separated by large energy gaps (shells), and within each cluster, separate s and p peaks (subshells).</p>",
+      "covers": [
+        "1.6.A.1"
+      ]
+    },
+    {
+      "heading": "Peak height: how many electrons",
+      "body": "<p>The relative height (more exactly, the area) of each peak is proportional to the <b>number of electrons</b> in that subshell, because twice as many electrons with a given binding energy means twice as many photoelectrons counted at that energy. Only the ratios matter:</p><ul><li>a full s subshell gives a peak of relative height 2;</li><li>a full p subshell gives a peak three times as tall (6 electrons);</li><li>a half-full s subshell (one electron, as in sodium's 3s<sup>1</sup>) gives a peak half as tall as a full s peak.</li></ul><p>The sodium spectrum below shows all of this: four peaks with heights in the ratio 2 : 2 : 6 : 1, for 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>1</sup>.</p><p>Position and height answer different questions. <b>Position tells how strongly</b> the electrons are held; <b>height tells how many</b> there are. The tallest peak (sodium's 2p) is not the hardest to remove; it is simply the most crowded subshell.</p>",
+      "figures": [
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum of sodium. Four peaks: 104 MJ/mol with height 2 (1s), 6.84 MJ/mol with height 2 (2s), 3.67 MJ/mol with height 6 (2p), and 0.50 MJ/mol with height 1 (3s), half as tall as the 1s peak.",
+          "peaks": [
+            {
+              "be": 104,
+              "n": 2
+            },
+            {
+              "be": 6.84,
+              "n": 2
+            },
+            {
+              "be": 3.67,
+              "n": 6
+            },
+            {
+              "be": 0.5,
+              "n": 1,
+              "label": "0.50"
+            }
+          ],
+          "showBE": true
+        }
+      ],
+      "covers": [
+        "1.6.A.1"
+      ]
+    },
+    {
+      "heading": "From spectrum to configuration and element",
+      "body": "<p>Reading a spectrum is a routine you can do the same way every time:</p><ol><li><b>Find the high-energy end.</b> Check the axis; the peak with the largest binding energy (on the left, as AP spectra are drawn) is 1s.</li><li><b>Label peaks in Aufbau order</b> toward lower binding energy: 1s, 2s, 2p, 3s, 3p, then 4s and 3d at the lowest energies when they are present. Each peak is one subshell.</li><li><b>Turn heights into electron counts</b> using a full s peak (2 electrons) as the ruler.</li><li><b>Add the electrons.</b> For a neutral atom the total is the atomic number, which identifies the element.</li></ol><p>The spectrum of phosphorus below has five peaks. From left: 1s (2), 2s (2), 2p (6), 3s (2) and a 3p peak about one and a half times as tall as the 3s peak (3 electrons). Total 2 + 2 + 6 + 2 + 3 = 15: phosphorus, 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>3</sup>. Working backward is just as easy: a configuration tells you how many peaks there will be, how tall each is, and their order in energy.</p><p>PES also catches the subtler parts of the Aufbau model. Potassium's spectrum has a small 4s peak and no 3d peak, which is why its last electron is written 4s<sup>1</sup>. For scandium, [Ar]4s<sup>2</sup>3d<sup>1</sup>, the 4s peak (0.63 MJ/mol) lies at lower binding energy than the 3d peak (0.77 MJ/mol): the 4s electrons are the most loosely held, which is why transition metals lose 4s electrons first.</p>",
+      "figures": [
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum of phosphorus with peaks labeled 1s, 2s, 2p, 3s, 3p. Binding energies 208, 18.7, 13.5, 1.95 and 1.01 MJ/mol. Relative heights 2, 2, 6, 2 and 3.",
+          "peaks": [
+            {
+              "be": 208,
+              "n": 2
+            },
+            {
+              "be": 18.7,
+              "n": 2
+            },
+            {
+              "be": 13.5,
+              "n": 6
+            },
+            {
+              "be": 1.95,
+              "n": 2
+            },
+            {
+              "be": 1.01,
+              "n": 3
+            }
+          ],
+          "showBE": true,
+          "peakLabels": [
+            "1s",
+            "2s",
+            "2p",
+            "3s",
+            "3p"
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Annotate first: write the subshell and the number of electrons above every peak, then add them up."
+      },
+      "covers": [
+        "1.6.A.1"
+      ]
+    },
+    {
+      "heading": "Comparing the spectra of two elements",
+      "body": "<p>Exam questions often show two spectra, or describe how one spectrum differs from another. Two things change from one element to the next:</p><ul><li><b>The nuclear charge.</b> Adding a proton makes the nucleus pull harder on <i>every</i> electron. So a given subshell has a larger binding energy in the element with more protons: its peak sits farther left. The 1s binding energy rises steadily across period 2, from 6.26 MJ/mol in lithium to 84.0 in neon (graph below). The 1s electrons of nitrogen (39.6 MJ/mol) and oxygen (52.6 MJ/mol) are in the same shell with nothing shielding them, so the only difference is 7 versus 8 protons.</li><li><b>The number of electrons.</b> The added electron either makes an existing peak taller (oxygen's 2p peak is taller than nitrogen's, 4 versus 3) or creates a new peak at low binding energy (sodium has a 3s peak that neon lacks).</li></ul><p>Compare sodium and magnesium, drawn on the same axis below (sodium first, then magnesium). Magnesium has 12 protons to sodium's 11, so its 1s, 2s and 2p peaks are all shifted to higher binding energy (1s: 126 versus 104 MJ/mol). Its 3s peak is twice as tall (two electrons versus one) and also at higher energy (0.74 versus 0.50 MJ/mol), because both 3s electrons feel a larger effective nuclear charge (about +2 rather than +1).</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of 1s binding energy versus atomic number for lithium through neon: Li 6.26, Be 11.5, B 19.3, C 28.6, N 39.6, O 52.6, F 67.2, Ne 84.0 MJ/mol. The values rise steadily and more steeply with each added proton.",
+          "xLabel": "Atomic number (Li = 3 to Ne = 10)",
+          "yLabel": "1s binding energy (MJ/mol)",
+          "x": {
+            "min": 2,
+            "max": 11,
+            "ticks": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 90,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90
+            ]
+          },
+          "series": [
+            {
+              "name": "1s peak",
+              "pts": [
+                [
+                  3,
+                  6.26
+                ],
+                [
+                  4,
+                  11.5
+                ],
+                [
+                  5,
+                  19.3
+                ],
+                [
+                  6,
+                  28.6
+                ],
+                [
+                  7,
+                  39.6
+                ],
+                [
+                  8,
+                  52.6
+                ],
+                [
+                  9,
+                  67.2
+                ],
+                [
+                  10,
+                  84.0
+                ]
+              ],
+              "mode": "curve+points"
+            }
+          ],
+          "marks": [
+            {
+              "x": 7,
+              "y": 39.6,
+              "text": "N"
+            },
+            {
+              "x": 8,
+              "y": 52.6,
+              "text": "O"
+            }
+          ],
+          "grid": true
+        },
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum of sodium: peaks at 104 (height 2), 6.84 (height 2), 3.67 (height 6) and 0.50 MJ/mol (height 1).",
+          "peaks": [
+            {
+              "be": 104,
+              "n": 2
+            },
+            {
+              "be": 6.84,
+              "n": 2
+            },
+            {
+              "be": 3.67,
+              "n": 6
+            },
+            {
+              "be": 0.5,
+              "n": 1,
+              "label": "0.50"
+            }
+          ],
+          "showBE": true,
+          "range": [
+            0.3,
+            200
+          ]
+        },
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum of magnesium on the same axis: peaks at 126 (height 2), 9.07 (height 2), 5.31 (height 6) and 0.74 MJ/mol (height 2). Every peak is at a higher binding energy than the matching sodium peak, and the 3s peak is twice as tall.",
+          "peaks": [
+            {
+              "be": 126,
+              "n": 2
+            },
+            {
+              "be": 9.07,
+              "n": 2
+            },
+            {
+              "be": 5.31,
+              "n": 6
+            },
+            {
+              "be": 0.74,
+              "n": 2
+            }
+          ],
+          "showBE": true,
+          "range": [
+            0.3,
+            200
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "To explain a shift between two elements, state the numbers of protons and conclude that the greater nuclear charge attracts electrons in the same subshell more strongly. “More electrons” and “more shielding” are not the reason."
+      },
+      "covers": [
+        "1.6.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Energy balance for a photoelectron",
+      "eq": "KE = hν − BE   (photon energy E = hν = hc/λ)",
+      "meaning": "KE = kinetic energy of the ejected electron; hν = energy of one photon (h = 6.626 × 10<sup>−34</sup> J·s, ν = frequency in s<sup>−1</sup>); BE = binding energy of the electron; c = 2.998 × 10<sup>8</sup> m/s; λ = wavelength (m). Use J for one photon or electron, or MJ/mol for a mole of them",
+      "why": "<p>This is conservation of energy applied to one collision. Before: a photon with energy hν and an electron held in the atom. To free the electron, an amount of energy equal to its binding energy must be spent overcoming the nucleus's attraction. Whatever is left over cannot disappear, so it leaves with the electron as kinetic energy: hν = BE + KE, which rearranges to KE = hν − BE.</p><p>The graph shows what this predicts for neon's 2p electrons (BE = 2.08 MJ/mol). Photons with less energy than 2.08 MJ/mol cannot free them at all. Above that threshold, every extra unit of photon energy becomes one extra unit of kinetic energy, so the line has a slope of 1 and crosses zero at hν = BE. Because the photon energy is fixed and known in a PES experiment, measuring KE gives BE, and electrons from different subshells come out at different speeds. The photon's energy comes from E = hν; with c = λν, E = hc/λ, so short wavelengths (X-rays) carry the large energies needed for core electrons.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of kinetic energy of the photoelectron versus photon energy for a neon 2p electron with binding energy 2.08 MJ/mol. Kinetic energy is zero for photon energies up to 2.08, then rises in a straight line with slope 1, reaching 7.92 MJ/mol at a photon energy of 10 MJ/mol.",
+          "xLabel": "Photon energy (MJ/mol)",
+          "yLabel": "Kinetic energy of electron (MJ/mol)",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 8,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8
+            ]
+          },
+          "series": [
+            {
+              "name": "Ne 2p electron",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2.08,
+                  0
+                ],
+                [
+                  10,
+                  7.92
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "marks": [
+            {
+              "x": 2.08,
+              "y": 0,
+              "text": "BE = 2.08"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Applies to each photoelectron: the photon energy must be at least the binding energy, otherwise no electron of that subshell is ejected. Keep units consistent (all in J per particle or all in MJ/mol). On the AP exam you mainly interpret binding energies; you may be asked to relate photon energy, wavelength and binding energy.",
+      "forms": [
+        "BE = hν − KE",
+        "hν = BE + KE",
+        "λ = hc/E for one photon"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Photons of 100.0 MJ/mol strike neon. Some photoelectrons have a kinetic energy of 95.32 MJ/mol. From which subshell do they come? (Neon: 1s 84.0, 2s 4.68, 2p 2.08 MJ/mol.)</p>",
+          "setup": "BE = hν − KE = 100.0 MJ/mol − 95.32 MJ/mol = 4.68 MJ/mol",
+          "result": "BE = 4.68 MJ/mol: the 2s subshell"
+        },
+        {
+          "situation": "<p>A helium lamp gives ultraviolet photons of wavelength 58.4 nm. What kinetic energy, in MJ/mol, do argon's 3p electrons (BE = 1.52 MJ/mol) have when ejected?</p>",
+          "setup": "E = hc/λ = (6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s)/(58.4 × 10<sup>−9</sup> m) = 3.40 × 10<sup>−18</sup> J; × 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 2.05 × 10<sup>6</sup> J/mol = 2.05 MJ/mol; KE = 2.05 − 1.52",
+          "result": "KE = 0.53 MJ/mol"
+        },
+        {
+          "situation": "<p>Can the same 2.05 MJ/mol photons eject neon's 2p electrons (BE = 2.08 MJ/mol)?</p>",
+          "setup": "KE = 2.05 − 2.08 = −0.03 MJ/mol: a negative kinetic energy is impossible",
+          "result": "No: the photon energy is below the binding energy, so no 2p photoelectrons appear"
+        },
+        {
+          "situation": "<p>What is the longest wavelength of light that can eject a 1s electron from magnesium (BE = 126 MJ/mol)?</p>",
+          "setup": "E per electron = 126 × 10<sup>6</sup> J/mol ÷ 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 2.09 × 10<sup>−16</sup> J; λ = hc/E = (6.626 × 10<sup>−34</sup>)(2.998 × 10<sup>8</sup>)/(2.09 × 10<sup>−16</sup>) m",
+          "result": "λ = 9.5 × 10<sup>−10</sup> m (0.95 nm), an X-ray"
+        }
+      ]
+    },
+    {
+      "name": "Peak height and number of electrons",
+      "eq": "electrons in a subshell ∝ relative peak height;  total electrons = Z − charge",
+      "meaning": "relative peak height = height (or area) of a peak compared with the others in the same spectrum; Z = atomic number; charge = 0 for a neutral atom",
+      "why": "<p>The detector counts photoelectrons. Every electron in a given subshell has the same binding energy, so all of them are counted at the same place on the axis. If one subshell holds six electrons and another holds two, the first produces three times as many photoelectrons, and its peak is three times as tall. That is why heights are only meaningful as ratios: the absolute height depends on how long the experiment runs, but the ratio does not.</p><p>To convert heights into electrons, use a peak whose count you know as a ruler. The 1s peak of any atom beyond helium holds exactly 2 electrons, so electrons in peak i = 2 × (height of peak i ÷ height of the 1s peak). Then add every peak: for a neutral atom the total is Z.</p>",
+      "when": "Use within one spectrum. Real peaks are only ideally proportional to the number of electrons, but AP spectra are drawn exactly proportional. Never compare heights to judge energy: height counts electrons, position measures binding energy.",
+      "forms": [
+        "electrons in peak i = 2 × (height<sub>i</sub>/height<sub>1s</sub>)",
+        "Z = sum of electrons in all peaks (neutral atom)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A spectrum has four peaks with relative heights 1 : 1 : 3 : 0.5, from highest to lowest binding energy. Identify the element.</p>",
+          "setup": "Ruler: 1s = 2 electrons, so heights × 2 → 2, 2, 6, 1; total = 2 + 2 + 6 + 1 = 11",
+          "result": "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>1</sup>: sodium"
+        },
+        {
+          "situation": "<p>A spectrum has five peaks with relative heights 1.0, 1.0, 3.0, 1.0 and 2.0. Identify the element and its number of unpaired electrons.</p>",
+          "setup": "× 2 → 2, 2, 6, 2, 4: 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>4</sup>; total 16",
+          "result": "Sulfur, with 2 unpaired 3p electrons"
+        },
+        {
+          "situation": "<p>Predict the spectrum of chlorine: how many peaks, and how tall is the lowest-energy peak compared with the 1s peak?</p>",
+          "setup": "Cl = 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>5</sup>: five subshells; 3p height = 5/2 × 1s height",
+          "result": "Five peaks; the 3p peak is 2.5 times as tall as the 1s peak"
+        },
+        {
+          "situation": "<p>A particle's spectrum has three peaks with heights 2 : 2 : 6 and a 1s peak above 100 MJ/mol, far above neon's 84.0 MJ/mol. What is it?</p>",
+          "setup": "Electrons = 2 + 2 + 6 = 10; a 1s binding energy above 100 MJ/mol means more protons than neon's 10, matching sodium's 11 (Na 1s: 104 MJ/mol); charge = 11 − 10",
+          "result": "Na<sup>+</sup>, isoelectronic with neon"
+        }
+      ]
+    },
+    {
+      "name": "Converting energy units: per mole and per electron",
+      "eq": "energy per electron (J) = energy per mole (J/mol) ÷ N<sub>A</sub>;  1 MJ/mol = 1000 kJ/mol = 10<sup>6</sup> J/mol",
+      "meaning": "N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup> (Avogadro's number); MJ = megajoule = 10<sup>6</sup> J; kJ = kilojoule = 10<sup>3</sup> J",
+      "why": "<p>A mole is a count, like a dozen (topic 1.1). If one electron needs E joules to be removed, a mole of those electrons needs N<sub>A</sub> × E joules, so dividing a molar energy by N<sub>A</sub> gives the energy for one electron. PES data are reported per mole because the numbers are convenient: a few MJ/mol rather than about 10<sup>−18</sup> J. Ionization energies are usually listed in kJ/mol, so multiply MJ/mol by 1000 to compare a PES peak with an ionization energy table.</p>",
+      "when": "Use whenever you combine PES values with photon energies (hν and hc/λ give the energy of one photon in J) or with ionization energies in kJ/mol.",
+      "forms": [
+        "energy per mole = energy per electron × N<sub>A</sub>",
+        "kJ/mol = MJ/mol × 1000"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Sodium's 3s peak is at 0.50 MJ/mol. Express this in kJ/mol and compare it with sodium's first ionization energy, 496 kJ/mol.</p>",
+          "setup": "0.50 MJ/mol × 1000 kJ/MJ",
+          "result": "500 kJ/mol, the same as the first ionization energy to two significant figures"
+        },
+        {
+          "situation": "<p>How much energy, in joules, is needed to remove one 3s electron from one sodium atom, and what is the longest wavelength of light that can do it?</p>",
+          "setup": "E = 0.50 × 10<sup>6</sup> J/mol ÷ 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 8.3 × 10<sup>−19</sup> J; λ = hc/E = (6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s)/(8.3 × 10<sup>−19</sup> J)",
+          "result": "8.3 × 10<sup>−19</sup> J per electron; λ = 2.4 × 10<sup>−7</sup> m (240 nm, ultraviolet)"
+        },
+        {
+          "situation": "<p>The first ionization energy of argon is 1521 kJ/mol. At what binding energy, in MJ/mol, should the lowest-energy peak of argon's spectrum appear?</p>",
+          "setup": "1521 kJ/mol ÷ 1000 kJ/MJ",
+          "result": "1.52 MJ/mol (the 3p peak)"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "photoelectron spectroscopy (PES)",
+      "def": "A technique that ejects electrons from gaseous atoms with high-energy photons and measures their energies to find the binding energy of each subshell."
+    },
+    {
+      "term": "photoelectron",
+      "def": "An electron ejected from an atom by a photon."
+    },
+    {
+      "term": "photon",
+      "def": "A particle of light with energy E = hν = hc/λ."
+    },
+    {
+      "term": "binding energy",
+      "def": "The energy needed to remove an electron from a particular subshell of an atom or ion; larger when the electron is closer to the nucleus and feels a greater effective nuclear charge."
+    },
+    {
+      "term": "kinetic energy (of a photoelectron)",
+      "def": "The energy of motion the ejected electron carries away: photon energy minus binding energy."
+    },
+    {
+      "term": "photoelectron spectrum",
+      "def": "A graph of the relative number of electrons (y-axis) against binding energy (x-axis, usually increasing to the left); each peak is one subshell."
+    },
+    {
+      "term": "relative peak height",
+      "def": "The height of a peak compared with the others in the same spectrum; proportional to the number of electrons in that subshell."
+    },
+    {
+      "term": "MJ/mol",
+      "def": "Megajoules per mole, the usual unit of binding energy in PES; 1 MJ/mol = 1000 kJ/mol."
+    },
+    {
+      "term": "first ionization energy",
+      "def": "The energy to remove the most loosely held electron from a gaseous atom; equal to the binding energy of the lowest-energy PES peak."
+    },
+    {
+      "term": "effective nuclear charge",
+      "def": "The net positive charge felt by an electron after shielding by electrons closer to the nucleus."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Identifying an element from its spectrum",
+      "problem": "<p>The photoelectron spectrum of a neutral element is shown below. Write its electron configuration, identify the element, and give its first ionization energy in kJ/mol.</p>",
+      "figures": [
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum with five peaks: 151 MJ/mol (height 2), 12.1 (height 2), 7.79 (height 6), 1.09 (height 2) and 0.58 MJ/mol (height 1).",
+          "peaks": [
+            {
+              "be": 151,
+              "n": 2
+            },
+            {
+              "be": 12.1,
+              "n": 2
+            },
+            {
+              "be": 7.79,
+              "n": 6
+            },
+            {
+              "be": 1.09,
+              "n": 2
+            },
+            {
+              "be": 0.58,
+              "n": 1
+            }
+          ],
+          "showBE": true
+        }
+      ],
+      "steps": [
+        "<p><b>Find the high-energy end.</b> The axis increases to the left, so the 151 MJ/mol peak on the left is 1s.</p>",
+        "<p><b>Assign subshells in Aufbau order</b> toward lower binding energy: 151 (1s), 12.1 (2s), 7.79 (2p), 1.09 (3s), 0.58 (3p). The big gaps (151 to 12.1, and 7.79 to 1.09) separate the shells.</p>",
+        "<p><b>Convert heights to electrons</b> with the 1s peak (2 electrons) as the ruler: 2, 2, 6, 2 and 1 (the last peak is half the height of 1s).</p>",
+        "<p><b>Add them:</b> 2 + 2 + 6 + 2 + 1 = 13 electrons, so Z = 13 for a neutral atom: aluminum, 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>1</sup>.</p>",
+        "<p><b>First ionization energy</b> = binding energy of the most loosely held electron, the lowest-energy peak: 0.58 MJ/mol × 1000 = 580 kJ/mol (tables give 578 kJ/mol).</p>"
+      ],
+      "answer": "1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>1</sup>: aluminum, first ionization energy about 580 kJ/mol"
+    },
+    {
+      "title": "Explaining a shift between two spectra",
+      "problem": "<p>The 1s peak of magnesium is at 126 MJ/mol, and the 1s peak of sodium is at 104 MJ/mol. Explain this difference in terms of atomic structure, and predict how the 3s peaks of the two spectra differ.</p>",
+      "steps": [
+        "<p><b>Identify what is the same.</b> Both peaks are 1s electrons: same shell, closest to the nucleus, with no electrons between them and the nucleus to shield them. Distance and shielding cannot explain the difference.</p>",
+        "<p><b>Identify what is different.</b> Magnesium has 12 protons and sodium 11. Magnesium's nucleus has the greater charge.</p>",
+        "<p><b>Apply Coulomb's law.</b> A greater nuclear charge attracts the 1s electrons more strongly (and pulls them slightly closer), so more energy is needed to remove one: a larger binding energy, 126 versus 104 MJ/mol.</p>",
+        "<p><b>Predict the 3s peaks.</b> Magnesium has two 3s electrons and sodium one, so magnesium's 3s peak is twice as tall. Both atoms have 10 core electrons shielding the 3s electrons, so the effective nuclear charge is about +2 for Mg and +1 for Na; magnesium's 3s peak is at a higher binding energy (0.74 versus 0.50 MJ/mol).</p>"
+      ],
+      "answer": "Mg has more protons (12 versus 11), so its nucleus attracts electrons in the same 1s subshell more strongly; its 3s peak is twice as tall and at higher binding energy."
+    },
+    {
+      "title": "From kinetic energies to binding energies",
+      "problem": "<p>X-ray photons with an energy of 120.0 MJ/mol strike gaseous sodium atoms. Photoelectrons are detected with kinetic energies of 16.0, 113.16, 116.33 and 119.50 MJ/mol. (a) Find the binding energy of each group and assign it to a subshell. (b) Calculate the wavelength of the X-rays.</p>",
+      "steps": [
+        "<p><b>What connects the data?</b> Conservation of energy: BE = photon energy − KE, all in MJ/mol.</p>",
+        "<p><b>Calculate each BE:</b> 120.0 − 16.0 = 104 MJ/mol; 120.0 − 113.16 = 6.84 MJ/mol; 120.0 − 116.33 = 3.67 MJ/mol; 120.0 − 119.50 = 0.50 MJ/mol.</p>",
+        "<p><b>Assign subshells.</b> The slowest electrons are held most tightly: 104 MJ/mol is 1s, 6.84 is 2s, 3.67 is 2p and 0.50 is 3s, matching sodium's four subshells.</p>",
+        "<p><b>Energy of one photon.</b> Divide the molar energy by Avogadro's number: 120.0 × 10<sup>6</sup> J/mol ÷ 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 1.993 × 10<sup>−16</sup> J.</p>",
+        "<p><b>Wavelength from E = hc/λ:</b> λ = hc/E = (6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s) ÷ (1.993 × 10<sup>−16</sup> J) = 9.97 × 10<sup>−10</sup> m, about 1.00 nm.</p>"
+      ],
+      "answer": "BE = 104 (1s), 6.84 (2s), 3.67 (2p) and 0.50 (3s) MJ/mol; λ = 9.97 × 10<sup>−10</sup> m"
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Reading the binding-energy axis left to right as increasing, and calling the rightmost peak 1s.",
+      "right": "On AP spectra binding energy increases to the left; the 1s peak is the leftmost. Check the axis numbers before assigning."
+    },
+    {
+      "wrong": "Counting each peak as one electron or one shell (five peaks means five electrons or five shells).",
+      "right": "Each peak is one subshell. Magnesium has four peaks (1s, 2s, 2p, 3s) in three shells, with 12 electrons in total."
+    },
+    {
+      "wrong": "The tallest peak belongs to the electrons that are hardest to remove.",
+      "right": "Height counts electrons; position measures binding energy. The 2p peak of neon is the tallest because it has 6 electrons, while 1s has the highest binding energy."
+    },
+    {
+      "wrong": "Magnesium's 1s peak is at higher energy because magnesium has more electrons (or more shielding).",
+      "right": "1s electrons are not shielded; the reason is the greater nuclear charge (12 protons versus 11), which attracts the 1s electrons more strongly."
+    },
+    {
+      "wrong": "The peak with the highest binding energy gives the first ionization energy.",
+      "right": "The first electron removed is the most loosely held one, so the first ionization energy is the binding energy of the lowest-energy (rightmost) peak."
+    },
+    {
+      "wrong": "A PES peak at 0.50 MJ/mol means 0.50 kJ/mol.",
+      "right": "1 MJ/mol = 1000 kJ/mol, so 0.50 MJ/mol = 500 kJ/mol."
+    },
+    {
+      "wrong": "The 3d peak of scandium should be at lower binding energy than the 4s peak because 3d fills after 4s.",
+      "right": "In scandium the 4s peak (0.63 MJ/mol) is at lower binding energy than the 3d peak (0.77 MJ/mol): 4s electrons are the most loosely held and are removed first."
+    }
+  ],
+  "details": [
+    "PES is done on gaseous atoms, so each spectrum reflects isolated atoms with no bonding.",
+    "The instrument measures the kinetic energy of the photoelectrons; binding energy is calculated as photon energy − kinetic energy.",
+    "Binding energies are reported in MJ/mol; multiply by 1000 to compare with ionization energies in kJ/mol.",
+    "The number of peaks equals the number of occupied subshells: H and He have one peak, Li and Be two, B through Ne three.",
+    "Within a shell the s peak is at higher binding energy than the p peak, and the gap between shells is much larger than the gap between s and p of the same shell.",
+    "The 1s binding energy increases with every added proton across a period, because 1s electrons are not shielded.",
+    "Heights are relative: a full s subshell is 2 units, a full p subshell 6 units, a half-filled s subshell (3s<sup>1</sup>) 1 unit.",
+    "The lowest-binding-energy peak equals the first ionization energy; PES measures every subshell of the neutral atom in one experiment, whereas successive ionization energies remove one electron at a time from ever more positive ions.",
+    "Core electrons need X-ray photons; ultraviolet photons only have enough energy to eject valence electrons.",
+    "A peak for 3d appears from scandium onward, and it lies at higher binding energy than the 4s peak.",
+    "Peak heights are “ideally” proportional to electron numbers; AP spectra are drawn as exactly proportional."
+  ],
+  "exam": "<p>PES appears in almost every exam. Multiple-choice questions show a spectrum and ask you to identify the element, to name the subshell of a labeled peak, to say which peak corresponds to the valence electrons or the first ionization energy, or to choose how a spectrum would change for a different element (peaks shifted left for more protons, a taller or new peak for more electrons). Some show two spectra on the same axis and ask which belongs to which element.</p><p>Free-response questions ask you to <i>explain</i>: why a peak is at a higher binding energy in one element than in another, why two peaks of one spectrum have different energies, or why one peak is taller than another. A scoring answer identifies the subshells involved, compares the number of protons (and shielding or distance where it differs), and concludes which electrons experience the stronger Coulombic attraction. For heights, it says that height is proportional to the number of electrons in the subshell.</p>",
+  "checks": [
+    {
+      "q": "<p>The photoelectron spectrum of a neutral element is shown below. Which element is it?</p>",
+      "figures": [
+        {
+          "type": "pes",
+          "alt": "Photoelectron spectrum with five peaks: 178 MJ/mol (height 2), 15.1 (height 2), 10.3 (height 6), 1.46 (height 2) and 0.79 MJ/mol (height 2).",
+          "peaks": [
+            {
+              "be": 178,
+              "n": 2
+            },
+            {
+              "be": 15.1,
+              "n": 2
+            },
+            {
+              "be": 10.3,
+              "n": 6
+            },
+            {
+              "be": 1.46,
+              "n": 2
+            },
+            {
+              "be": 0.79,
+              "n": 2
+            }
+          ],
+          "showBE": true
+        }
+      ],
+      "choices": [
+        "Magnesium",
+        "Neon",
+        "Silicon",
+        "Sulfur"
+      ],
+      "answer": 2,
+      "rationales": [
+        "Magnesium (1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>) has only four peaks; this spectrum has a fifth, 3p, peak.",
+        "Neon has three peaks (1s, 2s, 2p); counting peaks as shells or misreading heights leads here.",
+        "Correct. Heights 2, 2, 6, 2, 2 give 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>2</sup>, 14 electrons: silicon.",
+        "Sulfur has four 3p electrons, so its last peak would be twice as tall as the 3s peak; here the 3p peak equals the 3s peak (2 electrons)."
+      ]
+    },
+    {
+      "q": "<p>The 1s peak of oxygen is at 52.6 MJ/mol and the 1s peak of nitrogen is at 39.6 MJ/mol. Which statement best explains the difference?</p>",
+      "choices": [
+        "Oxygen has more electrons, which add to the attraction for the 1s electrons.",
+        "Oxygen has more protons, so its nucleus attracts electrons in the 1s subshell more strongly.",
+        "Oxygen's 1s electrons are farther from the nucleus.",
+        "Oxygen's 1s electrons are shielded by more core electrons."
+      ],
+      "answer": 1,
+      "rationales": [
+        "Electrons repel other electrons; they do not add to the attraction for the 1s electrons. The difference comes from the nucleus.",
+        "Correct. Both 1s subshells are closest to the nucleus with nothing shielding them; 8 protons attract them more strongly than 7, so the binding energy is larger.",
+        "A larger binding energy means the electrons are held more strongly; the greater nuclear charge pulls oxygen's 1s electrons slightly closer, not farther.",
+        "No electrons lie inside the 1s subshell, so 1s electrons are not shielded in either atom."
+      ]
+    },
+    {
+      "q": "<p>In the photoelectron spectrum of neon, the 2p peak is three times as tall as the 2s peak. What does this show?</p>",
+      "choices": [
+        "The 2p electrons are held three times as strongly as the 2s electrons.",
+        "There are three times as many electrons in the 2p subshell as in the 2s subshell.",
+        "The 2p subshell is three times as far from the nucleus as the 2s subshell."
+      ],
+      "answer": 1,
+      "rationales": [
+        "Peak height does not measure how strongly electrons are held; that is the peak's position, and 2p is actually held less strongly (2.08 versus 4.68 MJ/mol).",
+        "Correct. Height is proportional to the number of electrons: 6 in 2p versus 2 in 2s.",
+        "Height has nothing to do with distance; distance and attraction show up in the binding energy (position)."
+      ]
+    },
+    {
+      "q": "<p>In a photoelectron spectrum drawn as on the AP exam (binding energy increasing to the left), what does the peak farthest to the right represent?</p>",
+      "choices": [
+        "The valence electrons, which are removed most easily",
+        "The 1s electrons, which are closest to the nucleus",
+        "The subshell with the most electrons"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. The rightmost peak has the lowest binding energy: the outermost electrons, whose binding energy equals the first ionization energy.",
+        "The 1s peak has the highest binding energy, so it is at the far left; this choice reads the axis backward.",
+        "Position shows binding energy, not number of electrons; the number is shown by the height."
+      ]
+    },
+    {
+      "q": "<p>Photons of 10.00 MJ/mol strike neon atoms (1s 84.0, 2s 4.68, 2p 2.08 MJ/mol). Electrons are detected with a kinetic energy of 5.32 MJ/mol. From which subshell do they come?</p>",
+      "choices": [
+        "1s",
+        "2p",
+        "2s"
+      ],
+      "answer": 2,
+      "rationales": [
+        "1s electrons need 84.0 MJ/mol to be removed; 10.00 MJ/mol photons cannot eject them at all.",
+        "2p electrons would leave with 10.00 − 2.08 = 7.92 MJ/mol of kinetic energy, not 5.32.",
+        "Correct. BE = 10.00 − 5.32 = 4.68 MJ/mol, the binding energy of the 2s electrons."
+      ]
+    }
+  ],
+  "summary": [
+    "In PES, photons of known energy eject electrons from gaseous atoms; photon energy = binding energy + kinetic energy, so measuring kinetic energy gives binding energy.",
+    "Each peak is one subshell; on AP spectra binding energy increases to the left, so 1s is the leftmost peak and the valence electrons are the rightmost.",
+    "Peak position (binding energy) is larger for electrons closer to the nucleus and for electrons that feel a greater effective nuclear charge.",
+    "Peak height is proportional to the number of electrons in the subshell; adding the electrons of all peaks gives Z for a neutral atom.",
+    "Large gaps separate shells; s and p peaks of the same shell are close, with s at higher binding energy.",
+    "An element with more protons has every matching peak at a higher binding energy, because its nucleus attracts those electrons more strongly.",
+    "The lowest-binding-energy peak is the first ionization energy (1 MJ/mol = 1000 kJ/mol)."
+  ]
+}

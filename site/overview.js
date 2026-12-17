@@ -273,7 +273,7 @@
     return [h('td', { class: 'ov-barcell' }, h('div', { class: 'bar' }, frac === null || frac === undefined ? null : h('i', { style: { width: Math.max(1, Math.round(frac * 100)) + '%' } }))),
       h('td', { class: 'num ov-val', text: text })]
   }
-  /** Column widths for a fixed-layout table, so the tables of the six units line up (widths are in overview.css). */
+  /** Column widths for a fixed-layout table, so the tables of every unit line up (widths are in overview.css). */
   function cols(names) { return h('colgroup', null, names.map(function (n) { return h('col', { class: n }) })) }
   function unitTable(an, rows) {
     return h('table', { class: 'ov-table ov-units' },

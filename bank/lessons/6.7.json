@@ -1,0 +1,1051 @@
+{
+  "kind": "lesson",
+  "topic": "6.7",
+  "minutes": 35,
+  "hook": "Burning methane in a gas stove releases a lot of heat, yet breaking any bond in methane or oxygen costs energy. So where does the heat of a flame actually come from, and can you predict how much there will be just by looking at the bonds?",
+  "goals": [
+    "Explain, in terms of potential energy, why breaking a bond absorbs energy and forming a bond releases energy",
+    "Count the bonds broken and formed in a reaction from Lewis structures and balanced coefficients",
+    "Calculate an estimate of ΔH for a reaction from a table of average bond enthalpies",
+    "Justify whether a reaction is exothermic or endothermic by comparing the energy absorbed in breaking bonds with the energy released in forming bonds",
+    "Explain why a ΔH from bond enthalpies is only an estimate and how it can differ from other values",
+    "Calculate an unknown bond enthalpy from a known ΔH"
+  ],
+  "builds": [
+    "2.2",
+    "2.5",
+    "6.1",
+    "6.2",
+    "6.6"
+  ],
+  "sections": [
+    {
+      "heading": "A reaction takes bonds apart and builds new ones",
+      "body": "<p>In a chemical reaction no atoms are created or destroyed; they only change partners. Take hydrogen burning in chlorine:</p><p>H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2 HCl(g)</p><p>Every H atom starts out bonded to another H atom and ends up bonded to a Cl atom. For that to happen, the H–H bond and the Cl–Cl bond must come apart, and two new H–Cl bonds must form. Every reaction you will meet in this course can be described the same way: <b>some bonds are broken and some bonds are formed</b>, and each of those events changes the potential energy of the system.</p><p>To keep track of the energy, chemists use an imaginary two-step route: first break every bond in the reactant molecules, leaving a pile of separate gaseous atoms; then let those atoms join into the product molecules. The figure shows this for three molecules of each reactant. Real molecules do not fall apart completely and then reassemble (in a real collision some bonds stretch while others begin to form), but the energy change between the same starting and ending substances does not depend on the route taken. So the imaginary route gives the same energy bookkeeping as the real one, and it is much easier to count.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Three boxes. Before: 3 H2 molecules and 3 Cl2 molecules. Middle, the imaginary step: all bonds broken, 6 separate H atoms and 6 separate Cl atoms. After: 6 HCl molecules. The same 6 H and 6 Cl atoms appear in every box.",
+          "atoms": {
+            "H": {
+              "label": "H",
+              "size": 0.6,
+              "tone": 1
+            },
+            "Cl": {
+              "label": "Cl",
+              "size": 1.0,
+              "tone": 3
+            }
+          },
+          "boxes": [
+            {
+              "title": "Reactants: 3 H<sub>2</sub> + 3 Cl<sub>2</sub>",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "H",
+                    "H"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "Cl",
+                    "Cl"
+                  ],
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "title": "All bonds broken (imaginary)",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "H"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "Products: 6 HCl",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "Cl",
+                    "H"
+                  ],
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Every reaction is bonds broken plus bonds formed; the enthalpy change of the reaction is the balance between the energy those two events absorb and release."
+      },
+      "covers": [
+        "6.7.A.1"
+      ]
+    },
+    {
+      "heading": "Why breaking a bond absorbs energy and forming one releases it",
+      "body": "<p>Recall the potential-energy picture of a covalent bond from Unit 2. Two atoms that share electrons are pulled together because each nucleus is attracted to the shared electrons. If the nuclei come too close, nucleus–nucleus and electron–electron repulsions take over. At the bond length the attractions and repulsions balance and the potential energy is at its lowest: the bonded atoms sit at the bottom of an energy well.</p><p><b>Breaking the bond means pulling the atoms out of the well</b>, against the attraction that holds them together. That takes energy, the same way lifting a ball out of a hole takes energy. The energy needed to climb from the bottom of the well to zero (the separated atoms) is the depth of the well. In a real reaction that energy comes from the kinetic energy of colliding molecules or from the surroundings.</p><p><b>Forming the bond is the reverse</b>: the atoms fall into the well, their potential energy drops, and the same amount of energy is released. In a gas or a solution the released energy ends up as faster-moving particles, which the surroundings feel as heat.</p><p>The graph shows three wells. The H–H well (436 kJ/mol deep) is almost as deep as the H–Cl well (431 kJ/mol), and both are much deeper than the Cl–Cl well (242 kJ/mol). A deeper well is a stronger bond: more energy to break, and more energy released when it forms.</p>",
+      "figures": [
+        {
+          "type": "pewell",
+          "alt": "Potential energy versus internuclear distance for three bonds. The H–H curve has its minimum at 74 pm and −436 kJ/mol; the H–Cl curve has its minimum at 127 pm and −431 kJ/mol; the Cl–Cl curve has its minimum at 199 pm and −242 kJ/mol. Zero energy is the separated atoms; breaking a bond means climbing from the minimum up to zero.",
+          "showValues": true,
+          "curves": [
+            {
+              "label": "H–H",
+              "r0": 74,
+              "depth": 436
+            },
+            {
+              "label": "H–Cl",
+              "r0": 127,
+              "depth": 431
+            },
+            {
+              "label": "Cl–Cl",
+              "r0": 199,
+              "depth": 242
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Breaking a bond never releases energy. When a fuel burns, the energy comes out when the new, stronger bonds of the products form."
+      },
+      "covers": [
+        "6.7.A.1"
+      ]
+    },
+    {
+      "heading": "Bond enthalpy: one number for each kind of bond",
+      "body": "<p>The <b>bond enthalpy</b> (also called bond energy or bond dissociation energy) is the energy needed to break one mole of a particular bond in gaseous molecules, giving gaseous atoms or fragments. For hydrogen:</p><p>H<sub>2</sub>(g) → 2 H(g)    ΔH = +436 kJ/mol</p><p>Because breaking a bond always absorbs energy, a bond enthalpy is <b>always a positive number</b>. Forming 1 mol of the same bond from gaseous atoms has ΔH = −436 kJ/mol. The unit kJ/mol means kilojoules per mole of bonds.</p><p>The table lists the values used in this lesson. Read it for patterns:</p><ul><li><b>More shared pairs, stronger bond.</b> C–C 347, C=C 614, C≡C 839 kJ/mol. More shared electrons pull the nuclei closer, so multiple bonds are also shorter.</li><li><b>A double bond is less than twice a single bond.</b> 614 is less than 2 × 347 = 694. A single bond is one σ (sigma) bond, formed by head-on overlap of orbitals between the nuclei. A double bond is one σ bond plus one π (pi) bond, formed by side-by-side overlap of p orbitals above and below the bond axis, which is less effective. The π bond adds only 614 − 347 = 267 kJ/mol here.</li><li><b>Bigger atoms, weaker bonds.</b> H–F 567, H–Cl 431, H–Br 366, H–I 299 kJ/mol: down the group the halogen atom is larger, the bond is longer and the shared electrons are farther from the nuclei.</li></ul>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Average bond enthalpies in kJ/mol. H–H 436, C–H 413, C–C 347, C=C 614, C≡C 839, C=O 745 (799 in CO2), O–H 463, O=O 495, O–O 146, N–H 391, N≡N 941, C–Cl 339, I–I 151, H–F 567, H–Cl 431, H–Br 366, H–I 299, F–F 155, Cl–Cl 242, Br–Br 193.",
+          "headers": [
+            "Bond",
+            "kJ/mol",
+            "Bond",
+            "kJ/mol",
+            "Bond",
+            "kJ/mol"
+          ],
+          "rows": [
+            [
+              "H–H",
+              "436",
+              "O–H",
+              "463",
+              "H–F",
+              "567"
+            ],
+            [
+              "C–H",
+              "413",
+              "O=O",
+              "495",
+              "H–Cl",
+              "431"
+            ],
+            [
+              "C–C",
+              "347",
+              "O–O",
+              "146",
+              "H–Br",
+              "366"
+            ],
+            [
+              "C=C",
+              "614",
+              "N–H",
+              "391",
+              "H–I",
+              "299"
+            ],
+            [
+              "C≡C",
+              "839",
+              "N≡N",
+              "941",
+              "F–F",
+              "155"
+            ],
+            [
+              "C=O",
+              "745",
+              "C–Cl",
+              "339",
+              "Cl–Cl",
+              "242"
+            ],
+            [
+              "C=O in CO<sub>2</sub>",
+              "799",
+              "I–I",
+              "151",
+              "Br–Br",
+              "193"
+            ]
+          ],
+          "caption": "Average bond enthalpies (gas phase). On the exam, the values you need are always given in the question."
+        }
+      ],
+      "covers": [
+        "6.7.A.1",
+        "6.7.A.2"
+      ]
+    },
+    {
+      "heading": "Why the values in the table are averages",
+      "body": "<p>A C–H bond is not exactly the same in every molecule. The electrons in a bond are affected by the atoms around it, so a C–H bond in CH<sub>4</sub>, in CHCl<sub>3</sub> and in C<sub>2</sub>H<sub>5</sub>OH each needs a slightly different energy to break. Even inside one methane molecule, removing the four H atoms one at a time takes four noticeably different amounts of energy (from roughly 340 to roughly 460 kJ/mol), because each step starts from a different fragment.</p><p>A table cannot list every bond in every molecule, so it lists an <b>average bond enthalpy</b>: the typical value of that bond, averaged over many compounds. That is why a ΔH calculated from bond enthalpies is an <b>estimate</b>, usually within a few percent of the measured value.</p><p>Two further limits are worth knowing:</p><ul><li><b>The values are for gases.</b> A bond enthalpy assumes the molecules are free gas molecules. If a reactant or product is a liquid or solid, its intermolecular attractions also have to be overcome or are also formed, and the table ignores that energy. The estimate is then worse.</li><li><b>Some tables give special values.</b> The C=O bonds in CO<sub>2</sub> are stronger (799 kJ/mol) than a typical C=O bond (745 kJ/mol). Always use exactly the values the question gives you.</li></ul>",
+      "callout": {
+        "kind": "exam",
+        "text": "If a question asks why a ΔH from bond enthalpies differs from an accurate value, the expected answer is that tabulated bond enthalpies are averages over many compounds, not the values for the bonds in these particular molecules."
+      },
+      "covers": [
+        "6.7.A.2"
+      ]
+    },
+    {
+      "heading": "Building the equation: a trip through free atoms",
+      "body": "<p>Now put the pieces together for the combustion of methane, with water as a gas:</p><p>CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(g)</p><p><b>Step 1: break every bond in the reactants.</b> One CH<sub>4</sub> has four C–H bonds; two O<sub>2</sub> molecules have two O=O bonds. Energy absorbed = 4(413) + 2(495) = 2642 kJ. This step is uphill, so its ΔH is +2642 kJ.</p><p><b>Step 2: form every bond in the products.</b> One CO<sub>2</sub> has two C=O bonds; two H<sub>2</sub>O molecules have four O–H bonds. Energy released = 2(799) + 4(463) = 3450 kJ. This step is downhill, so its ΔH is −3450 kJ.</p><p><b>Add the two steps.</b> ΔH = (+2642) + (−3450) = −808 kJ/mol<sub>rxn</sub>.</p><p>Written in general, the energy absorbed is a plus term and the energy released is a minus term:</p><p><b>ΔH ≈ Σ(bond enthalpies of bonds broken) − Σ(bond enthalpies of bonds formed)</b></p><p>In the diagram the climb (arrow B) is the energy absorbed to reach the separated atoms and the drop (arrow F) is the energy released when the product bonds form. Because the drop is bigger than the climb, the products end below the reactants and the reaction is exothermic. The \"peak\" here is not a transition state: it is the level of the separated atoms on the imaginary route.</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Enthalpy diagram for the combustion of methane by the imaginary route. The reactants CH4 + 2 O2 are at 0 kJ. Arrow B rises 2642 kJ to the level of the separated atoms (C + 4 H + 4 O). Arrow F falls 3450 kJ from the atoms to the products CO2 + 2 H2O at −808 kJ. Arrow ΔH spans from 0 down to −808 kJ.",
+          "yLabel": "Enthalpy (kJ)",
+          "showValues": true,
+          "path": [
+            {
+              "e": 0,
+              "label": "CH<sub>4</sub> + 2 O<sub>2</sub>"
+            },
+            {
+              "ts": 2642,
+              "label": "C + 4 H + 4 O (atoms)"
+            },
+            {
+              "e": -808,
+              "label": "CO<sub>2</sub> + 2 H<sub>2</sub>O"
+            }
+          ],
+          "arrows": [
+            {
+              "label": "B",
+              "from": 0,
+              "to": 2642,
+              "at": 0.18
+            },
+            {
+              "label": "F",
+              "from": 2642,
+              "to": -808,
+              "at": 0.82
+            },
+            {
+              "label": "ΔH",
+              "from": 0,
+              "to": -808,
+              "at": 0.97
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Bond enthalpies: broken minus formed (reactants first). Enthalpies of formation (topic 6.8): products minus reactants. The orders are opposite because a bond enthalpy is the energy to take a bond apart, while a formation enthalpy is the energy to build a compound up."
+      },
+      "covers": [
+        "6.7.A.1",
+        "6.7.A.2"
+      ]
+    },
+    {
+      "heading": "Counting bonds: draw every structure first",
+      "body": "<p>Almost every error in a bond-enthalpy problem is a counting error, so count in a fixed way:</p><ol><li><b>Draw the Lewis structure</b> of every reactant and product (topic 2.5). Only a structure shows whether a bond is single, double or triple: O<sub>2</sub> has a double bond, N<sub>2</sub> a triple bond, CO<sub>2</sub> two double bonds.</li><li><b>Count each bond type in one molecule</b>, then <b>multiply by the coefficient</b>. Two H<sub>2</sub>O molecules have 2 × 2 = 4 O–H bonds.</li><li><b>A multiple bond is one bond with its own value.</b> A C=O bond uses the C=O value once; it is not two C–O single bonds.</li><li><b>Lone pairs are not bonds</b> and are never counted, and neither are intermolecular attractions.</li><li>Write two columns, \"broken\" and \"formed\", with one line per bond type: count × bond enthalpy.</li></ol><p>A useful shortcut: a bond that is present, unchanged, on both sides can be left out of both columns, because adding and subtracting the same energy changes nothing. For C<sub>2</sub>H<sub>4</sub> + H<sub>2</sub> → C<sub>2</sub>H<sub>6</sub>, the four C–H bonds of ethene survive, so you only need C=C and H–H broken and C–C plus two new C–H formed. Counting every bond gives the same answer and is the safer habit when you are unsure.</p>",
+      "figures": [
+        {
+          "type": "lewis",
+          "alt": "Lewis structures of the four species in methane combustion. CH4: carbon with four single bonds to H. O2: two O atoms joined by a double bond, each with two lone pairs. CO2: O=C=O with two double bonds, each O with two lone pairs. H2O: O with two single bonds to H and two lone pairs.",
+          "resonance": false,
+          "structures": [
+            {
+              "label": "CH<sub>4</sub>: 4 C–H",
+              "atoms": [
+                {
+                  "el": "C",
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "el": "H",
+                  "x": -1,
+                  "y": 0
+                },
+                {
+                  "el": "H",
+                  "x": 1,
+                  "y": 0
+                },
+                {
+                  "el": "H",
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "el": "H",
+                  "x": 0,
+                  "y": -1
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  3,
+                  1
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ]
+              ]
+            },
+            {
+              "label": "O<sub>2</sub>: 1 O=O",
+              "atoms": [
+                {
+                  "el": "O",
+                  "x": 0,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "O",
+                  "x": 1,
+                  "y": 0,
+                  "lp": 2
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  2
+                ]
+              ]
+            },
+            {
+              "label": "CO<sub>2</sub>: 2 C=O",
+              "atoms": [
+                {
+                  "el": "C",
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "el": "O",
+                  "x": -1,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "O",
+                  "x": 1,
+                  "y": 0,
+                  "lp": 2
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ]
+            },
+            {
+              "label": "H<sub>2</sub>O: 2 O–H",
+              "atoms": [
+                {
+                  "el": "O",
+                  "x": 0,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": -0.8,
+                  "y": -0.6
+                },
+                {
+                  "el": "H",
+                  "x": 0.8,
+                  "y": -0.6
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "alt": "Bond count for CH4 + 2 O2 → CO2 + 2 H2O. Broken: 4 C–H at 413 = 1652 kJ and 2 O=O at 495 = 990 kJ, total 2642 kJ. Formed: 2 C=O at 799 = 1598 kJ and 4 O–H at 463 = 1852 kJ, total 3450 kJ. ΔH = 2642 − 3450 = −808 kJ/mol of reaction.",
+          "headers": [
+            "Column",
+            "Bond",
+            "Count",
+            "Energy (kJ)"
+          ],
+          "rows": [
+            [
+              "Broken",
+              "C–H",
+              "1 × 4 = 4",
+              "4(413) = 1652"
+            ],
+            [
+              "Broken",
+              "O=O",
+              "2 × 1 = 2",
+              "2(495) = 990"
+            ],
+            [
+              "Broken",
+              "<b>Total</b>",
+              "—",
+              "<b>2642</b>"
+            ],
+            [
+              "Formed",
+              "C=O (in CO<sub>2</sub>)",
+              "1 × 2 = 2",
+              "2(799) = 1598"
+            ],
+            [
+              "Formed",
+              "O–H",
+              "2 × 2 = 4",
+              "4(463) = 1852"
+            ],
+            [
+              "Formed",
+              "<b>Total</b>",
+              "—",
+              "<b>3450</b>"
+            ]
+          ],
+          "caption": "ΔH ≈ 2642 − 3450 = −808 kJ/mol<sub>rxn</sub>. Count = (molecules, from the coefficient) × (bonds of that type per molecule)."
+        }
+      ],
+      "covers": [
+        "6.7.A.2"
+      ]
+    },
+    {
+      "heading": "Exothermic or endothermic: energy in versus energy out",
+      "body": "<p>The equation says something simple in words. Breaking the reactant bonds costs energy; forming the product bonds pays energy back.</p><ul><li>If <b>more energy is released</b> forming the product bonds than is absorbed breaking the reactant bonds, the system ends with less energy than it started with. The difference leaves as heat: the reaction is <b>exothermic</b> (ΔH &lt; 0). In other words, the bonds formed are stronger in total than the bonds broken.</li><li>If <b>more energy is absorbed</b> breaking bonds than is released forming them, the system must take the difference from the surroundings: the reaction is <b>endothermic</b> (ΔH &gt; 0).</li></ul><p>Run methane combustion backwards in your mind and you get an endothermic process. A cleaner example is splitting water vapor:</p><p>2 H<sub>2</sub>O(g) → 2 H<sub>2</sub>(g) + O<sub>2</sub>(g)</p><p>Broken: 4 O–H = 4(463) = 1852 kJ. Formed: 2 H–H + 1 O=O = 2(436) + 495 = 1367 kJ. Less comes back than was paid, so ΔH ≈ 1852 − 1367 = +485 kJ/mol<sub>rxn</sub> (the accurate value is +483.6 kJ/mol<sub>rxn</sub>). In the diagram the drop F is shorter than the climb B, so the products end above the reactants.</p><p>Notice that the comparison is about <b>total energy</b>, not about how many bonds there are. Two reactions can break and form the same number of bonds and still differ in sign, because the bonds have different strengths.</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Enthalpy diagram for 2 H2O(g) → 2 H2(g) + O2(g) by the imaginary route. The reactants are at 0 kJ. Arrow B rises 1852 kJ to the separated atoms (4 H + 2 O). Arrow F falls 1367 kJ to the products 2 H2 + O2 at +485 kJ. Arrow ΔH spans from 0 up to +485 kJ.",
+          "yLabel": "Enthalpy (kJ)",
+          "showValues": true,
+          "path": [
+            {
+              "e": 0,
+              "label": "2 H<sub>2</sub>O"
+            },
+            {
+              "ts": 1852,
+              "label": "4 H + 2 O (atoms)"
+            },
+            {
+              "e": 485,
+              "label": "2 H<sub>2</sub> + O<sub>2</sub>"
+            }
+          ],
+          "arrows": [
+            {
+              "label": "B",
+              "from": 0,
+              "to": 1852,
+              "at": 0.18
+            },
+            {
+              "label": "F",
+              "from": 1852,
+              "to": 485,
+              "at": 0.82
+            },
+            {
+              "label": "ΔH",
+              "from": 0,
+              "to": 485,
+              "at": 0.97
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "A full-credit justification compares energies: \"The energy released when the bonds in the products form is greater than the energy absorbed to break the bonds in the reactants, so the reaction is exothermic.\""
+      },
+      "covers": [
+        "6.7.A.1",
+        "6.7.A.2"
+      ]
+    },
+    {
+      "heading": "How good is the estimate?",
+      "body": "<p>The table compares bond-enthalpy estimates from this lesson with accurate values calculated from enthalpies of formation (topic 6.8), all with every substance as a gas. The estimates land close to the accurate values, usually within a few percent, but they are rarely exact. The differences come from using average bond enthalpies instead of the true values for the bonds in these particular molecules.</p><p>The last row shows what happens when a product is a liquid. The accurate value for methane combustion making liquid water is −890.3 kJ/mol<sub>rxn</sub>, about 80 kJ more negative than the gas-phase estimate. The extra energy is released when the water vapor condenses (forming hydrogen bonds between water molecules), and bond enthalpies know nothing about intermolecular attractions.</p><p>So use bond enthalpies when you are given them, when you need a quick estimate, or when no formation data exist; use enthalpies of formation or calorimetry when you need an accurate value.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Estimates from bond enthalpies versus accurate values. CH4 + 2 O2 → CO2 + 2 H2O(g): −808 versus −802.3 kJ. C3H8 + 5 O2 → 3 CO2 + 4 H2O(g): −2025 versus −2043.9 kJ. N2 + 3 H2 → 2 NH3: −97 versus −92.2 kJ. 2 H2O(g) → 2 H2 + O2: +485 versus +483.6 kJ. 2 H2O2(g) → 2 H2O(g) + O2: −203 versus −211.0 kJ. CH4 + 2 O2 → CO2 + 2 H2O(l): estimate −808 (gas-phase bonds only) versus −890.3 kJ.",
+          "headers": [
+            "Reaction",
+            "Estimate from bond enthalpies (kJ/mol<sub>rxn</sub>)",
+            "Accurate value (kJ/mol<sub>rxn</sub>)"
+          ],
+          "rows": [
+            [
+              "CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O(g)",
+              "−808",
+              "−802.3"
+            ],
+            [
+              "C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> → 3 CO<sub>2</sub> + 4 H<sub>2</sub>O(g)",
+              "−2025",
+              "−2043.9"
+            ],
+            [
+              "N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub>",
+              "−97",
+              "−92.2"
+            ],
+            [
+              "2 H<sub>2</sub>O(g) → 2 H<sub>2</sub> + O<sub>2</sub>",
+              "+485",
+              "+483.6"
+            ],
+            [
+              "2 H<sub>2</sub>O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g) + O<sub>2</sub>",
+              "−203",
+              "−211.0"
+            ],
+            [
+              "CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O(l)",
+              "−808 (ignores condensation)",
+              "−890.3"
+            ]
+          ],
+          "caption": "All species are gases unless marked; values per mole of reaction as written."
+        }
+      ],
+      "covers": [
+        "6.7.A.2"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Enthalpy of reaction from bond enthalpies",
+      "eq": "ΔH<sub>rxn</sub> ≈ Σ(bond enthalpies of bonds broken) − Σ(bond enthalpies of bonds formed)",
+      "meaning": "ΔH<sub>rxn</sub> enthalpy change of the reaction as written, in kJ/mol<sub>rxn</sub>; each sum adds (number of moles of that bond) × (its bond enthalpy in kJ/mol), where the number of moles of a bond = coefficient × number of that bond in one molecule; bonds broken are in the reactants, bonds formed are in the products",
+      "why": "<p>Start from two facts. First, breaking a bond means pulling atoms out of their potential-energy well, so it absorbs energy equal to the bond enthalpy: a positive contribution to ΔH. Second, forming a bond is the same well run backwards, so it releases the same amount: a negative contribution.</p><p>Now imagine the reaction as two steps: take the reactant molecules completely apart into gaseous atoms (ΔH<sub>1</sub> = +Σ broken), then build the product molecules from those same atoms (ΔH<sub>2</sub> = −Σ formed). The atoms at the end of step 1 are exactly the atoms needed for step 2, because the equation is balanced. Energy is conserved and the enthalpy change between the same reactants and products does not depend on the route (Hess's law, topic 6.9), so ΔH = ΔH<sub>1</sub> + ΔH<sub>2</sub> = Σ broken − Σ formed.</p><p>The sign is \"≈\" rather than \"=\" because the table gives average bond enthalpies, not the exact values for the bonds in these molecules, and it ignores intermolecular attractions of liquids and solids. The diagram shows the route for H<sub>2</sub> + Cl<sub>2</sub> → 2 HCl: 678 kJ in, 862 kJ out, so the products end 184 kJ below the reactants.</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Enthalpy diagram for H2 + Cl2 → 2 HCl by the imaginary route. The reactants are at 0 kJ. Arrow B rises 678 kJ (436 + 242) to the separated atoms 2 H + 2 Cl. Arrow F falls 862 kJ (2 × 431) to the products 2 HCl at −184 kJ. Arrow ΔH spans from 0 down to −184 kJ.",
+          "yLabel": "Enthalpy (kJ)",
+          "showValues": true,
+          "path": [
+            {
+              "e": 0,
+              "label": "H<sub>2</sub> + Cl<sub>2</sub>"
+            },
+            {
+              "ts": 678,
+              "label": "2 H + 2 Cl (atoms)"
+            },
+            {
+              "e": -184,
+              "label": "2 HCl"
+            }
+          ],
+          "arrows": [
+            {
+              "label": "B",
+              "from": 0,
+              "to": 678,
+              "at": 0.18
+            },
+            {
+              "label": "F",
+              "from": 678,
+              "to": -184,
+              "at": 0.82
+            },
+            {
+              "label": "ΔH",
+              "from": 0,
+              "to": -184,
+              "at": 0.97
+            }
+          ]
+        }
+      ],
+      "when": "Use it for reactions of covalently bonded molecules, ideally all in the gas phase, when a table of bond enthalpies is given. The result is an estimate. It does not apply to ionic solids (their energy is a lattice energy, not bond enthalpies), and it ignores the energy of intermolecular attractions when a reactant or product is a liquid or solid.",
+      "forms": [
+        "Σ(bonds broken) = ΔH + Σ(bonds formed)",
+        "Σ(bonds formed) = Σ(bonds broken) − ΔH",
+        "Unknown bond enthalpy x of a bond formed n times: x = [Σ(broken) − Σ(other bonds formed) − ΔH] ÷ n"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>Find ΔH, simplest case.</b> Estimate ΔH for H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2 HCl(g). (H–H 436, Cl–Cl 242, H–Cl 431 kJ/mol)</p>",
+          "setup": "Broken: 1(436) + 1(242) = 678 kJ; formed: 2(431) = 862 kJ; ΔH ≈ 678 − 862",
+          "result": "ΔH ≈ −184 kJ/mol<sub>rxn</sub> (exothermic)"
+        },
+        {
+          "situation": "<p><b>Use the shortcut for unchanged bonds.</b> Estimate ΔH for C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>(g) → C<sub>2</sub>H<sub>6</sub>(g). (C=C 614, H–H 436, C–C 347, C–H 413 kJ/mol)</p>",
+          "setup": "The 4 C–H bonds of ethene survive. Broken: C=C + H–H = 614 + 436 = 1050 kJ; formed: C–C + 2 new C–H = 347 + 2(413) = 1173 kJ; ΔH ≈ 1050 − 1173. (Full count: 2702 − 2825, the same.)",
+          "result": "ΔH ≈ −123 kJ/mol<sub>rxn</sub>"
+        },
+        {
+          "situation": "<p><b>Triple bond and coefficients.</b> Estimate ΔH for N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g). (N≡N 941, H–H 436, N–H 391 kJ/mol)</p>",
+          "setup": "Broken: 1(941) + 3(436) = 2249 kJ; formed: 2 molecules × 3 N–H = 6(391) = 2346 kJ; ΔH ≈ 2249 − 2346",
+          "result": "ΔH ≈ −97 kJ/mol<sub>rxn</sub>, which is −48.5 kJ per mole of NH<sub>3</sub> formed (accurate: −92.2 kJ/mol<sub>rxn</sub>)"
+        },
+        {
+          "situation": "<p><b>Work backward to an unknown bond enthalpy.</b> For H<sub>2</sub>(g) + F<sub>2</sub>(g) → 2 HF(g), ΔH = −543 kJ/mol<sub>rxn</sub>. Given H–H 436 and F–F 155 kJ/mol, find the H–F bond enthalpy.</p>",
+          "setup": "−543 = (436 + 155) − 2x → 2x = 591 + 543 = 1134",
+          "result": "x = 567 kJ/mol"
+        },
+        {
+          "situation": "<p><b>Combine with energy stoichiometry (topic 6.6).</b> Using the bond-enthalpy estimate ΔH ≈ −808 kJ/mol<sub>rxn</sub> for CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(g), how much heat is released when 8.00 g of CH<sub>4</sub> (16.04 g/mol) burns?</p>",
+          "setup": "n(CH<sub>4</sub>) = 8.00 g ÷ 16.04 g/mol = 0.4988 mol = 0.4988 mol<sub>rxn</sub> (coefficient 1); q = (0.4988 mol<sub>rxn</sub>)(−808 kJ/mol<sub>rxn</sub>)",
+          "result": "q ≈ −403 kJ, so about 403 kJ is released"
+        },
+        {
+          "situation": "<p><b>Decide the sign without a full calculation.</b> In 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g), is the reaction exothermic? (H–H 436, O=O 495, O–H 463 kJ/mol)</p>",
+          "setup": "Absorbed: 2(436) + 495 = 1367 kJ; released: 4(463) = 1852 kJ; released &gt; absorbed; ΔH ≈ 1367 − 1852",
+          "result": "ΔH ≈ −485 kJ/mol<sub>rxn</sub>: exothermic, the exact reverse of splitting water vapor"
+        }
+      ]
+    },
+    {
+      "name": "Energy to break or form a given amount of bonds",
+      "eq": "q = (moles of bonds) × (bond enthalpy); for one bond, E = (bond enthalpy) ÷ N<sub>A</sub>",
+      "meaning": "q energy absorbed to break the bonds (positive) or released when they form (negative), in kJ; moles of bonds = moles of molecules × number of that bond per molecule; bond enthalpy in kJ per mole of bonds; N<sub>A</sub> = 6.022 × 10<sup>23</sup> bonds per mole; E energy per single bond, in J",
+      "why": "<p>A bond enthalpy is a rate: kilojoules <i>per mole of bonds</i>. Every bond of that type in the sample needs about the same energy to break, so the total energy is the number of bonds times the energy per bond. That is the same proportional reasoning as \"cost = number of items × price per item\". Count the bonds in moles: one mole of H<sub>2</sub>O molecules contains two moles of O–H bonds, because each molecule contains two.</p><p>To go down to a single bond, divide by Avogadro's number: 436 kJ/mol of H–H bonds is 436,000 J shared among 6.022 × 10<sup>23</sup> bonds. The per-bond energy is tiny, which is why it is usually only useful when it is compared with the energy of one photon (E = hν = hc/λ, topic 3.12).</p>",
+      "when": "Use it when a question asks for the energy to break (or the energy released when forming) all the bonds of a given type in a sample, or the energy of one bond. Use moles of bonds, not moles of molecules, when a molecule has more than one bond of that type. As with all bond enthalpies, the values are averages for gases.",
+      "forms": [
+        "moles of bonds = q ÷ bond enthalpy",
+        "bond enthalpy (kJ/mol) = E (J per bond) × N<sub>A</sub> ÷ 1000"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>Moles of molecules to moles of bonds.</b> How much energy is needed to break all the O–H bonds in 2.00 mol of H<sub>2</sub>O(g)? (O–H 463 kJ/mol)</p>",
+          "setup": "moles of O–H = 2.00 mol × 2 = 4.00 mol; q = (4.00 mol)(463 kJ/mol)",
+          "result": "q = +1850 kJ (1852 kJ before rounding)"
+        },
+        {
+          "situation": "<p><b>Start from grams.</b> How much energy would it take to break every C–H bond in 10.0 g of CH<sub>4</sub>(g) (16.04 g/mol)? (C–H 413 kJ/mol)</p>",
+          "setup": "n(CH<sub>4</sub>) = 10.0 ÷ 16.04 = 0.6234 mol; moles of C–H = 4 × 0.6234 = 2.494 mol; q = (2.494 mol)(413 kJ/mol)",
+          "result": "q = +1.03 × 10<sup>3</sup> kJ"
+        },
+        {
+          "situation": "<p><b>Energy released by forming bonds.</b> How much energy is released when 5.00 mol of H–Cl bonds form from gaseous H and Cl atoms? (H–Cl 431 kJ/mol)</p>",
+          "setup": "q = −(5.00 mol)(431 kJ/mol)",
+          "result": "q = −2155 kJ, or about 2.16 × 10<sup>3</sup> kJ released"
+        },
+        {
+          "situation": "<p><b>One bond, and a link to light.</b> What is the energy of one Cl–Cl bond, and what is the longest wavelength of light whose photons can break it? (Cl–Cl 242 kJ/mol; h = 6.626 × 10<sup>−34</sup> J·s; c = 2.998 × 10<sup>8</sup> m/s)</p>",
+          "setup": "E = 242,000 J/mol ÷ 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 4.019 × 10<sup>−19</sup> J; λ = hc/E = (6.626 × 10<sup>−34</sup>)(2.998 × 10<sup>8</sup>) ÷ (4.019 × 10<sup>−19</sup>) m",
+          "result": "E = 4.02 × 10<sup>−19</sup> J per bond; λ = 4.94 × 10<sup>−7</sup> m = 494 nm (visible light can split Cl<sub>2</sub>)"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "bond enthalpy (bond energy)",
+      "def": "The energy required to break one mole of a particular bond in gaseous molecules; always positive, in kJ/mol of bonds."
+    },
+    {
+      "term": "average bond enthalpy",
+      "def": "The typical energy of a bond type averaged over many different compounds; using it makes a calculated ΔH an estimate."
+    },
+    {
+      "term": "bond breaking",
+      "def": "An endothermic event: energy is absorbed to separate bonded atoms against their attraction, raising the potential energy."
+    },
+    {
+      "term": "bond formation",
+      "def": "An exothermic event: energy is released as atoms come together into a bond and the potential energy drops."
+    },
+    {
+      "term": "potential-energy well",
+      "def": "The dip in the graph of potential energy versus distance between two atoms; its depth is the bond energy and its position is the bond length."
+    },
+    {
+      "term": "sigma (σ) bond",
+      "def": "A covalent bond formed by head-on overlap of orbitals along the line between the nuclei; every single bond is one σ bond."
+    },
+    {
+      "term": "pi (π) bond",
+      "def": "A covalent bond formed by side-by-side overlap of p orbitals above and below the bond axis; a double bond is one σ plus one π, a triple bond one σ plus two π."
+    },
+    {
+      "term": "bond order",
+      "def": "The number of shared electron pairs between two atoms (1 single, 2 double, 3 triple); higher bond order means a shorter, stronger bond."
+    },
+    {
+      "term": "enthalpy of reaction (ΔH<sub>rxn</sub>)",
+      "def": "The heat absorbed or released at constant pressure when the reaction occurs as written, in kJ/mol<sub>rxn</sub>; negative for exothermic, positive for endothermic."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Estimating the enthalpy of combustion of propane",
+      "problem": "<p>Use the bond enthalpies C–C 347, C–H 413, O=O 495, C=O (in CO<sub>2</sub>) 799 and O–H 463 kJ/mol to estimate ΔH for</p><p>C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(g)</p>",
+      "figures": [
+        {
+          "type": "lewis",
+          "alt": "Lewis structure of propane, C3H8: three carbon atoms in a chain joined by two C–C single bonds, with eight C–H single bonds (three on each end carbon and two on the middle carbon).",
+          "resonance": false,
+          "structures": [
+            {
+              "label": "C<sub>3</sub>H<sub>8</sub>: 2 C–C, 8 C–H",
+              "atoms": [
+                {
+                  "el": "C",
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "el": "C",
+                  "x": 1,
+                  "y": 0
+                },
+                {
+                  "el": "C",
+                  "x": 2,
+                  "y": 0
+                },
+                {
+                  "el": "H",
+                  "x": -1,
+                  "y": 0
+                },
+                {
+                  "el": "H",
+                  "x": 0,
+                  "y": 1
+                },
+                {
+                  "el": "H",
+                  "x": 0,
+                  "y": -1
+                },
+                {
+                  "el": "H",
+                  "x": 1,
+                  "y": 1
+                },
+                {
+                  "el": "H",
+                  "x": 1,
+                  "y": -1
+                },
+                {
+                  "el": "H",
+                  "x": 3,
+                  "y": 0
+                },
+                {
+                  "el": "H",
+                  "x": 2,
+                  "y": 1
+                },
+                {
+                  "el": "H",
+                  "x": 2,
+                  "y": -1
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  3,
+                  1
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ],
+                [
+                  0,
+                  5,
+                  1
+                ],
+                [
+                  1,
+                  6,
+                  1
+                ],
+                [
+                  1,
+                  7,
+                  1
+                ],
+                [
+                  2,
+                  8,
+                  1
+                ],
+                [
+                  2,
+                  9,
+                  1
+                ],
+                [
+                  2,
+                  10,
+                  1
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "<p><b>What do I know, what do I need?</b> I have a balanced equation and a table of bond enthalpies; I need ΔH. The relationship that connects them is ΔH ≈ Σ(broken) − Σ(formed), so the whole job is counting bonds.</p>",
+        "<p><b>Draw the structures.</b> Propane is a chain of three carbons: 2 C–C and 8 C–H bonds (figure). O<sub>2</sub> has one O=O. CO<sub>2</sub> has two C=O. H<sub>2</sub>O has two O–H.</p>",
+        "<p><b>Bonds broken (reactants), multiplied by coefficients:</b> 2 C–C = 2(347) = 694 kJ; 8 C–H = 8(413) = 3304 kJ; 5 O=O = 5(495) = 2475 kJ. Total absorbed = 6473 kJ.</p>",
+        "<p><b>Bonds formed (products):</b> 3 CO<sub>2</sub> × 2 = 6 C=O = 6(799) = 4794 kJ; 4 H<sub>2</sub>O × 2 = 8 O–H = 8(463) = 3704 kJ. Total released = 8498 kJ.</p>",
+        "<p><b>Subtract, broken minus formed:</b> ΔH ≈ 6473 − 8498 = −2025 kJ/mol<sub>rxn</sub>.</p>",
+        "<p><b>Check the sign and size.</b> A combustion must be exothermic, and it is. The accurate value from enthalpies of formation is −2043.9 kJ/mol<sub>rxn</sub>, so the estimate is within 1%; the small difference comes from using average bond enthalpies.</p>"
+      ],
+      "answer": "ΔH ≈ −2025 kJ/mol<sub>rxn</sub> (about −2.03 × 10<sup>3</sup> kJ per mole of propane burned)"
+    },
+    {
+      "title": "Decomposition of hydrogen peroxide with the shortcut",
+      "problem": "<p>Estimate ΔH for 2 H<sub>2</sub>O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g) + O<sub>2</sub>(g), given O–H 463, O–O 146 and O=O 495 kJ/mol. Hydrogen peroxide has the structure H–O–O–H.</p>",
+      "steps": [
+        "<p><b>Count everything first.</b> Each H<sub>2</sub>O<sub>2</sub> has 2 O–H and 1 O–O, so 2 H<sub>2</sub>O<sub>2</sub> have 4 O–H and 2 O–O. The products have 2 × 2 = 4 O–H and 1 O=O.</p>",
+        "<p><b>Spot the unchanged bonds.</b> There are 4 O–H bonds on each side. They cancel, so the bonds that really change are 2 O–O broken and 1 O=O formed.</p>",
+        "<p><b>Calculate.</b> ΔH ≈ 2(146) − 1(495) = 292 − 495 = −203 kJ/mol<sub>rxn</sub>. (Full count: [4(463) + 2(146)] − [4(463) + 495] = 2144 − 2347 = −203 kJ, the same.)</p>",
+        "<p><b>Interpret.</b> Two weak O–O single bonds are replaced by one much stronger O=O double bond, so more energy is released than absorbed and the reaction is exothermic. This is why concentrated hydrogen peroxide decomposes with the release of heat.</p>"
+      ],
+      "answer": "ΔH ≈ −203 kJ/mol<sub>rxn</sub>; exothermic because the O=O bond formed is stronger than the two O–O bonds broken together"
+    },
+    {
+      "title": "Free-response style: explaining the sign and the discrepancy",
+      "problem": "<p>For CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(g), a student estimates ΔH ≈ −808 kJ/mol<sub>rxn</sub> from bond enthalpies. (a) Explain, in terms of bonds, why the reaction is exothermic. (b) The value calculated from standard enthalpies of formation is −802.3 kJ/mol<sub>rxn</sub>. Give a reason the two values differ.</p>",
+      "steps": [
+        "<p><b>(a) Claim.</b> The reaction is exothermic because the energy released when the product bonds form is greater than the energy absorbed to break the reactant bonds.</p>",
+        "<p><b>(a) Evidence.</b> Breaking 4 C–H and 2 O=O bonds absorbs 2642 kJ; forming 2 C=O and 4 O–H bonds releases 3450 kJ.</p>",
+        "<p><b>(a) Reasoning.</b> Since 3450 kJ released &gt; 2642 kJ absorbed, the system loses a net 808 kJ per mole of reaction to the surroundings, so ΔH &lt; 0. Do not argue from the number of bonds: six bonds are broken (4 C–H, 2 O=O) and six are formed (2 C=O, 4 O–H), so counting bonds alone could never decide the sign.</p>",
+        "<p><b>(b)</b> Bond enthalpies in a table are average values measured over many different compounds. The actual energies of the C–H, O=O, C=O and O–H bonds in these specific molecules differ somewhat from the averages, so the bond-enthalpy result is only an estimate, while the formation-enthalpy result is based on measured values for these exact substances.</p>"
+      ],
+      "answer": "(a) Energy released forming the product bonds (3450 kJ) exceeds energy absorbed breaking reactant bonds (2642 kJ), so ΔH &lt; 0. (b) Tabulated bond enthalpies are averages, not the exact values for these molecules."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Calculating ΔH as Σ(bonds formed) − Σ(bonds broken), \"products minus reactants\", as with formation enthalpies.",
+      "right": "With bond enthalpies it is bonds broken (reactants) minus bonds formed (products). The wrong order gives the right size with the opposite sign."
+    },
+    {
+      "wrong": "\"Energy is released when the bonds in the fuel break.\"",
+      "right": "Breaking any bond absorbs energy. The energy of an exothermic reaction is released when the new, stronger bonds of the products form."
+    },
+    {
+      "wrong": "Counting bonds in one molecule and forgetting the coefficient (using 2 O–H for 2 H<sub>2</sub>O).",
+      "right": "Multiply the bonds per molecule by the coefficient: 2 H<sub>2</sub>O contain 4 O–H bonds."
+    },
+    {
+      "wrong": "Treating O=O, C=O or N≡N as single bonds, or counting a double bond as two single bonds.",
+      "right": "Draw the Lewis structure and use the value for the multiple bond itself, once per multiple bond."
+    },
+    {
+      "wrong": "\"The reaction is exothermic because more bonds are formed than broken.\"",
+      "right": "Compare total energies: exothermic when the energy released forming bonds exceeds the energy absorbed breaking them, that is, when the bonds formed are stronger in total."
+    },
+    {
+      "wrong": "Expecting the bond-enthalpy answer to match a measured ΔH exactly, or calling the difference an arithmetic error.",
+      "right": "Tabulated bond enthalpies are averages (and for gases), so the result is an estimate; a few percent difference is normal."
+    },
+    {
+      "wrong": "Counting lone pairs, or intermolecular forces, as bonds to break.",
+      "right": "Only covalent bonds between atoms are counted; lone pairs are not bonds, and bond enthalpies do not include intermolecular attractions."
+    },
+    {
+      "wrong": "Reporting a bond enthalpy as negative because \"forming the bond releases energy\".",
+      "right": "A bond enthalpy is always positive (energy to break). The minus sign for formation is supplied by the equation: Σ broken − Σ formed."
+    }
+  ],
+  "details": [
+    "Bond enthalpy, bond energy and bond dissociation energy are used interchangeably on the AP exam.",
+    "A bond enthalpy is always positive; forming the same bond has the same magnitude with a negative sign.",
+    "Bond enthalpies are defined for gaseous molecules breaking into gaseous atoms or fragments, so the method works best when every species is a gas.",
+    "Bond-enthalpy tables are not on the AP formula sheet; the exam gives every value a question needs.",
+    "A single bond is one σ bond; a double bond is one σ + one π; a triple bond is one σ + two π. A π bond is weaker than a σ bond, so a C=C bond (614 kJ/mol) is less than twice a C–C bond (347 kJ/mol).",
+    "For the same pair of atoms, higher bond order means a shorter and stronger bond: C–C &lt; C=C &lt; C≡C in strength.",
+    "The C=O bonds of CO<sub>2</sub> (799 kJ/mol) are stronger than a typical C=O (745 kJ/mol); use whichever value the question gives.",
+    "The result of a bond-enthalpy calculation is per mole of reaction as written; doubling the equation doubles every bond count and doubles ΔH.",
+    "Bonds that appear unchanged on both sides cancel and can be left out of both columns.",
+    "Bond enthalpies cannot be used for ionic compounds such as NaCl(s); the energy holding an ionic solid together is its lattice energy.",
+    "Energy released by forming bonds in a reaction mixture shows up as increased kinetic energy of the particles, which is why an exothermic reaction warms its surroundings.",
+    "If a liquid or solid is involved, the bond-enthalpy estimate misses the energy of the intermolecular attractions, so it differs more from the measured value."
+  ],
+  "exam": "<p>Multiple-choice questions give a short table of bond enthalpies and a reaction (often with Lewis structures drawn) and ask for ΔH; the trap answers are the value with the wrong sign (formed − broken), the value that forgets a coefficient, and the value that treats a double bond as a single bond. Other questions ask which statement explains why a reaction is exothermic, or which bond is broken or formed. In free response you may be asked to calculate ΔH from bond enthalpies, to work backward to one unknown bond enthalpy, or to explain why the bond-enthalpy value differs from a value obtained from enthalpies of formation or calorimetry. Earn the points by showing the bond counts (count × value) for both columns, subtracting broken − formed, giving units of kJ/mol<sub>rxn</sub> with a sign, and, in explanations, comparing the energy absorbed in breaking bonds with the energy released in forming bonds (and naming average bond enthalpies as the reason for a discrepancy).</p>",
+  "checks": [
+    {
+      "q": "<p>Which statement about the bond in a gaseous Cl<sub>2</sub> molecule is correct?</p>",
+      "choices": [
+        "Breaking it releases 242 kJ/mol because the atoms become more stable when free.",
+        "Breaking it absorbs 242 kJ/mol, and forming it releases 242 kJ/mol.",
+        "Breaking it absorbs 242 kJ/mol, and forming it absorbs energy too.",
+        "Whether breaking it absorbs or releases energy depends on the reaction."
+      ],
+      "answer": 1,
+      "rationales": [
+        "Free atoms are higher in potential energy than bonded atoms; climbing out of the energy well always requires energy, so breaking can never release it.",
+        "Correct. Breaking climbs out of the potential-energy well (energy absorbed); forming falls back into it, releasing the same amount.",
+        "Forming a bond is the reverse of breaking it, so its energy change has the opposite sign: it releases energy.",
+        "The sign is a property of the bond itself: breaking always absorbs energy in every reaction. Only the overall ΔH depends on the balance of all the bonds."
+      ]
+    },
+    {
+      "q": "<p>Using H–H 436, O=O 495 and O–H 463 kJ/mol, what is the estimated ΔH for 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g)?</p>",
+      "choices": [
+        "−485 kJ/mol<sub>rxn</sub>",
+        "+485 kJ/mol<sub>rxn</sub>",
+        "+441 kJ/mol<sub>rxn</sub>",
+        "−921 kJ/mol<sub>rxn</sub>"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Broken: 2(436) + 495 = 1367 kJ; formed: 4(463) = 1852 kJ; ΔH ≈ 1367 − 1852 = −485 kJ/mol<sub>rxn</sub>.",
+        "This is formed − broken (1852 − 1367), the reversed order. Bond enthalpies use broken − formed.",
+        "This counts only 2 O–H bonds, as if one water molecule formed: 1367 − 2(463) = 441. Two H<sub>2</sub>O molecules contain four O–H bonds.",
+        "This counts only one H–H bond, ignoring the coefficient 2 on H<sub>2</sub>: (436 + 495) − 1852 = −921. Multiply bonds per molecule by the coefficient."
+      ]
+    },
+    {
+      "q": "<p>Which statement best explains why the reaction H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2 HCl(g) is exothermic?</p>",
+      "choices": [
+        "More bonds are formed than are broken.",
+        "Breaking the H–H and Cl–Cl bonds releases energy.",
+        "The energy released when two H–Cl bonds form is greater than the energy absorbed when the H–H and Cl–Cl bonds break.",
+        "The H–Cl bond is stronger than the H–H bond."
+      ],
+      "answer": 2,
+      "rationales": [
+        "Two bonds are broken and two are formed, so counting bonds cannot explain the sign; the comparison must be of energies.",
+        "Breaking bonds always absorbs energy; the energy is released when the H–Cl bonds form.",
+        "Correct. 2(431) = 862 kJ released is greater than 436 + 242 = 678 kJ absorbed, so there is a net release of 184 kJ.",
+        "In fact H–Cl (431) is slightly weaker than H–H (436). The reaction is exothermic because of the totals: the weak Cl–Cl bond is broken and two strong H–Cl bonds are formed."
+      ]
+    },
+    {
+      "q": "<p>A ΔH calculated from average bond enthalpies is −97 kJ/mol<sub>rxn</sub>, while the value from enthalpies of formation is −92.2 kJ/mol<sub>rxn</sub> for the same gas-phase reaction. What is the best explanation?</p>",
+      "choices": [
+        "Bond enthalpies are averages over many compounds, so they are not the exact values for the bonds in these molecules.",
+        "Some heat was lost to the surroundings during the bond-enthalpy calculation.",
+        "Enthalpies of formation ignore the energy of the bonds."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Average bond enthalpies give an estimate; the formation data are measured for these specific substances.",
+        "Heat loss is an error source of a calorimetry experiment, not of a calculation from a table.",
+        "Enthalpies of formation include all the energy changes of forming each compound, bonds included; they are the more accurate data."
+      ]
+    },
+    {
+      "q": "<p>For CH<sub>4</sub>(g) + Cl<sub>2</sub>(g) → CH<sub>3</sub>Cl(g) + HCl(g), which set of bonds must be counted as broken and formed, using the shortcut that unchanged bonds cancel?</p>",
+      "choices": [
+        "Broken: 4 C–H and 1 Cl–Cl; formed: 1 C–Cl and 1 H–Cl only",
+        "Broken: 1 C–H and 1 Cl–Cl; formed: 1 C–Cl and 1 H–Cl",
+        "Broken: 1 C–Cl and 1 H–Cl; formed: 1 C–H and 1 Cl–Cl"
+      ],
+      "answer": 1,
+      "rationales": [
+        "Three C–H bonds survive into CH<sub>3</sub>Cl. Breaking all four but forming none of the three back would leave energy unaccounted for; either cancel the three or count them in both columns.",
+        "Correct. Three C–H bonds are unchanged and cancel; one C–H and the Cl–Cl break, one C–Cl and one H–Cl form. With C–H 413, Cl–Cl 242, C–Cl 339 and H–Cl 431 kJ/mol, ΔH ≈ 655 − 770 = −115 kJ/mol<sub>rxn</sub>.",
+        "This swaps the columns: the bonds broken are in the reactants (CH<sub>4</sub>, Cl<sub>2</sub>) and the bonds formed are in the products."
+      ]
+    }
+  ],
+  "summary": [
+    "A reaction can be treated as breaking all the bonds of the reactants and then forming all the bonds of the products.",
+    "Breaking a bond always absorbs energy (climbing out of the potential-energy well); forming the same bond releases the same amount.",
+    "A bond enthalpy is the energy to break one mole of a bond in the gas phase; it is always positive, and stronger bonds (higher bond order, smaller atoms) have larger values.",
+    "ΔH ≈ Σ(bond enthalpies of bonds broken) − Σ(bond enthalpies of bonds formed), with bonds counted from Lewis structures and multiplied by coefficients.",
+    "A reaction is exothermic when the energy released forming the product bonds exceeds the energy absorbed breaking the reactant bonds, and endothermic in the opposite case.",
+    "Tabulated bond enthalpies are averages for gases, so the result is an estimate that can differ from values based on enthalpies of formation."
+  ]
+}

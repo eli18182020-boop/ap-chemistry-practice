@@ -1,0 +1,704 @@
+{
+  "kind": "lesson",
+  "topic": "6.8",
+  "minutes": 35,
+  "hook": "Nobody can measure how much enthalpy a mole of methane \"contains\", yet a table of a few hundred numbers lets you calculate the heat of thousands of reactions you have never run. How can one short table do that?",
+  "goals": [
+    "Explain why enthalpies are measured relative to a reference, and why that reference is the elements in their standard states",
+    "Identify the standard state of common elements and explain why ΔH°<sub>f</sub> of an element in its standard state is zero",
+    "Write the formation equation of a compound and recognize equations that are not formation equations",
+    "Calculate ΔH°<sub>rxn</sub> for a chemical or physical process from standard enthalpies of formation, including coefficients and physical states",
+    "Calculate an unknown standard enthalpy of formation from a known ΔH°<sub>rxn</sub>",
+    "Explain the equation ΔH°<sub>rxn</sub> = ΣΔH°<sub>f</sub>(products) − ΣΔH°<sub>f</sub>(reactants) as a path through the elements"
+  ],
+  "builds": [
+    "2.5",
+    "4.5",
+    "6.2",
+    "6.5",
+    "6.6"
+  ],
+  "sections": [
+    {
+      "heading": "Why chemists need a reference level",
+      "body": "<p>Enthalpy (H) is a measure of the energy stored in a substance, often called its heat content at constant pressure, but there is no instrument that reads the absolute enthalpy of a mole of anything. What we <i>can</i> measure is a <b>change</b>, ΔH, for example with a calorimeter (topic 6.4).</p><p>Heights on a map have the same problem, and the same solution. Nobody measures the \"absolute height\" of a mountain; we measure how far it rises above an agreed zero, sea level. Once every place has a height above sea level, the climb from any place to any other is simply the difference of their heights, even for trips nobody has ever made.</p><p>Chemistry chooses its own sea level: <b>the elements in their standard states are assigned an enthalpy of zero</b>. Each compound then gets a \"height\" above or below its elements: its <b>standard enthalpy of formation</b>, ΔH°<sub>f</sub>. A compound with a negative ΔH°<sub>f</sub> sits below its elements (forming it from them releases heat); a compound with a positive ΔH°<sub>f</sub> sits above them (forming it absorbs heat). With one number per substance, the ΔH of any reaction between tabulated substances becomes a subtraction, exactly like the difference of two heights.</p>",
+      "callout": {
+        "kind": "key",
+        "text": "ΔH°<sub>f</sub> is the enthalpy of a compound measured from a zero set by its elements in their standard states, like a height measured from sea level."
+      },
+      "covers": [
+        "6.8.A.1"
+      ]
+    },
+    {
+      "heading": "Standard conditions and standard states",
+      "body": "<p>The small circle in ΔH° (read \"delta H naught\" or \"delta H standard\") means every substance is in its <b>standard state</b>:</p><ul><li>a gas at 1 atm pressure;</li><li>a dissolved substance at 1 M concentration;</li><li>a pure liquid or solid in its most stable form at 1 atm;</li><li>at a stated temperature, which in tables is almost always 25°C (298 K).</li></ul><p>The <b>standard state of an element</b> is its most stable form at 1 atm and 25°C. The table lists the ones you must know. Seven elements exist as diatomic molecules: H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub> and Cl<sub>2</sub> are gases, Br<sub>2</sub> is a liquid and I<sub>2</sub> is a solid. Carbon's standard state is graphite, not diamond. Mercury is the only metal that is a liquid; every other metal is a solid. Noble gases are monatomic gases.</p><p>Do not confuse standard conditions with STP (0°C and 1 atm), which is used for gas volumes. Thermochemistry tables use 25°C.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Standard states of common elements at 25°C and 1 atm, with forms that are not the standard state. Hydrogen, nitrogen, oxygen: H2(g), N2(g), O2(g) (not H(g), N(g), O(g), O3(g)). Fluorine, chlorine: F2(g), Cl2(g). Bromine: Br2(l) (not Br2(g)). Iodine: I2(s) (not I2(g)). Carbon: C(s, graphite) (not diamond or C(g)). Mercury: Hg(l). Other metals: solids such as Na(s), Fe(s), Al(s), Cu(s). Noble gases: monatomic gases such as He(g), Ne(g), Ar(g).",
+          "headers": [
+            "Element",
+            "Standard state (25°C, 1 atm)",
+            "Not the standard state (ΔH°<sub>f</sub> ≠ 0)"
+          ],
+          "rows": [
+            [
+              "hydrogen, nitrogen, oxygen",
+              "H<sub>2</sub>(g), N<sub>2</sub>(g), O<sub>2</sub>(g)",
+              "H(g), N(g), O(g), O<sub>3</sub>(g)"
+            ],
+            [
+              "fluorine, chlorine",
+              "F<sub>2</sub>(g), Cl<sub>2</sub>(g)",
+              "F(g), Cl(g), Cl<sub>2</sub>(l)"
+            ],
+            [
+              "bromine",
+              "Br<sub>2</sub>(l)",
+              "Br<sub>2</sub>(g), Br(g)"
+            ],
+            [
+              "iodine",
+              "I<sub>2</sub>(s)",
+              "I<sub>2</sub>(g)"
+            ],
+            [
+              "carbon",
+              "C(s, graphite)",
+              "C(s, diamond), C(g)"
+            ],
+            [
+              "mercury",
+              "Hg(l)",
+              "Hg(g)"
+            ],
+            [
+              "other metals",
+              "solid: Na(s), Fe(s), Al(s), Cu(s)",
+              "Na(g), Fe(l)"
+            ],
+            [
+              "noble gases",
+              "monatomic gas: He(g), Ne(g), Ar(g)",
+              "—"
+            ]
+          ],
+          "caption": "Elements in the middle column have ΔH°<sub>f</sub> = 0 by definition."
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Standard conditions (25°C, 1 atm, 1 M) are not STP (0°C, 1 atm). The ° on ΔH° refers to standard states, and tables give values at 25°C."
+      },
+      "covers": [
+        "6.8.A.1"
+      ]
+    },
+    {
+      "heading": "The formation reaction",
+      "body": "<p>The <b>standard enthalpy of formation</b>, ΔH°<sub>f</sub>, of a substance is the enthalpy change when <b>exactly one mole</b> of that substance forms <b>from its elements in their standard states</b>, with everything in its standard state. The equation for that change is the substance's <b>formation equation</b>. For liquid water:</p><p>H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l)    ΔH°<sub>f</sub> = −285.8 kJ/mol</p><p>Three rules make an equation a formation equation:</p><ol><li><b>Only elements on the left</b>, each in its standard state (C as graphite, O as O<sub>2</sub>(g), Br as Br<sub>2</sub>(l) and so on).</li><li><b>Exactly one mole of one substance on the right</b>, in the state you want (H<sub>2</sub>O(l) and H<sub>2</sub>O(g) have different formation equations and different values).</li><li><b>Balanced, using fractions if needed.</b> To make one mole of water you need half a mole of O<sub>2</sub>, so ½ is the correct coefficient. Doubling to clear the fraction would describe two moles of water, which is 2ΔH°<sub>f</sub>, not ΔH°<sub>f</sub>.</li></ol><p>A formation equation does not have to be a reaction anyone can actually carry out. Carbon and hydrogen do not combine into methane in a flask at 25°C, but the formation equation C(s, graphite) + 2 H<sub>2</sub>(g) → CH<sub>4</sub>(g) still has a definite ΔH°<sub>f</sub> (−74.8 kJ/mol), found indirectly with Hess's law (topic 6.9).</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Which equations are formation equations. C(graphite) + O2(g) → CO2(g): yes. H2(g) + ½ O2(g) → H2O(l): yes. 2 H2(g) + O2(g) → 2 H2O(l): no, it forms 2 mol and its ΔH is 2ΔHf. CO(g) + ½ O2(g) → CO2(g): no, CO is a compound. C(diamond) + O2(g) → CO2(g): no, diamond is not carbon's standard state. Na(s) + ½ Cl2(g) → NaCl(s): yes. 2 C(graphite) + 3 H2(g) + ½ O2(g) → C2H5OH(l): yes.",
+          "headers": [
+            "Equation",
+            "Formation equation?",
+            "Why"
+          ],
+          "rows": [
+            [
+              "C(s, graphite) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)",
+              "Yes",
+              "elements in standard states, 1 mol of product"
+            ],
+            [
+              "H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l)",
+              "Yes",
+              "fractions are allowed"
+            ],
+            [
+              "Na(s) + ½ Cl<sub>2</sub>(g) → NaCl(s)",
+              "Yes",
+              "ionic compounds have formation equations too"
+            ],
+            [
+              "2 C(s, graphite) + 3 H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → C<sub>2</sub>H<sub>5</sub>OH(l)",
+              "Yes",
+              "each element of the product appears once, in its standard state"
+            ],
+            [
+              "2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l)",
+              "No",
+              "makes 2 mol; its ΔH is 2ΔH°<sub>f</sub>"
+            ],
+            [
+              "CO(g) + ½ O<sub>2</sub>(g) → CO<sub>2</sub>(g)",
+              "No",
+              "CO is a compound, not an element"
+            ],
+            [
+              "C(s, diamond) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)",
+              "No",
+              "diamond is not carbon's standard state"
+            ]
+          ]
+        }
+      ],
+      "covers": [
+        "6.8.A.1"
+      ]
+    },
+    {
+      "heading": "Why an element in its standard state has ΔH°<sub>f</sub> = 0",
+      "body": "<p>Write the \"formation equation\" of O<sub>2</sub>(g) from its element in its standard state: O<sub>2</sub>(g) → O<sub>2</sub>(g). Nothing happens, so nothing changes: ΔH°<sub>f</sub> = 0. That is not a measured fact but the definition of the reference level, the \"sea level\" of the scale.</p><p>The zero belongs only to the standard state. Every other form of an element has a nonzero value, because getting there from the standard state is a real change:</p><ul><li>O<sub>3</sub>(g): +142.7 kJ/mol (ozone is higher in enthalpy than O<sub>2</sub>);</li><li>C(s, diamond): +1.9 kJ/mol (diamond is slightly higher than graphite);</li><li>Br<sub>2</sub>(g): +30.9 kJ/mol (the energy to vaporize the liquid);</li><li>I<sub>2</sub>(g): +62.4 kJ/mol (the energy to sublime the solid);</li><li>H(g): +218.0 kJ/mol (half the H–H bond enthalpy, because 1 mol of H atoms comes from ½ mol of H<sub>2</sub>).</li></ul><p>The table of values reveals a pattern. Most compounds have <b>negative</b> ΔH°<sub>f</sub>: they are lower in enthalpy than their elements, so forming them releases heat. Strongly bonded compounds such as Al<sub>2</sub>O<sub>3</sub> and CO<sub>2</sub> are far below zero. A few, such as NO, NO<sub>2</sub>, C<sub>2</sub>H<sub>4</sub> and C<sub>2</sub>H<sub>2</sub>, have <b>positive</b> values: they sit above their elements. Notice also that H<sub>2</sub>O(l) and H<sub>2</sub>O(g) have different values; the state is part of the identity of the substance.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Standard enthalpies of formation at 25°C in kJ/mol. CO2(g) −393.5, CO(g) −110.5, H2O(l) −285.8, H2O(g) −241.8, CH4(g) −74.8, C2H6(g) −84.0, C3H8(g) −103.8, C2H4(g) +52.3, C2H2(g) +226.7, C2H5OH(l) −277.7, C6H12O6(s) −1273.3, NH3(g) −46.1, NO(g) +90.3, NO2(g) +33.2, SO2(g) −296.8, SO3(g) −395.7, CaCO3(s) −1206.9, CaO(s) −635.1, Fe2O3(s) −824.2, Al2O3(s) −1675.7, O3(g) +142.7. Elements in standard states: 0.",
+          "headers": [
+            "Substance",
+            "ΔH°<sub>f</sub> (kJ/mol)",
+            "Substance",
+            "ΔH°<sub>f</sub> (kJ/mol)",
+            "Substance",
+            "ΔH°<sub>f</sub> (kJ/mol)"
+          ],
+          "rows": [
+            [
+              "CO<sub>2</sub>(g)",
+              "−393.5",
+              "C<sub>2</sub>H<sub>4</sub>(g)",
+              "+52.3",
+              "SO<sub>2</sub>(g)",
+              "−296.8"
+            ],
+            [
+              "CO(g)",
+              "−110.5",
+              "C<sub>2</sub>H<sub>2</sub>(g)",
+              "+226.7",
+              "SO<sub>3</sub>(g)",
+              "−395.7"
+            ],
+            [
+              "H<sub>2</sub>O(l)",
+              "−285.8",
+              "C<sub>2</sub>H<sub>5</sub>OH(l)",
+              "−277.7",
+              "CaCO<sub>3</sub>(s)",
+              "−1206.9"
+            ],
+            [
+              "H<sub>2</sub>O(g)",
+              "−241.8",
+              "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(s)",
+              "−1273.3",
+              "CaO(s)",
+              "−635.1"
+            ],
+            [
+              "CH<sub>4</sub>(g)",
+              "−74.8",
+              "NH<sub>3</sub>(g)",
+              "−46.1",
+              "Fe<sub>2</sub>O<sub>3</sub>(s)",
+              "−824.2"
+            ],
+            [
+              "C<sub>2</sub>H<sub>6</sub>(g)",
+              "−84.0",
+              "NO(g)",
+              "+90.3",
+              "Al<sub>2</sub>O<sub>3</sub>(s)",
+              "−1675.7"
+            ],
+            [
+              "C<sub>3</sub>H<sub>8</sub>(g)",
+              "−103.8",
+              "NO<sub>2</sub>(g)",
+              "+33.2",
+              "O<sub>3</sub>(g)",
+              "+142.7"
+            ],
+            [
+              "O<sub>2</sub>(g), H<sub>2</sub>(g), N<sub>2</sub>(g)",
+              "0",
+              "C(s, graphite)",
+              "0",
+              "Al(s), Fe(s), Ca(s)",
+              "0"
+            ]
+          ],
+          "caption": "Standard enthalpies of formation at 25°C used in this lesson. On the exam, the values you need are given in the question."
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Zero only for the standard state: Br<sub>2</sub>(l) is 0 but Br<sub>2</sub>(g) is not; O<sub>2</sub>(g) is 0 but O<sub>3</sub>(g) and O(g) are not; graphite is 0 but diamond is not."
+      },
+      "covers": [
+        "6.8.A.1"
+      ]
+    },
+    {
+      "heading": "Down to the elements and back up: where the equation comes from",
+      "body": "<p>Here is the key idea of this topic. Any reaction between compounds can be replaced by an imaginary two-step route through the elements:</p><ol><li><b>Take the reactants apart into their elements.</b> This is the reverse of forming them, so its enthalpy change is −ΣΔH°<sub>f</sub>(reactants), each value multiplied by its coefficient.</li><li><b>Build the products from those same elements.</b> This is the formation of the products, so its enthalpy change is +ΣΔH°<sub>f</sub>(products).</li></ol><p>The elements at the end of step 1 are exactly the elements needed in step 2, because a balanced equation has the same atoms on both sides. And because the enthalpy change between the same starting and ending substances does not depend on the route (Hess's law, topic 6.9), the real reaction has the same ΔH as the imaginary route:</p><p><b>ΔH°<sub>rxn</sub> = ΣΔH°<sub>f</sub>(products) − ΣΔH°<sub>f</sub>(reactants)</b></p><p>The diagram shows this for the combustion of methane making liquid water, CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l). The reactants sit at −74.8 kJ (CH<sub>4</sub> at −74.8 plus 2 O<sub>2</sub> at 0). Arrow 1 climbs 74.8 kJ up to the elements, C(s) + 2 H<sub>2</sub>(g) + 2 O<sub>2</sub>(g), at zero. Arrow 2 drops to the products at −393.5 + 2(−285.8) = −965.1 kJ. Overall: ΔH° = −965.1 − (−74.8) = −890.3 kJ/mol<sub>rxn</sub>. The top of the curve here is not a transition state; it is simply the level of the free elements, the zero of the scale.</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Enthalpy diagram for CH4 + 2 O2 → CO2 + 2 H2O(l) by the route through the elements. The reactants are at −74.8 kJ. Arrow 1 rises 74.8 kJ to the elements C + 2 H2 + 2 O2 at 0 kJ. Arrow 2 falls 965.1 kJ to the products CO2 + 2 H2O(l) at −965.1 kJ. Arrow ΔH spans from −74.8 down to −965.1 kJ, a change of −890.3 kJ.",
+          "yLabel": "Enthalpy relative to the elements (kJ)",
+          "showValues": true,
+          "path": [
+            {
+              "e": -74.8,
+              "label": "CH<sub>4</sub> + 2 O<sub>2</sub>"
+            },
+            {
+              "ts": 0,
+              "label": "C + 2 H<sub>2</sub> + 2 O<sub>2</sub> (elements, 0)"
+            },
+            {
+              "e": -965.1,
+              "label": "CO<sub>2</sub> + 2 H<sub>2</sub>O(l)"
+            }
+          ],
+          "arrows": [
+            {
+              "label": "1",
+              "from": -74.8,
+              "to": 0,
+              "at": 0.2
+            },
+            {
+              "label": "2",
+              "from": 0,
+              "to": -965.1,
+              "at": 0.8
+            },
+            {
+              "label": "ΔH",
+              "from": -74.8,
+              "to": -965.1,
+              "at": 0.97
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Products minus reactants, every time, for formation enthalpies. The minus sign in front of the reactants is the \"take them apart\" step: un-forming a compound has the opposite sign of forming it."
+      },
+      "covers": [
+        "6.8.A.1"
+      ]
+    },
+    {
+      "heading": "Using the equation: write a number under every species",
+      "body": "<p>The equation is on the AP formula sheet, so the challenge is not remembering it but applying it without slips. A reliable method:</p><ol><li>Write the balanced equation with physical states.</li><li>Under every species write <b>coefficient × ΔH°<sub>f</sub></b>, with a 0 under each element in its standard state.</li><li>Add the products. Add the reactants. Put each sum in its own brackets.</li><li>Subtract: [products] − [reactants]. Watch the double negative: subtracting a negative number adds.</li><li>Give the unit kJ/mol<sub>rxn</sub> and a sign, and check that the sign makes sense (combustions are exothermic).</li></ol><p>The table works this out for the oxidation of ammonia, the first step in making nitric acid:</p><p>4 NH<sub>3</sub>(g) + 5 O<sub>2</sub>(g) → 4 NO(g) + 6 H<sub>2</sub>O(g)</p><p>Products: 4(+90.3) + 6(−241.8) = 361.2 − 1450.8 = −1089.6 kJ. Reactants: 4(−46.1) + 5(0) = −184.4 kJ. ΔH° = −1089.6 − (−184.4) = <b>−905.2 kJ/mol<sub>rxn</sub></b>. The value belongs to this equation as written: it is the heat for 4 mol of NH<sub>3</sub>, so 1 mol of NH<sub>3</sub> releases 905.2 ÷ 4 = 226.3 kJ.</p><p>The method also covers <b>physical processes</b>, because a change of state is a change from one tabulated substance to another. For vaporizing water, H<sub>2</sub>O(l) → H<sub>2</sub>O(g): ΔH° = −241.8 − (−285.8) = +44.0 kJ/mol, the molar enthalpy of vaporization at 25°C. For subliming iodine, I<sub>2</sub>(s) → I<sub>2</sub>(g): ΔH° = 62.4 − 0 = +62.4 kJ/mol.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Bookkeeping for 4 NH3(g) + 5 O2(g) → 4 NO(g) + 6 H2O(g). Under 4 NH3: 4 × (−46.1) = −184.4. Under 5 O2: 5 × 0 = 0. Under 4 NO: 4 × (+90.3) = +361.2. Under 6 H2O(g): 6 × (−241.8) = −1450.8. Reactants total −184.4 kJ; products total −1089.6 kJ; ΔH° = −1089.6 − (−184.4) = −905.2 kJ/mol of reaction.",
+          "headers": [
+            "Species",
+            "4 NH<sub>3</sub>(g)",
+            "5 O<sub>2</sub>(g)",
+            "4 NO(g)",
+            "6 H<sub>2</sub>O(g)"
+          ],
+          "rows": [
+            [
+              "ΔH°<sub>f</sub> (kJ/mol)",
+              "−46.1",
+              "0",
+              "+90.3",
+              "−241.8"
+            ],
+            [
+              "coefficient × ΔH°<sub>f</sub> (kJ)",
+              "−184.4",
+              "0",
+              "+361.2",
+              "−1450.8"
+            ],
+            [
+              "sum (kJ)",
+              "reactants: −184.4",
+              "reactants: −184.4",
+              "products: −1089.6",
+              "products: −1089.6"
+            ]
+          ],
+          "caption": "ΔH° = [products] − [reactants] = (−1089.6) − (−184.4) = −905.2 kJ/mol<sub>rxn</sub>."
+        }
+      ],
+      "covers": [
+        "6.8.A.1"
+      ]
+    },
+    {
+      "heading": "Physical states matter",
+      "body": "<p>H<sub>2</sub>O(l) and H<sub>2</sub>O(g) are different entries in the table (−285.8 and −241.8 kJ/mol). Liquid water is 44.0 kJ/mol lower because forming the hydrogen bonds between molecules as the vapor condenses releases energy (topic 6.5). Using the wrong state changes the answer:</p><ul><li>CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(<b>l</b>): ΔH° = −890.3 kJ/mol<sub>rxn</sub></li><li>CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(<b>g</b>): ΔH° = −802.3 kJ/mol<sub>rxn</sub></li></ul><p>The difference is 88.0 kJ = 2 × 44.0 kJ: the heat released when the 2 mol of water vapor condense. Whatever the question writes for the state of each species is what you must look up. This is also why the bond-enthalpy estimate of topic 6.7, which treats everything as a gas, is far from −890.3 but close to −802.3.</p>",
+      "callout": {
+        "kind": "exam",
+        "text": "Read the state symbols before choosing a value. A product of liquid water gives a more negative ΔH than a product of water vapor, by 44.0 kJ per mole of water."
+      },
+      "covers": [
+        "6.8.A.1"
+      ]
+    },
+    {
+      "heading": "Working backward to an unknown ΔH°<sub>f</sub>",
+      "body": "<p>The same equation can be solved for any one unknown. If ΔH°<sub>rxn</sub> has been measured (often by calorimetry) and every ΔH°<sub>f</sub> but one is known, write the equation with a symbol for the unknown and solve.</p><p>This is how most tabulated ΔH°<sub>f</sub> values are actually obtained. Propane, for example, cannot be made directly from graphite and hydrogen, but it burns cleanly. Its enthalpy of combustion is measured, −2219.9 kJ/mol<sub>rxn</sub> for C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(l), and then:</p><p>−2219.9 = [3(−393.5) + 4(−285.8)] − [x + 5(0)] = −2323.7 − x</p><p>x = −2323.7 + 2219.9 = −103.8 kJ/mol, the value in the table.</p><p>Two habits prevent errors: keep the unknown inside the reactant brackets with its coefficient (if the coefficient is 2, you solve for 2x and then divide), and check the result by putting it back into the equation.</p>",
+      "covers": [
+        "6.8.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Enthalpy of reaction from enthalpies of formation",
+      "eq": "ΔH°<sub>rxn</sub> = ΣnΔH°<sub>f</sub>(products) − ΣmΔH°<sub>f</sub>(reactants)",
+      "meaning": "ΔH°<sub>rxn</sub> standard enthalpy change of the reaction as written, in kJ/mol<sub>rxn</sub>; ΔH°<sub>f</sub> standard enthalpy of formation of each substance, in kJ/mol (zero for an element in its standard state); n and m the coefficients of the products and reactants in the balanced equation",
+      "why": "<p>The equation is a bookkeeping of two imaginary steps. Step 1 un-forms every reactant into its elements. Un-forming is the formation equation run backwards, so it costs −ΔH°<sub>f</sub> per mole, and m moles cost −mΔH°<sub>f</sub>. Step 2 forms every product from those same elements: +nΔH°<sub>f</sub> for each product. The balanced equation guarantees that the elements released in step 1 are exactly the elements used in step 2, so the route is complete.</p><p>Energy is conserved and the enthalpy change between two states does not depend on how you get from one to the other (topic 6.9), so the real reaction's ΔH equals the sum of the two steps: ΣnΔH°<sub>f</sub>(products) − ΣmΔH°<sub>f</sub>(reactants). In the height picture, it is the height of the end point minus the height of the start, both measured from the elements' \"sea level\".</p><p>The diagram shows an endothermic case, CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g). The reactant is 1206.9 kJ below the elements; the products are only 1028.6 kJ below them (−635.1 − 393.5). The products sit higher, so ΔH° = −1028.6 − (−1206.9) = +178.3 kJ/mol<sub>rxn</sub>: heat must be supplied, which is why limestone must be strongly heated in a kiln to make lime.</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Enthalpy diagram for CaCO3(s) → CaO(s) + CO2(g) by the route through the elements. The reactant CaCO3 is at −1206.9 kJ. Arrow 1 rises 1206.9 kJ to the elements Ca + C + 3/2 O2 at 0 kJ. Arrow 2 falls 1028.6 kJ to the products CaO + CO2 at −1028.6 kJ. Arrow ΔH spans from −1206.9 up to −1028.6 kJ, a change of +178.3 kJ.",
+          "yLabel": "Enthalpy relative to the elements (kJ)",
+          "showValues": true,
+          "path": [
+            {
+              "e": -1206.9,
+              "label": "CaCO<sub>3</sub>"
+            },
+            {
+              "ts": 0,
+              "label": "Ca + C + 3/2 O<sub>2</sub> (elements, 0)"
+            },
+            {
+              "e": -1028.6,
+              "label": "CaO + CO<sub>2</sub>"
+            }
+          ],
+          "arrows": [
+            {
+              "label": "1",
+              "from": -1206.9,
+              "to": 0,
+              "at": 0.2
+            },
+            {
+              "label": "2",
+              "from": 0,
+              "to": -1028.6,
+              "at": 0.8
+            },
+            {
+              "label": "ΔH",
+              "from": -1206.9,
+              "to": -1028.6,
+              "at": 0.97
+            }
+          ]
+        }
+      ],
+      "when": "Use it whenever standard enthalpies of formation of every species are given (or are zero for elements in standard states), for chemical reactions and for physical processes such as vaporization or sublimation. Use the value for the exact physical state written. It gives ΔH° per mole of reaction as written; scale it for other amounts. It is exact up to the accuracy of the table, unlike the bond-enthalpy estimate.",
+      "forms": [
+        "Unknown ΔH°<sub>f</sub> of a product with coefficient n: ΔH°<sub>f</sub> = [ΔH°<sub>rxn</sub> + ΣΔH°<sub>f</sub>(reactants) − Σ(other products)] ÷ n",
+        "Unknown ΔH°<sub>f</sub> of a reactant with coefficient m: ΔH°<sub>f</sub> = [ΣΔH°<sub>f</sub>(products) − ΔH°<sub>rxn</sub> − Σ(other reactants)] ÷ m",
+        "Heat for a given amount: q = n<sub>rxn</sub> × ΔH°<sub>rxn</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>Find ΔH° with elements on both sides.</b> The thermite reaction: 2 Al(s) + Fe<sub>2</sub>O<sub>3</sub>(s) → Al<sub>2</sub>O<sub>3</sub>(s) + 2 Fe(s). (ΔH°<sub>f</sub>: Fe<sub>2</sub>O<sub>3</sub> −824.2, Al<sub>2</sub>O<sub>3</sub> −1675.7 kJ/mol)</p>",
+          "setup": "ΔH° = [(−1675.7) + 2(0)] − [2(0) + (−824.2)] = −1675.7 + 824.2",
+          "result": "ΔH° = −851.5 kJ/mol<sub>rxn</sub> (enough heat to melt the iron produced)"
+        },
+        {
+          "situation": "<p><b>Coefficients and a sign trap.</b> 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 SO<sub>3</sub>(g). (ΔH°<sub>f</sub>: SO<sub>2</sub> −296.8, SO<sub>3</sub> −395.7 kJ/mol)</p>",
+          "setup": "ΔH° = [2(−395.7)] − [2(−296.8) + 0] = −791.4 − (−593.6) = −791.4 + 593.6",
+          "result": "ΔH° = −197.8 kJ/mol<sub>rxn</sub>"
+        },
+        {
+          "situation": "<p><b>Combine with energy stoichiometry.</b> C<sub>2</sub>H<sub>5</sub>OH(l) + 3 O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g) + 3 H<sub>2</sub>O(l). Find ΔH°, then the heat released by burning 1.00 g of ethanol (46.07 g/mol). (ΔH°<sub>f</sub>: C<sub>2</sub>H<sub>5</sub>OH(l) −277.7, CO<sub>2</sub> −393.5, H<sub>2</sub>O(l) −285.8 kJ/mol)</p>",
+          "setup": "ΔH° = [2(−393.5) + 3(−285.8)] − [(−277.7) + 0] = −1644.4 + 277.7 = −1366.7 kJ/mol<sub>rxn</sub>; n = 1.00 ÷ 46.07 = 0.02171 mol; q = (0.02171 mol)(−1366.7 kJ/mol)",
+          "result": "ΔH° = −1366.7 kJ/mol<sub>rxn</sub>; q = −29.7 kJ, so 29.7 kJ released per gram"
+        },
+        {
+          "situation": "<p><b>Work backward to an unknown ΔH°<sub>f</sub>.</b> For C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>(g) → C<sub>2</sub>H<sub>6</sub>(g), ΔH° = −136.3 kJ/mol<sub>rxn</sub>, and ΔH°<sub>f</sub> of C<sub>2</sub>H<sub>6</sub>(g) is −84.0 kJ/mol. Find ΔH°<sub>f</sub> of C<sub>2</sub>H<sub>4</sub>(g).</p>",
+          "setup": "−136.3 = (−84.0) − [x + 0] → x = −84.0 + 136.3",
+          "result": "ΔH°<sub>f</sub>(C<sub>2</sub>H<sub>4</sub>) = +52.3 kJ/mol"
+        },
+        {
+          "situation": "<p><b>A physical process.</b> Find ΔH° for vaporizing water at 25°C, H<sub>2</sub>O(l) → H<sub>2</sub>O(g). (ΔH°<sub>f</sub>: H<sub>2</sub>O(l) −285.8, H<sub>2</sub>O(g) −241.8 kJ/mol)</p>",
+          "setup": "ΔH° = (−241.8) − (−285.8)",
+          "result": "ΔH° = +44.0 kJ/mol (endothermic, as every vaporization is)"
+        },
+        {
+          "situation": "<p><b>Endothermic reaction and a mass.</b> How much heat is needed to decompose 50.0 g of CaCO<sub>3</sub> (100.09 g/mol), given ΔH° = +178.3 kJ/mol<sub>rxn</sub> for CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g)?</p>",
+          "setup": "n = 50.0 g ÷ 100.09 g/mol = 0.4996 mol = 0.4996 mol<sub>rxn</sub>; q = (0.4996 mol<sub>rxn</sub>)(+178.3 kJ/mol<sub>rxn</sub>)",
+          "result": "q = +89.1 kJ absorbed"
+        },
+        {
+          "situation": "<p><b>Find an unknown with a coefficient (propane).</b> C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(l), ΔH° = −2219.9 kJ/mol<sub>rxn</sub>. Find ΔH°<sub>f</sub> of C<sub>3</sub>H<sub>8</sub>(g).</p>",
+          "setup": "−2219.9 = [3(−393.5) + 4(−285.8)] − [x + 5(0)] = −2323.7 − x → x = −2323.7 + 2219.9",
+          "result": "ΔH°<sub>f</sub>(C<sub>3</sub>H<sub>8</sub>) = −103.8 kJ/mol"
+        }
+      ]
+    },
+    {
+      "name": "Formation enthalpy for other amounts, and its reverse",
+      "eq": "ΔH (forming n mol of a compound from its elements) = n × ΔH°<sub>f</sub>;  ΔH (decomposing it into its elements) = −n × ΔH°<sub>f</sub>",
+      "meaning": "n moles of the compound formed or decomposed; ΔH°<sub>f</sub> its standard enthalpy of formation in kJ per mole of compound; ΔH the enthalpy change for that amount, in kJ",
+      "why": "<p>ΔH°<sub>f</sub> is defined for exactly one mole of product. Forming two moles means running the formation reaction twice, which absorbs or releases twice the heat, because heat is proportional to the amount that reacts (topic 6.6). So the equation for any amount is n × ΔH°<sub>f</sub>.</p><p>Decomposition into the elements is the formation reaction run backwards. Going down a hill and climbing back up the same hill cover the same height in opposite directions, so the reverse reaction has the same size of ΔH with the opposite sign. This reverse step is exactly the \"−ΣΔH°<sub>f</sub>(reactants)\" part of the main equation.</p>",
+      "when": "Use it for equations that are formation equations except for the amount (for example, 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O), for decompositions into elements in their standard states, and for the heat of forming a given mass of a compound from its elements.",
+      "forms": [
+        "n = ΔH ÷ ΔH°<sub>f</sub>",
+        "ΔH°<sub>f</sub> = ΔH ÷ n (from data for n mol formed)"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>An equation that is twice a formation equation.</b> Find ΔH° for 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l). (ΔH°<sub>f</sub> of H<sub>2</sub>O(l) = −285.8 kJ/mol)</p>",
+          "setup": "ΔH° = 2 × (−285.8 kJ/mol)",
+          "result": "ΔH° = −571.6 kJ/mol<sub>rxn</sub>"
+        },
+        {
+          "situation": "<p><b>Decomposition into elements.</b> Find ΔH° for NH<sub>3</sub>(g) → ½ N<sub>2</sub>(g) + 3/2 H<sub>2</sub>(g). (ΔH°<sub>f</sub> of NH<sub>3</sub>(g) = −46.1 kJ/mol)</p>",
+          "setup": "ΔH° = −1 × (−46.1 kJ/mol)",
+          "result": "ΔH° = +46.1 kJ/mol<sub>rxn</sub>"
+        },
+        {
+          "situation": "<p><b>From a mass.</b> How much heat is released when 10.0 g of liquid water (18.02 g/mol) forms from H<sub>2</sub>(g) and O<sub>2</sub>(g)?</p>",
+          "setup": "n = 10.0 ÷ 18.02 = 0.5549 mol; ΔH = (0.5549 mol)(−285.8 kJ/mol)",
+          "result": "ΔH = −159 kJ (158.6 kJ released)"
+        },
+        {
+          "situation": "<p><b>Two moles of a solid oxide.</b> Find ΔH° for 4 Fe(s) + 3 O<sub>2</sub>(g) → 2 Fe<sub>2</sub>O<sub>3</sub>(s). (ΔH°<sub>f</sub> of Fe<sub>2</sub>O<sub>3</sub>(s) = −824.2 kJ/mol)</p>",
+          "setup": "ΔH° = 2 × (−824.2 kJ/mol)",
+          "result": "ΔH° = −1648.4 kJ/mol<sub>rxn</sub>"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "enthalpy (H)",
+      "def": "The heat content of a system at constant pressure; only changes in enthalpy (ΔH) can be measured."
+    },
+    {
+      "term": "standard state",
+      "def": "The reference form of a substance: gases at 1 atm, solutes at 1 M, pure liquids and solids in their most stable form at 1 atm, usually at 25°C; shown by the symbol °."
+    },
+    {
+      "term": "standard state of an element",
+      "def": "The most stable form of the element at 1 atm and 25°C, for example O<sub>2</sub>(g), Br<sub>2</sub>(l), I<sub>2</sub>(s), C(s, graphite), Hg(l), Fe(s)."
+    },
+    {
+      "term": "standard enthalpy of formation (ΔH°<sub>f</sub>)",
+      "def": "The enthalpy change when exactly 1 mol of a substance forms from its elements in their standard states, all substances in standard states; in kJ/mol."
+    },
+    {
+      "term": "formation equation",
+      "def": "A balanced equation with only elements in their standard states as reactants and exactly 1 mol of one substance as the product; fractional coefficients are allowed."
+    },
+    {
+      "term": "standard enthalpy of reaction (ΔH°<sub>rxn</sub>)",
+      "def": "The enthalpy change when a reaction occurs as written with every substance in its standard state, in kJ/mol<sub>rxn</sub>."
+    },
+    {
+      "term": "allotrope",
+      "def": "One of several forms of the same element in the same state, such as graphite and diamond or O<sub>2</sub> and O<sub>3</sub>; only the most stable one has ΔH°<sub>f</sub> = 0."
+    },
+    {
+      "term": "standard conditions vs STP",
+      "def": "Standard thermochemical conditions are 1 atm, 1 M and usually 25°C; STP (0°C, 1 atm) is used for gas volumes, not for ΔH° tables."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Enthalpy of combustion of glucose",
+      "problem": "<p>Cells \"burn\" glucose: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(s) + 6 O<sub>2</sub>(g) → 6 CO<sub>2</sub>(g) + 6 H<sub>2</sub>O(l). Use ΔH°<sub>f</sub> values (kJ/mol) C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(s) −1273.3, CO<sub>2</sub>(g) −393.5, H<sub>2</sub>O(l) −285.8 to calculate ΔH°<sub>rxn</sub>.</p>",
+      "steps": [
+        "<p><b>What do I know, what do I need?</b> I have ΔH°<sub>f</sub> values and a balanced equation; I need ΔH°<sub>rxn</sub>. The relationship that connects them is ΔH° = ΣnΔH°<sub>f</sub>(products) − ΣmΔH°<sub>f</sub>(reactants).</p>",
+        "<p><b>Write a value under every species.</b> C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>: 1(−1273.3) = −1273.3 kJ. 6 O<sub>2</sub>: 6(0) = 0, because O<sub>2</sub>(g) is an element in its standard state. 6 CO<sub>2</sub>: 6(−393.5) = −2361.0 kJ. 6 H<sub>2</sub>O(l): 6(−285.8) = −1714.8 kJ.</p>",
+        "<p><b>Sum each side.</b> Products: −2361.0 + (−1714.8) = −4075.8 kJ. Reactants: −1273.3 + 0 = −1273.3 kJ.</p>",
+        "<p><b>Subtract, products minus reactants.</b> ΔH° = (−4075.8) − (−1273.3) = −4075.8 + 1273.3 = −2802.5 kJ/mol<sub>rxn</sub>.</p>",
+        "<p><b>Check.</b> The sign is negative, as for any combustion. The products are 4075.8 kJ below the elements but glucose is only 1273.3 kJ below them, so the products end 2802.5 kJ lower: that energy is what powers your cells.</p>"
+      ],
+      "answer": "ΔH°<sub>rxn</sub> = −2802.5 kJ/mol<sub>rxn</sub> (about −2.80 × 10<sup>3</sup> kJ per mole of glucose)"
+    },
+    {
+      "title": "Writing formation equations",
+      "problem": "<p>Write the formation equation, with states, for (a) NaCl(s), (b) C<sub>2</sub>H<sub>5</sub>OH(l) and (c) NH<sub>4</sub>NO<sub>3</sub>(s).</p>",
+      "steps": [
+        "<p><b>Method.</b> Put exactly 1 mol of the compound on the right. On the left put each element that the compound contains, in its standard state. Then balance each element, using fractions where needed.</p>",
+        "<p><b>(a) NaCl(s).</b> Sodium is Na(s); chlorine is Cl<sub>2</sub>(g). One Cl atom needs ½ Cl<sub>2</sub>: Na(s) + ½ Cl<sub>2</sub>(g) → NaCl(s).</p>",
+        "<p><b>(b) C<sub>2</sub>H<sub>5</sub>OH(l).</b> 2 C, 6 H and 1 O atoms: 2 C(s, graphite) + 3 H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → C<sub>2</sub>H<sub>5</sub>OH(l).</p>",
+        "<p><b>(c) NH<sub>4</sub>NO<sub>3</sub>(s).</b> Count atoms: 2 N, 4 H, 3 O. So N<sub>2</sub>(g) + 2 H<sub>2</sub>(g) + 3/2 O<sub>2</sub>(g) → NH<sub>4</sub>NO<sub>3</sub>(s).</p>",
+        "<p><b>Check.</b> Each equation has only elements in standard states on the left and one mole of product on the right. Do not clear the fractions: 2 Na(s) + Cl<sub>2</sub>(g) → 2 NaCl(s) is balanced, but its ΔH° is 2ΔH°<sub>f</sub>.</p>"
+      ],
+      "answer": "Na(s) + ½ Cl<sub>2</sub>(g) → NaCl(s); 2 C(s) + 3 H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → C<sub>2</sub>H<sub>5</sub>OH(l); N<sub>2</sub>(g) + 2 H<sub>2</sub>(g) + 3/2 O<sub>2</sub>(g) → NH<sub>4</sub>NO<sub>3</sub>(s)"
+    },
+    {
+      "title": "Free-response style: the wrong state of water",
+      "problem": "<p>A student calculates ΔH° for CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(g) but uses ΔH°<sub>f</sub> of H<sub>2</sub>O(l), −285.8 kJ/mol, instead of H<sub>2</sub>O(g), −241.8 kJ/mol. (a) Is the student's ΔH° more negative or less negative than the correct value? Justify. (b) By how much is it off? (ΔH°<sub>f</sub>: CH<sub>4</sub> −74.8, CO<sub>2</sub> −393.5 kJ/mol)</p>",
+      "steps": [
+        "<p><b>Correct value.</b> [(−393.5) + 2(−241.8)] − [(−74.8) + 0] = −877.1 + 74.8 = −802.3 kJ/mol<sub>rxn</sub>.</p>",
+        "<p><b>Student's value.</b> [(−393.5) + 2(−285.8)] − [(−74.8)] = −965.1 + 74.8 = −890.3 kJ/mol<sub>rxn</sub>.</p>",
+        "<p><b>(a) Claim and reasoning.</b> The student's value is more negative. Liquid water is lower in enthalpy than water vapor because energy is released when the vapor condenses and hydrogen bonds form between the molecules. Using the liquid value therefore includes the heat of condensing the 2 mol of water, which does not happen in the reaction as written.</p>",
+        "<p><b>(b) Size of the error.</b> −890.3 − (−802.3) = −88.0 kJ, which equals 2 × (−44.0 kJ): two moles of water times the enthalpy of condensation.</p>"
+      ],
+      "answer": "(a) More negative (−890.3 vs −802.3 kJ/mol<sub>rxn</sub>), because the liquid value includes the heat released by condensation. (b) 88.0 kJ too negative."
+    },
+    {
+      "title": "Is a positive ΔH°<sub>f</sub> possible? Interpreting acetylene",
+      "problem": "<p>ΔH°<sub>f</sub> of acetylene, C<sub>2</sub>H<sub>2</sub>(g), is +226.7 kJ/mol. (a) What does the positive sign mean? (b) Calculate ΔH° for 2 C<sub>2</sub>H<sub>2</sub>(g) + 5 O<sub>2</sub>(g) → 4 CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l), using CO<sub>2</sub> −393.5 and H<sub>2</sub>O(l) −285.8 kJ/mol.</p>",
+      "steps": [
+        "<p><b>(a)</b> Forming 1 mol of acetylene from graphite and hydrogen gas absorbs 226.7 kJ: acetylene sits <i>above</i> its elements on the enthalpy scale. That stored energy is released when it burns, which helps make the oxyacetylene flame so hot.</p>",
+        "<p><b>(b) Values under each species.</b> 2 C<sub>2</sub>H<sub>2</sub>: 2(+226.7) = +453.4 kJ. 5 O<sub>2</sub>: 0. 4 CO<sub>2</sub>: 4(−393.5) = −1574.0 kJ. 2 H<sub>2</sub>O(l): 2(−285.8) = −571.6 kJ.</p>",
+        "<p><b>Subtract.</b> ΔH° = (−1574.0 − 571.6) − (+453.4) = −2145.6 − 453.4 = −2599.0 kJ/mol<sub>rxn</sub>.</p>",
+        "<p><b>Interpret.</b> This is for 2 mol of acetylene, so 1 mol releases 2599.0 ÷ 2 = 1299.5 kJ. Because acetylene starts above zero, subtracting a positive reactant value makes ΔH° even more negative.</p>"
+      ],
+      "answer": "(a) Acetylene is higher in enthalpy than its elements; forming it absorbs heat. (b) ΔH° = −2599.0 kJ/mol<sub>rxn</sub> (−1299.5 kJ per mole of C<sub>2</sub>H<sub>2</sub>)."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Subtracting reactants minus products.",
+      "right": "For formation enthalpies it is always products minus reactants; the reversed order gives the right size with the wrong sign."
+    },
+    {
+      "wrong": "Forgetting to multiply each ΔH°<sub>f</sub> by its coefficient (using −285.8 for 2 H<sub>2</sub>O).",
+      "right": "Write coefficient × ΔH°<sub>f</sub> under every species: 2 H<sub>2</sub>O(l) contributes 2(−285.8) = −571.6 kJ."
+    },
+    {
+      "wrong": "Dropping a sign when subtracting a negative sum: −1089.6 − (−184.4) = −1274.0.",
+      "right": "Subtracting a negative adds: −1089.6 − (−184.4) = −1089.6 + 184.4 = −905.2. Bracket each sum and subtract the brackets last."
+    },
+    {
+      "wrong": "Looking for a ΔH°<sub>f</sub> value for O<sub>2</sub>(g) or leaving the element out and losing track.",
+      "right": "Write 0 under every element in its standard state; it is zero by definition."
+    },
+    {
+      "wrong": "Giving ΔH°<sub>f</sub> = 0 to O<sub>3</sub>(g), Br<sub>2</sub>(g), C(diamond) or H(g).",
+      "right": "Only the standard state of an element is zero; other forms of an element have nonzero values."
+    },
+    {
+      "wrong": "Using the value for H<sub>2</sub>O(l) when the equation shows H<sub>2</sub>O(g), or vice versa.",
+      "right": "Match the physical state written in the equation; the two values differ by 44.0 kJ/mol, the enthalpy of vaporization."
+    },
+    {
+      "wrong": "Calling 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l) or CO(g) + ½ O<sub>2</sub>(g) → CO<sub>2</sub>(g) a formation equation.",
+      "right": "A formation equation makes exactly 1 mol of product from elements only; the first has 2ΔH°<sub>f</sub>, the second starts from a compound."
+    },
+    {
+      "wrong": "Thinking the ° means 0°C, or that standard conditions are STP.",
+      "right": "The ° means standard states (1 atm, 1 M); tables are normally at 25°C, while STP is 0°C and 1 atm."
+    }
+  ],
+  "details": [
+    "The equation ΔH°<sub>rxn</sub> = ΣΔH°<sub>f</sub>(products) − ΣΔH°<sub>f</sub>(reactants) is on the AP formula sheet; the ΔH°<sub>f</sub> values are given in each question.",
+    "ΔH°<sub>f</sub> has units of kJ/mol (per mole of the substance formed); ΔH°<sub>rxn</sub> is in kJ/mol<sub>rxn</sub> (per mole of reaction as written).",
+    "The seven diatomic elements are H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> and I<sub>2</sub>; in their standard states the first five are gases, Br<sub>2</sub> is a liquid and I<sub>2</sub> is a solid.",
+    "Carbon's standard state is graphite; diamond has ΔH°<sub>f</sub> = +1.9 kJ/mol.",
+    "Fractional coefficients (½, 3/2) are normal in formation equations, because the product must be exactly 1 mol.",
+    "A negative ΔH°<sub>f</sub> means the compound is lower in enthalpy than its elements; a positive value (NO, NO<sub>2</sub>, C<sub>2</sub>H<sub>2</sub>, C<sub>2</sub>H<sub>4</sub>, O<sub>3</sub>) means it is higher.",
+    "ΔH°<sub>f</sub>[H<sub>2</sub>O(g)] − ΔH°<sub>f</sub>[H<sub>2</sub>O(l)] = +44.0 kJ/mol, the enthalpy of vaporization of water at 25°C.",
+    "The decomposition of a compound into its elements has ΔH° = −ΔH°<sub>f</sub>.",
+    "A formation equation need not describe a reaction that actually happens; most ΔH°<sub>f</sub> values are found indirectly, from combustion data and Hess's law.",
+    "The same \"products minus reactants\" pattern is used in Unit 9 for ΔG°<sub>f</sub> and S°; ΔG°<sub>f</sub> of an element in its standard state is also zero, but the standard entropy S° of an element is not zero.",
+    "A reaction whose ΔH° comes out per mole of reaction must be scaled for the actual amount: q = n<sub>rxn</sub> × ΔH°.",
+    "Physical processes (vaporization, sublimation, changing graphite into diamond) can be treated with the same equation, using the values for each state or form."
+  ],
+  "exam": "<p>Multiple-choice questions give a short table of ΔH°<sub>f</sub> values and ask for ΔH°<sub>rxn</sub>; the trap answers are the result with the wrong sign (reactants − products), the result that ignores coefficients, and the result that adds instead of subtracting. Other questions ask which substance has ΔH°<sub>f</sub> = 0, or which equation represents the standard enthalpy of formation of a compound. In free response you may be asked to calculate ΔH°<sub>rxn</sub>, to work backward to an unknown ΔH°<sub>f</sub> from a measured ΔH°<sub>rxn</sub>, to combine ΔH° with stoichiometry (heat released by a given mass), or to explain why a value calculated with a different state of water differs. Earn the points by writing the equation with coefficients times ΔH°<sub>f</sub>, showing zero for elements, subtracting products minus reactants, and reporting the answer with its sign and units (kJ/mol<sub>rxn</sub>).</p>",
+  "checks": [
+    {
+      "q": "<p>Which substance has a standard enthalpy of formation of zero at 25°C?</p>",
+      "choices": [
+        "Br<sub>2</sub>(g)",
+        "O<sub>3</sub>(g)",
+        "Br<sub>2</sub>(l)",
+        "H<sub>2</sub>O(l)"
+      ],
+      "answer": 2,
+      "rationales": [
+        "Bromine's standard state at 25°C is the liquid. The gas is higher in enthalpy by the energy of vaporization (ΔH°<sub>f</sub> = +30.9 kJ/mol).",
+        "Ozone is an element but not its standard state; O<sub>2</sub>(g) is. Forming O<sub>3</sub> from O<sub>2</sub> absorbs energy, so ΔH°<sub>f</sub> is +142.7 kJ/mol.",
+        "Correct. Br<sub>2</sub>(l) is bromine in its standard state, the reference level, so its ΔH°<sub>f</sub> is zero by definition.",
+        "Water is a compound; forming it from H<sub>2</sub> and O<sub>2</sub> releases heat, so its ΔH°<sub>f</sub> is −285.8 kJ/mol, not zero."
+      ]
+    },
+    {
+      "q": "<p>Which equation represents the standard enthalpy of formation of CO<sub>2</sub>(g)?</p>",
+      "choices": [
+        "C(s, graphite) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)",
+        "CO(g) + ½ O<sub>2</sub>(g) → CO<sub>2</sub>(g)",
+        "C(s, diamond) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)",
+        "2 C(s, graphite) + 2 O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g)"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Only elements in their standard states as reactants, and exactly 1 mol of CO<sub>2</sub>(g) as the product.",
+        "CO is a compound, not an element, so this is a combustion of CO, not the formation of CO<sub>2</sub>.",
+        "Diamond is not carbon's standard state (graphite is), so this ΔH includes the extra 1.9 kJ of diamond.",
+        "This forms 2 mol of CO<sub>2</sub>, so its ΔH is twice ΔH°<sub>f</sub>; the definition requires exactly 1 mol of product."
+      ]
+    },
+    {
+      "q": "<p>Given ΔH°<sub>f</sub> values SO<sub>2</sub>(g) −296.8 kJ/mol and SO<sub>3</sub>(g) −395.7 kJ/mol, what is ΔH° for 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 SO<sub>3</sub>(g)?</p>",
+      "choices": [
+        "+197.8 kJ/mol<sub>rxn</sub>",
+        "−98.9 kJ/mol<sub>rxn</sub>",
+        "−1385.0 kJ/mol<sub>rxn</sub>",
+        "−197.8 kJ/mol<sub>rxn</sub>"
+      ],
+      "answer": 3,
+      "rationales": [
+        "This is reactants minus products, the reversed order. Formation enthalpies use products minus reactants.",
+        "This ignores the coefficients of 2: (−395.7) − (−296.8). The equation as written forms 2 mol of SO<sub>3</sub>.",
+        "This adds the two sums instead of subtracting them: 2(−395.7) + 2(−296.8). The reactant sum must be subtracted.",
+        "Correct. [2(−395.7)] − [2(−296.8) + 0] = −791.4 + 593.6 = −197.8 kJ/mol<sub>rxn</sub>."
+      ]
+    },
+    {
+      "q": "<p>ΔH°<sub>f</sub> of NO(g) is +90.3 kJ/mol. Which statement is true?</p>",
+      "choices": [
+        "NO(g) is lower in enthalpy than ½ N<sub>2</sub>(g) + ½ O<sub>2</sub>(g).",
+        "Forming 1 mol of NO(g) from N<sub>2</sub>(g) and O<sub>2</sub>(g) absorbs 90.3 kJ.",
+        "Decomposing 1 mol of NO(g) into N<sub>2</sub>(g) and O<sub>2</sub>(g) absorbs 90.3 kJ."
+      ],
+      "answer": 1,
+      "rationales": [
+        "A positive ΔH°<sub>f</sub> means the compound is higher in enthalpy than its elements, not lower.",
+        "Correct. A positive ΔH°<sub>f</sub> means the formation reaction is endothermic: 90.3 kJ is absorbed per mole of NO formed.",
+        "Decomposition is the reverse of formation, so it has the opposite sign: it releases 90.3 kJ."
+      ]
+    },
+    {
+      "q": "<p>For C<sub>2</sub>H<sub>5</sub>OH(l) + 3 O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g) + 3 H<sub>2</sub>O(<i>state</i>), how does ΔH° with water vapor as the product compare with ΔH° with liquid water as the product?</p>",
+      "choices": [
+        "With water vapor, ΔH° is less negative.",
+        "With water vapor, ΔH° is more negative.",
+        "The two are the same, because the same bonds are broken and formed."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. H<sub>2</sub>O(g) is 44.0 kJ/mol higher than H<sub>2</sub>O(l), so making vapor releases 3 × 44.0 = 132.0 kJ less heat: ΔH° is less negative.",
+        "This reverses the effect. Liquid water is the lower-enthalpy product, so forming it releases more heat, not less.",
+        "The physical state is part of the substance. Condensing the vapor releases additional energy as intermolecular attractions form, so the values differ."
+      ]
+    }
+  ],
+  "summary": [
+    "Only changes in enthalpy can be measured, so enthalpies are measured from a reference: elements in their standard states are set to zero.",
+    "The standard state of an element is its most stable form at 1 atm and 25°C (O<sub>2</sub>(g), Br<sub>2</sub>(l), I<sub>2</sub>(s), C(graphite), Hg(l), solid metals); its ΔH°<sub>f</sub> is zero, while other forms of the element are not zero.",
+    "ΔH°<sub>f</sub> is the enthalpy change to form exactly 1 mol of a substance from its elements in their standard states; fractional coefficients are allowed.",
+    "ΔH°<sub>rxn</sub> = ΣnΔH°<sub>f</sub>(products) − ΣmΔH°<sub>f</sub>(reactants), because the reaction can be replaced by taking the reactants apart into elements and building the products from them.",
+    "Multiply each ΔH°<sub>f</sub> by its coefficient, write zero for elements, use the value for the state shown, and subtract products minus reactants.",
+    "The same equation can be solved for an unknown ΔH°<sub>f</sub> and works for physical processes such as vaporization."
+  ]
+}

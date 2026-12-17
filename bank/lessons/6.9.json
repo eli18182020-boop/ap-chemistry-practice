@@ -1,0 +1,871 @@
+{
+  "kind": "lesson",
+  "topic": "6.9",
+  "minutes": 40,
+  "hook": "When carbon burns in too little oxygen it makes carbon monoxide, but some always goes on to CO<sub>2</sub>, so nobody can measure the heat of making pure CO directly. Chemists know its value to a tenth of a kilojoule anyway. How do you measure the heat of a reaction you cannot run cleanly?",
+  "goals": [
+    "Represent a chemical or physical process as a sequence of steps, each with its own enthalpy change",
+    "Explain, using conservation of energy, why the enthalpy change of an overall process equals the sum of the enthalpy changes of its steps",
+    "Apply the three rules of Hess's law: reversing changes the sign of ΔH, multiplying by a factor multiplies ΔH, adding equations adds ΔH values",
+    "Calculate the ΔH of a target reaction by reversing, scaling and adding given equations",
+    "Decide which species cancel when equations are added, paying attention to physical states"
+  ],
+  "builds": [
+    "6.2",
+    "6.5",
+    "6.6",
+    "6.7",
+    "6.8"
+  ],
+  "sections": [
+    {
+      "heading": "Same start, same finish, same ΔH",
+      "body": "<p>Picture two hikers who leave the same parking lot at 200 m above sea level and meet at the same summit at 1400 m. One takes the steep direct trail; the other wanders up and down over three smaller hills. Their trips are completely different, but both climbed a net 1200 m. The change in height depends only on where you start and where you finish, not on the trail.</p><p>Enthalpy behaves the same way. A mole of CO<sub>2</sub>(g) at 25°C and 1 atm has a definite enthalpy, whatever its history (even though only changes in enthalpy can be measured); so does a mixture of C(s) and O<sub>2</sub>(g). The enthalpy change between them is therefore fixed, <b>whatever route the reaction takes</b>: one step, two steps, or a route through substances that never appear in the overall equation. (A quantity like this is called a state function; you will not be asked to use that term on the AP exam, but the idea is the reason this topic works.)</p><p><b>Hess's law</b> puts the idea to work: if a reaction can be written as the sum of several steps, its ΔH is the sum of the ΔH values of the steps. This lets you find the ΔH of a reaction that is hard or impossible to measure, by combining reactions that are easy to measure.</p>",
+      "callout": {
+        "kind": "key",
+        "text": "ΔH depends only on the starting and ending substances, so the ΔH of an overall reaction equals the sum of the ΔH values of any set of steps that adds up to it."
+      },
+      "covers": [
+        "6.9.A.1"
+      ]
+    },
+    {
+      "heading": "Breaking a process into steps",
+      "body": "<p>Many processes can be written as a series of steps, and each step has its own energy change. Carbon can burn completely in one step, or in two:</p><ul><li>One step: C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)    ΔH = −393.5 kJ</li><li>Step 1: C(s) + ½ O<sub>2</sub>(g) → CO(g)    ΔH<sub>1</sub> = −110.5 kJ</li><li>Step 2: CO(g) + ½ O<sub>2</sub>(g) → CO<sub>2</sub>(g)    ΔH<sub>2</sub> = −283.0 kJ</li></ul><p>Add steps 1 and 2: the CO made in step 1 is used up in step 2, the two half-moles of O<sub>2</sub> add to one mole, and what remains is exactly the one-step reaction. Their enthalpy changes add the same way: −110.5 + (−283.0) = −393.5 kJ. The staircase diagram shows the two routes reaching the same final level.</p><p>Physical processes can be broken into steps too. Subliming ice at 0°C (solid → gas) can be pictured as melting (ΔH<sub>fus</sub> = 6.01 kJ/mol) followed by vaporizing the liquid at 0°C (45.05 kJ/mol at that temperature), so ΔH<sub>sub</sub> = 6.01 + 45.05 = 51.06 kJ/mol. The multi-step heating-curve calculations of topic 6.5 are the same idea: warming, melting, warming, boiling, each a step with its own q, added together.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Staircase enthalpy diagram. The level of C + O2 is at 0 kJ. The two-step route drops 110.5 kJ to the level of CO + ½ O2 at −110.5 kJ, then drops 283.0 kJ to the level of CO2 at −393.5 kJ. A dashed vertical line on the left shows the one-step route dropping directly from 0 to −393.5 kJ. Both routes end at the same level.",
+          "xLabel": "Progress of the process",
+          "yLabel": "Enthalpy (kJ)",
+          "x": {
+            "min": 0,
+            "max": 3.2,
+            "ticks": "none"
+          },
+          "y": {
+            "min": -450,
+            "max": 50,
+            "ticks": [
+              -400,
+              -300,
+              -200,
+              -100,
+              0
+            ]
+          },
+          "series": [
+            {
+              "name": "Two steps (through CO)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  -110.5
+                ],
+                [
+                  2,
+                  -110.5
+                ],
+                [
+                  2,
+                  -393.5
+                ],
+                [
+                  3.2,
+                  -393.5
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "One step: −393.5 kJ",
+              "pts": [
+                [
+                  0.4,
+                  0
+                ],
+                [
+                  0.4,
+                  -393.5
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.75,
+              "y": 0,
+              "text": "C + O<sub>2</sub>"
+            },
+            {
+              "x": 1.5,
+              "y": -110.5,
+              "text": "CO + ½ O<sub>2</sub>"
+            },
+            {
+              "x": 2.6,
+              "y": -393.5,
+              "text": "CO<sub>2</sub>"
+            },
+            {
+              "x": 1,
+              "y": -55,
+              "text": "−110.5"
+            },
+            {
+              "x": 2,
+              "y": -250,
+              "text": "−283.0"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "covers": [
+        "6.9.A.1"
+      ]
+    },
+    {
+      "heading": "Why the step enthalpies add: energy is conserved",
+      "body": "<p>Think about what each step does to the surroundings. In step 1, the system's potential energy drops by 110.5 kJ (stronger bonds and attractions form), and that energy is transferred to the surroundings as heat. In step 2, another 283.0 kJ is transferred. Energy is conserved (the first law of thermodynamics), so the total heat the surroundings receive over the whole sequence is the sum of what they received in each step: 393.5 kJ. At constant pressure the heat of each step is its ΔH, so the ΔH of the overall process equals the sum of the ΔH values of the steps.</p><p>Here is a thought experiment that shows why no other answer is possible. Suppose the two-step route released 400.0 kJ while the direct route released 393.5 kJ. You could burn carbon by the two-step route (releasing 400.0 kJ), then turn the CO<sub>2</sub> back into carbon and oxygen by reversing the direct route (absorbing only 393.5 kJ). You would be back where you started with 6.5 kJ of energy left over, created from nothing, and you could repeat it forever. Energy cannot be created, so the two routes must have exactly the same ΔH.</p><p>The heat transferred in each step comes from potential-energy changes among the particles: breaking bonds and attractions raises the potential energy, forming them lowers it. Any route between the same reactants and products ends with the same total change in potential energy.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Thought experiment. Route A, the direct combustion of carbon, releases 393.5 kJ. Route B, through CO, releases 110.5 + 283.0 = 393.5 kJ. If route B released 400.0 kJ instead, going forward by B and back by reversed A would leave 400.0 − 393.5 = 6.5 kJ created from nothing per cycle, which is impossible; so the routes must agree.",
+          "headers": [
+            "Route",
+            "Steps",
+            "Total heat released"
+          ],
+          "rows": [
+            [
+              "A (direct)",
+              "C + O<sub>2</sub> → CO<sub>2</sub>",
+              "393.5 kJ"
+            ],
+            [
+              "B (through CO)",
+              "C + ½ O<sub>2</sub> → CO, then CO + ½ O<sub>2</sub> → CO<sub>2</sub>",
+              "110.5 + 283.0 = 393.5 kJ"
+            ],
+            [
+              "Impossible case",
+              "If B released 400.0 kJ: forward by B, back by reversed A",
+              "6.5 kJ gained per cycle from nothing"
+            ]
+          ],
+          "caption": "Conservation of energy forces every route between the same substances to have the same ΔH."
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "To explain Hess's law, say that energy is conserved, so the net heat transferred in a sequence of steps equals the sum of the heat transferred in each step; therefore ΔH(overall) = ΣΔH(steps)."
+      },
+      "covers": [
+        "6.9.B.1"
+      ]
+    },
+    {
+      "heading": "Rule 1: reverse a reaction, change the sign of ΔH",
+      "body": "<p>If a reaction goes downhill by 283.0 kJ, the same reaction run backwards must go uphill by 283.0 kJ: it starts at the bottom and ends at the top of the same step.</p><p>CO(g) + ½ O<sub>2</sub>(g) → CO<sub>2</sub>(g)    ΔH = −283.0 kJ</p><p>CO<sub>2</sub>(g) → CO(g) + ½ O<sub>2</sub>(g)    ΔH = +283.0 kJ</p><p>Conservation of energy says the same thing: running a reaction forward and then backward returns everything to the start, so the two enthalpy changes must add to zero. ΔH<sub>reverse</sub> = −ΔH<sub>forward</sub>: <b>same size, opposite sign</b>.</p><p>You already use this rule. Melting ice absorbs 6.01 kJ/mol, and freezing water releases 6.01 kJ/mol (topic 6.5). Photosynthesis is the reverse of the combustion of glucose, so it absorbs exactly the 2802.5 kJ/mol<sub>rxn</sub> that burning glucose releases.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Two enthalpy levels: CO + ½ O2 at −110.5 kJ on the left and CO2 at −393.5 kJ on the right, joined by a dashed line. Going down from left to right is the forward reaction, ΔH = −283.0 kJ; going up from right to left is the reverse reaction, ΔH = +283.0 kJ.",
+          "xLabel": "Forward reaction →   ← Reverse reaction",
+          "yLabel": "Enthalpy (kJ)",
+          "x": {
+            "min": 0,
+            "max": 3,
+            "ticks": "none"
+          },
+          "y": {
+            "min": -450,
+            "max": 0,
+            "ticks": [
+              -400,
+              -300,
+              -200,
+              -100,
+              0
+            ]
+          },
+          "series": [
+            {
+              "name": "Enthalpy levels",
+              "pts": [
+                [
+                  0,
+                  -110.5
+                ],
+                [
+                  1.1,
+                  -110.5
+                ],
+                [
+                  1.9,
+                  -393.5
+                ],
+                [
+                  3,
+                  -393.5
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.55,
+              "y": -110.5,
+              "text": "CO + ½ O<sub>2</sub>"
+            },
+            {
+              "x": 2.45,
+              "y": -393.5,
+              "text": "CO<sub>2</sub>"
+            },
+            {
+              "x": 1.5,
+              "y": -252,
+              "text": "forward −283.0 / reverse +283.0"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "covers": [
+        "6.9.B.2"
+      ]
+    },
+    {
+      "heading": "Rule 2: multiply a reaction, multiply ΔH",
+      "body": "<p>The ΔH written beside an equation is the heat for the amounts in that equation, read in moles. Heat is proportional to the amount that reacts (topic 6.6): burning twice as much hydrogen releases twice as much heat. So if you multiply every coefficient by a factor c, you must multiply ΔH by the same c:</p><p>H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l)    ΔH = −285.8 kJ</p><p>2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l)    ΔH = 2(−285.8) = −571.6 kJ</p><p>The factor can be a fraction (½ halves ΔH) and it can be combined with a reversal (reverse and double: multiply ΔH by −2). The table and graph show the pattern: a straight line through the origin, because zero reaction means zero heat.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Scaling the formation of liquid water. Factor ½: ½ H2 + ¼ O2 → ½ H2O, ΔH = −142.9 kJ. Factor 1: H2 + ½ O2 → H2O, ΔH = −285.8 kJ. Factor 2: 2 H2 + O2 → 2 H2O, ΔH = −571.6 kJ. Factor 3: 3 H2 + 3/2 O2 → 3 H2O, ΔH = −857.4 kJ. Factor −2 (reverse and double): 2 H2O → 2 H2 + O2, ΔH = +571.6 kJ.",
+          "headers": [
+            "Factor c",
+            "Equation",
+            "ΔH (kJ)"
+          ],
+          "rows": [
+            [
+              "½",
+              "½ H<sub>2</sub> + ¼ O<sub>2</sub> → ½ H<sub>2</sub>O(l)",
+              "½(−285.8) = −142.9"
+            ],
+            [
+              "1",
+              "H<sub>2</sub> + ½ O<sub>2</sub> → H<sub>2</sub>O(l)",
+              "−285.8"
+            ],
+            [
+              "2",
+              "2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O(l)",
+              "2(−285.8) = −571.6"
+            ],
+            [
+              "3",
+              "3 H<sub>2</sub> + 3/2 O<sub>2</sub> → 3 H<sub>2</sub>O(l)",
+              "3(−285.8) = −857.4"
+            ],
+            [
+              "−2 (reverse, double)",
+              "2 H<sub>2</sub>O(l) → 2 H<sub>2</sub> + O<sub>2</sub>",
+              "−2(−285.8) = +571.6"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "The equation and its ΔH always change together. If you multiply the coefficients and forget ΔH (or halve an equation and keep the full ΔH), the final answer is wrong even if the equations add up perfectly."
+      },
+      "covers": [
+        "6.9.B.2"
+      ]
+    },
+    {
+      "heading": "Rule 3: add the equations, add the ΔH values",
+      "body": "<p>When two or more equations are added, everything on the left sides is collected on the left, everything on the right sides on the right, and the ΔH values are added. Then <b>species that appear on both sides cancel</b>, just as in algebra:</p><ul><li>A species cancels only if it has the <b>same formula and the same physical state</b> on both sides. H<sub>2</sub>O(l) does not cancel H<sub>2</sub>O(g); they have different enthalpies.</li><li>Cancellation can be partial: 3 O<sub>2</sub> on the left and 1 O<sub>2</sub> on the right leave 2 O<sub>2</sub> on the left.</li><li>The species that cancel completely are <b>intermediates</b>: made in one step and used in another.</li></ul><p>Example: making NO<sub>2</sub> from nitrogen and oxygen in two steps.</p><p>N<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 NO(g)    ΔH = +180.6 kJ</p><p>2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g)    ΔH = −114.2 kJ</p><p>Sum: N<sub>2</sub>(g) + 2 O<sub>2</sub>(g) + 2 NO(g) → 2 NO(g) + 2 NO<sub>2</sub>(g). The 2 NO cancel, leaving N<sub>2</sub>(g) + 2 O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g), ΔH = +180.6 + (−114.2) = <b>+66.4 kJ</b>. One endothermic step and one exothermic step combine into a mildly endothermic overall process.</p><p>Before adding the ΔH values, always check that the sum of the equations is <b>exactly</b> the target equation, coefficients and states included. If anything is left over, one of the equations was reversed or scaled incorrectly.</p>",
+      "callout": {
+        "kind": "tip",
+        "text": "Cross out canceling species with a single line so you can still read them, then rewrite the leftover equation and compare it with the target symbol by symbol."
+      },
+      "covers": [
+        "6.9.B.1",
+        "6.9.B.2"
+      ]
+    },
+    {
+      "heading": "A strategy that works every time",
+      "body": "<p>Hess's law problems look like puzzles, but a fixed routine solves them:</p><ol><li><b>Write the target equation</b> at the top of your work.</li><li><b>Pick a substance that appears in the target and in only one given equation.</b> That equation must put it on the same side as the target, so reverse the equation if needed (change the sign of ΔH).</li><li><b>Scale</b> that equation so the substance's coefficient matches the target (multiply ΔH by the same factor).</li><li>Repeat for each given equation. Substances that appear in several given equations (often O<sub>2</sub>, H<sub>2</sub>O or CO<sub>2</sub>) are left until last; they usually balance themselves.</li><li><b>Add</b> the adjusted equations, cancel, and check that the result is exactly the target.</li><li><b>Add</b> the adjusted ΔH values.</li></ol><p>The table applies the routine to the formation of methane, C(s) + 2 H<sub>2</sub>(g) → CH<sub>4</sub>(g), whose ΔH cannot be measured directly. Given: (1) C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g), −393.5 kJ; (2) H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l), −285.8 kJ; (3) CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l), −890.3 kJ. C(s) is only in (1) and already on the left: keep it. H<sub>2</sub> is only in (2): keep it, but double it. CH<sub>4</sub> is only in (3) and must be a product: reverse it. Adding, the CO<sub>2</sub>, the 2 H<sub>2</sub>O(l) and all the O<sub>2</sub> cancel, and ΔH = −393.5 − 571.6 + 890.3 = −74.8 kJ.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Hess's law for C(s) + 2 H2(g) → CH4(g). Equation 1 kept: C + O2 → CO2, −393.5 kJ. Equation 2 doubled: 2 H2 + O2 → 2 H2O(l), 2(−285.8) = −571.6 kJ. Equation 3 reversed: CO2 + 2 H2O(l) → CH4 + 2 O2, +890.3 kJ. Sum: C + 2 H2 → CH4, ΔH = −74.8 kJ.",
+          "headers": [
+            "Given equation",
+            "What was done",
+            "Equation as used",
+            "ΔH (kJ)"
+          ],
+          "rows": [
+            [
+              "(1)",
+              "kept",
+              "C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)",
+              "−393.5"
+            ],
+            [
+              "(2)",
+              "× 2",
+              "2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l)",
+              "2(−285.8) = −571.6"
+            ],
+            [
+              "(3)",
+              "reversed",
+              "CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l) → CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g)",
+              "+890.3"
+            ],
+            [
+              "Sum",
+              "cancel CO<sub>2</sub>, 2 H<sub>2</sub>O(l), 2 O<sub>2</sub>",
+              "C(s) + 2 H<sub>2</sub>(g) → CH<sub>4</sub>(g)",
+              "−74.8"
+            ]
+          ]
+        }
+      ],
+      "covers": [
+        "6.9.A.1",
+        "6.9.B.2"
+      ]
+    },
+    {
+      "heading": "Hess's law is behind the other methods",
+      "body": "<p>Once you see Hess's law, you find it everywhere in this unit:</p><ul><li><b>Enthalpies of formation (topic 6.8).</b> ΔH°<sub>rxn</sub> = ΣΔH°<sub>f</sub>(products) − ΣΔH°<sub>f</sub>(reactants) is Hess's law with a standard route: reverse the formation reactions of the reactants (change their signs), add the formation reactions of the products, and the elements cancel.</li><li><b>Bond enthalpies (topic 6.7).</b> The route \"break every bond, then form every bond\" is a two-step Hess's law path through free gaseous atoms.</li><li><b>Changes of state.</b> The difference between a combustion that makes H<sub>2</sub>O(l) and one that makes H<sub>2</sub>O(g) is just an extra vaporization step.</li><li><b>Tabulated values.</b> Most ΔH°<sub>f</sub> values in tables were never measured directly; they were assembled by Hess's law from combustion data, exactly as in the methane example.</li></ul><p>So when an exam question gives you a set of equations, a table of ΔH°<sub>f</sub> values or a table of bond enthalpies, you are always doing the same thing: replacing a reaction with a route whose energy changes you know, and adding them up.</p>",
+      "covers": [
+        "6.9.A.1",
+        "6.9.B.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Hess's law: the overall ΔH is the sum of the steps",
+      "eq": "ΔH<sub>overall</sub> = ΔH<sub>1</sub> + ΔH<sub>2</sub> + ΔH<sub>3</sub> + …",
+      "meaning": "ΔH<sub>overall</sub> enthalpy change of the target (overall) reaction, in kJ; ΔH<sub>1</sub>, ΔH<sub>2</sub>, … enthalpy changes of the step equations after each has been reversed and scaled as needed, in kJ; valid when the step equations add up exactly to the overall equation",
+      "why": "<p>Start from conservation of energy. In each step the potential energy of the particles changes, and the difference is transferred to or from the surroundings as heat; at constant pressure that heat is the step's ΔH. Over the whole sequence, the total heat the surroundings gain or lose is the sum of the amounts in each step, because energy is neither created nor lost along the way. So the overall ΔH is the sum of the step ΔH values.</p><p>Why must every route give the same total? Because the enthalpy change depends only on the starting and ending substances. If two routes between the same substances had different ΔH values, running forward along one and back along the other would create energy from nothing, which never happens.</p><p>The staircase shows sulfur burning to SO<sub>3</sub> in two steps: S(s) + O<sub>2</sub>(g) → SO<sub>2</sub>(g) drops 296.8 kJ, SO<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → SO<sub>3</sub>(g) drops another 98.9 kJ, and the total drop is 395.7 kJ, the same as burning S directly to SO<sub>3</sub>.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Staircase enthalpy diagram for sulfur. S + 3/2 O2 at 0 kJ drops 296.8 kJ to SO2 + ½ O2 at −296.8 kJ, then drops 98.9 kJ to SO3 at −395.7 kJ. A dashed vertical line shows the direct route from 0 to −395.7 kJ.",
+          "xLabel": "Progress of the process",
+          "yLabel": "Enthalpy (kJ)",
+          "x": {
+            "min": 0,
+            "max": 3.2,
+            "ticks": "none"
+          },
+          "y": {
+            "min": -450,
+            "max": 50,
+            "ticks": [
+              -400,
+              -300,
+              -200,
+              -100,
+              0
+            ]
+          },
+          "series": [
+            {
+              "name": "Two steps (through SO<sub>2</sub>)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  1,
+                  -296.8
+                ],
+                [
+                  2,
+                  -296.8
+                ],
+                [
+                  2,
+                  -395.7
+                ],
+                [
+                  3.2,
+                  -395.7
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "One step: −395.7 kJ",
+              "pts": [
+                [
+                  0.4,
+                  0
+                ],
+                [
+                  0.4,
+                  -395.7
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.75,
+              "y": 0,
+              "text": "S + 3/2 O<sub>2</sub>"
+            },
+            {
+              "x": 1.5,
+              "y": -296.8,
+              "text": "SO<sub>2</sub> + ½ O<sub>2</sub>"
+            },
+            {
+              "x": 2.6,
+              "y": -395.7,
+              "text": "SO<sub>3</sub>"
+            },
+            {
+              "x": 1,
+              "y": -150,
+              "text": "−296.8"
+            },
+            {
+              "x": 2,
+              "y": -345,
+              "text": "−98.9"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it whenever the target equation can be obtained by adding given equations (after reversing and scaling them), for chemical reactions and for physical changes. The steps do not have to be the real mechanism; they only have to add up exactly to the target, with the same species in the same physical states. Each ΔH must refer to the same conditions (for example, all standard values at 25°C).",
+      "forms": [
+        "One unknown step: ΔH<sub>2</sub> = ΔH<sub>overall</sub> − ΔH<sub>1</sub> − ΔH<sub>3</sub> − …",
+        "Heat for an amount of the target reaction: q = n<sub>rxn</sub> × ΔH<sub>overall</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>The classic unmeasurable reaction.</b> Find ΔH for C(s) + ½ O<sub>2</sub>(g) → CO(g) from (1) C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g), −393.5 kJ and (2) CO(g) + ½ O<sub>2</sub>(g) → CO<sub>2</sub>(g), −283.0 kJ.</p>",
+          "setup": "Keep (1); reverse (2): CO<sub>2</sub> → CO + ½ O<sub>2</sub>, +283.0 kJ. Sum: C + O<sub>2</sub> + CO<sub>2</sub> → CO<sub>2</sub> + CO + ½ O<sub>2</sub> → C + ½ O<sub>2</sub> → CO. ΔH = −393.5 + 283.0",
+          "result": "ΔH = −110.5 kJ"
+        },
+        {
+          "situation": "<p><b>Two steps with an intermediate.</b> Find ΔH for N<sub>2</sub>(g) + 2 O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g) from N<sub>2</sub> + O<sub>2</sub> → 2 NO, +180.6 kJ and 2 NO + O<sub>2</sub> → 2 NO<sub>2</sub>, −114.2 kJ.</p>",
+          "setup": "Both as written; 2 NO cancels. ΔH = +180.6 + (−114.2)",
+          "result": "ΔH = +66.4 kJ"
+        },
+        {
+          "situation": "<p><b>A physical change from two combustions.</b> Find ΔH for C(s, graphite) → C(s, diamond) from C(graphite) + O<sub>2</sub> → CO<sub>2</sub>, −393.5 kJ and C(diamond) + O<sub>2</sub> → CO<sub>2</sub>, −395.4 kJ.</p>",
+          "setup": "Keep the graphite equation; reverse the diamond equation (+395.4 kJ); O<sub>2</sub> and CO<sub>2</sub> cancel. ΔH = −393.5 + 395.4",
+          "result": "ΔH = +1.9 kJ (diamond is slightly higher in enthalpy)"
+        },
+        {
+          "situation": "<p><b>Steps of a phase change.</b> Find ΔH<sub>sub</sub> of ice at 0°C, H<sub>2</sub>O(s) → H<sub>2</sub>O(g), from melting, +6.01 kJ/mol, and vaporization at 0°C, +45.05 kJ/mol.</p>",
+          "setup": "H<sub>2</sub>O(s) → H<sub>2</sub>O(l) plus H<sub>2</sub>O(l) → H<sub>2</sub>O(g); H<sub>2</sub>O(l) cancels. ΔH = 6.01 + 45.05",
+          "result": "ΔH<sub>sub</sub> = +51.06 kJ/mol"
+        },
+        {
+          "situation": "<p><b>Scale one step first.</b> Find ΔH for 2 S(s) + 3 O<sub>2</sub>(g) → 2 SO<sub>3</sub>(g) from (1) S(s) + O<sub>2</sub>(g) → SO<sub>2</sub>(g), −296.8 kJ and (2) 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 SO<sub>3</sub>(g), −197.8 kJ.</p>",
+          "setup": "Double (1): 2 S + 2 O<sub>2</sub> → 2 SO<sub>2</sub>, 2(−296.8) = −593.6 kJ; keep (2); 2 SO<sub>2</sub> cancels and O<sub>2</sub> totals 3. ΔH = −593.6 + (−197.8)",
+          "result": "ΔH = −791.4 kJ"
+        },
+        {
+          "situation": "<p><b>Combustion data to a new reaction (AP style).</b> Find ΔH for C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>O(l) → C<sub>2</sub>H<sub>5</sub>OH(l) from (1) C<sub>2</sub>H<sub>4</sub>(g) + 3 O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l), −1410.9 kJ and (2) C<sub>2</sub>H<sub>5</sub>OH(l) + 3 O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g) + 3 H<sub>2</sub>O(l), −1366.7 kJ.</p>",
+          "setup": "Keep (1) (C<sub>2</sub>H<sub>4</sub> is a reactant); reverse (2) (ethanol must be a product): 2 CO<sub>2</sub> + 3 H<sub>2</sub>O(l) → C<sub>2</sub>H<sub>5</sub>OH + 3 O<sub>2</sub>, +1366.7 kJ. Cancel 3 O<sub>2</sub>, 2 CO<sub>2</sub> and 2 of the 3 H<sub>2</sub>O(l), leaving 1 H<sub>2</sub>O(l) on the left. ΔH = −1410.9 + 1366.7",
+          "result": "ΔH = −44.2 kJ"
+        }
+      ]
+    },
+    {
+      "name": "Reversing a reaction",
+      "eq": "ΔH<sub>reverse</sub> = −ΔH<sub>forward</sub>",
+      "meaning": "ΔH<sub>forward</sub> enthalpy change of a reaction as written, in kJ; ΔH<sub>reverse</sub> enthalpy change of the same reaction written backwards (reactants and products swapped), in kJ",
+      "why": "<p>Run a reaction forward and then backward, and every substance is back where it started: same substances, same amounts, same conditions. The starting and ending states are identical, so the total enthalpy change of the round trip must be zero: ΔH<sub>forward</sub> + ΔH<sub>reverse</sub> = 0, which gives ΔH<sub>reverse</sub> = −ΔH<sub>forward</sub>.</p><p>In particle terms, the reverse reaction breaks exactly the bonds and attractions that the forward reaction formed, and forms exactly the ones it broke. Every energy the forward reaction released, the reverse must absorb, and the other way round. On an energy diagram it is the same vertical distance between the two levels, read upward instead of downward.</p>",
+      "when": "Always true for any chemical or physical process written in reverse with the same states and amounts. Only the sign changes; the size stays the same. (The activation energy, by contrast, is different for the forward and reverse reactions; that is a kinetics question, not a Hess's law one.)",
+      "setups": [
+        {
+          "situation": "<p><b>Decomposition from formation.</b> C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g), ΔH = −393.5 kJ. What is ΔH for CO<sub>2</sub>(g) → C(s) + O<sub>2</sub>(g)?</p>",
+          "setup": "ΔH<sub>reverse</sub> = −(−393.5 kJ)",
+          "result": "ΔH = +393.5 kJ"
+        },
+        {
+          "situation": "<p><b>Photosynthesis from combustion.</b> C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(s) + 6 O<sub>2</sub>(g) → 6 CO<sub>2</sub>(g) + 6 H<sub>2</sub>O(l), ΔH = −2802.5 kJ. Find ΔH for 6 CO<sub>2</sub>(g) + 6 H<sub>2</sub>O(l) → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(s) + 6 O<sub>2</sub>(g).</p>",
+          "setup": "ΔH<sub>reverse</sub> = −(−2802.5 kJ)",
+          "result": "ΔH = +2802.5 kJ (supplied by sunlight)"
+        },
+        {
+          "situation": "<p><b>Condensation from vaporization.</b> H<sub>2</sub>O(l) → H<sub>2</sub>O(g), ΔH = +44.0 kJ/mol at 25°C. How much heat is released when 2.00 mol of water vapor condenses at 25°C?</p>",
+          "setup": "Condensation: ΔH = −44.0 kJ/mol; q = (2.00 mol)(−44.0 kJ/mol)",
+          "result": "q = −88.0 kJ: 88.0 kJ released"
+        },
+        {
+          "situation": "<p><b>Reverse and scale together.</b> ½ N<sub>2</sub>(g) + 3/2 H<sub>2</sub>(g) → NH<sub>3</sub>(g), ΔH = −46.1 kJ. Find ΔH for 2 NH<sub>3</sub>(g) → N<sub>2</sub>(g) + 3 H<sub>2</sub>(g).</p>",
+          "setup": "Reverse (× −1) and double (× 2): factor −2. ΔH = −2 × (−46.1 kJ)",
+          "result": "ΔH = +92.2 kJ"
+        }
+      ]
+    },
+    {
+      "name": "Multiplying a reaction by a factor",
+      "eq": "ΔH<sub>new</sub> = c × ΔH<sub>original</sub>",
+      "meaning": "c the factor every coefficient is multiplied by (any positive number, including fractions such as ½; use −c for a reversed and scaled equation); ΔH<sub>original</sub> and ΔH<sub>new</sub> in kJ",
+      "why": "<p>The coefficients of an equation are read as moles, and ΔH is the heat for exactly those moles. Heat is proportional to the amount that reacts: every molecule that reacts makes the same contribution, so twice the molecules give twice the heat, and half the molecules give half. Multiplying all coefficients by c means c times as much reaction, so ΔH is multiplied by c.</p><p>A graph of ΔH against the factor c is a straight line through the origin (no reaction, no heat). Its slope is the ΔH of the original equation. The figure shows this for H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l), ΔH = −285.8 kJ.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "ΔH versus the multiplying factor c for the formation of liquid water. A straight line through the origin: c = 0.5 gives −142.9 kJ, c = 1 gives −285.8 kJ, c = 2 gives −571.6 kJ, c = 3 gives −857.4 kJ. The slope is −285.8 kJ per unit of c.",
+          "xLabel": "Factor c multiplying the equation",
+          "yLabel": "ΔH (kJ)",
+          "x": {
+            "min": 0,
+            "max": 3.2,
+            "ticks": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5,
+              3
+            ]
+          },
+          "y": {
+            "min": -900,
+            "max": 0,
+            "ticks": [
+              -900,
+              -750,
+              -600,
+              -450,
+              -300,
+              -150,
+              0
+            ]
+          },
+          "series": [
+            {
+              "name": "H<sub>2</sub> + ½ O<sub>2</sub> → H<sub>2</sub>O(l), scaled",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.5,
+                  -142.9
+                ],
+                [
+                  1,
+                  -285.8
+                ],
+                [
+                  2,
+                  -571.6
+                ],
+                [
+                  3,
+                  -857.4
+                ]
+              ],
+              "mode": "line+points"
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.5,
+              "y": -142.9,
+              "text": "−142.9"
+            },
+            {
+              "x": 1,
+              "y": -285.8,
+              "text": "−285.8"
+            },
+            {
+              "x": 2,
+              "y": -571.6,
+              "text": "−571.6"
+            },
+            {
+              "x": 3,
+              "y": -857.4,
+              "text": "−857.4"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it whenever you change the coefficients of an equation. Multiply every coefficient and ΔH by the same factor. It applies to ΔH, an amount of heat that grows with the amount of reaction; it does not apply to quantities that do not depend on the amount, such as a temperature or a value already expressed per mole of one substance.",
+      "forms": [
+        "c = ΔH<sub>new</sub> ÷ ΔH<sub>original</sub>",
+        "ΔH<sub>original</sub> = ΔH<sub>new</sub> ÷ c"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>Halve an equation.</b> 2 C<sub>2</sub>H<sub>2</sub>(g) + 5 O<sub>2</sub>(g) → 4 CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l), ΔH = −2599.0 kJ. Find ΔH for burning 1 mol of C<sub>2</sub>H<sub>2</sub>.</p>",
+          "setup": "c = ½: ΔH = ½ × (−2599.0 kJ)",
+          "result": "ΔH = −1299.5 kJ"
+        },
+        {
+          "situation": "<p><b>Triple an equation.</b> C(s) + ½ O<sub>2</sub>(g) → CO(g), ΔH = −110.5 kJ. Find ΔH for 3 C(s) + 3/2 O<sub>2</sub>(g) → 3 CO(g).</p>",
+          "setup": "c = 3: ΔH = 3 × (−110.5 kJ)",
+          "result": "ΔH = −331.5 kJ"
+        },
+        {
+          "situation": "<p><b>Find the factor.</b> An equation with ΔH = −285.8 kJ has been rescaled, and the new ΔH is −857.4 kJ. By what factor were the coefficients multiplied?</p>",
+          "setup": "c = −857.4 ÷ −285.8",
+          "result": "c = 3.00"
+        },
+        {
+          "situation": "<p><b>Scale to a mass.</b> Using ΔH = −1299.5 kJ per mole of C<sub>2</sub>H<sub>2</sub> (26.04 g/mol), how much heat does 1.00 g of acetylene release when it burns?</p>",
+          "setup": "c = 1.00 g ÷ 26.04 g/mol = 0.03840 mol; q = 0.03840 × (−1299.5 kJ)",
+          "result": "q = −49.9 kJ"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "Hess's law",
+      "def": "If a reaction can be written as the sum of two or more steps, its enthalpy change equals the sum of the enthalpy changes of the steps."
+    },
+    {
+      "term": "first law of thermodynamics",
+      "def": "Energy is conserved: it can be transferred or converted but not created or destroyed; the basis of Hess's law."
+    },
+    {
+      "term": "target equation",
+      "def": "The overall equation whose ΔH you are asked to find by combining the given equations."
+    },
+    {
+      "term": "intermediate",
+      "def": "A species produced in one step and consumed in a later step, so it cancels when the steps are added and does not appear in the overall equation."
+    },
+    {
+      "term": "reversing a reaction",
+      "def": "Swapping reactants and products; the enthalpy change keeps its size and changes its sign."
+    },
+    {
+      "term": "scaling a reaction",
+      "def": "Multiplying every coefficient by the same factor (including fractions); ΔH is multiplied by that factor."
+    },
+    {
+      "term": "path independence",
+      "def": "The property that the enthalpy change between given starting and ending substances is the same for every route between them."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Enthalpy of formation of acetylene from combustion data",
+      "problem": "<p>Find ΔH for 2 C(s) + H<sub>2</sub>(g) → C<sub>2</sub>H<sub>2</sub>(g), given:</p><p>(1) C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g)    ΔH<sub>1</sub> = −393.5 kJ<br>(2) H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l)    ΔH<sub>2</sub> = −285.8 kJ<br>(3) 2 C<sub>2</sub>H<sub>2</sub>(g) + 5 O<sub>2</sub>(g) → 4 CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l)    ΔH<sub>3</sub> = −2599.0 kJ</p>",
+      "steps": [
+        "<p><b>What do I know, what do I need?</b> Three equations with known ΔH; I need the ΔH of a target that is none of them. Hess's law connects them: reverse and scale the given equations so they add up to the target, then add their ΔH values.</p>",
+        "<p><b>Carbon.</b> C(s) appears only in (1), on the left as in the target, but the target needs 2 C. Multiply (1) by 2: 2 C(s) + 2 O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g), ΔH = 2(−393.5) = −787.0 kJ.</p>",
+        "<p><b>Hydrogen.</b> H<sub>2</sub>(g) appears only in (2), on the left with coefficient 1, as in the target. Keep (2): ΔH = −285.8 kJ.</p>",
+        "<p><b>Acetylene.</b> C<sub>2</sub>H<sub>2</sub> appears only in (3), on the left; the target needs 1 mol on the right. Reverse and halve (factor −½): 2 CO<sub>2</sub>(g) + H<sub>2</sub>O(l) → C<sub>2</sub>H<sub>2</sub>(g) + 5/2 O<sub>2</sub>(g), ΔH = −½(−2599.0) = +1299.5 kJ.</p>",
+        "<p><b>Add and cancel.</b> Left: 2 C + 2 O<sub>2</sub> + H<sub>2</sub> + ½ O<sub>2</sub> + 2 CO<sub>2</sub> + H<sub>2</sub>O(l). Right: 2 CO<sub>2</sub> + H<sub>2</sub>O(l) + C<sub>2</sub>H<sub>2</sub> + 5/2 O<sub>2</sub>. The 2 CO<sub>2</sub> cancel, the H<sub>2</sub>O(l) cancels, and 5/2 O<sub>2</sub> cancels on each side. Left over: 2 C(s) + H<sub>2</sub>(g) → C<sub>2</sub>H<sub>2</sub>(g), exactly the target.</p>",
+        "<p><b>Add the adjusted ΔH values.</b> ΔH = −787.0 + (−285.8) + 1299.5 = +226.7 kJ.</p>",
+        "<p><b>Check.</b> This matches the tabulated ΔH°<sub>f</sub> of acetylene (+226.7 kJ/mol). The positive sign means acetylene is higher in enthalpy than its elements.</p>"
+      ],
+      "answer": "ΔH = +226.7 kJ"
+    },
+    {
+      "title": "Watching the physical states",
+      "problem": "<p>Find ΔH for CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(g), given (1) CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l), ΔH<sub>1</sub> = −890.3 kJ and (2) H<sub>2</sub>O(l) → H<sub>2</sub>O(g), ΔH<sub>2</sub> = +44.0 kJ.</p>",
+      "steps": [
+        "<p><b>Compare the target with (1).</b> They are identical except for the state of water: (1) makes liquid, the target needs vapor. H<sub>2</sub>O(l) and H<sub>2</sub>O(g) are different species, so a step is needed to turn one into the other.</p>",
+        "<p><b>Use (2) twice.</b> The target has 2 H<sub>2</sub>O(g), so multiply (2) by 2: 2 H<sub>2</sub>O(l) → 2 H<sub>2</sub>O(g), ΔH = 2(+44.0) = +88.0 kJ.</p>",
+        "<p><b>Add.</b> The 2 H<sub>2</sub>O(l) made in (1) is used in the doubled (2) and cancels, leaving the target. ΔH = −890.3 + 88.0 = −802.3 kJ.</p>",
+        "<p><b>Interpret.</b> Making water vapor instead of liquid releases 88.0 kJ less heat, because the energy of condensation is not released. This matches the value from enthalpies of formation in topic 6.8.</p>"
+      ],
+      "answer": "ΔH = −802.3 kJ"
+    },
+    {
+      "title": "Propane from three equations, with a check",
+      "problem": "<p>Find ΔH for 3 C(s) + 4 H<sub>2</sub>(g) → C<sub>3</sub>H<sub>8</sub>(g), given (1) C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g), −393.5 kJ; (2) H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l), −285.8 kJ; (3) C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(l), −2219.9 kJ.</p>",
+      "steps": [
+        "<p><b>Unique substances.</b> C(s) is only in (1), H<sub>2</sub> only in (2), C<sub>3</sub>H<sub>8</sub> only in (3). O<sub>2</sub>, CO<sub>2</sub> and H<sub>2</sub>O appear in several equations, so leave them for the end.</p>",
+        "<p><b>Adjust.</b> (1) × 3: 3 C + 3 O<sub>2</sub> → 3 CO<sub>2</sub>, −1180.5 kJ. (2) × 4: 4 H<sub>2</sub> + 2 O<sub>2</sub> → 4 H<sub>2</sub>O(l), −1143.2 kJ. (3) reversed: 3 CO<sub>2</sub> + 4 H<sub>2</sub>O(l) → C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub>, +2219.9 kJ.</p>",
+        "<p><b>Check the leftovers.</b> O<sub>2</sub>: 3 + 2 = 5 on the left, 5 on the right: cancels. 3 CO<sub>2</sub> and 4 H<sub>2</sub>O(l) cancel. What remains is 3 C(s) + 4 H<sub>2</sub>(g) → C<sub>3</sub>H<sub>8</sub>(g).</p>",
+        "<p><b>Add.</b> ΔH = −1180.5 − 1143.2 + 2219.9 = −103.8 kJ, the standard enthalpy of formation of propane.</p>"
+      ],
+      "answer": "ΔH = −103.8 kJ"
+    },
+    {
+      "title": "Free-response style: justifying Hess's law",
+      "problem": "<p>A student measures, with a calorimeter, the heat released when solid NaOH dissolves in water (step 1) and the heat released when the resulting NaOH solution is neutralized by HCl solution (step 2). She claims that the sum of the two values equals the heat released when solid NaOH reacts directly with HCl solution. Justify her claim.</p>",
+      "steps": [
+        "<p><b>Show that the steps add to the overall process.</b> Step 1: NaOH(s) → Na<sup>+</sup>(aq) + OH<sup>−</sup>(aq). Step 2: OH<sup>−</sup>(aq) + H<sup>+</sup>(aq) → H<sub>2</sub>O(l). Added, the OH<sup>−</sup>(aq) cancels: NaOH(s) + H<sup>+</sup>(aq) → Na<sup>+</sup>(aq) + H<sub>2</sub>O(l), which is the direct reaction.</p>",
+        "<p><b>State the principle.</b> Energy is conserved. In each step the system transfers a definite amount of thermal energy to the surroundings, so the net thermal energy transferred in the two-step sequence is the sum of the transfers in the individual steps.</p>",
+        "<p><b>Connect to ΔH.</b> At constant pressure (an open coffee-cup calorimeter) each heat transfer is an enthalpy change, so ΔH<sub>direct</sub> = ΔH<sub>1</sub> + ΔH<sub>2</sub>, because both routes start with the same substances and end with the same substances.</p>"
+      ],
+      "answer": "Because the two steps add up to the direct reaction and energy is conserved, the total heat of the steps equals the heat of the direct reaction: ΔH<sub>direct</sub> = ΔH<sub>1</sub> + ΔH<sub>2</sub>."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Reversing an equation but keeping the sign of its ΔH.",
+      "right": "Change the sign the moment you rewrite the equation backwards: same size, opposite sign."
+    },
+    {
+      "wrong": "Multiplying the coefficients but not ΔH (or halving an equation and keeping the full ΔH).",
+      "right": "Multiply ΔH by exactly the same factor as the coefficients, including fractions."
+    },
+    {
+      "wrong": "Canceling H<sub>2</sub>O(l) against H<sub>2</sub>O(g), or any species in different states.",
+      "right": "A species cancels only with the same formula and the same physical state; otherwise a phase-change step is needed."
+    },
+    {
+      "wrong": "Adding the ΔH values without checking that the equations add to the target.",
+      "right": "First add the adjusted equations and confirm the result is exactly the target, coefficients and states included; then add the ΔH values."
+    },
+    {
+      "wrong": "Deciding how to orient an equation from a species (such as O<sub>2</sub> or H<sub>2</sub>O) that appears in several given equations.",
+      "right": "Orient each equation using a substance that appears in the target and in only that one given equation; shared species balance themselves at the end."
+    },
+    {
+      "wrong": "Thinking the steps must be the actual mechanism of the reaction.",
+      "right": "Any set of equations that adds up to the target works, whether or not the reaction really happens that way."
+    },
+    {
+      "wrong": "Multiplying ΔH when an equation is reversed (\"reversing doubles it\") or adding ΔH values of equations that were not used.",
+      "right": "Reversing only changes the sign; and only the equations that appear in the final sum contribute their (adjusted) ΔH values."
+    },
+    {
+      "wrong": "Applying a factor to only some coefficients of an equation.",
+      "right": "Every coefficient of the equation is multiplied by the same factor, or the equation is no longer balanced."
+    }
+  ],
+  "details": [
+    "Hess's law follows from conservation of energy (the first law of thermodynamics).",
+    "The AP exam does not assess the term \"state function\"; it does expect you to reverse, scale and add equations and to explain why the ΔH values add.",
+    "Fractional factors (½, 3/2) are allowed when scaling equations; the target often needs them.",
+    "Reversing and scaling can be combined: a factor of −2 means reverse and double, so ΔH is multiplied by −2.",
+    "Partial cancellation is fine: 3 O<sub>2</sub> on the left and 1 O<sub>2</sub> on the right leave 2 O<sub>2</sub> on the left.",
+    "ΔH values combined by Hess's law must refer to the same conditions (standard values at 25°C are usual).",
+    "The ΔH°<sub>f</sub> method (topic 6.8) and the bond-enthalpy method (topic 6.7) are both Hess's law paths: one through the elements, one through free gaseous atoms.",
+    "Reversing a reaction changes the sign of ΔH but not the size; the forward and reverse activation energies are not equal, but that is a separate (kinetic) quantity.",
+    "Phase changes can be steps: ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub> at the same temperature, and the difference between making H<sub>2</sub>O(l) and H<sub>2</sub>O(g) is 44.0 kJ per mole of water at 25°C.",
+    "Hess's law is how ΔH is found for reactions that cannot be run cleanly or measured directly, such as C(s) + ½ O<sub>2</sub>(g) → CO(g) or the formation of CH<sub>4</sub> from its elements.",
+    "In free response, show each adjusted equation with its adjusted ΔH; the rewritten equations are the evidence that earns the point.",
+    "Units: when equations are given with ΔH in kJ (or kJ/mol<sub>rxn</sub>), the result is in the same units for the target as written."
+  ],
+  "exam": "<p>Multiple-choice questions give two or three equations with ΔH values and a target, and ask for ΔH of the target or ask which combination of the given equations (for example, \"reverse equation 2 and multiply it by 2\") gives the target; trap answers come from forgetting to change a sign, forgetting to scale ΔH, or adding the original ΔH values. Some questions use the same idea for physical processes (sublimation as melting plus vaporization) or show an enthalpy diagram with steps. In free response you may be asked to calculate ΔH by Hess's law, to show how the given equations combine, or to explain why the ΔH of an overall process equals the sum of the ΔH values of its steps. Earn the points by writing each manipulated equation with its manipulated ΔH, showing that they add up to the target, adding the ΔH values with correct sign and units, and, for explanations, citing conservation of energy: the net heat transferred over the sequence is the sum of the heat transferred in each step.</p>",
+  "checks": [
+    {
+      "q": "<p>For A → 2 B, ΔH = +40 kJ. What is ΔH for 4 B → 2 A?</p>",
+      "choices": [
+        "+80 kJ",
+        "−80 kJ",
+        "−40 kJ",
+        "−20 kJ"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This doubles the equation but forgets that it is also reversed. Reversing changes the sign.",
+        "Correct. 4 B → 2 A is the original reversed (× −1) and doubled (× 2): ΔH = −2 × (+40) = −80 kJ.",
+        "This reverses the equation but does not double it. The coefficients (4 B, 2 A) are twice the original ones.",
+        "This halves instead of doubling. Compare coefficients: 2 A is twice 1 A, so the factor is 2, not ½."
+      ]
+    },
+    {
+      "q": "<p>Given S(s) + O<sub>2</sub>(g) → SO<sub>2</sub>(g), ΔH = −296.8 kJ, and 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 SO<sub>3</sub>(g), ΔH = −197.8 kJ, what is ΔH for 2 S(s) + 3 O<sub>2</sub>(g) → 2 SO<sub>3</sub>(g)?</p>",
+      "choices": [
+        "−494.6 kJ",
+        "−99.0 kJ",
+        "−791.4 kJ",
+        "−395.7 kJ"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This adds the two ΔH values without doubling the first equation. The target needs 2 S, so the first equation (and its ΔH) must be multiplied by 2.",
+        "This reverses the second equation, but SO<sub>3</sub> must stay a product, so the second equation is used as written.",
+        "Correct. 2(−296.8) + (−197.8) = −593.6 − 197.8 = −791.4 kJ; 2 SO<sub>2</sub> cancels and the O<sub>2</sub> totals 3.",
+        "This is the ΔH for forming 1 mol of SO<sub>3</sub> (half the target). The target equation forms 2 mol of SO<sub>3</sub>."
+      ]
+    },
+    {
+      "q": "<p>To use CO(g) + ½ O<sub>2</sub>(g) → CO<sub>2</sub>(g), ΔH = −283.0 kJ, in finding ΔH for C(s) + ½ O<sub>2</sub>(g) → CO(g), what must be done to this equation?</p>",
+      "choices": [
+        "Reverse it and use ΔH = +283.0 kJ.",
+        "Use it as written, with ΔH = −283.0 kJ.",
+        "Double it and use ΔH = −566.0 kJ."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. CO appears only in this given equation and must be a product in the target, so the equation is reversed and the sign of ΔH changes.",
+        "As written, CO is a reactant, but the target makes CO. It would cancel the wrong way when the equations are added.",
+        "The target has 1 mol of CO, the same as this equation, so no scaling is needed; the problem is the side CO is on, not its amount."
+      ]
+    },
+    {
+      "q": "<p>When two equations are added, one has H<sub>2</sub>O(l) as a product and the other has H<sub>2</sub>O(g) as a reactant, both with coefficient 2. What happens to these species?</p>",
+      "choices": [
+        "They cancel, because both are 2 H<sub>2</sub>O.",
+        "They do not cancel, because they are in different physical states.",
+        "They cancel only if the ΔH values are both negative."
+      ],
+      "answer": 1,
+      "rationales": [
+        "Liquid and gaseous water have different enthalpies (they differ by 44.0 kJ/mol at 25°C), so treating them as the same species loses that energy.",
+        "Correct. Only the same formula in the same state cancels; a vaporization or condensation step would be needed to connect them.",
+        "Whether species cancel depends on formula and state, never on the sign of ΔH."
+      ]
+    },
+    {
+      "q": "<p>Why is the ΔH of an overall reaction equal to the sum of the ΔH values of a series of steps that add up to it?</p>",
+      "choices": [
+        "Because the steps always occur at the same rate.",
+        "Because each step must be exothermic.",
+        "Because the steps are the actual mechanism of the reaction.",
+        "Because energy is conserved, so the net heat transferred over the steps equals the sum of the heat transferred in each step."
+      ],
+      "answer": 3,
+      "rationales": [
+        "Rates are a kinetic property and have no effect on the total energy change between the same starting and ending substances.",
+        "Steps can be endothermic or exothermic (one is endothermic in the NO<sub>2</sub> example); Hess's law adds them with their signs.",
+        "The steps need not be the real mechanism; any set of equations that adds up to the target gives the same ΔH.",
+        "Correct. With energy conserved, the heat transferred in the whole sequence is the sum of the heat transferred in its steps, and at constant pressure each heat is a ΔH."
+      ]
+    }
+  ],
+  "summary": [
+    "A process can be represented as a sequence of steps, each with its own enthalpy change.",
+    "The enthalpy change depends only on the starting and ending substances, so every route between them has the same ΔH.",
+    "Because energy is conserved, the ΔH of an overall process equals the sum of the ΔH values of steps that add up to it (Hess's law).",
+    "Reversing an equation changes the sign of ΔH; multiplying an equation by a factor multiplies ΔH by the same factor; adding equations adds their ΔH values.",
+    "Only species with the same formula and the same state cancel, and the adjusted equations must add up exactly to the target.",
+    "Orient and scale each given equation using a substance found in the target and in only that equation, then check the sum before adding ΔH values."
+  ]
+}

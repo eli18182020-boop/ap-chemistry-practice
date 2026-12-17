@@ -1,0 +1,886 @@
+{
+ "kind": "frq-blind",
+ "unit": 8,
+ "frqs": [
+  {
+   "id": "u8-frq1",
+   "kind": "long",
+   "points": 10,
+   "title": "Identifying an unknown weak acid by titration",
+   "intro": "<p>A student is given 0.545 g of an unknown solid monoprotic weak acid, HA. The student dissolves the entire sample in distilled water to make 50.0 mL of solution and titrates the solution with 0.100 M NaOH(aq) at 25 °C, measuring the pH with a calibrated pH meter after each addition. The titration curve is shown below.</p><p>Selected data from the titration: the initial pH of the HA solution is 2.71; after 20.0 mL of NaOH has been added, the pH is 4.31; the equivalence point is reached when 40.0 mL of NaOH has been added, and the pH at the equivalence point is 8.48.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Titration curve of 50.0 mL of the HA solution with 0.100 M NaOH. The pH starts at 2.71, rises gradually through a buffer region (pH 4.31 at 20.0 mL), rises steeply near 40.0 mL where the equivalence point is at pH 8.48, and then levels off near pH 12.3 at 60 mL.",
+     "xLabel": "Volume of 0.100 M NaOH added (mL)",
+     "yLabel": "pH",
+     "x": {
+      "min": 0,
+      "max": 60,
+      "ticks": [
+       0,
+       10,
+       20,
+       30,
+       40,
+       50,
+       60
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 14,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14
+      ]
+     },
+     "series": [
+      {
+       "pts": [
+        [
+         0,
+         2.71
+        ],
+        [
+         1,
+         2.93
+        ],
+        [
+         2,
+         3.11
+        ],
+        [
+         3,
+         3.26
+        ],
+        [
+         4,
+         3.38
+        ],
+        [
+         6,
+         3.57
+        ],
+        [
+         8,
+         3.72
+        ],
+        [
+         10,
+         3.84
+        ],
+        [
+         12,
+         3.95
+        ],
+        [
+         14,
+         4.04
+        ],
+        [
+         16,
+         4.14
+        ],
+        [
+         18,
+         4.22
+        ],
+        [
+         20,
+         4.31
+        ],
+        [
+         22,
+         4.4
+        ],
+        [
+         24,
+         4.49
+        ],
+        [
+         26,
+         4.58
+        ],
+        [
+         28,
+         4.68
+        ],
+        [
+         30,
+         4.79
+        ],
+        [
+         32,
+         4.91
+        ],
+        [
+         34,
+         5.06
+        ],
+        [
+         36,
+         5.26
+        ],
+        [
+         37,
+         5.4
+        ],
+        [
+         38,
+         5.59
+        ],
+        [
+         38.5,
+         5.72
+        ],
+        [
+         39,
+         5.9
+        ],
+        [
+         39.5,
+         6.21
+        ],
+        [
+         39.8,
+         6.61
+        ],
+        [
+         39.9,
+         6.91
+        ],
+        [
+         39.95,
+         7.21
+        ],
+        [
+         40,
+         8.48
+        ],
+        [
+         40.05,
+         9.75
+        ],
+        [
+         40.1,
+         10.05
+        ],
+        [
+         40.2,
+         10.35
+        ],
+        [
+         40.5,
+         10.74
+        ],
+        [
+         41,
+         11.04
+        ],
+        [
+         42,
+         11.34
+        ],
+        [
+         43,
+         11.51
+        ],
+        [
+         44,
+         11.63
+        ],
+        [
+         46,
+         11.8
+        ],
+        [
+         48,
+         11.91
+        ],
+        [
+         50,
+         12
+        ],
+        [
+         52,
+         12.07
+        ],
+        [
+         55,
+         12.15
+        ],
+        [
+         58,
+         12.22
+        ],
+        [
+         60,
+         12.26
+        ]
+       ],
+       "mode": "curve"
+      }
+     ],
+     "marks": [
+      {
+       "x": 20,
+       "y": 4.31,
+       "text": "pH 4.31"
+      },
+      {
+       "x": 40,
+       "y": 8.48,
+       "text": "pH 8.48"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "prompt": "<p>Write the balanced net ionic equation for the reaction that occurs between HA(aq) and NaOH(aq) during the titration.</p>",
+     "points": 1
+    },
+    {
+     "label": "(b)",
+     "prompt": "<p>Calculate the number of moles of HA in the sample. Then calculate the molar mass of HA, in g/mol.</p>",
+     "points": 2
+    },
+    {
+     "label": "(c)",
+     "prompt": "<p>Determine the value of K<sub>a</sub> for HA using the pH at the half-equivalence point. Justify why the pH at this point can be used, in terms of the relative concentrations of HA and A<sup>−</sup>.</p>",
+     "points": 1
+    },
+    {
+     "label": "(d)",
+     "prompt": "<p>Calculate the initial concentration of HA in the 50.0 mL solution. Then use it and the value of K<sub>a</sub> from part (c) to calculate the pH of the HA solution before any NaOH was added. Show that your answer agrees with the initial pH measured by the student.</p>",
+     "points": 1
+    },
+    {
+     "label": "(e)",
+     "prompt": "<p>Calculate the percent ionization of HA in the original 50.0 mL solution. If the same 0.545 g sample had instead been dissolved to make 500. mL of solution, would the percent ionization be greater than, less than, or equal to the value you calculated? Justify your answer.</p>",
+     "points": 1
+    },
+    {
+     "label": "(f)",
+     "prompt": "<p>The pH at the equivalence point of this titration is greater than 7. Explain why. Include a balanced chemical equation for the reaction responsible.</p>",
+     "points": 1
+    },
+    {
+     "label": "(g)",
+     "prompt": "<p>The student wants to repeat the titration using an indicator instead of a pH meter. Three indicators are listed in the table below. Identify the best indicator for this titration. Justify your choice.</p>",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Three acid-base indicators: methyl orange, pKa 3.7, changes from red to yellow between pH 3.1 and 4.4; bromothymol blue, pKa 7.1, yellow to blue between pH 6.0 and 7.6; phenolphthalein, pKa 9.4, colorless to pink between pH 8.2 and 10.0.",
+       "headers": [
+        "Indicator",
+        "pK<sub>a</sub>",
+        "pH range of color change",
+        "Color change (acid form → base form)"
+       ],
+       "rows": [
+        [
+         "Methyl orange",
+         "3.7",
+         "3.1–4.4",
+         "red → yellow"
+        ],
+        [
+         "Bromothymol blue",
+         "7.1",
+         "6.0–7.6",
+         "yellow → blue"
+        ],
+        [
+         "Phenolphthalein",
+         "9.4",
+         "8.2–10.0",
+         "colorless → pink"
+        ]
+       ]
+      }
+     ],
+     "points": 1
+    },
+    {
+     "label": "(h)",
+     "prompt": "<p>The student next titrates 50.0 mL of 0.0400 M H<sub>2</sub>X, a diprotic weak acid, with the same 0.100 M NaOH(aq). The titration curve is shown below; point Q is at 35.0 mL of NaOH added. Identify the X-containing species (H<sub>2</sub>X, HX<sup>−</sup> or X<sup>2−</sup>) present at the highest concentration at point Q. Justify your answer using the titration curve.</p>",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Titration curve of 50.0 mL of 0.0400 M H2X with 0.100 M NaOH. The pH starts at 1.78 and rises to a first steep section centered at 20.0 mL (pH about 4.2), then rises gradually through a second buffer region (pH 6.23 at 30.0 mL), passes point Q at 35.0 mL and pH 6.71, rises steeply again at 40.0 mL (pH about 9.3), and levels off near pH 12.3 at 60 mL.",
+       "xLabel": "Volume of 0.100 M NaOH added (mL)",
+       "yLabel": "pH",
+       "x": {
+        "min": 0,
+        "max": 60,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50,
+         60
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 14,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10,
+         12,
+         14
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           1.78
+          ],
+          [
+           2,
+           1.86
+          ],
+          [
+           4,
+           1.94
+          ],
+          [
+           6,
+           2.03
+          ],
+          [
+           8,
+           2.13
+          ],
+          [
+           10,
+           2.24
+          ],
+          [
+           12,
+           2.36
+          ],
+          [
+           14,
+           2.52
+          ],
+          [
+           15,
+           2.61
+          ],
+          [
+           16,
+           2.72
+          ],
+          [
+           17,
+           2.86
+          ],
+          [
+           18,
+           3.04
+          ],
+          [
+           18.5,
+           3.17
+          ],
+          [
+           19,
+           3.35
+          ],
+          [
+           19.5,
+           3.63
+          ],
+          [
+           19.8,
+           3.9
+          ],
+          [
+           20,
+           4.15
+          ],
+          [
+           20.2,
+           4.4
+          ],
+          [
+           20.5,
+           4.68
+          ],
+          [
+           21,
+           4.96
+          ],
+          [
+           22,
+           5.28
+          ],
+          [
+           23,
+           5.48
+          ],
+          [
+           24,
+           5.63
+          ],
+          [
+           26,
+           5.86
+          ],
+          [
+           28,
+           6.05
+          ],
+          [
+           30,
+           6.23
+          ],
+          [
+           32,
+           6.41
+          ],
+          [
+           34,
+           6.6
+          ],
+          [
+           35,
+           6.71
+          ],
+          [
+           36,
+           6.83
+          ],
+          [
+           37,
+           6.98
+          ],
+          [
+           38,
+           7.18
+          ],
+          [
+           38.5,
+           7.32
+          ],
+          [
+           39,
+           7.51
+          ],
+          [
+           39.5,
+           7.82
+          ],
+          [
+           39.8,
+           8.22
+          ],
+          [
+           39.9,
+           8.52
+          ],
+          [
+           40,
+           9.29
+          ],
+          [
+           40.1,
+           10.06
+          ],
+          [
+           40.2,
+           10.35
+          ],
+          [
+           40.5,
+           10.74
+          ],
+          [
+           41,
+           11.04
+          ],
+          [
+           42,
+           11.34
+          ],
+          [
+           44,
+           11.63
+          ],
+          [
+           46,
+           11.8
+          ],
+          [
+           48,
+           11.91
+          ],
+          [
+           50,
+           12
+          ],
+          [
+           52,
+           12.07
+          ],
+          [
+           55,
+           12.15
+          ],
+          [
+           58,
+           12.22
+          ],
+          [
+           60,
+           12.26
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 35,
+         "y": 6.71,
+         "text": "Q"
+        }
+       ],
+       "grid": true
+      }
+     ],
+     "points": 1
+    },
+    {
+     "label": "(i)",
+     "prompt": "<p>Before titrating the HA sample, the student had accidentally added 25 mL of extra distilled water to the flask. Predict whether the volume of NaOH needed to reach the equivalence point would be greater than, less than, or equal to 40.0 mL, and state the effect, if any, on the calculated molar mass of HA. Justify your answer.</p>",
+     "points": 1
+    }
+   ]
+  },
+  {
+   "id": "u8-frq2",
+   "kind": "long",
+   "points": 10,
+   "title": "Designing an acetate buffer and connecting acid strength to structure",
+   "intro": "<p>A biochemistry lab needs a buffer solution with a pH of 4.50 at 25 °C. The K<sub>a</sub> values of four weak acids at 25 °C are given in the table below, followed by the Lewis diagrams of acetic acid and chloroacetic acid.</p><p>Two students propose different ways to make the buffer, each starting from 500.0 mL of 0.200 M CH<sub>3</sub>COOH(aq).</p><ul><li>Student A will dissolve solid sodium acetate, NaCH<sub>3</sub>COO (molar mass 82.03 g/mol), in the acetic acid solution. Assume that the volume of the solution does not change.</li><li>Student B will add 1.00 M NaOH(aq) to the acetic acid solution.</li></ul><p>The particulate diagram at the end of this introduction represents a small portion of the finished buffer. Each CH<sub>3</sub>COOH molecule is represented as a circle labeled A attached to a circle labeled H, and each CH<sub>3</sub>COO<sup>−</sup> ion is represented as a circle labeled A<sup>−</sup>. Na<sup>+</sup> ions and water molecules are not shown.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Ka values at 25 degrees C: acetic acid CH3COOH 1.8 × 10 to the minus 5; chloroacetic acid ClCH2COOH 1.4 × 10 to the minus 3; hypochlorous acid HOCl 3.0 × 10 to the minus 8; ammonium ion NH4+ 5.6 × 10 to the minus 10.",
+     "headers": [
+      "Acid",
+      "Formula",
+      "K<sub>a</sub> at 25 °C"
+     ],
+     "rows": [
+      [
+       "Acetic acid",
+       "CH<sub>3</sub>COOH",
+       "1.8 × 10<sup>−5</sup>"
+      ],
+      [
+       "Chloroacetic acid",
+       "ClCH<sub>2</sub>COOH",
+       "1.4 × 10<sup>−3</sup>"
+      ],
+      [
+       "Hypochlorous acid",
+       "HOCl",
+       "3.0 × 10<sup>−8</sup>"
+      ],
+      [
+       "Ammonium ion",
+       "NH<sub>4</sub><sup>+</sup>",
+       "5.6 × 10<sup>−10</sup>"
+      ]
+     ]
+    },
+    {
+     "type": "lewis",
+     "alt": "Lewis diagrams of acetic acid, CH3COOH, and chloroacetic acid, ClCH2COOH. In each, a CH3 or CH2Cl carbon is single-bonded to a carboxyl carbon that has a double bond to one O atom and a single bond to an O atom bonded to H; each O has two lone pairs and Cl has three lone pairs.",
+     "resonance": false,
+     "structures": [
+      {
+       "label": "Acetic acid",
+       "atoms": [
+        {
+         "el": "C",
+         "x": 0,
+         "y": 0
+        },
+        {
+         "el": "H",
+         "x": -1,
+         "y": 0
+        },
+        {
+         "el": "H",
+         "x": 0,
+         "y": 1
+        },
+        {
+         "el": "H",
+         "x": 0,
+         "y": -1
+        },
+        {
+         "el": "C",
+         "x": 1,
+         "y": 0
+        },
+        {
+         "el": "O",
+         "x": 1.5,
+         "y": 0.87,
+         "lp": 2
+        },
+        {
+         "el": "O",
+         "x": 1.5,
+         "y": -0.87,
+         "lp": 2
+        },
+        {
+         "el": "H",
+         "x": 2.5,
+         "y": -0.87
+        }
+       ],
+       "bonds": [
+        [
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         2,
+         1
+        ],
+        [
+         0,
+         3,
+         1
+        ],
+        [
+         0,
+         4,
+         1
+        ],
+        [
+         4,
+         5,
+         2
+        ],
+        [
+         4,
+         6,
+         1
+        ],
+        [
+         6,
+         7,
+         1
+        ]
+       ]
+      },
+      {
+       "label": "Chloroacetic acid",
+       "atoms": [
+        {
+         "el": "C",
+         "x": 0,
+         "y": 0
+        },
+        {
+         "el": "Cl",
+         "x": -1,
+         "y": 0,
+         "lp": 3
+        },
+        {
+         "el": "H",
+         "x": 0,
+         "y": 1
+        },
+        {
+         "el": "H",
+         "x": 0,
+         "y": -1
+        },
+        {
+         "el": "C",
+         "x": 1,
+         "y": 0
+        },
+        {
+         "el": "O",
+         "x": 1.5,
+         "y": 0.87,
+         "lp": 2
+        },
+        {
+         "el": "O",
+         "x": 1.5,
+         "y": -0.87,
+         "lp": 2
+        },
+        {
+         "el": "H",
+         "x": 2.5,
+         "y": -0.87
+        }
+       ],
+       "bonds": [
+        [
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         2,
+         1
+        ],
+        [
+         0,
+         3,
+         1
+        ],
+        [
+         0,
+         4,
+         1
+        ],
+        [
+         4,
+         5,
+         2
+        ],
+        [
+         4,
+         6,
+         1
+        ],
+        [
+         6,
+         7,
+         1
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "type": "particles",
+     "alt": "A portion of the buffer solution containing 7 CH3COOH molecules, each drawn as an A circle attached to a small H circle, and 4 CH3COO minus ions, each drawn as a circle labeled A minus. Sodium ions and water molecules are not shown.",
+     "atoms": {
+      "A": {
+       "label": "A",
+       "size": 0.85,
+       "tone": 2
+      },
+      "H": {
+       "label": "H",
+       "size": 0.5,
+       "tone": 1
+      },
+      "Am": {
+       "label": "A<sup>−</sup>",
+       "size": 0.85,
+       "tone": 3
+      }
+     },
+     "boxes": [
+      {
+       "title": "Portion of the buffer",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "A",
+          "H"
+         ],
+         "n": 7
+        },
+        {
+         "mol": [
+          "Am"
+         ],
+         "n": 4
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "prompt": "<p>Identify the hydrogen atom in the Lewis diagram of acetic acid that is removed when acetic acid acts as a Brønsted–Lowry acid. Explain why this hydrogen atom, rather than a hydrogen atom bonded to carbon, is the acidic one. Your explanation should refer to the resonance structures of the acetate ion, CH<sub>3</sub>COO<sup>−</sup>.</p>",
+     "points": 1
+    },
+    {
+     "label": "(b)",
+     "prompt": "<p>Chloroacetic acid has a larger K<sub>a</sub> than acetic acid. Explain this difference in terms of the electronegativity of chlorine and the stability of the conjugate base.</p>",
+     "points": 1
+    },
+    {
+     "label": "(c)",
+     "prompt": "<p>Of the four acids in the table, which one, combined with its conjugate base, is the best choice for making the pH 4.50 buffer? Justify your answer.</p>",
+     "points": 1
+    },
+    {
+     "label": "(d)",
+     "prompt": "<p>Calculate the mass of NaCH<sub>3</sub>COO that Student A must dissolve in the 500.0 mL of 0.200 M CH<sub>3</sub>COOH to make a buffer with a pH of 4.50.</p>",
+     "points": 2
+    },
+    {
+     "label": "(e)",
+     "prompt": "<p>Student B instead adds 1.00 M NaOH(aq) to the 500.0 mL of 0.200 M CH<sub>3</sub>COOH. Explain how adding a strong base to the weak acid produces a buffer. Then, without doing a full calculation, determine whether the amount of NaOH that Student B must add is greater than, less than, or equal to 0.0500 mol (half the amount of CH<sub>3</sub>COOH). Justify your answer.</p>",
+     "points": 1
+    },
+    {
+     "label": "(f)",
+     "prompt": "<p>A small amount of HCl(aq) is added to the finished buffer. Write the balanced net ionic equation for the reaction that keeps the pH of the buffer nearly constant.</p>",
+     "points": 1
+    },
+    {
+     "label": "(g)",
+     "prompt": "<p>Two H<sub>3</sub>O<sup>+</sup> ions are added to the portion of the buffer shown in the particulate diagram at the end of the introduction, and they react completely. Draw a particulate diagram of the same portion after the reaction, using the same representations. Do not show Na<sup>+</sup> ions or water molecules (including any water formed).</p>",
+     "points": 1
+    },
+    {
+     "label": "(h)",
+     "prompt": "<p>A second buffer is made with the same ratio of CH<sub>3</sub>COO<sup>−</sup> to CH<sub>3</sub>COOH as Student A's buffer, and the same total volume, but with each concentration one-tenth as large. Compare the pH and the buffer capacity of the second buffer with those of Student A's buffer. Justify both comparisons.</p>",
+     "points": 1
+    },
+    {
+     "label": "(i)",
+     "prompt": "<p>The buffer will be used to test whether a sample of solid calcium carbonate dissolves. For H<sub>2</sub>CO<sub>3</sub> at 25 °C, K<sub>a1</sub> = 4.3 × 10<sup>−7</sup> and K<sub>a2</sub> = 4.8 × 10<sup>−11</sup>. Predict whether CaCO<sub>3</sub>(s) is more soluble, less soluble, or equally soluble in the pH 4.50 buffer compared with pure water. Justify your answer in terms of the equilibrium CaCO<sub>3</sub>(s) ⇌ Ca<sup>2+</sup>(aq) + CO<sub>3</sub><sup>2−</sup>(aq).</p>",
+     "points": 1
+    }
+   ]
+  }
+ ]
+}

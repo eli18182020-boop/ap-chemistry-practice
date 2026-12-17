@@ -120,7 +120,7 @@
         correct: { text: choice(Q, dir), v: Q, why: Qsym + ' = ' + expr + ' = ' + g3(Q) + ', and ' + (dir === 0 ? 'this equals ' + Ksym + ', so there is no net change.' : cmp + ', so the net reaction proceeds to the ' + (dir > 0 ? 'right, toward products.' : 'left, toward reactants.')) },
         wrong: pool,
         solution: '<p>Write ' + Qsym + ' like ' + Ksym + ', products over reactants with each term raised to its coefficient, and substitute the ' + what + ' of the mixture:</p><p>' + Qsym + ' = ' + expr + ' = ' + subst + ' = ' + g3(Q) + '.</p><p>' + concl + '</p>',
-        takeaway: 'Compute Q exactly like K; if Q < K the net reaction goes right, if Q > K it goes left, and if Q = K the mixture is at equilibrium.'.replace('Q < K', 'Q &lt; K').replace('Q > K', 'Q &gt; K')
+        takeaway: 'Compute Q exactly like K: Q &lt; K means a net reaction to the right, Q &gt; K to the left, and Q = K means equilibrium.'
       }
     }
   })
@@ -416,7 +416,7 @@
             add(Math.sqrt(K * c0), 'This uses <i>K</i> = ' + KS + ' for the reaction as it actually runs. The container starts with ' + Rn + ', so the reaction proceeds in reverse, and its equilibrium constant is 1/' + KS + '.')
             add(Math.sqrt(1 / (K * c0)), 'This inverts <i>K</i> correctly but then divides it by the initial concentration. From <i>x</i><sup>2</sup>/' + C0 + ' = 1/' + KS + ', <i>x</i><sup>2</sup> = ' + C0 + '/' + KS + '.')
           }
-          take = type === 'reverse' ? 'When a mixture starts with only the product, write the reaction in reverse with K′ = 1/K, then apply the small-x approximation.' : 'With K small, drop x from (initial − x), solve x² = K × initial, and take the square root; check that x is under 5% of the initial value.'.replace('x²', 'x<sup>2</sup>')
+          take = type === 'reverse' ? 'When a mixture starts with only the product, write the reaction in reverse with K′ = 1/K, then apply the small-x approximation.' : 'With K small, replace (initial − x) by the initial value, solve x<sup>2</sup> = K × initial, and check that x is under 5% of it.'
         }
       } else if (type === 'dimer') {
         var dd = h.pick(SX_DIMER), A2 = E(dd.r), A = E(dd.p), x2
@@ -459,7 +459,7 @@
           if (askAB) { add(xs, 'This is <i>x</i>, the equilibrium concentration of ' + A2s + '. The question asks for [' + AB + '] = ' + C0 + ' − 2<i>x</i>.'); add(c0 - xs, 'This subtracts only <i>x</i> from the initial ' + AB + '. The coefficient of ' + AB + ' is 2, so its concentration falls by 2<i>x</i>: ' + C0 + ' − 2(' + s2(xs) + ').') }
           else { add(c0 - 2 * xs, 'This is the equilibrium concentration of ' + AB + ', ' + C0 + ' − 2<i>x</i>. The question asks for [' + A2s + '] = <i>x</i>.'); add(2 * xs, 'This doubles <i>x</i>, as if the coefficient of ' + AB + ' applied to ' + A2s + '. Each ' + A2s + ' formed uses two ' + AB + ', but [' + A2s + '] itself is <i>x</i>.') }
           if (asForm) { var R2 = Math.sqrt(Kg), xw = c0 * R2 / (1 + 2 * R2); add(val(xw), 'This uses <i>K</i> = ' + KS + ' without inverting it. The container starts with ' + AB + ', so the reaction that occurs is the reverse of the one written, with <i>K</i> = 1/' + KS + '.') }
-          take = 'When K = x² ÷ (c − 2x)², take the square root of both sides instead of approximating; remember that two AB are used per A₂ formed.'.replace('x²', 'x<sup>2</sup>').replace('(c − 2x)²', '(c − 2x)<sup>2</sup>').replace('A₂', 'A<sub>2</sub>')
+          take = 'When K = x<sup>2</sup>/(c − 2x)<sup>2</sup>, take the square root of both sides instead of approximating; two AB are used per A<sub>2</sub> formed.'
         } else {
           // start with equal concentrations of A2 and B2; the formation constant is given
           K = logPick(h, sq.kf[0], sq.kf[1], 2); KS = s2(K)
@@ -483,6 +483,325 @@
         wrong: apart(cv, pool, 0.05),
         solution: sol,
         takeaway: take
+      }
+    }
+  })
+  // ---- 7.11 Ksp and molar solubility ----
+  // Salts with Ksp at 25°C (author guide section 10, plus a few standard table values): a cations and b anions per formula unit.
+  var KSP_SALTS = [
+    { f: 'AgCl', c: 'Ag^+', an: 'Cl^−', a: 1, b: 1, k: 1.8e-10 }, { f: 'AgBr', c: 'Ag^+', an: 'Br^−', a: 1, b: 1, k: 5.0e-13 },
+    { f: 'AgI', c: 'Ag^+', an: 'I^−', a: 1, b: 1, k: 8.3e-17 }, { f: 'BaSO4', c: 'Ba^2+', an: 'SO4^2−', a: 1, b: 1, k: 1.1e-10 },
+    { f: 'CaCO3', c: 'Ca^2+', an: 'CO3^2−', a: 1, b: 1, k: 3.4e-9 }, { f: 'PbSO4', c: 'Pb^2+', an: 'SO4^2−', a: 1, b: 1, k: 2.5e-8 },
+    { f: 'SrSO4', c: 'Sr^2+', an: 'SO4^2−', a: 1, b: 1, k: 3.4e-7 }, { f: 'BaCrO4', c: 'Ba^2+', an: 'CrO4^2−', a: 1, b: 1, k: 1.2e-10 },
+    { f: 'CaF2', c: 'Ca^2+', an: 'F^−', a: 1, b: 2, k: 3.9e-11 }, { f: 'PbI2', c: 'Pb^2+', an: 'I^−', a: 1, b: 2, k: 9.8e-9 },
+    { f: 'Mg(OH)2', c: 'Mg^2+', an: 'OH^−', a: 1, b: 2, k: 5.6e-12 }, { f: 'PbCl2', c: 'Pb^2+', an: 'Cl^−', a: 1, b: 2, k: 1.7e-5 },
+    { f: 'Ca(OH)2', c: 'Ca^2+', an: 'OH^−', a: 1, b: 2, k: 5.0e-6 }, { f: 'SrF2', c: 'Sr^2+', an: 'F^−', a: 1, b: 2, k: 4.3e-9 },
+    { f: 'BaF2', c: 'Ba^2+', an: 'F^−', a: 1, b: 2, k: 1.8e-7 },
+    { f: 'Ag2CrO4', c: 'Ag^+', an: 'CrO4^2−', a: 2, b: 1, k: 1.1e-12 }, { f: 'Ag2CO3', c: 'Ag^+', an: 'CO3^2−', a: 2, b: 1, k: 8.5e-12 },
+    { f: 'Ag2SO4', c: 'Ag^+', an: 'SO4^2−', a: 2, b: 1, k: 1.2e-5 }
+  ]
+  /** "Ca^2+(aq) + 2 F^−(aq)" for a salt. */
+  function ionsTxt(sl) { return E((sl.a > 1 ? sl.a + ' ' : '') + sl.c + '(aq) + ' + (sl.b > 1 ? sl.b + ' ' : '') + sl.an + '(aq)') }
+  function kspExpr(sl) { return '[' + E(sl.c) + ']' + sup(sl.a) + '[' + E(sl.an) + ']' + sup(sl.b) }
+
+  Gen.define({
+    id: 'u7-ksp-solubility', topic: '7.11', skill: 'calc', difficulty: 2, title: 'Molar solubility from Ksp, Ksp from solubility (mol/L or g/L), for 1:1, 1:2 and 2:1 salts',
+    make: function (h) {
+      var mode = h.pick(['s', 's', 'ksp', 'ksp', 'gl', 'sgl'])
+      var one = KSP_SALTS.filter(function (x) { return x.a + x.b === 2 }), three = KSP_SALTS.filter(function (x) { return x.a + x.b === 3 })
+      var sl = h.pick(h.chance(mode === 's' || mode === 'sgl' ? 0.4 : 0.3) ? one : three), F = E(sl.f), t = sl.a + sl.b === 3
+      var M = h.roundSig(h.mm(sl.f), 4), MS = h.sig(M, 4)
+      function s2(x) { return h.sig(x, 2) }
+      function s3(x) { return h.sig(x, 3) }
+      // the ion with coefficient 2 (for 1:2 and 2:1 salts)
+      var two = t ? (sl.a === 2 ? E(sl.c) : E(sl.an)) : '', oneIon = t ? (sl.a === 2 ? E(sl.an) : E(sl.c)) : ''
+      var eq = F + '(s) ⇌ ' + ionsTxt(sl), expr = kspExpr(sl)
+      var form = t ? (sl.a === 2 ? '(2<i>s</i>)<sup>2</sup>(<i>s</i>)' : '(<i>s</i>)(2<i>s</i>)<sup>2</sup>') + ' = 4<i>s</i><sup>3</sup>' : '(<i>s</i>)(<i>s</i>) = <i>s</i><sup>2</sup>'
+      var setup = F + '(s) ⇌ ' + ionsTxt(sl) + '. If <i>s</i> mol/L dissolves, ' + (t ? '[' + oneIon + '] = <i>s</i> and [' + two + '] = 2<i>s</i>' : '[' + E(sl.c) + '] = [' + E(sl.an) + '] = <i>s</i>') + ', so <i>K</i><sub>sp</sub> = ' + expr + ' = ' + form + '.'
+      var pool = []
+      function addTo(list, v, why, unit) { if (isFinite(v) && v > 0) list.push({ text: s2(v) + (unit || ''), v: v, why: why }) }
+      var KspT = '<i>K</i><sub>sp</sub>'
+      /** Wrong molar solubilities from a given Ksp value k (shown as KS): [value, why]. */
+      function sMistakes(k, KS) {
+        if (!t) return [
+          [k, 'This forgets the square root. ' + KspT + ' = <i>s</i><sup>2</sup>, so <i>s</i> = √' + KS + ', not ' + KS + ' itself.'],
+          [k / 2, 'This writes ' + KspT + ' as the sum [' + E(sl.c) + '] + [' + E(sl.an) + '] = 2<i>s</i>. ' + KspT + ' is the product of the ion concentrations: ' + KspT + ' = <i>s</i><sup>2</sup>.'],
+          [Math.cbrt(k / 4), 'This uses ' + KspT + ' = 4<i>s</i><sup>3</sup>, which belongs to a salt with three ions per formula unit. ' + F + ' gives one ' + E(sl.c) + ' and one ' + E(sl.an) + ', so ' + KspT + ' = <i>s</i><sup>2</sup>.'],
+          [2 * Math.sqrt(k), 'This is the total concentration of dissolved ions, [' + E(sl.c) + '] + [' + E(sl.an) + '] = 2<i>s</i>. The molar solubility is the amount of ' + F + ' that dissolves per liter, <i>s</i> = √' + KS + '.'],
+          [Math.cbrt(k), 'This takes the cube root of ' + KspT + '. For a 1:1 salt ' + KspT + ' = <i>s</i><sup>2</sup>, so the square root is needed.']
+        ]
+        return [
+          [Math.sqrt(k), 'This treats ' + F + ' like a 1:1 salt, ' + KspT + ' = <i>s</i><sup>2</sup>. ' + F + ' releases one ' + oneIon + ' and two ' + two + ', so ' + KspT + ' = (<i>s</i>)(2<i>s</i>)<sup>2</sup> = 4<i>s</i><sup>3</sup>.'],
+          [Math.cbrt(k), 'This writes ' + KspT + ' = <i>s</i><sup>3</sup>, forgetting that [' + two + '] = 2<i>s</i> must be squared: (2<i>s</i>)<sup>2</sup> = 4<i>s</i><sup>2</sup>, so ' + KspT + ' = 4<i>s</i><sup>3</sup>.'],
+          [Math.cbrt(k / 2), 'This writes (2<i>s</i>)<sup>2</sup> as 2<i>s</i><sup>2</sup>, which gives ' + KspT + ' = 2<i>s</i><sup>3</sup>. Squaring 2<i>s</i> squares the 2 as well: (2<i>s</i>)<sup>2</sup> = 4<i>s</i><sup>2</sup>.'],
+          [Math.sqrt(k / 2), 'This uses [' + two + '] = 2<i>s</i> without squaring it, ' + KspT + ' = (<i>s</i>)(2<i>s</i>) = 2<i>s</i><sup>2</sup>. Each concentration is raised to the power of its coefficient: ' + KspT + ' = (<i>s</i>)(2<i>s</i>)<sup>2</sup> = 4<i>s</i><sup>3</sup>.'],
+          [2 * Math.cbrt(k / 4), 'This is [' + two + '] = 2<i>s</i>, the concentration of ' + two + ' in the saturated solution. The molar solubility of ' + F + ' is <i>s</i> itself.'],
+          [Math.sqrt(k / 4), 'This takes a square root where a cube root is needed. From ' + KspT + ' = 4<i>s</i><sup>3</sup>, <i>s</i> = ∛(' + KS + '/4).']
+        ]
+      }
+      /** Wrong Ksp values from a molar solubility s (shown as SS). */
+      function kMistakes(x, SS) {
+        if (!t) return [
+          [x, 'This sets ' + KspT + ' equal to the molar solubility. Each ion is at ' + SS + ' M, and ' + KspT + ' is their product: (' + SS + ')<sup>2</sup>.'],
+          [2 * x, 'This adds the two ion concentrations, ' + SS + ' + ' + SS + '. ' + KspT + ' is the product of the ion concentrations, not their sum: (' + SS + ')<sup>2</sup>.'],
+          [4 * x * x * x, 'This uses ' + KspT + ' = 4<i>s</i><sup>3</sup>, which belongs to a salt with three ions per formula unit. ' + F + ' gives one ' + E(sl.c) + ' and one ' + E(sl.an) + ', so ' + KspT + ' = <i>s</i><sup>2</sup>.'],
+          [2 * x * x, 'This multiplies <i>s</i><sup>2</sup> by 2 because there are two ions. Each ion concentration is simply <i>s</i>, and ' + KspT + ' = [' + E(sl.c) + '][' + E(sl.an) + '] = <i>s</i><sup>2</sup>.']
+        ]
+        return [
+          [x * x * x, 'This writes ' + KspT + ' = <i>s</i><sup>3</sup>, leaving out the factor 4. [' + two + '] = 2<i>s</i>, and (2<i>s</i>)<sup>2</sup> = 4<i>s</i><sup>2</sup>.'],
+          [2 * x * x * x, 'This writes (2<i>s</i>)<sup>2</sup> as 2<i>s</i><sup>2</sup>. Squaring 2<i>s</i> squares the 2 as well, so ' + KspT + ' = 4<i>s</i><sup>3</sup>.'],
+          [x * x, 'This treats ' + F + ' like a 1:1 salt, ' + KspT + ' = <i>s</i><sup>2</sup>. It releases one ' + oneIon + ' and two ' + two + ', so ' + KspT + ' = (<i>s</i>)(2<i>s</i>)<sup>2</sup> = 4<i>s</i><sup>3</sup>.'],
+          [2 * x * x, 'This uses [' + two + '] = 2<i>s</i> without squaring it: (<i>s</i>)(2<i>s</i>) = 2<i>s</i><sup>2</sup>. The ' + two + ' concentration is raised to the power 2, its coefficient.'],
+          [4 * x * x, 'This includes only the ' + two + ' term, (2<i>s</i>)<sup>2</sup>, and leaves out [' + oneIon + '] = <i>s</i>. ' + KspT + ' contains both ions: (<i>s</i>)(2<i>s</i>)<sup>2</sup> = 4<i>s</i><sup>3</sup>.']
+        ]
+      }
+      function kOf(x) { return t ? 4 * x * x * x : x * x }
+      function sOf(k) { return t ? Math.cbrt(k / 4) : Math.sqrt(k) }
+      var KS = s2(sl.k), KR = /×/.test(KS) ? '(' + KS + ')' : KS, cv, stem, sol, take
+      if (mode === 's' || mode === 'sgl') {
+        var sv = sOf(sl.k), gl = sv * M
+        if (mode === 's') {
+          cv = sv
+          sMistakes(sl.k, KS).forEach(function (m) { addTo(pool, m[0], m[1], ' M') })
+          stem = '<p>The value of ' + KspT + ' for ' + F + ' is ' + KS + ' at 25°C. What is the molar solubility of ' + F + ' in pure water at 25°C?</p>'
+          sol = '<p>' + setup + '</p><p>' + (t ? '4<i>s</i><sup>3</sup> = ' + KS + ', so <i>s</i> = ∛(' + KS + '/4) = ' + s2(sv) + ' M.' : '<i>s</i><sup>2</sup> = ' + KS + ', so <i>s</i> = √' + KS + ' = ' + s2(sv) + ' M.') + '</p>'
+          take = 'Write K<sub>sp</sub> in terms of <i>s</i> using each ion’s coefficient (1:1 gives <i>s</i><sup>2</sup>; 1:2 or 2:1 gives 4<i>s</i><sup>3</sup>), then take the matching root.'
+          return { stem: stem, correct: { text: s2(cv) + ' M', v: cv, why: KspT + ' = ' + form + ' for ' + F + ', so <i>s</i> = ' + (t ? '∛(' + KS + '/4)' : '√' + KR) + '.' }, wrong: apart(cv, pool, 0.05), solution: sol, takeaway: take }
+        }
+        if (h.sig(h.roundSig(sv, 3) * M, 2) !== h.sig(gl, 2)) return null
+        cv = gl
+        sMistakes(sl.k, KS).forEach(function (m) { addTo(pool, m[0] * M, m[1] + ' (The conversion with ' + MS + ' g/mol is right; the error is in the molar solubility.)', ' g/L') })
+        addTo(pool, sv, 'This is the molar solubility in mol/L. To get grams per liter, multiply by the molar mass: ' + s3(sv) + ' mol/L × ' + MS + ' g/mol.', ' g/L')
+        addTo(pool, sv / M, 'This divides the molar solubility by the molar mass. Moles are converted to grams by multiplying: ' + s3(sv) + ' mol/L × ' + MS + ' g/mol.', ' g/L')
+        stem = '<p>The value of ' + KspT + ' for ' + F + ' (molar mass ' + MS + ' g/mol) is ' + KS + ' at 25°C. What is the solubility of ' + F + ' in pure water at 25°C, in grams per liter?</p>'
+        sol = '<p>' + setup + '</p><p>' + (t ? '<i>s</i> = ∛(' + KS + '/4)' : '<i>s</i> = √' + KS) + ' = ' + s3(sv) + ' mol/L.</p><p>Solubility in g/L = ' + s3(sv) + ' mol/L × ' + MS + ' g/mol = ' + s2(gl) + ' g/L.</p>'
+        return { stem: stem, correct: { text: s2(cv) + ' g/L', v: cv, why: 'The molar solubility from ' + KspT + ' = ' + form + ' is ' + s3(sv) + ' mol/L, and multiplying by ' + MS + ' g/mol gives grams per liter.' }, wrong: apart(cv, pool, 0.05), solution: sol,
+          takeaway: 'Find the molar solubility from K<sub>sp</sub> first, then multiply by the molar mass to get grams per liter.' }
+      }
+      // Ksp from a measured solubility, in mol/L or g/L
+      var sTrue = sOf(sl.k), sm, gG, GS
+      if (mode === 'ksp') { sm = h.roundSig(sTrue * (0.9 + 0.2 * h.int(0, 10) / 10), 2) }
+      else { gG = h.roundSig(sTrue * M * (0.9 + 0.2 * h.int(0, 10) / 10), 2); GS = s2(gG); sm = gG / M }
+      if (mode === 'gl' && h.sig(kOf(h.roundSig(sm, 3)), 2) !== h.sig(kOf(sm), 2)) return null
+      cv = kOf(sm)
+      var SS = mode === 'ksp' ? s2(sm) : s3(sm)
+      kMistakes(sm, SS).forEach(function (m) { addTo(pool, m[0], m[1]) })
+      if (mode === 'gl') {
+        addTo(pool, kOf(gG), 'This puts the solubility in grams per liter, ' + GS + ' g/L, straight into the ' + KspT + ' expression. Ion concentrations must be in mol/L: ' + GS + ' g/L ÷ ' + MS + ' g/mol = ' + SS + ' mol/L.')
+        addTo(pool, kOf(gG * M), 'This multiplies the grams per liter by the molar mass. Grams are converted to moles by dividing: ' + GS + ' g/L ÷ ' + MS + ' g/mol = ' + SS + ' mol/L.')
+      }
+      stem = mode === 'ksp'
+        ? '<p>The molar solubility of ' + F + ' in pure water at 25°C is ' + SS + ' mol/L. What is the value of ' + KspT + ' for ' + F + ' at 25°C?</p>'
+        : '<p>A saturated solution of ' + F + ' (molar mass ' + MS + ' g/mol) in pure water at 25°C contains ' + GS + ' g of dissolved ' + F + ' per liter of solution. What is the value of ' + KspT + ' for ' + F + ' at 25°C?</p>'
+      sol = (mode === 'gl' ? '<p>Convert the solubility to mol/L: <i>s</i> = ' + GS + ' g/L ÷ ' + MS + ' g/mol = ' + SS + ' mol/L.</p>' : '') + '<p>' + setup + '</p><p>' + KspT + ' = ' + (t ? '4(' + SS + ')<sup>3</sup>' : '(' + SS + ')<sup>2</sup>') + ' = ' + s2(cv) + '.</p>'
+      return { stem: stem, correct: { text: s2(cv), v: cv, why: (mode === 'gl' ? 'With <i>s</i> = ' + SS + ' mol/L, ' : '') + KspT + ' = ' + form + ' gives this value.' }, wrong: apart(cv, pool, 0.05), solution: sol,
+        takeaway: (mode === 'gl' ? 'Convert g/L to mol/L first; then write' : 'Write') + ' each ion concentration as its coefficient times <i>s</i> and raise it to that coefficient in K<sub>sp</sub>.' }
+    }
+  })
+  // ---- 7.12 common-ion effect ----
+  // Soluble sources of each ion: [formula, ions of that kind per formula unit, note]. sub2: the formula has a 2 on the OTHER ion.
+  var CI_DONORS = {
+    'Cl^−': [['NaCl', 1], ['KCl', 1], ['CaCl2', 2, 'sol'], ['MgCl2', 2, 'sol'], ['BaCl2', 2, 'sol']],
+    'Br^−': [['NaBr', 1], ['KBr', 1]], 'I^−': [['KI', 1], ['NaI', 1]], 'F^−': [['NaF', 1], ['KF', 1]],
+    'OH^−': [['NaOH', 1], ['Ba(OH)2', 2, 'sol']], 'Ag^+': [['AgNO3', 1]],
+    'SO4^2−': [['Na2SO4', 1, 'sub2'], ['K2SO4', 1, 'sub2']], 'CrO4^2−': [['K2CrO4', 1, 'sub2'], ['Na2CrO4', 1, 'sub2']],
+    'CO3^2−': [['Na2CO3', 1, 'sub2'], ['K2CO3', 1, 'sub2']],
+    'Ba^2+': [['Ba(NO3)2', 1, 'sub2'], ['BaCl2', 1, 'sol2']], 'Ca^2+': [['Ca(NO3)2', 1, 'sub2'], ['CaCl2', 1, 'sol2']],
+    'Pb^2+': [['Pb(NO3)2', 1, 'sub2']], 'Mg^2+': [['Mg(NO3)2', 1, 'sub2'], ['MgCl2', 1, 'sol2']], 'Sr^2+': [['Sr(NO3)2', 1, 'sub2']]
+  }
+  var CI_SALTS = ['AgCl', 'AgBr', 'BaSO4', 'CaCO3', 'PbSO4', 'CaF2', 'PbI2', 'Mg(OH)2', 'PbCl2', 'SrF2', 'Ag2CrO4', 'Ag2CO3']
+
+  Gen.define({
+    id: 'u7-common-ion', topic: '7.12', also: ['7.11'], skill: 'calc', difficulty: 3, title: 'Molar solubility of a slightly soluble salt in a solution that contains a common ion',
+    make: function (h) {
+      var sl = KSP_SALTS.filter(function (x) { return x.f === h.pick(CI_SALTS) })[0]
+      if (!sl) return null
+      var onCat = h.chance(0.5), ion = onCat ? sl.c : sl.an, other = onCat ? sl.an : sl.c
+      var list = CI_DONORS[ion]
+      if (!list) return null
+      var dn = h.pick(list), k = dn[1], n = onCat ? sl.a : sl.b, m = onCat ? sl.b : sl.a, Ksp = sl.k
+      // stoichiometric notes are tested below; the common ion must stay essentially unchanged (n·s under 5% of it)
+      var c, C, sv, tries
+      for (tries = 0; tries < 30; tries++) {
+        c = h.pick([0.010, 0.020, 0.025, 0.050, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50]); C = k * c
+        sv = Math.pow(Ksp / Math.pow(C, n), 1 / m) / m
+        if (n * sv < 0.05 * C) break
+      }
+      if (tries >= 30) return null
+      function s2(x) { return h.sig(x, 2) }
+      var F = E(sl.f), X = E(ion), Y = E(other), D = E(dn[0]), CS = s2(c), CC = s2(C), KS = s2(Ksp), KspT = '<i>K</i><sub>sp</sub>'
+      var pool = []
+      function add(v, why) { if (isFinite(v) && v > 0) pool.push({ text: s2(v) + ' M', v: v, why: why }) }
+      function solve(Cx, nn, mm, div) { return Math.pow(Ksp / Math.pow(Cx, nn), 1 / mm) / (div === undefined ? mm : div) }
+      var Yterm = m > 1 ? '(' + m + '<i>s</i>)' + sup(m) : '<i>s</i>', Xterm = n > 1 ? '(' + CC + ')' + sup(n) : '(' + CC + ')'
+      var setupEq = KspT + ' = [' + (onCat ? X : Y) + ']' + sup(onCat ? n : m) + '[' + (onCat ? Y : X) + ']' + sup(onCat ? m : n)
+      var subst = onCat ? Xterm + Yterm : Yterm + Xterm
+      var s0 = Math.pow(Ksp / (Math.pow(sl.a, sl.a) * Math.pow(sl.b, sl.b)), 1 / (sl.a + sl.b))
+      add(s0, 'This is the solubility in pure water, which ignores the ' + CC + ' M ' + X + ' already in solution. The common ion stays in the ' + KspT + ' expression and pushes the dissolving equilibrium to the left, so the solubility is much lower.')
+      if (n > 1) add(solve(C, 1, m), 'This leaves out the exponent on [' + X + ']. Its coefficient in the dissolving equation is ' + n + ', so the term is (' + CC + ')' + sup(n) + ', not ' + CC + '.')
+      if (n > 1) add(solve(n * C, n, m), 'This multiplies the ' + X + ' concentration by its coefficient before squaring it, as if the salt supplied the ' + n + '. The ' + X + ' comes almost entirely from ' + D + ', so [' + X + '] = ' + CC + ' M and the term is (' + CC + ')' + sup(n) + '.')
+      if (m > 1) {
+        add(solve(C, n, m, 1), 'This writes [' + Y + '] as <i>s</i> instead of ' + m + '<i>s</i>. Each formula unit of ' + F + ' releases ' + m + ' ' + Y + ', so the term is (' + m + '<i>s</i>)' + sup(m) + ' = ' + Math.pow(m, m) + '<i>s</i>' + sup(m) + '.')
+        add(Ksp / (m * Math.pow(C, n)), 'This uses ' + m + '<i>s</i> for [' + Y + '] but does not square it, so ' + KspT + ' = ' + m + '<i>s</i> × ' + Xterm + '. The concentration of ' + Y + ' is raised to the power of its coefficient: (' + m + '<i>s</i>)' + sup(m) + '.')
+        add(m * sv, 'This is the concentration of ' + Y + ', ' + m + '<i>s</i>. The molar solubility of ' + F + ' is <i>s</i>, the amount of the salt that dissolves per liter.')
+      }
+      if (k > 1) add(solve(c, n, m), 'This takes [' + X + '] to be ' + CS + ' M, the concentration of ' + D + '. Each formula unit of ' + D + ' supplies ' + k + ' ' + X + ', so [' + X + '] = ' + k + ' × ' + CS + ' = ' + CC + ' M.')
+      if (dn[2] === 'sub2') add(solve(2 * c, n, m), 'This doubles the ' + X + ' concentration because of the subscript 2 in ' + D + '. That 2 belongs to the other ion; each ' + D + ' supplies only one ' + X + ', so [' + X + '] = ' + CC + ' M.')
+      if (n === 1 && m === 1) add(Math.sqrt(Ksp / C), 'This takes a square root, as in the pure-water calculation where ' + KspT + ' = <i>s</i><sup>2</sup>. Here only [' + Y + '] equals <i>s</i>, so ' + KspT + ' = (' + CC + ')<i>s</i> and <i>s</i> = ' + KS + ' ÷ ' + CC + ' with no root.')
+      if (n === 1) add(solve(C, 2, m), 'This squares the ' + X + ' concentration, as if the square from the pure-water expression carried over. ' + X + ' has a coefficient of 1 in the dissolving equation, so its term is ' + CC + ', not (' + CC + ')<sup>2</sup>.')
+      add(Math.pow(Ksp * Math.pow(C, n), 1 / m) / m, 'This multiplies ' + KspT + ' by the ' + X + ' term instead of dividing by it. Solving ' + KspT + ' = ' + subst + ' for <i>s</i> puts ' + Xterm + ' in the denominator.')
+      var note = dn[2] === 'sol' || dn[2] === 'sol2' ? ' (' + D + ' is a soluble salt)' : ''
+      var solveTxt = m > 1 ? Math.pow(m, m) + '<i>s</i>' + sup(m) + ' = ' + KS + ' ÷ ' + Xterm + ', so <i>s</i> = ' + (m === 2 ? '½√(' + KS + ' ÷ ' + Xterm + ')' : '') : '<i>s</i> = ' + KS + ' ÷ ' + Xterm
+      return {
+        stem: '<p>The value of ' + KspT + ' for ' + F + ' is ' + KS + ' at 25°C. What is the molar solubility of ' + F + ' at 25°C in a ' + CS + ' M solution of ' + D + note + '? Assume that the amount of ' + F + ' that dissolves does not change the ' + X + ' concentration appreciably.</p>',
+        correct: { text: s2(sv) + ' M', v: sv, why: 'With [' + X + '] = ' + CC + ' M from the ' + D + ', ' + KspT + ' = ' + subst + ' = ' + KS + ' gives <i>s</i> = ' + s2(sv) + ' M, far below the solubility in pure water.' },
+        wrong: apart(sv, pool, 0.05),
+        solution: '<p>' + D + ' is fully dissociated, so [' + X + '] = ' + (k > 1 ? k + ' × ' + CS + ' = ' : '') + CC + ' M before any ' + F + ' dissolves. If <i>s</i> mol/L of ' + F + ' dissolves, [' + Y + '] = ' + (m > 1 ? m + '<i>s</i>' : '<i>s</i>') + ' and [' + X + '] = ' + CC + ' + ' + (n > 1 ? n + '<i>s</i>' : '<i>s</i>') + ' ≈ ' + CC + ' M.</p><p>' + setupEq + ': ' + KS + ' = ' + subst + '. ' + solveTxt + ' = ' + s2(sv) + ' M. (In pure water the solubility would be ' + s2(s0) + ' M.)</p>',
+        takeaway: 'Put the common-ion concentration from the soluble salt into K<sub>sp</sub> (with its coefficient as the exponent) and solve for s; K<sub>sp</sub> itself does not change.'
+      }
+    }
+  })
+  // ---- 7.9 Le Châtelier's principle ----
+  // ΔH° from the ΔH°f values in the author guide where available; s: species that are pure solids.
+  var LC_RX = [
+    { eq: 'N2(g) + 3 H2(g) ⇌ 2 NH3(g)', dH: -92, r: ['N2', 'H2'], p: ['NH3'], ng: [4, 2] },
+    { eq: '2 SO2(g) + O2(g) ⇌ 2 SO3(g)', dH: -198, r: ['SO2', 'O2'], p: ['SO3'], ng: [3, 2] },
+    { eq: 'N2O4(g) ⇌ 2 NO2(g)', dH: 57, r: ['N2O4'], p: ['NO2'], ng: [1, 2] },
+    { eq: 'PCl5(g) ⇌ PCl3(g) + Cl2(g)', dH: 88, r: ['PCl5'], p: ['PCl3', 'Cl2'], ng: [1, 2] },
+    { eq: 'H2(g) + I2(g) ⇌ 2 HI(g)', dH: -9.4, r: ['H2', 'I2'], p: ['HI'], ng: [2, 2] },
+    { eq: 'CO(g) + 3 H2(g) ⇌ CH4(g) + H2O(g)', dH: -206, r: ['CO', 'H2'], p: ['CH4', 'H2O'], ng: [4, 2] },
+    { eq: 'CaCO3(s) ⇌ CaO(s) + CO2(g)', dH: 178, r: ['CaCO3'], p: ['CaO', 'CO2'], ng: [0, 1], s: ['CaCO3', 'CaO'] },
+    { eq: 'C(s) + H2O(g) ⇌ CO(g) + H2(g)', dH: 131, r: ['C', 'H2O'], p: ['CO', 'H2'], ng: [1, 2], s: ['C'] },
+    { eq: 'CO(g) + H2O(g) ⇌ CO2(g) + H2(g)', dH: -41, r: ['CO', 'H2O'], p: ['CO2', 'H2'], ng: [2, 2] },
+    { eq: 'N2(g) + O2(g) ⇌ 2 NO(g)', dH: 181, r: ['N2', 'O2'], p: ['NO'], ng: [2, 2] },
+    { eq: '2 NO(g) + O2(g) ⇌ 2 NO2(g)', dH: -114, r: ['NO', 'O2'], p: ['NO2'], ng: [3, 2] },
+    { eq: 'CO(g) + 2 H2(g) ⇌ CH3OH(g)', dH: -91, r: ['CO', 'H2'], p: ['CH3OH'], ng: [3, 1] }
+  ]
+
+  Gen.define({
+    id: 'u7-lechatelier', topic: '7.9', also: ['7.10'], skill: 'concept', difficulty: 2, title: 'Le Châtelier: direction of shift, amount of a species and the value of K after a stress',
+    make: function (h) {
+      var rx = h.pick(LC_RX), solids = rx.s || [], all = rx.r.concat(rx.p)
+      var gases = all.filter(function (x) { return solids.indexOf(x) < 0 })
+      var stresses = ['add', 'add', 'remove', 'compress', 'expand', 'heat', 'cool', 'heat', 'cool', 'inert', 'cat'].concat(solids.length ? ['solid', 'solid'] : [])
+      var st = h.pick(stresses), Z = null
+      if (st === 'add' || st === 'remove') Z = h.pick(gases)
+      if (st === 'solid') Z = h.pick(solids)
+      function side(x) { return rx.p.indexOf(x) >= 0 ? 1 : -1 }
+      function st8(x) { return E(x) + (solids.indexOf(x) >= 0 ? '(s)' : '(g)') }
+      var dn = rx.ng[1] - rx.ng[0], endo = rx.dH > 0, few = dn < 0 ? 1 : dn > 0 ? -1 : 0
+      var sc, kc
+      if (st === 'add') { sc = -side(Z); kc = 0 } else if (st === 'remove') { sc = side(Z); kc = 0 }
+      else if (st === 'compress') { sc = few; kc = 0 } else if (st === 'expand') { sc = -few; kc = 0 }
+      else if (st === 'heat') { sc = endo ? 1 : -1; kc = sc } else if (st === 'cool') { sc = endo ? -1 : 1; kc = sc }
+      else { sc = 0; kc = 0 }
+      var mode = h.chance(0.5) ? 'shift' : 'amount', Y = null
+      if (mode === 'amount') { var cand = all.filter(function (x) { return x !== Z }); Y = h.pick(cand.filter(function (x) { return solids.indexOf(x) < 0 }).length && h.chance(0.8) ? cand.filter(function (x) { return solids.indexOf(x) < 0 }) : cand) }
+      var DIRW = { '1': 'to the right', '-1': 'to the left' }, KW = { '1': 'increases', '-1': 'decreases', '0': 'does not change' }
+      function txt(sv, kv) {
+        if (mode === 'shift') return (sv === 0 ? 'The equilibrium does not shift' : 'The equilibrium shifts ' + DIRW[sv]) + ', and the value of <i>K</i> ' + KW[kv] + '.'
+        var a = sv * side(Y)
+        return 'The amount of ' + st8(Y) + ' ' + (a === 0 ? 'does not change' : a > 0 ? 'increases' : 'decreases') + ', and the value of <i>K</i> ' + KW[kv] + '.'
+      }
+      var heat = endo ? 'a reactant' : 'a product', dHs = (rx.dH > 0 ? '+' : '−') + Math.abs(rx.dH)
+      var n0 = rx.ng[0], n1 = rx.ng[1], molTxt = n0 + ' mol of gas on the left and ' + n1 + ' mol on the right'
+      var cands = []
+      function c(sv, kv, why) { cands.push({ sv: sv, kv: kv, why: why }) }
+      var Zs = Z ? st8(Z) : '', Qdir = Z ? ((st === 'add') === (side(Z) < 0) ? 'smaller' : 'larger') : ''
+      if (st === 'add' || st === 'remove') {
+        var verb = st === 'add' ? 'Adding' : 'Removing'
+        c(sc, sc, 'The direction of the shift is correct, but K does not change. ' + verb + ' ' + Zs + ' changes Q, not K; at constant temperature K keeps the same value and the system shifts until Q equals it again.')
+        c(-sc, 0, 'This runs Le Châtelier’s principle backward. ' + verb + ' ' + Zs + ' makes Q ' + Qdir + ' than K, so the net reaction goes ' + DIRW[sc] + ', ' + (st === 'add' ? 'using up part of the added ' : 'replacing part of the removed ') + Zs + '.')
+        c(0, 0, 'K is indeed unchanged, but the equilibrium still shifts. ' + verb + ' ' + Zs + ' makes Q ' + Qdir + ' than K, so the mixture is no longer at equilibrium and the net reaction goes ' + DIRW[sc] + ' until Q = K.')
+        c(0, sc, 'This treats the change in Q as a change in K. K depends only on temperature; ' + verb.toLowerCase() + ' ' + Zs + ' makes Q ' + Qdir + ' than K, and the amounts shift ' + DIRW[sc] + ' to restore Q = K.')
+      } else if (st === 'compress' || st === 'expand') {
+        var cw = st === 'compress' ? 'Decreasing' : 'Increasing'
+        if (dn !== 0) {
+          c(-sc, 0, 'This shifts toward the side with ' + (st === 'compress' ? 'more' : 'fewer') + ' moles of gas. ' + cw + ' the volume ' + (st === 'compress' ? 'raises' : 'lowers') + ' the partial pressures of all the gases, and the system shifts toward the side with ' + (st === 'compress' ? 'fewer' : 'more') + ' moles of gas (' + molTxt + ').')
+          c(sc, sc, 'The direction of the shift is correct, but K does not change. A volume change at constant temperature changes Q, not K.')
+          c(0, 0, 'K is unchanged, but the equilibrium does shift. With ' + molTxt + ', changing the volume changes the numerator and denominator of Q by different factors, so Q no longer equals K.')
+          c(0, sc, 'This treats the change in Q as a change in K. Only temperature changes K; the volume change makes Q ≠ K, and the system shifts ' + DIRW[sc] + ' toward the side with ' + (st === 'compress' ? 'fewer' : 'more') + ' moles of gas.')
+        } else {
+          var up = st === 'compress' ? 1 : -1
+          c(up, 0, 'This assumes that ' + (st === 'compress' ? 'compressing a mixture always favors the products' : 'expanding a mixture always favors the reactants') + '. Here there are ' + molTxt + ', so the volume change multiplies the numerator and denominator of Q by the same factor and Q still equals K.')
+          c(-up, 0, 'This predicts a shift although both sides have the same number of moles of gas (' + molTxt + '). The volume change affects the numerator and denominator of Q equally, so there is no shift.')
+          c(0, up, 'This lets the pressure change alter K. At constant temperature K does not change, and with ' + molTxt + ' Q is unchanged too.')
+          c(up, up, 'This treats a pressure change like a temperature change that alters K and favors one side. K depends only on temperature, and with ' + molTxt + ' Q still equals K, so nothing shifts.')
+        }
+      } else if (st === 'heat' || st === 'cool') {
+        var raise = st === 'heat'
+        c(sc, 0, 'The direction of the shift is correct, but a temperature change is the one stress that changes K. For ' + (endo ? 'an endothermic' : 'an exothermic') + ' reaction K ' + (endo ? 'increases' : 'decreases') + ' as the temperature rises, so here K ' + KW[kc] + '.')
+        c(-sc, -sc, 'This puts heat on the wrong side. ΔH° is ' + (endo ? 'positive, so heat is a reactant' : 'negative, so heat is a product') + '; ' + (raise ? 'adding' : 'removing') + ' heat shifts the equilibrium ' + DIRW[sc] + ' and K ' + KW[kc] + '.')
+        c(0, 0, 'This assumes that temperature affects only the rates. ' + (raise ? 'Heating' : 'Cooling') + ' changes the forward and reverse rates by different amounts, so K ' + KW[kc] + ' and the equilibrium shifts ' + DIRW[sc] + '.')
+        c(0, kc, 'This changes K without changing the amounts. Once K changes, the old amounts give Q ≠ K, so the equilibrium must shift ' + DIRW[sc] + '.')
+      } else if (st === 'inert') {
+        if (few) c(few, 0, 'This assumes that the higher total pressure pushes the equilibrium toward fewer moles of gas. At constant volume the added argon does not change the partial pressures (or concentrations) of the reacting gases, so Q still equals K.')
+        c(1, 0, 'This assumes that the added gas speeds up the forward reaction. Argon does not react and does not appear in Q; at constant volume the partial pressures of the reacting gases are unchanged, so there is no shift.')
+        c(-1, 0, 'This treats the added argon like an added product that pushes the equilibrium back. Argon is not part of the reaction and does not appear in Q, so Q still equals K.')
+        c(0, 1, 'This lets the higher total pressure change K. Only temperature changes K, and at constant volume the partial pressures of the reacting gases do not change.')
+      } else if (st === 'cat') {
+        c(1, 0, 'This assumes that a catalyst speeds up only the forward reaction. A catalyst lowers the activation energy of the forward and reverse reactions equally, so equilibrium is reached sooner but its position does not change.')
+        c(1, 1, 'This assumes that a catalyst makes the products more favored and increases K. A catalyst changes neither ΔH° nor the relative stability of reactants and products, so K is unchanged.')
+        c(-1, 0, 'This assumes that a catalyst speeds up the reverse reaction more. It provides a new pathway for both directions, lowering both activation energies by the same amount, so there is no net shift.')
+        c(0, 1, 'This assumes that a catalyst changes K. K depends only on temperature; a catalyst only helps the system reach the same equilibrium faster.')
+      } else {
+        var t = -side(Z)
+        c(t, 0, 'This treats the solid like a gas whose concentration rises. A pure solid is left out of Q and K, so adding more ' + Zs + ' does not change Q and there is no shift.')
+        c(t, t, 'This treats the added solid as if it changed both the position of equilibrium and K. A pure solid does not appear in Q or K, so neither changes.')
+        c(-t, 0, 'This predicts a shift toward the side that contains ' + Zs + '. Adding a substance never shifts an equilibrium toward itself, and a pure solid does not even appear in Q, so adding it changes nothing.')
+        c(0, 1, 'This lets the extra solid change K. K depends only on temperature, and a pure solid is not part of the expression.')
+      }
+      if (mode === 'amount' && (st === 'compress' || st === 'expand') && sc * side(Y) !== (st === 'compress' ? 1 : -1)) {
+        var a2 = st === 'compress' ? 1 : -1
+        cands.push({ a: a2, kv: 0, why: 'This confuses concentration with amount. ' + (st === 'compress' ? 'Compressing raises the concentration of every gas' : 'Expanding lowers the concentration of every gas') + ', but the number of moles of ' + st8(Y) + ' changes only through the shift, which goes ' + (sc === 0 ? 'nowhere here' : DIRW[sc]) + '.' })
+      }
+      var rightTxt = txt(sc, kc), seen = {}, wrong = []
+      seen[rightTxt] = 1
+      cands.forEach(function (w) {
+        var t2 = w.a !== undefined ? 'The amount of ' + st8(Y) + ' ' + (w.a > 0 ? 'increases' : 'decreases') + ', and the value of <i>K</i> ' + KW[w.kv] + '.' : txt(w.sv, w.kv)
+        if (seen[t2]) return
+        seen[t2] = 1
+        var map = ''
+        if (mode === 'amount' && w.a === undefined) map = ' (' + (w.sv === 0 ? 'With no shift, the amount of ' + E(Y) + ' would stay the same.' : 'A shift ' + DIRW[w.sv] + ' would ' + (w.sv * side(Y) > 0 ? 'increase' : 'decrease') + ' the amount of ' + E(Y) + '.') + ')'
+        wrong.push({ text: t2, why: w.why + map })
+      })
+      // stem
+      var cont = st === 'compress' || st === 'expand' ? 'a cylinder fitted with a movable piston' : 'a closed rigid container'
+      var stress = {
+        add: 'Additional ' + Zs + ' is injected into the container while the temperature is held constant.',
+        remove: 'Some of the ' + Zs + ' is removed from the container while the temperature is held constant.',
+        compress: 'The piston is pushed in, decreasing the volume, while the temperature is held constant.',
+        expand: 'The piston is pulled out, increasing the volume, while the temperature is held constant.',
+        heat: 'The temperature of the container is increased.', cool: 'The temperature of the container is decreased.',
+        inert: 'Argon gas, which does not react with any of the substances, is added to the container while the temperature is held constant.',
+        cat: 'A catalyst for the reaction is added to the container while the temperature is held constant.',
+        solid: 'Additional ' + Zs + ' is added to the container while the temperature is held constant. (The volume of the added solid is negligible.)'
+      }[st]
+      var q = mode === 'shift' ? 'Which of the following correctly describes the shift in the equilibrium, if any, and the value of the equilibrium constant, <i>K</i>, after equilibrium is reestablished?'
+        : 'Which of the following correctly describes the amount (in moles) of ' + st8(Y) + ' and the value of the equilibrium constant, <i>K</i>, after equilibrium is reestablished, compared with the original equilibrium?'
+      // solution
+      var why1
+      if (st === 'add' || st === 'remove') why1 = (st === 'add' ? 'Adding ' : 'Removing ') + Zs + ', ' + (side(Z) < 0 ? 'a reactant' : 'a product') + ', makes Q ' + Qdir + ' than K. The net reaction proceeds ' + DIRW[sc] + ' until Q = K again. K depends only on temperature, so it does not change.'
+      else if (st === 'compress' || st === 'expand') why1 = (st === 'compress' ? 'Decreasing the volume raises' : 'Increasing the volume lowers') + ' the partial pressure of every gas. ' + (dn === 0 ? 'With ' + molTxt + ', the numerator and denominator of Q change by the same factor, so Q still equals K and there is no shift.' : 'With ' + molTxt + ', Q no longer equals K, and the system shifts toward the side with ' + (st === 'compress' ? 'fewer' : 'more') + ' moles of gas, ' + DIRW[sc] + '.') + ' At constant temperature K does not change.'
+      else if (st === 'heat' || st === 'cool') why1 = 'ΔH° = ' + dHs + ' kJ/mol<sub>rxn</sub>, so heat acts as ' + heat + '. ' + (st === 'heat' ? 'Adding' : 'Removing') + ' heat shifts the equilibrium ' + DIRW[sc] + '. Because the temperature changed, K itself changes: K of ' + (endo ? 'an endothermic' : 'an exothermic') + ' reaction ' + (endo ? 'increases' : 'decreases') + ' as the temperature rises, so here K ' + KW[kc] + '.'
+      else if (st === 'inert') why1 = 'At constant volume, the added argon raises the total pressure but leaves the number of moles and the volume available to each reacting gas unchanged, so their partial pressures and Q do not change. Q still equals K: no shift, and K is unchanged.'
+      else if (st === 'cat') why1 = 'A catalyst lowers the activation energies of the forward and reverse reactions by the same amount, so both rates increase by the same factor. Equilibrium is reached sooner, but the equilibrium amounts and K are unchanged.'
+      else why1 = 'A pure solid does not appear in Q or K, because its concentration is constant. Adding ' + Zs + ' therefore leaves Q equal to K: there is no shift, and K does not change.'
+      var why2 = mode === 'amount' ? ' ' + E(Y) + ' is ' + (side(Y) > 0 ? 'a product' : 'a reactant') + (sc === 0 ? ', so its amount does not change.' : ', so the shift ' + DIRW[sc] + (sc * side(Y) > 0 ? ' increases' : ' decreases') + ' its amount.') : ''
+      return {
+        stem: '<p>' + E(rx.eq) + ' &nbsp;&nbsp;&nbsp;&nbsp; Δ<i>H</i>° = ' + dHs + ' kJ/mol<sub>rxn</sub></p><p>The reaction represented by the equation is at equilibrium in ' + cont + '. ' + stress + ' ' + q + '</p>',
+        correct: { text: rightTxt, why: why1 + why2 },
+        wrong: wrong,
+        solution: '<p>Le Châtelier’s principle: a system at equilibrium responds to a stress by shifting in the direction that partly offsets it, and only a change in temperature changes the value of K.</p><p>' + why1 + why2 + '</p>',
+        takeaway: {
+          add: 'Adding or removing a reactant or product changes Q, not K; the system shifts until Q = K again.', remove: 'Adding or removing a reactant or product changes Q, not K; the system shifts until Q = K again.',
+          compress: 'A volume change shifts the equilibrium toward fewer (compression) or more (expansion) moles of gas, and does nothing if both sides have equal moles; K is unchanged.',
+          expand: 'A volume change shifts the equilibrium toward fewer (compression) or more (expansion) moles of gas, and does nothing if both sides have equal moles; K is unchanged.',
+          heat: 'Treat heat as a reactant (endothermic) or a product (exothermic); temperature is the only stress that changes K.', cool: 'Treat heat as a reactant (endothermic) or a product (exothermic); temperature is the only stress that changes K.',
+          inert: 'An inert gas added at constant volume leaves every partial pressure, Q and K unchanged, so there is no shift.',
+          cat: 'A catalyst speeds up both directions equally: equilibrium comes sooner, but the amounts and K do not change.',
+          solid: 'Pure solids and liquids are left out of Q and K, so adding more of one causes no shift.'
+        }[st]
       }
     }
   })

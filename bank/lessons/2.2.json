@@ -1,0 +1,1045 @@
+{
+  "kind": "lesson",
+  "topic": "2.2",
+  "minutes": 35,
+  "hook": "Why do two hydrogen atoms stop approaching each other at exactly 74 pm instead of merging or drifting apart, and why does magnesium oxide survive temperatures that melt steel while table salt melts at 801 °C? One graph and one law answer both: the potential-energy curve and Coulomb's law.",
+  "goals": [
+    "Explain the shape of a potential energy versus internuclear distance graph in terms of attractive and repulsive forces",
+    "Identify the equilibrium bond length and the bond energy on a potential-energy curve and compare two curves",
+    "Predict and explain how bond order and atomic size affect bond length and bond energy",
+    "Apply Coulomb's law to compare the strength of attractions between ions using their charges and radii",
+    "Calculate bond-energy quantities: energy per bond, energy for a given amount of substance, and the photon wavelength that can break a bond"
+  ],
+  "builds": [
+    "1.5",
+    "1.7",
+    "2.1"
+  ],
+  "sections": [
+    {
+      "heading": "A thought experiment: bringing two atoms together",
+      "body": "<p>Start with two hydrogen atoms very far apart. Each is a proton with one electron, and they do not affect each other at all. We call the potential energy of this arrangement <b>zero</b>. (Potential energy is stored energy due to position; for charged particles it depends on how far apart they are.) Now slowly push the atoms toward each other and track the potential energy, as in the graph.</p><ul><li><b>Far apart (point A).</b> No interaction, potential energy 0.</li><li><b>Approaching.</b> Each nucleus begins to attract the <i>other</i> atom's electron, and the electrons start to occupy the region between the two nuclei, where they are attracted by both at once. Attraction lowers the potential energy, just as a ball rolling downhill loses potential energy. The curve dips below zero.</li><li><b>The bottom of the well (point B).</b> At 74 pm the potential energy reaches its lowest value, −436 kJ/mol. This is the most stable distance: the H–H bond.</li><li><b>Pushed closer (point C).</b> Now the two nuclei, both positive, are close enough to repel each other strongly, and the two electrons are squeezed into a smaller space and repel each other too. Repulsion raises the potential energy, and it does so very steeply: Coulomb repulsion grows as the distance shrinks toward zero, so each further picometer costs more energy than the last. At about 38 pm the energy is already back above zero.</li></ul><p>The whole curve is the sum of the attractions and repulsions at each distance. Attraction wins at long range, repulsion wins at short range, and the bond sits where the total is lowest.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Potential energy versus internuclear distance for two hydrogen atoms. At point A, 320 pm, the energy is nearly zero. As the distance decreases the energy falls to a minimum of minus 436 kilojoules per mole at 74 pm, point B. At shorter distances the energy rises very steeply, passing zero near 38 pm and reaching plus 122 kilojoules per mole at 35 pm, point C. A dashed horizontal line marks zero energy for separated atoms.",
+          "xLabel": "Internuclear distance (pm)",
+          "yLabel": "Potential energy (kJ/mol)",
+          "x": {
+            "min": 0,
+            "max": 320,
+            "ticks": [
+              0,
+              50,
+              100,
+              150,
+              200,
+              250,
+              300
+            ]
+          },
+          "y": {
+            "min": -500,
+            "max": 400,
+            "ticks": [
+              -500,
+              -400,
+              -300,
+              -200,
+              -100,
+              0,
+              100,
+              200,
+              300,
+              400
+            ]
+          },
+          "series": [
+            {
+              "name": "H + H",
+              "pts": [
+                [
+                  31,
+                  304
+                ],
+                [
+                  33,
+                  208
+                ],
+                [
+                  35,
+                  122
+                ],
+                [
+                  38,
+                  9
+                ],
+                [
+                  42,
+                  -113
+                ],
+                [
+                  46,
+                  -209
+                ],
+                [
+                  50,
+                  -283
+                ],
+                [
+                  55,
+                  -349
+                ],
+                [
+                  60,
+                  -394
+                ],
+                [
+                  66,
+                  -424
+                ],
+                [
+                  74,
+                  -436
+                ],
+                [
+                  82,
+                  -427
+                ],
+                [
+                  90,
+                  -405
+                ],
+                [
+                  100,
+                  -368
+                ],
+                [
+                  115,
+                  -305
+                ],
+                [
+                  130,
+                  -245
+                ],
+                [
+                  150,
+                  -177
+                ],
+                [
+                  175,
+                  -114
+                ],
+                [
+                  200,
+                  -72
+                ],
+                [
+                  240,
+                  -34
+                ],
+                [
+                  280,
+                  -16
+                ],
+                [
+                  320,
+                  -7
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Separated atoms (zero)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  320,
+                  0
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 320,
+              "y": -7,
+              "text": "A"
+            },
+            {
+              "x": 74,
+              "y": -436,
+              "text": "B"
+            },
+            {
+              "x": 35,
+              "y": 122,
+              "text": "C"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "covers": [
+        "2.2.A.1"
+      ]
+    },
+    {
+      "heading": "Reading the curve: bond length and bond energy",
+      "body": "<p>Two numbers can be read from the minimum of any potential-energy curve:</p><ul><li><b>Equilibrium bond length</b> = the x-value of the minimum, the internuclear distance at which the potential energy is lowest (74 pm for H<sub>2</sub>).</li><li><b>Bond energy</b> = the depth of the well below zero, the energy that must be added to pull the bonded atoms completely apart (436 kJ/mol for H<sub>2</sub>). It is always reported as a positive number: the minimum is at −436 kJ/mol, so separating the atoms requires +436 kJ/mol.</li></ul><p><b>Forces along the curve.</b> The steepness (slope) of a potential-energy curve tells you the force. To the right of the minimum, the energy falls as the atoms move closer, so the atoms are pulled together: a net attractive force. To the left, the energy rises as they move closer, so they are pushed apart: a net repulsive force. At the minimum the curve is flat, so <b>the attractive and repulsive forces balance</b>. Forces still act at the minimum; they just cancel. Real atoms vibrate back and forth around this distance, so the bond length is an average.</p><p><b>Energy bookkeeping.</b> When two atoms fall into the well and form a bond, energy equal to the well depth is released (to the surroundings, as heat or light). Breaking the bond means lifting the atoms back up to zero, so <b>breaking a bond always requires energy</b> and <b>forming a bond always releases energy</b>. This fact returns in Unit 6, where bond energies are used to estimate enthalpy changes.</p><p><b>Comparing two curves.</b> A deeper well means a stronger bond (larger bond energy). A minimum farther to the right means a longer bond. The graph compares H<sub>2</sub> with Cl<sub>2</sub>: the Cl–Cl bond is both longer (199 pm) and weaker (242 kJ/mol).</p>",
+      "figures": [
+        {
+          "type": "pewell",
+          "alt": "Potential energy curves for H–H and Cl–Cl. The H–H curve has its minimum at 74 picometers with a depth of 436 kilojoules per mole. The Cl–Cl curve has its minimum farther right, at 199 picometers, and is shallower, with a depth of 242 kilojoules per mole.",
+          "showValues": true,
+          "curves": [
+            {
+              "label": "H–H",
+              "r0": 74,
+              "depth": 436
+            },
+            {
+              "label": "Cl–Cl",
+              "r0": 199,
+              "depth": 242
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "The bond length is the x-value of the minimum, not the point where the curve crosses zero and not where it flattens out on the right."
+      },
+      "covers": [
+        "2.2.A.1"
+      ]
+    },
+    {
+      "heading": "Bigger atoms make longer bonds",
+      "body": "<p>Why is the Cl–Cl bond so much longer than H–H? The bonding electrons are valence electrons, and in chlorine those are in the third shell, outside a core of 10 electrons (1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>). Two chlorine nuclei cannot approach closer than their cores allow: if they did, the filled inner shells would overlap and repel strongly. So the repulsive wall of the curve, and the minimum with it, moves to the right. <b>The larger the atoms' cores, the longer the bond.</b></p><p>A longer bond is usually a weaker one, because the shared electrons sit farther from the nuclei that attract them (Coulomb's law again). Down group 17 both trends show clearly in the table and the graph: Cl–Cl, Br–Br, I–I get longer and weaker. The same holds for bonds to hydrogen: H–F, H–Cl, H–Br, H–I lengthen from 92 to 161 pm while the bond energy falls from 567 to 299 kJ/mol.</p><p>A useful consequence: each atom contributes a roughly constant amount to the length of its bonds, its <b>covalent radius</b>, half the length of a bond between two identical atoms. Adding two radii predicts the length of a bond between different atoms (the equations part shows how well this works).</p>",
+      "figures": [
+        {
+          "type": "pewell",
+          "alt": "Potential energy curves for three halogen molecules. Cl–Cl: minimum at 199 picometers, depth 242 kilojoules per mole. Br–Br: minimum at 228 picometers, depth 193. I–I: minimum at 267 picometers, depth 151. As the atoms get larger, the minimum moves to the right and becomes shallower.",
+          "showValues": true,
+          "curves": [
+            {
+              "label": "Cl–Cl",
+              "r0": 199,
+              "depth": 242
+            },
+            {
+              "label": "Br–Br",
+              "r0": 228,
+              "depth": 193
+            },
+            {
+              "label": "I–I",
+              "r0": 267,
+              "depth": 151
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "alt": "Bond lengths and energies. Cl–Cl 199 pm, 242 kJ/mol. Br–Br 228 pm, 193. I–I 267 pm, 151. H–F 92 pm, 567. H–Cl 127 pm, 431. H–Br 141 pm, 366. H–I 161 pm, 299.",
+          "headers": [
+            "Bond",
+            "Bond length (pm)",
+            "Bond energy (kJ/mol)"
+          ],
+          "rows": [
+            [
+              "Cl–Cl",
+              "199",
+              "242"
+            ],
+            [
+              "Br–Br",
+              "228",
+              "193"
+            ],
+            [
+              "I–I",
+              "267",
+              "151"
+            ],
+            [
+              "H–F",
+              "92",
+              "567"
+            ],
+            [
+              "H–Cl",
+              "127",
+              "431"
+            ],
+            [
+              "H–Br",
+              "141",
+              "366"
+            ],
+            [
+              "H–I",
+              "161",
+              "299"
+            ]
+          ],
+          "caption": "Average values; different tables differ by a few percent."
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Larger atoms (more electron shells) → longer bonds, which are usually weaker."
+      },
+      "covers": [
+        "2.2.A.2"
+      ]
+    },
+    {
+      "heading": "Higher bond order: shorter and stronger",
+      "body": "<p>The <b>bond order</b> is the number of electron pairs shared between two atoms: 1 for a single bond, 2 for a double bond, 3 for a triple bond (topic 2.5 shows how to find it from a Lewis diagram). Compare three bonds between the same two elements, nitrogen and nitrogen:</p><ul><li>N–N (in hydrazine, H<sub>2</sub>N–NH<sub>2</sub>): 145 pm, 163 kJ/mol</li><li>N=N (in HN=NH): 125 pm, 418 kJ/mol</li><li>N≡N (in N<sub>2</sub>): 110 pm, 945 kJ/mol</li></ul><p>Why? Each additional shared pair puts more negative charge in the region between the two nuclei. That extra charge attracts both nuclei more strongly, which pulls them closer together (shorter bond) and makes the well deeper (more energy needed to pull them apart). So, <b>for bonds between the same two elements, higher bond order means a shorter bond and a larger bond energy</b>. The same pattern holds for carbon (C–C 154 pm, 347 kJ/mol; C=C 134 pm, 614 kJ/mol; C≡C 120 pm, 839 kJ/mol) and for oxygen (O–O 148 pm, 146 kJ/mol; O=O 121 pm, 495 kJ/mol).</p><p><b>Why a double bond is not twice as strong.</b> In topic 2.7 you will see that the first bond between two atoms is a σ (sigma) bond, formed by head-on overlap of orbitals along the line joining the nuclei, and that the second and third bonds are π (pi) bonds, formed by side-by-side overlap above and below that line. Side-by-side overlap is weaker, so a single π bond is weaker than a σ bond: C=C (σ + π) is 614 kJ/mol, less than 2 × 347 = 694 kJ/mol. But a double bond is still stronger and shorter than a single bond between the same atoms, because σ + π is more bonding than σ alone.</p><p>Bond order and atom size combine: compare bond lengths only when you know which factor differs. Two bonds of the same order differ by atom size; two bonds between the same elements differ by bond order.</p>",
+      "figures": [
+        {
+          "type": "pewell",
+          "alt": "Potential energy curves for three nitrogen-nitrogen bonds. N–N: minimum at 145 picometers, depth 163 kilojoules per mole. N=N: minimum at 125 picometers, depth 418. N≡N: minimum at 110 picometers, depth 945. Higher bond order gives a deeper well at a shorter distance.",
+          "showValues": true,
+          "curves": [
+            {
+              "label": "N–N",
+              "r0": 145,
+              "depth": 163
+            },
+            {
+              "label": "N=N",
+              "r0": 125,
+              "depth": 418
+            },
+            {
+              "label": "N≡N",
+              "r0": 110,
+              "depth": 945
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Same two elements: bond order up → bond length down and bond energy up. A single π bond is weaker than a σ bond, but a double bond is stronger than a single bond."
+      },
+      "covers": [
+        "2.2.A.2"
+      ]
+    },
+    {
+      "heading": "Coulomb's law: the force behind every bond",
+      "body": "<p>Every attraction and repulsion in this lesson is electrostatic, described by <b>Coulomb's law</b>:</p><p><b>F ∝ q<sub>1</sub>q<sub>2</sub> ÷ r<sup>2</sup></b> and, for the potential energy, <b>E ∝ q<sub>1</sub>q<sub>2</sub> ÷ r</b></p><p>Here q<sub>1</sub> and q<sub>2</sub> are the two charges and r is the distance between their centers. Opposite charges give a negative product (attraction, energy below zero); like charges give a positive product (repulsion, energy above zero). Two consequences matter most:</p><ul><li><b>Bigger charges, stronger interaction.</b> The strength is proportional to <i>each</i> charge, so doubling both charges multiplies it by 2 × 2 = 4.</li><li><b>Smaller distance, stronger interaction.</b> Halving the distance doubles the potential energy and quadruples the force.</li></ul><p>For a covalent bond the law explains the shape of the curve: electron–nucleus attractions dominate at long range, but nucleus–nucleus repulsion, which grows without limit as r shrinks, takes over at short range. Two bare protons 74 pm apart, for example, would repel with an energy of about 1,880 kJ/mol, far more than the 436 kJ/mol bond energy; only the electrons between them make H<sub>2</sub> stable.</p><p>For ions the law is even more direct, because the ions really are point-like charges. A cation and an anion attract with a strength set by their charges and by the distance between their nuclei, which is the sum of the two <b>ionic radii</b>. That is the subject of the next section.</p>",
+      "callout": {
+        "kind": "tip",
+        "text": "In Coulombic comparisons always name both factors: the size of the charges and the distance between the centers of the particles."
+      },
+      "covers": [
+        "2.2.A.3"
+      ]
+    },
+    {
+      "heading": "Comparing ionic attractions: charge first, then size",
+      "body": "<p>An ionic solid is held together by cation–anion attractions throughout the crystal (topic 2.3). The <b>lattice energy</b> is the energy needed to separate one mole of the solid into its gaseous ions, so it measures how strong those attractions are. Coulomb's law predicts how it changes:</p><ul><li><b>Larger ion charges → stronger attraction.</b> Mg<sup>2+</sup> and O<sup>2−</sup> have product of charges 2 × 2 = 4; Na<sup>+</sup> and F<sup>−</sup> have 1 × 1 = 1. The distances between ion centers are similar (212 pm and 235 pm), so MgO's attraction is about four times larger. Measured: 3795 versus 923 kJ/mol.</li><li><b>Smaller ions → stronger attraction.</b> With the same charges, a smaller ion lets the centers come closer. Going from F<sup>−</sup> to I<sup>−</sup> the anion grows (more shells), the distance in the sodium halides grows from 235 to 322 pm, and the lattice energy falls from 923 to 704 kJ/mol.</li></ul><p>Higher lattice energy generally means a higher melting point, because melting requires the ions to break free of their fixed positions: MgO melts at 2852 °C, NaF at 993 °C, NaCl at 801 °C, NaI at 661 °C.</p><p><b>Order of reasoning: compare charges first, then radii.</b> Charges change in whole-number steps that multiply the attraction by 2, 4 or more, while radii usually change it by 10–30%. Only when the charges are the same does size decide. Find ion sizes with Unit 1 reasoning: more electron shells means a larger ion; for ions with the same electron arrangement (isoelectronic), more protons means a smaller ion.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Ionic compounds compared, in order of increasing lattice energy. NaI: charges +1 and −1, distance between ion centers 322 pm, lattice energy 704 kJ/mol, melting point 661 degrees C. KCl: +1, −1, 319 pm, 715, 770 degrees C. NaCl: +1, −1, 283 pm, 787, 801 degrees C. NaF: +1, −1, 235 pm, 923, 993 degrees C. CaO: +2, −2, 240 pm, 3414, 2613 degrees C. MgO: +2, −2, 212 pm, 3795, 2852 degrees C.",
+          "headers": [
+            "Compound",
+            "Ion charges",
+            "Distance between centers (pm)",
+            "Lattice energy (kJ/mol)",
+            "Melting point (°C)"
+          ],
+          "rows": [
+            [
+              "NaI",
+              "+1, −1",
+              "322",
+              "704",
+              "661"
+            ],
+            [
+              "KCl",
+              "+1, −1",
+              "319",
+              "715",
+              "770"
+            ],
+            [
+              "NaCl",
+              "+1, −1",
+              "283",
+              "787",
+              "801"
+            ],
+            [
+              "NaF",
+              "+1, −1",
+              "235",
+              "923",
+              "993"
+            ],
+            [
+              "CaO",
+              "+2, −2",
+              "240",
+              "3414",
+              "2613"
+            ],
+            [
+              "MgO",
+              "+2, −2",
+              "212",
+              "3795",
+              "2852"
+            ]
+          ],
+          "caption": "Distance = sum of ionic radii. Doubling both charges does far more than shrinking the ions."
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "A full Coulombic justification states the charges, states the relative distance (ion sizes), and connects them to the strength of attraction and then to the property (lattice energy, melting point)."
+      },
+      "covers": [
+        "2.2.A.3"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Bond energy from the potential-energy curve",
+      "eq": "bond energy = 0 − E<sub>min</sub>; energy per bond = (bond energy) ÷ N<sub>A</sub>",
+      "meaning": "E<sub>min</sub> = potential energy at the bottom of the well (kJ/mol, negative); 0 = potential energy of the separated atoms; bond energy = energy to break one mole of bonds (kJ/mol, positive); N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>",
+      "why": "<p>Energy needed to go from one state to another is the final energy minus the initial energy. Breaking a bond takes the atoms from the bottom of the well (E<sub>min</sub>) to complete separation, which by definition has potential energy 0. So the energy required is 0 − E<sub>min</sub>, a positive number because E<sub>min</sub> is negative. Forming the bond is the same trip in reverse, so the same amount of energy is released. Bond energies are tabulated per mole of bonds; to find the energy of a single bond, divide by the number of bonds in a mole, Avogadro's number. Once you have an energy per bond you can link it to light with E = hc ÷ λ (from the photon equations E = hν and c = λν, Unit 3), because one photon can break one bond if it carries at least that much energy.</p>",
+      "when": "Applies to any diatomic potential-energy curve and to tabulated average bond energies (which are for gas-phase molecules). Breaking bonds is always endothermic, forming them always exothermic. Average bond energies from tables are approximate for polyatomic molecules, because the same bond has slightly different strengths in different molecules.",
+      "forms": [
+        "E<sub>min</sub> = −(bond energy)",
+        "energy for n moles of bonds = n × (bond energy)",
+        "λ<sub>max</sub> = hcN<sub>A</sub> ÷ (bond energy)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A potential-energy curve for HBr has its minimum at 141 pm and −366 kJ/mol. State the bond length and bond energy.</p>",
+          "setup": "bond length = x of minimum = 141 pm; bond energy = 0 − (−366 kJ/mol)",
+          "result": "141 pm and 366 kJ/mol"
+        },
+        {
+          "situation": "<p>How much energy, in joules, is needed to break one H–H bond (436 kJ/mol)?</p>",
+          "setup": "(436 × 10<sup>3</sup> J/mol) ÷ (6.022 × 10<sup>23</sup> bonds/mol)",
+          "result": "7.24 × 10<sup>−19</sup> J per bond"
+        },
+        {
+          "situation": "<p>How much energy is needed to break all the bonds in 4.00 g of H<sub>2</sub>(g) to make H atoms?</p>",
+          "setup": "n = 4.00 g ÷ 2.016 g/mol = 1.98 mol H–H bonds; energy = (1.98 mol)(436 kJ/mol)",
+          "result": "865 kJ absorbed"
+        },
+        {
+          "situation": "<p>Chlorine atoms (0.250 mol) combine to form Cl<sub>2</sub> (bond energy 242 kJ/mol). How much energy is released?</p>",
+          "setup": "0.250 mol Cl atoms → 0.250 ÷ 2 = 0.125 mol Cl–Cl bonds; energy = (0.125 mol)(242 kJ/mol)",
+          "result": "30.3 kJ released (forming bonds is exothermic)"
+        },
+        {
+          "situation": "<p>What is the longest wavelength of light that can break a Cl–Cl bond (242 kJ/mol)? Use h = 6.626 × 10<sup>−34</sup> J·s and c = 2.998 × 10<sup>8</sup> m/s.</p>",
+          "setup": "energy per bond = 242,000 J/mol ÷ 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 4.02 × 10<sup>−19</sup> J; λ = hc ÷ E = (6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s) ÷ (4.02 × 10<sup>−19</sup> J)",
+          "result": "λ = 4.94 × 10<sup>−7</sup> m = 494 nm (visible light); shorter wavelengths also work"
+        }
+      ]
+    },
+    {
+      "name": "Bond length from covalent radii",
+      "eq": "d<sub>A–B</sub> ≈ r<sub>A</sub> + r<sub>B</sub>, where r<sub>A</sub> = ½ d<sub>A–A</sub>",
+      "meaning": "d = bond length (pm); r<sub>A</sub>, r<sub>B</sub> = covalent radii of atoms A and B (pm), each defined as half the length of a single bond between two identical atoms",
+      "why": "<p>The bond length is set by how close the two nuclei can come before their cores repel, so each atom acts roughly like a sphere of a characteristic size in its bonds. In a bond between two identical atoms, symmetry says each atom contributes exactly half: the C–C bond is 154 pm, so carbon contributes 77 pm; Cl–Cl is 199 pm, so chlorine contributes 99.5 pm. If those contributions are roughly constant from bond to bond, a C–Cl bond should be about 77 + 99.5 = 176.5 pm long, and the measured value is 177 pm. This additivity is the quantitative form of “larger atoms make longer bonds”: the larger the core, the larger the radius it contributes.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Predicted versus measured bond lengths. C–Cl: 77 plus 99.5 equals 176.5 pm predicted, 177 measured. C–Br: 77 plus 114 equals 191, measured 194. C–I: 77 plus 133.5 equals 210.5, measured 214. H–Cl: 37 plus 99.5 equals 136.5, measured 127, shorter than predicted because the bond is quite polar.",
+          "headers": [
+            "Bond",
+            "r<sub>A</sub> + r<sub>B</sub> (pm)",
+            "Predicted (pm)",
+            "Measured (pm)"
+          ],
+          "rows": [
+            [
+              "C–Cl",
+              "77 + 99.5",
+              "176.5",
+              "177"
+            ],
+            [
+              "C–Br",
+              "77 + 114",
+              "191",
+              "194"
+            ],
+            [
+              "C–I",
+              "77 + 133.5",
+              "210.5",
+              "214"
+            ],
+            [
+              "H–Cl",
+              "37 + 99.5",
+              "136.5",
+              "127"
+            ]
+          ],
+          "caption": "Radii from C–C 154, Cl–Cl 199, Br–Br 228, I–I 267, H–H 74 pm. The sum works well for nearly nonpolar bonds."
+        }
+      ],
+      "when": "A good estimate (within a few percent) for single bonds between atoms of similar electronegativity. Strongly polar bonds come out shorter than predicted (H–Cl: 127 versus 136.5 pm), because the partial charges attract each other. Use single-bond radii for single bonds only: double and triple bonds are shorter. The AP exam uses the idea qualitatively (larger atoms, longer bonds); it will not ask you to add radii.",
+      "forms": [
+        "r<sub>B</sub> ≈ d<sub>A–B</sub> − r<sub>A</sub>",
+        "r<sub>A</sub> = d<sub>A–A</sub> ÷ 2"
+      ],
+      "setups": [
+        {
+          "situation": "<p>The Br–Br bond is 228 pm. What is the covalent radius of bromine?</p>",
+          "setup": "r<sub>Br</sub> = 228 pm ÷ 2",
+          "result": "114 pm"
+        },
+        {
+          "situation": "<p>Predict the C–Br bond length from C–C (154 pm) and Br–Br (228 pm).</p>",
+          "setup": "d = 154 ÷ 2 + 228 ÷ 2 = 77 pm + 114 pm",
+          "result": "191 pm predicted (measured: 194 pm)"
+        },
+        {
+          "situation": "<p>Working backward: the C–I bond in CH<sub>3</sub>I is 214 pm long. Estimate the radius of iodine and compare it with half the I–I bond (267 pm).</p>",
+          "setup": "r<sub>I</sub> ≈ 214 pm − 77 pm = 137 pm; ½ × 267 pm = 133.5 pm",
+          "result": "about 137 pm, within 3% of 133.5 pm: the radii are roughly but not exactly constant"
+        },
+        {
+          "situation": "<p>Rank C–F, C–Cl and C–Br by length without numbers, and justify.</p>",
+          "setup": "same bond order (single), same carbon; halogen radius grows F &lt; Cl &lt; Br because each step down adds an electron shell",
+          "result": "C–F &lt; C–Cl &lt; C–Br"
+        }
+      ]
+    },
+    {
+      "name": "Bond order, bond length and bond energy",
+      "eq": "bond order = number of shared electron pairs between two atoms; higher bond order → shorter bond, larger bond energy (same two elements)",
+      "meaning": "bond order is 1 (single), 2 (double) or 3 (triple), or a fraction for resonance hybrids (topic 2.6); bond length in pm; bond energy in kJ/mol",
+      "why": "<p>Think of the electrons between two nuclei as glue. Each shared pair is negative charge sitting where both positive nuclei attract it. More pairs between the nuclei means more attraction pulling each nucleus toward the middle, so the nuclei settle closer together before their repulsion balances the pull: the bond is shorter. More attraction also makes the well deeper, so more energy is needed to separate the atoms: the bond is stronger. The increase is not proportional, though. The second and third pairs form π bonds, whose side-by-side overlap is weaker than the head-on σ overlap of the first pair, and the extra electrons also repel each other, so a double bond is less than twice as strong as a single bond.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Bond energy versus bond order for carbon-carbon and nitrogen-nitrogen bonds. Carbon: 347 kilojoules per mole at order 1, 614 at order 2, 839 at order 3. Nitrogen: 163 at order 1, 418 at order 2, 945 at order 3. Both rise with bond order. A dotted line shows what exact proportionality to the carbon single bond would give: 347, 694, 1041; the real carbon values fall below it.",
+          "xLabel": "Bond order",
+          "yLabel": "Bond energy (kJ/mol)",
+          "x": {
+            "min": 0.5,
+            "max": 3.5,
+            "ticks": [
+              1,
+              2,
+              3
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1100,
+            "ticks": [
+              0,
+              200,
+              400,
+              600,
+              800,
+              1000
+            ]
+          },
+          "series": [
+            {
+              "name": "C–C, C=C, C≡C",
+              "pts": [
+                [
+                  1,
+                  347
+                ],
+                [
+                  2,
+                  614
+                ],
+                [
+                  3,
+                  839
+                ]
+              ],
+              "mode": "line+points"
+            },
+            {
+              "name": "N–N, N=N, N≡N",
+              "pts": [
+                [
+                  1,
+                  163
+                ],
+                [
+                  2,
+                  418
+                ],
+                [
+                  3,
+                  945
+                ]
+              ],
+              "mode": "line+points"
+            },
+            {
+              "name": "If C bonds were proportional",
+              "pts": [
+                [
+                  1,
+                  347
+                ],
+                [
+                  2,
+                  694
+                ],
+                [
+                  3,
+                  1041
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Compare bond order effects only for bonds between the same two elements; between different elements, atom size also changes the length and energy. Single-bond energies of N–N, O–O and F–F are unusually low because lone pairs on the small neighboring atoms repel each other, which is why N≡N is more than five times as strong as N–N.",
+      "forms": [
+        "E<sub>π</sub> ≈ E(double) − E(single)",
+        "E(double) &lt; 2 × E(single) for C–C bonds"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Rank the N–N, N=N and N≡N bonds by length and by bond energy.</p>",
+          "setup": "bond orders 1 &lt; 2 &lt; 3, same elements, so length: N≡N (110 pm) &lt; N=N (125 pm) &lt; N–N (145 pm); energy: N–N (163) &lt; N=N (418) &lt; N≡N (945 kJ/mol)",
+          "result": "shortest and strongest: N≡N; longest and weakest: N–N"
+        },
+        {
+          "situation": "<p>Estimate the strength of the π bond in C=C from C=C (614 kJ/mol) and C–C (347 kJ/mol).</p>",
+          "setup": "E<sub>π</sub> ≈ 614 kJ/mol − 347 kJ/mol",
+          "result": "about 267 kJ/mol, weaker than the σ bond (347 kJ/mol)"
+        },
+        {
+          "situation": "<p>Which takes more energy: breaking 1 mol of C≡C bonds or 2 mol of C–C bonds?</p>",
+          "setup": "1 × 839 kJ = 839 kJ versus 2 × 347 kJ = 694 kJ",
+          "result": "breaking 1 mol of C≡C takes more (839 kJ &gt; 694 kJ); it is 2.42 times a single bond, not 3"
+        },
+        {
+          "situation": "<p>A carbon–oxygen bond is 143 pm long and another is 120 pm. Which is the double bond, and which is stronger?</p>",
+          "setup": "same elements, so the shorter bond has the higher bond order",
+          "result": "the 120 pm bond is C=O and is stronger; the 143 pm bond is C–O"
+        }
+      ]
+    },
+    {
+      "name": "Coulomb's law for ions",
+      "eq": "F ∝ q<sub>1</sub>q<sub>2</sub> ÷ r<sup>2</sup>; E ∝ q<sub>1</sub>q<sub>2</sub> ÷ r, with r = r<sub>cation</sub> + r<sub>anion</sub>",
+      "meaning": "F = force between two charged particles; E = their potential energy; q<sub>1</sub>, q<sub>2</sub> = charges (as multiples of the electron charge, e.g. +2 and −2); r = distance between their centers (pm), the sum of the ionic radii",
+      "why": "<p>Why charge times charge? A charge creates an electric field, and the force on a second charge is that field times the second charge; the field itself is proportional to the first charge. So the force is proportional to each charge, hence to their product. Why 1 ÷ r<sup>2</sup>? The field spreads out evenly in all directions, over the surface of a sphere whose area is 4πr<sup>2</sup>; at twice the distance the same field is spread over four times the area, so it is one quarter as strong. The potential energy is the work needed to bring the charges together from far away; adding up force × small steps over an inverse-square force gives an energy proportional to 1 ÷ r. For two ions touching in a crystal, r is the sum of their radii, so smaller ions mean a smaller r and a larger attraction. Lattice energy, which sums these attractions over the whole crystal, tracks q<sub>1</sub>q<sub>2</sub> ÷ r closely, as the graph shows.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Lattice energy versus the Coulomb factor charge times charge divided by distance, multiplied by 1000 with r in picometers. NaI 3.11, 704 kilojoules per mole; KCl 3.13, 715; NaBr 3.36, 747; NaCl 3.53, 787; KF 3.69, 821; NaF 4.26, 923; LiF 4.79, 1036; CaO 16.7, 3414; MgO 18.9, 3795. The points lie close to a straight line through the origin, and the 2+/2− compounds lie far to the right because their charge product is 4. A dashed straight line through the origin with slope 205 kilojoules per mole per unit passes close to all the points.",
+          "xLabel": "1000 × q<sub>1</sub>q<sub>2</sub> ÷ r (r in pm)",
+          "yLabel": "Lattice energy (kJ/mol)",
+          "x": {
+            "min": 0,
+            "max": 20,
+            "ticks": [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 4000,
+            "ticks": [
+              0,
+              1000,
+              2000,
+              3000,
+              4000
+            ]
+          },
+          "series": [
+            {
+              "name": "1+/1− compounds",
+              "pts": [
+                [
+                  3.106,
+                  704
+                ],
+                [
+                  3.135,
+                  715
+                ],
+                [
+                  3.356,
+                  747
+                ],
+                [
+                  3.534,
+                  787
+                ],
+                [
+                  3.69,
+                  821
+                ],
+                [
+                  4.255,
+                  923
+                ],
+                [
+                  4.785,
+                  1036
+                ]
+              ],
+              "mode": "points"
+            },
+            {
+              "name": "2+/2− compounds",
+              "pts": [
+                [
+                  16.667,
+                  3414
+                ],
+                [
+                  18.868,
+                  3795
+                ]
+              ],
+              "mode": "points"
+            },
+            {
+              "name": "Straight line through the origin",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  20,
+                  4104
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 3.106,
+              "y": 704,
+              "text": "NaI"
+            },
+            {
+              "x": 4.785,
+              "y": 1036,
+              "text": "LiF"
+            },
+            {
+              "x": 16.667,
+              "y": 3414,
+              "text": "CaO"
+            },
+            {
+              "x": 18.868,
+              "y": 3795,
+              "text": "MgO"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it to compare the strength of attraction between ions (lattice energies, melting points of ionic solids, and in Unit 3 ion–dipole forces). It predicts ratios roughly, not exactly, because real lattice energies also depend on the arrangement of ions and on short-range repulsions; compare charges first, then distances. Coulomb's law qualitatively is what the AP exam expects; you will not need the constant k.",
+      "forms": [
+        "E<sub>2</sub> ÷ E<sub>1</sub> = (q<sub>1</sub>q<sub>2</sub>)<sub>2</sub> ÷ (q<sub>1</sub>q<sub>2</sub>)<sub>1</sub> × (r<sub>1</sub> ÷ r<sub>2</sub>)",
+        "F<sub>2</sub> ÷ F<sub>1</sub> = (q<sub>1</sub>q<sub>2</sub>)<sub>2</sub> ÷ (q<sub>1</sub>q<sub>2</sub>)<sub>1</sub> × (r<sub>1</sub> ÷ r<sub>2</sub>)<sup>2</sup>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Predict the ratio of lattice energies of NaF (r = 235 pm) and NaCl (r = 283 pm), and compare with the measured 923 and 787 kJ/mol.</p>",
+          "setup": "same charges: E<sub>NaF</sub> ÷ E<sub>NaCl</sub> = 283 pm ÷ 235 pm = 1.20; measured 923 ÷ 787 = 1.17",
+          "result": "NaF about 20% stronger (measured 17%): the smaller F<sup>−</sup> brings the centers closer"
+        },
+        {
+          "situation": "<p>Compare MgO (r = 212 pm) with NaF (r = 235 pm).</p>",
+          "setup": "E<sub>MgO</sub> ÷ E<sub>NaF</sub> = [(2 × 2) ÷ (1 × 1)] × (235 ÷ 212) = 4 × 1.11 = 4.43; measured 3795 ÷ 923 = 4.11",
+          "result": "about 4 times larger, almost all from the charges"
+        },
+        {
+          "situation": "<p>By what factor does the force between two ions change if both charges are doubled and the distance is also doubled?</p>",
+          "setup": "F ∝ q<sub>1</sub>q<sub>2</sub> ÷ r<sup>2</sup>: (2 × 2) ÷ 2<sup>2</sup> = 4 ÷ 4",
+          "result": "factor of 1: the force is unchanged (the potential energy, ∝ 1 ÷ r, doubles)"
+        },
+        {
+          "situation": "<p>Which has the higher melting point, KCl or CaO? (K<sup>+</sup> 138 pm, Cl<sup>−</sup> 181 pm, Ca<sup>2+</sup> 100 pm, O<sup>2−</sup> 140 pm)</p>",
+          "setup": "KCl: 1 × 1 ÷ 319 pm = 3.1 × 10<sup>−3</sup>; CaO: 2 × 2 ÷ 240 pm = 1.67 × 10<sup>−2</sup>",
+          "result": "CaO: larger charges and smaller distance; about 5 times stronger attraction (measured melting points 2613 °C versus 770 °C)"
+        },
+        {
+          "situation": "<p>Why does the potential-energy curve of H<sub>2</sub> rise so steeply at short distance? Estimate the repulsion between the two nuclei (charges +1, +1) at 74 pm and at 37 pm, using E = kq<sub>1</sub>q<sub>2</sub> ÷ r with k = 8.988 × 10<sup>9</sup> J·m/C<sup>2</sup> and e = 1.602 × 10<sup>−19</sup> C, per mole.</p>",
+          "setup": "E = (8.988 × 10<sup>9</sup>)(1.602 × 10<sup>−19</sup>)<sup>2</sup> ÷ (74 × 10<sup>−12</sup> m) × 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 1.88 × 10<sup>6</sup> J/mol; halving r doubles E",
+          "result": "about 1,880 kJ/mol at 74 pm and 3,750 kJ/mol at 37 pm: nuclear repulsion grows without limit as r shrinks"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "potential energy",
+      "def": "Stored energy due to the positions of particles; for two atoms it depends on the internuclear distance and is taken as zero when they are far apart."
+    },
+    {
+      "term": "internuclear distance",
+      "def": "The distance between the nuclei (centers) of two atoms or ions."
+    },
+    {
+      "term": "equilibrium bond length",
+      "def": "The internuclear distance at which the potential energy of two bonded atoms is lowest; the x-value of the minimum of the curve."
+    },
+    {
+      "term": "bond energy",
+      "def": "The energy required to separate one mole of bonded atoms in the gas phase into separate atoms; equal to the depth of the potential-energy well; always positive."
+    },
+    {
+      "term": "bond order",
+      "def": "The number of electron pairs shared between two bonded atoms: 1 for a single, 2 for a double, 3 for a triple bond."
+    },
+    {
+      "term": "covalent radius",
+      "def": "Half the length of a single bond between two identical atoms; the contribution an atom makes to the length of its covalent bonds."
+    },
+    {
+      "term": "Coulomb's law",
+      "def": "The force between two charges is proportional to the product of the charges and inversely proportional to the square of the distance between them (F ∝ q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>); the potential energy is proportional to q<sub>1</sub>q<sub>2</sub>/r."
+    },
+    {
+      "term": "ionic radius",
+      "def": "The radius of an ion; cations are smaller and anions larger than their neutral atoms."
+    },
+    {
+      "term": "lattice energy",
+      "def": "The energy required to separate one mole of an ionic solid into gaseous ions; larger for higher ion charges and smaller ions."
+    },
+    {
+      "term": "sigma (σ) bond",
+      "def": "A covalent bond formed by head-on overlap of orbitals along the line joining the nuclei; every single bond is one σ bond (topic 2.7)."
+    },
+    {
+      "term": "pi (π) bond",
+      "def": "A covalent bond formed by side-by-side overlap of p orbitals above and below the bond axis; the second and third bonds of multiple bonds; weaker than a σ bond (topic 2.7)."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Matching curves to bonds",
+      "problem": "<p>The graph shows potential-energy curves X and Y for two of these molecules: HCl, HBr and H<sub>2</sub>. Curve X has its minimum at 141 pm and a depth of 366 kJ/mol; curve Y has its minimum at 127 pm and a depth of 431 kJ/mol. Identify X and Y, state the bond energy of each, and explain the difference.</p>",
+      "figures": [
+        {
+          "type": "pewell",
+          "alt": "Two potential energy curves. Curve X has its minimum at 141 picometers with a depth of 366 kilojoules per mole. Curve Y has its minimum at 127 picometers with a depth of 431 kilojoules per mole, so it is shorter and deeper.",
+          "showValues": true,
+          "curves": [
+            {
+              "label": "X",
+              "r0": 141,
+              "depth": 366
+            },
+            {
+              "label": "Y",
+              "r0": 127,
+              "depth": 431
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "<p>What do I know? Each curve's minimum gives a bond length (x-value) and a bond energy (depth). What do I need? Which molecule fits each curve, so I need to predict how the bond lengths compare.</p>",
+        "<p>Rule out H<sub>2</sub>: its bond is far shorter (74 pm) because H has no core electrons, so neither curve, both above 120 pm, fits H<sub>2</sub>.</p>",
+        "<p>Compare HCl and HBr. Both are single bonds to H, so the bond order is the same and the difference must come from atom size. Br has one more electron shell than Cl, so it is larger and its bond to H is longer.</p>",
+        "<p>The longer bond is curve X (141 pm), so X is HBr; curve Y (127 pm) is HCl.</p>",
+        "<p>Bond energies are the well depths: HBr 366 kJ/mol, HCl 431 kJ/mol. The HCl bond is stronger because its shared electrons are closer to the Cl nucleus (fewer shells), so they are attracted more strongly.</p>"
+      ],
+      "answer": "X = HBr (bond energy 366 kJ/mol), Y = HCl (431 kJ/mol); HBr's bond is longer and weaker because Br is a larger atom with one more electron shell."
+    },
+    {
+      "title": "Ranking ionic solids by melting point (free-response style)",
+      "problem": "<p>Rank NaCl, MgO and KCl from highest to lowest melting point and justify the ranking using Coulomb's law. (Ionic radii: Na<sup>+</sup> 102 pm, K<sup>+</sup> 138 pm, Mg<sup>2+</sup> 72 pm, Cl<sup>−</sup> 181 pm, O<sup>2−</sup> 140 pm.)</p>",
+      "steps": [
+        "<p>Plan: melting an ionic solid means overcoming the attractions between its ions, so the stronger the Coulombic attraction, the higher the melting point. Compare charges first, then distances.</p>",
+        "<p>Charges: MgO contains Mg<sup>2+</sup> and O<sup>2−</sup> (product of charges 4); NaCl and KCl contain 1+ and 1− ions (product 1). By Coulomb's law (F ∝ q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>), MgO has by far the strongest attraction, so it has the highest melting point.</p>",
+        "<p>Distances for the two with equal charges: NaCl, 102 + 181 = 283 pm; KCl, 138 + 181 = 319 pm. K<sup>+</sup> is larger than Na<sup>+</sup> because it has one more electron shell.</p>",
+        "<p>With equal charges, the smaller distance in NaCl gives a stronger attraction than in KCl, so NaCl melts higher than KCl.</p>",
+        "<p>Check against data: MgO 2852 °C &gt; NaCl 801 °C &gt; KCl 770 °C. The ranking matches.</p>"
+      ],
+      "answer": "MgO &gt; NaCl &gt; KCl: MgO has 2+/2− ions (largest charges); NaCl beats KCl because the smaller Na<sup>+</sup> lets the ion centers come closer, giving a stronger Coulombic attraction."
+    },
+    {
+      "title": "Sketching a curve for a new bond",
+      "problem": "<p>On the same axes as the curve for C–C (minimum at 154 pm, depth 347 kJ/mol), describe where the curve for C=C should lie, and explain your reasoning.</p>",
+      "steps": [
+        "<p>Identify which factor changes: both bonds are between carbon atoms, so atom size is the same and only the bond order changes, from 1 to 2.</p>",
+        "<p>Apply the relationship: a higher bond order puts more shared electron density between the nuclei, attracting them more strongly, so the bond is shorter and stronger.</p>",
+        "<p>Translate to the graph: the minimum moves left (shorter) and down (deeper). Real values: 134 pm and 614 kJ/mol.</p>",
+        "<p>Check the size of the change: the well is deeper, but less than twice as deep as C–C (614 &lt; 694 kJ/mol), because the second bond is a π bond, weaker than the σ bond.</p>"
+      ],
+      "answer": "The C=C curve has its minimum to the left (about 134 pm) and lower (about 614 kJ/mol deep) than the C–C curve, because a higher bond order gives a shorter, stronger bond."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The bond energy of H<sub>2</sub> is −436 kJ/mol.",
+      "right": "The minimum is at −436 kJ/mol; the bond energy, the energy needed to separate the atoms, is +436 kJ/mol."
+    },
+    {
+      "wrong": "The bond length is where the curve crosses zero.",
+      "right": "The bond length is the distance at the minimum of the curve. The crossing point is a shorter distance where repulsion has cancelled the bonding."
+    },
+    {
+      "wrong": "At the bond length no forces act on the atoms.",
+      "right": "Attractive and repulsive forces both act; at the minimum they are equal and opposite, so the net force is zero."
+    },
+    {
+      "wrong": "Breaking a bond releases energy.",
+      "right": "Breaking a bond always requires energy (climbing out of the well); forming a bond always releases energy."
+    },
+    {
+      "wrong": "A longer bond is stronger because the atoms have more room.",
+      "right": "For bonds between the same elements, the shorter bond (higher bond order) is the stronger one: its minimum is farther left and deeper."
+    },
+    {
+      "wrong": "A double bond is exactly twice as strong as a single bond.",
+      "right": "C=C (614 kJ/mol) is less than 2 × C–C (694 kJ/mol), because the second bond is a weaker π bond; but it is still stronger than a single bond."
+    },
+    {
+      "wrong": "NaF melts higher than MgO because fluorine is the most electronegative element.",
+      "right": "Use Coulomb's law, not electronegativity: Mg<sup>2+</sup> and O<sup>2−</sup> have twice the charges, so MgO's attraction is about four times stronger."
+    },
+    {
+      "wrong": "KCl has a stronger attraction than NaCl because K has more protons.",
+      "right": "K<sup>+</sup> is larger (one more shell), so the ion centers are farther apart and the attraction is weaker."
+    }
+  ],
+  "details": [
+    "The zero of potential energy on these graphs is the separated atoms, so a stable bond always has a negative minimum.",
+    "Bond energies are always positive; they are measured for gas-phase molecules.",
+    "At the minimum the net force is zero because attraction and repulsion balance; the atoms vibrate around this distance.",
+    "Repulsion at short distance comes from nucleus–nucleus repulsion and electron–electron repulsion (including overlap of filled core shells).",
+    "A single π bond is weaker than a single σ bond, but a double bond (σ + π) is stronger and shorter than a single bond (σ) between the same atoms.",
+    "F–F (142 pm, about 159 kJ/mol) is weaker than Cl–Cl (199 pm, 242 kJ/mol) even though it is shorter, because lone pairs on the two small F atoms repel each other; this is an exception to “shorter is stronger” that only applies across different elements.",
+    "Bond length and bond energy comparisons by bond order are valid only for the same pair of elements.",
+    "In Coulomb's law, r for two ions is the distance between their nuclei, the sum of their ionic radii.",
+    "Lattice energy is defined here as the energy to separate the solid into gaseous ions (positive); some books report it as the energy released when the solid forms (negative): same size, opposite sign.",
+    "Bond energies and ionic radii are not on the AP reference sheet; a question gives them when needed.",
+    "Charge usually dominates size in ionic comparisons: any 2+/2− compound has a much larger lattice energy than any 1+/1− compound of similar size."
+  ],
+  "exam": "<p>Expect a potential-energy curve in multiple-choice questions: identify the bond length or bond energy from the minimum, decide which of two curves is the longer or stronger bond, or match curves to molecules (for example HCl versus HBr, or C–C versus C=C). The distractors are the zero crossing, the flat region on the right, and a negative bond energy. Free-response questions may ask you to sketch a curve for a related molecule relative to a given one (left or right, deeper or shallower) and explain why, or to explain a difference in lattice energy or melting point. For ionic comparisons the point is earned with Coulomb's law: state the ion charges and the relative distances between ion centers (ion sizes), then connect the stronger attraction to the larger lattice energy or higher melting point. Answers that cite electronegativity, molar mass or “stronger bonds” without Coulombic reasoning do not earn the point.</p>",
+  "checks": [
+    {
+      "q": "<p>A potential-energy curve for a diatomic molecule has a minimum of −495 kJ/mol at 121 pm and crosses zero at 95 pm. What are the bond length and bond energy?</p>",
+      "choices": [
+        "95 pm and 495 kJ/mol",
+        "121 pm and 495 kJ/mol",
+        "121 pm and −495 kJ/mol",
+        "95 pm and 0 kJ/mol"
+      ],
+      "answer": 1,
+      "rationales": [
+        "The zero crossing is a distance where repulsion has already cancelled the bonding, not the bond length.",
+        "Correct. The bond length is the x-value of the minimum (121 pm), and the bond energy is the well depth reported as a positive number (495 kJ/mol).",
+        "The minimum's energy is −495 kJ/mol, but the bond energy is the energy that must be added to separate the atoms, which is positive.",
+        "This confuses the zero crossing with the bond; the energy at the crossing is zero, but the bond energy is the depth of the well."
+      ]
+    },
+    {
+      "q": "<p>Which statement best explains why the potential energy rises steeply when two bonded atoms are pushed closer than their bond length?</p>",
+      "choices": [
+        "The attraction between each nucleus and the shared electrons disappears.",
+        "Repulsion between the two positively charged nuclei (and between electrons) grows rapidly as the distance decreases.",
+        "The atoms lose their valence electrons."
+      ],
+      "answer": 1,
+      "rationales": [
+        "The attractions are still there and even grow at shorter distance; they are simply outgrown by the repulsions.",
+        "Correct. Coulomb repulsion between the nuclei increases without limit as r decreases, and the electrons are squeezed together, so repulsion dominates at short distance.",
+        "Nothing removes electrons from the atoms; the rise comes from repulsion between like charges."
+      ]
+    },
+    {
+      "q": "<p>Which bond is the shortest?</p>",
+      "choices": [
+        "C–C",
+        "C=C",
+        "C≡C"
+      ],
+      "answer": 2,
+      "rationales": [
+        "A single bond has the lowest bond order and is the longest of the three (154 pm).",
+        "A double bond (134 pm) is shorter than a single bond, but a triple bond has even more shared electron density.",
+        "Correct. Three shared pairs pull the carbon nuclei closest together: about 120 pm, also the strongest bond (839 kJ/mol)."
+      ]
+    },
+    {
+      "q": "<p>Based on Coulomb's law, which compound has the largest lattice energy? (Radii: Li<sup>+</sup> 76 pm, Na<sup>+</sup> 102 pm, Mg<sup>2+</sup> 72 pm, F<sup>−</sup> 133 pm, Cl<sup>−</sup> 181 pm, O<sup>2−</sup> 140 pm.)</p>",
+      "choices": [
+        "LiF",
+        "NaCl",
+        "MgO",
+        "NaF"
+      ],
+      "answer": 2,
+      "rationales": [
+        "LiF has the smallest 1+/1− pair (209 pm), but its charge product is only 1.",
+        "NaCl has 1+/1− ions and the largest distance of the four (283 pm), so its lattice energy is the smallest here.",
+        "Correct. MgO's charge product is 4 (2+ and 2−) at a distance of 212 pm, so its attraction is about four times that of any of the 1+/1− compounds.",
+        "NaF's ions are small, but its charges are only 1+ and 1−, so it cannot match a 2+/2− compound of similar size."
+      ]
+    },
+    {
+      "q": "<p>The H–Cl bond (127 pm) is longer than the H–F bond (92 pm). Which statement explains this?</p>",
+      "choices": [
+        "Cl is more electronegative than F.",
+        "Cl has more electron shells than F, so its valence electrons and core are larger.",
+        "H–Cl has a higher bond order than H–F."
+      ],
+      "answer": 1,
+      "rationales": [
+        "F is more electronegative than Cl, and electronegativity is not what sets bond length here; atomic size is.",
+        "Correct. Both are single bonds to H; Cl's valence electrons are in the third shell rather than the second, so the Cl atom is larger and the bond longer.",
+        "Both are single bonds (bond order 1), so bond order cannot explain the difference."
+      ]
+    }
+  ],
+  "summary": [
+    "As two atoms approach, attractions lower the potential energy until, at short distance, nucleus–nucleus and electron–electron repulsions make it rise steeply.",
+    "The minimum of the curve gives the equilibrium bond length (x-value) and the bond energy (depth, reported as a positive number).",
+    "At the bond length attractive and repulsive forces balance; breaking a bond requires energy and forming one releases energy.",
+    "Larger atoms make longer, usually weaker bonds; for the same two elements, higher bond order makes shorter, stronger bonds.",
+    "A π bond is weaker than a σ bond, so a double bond is stronger than a single bond but less than twice as strong.",
+    "Coulomb's law: the attraction between ions grows with the product of their charges and shrinks as the distance between their centers grows.",
+    "Compare ionic solids by charge first, then by ion size: larger charges and smaller ions give larger lattice energies and higher melting points."
+  ]
+}

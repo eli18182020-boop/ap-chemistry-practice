@@ -1,0 +1,299 @@
+{
+  "kind": "frq",
+  "packet": "u7frq",
+  "unit": 7,
+  "frqs": [
+    {
+      "id": "u7-frq3",
+      "kind": "short",
+      "points": 4,
+      "title": "Dimerization shown with particle diagrams",
+      "topics": [
+        "7.8",
+        "7.3",
+        "7.4",
+        "7.10",
+        "7.5",
+        "7.9"
+      ],
+      "intro": "<p>2 A(g) ⇌ A<sub>2</sub>(g)        ΔH° &lt; 0</p><p>Gas A dimerizes as represented by the equation shown; the forward reaction is exothermic. Figure 1 below represents a mixture of A and A<sub>2</sub> at equilibrium in a rigid 1.0 L container at temperature <i>T</i>. Figure 2 represents a different mixture of A and A<sub>2</sub> in an identical rigid 1.0 L container at the same temperature. In both figures, each particle drawn (an A atom or an A<sub>2</sub> molecule) represents 0.10 mol. The equilibrium constant for the reaction as written is K<sub>c</sub>.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Two gas-filled boxes, each 1.0 L. Figure 1, at equilibrium: 4 single A atoms and 4 A2 molecules (12 A atoms in all). Figure 2: 6 single A atoms and 3 A2 molecules (12 A atoms in all).",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 0.8,
+              "tone": 2
+            }
+          },
+          "boxes": [
+            {
+              "title": "Figure 1 (at equilibrium)",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "A"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "A",
+                    "A"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "Figure 2",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "A"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "A",
+                    "A"
+                  ],
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "<p>Using the information in Figure 1, calculate the value of K<sub>c</sub> for the reaction at temperature <i>T</i>.</p>",
+          "points": 1,
+          "topic": "7.8",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct calculated value with supporting work: [A] = 4 × 0.10 mol/1.0 L = 0.40 M and [A<sub>2</sub>] = 4 × 0.10 mol/1.0 L = 0.40 M, so K<sub>c</sub> = [A<sub>2</sub>]/[A]<sup>2</sup> = 0.40/(0.40)<sup>2</sup> = 2.5. Accept 2.50. Units are not required (K has no units in AP usage). The point is not earned for 0.25 (particle counts used as concentrations), 0.40 (expression inverted) or 1.0 (exponent omitted)."
+            }
+          ],
+          "model": "<p>Convert particle counts to molar concentrations (each particle = 0.10 mol, V = 1.0 L):</p><p>[A] = (4 × 0.10 mol)/1.0 L = 0.40 M        [A<sub>2</sub>] = (4 × 0.10 mol)/1.0 L = 0.40 M</p><p>K<sub>c</sub> = [A<sub>2</sub>]/[A]<sup>2</sup> = 0.40/(0.40)<sup>2</sup> = 0.40/0.16 = 2.5</p>",
+          "errors": "<p>Using the raw particle counts as concentrations gives 4/4<sup>2</sup> = 0.25. Because the expression has a squared term in the denominator, the conversion factor (0.10 mol per particle per 1.0 L) does not cancel, so counts must be converted to molarity first.</p><p>Leaving out the exponent from the coefficient 2 gives 0.40/0.40 = 1.0, and writing the expression upside down ([A]<sup>2</sup>/[A<sub>2</sub>]) gives 0.40. Writing \"2[A]\" instead of [A]<sup>2</sup> (coefficient used as a multiplier) gives 0.40/0.80 = 0.50.</p>",
+          "numeric": {
+            "value": 2.5,
+            "tol": 0.02
+          }
+        },
+        {
+          "label": "(b)",
+          "prompt": "<p>Is the mixture in Figure 2 at equilibrium? If it is not, predict the direction in which the reaction will proceed as the mixture approaches equilibrium. Justify your answer with a calculation.</p>",
+          "points": 1,
+          "topic": "7.3",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a correct calculation of Q<sub>c</sub> and a correct conclusion, consistent with part (a): [A] = 0.60 M and [A<sub>2</sub>] = 0.30 M, so Q<sub>c</sub> = 0.30/(0.60)<sup>2</sup> = 0.83; because Q<sub>c</sub> &lt; K<sub>c</sub>, the mixture is not at equilibrium and there is a net forward reaction (the number of A<sub>2</sub> molecules increases and the number of A atoms decreases). Accept 0.833. A conclusion without a calculated Q<sub>c</sub> compared with K<sub>c</sub> does not earn the point."
+            }
+          ],
+          "model": "<p>[A] = (6 × 0.10 mol)/1.0 L = 0.60 M        [A<sub>2</sub>] = (3 × 0.10 mol)/1.0 L = 0.30 M</p><p>Q<sub>c</sub> = [A<sub>2</sub>]/[A]<sup>2</sup> = 0.30/(0.60)<sup>2</sup> = 0.30/0.36 = 0.83</p><p>Q<sub>c</sub> = 0.83 is less than K<sub>c</sub> = 2.5, so the mixture is not at equilibrium. The ratio of product to reactant is too small, so the reaction proceeds in the forward direction (net conversion of A into A<sub>2</sub>) until Q<sub>c</sub> rises to 2.5.</p>",
+          "errors": "<p>Arguing only from the picture (\"there are more A atoms than A<sub>2</sub> molecules, so it shifts forward\") is not a justification: the question asks for a calculation, and the comparison must be Q<sub>c</sub> with K<sub>c</sub>.</p><p>Using raw particle counts gives Q<sub>c</sub> = 3/6<sup>2</sup> = 0.083, which is not the value of Q<sub>c</sub>; comparing it with K<sub>c</sub> = 2.5 mixes particle counts with concentrations. (A student who used counts in both parts, K<sub>c</sub> = 0.25 and Q<sub>c</sub> = 0.083, reaches the correct direction consistently with part (a), but neither number is correct.) Getting the direction backward (\"Q<sub>c</sub> &lt; K<sub>c</sub>, so it shifts toward reactants\") is a common slip: when Q &lt; K the numerator must grow, so products form.</p>"
+        },
+        {
+          "label": "(c)",
+          "prompt": "<p>The container in Figure 1 is heated to a higher temperature and kept at constant volume until a new equilibrium is established. Draw a particle diagram that could represent the new equilibrium mixture, or describe it by stating the number of A atoms and A<sub>2</sub> molecules it contains. Your diagram must contain 12 A atoms in all (counting each A<sub>2</sub> molecule as two A atoms), as in Figure 1. Justify your answer.</p>",
+          "points": 1,
+          "topic": "7.10",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a valid diagram with a valid justification: the diagram contains 12 A atoms in all, with fewer than 4 A<sub>2</sub> molecules and more than 4 single A atoms, and with both A and A<sub>2</sub> present (6 A + 3 A<sub>2</sub>, 8 A + 2 A<sub>2</sub> or 10 A + 1 A<sub>2</sub>). Justification: the forward reaction is exothermic, so raising the temperature decreases the value of K<sub>c</sub> (heat acts as a product, so the equilibrium shifts toward A), and the new equilibrium mixture contains a smaller proportion of A<sub>2</sub>. Accept a Le Châtelier justification that does not mention K<sub>c</sub> (heat is treated as a product, so adding heat shifts the equilibrium toward A), and accept the composition of Figure 2. A diagram with no A<sub>2</sub> (12 single A atoms) or with the wrong total number of atoms does not earn the point."
+            }
+          ],
+          "model": "<p>New equilibrium mixture: 8 single A atoms and 2 A<sub>2</sub> molecules (8 + 2 × 2 = 12 A atoms), as shown in the figure below.</p><p>Justification: the forward reaction is exothermic, so heat can be treated as a product. Raising the temperature favors the endothermic reverse reaction, so the value of K<sub>c</sub> decreases. At the new equilibrium the ratio [A<sub>2</sub>]/[A]<sup>2</sup> must be smaller than 2.5, so some A<sub>2</sub> molecules have dissociated into A atoms. (Check: [A<sub>2</sub>]/[A]<sup>2</sup> = 0.20/(0.80)<sup>2</sup> = 0.31, which is less than 2.5.)</p>",
+          "modelFigures": [
+            {
+              "type": "particles",
+              "alt": "Model answer: one gas-filled 1.0 L box at the higher temperature, at equilibrium, containing 8 single A atoms and 2 A2 molecules (12 A atoms in all).",
+              "atoms": {
+                "A": {
+                  "label": "A",
+                  "size": 0.8,
+                  "tone": 2
+                }
+              },
+              "boxes": [
+                {
+                  "title": "Higher temperature (at equilibrium)",
+                  "layout": "gas",
+                  "items": [
+                    {
+                      "mol": [
+                        "A"
+                      ],
+                      "n": 8
+                    },
+                    {
+                      "mol": [
+                        "A",
+                        "A"
+                      ],
+                      "n": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "errors": "<p>Drawing more A<sub>2</sub> molecules (for example 2 A + 5 A<sub>2</sub>) comes from thinking that a higher temperature always favors products or that faster reactions give more product. For an exothermic reaction, heating decreases K and favors the reactants.</p><p>Saying that the temperature change shifts the equilibrium but that K<sub>c</sub> stays the same loses the point: temperature is the only change that alters the value of K. Changing the total number of A atoms (for example 8 A + 4 A<sub>2</sub>) violates conservation of atoms, and a diagram with only single A atoms ignores that both reactants and products are present at equilibrium.</p>"
+        },
+        {
+          "label": "(d)",
+          "prompt": "<p>A different reaction, 2 Z(g) ⇌ Z<sub>2</sub>(g), has K<sub>c</sub> = 1.0 × 10<sup>4</sup> at temperature <i>T</i>. A rigid 1.0 L container holds a mixture of Z and Z<sub>2</sub> containing 12 Z atoms in all (counting each Z<sub>2</sub> molecule as two Z atoms), and each particle drawn again represents 0.10 mol. Describe how a particle diagram of this mixture at equilibrium at temperature <i>T</i> would differ from Figure 1. Justify your answer in terms of the magnitude of K<sub>c</sub>.</p>",
+          "points": 1,
+          "topic": "7.5",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a correct description with a valid justification: at equilibrium essentially all of the Z is present as Z<sub>2</sub>: the diagram shows 6 Z<sub>2</sub> molecules and no (or almost no) single Z atoms, whereas Figure 1 shows appreciable amounts of both A and A<sub>2</sub>. Justification: K<sub>c</sub> = 1.0 × 10<sup>4</sup> is much greater than 1 (and much greater than 2.5), so the product is strongly favored and the reaction goes essentially to completion. Accept a calculation showing that [Z] ≈ (0.60/1.0 × 10<sup>4</sup>)<sup>½</sup> ≈ 0.008 M, less than one particle (0.10 mol in 1.0 L). Accept a verbal description such as \"almost all Z<sub>2</sub>, with essentially no single Z atoms (far less than one particle)\". A diagram or description with 2 or more single Z atoms (for example 2 Z + 5 Z<sub>2</sub>, which gives Q<sub>c</sub> = 12.5, far below K<sub>c</sub>) does not earn the point; with 12 Z atoms in all, the number of single Z atoms can only be 0, 2, 4, …"
+            }
+          ],
+          "model": "<p>At equilibrium the diagram would show (essentially) only Z<sub>2</sub> molecules: 6 Z<sub>2</sub> molecules and no single Z atoms, as in the figure below. Figure 1, by contrast, shows comparable numbers of A atoms and A<sub>2</sub> molecules.</p><p>Justification: K<sub>c</sub> = 1.0 × 10<sup>4</sup> ≫ 1, so at equilibrium the product is overwhelmingly favored and the dimerization is essentially complete. A tiny amount of Z must remain, but it is far less than one particle: if nearly all Z is Z<sub>2</sub>, [Z<sub>2</sub>] ≈ 0.60 M, so [Z] = ([Z<sub>2</sub>]/K<sub>c</sub>)<sup>½</sup> = (0.60/1.0 × 10<sup>4</sup>)<sup>½</sup> = 7.7 × 10<sup>−3</sup> M, which is less than the 0.10 M that one drawn particle would represent.</p>",
+          "modelFigures": [
+            {
+              "type": "particles",
+              "alt": "Model answer: one gas-filled 1.0 L box at equilibrium containing 6 Z2 molecules and no single Z atoms.",
+              "atoms": {
+                "Z": {
+                  "label": "Z",
+                  "size": 0.8,
+                  "tone": 4
+                }
+              },
+              "boxes": [
+                {
+                  "title": "2 Z ⇌ Z<sub>2</sub> at equilibrium",
+                  "layout": "gas",
+                  "items": [
+                    {
+                      "mol": [
+                        "Z",
+                        "Z"
+                      ],
+                      "n": 6
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "errors": "<p>Drawing the same 4 Z + 4 Z<sub>2</sub> pattern as Figure 1 because \"the reactions have the same form\" ignores K: that mixture would have Q<sub>c</sub> = 2.5, far below 1.0 × 10<sup>4</sup>. Drawing equal numbers of reactant and product particles because \"at equilibrium the amounts are equal\" confuses constant with equal.</p><p>Claiming that a large K means the reaction is fast describes rate, not the position of equilibrium; K says nothing about how quickly equilibrium is reached. Saying that no Z at all can ever be present overstates the result, but drawing zero Z particles is correct because the amount left is less than one particle.</p>"
+        }
+      ]
+    },
+    {
+      "id": "u7-frq4",
+      "kind": "short",
+      "points": 4,
+      "title": "Chromate–dichromate equilibrium",
+      "topics": [
+        "7.3",
+        "7.9",
+        "7.10",
+        "7.11",
+        "4.8"
+      ],
+      "intro": "<p>2 CrO<sub>4</sub><sup>2−</sup>(aq) + 2 H<sup>+</sup>(aq) ⇌ Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>(aq) + H<sub>2</sub>O(l)</p><p>In aqueous solution, yellow chromate ions, CrO<sub>4</sub><sup>2−</sup>, and orange dichromate ions, Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>, are in equilibrium, as represented by the equation shown. A student prepares an orange-yellow solution in which CrO<sub>4</sub><sup>2−</sup>, H<sup>+</sup> and Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> are all present at equilibrium at 25 °C. The equilibrium constant for the reaction as written is K<sub>c</sub>. The student then performs the three tests described in the table below. The temperature remains 25 °C throughout.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of the three tests. Test 1: several drops of 1 M NaOH(aq) are added to a 5 mL sample of the equilibrium solution. Test 2: a 5.0 mL sample is diluted with distilled water to a total volume of 10.0 mL. Test 3: a small volume of dilute AgNO3(aq) is added to a sample of the equilibrium solution.",
+          "headers": [
+            "Test",
+            "Procedure"
+          ],
+          "rows": [
+            [
+              "1",
+              "Several drops of 1 M NaOH(aq) are added to a 5 mL sample of the equilibrium solution."
+            ],
+            [
+              "2",
+              "A 5.0 mL sample of the equilibrium solution is diluted with distilled water to a total volume of 10.0 mL."
+            ],
+            [
+              "3",
+              "A small volume of dilute AgNO<sub>3</sub>(aq) is added to a sample of the equilibrium solution."
+            ]
+          ]
+        }
+      ],
+      "parts": [
+        {
+          "label": "(a)",
+          "prompt": "<p>Write the expression for the equilibrium constant, K<sub>c</sub>, for the reaction.</p>",
+          "points": 1,
+          "topic": "7.3",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct expression: K<sub>c</sub> = [Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>]/([CrO<sub>4</sub><sup>2−</sup>]<sup>2</sup>[H<sup>+</sup>]<sup>2</sup>), with H<sub>2</sub>O(l) left out. Accept [H<sub>3</sub>O<sup>+</sup>] in place of [H<sup>+</sup>]. An expression that includes [H<sub>2</sub>O], omits an exponent, or is inverted does not earn the point."
+            }
+          ],
+          "model": "<p>K<sub>c</sub> = [Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>] / ([CrO<sub>4</sub><sup>2−</sup>]<sup>2</sup>[H<sup>+</sup>]<sup>2</sup>)</p><p>Water is left out because it is a pure liquid (the solvent); its concentration is essentially constant and is not included in Q or K.</p>",
+          "errors": "<p>Including [H<sub>2</sub>O] in the numerator is the most common error: pure liquids and solids never appear in K. Writing the coefficients as multipliers (2[CrO<sub>4</sub><sup>2−</sup>]) instead of exponents, or putting reactants over products, also loses the point.</p>"
+        },
+        {
+          "label": "(b)",
+          "prompt": "<p>In test 1, predict the color change the student observes when NaOH(aq) is added. Justify your prediction in terms of the equilibrium.</p>",
+          "points": 1,
+          "topic": "7.9",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct prediction with a valid justification: the solution becomes more yellow (less orange), because OH<sup>−</sup> reacts with H<sup>+</sup> (H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O), decreasing [H<sup>+</sup>]; the equilibrium shifts to the left (Q &gt; K, net reverse reaction), converting Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> into yellow CrO<sub>4</sub><sup>2−</sup>. Accept a justification stated with Le Châtelier's principle or with Q and K, and accept \"OH<sup>−</sup> neutralizes H<sup>+</sup>\" for the removal of H<sup>+</sup>. The point is not earned if the removal of H<sup>+</sup> by OH<sup>−</sup> is not mentioned."
+            }
+          ],
+          "model": "<p>The solution turns more yellow.</p><p>The added OH<sup>−</sup> ions react with H<sup>+</sup> ions: H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l). This lowers [H<sup>+</sup>], which appears squared in the denominator of K<sub>c</sub>, so Q becomes greater than K. The system responds with a net reverse reaction: Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> (orange) reacts with water to form CrO<sub>4</sub><sup>2−</sup> (yellow) and H<sup>+</sup>, partly replacing the H<sup>+</sup> that was removed, until Q = K again. With more CrO<sub>4</sub><sup>2−</sup> and less Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>, the color shifts toward yellow.</p>",
+          "errors": "<p>Saying the solution turns more orange because \"adding a substance shifts the equilibrium to the right\" treats OH<sup>−</sup> as if it were a reactant in the equation; it is not, and its effect is to remove H<sup>+</sup>. Answers that state only \"Le Châtelier's principle\" without identifying which concentration changed do not justify the prediction. Claiming that K<sub>c</sub> changes is wrong: only a temperature change alters K.</p>"
+        },
+        {
+          "label": "(c)",
+          "prompt": "<p>In test 2, diluting the sample to twice its volume immediately halves the concentration of each ion. Calculate the factor by which Q<sub>c</sub> changes immediately after the dilution, and use the result to determine the direction of net reaction as the system returns to equilibrium.</p>",
+          "points": 1,
+          "topic": "7.10",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For the correct factor and the correct direction, with supporting work: Q<sub>c</sub> = (½[Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>])/((½)<sup>2</sup>[CrO<sub>4</sub><sup>2−</sup>]<sup>2</sup>(½)<sup>2</sup>[H<sup>+</sup>]<sup>2</sup>) = (½ ÷ 1/16)K = 8K, so Q<sub>c</sub> increases by a factor of 8; because Q<sub>c</sub> &gt; K<sub>c</sub>, the net reaction is in the reverse direction (toward CrO<sub>4</sub><sup>2−</sup> and H<sup>+</sup>, more yellow). Accept the factor shown with numbers (for example, starting from assumed equilibrium concentrations). Accept a factor and direction consistent with the expression written in part (a) (for example, a factor of 2 and a net reverse reaction from an expression without exponents). A direction given without a calculated factor does not earn the point."
+            }
+          ],
+          "model": "<p>Before dilution, Q<sub>c</sub> = K<sub>c</sub> = [Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>]/([CrO<sub>4</sub><sup>2−</sup>]<sup>2</sup>[H<sup>+</sup>]<sup>2</sup>).</p><p>Immediately after dilution each concentration is halved (water, a pure liquid, does not appear in Q):</p><p>Q<sub>c</sub> = (½[Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>]) / ((½[CrO<sub>4</sub><sup>2−</sup>])<sup>2</sup>(½[H<sup>+</sup>])<sup>2</sup>) = (½)/((¼)(¼)) × [Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>]/([CrO<sub>4</sub><sup>2−</sup>]<sup>2</sup>[H<sup>+</sup>]<sup>2</sup>) = 8K<sub>c</sub></p><p>Q<sub>c</sub> increases by a factor of 8, so Q<sub>c</sub> &gt; K<sub>c</sub>. The system undergoes a net reverse reaction, forming more CrO<sub>4</sub><sup>2−</sup> and H<sup>+</sup> (the side with more dissolved particles), until Q<sub>c</sub> falls back to K<sub>c</sub>.</p>",
+          "errors": "<p>Saying \"no shift, because all concentrations are halved equally\" ignores the exponents: the reactant side has four ions in the equation as written and the product side only one, so the effects do not cancel. Leaving out the exponents gives a factor of (½)/(½ × ½) = 2; squaring only one reactant term gives 4; both still predict the right direction, but the calculated factor is wrong (the point is lost here unless the same expression was already written in part (a), in which case the answer is scored as consistent with part (a)). Inverting the expression gives a factor of ⅛; a student who then reads \"Q &lt; K\" as a net forward reaction toward Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> gets the direction wrong, because for the inverted expression Q &lt; K means its numerator, [CrO<sub>4</sub><sup>2−</sup>]<sup>2</sup>[H<sup>+</sup>]<sup>2</sup>, must grow. Including water as a concentration that changes on dilution is incorrect because the solvent is a pure liquid.</p>",
+          "numeric": {
+            "value": 8,
+            "tol": 0.01
+          }
+        },
+        {
+          "label": "(d)",
+          "prompt": "<p>In test 3, immediately after the AgNO<sub>3</sub>(aq) is added and before any reaction occurs, [Ag<sup>+</sup>] = 8.0 × 10<sup>−6</sup> M and [CrO<sub>4</sub><sup>2−</sup>] = 0.010 M. The value of K<sub>sp</sub> for silver chromate, Ag<sub>2</sub>CrO<sub>4</sub>, a red-brown solid, is 1.1 × 10<sup>−12</sup> at 25 °C. Determine whether a precipitate of Ag<sub>2</sub>CrO<sub>4</sub> forms. Justify your answer with a calculation.</p>",
+          "points": 1,
+          "topic": "7.11",
+          "rubric": [
+            {
+              "pts": 1,
+              "criterion": "For a correct calculation of Q and a correct conclusion: Q = [Ag<sup>+</sup>]<sup>2</sup>[CrO<sub>4</sub><sup>2−</sup>] = (8.0 × 10<sup>−6</sup>)<sup>2</sup>(0.010) = 6.4 × 10<sup>−13</sup>; because Q &lt; K<sub>sp</sub> (1.1 × 10<sup>−12</sup>), no precipitate of Ag<sub>2</sub>CrO<sub>4</sub> forms. Accept a comparison of [Ag<sup>+</sup>] with the minimum [Ag<sup>+</sup>] needed for precipitation, (1.1 × 10<sup>−12</sup>/0.010)<sup>½</sup> = 1.0 × 10<sup>−5</sup> M. A Q calculated with 2[Ag<sup>+</sup>] (2.6 × 10<sup>−12</sup>) or without squaring [Ag<sup>+</sup>] does not earn the point."
+            }
+          ],
+          "model": "<p>Ag<sub>2</sub>CrO<sub>4</sub>(s) ⇌ 2 Ag<sup>+</sup>(aq) + CrO<sub>4</sub><sup>2−</sup>(aq)        K<sub>sp</sub> = [Ag<sup>+</sup>]<sup>2</sup>[CrO<sub>4</sub><sup>2−</sup>]</p><p>Q = (8.0 × 10<sup>−6</sup>)<sup>2</sup>(0.010) = (6.4 × 10<sup>−11</sup>)(0.010) = 6.4 × 10<sup>−13</sup></p><p>Q = 6.4 × 10<sup>−13</sup> is less than K<sub>sp</sub> = 1.1 × 10<sup>−12</sup>, so the solution is unsaturated with respect to Ag<sub>2</sub>CrO<sub>4</sub> and no red-brown precipitate forms.</p>",
+          "errors": "<p>Doubling the silver concentration because of the coefficient 2 gives Q = (1.6 × 10<sup>−5</sup>)<sup>2</sup>(0.010) = 2.6 × 10<sup>−12</sup> &gt; K<sub>sp</sub> and the wrong prediction that a precipitate forms: [Ag<sup>+</sup>] is already the measured concentration, and the coefficient appears only as the exponent. Forgetting to square [Ag<sup>+</sup>] gives Q = 8.0 × 10<sup>−8</sup>, also wrongly predicting a precipitate.</p><p>Comparing [Ag<sup>+</sup>] or [CrO<sub>4</sub><sup>2−</sup>] directly with K<sub>sp</sub>, or reversing the rule (precipitate when Q &lt; K<sub>sp</sub>), also loses the point: a precipitate forms only when Q exceeds K<sub>sp</sub>.</p>"
+        }
+      ]
+    }
+  ]
+}

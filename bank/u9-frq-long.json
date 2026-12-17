@@ -1,0 +1,482 @@
+{
+ "kind": "frq",
+ "packet": "u9frq",
+ "unit": 9,
+ "frqs": [
+  {
+   "id": "u9-frq1",
+   "kind": "long",
+   "points": 10,
+   "title": "Methanol: combustion thermodynamics and a direct-methanol fuel cell",
+   "topics": [
+    "9.3",
+    "9.1",
+    "9.2",
+    "9.4",
+    "9.8",
+    "9.9",
+    "9.10",
+    "6.8"
+   ],
+   "intro": "<p>Methanol, CH<sub>3</sub>OH, is used as a fuel. It can be burned in air, and it can also be used in a direct-methanol fuel cell. In both cases the overall reaction is represented by the balanced equation below.</p><p>2 CH<sub>3</sub>OH(l) + 3 O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(l)</p><p>Standard enthalpies of formation and standard molar entropies at 298 K are given in the table below.</p><p>In a direct-methanol fuel cell, the same overall reaction takes place as two half-reactions at separate platinum electrodes. Methanol and water are supplied to electrode A, and O<sub>2</sub>(g) is supplied to electrode B. The two compartments are separated by a proton-exchange membrane, which allows H<sup>+</sup>(aq) ions, but not electrons, to pass through it. The half-reactions are represented below, and a schematic diagram of the cell is shown below the table.</p><p>Electrode A: CH<sub>3</sub>OH(l) + H<sub>2</sub>O(l) → CO<sub>2</sub>(g) + 6 H<sup>+</sup>(aq) + 6 e<sup>−</sup><br>Electrode B: O<sub>2</sub>(g) + 4 H<sup>+</sup>(aq) + 4 e<sup>−</sup> → 2 H<sub>2</sub>O(l)</p><p>Unless a part states otherwise, assume a temperature of 298 K and that all species are in their standard states.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Standard thermodynamic data at 298 K. CH3OH(l): enthalpy of formation −238.7 kJ/mol, standard entropy 126.8 J/(mol·K). O2(g): 0 kJ/mol, 205.2 J/(mol·K). CO2(g): −393.5 kJ/mol, 213.8 J/(mol·K). H2O(l): −285.8 kJ/mol, 70.0 J/(mol·K).",
+     "headers": [
+      "Substance",
+      "ΔH°<sub>f</sub> (kJ/mol)",
+      "S° (J/(mol·K))"
+     ],
+     "rows": [
+      [
+       "CH<sub>3</sub>OH(l)",
+       "−238.7",
+       "126.8"
+      ],
+      [
+       "O<sub>2</sub>(g)",
+       "0",
+       "205.2"
+      ],
+      [
+       "CO<sub>2</sub>(g)",
+       "−393.5",
+       "213.8"
+      ],
+      [
+       "H<sub>2</sub>O(l)",
+       "−285.8",
+       "70.0"
+      ]
+     ],
+     "caption": "Standard thermodynamic data at 298 K"
+    },
+    {
+     "type": "cell",
+     "alt": "Schematic diagram of the direct-methanol fuel cell drawn as two compartments. Left compartment: platinum electrode A in contact with methanol and water. Right compartment: platinum electrode B in contact with O2 gas and water. The compartments are joined by a proton-exchange membrane, and the electrodes are connected through a voltmeter. The anode and cathode are not identified and no electron or ion flow is shown.",
+     "mode": "galvanic",
+     "left": {
+      "electrode": "Pt",
+      "solution": "CH<sub>3</sub>OH and H<sub>2</sub>O",
+      "label": "Electrode A"
+     },
+     "right": {
+      "electrode": "Pt",
+      "solution": "O<sub>2</sub>(g) and H<sub>2</sub>O",
+      "label": "Electrode B"
+     },
+     "bridge": "proton-exchange membrane",
+     "device": "voltmeter"
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "points": 1,
+     "topic": "9.1",
+     "prompt": "<p>Without doing a calculation, predict whether ΔS° for the combustion reaction is positive or negative. Justify your prediction in terms of the phases and the numbers of moles of the reactants and products.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For a correct prediction with a valid justification: ΔS° is negative, because the reactants include 3 mol of gas (O<sub>2</sub>) and the products include only 2 mol of gas (CO<sub>2</sub>); with fewer moles of gas the matter is less dispersed (fewer possible arrangements of the particles), and the liquid H<sub>2</sub>O formed has a much lower entropy than a gas. Accept a justification that states that the number of moles of gas decreases from 3 to 2. A justification based only on the total number of moles (5 → 6), or on the number of product molecules, does not earn the point."
+      }
+     ],
+     "model": "<p>ΔS° is negative.</p><p>Gases have far greater entropy than liquids, because gas particles are widely dispersed and can be arranged in far more ways. The reactant side has 3 mol of gas (3 O<sub>2</sub>) and 2 mol of liquid; the product side has only 2 mol of gas (2 CO<sub>2</sub>) and 4 mol of liquid H<sub>2</sub>O. The number of moles of gas decreases from 3 to 2, so matter becomes less dispersed and the entropy of the system decreases.</p>",
+     "errors": "<p>Counting all moles regardless of phase (5 mol of reactants → 6 mol of products) and predicting an increase ignores the fact that four of the product moles are liquid water; the change in moles of <i>gas</i> controls the sign here. Predicting the sign from the fact that the reaction is exothermic, or from bonds broken and formed, confuses entropy with enthalpy. A correct sign with no justification, or with \"the products are more ordered\" without referring to phases or moles of gas, does not earn the point.</p>"
+    },
+    {
+     "label": "(b)",
+     "points": 1,
+     "topic": "9.2",
+     "prompt": "<p>Calculate the value of ΔS°, in J/(mol<sub>rxn</sub>·K), for the combustion reaction.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value: ΔS° = [2(213.8) + 4(70.0)] − [2(126.8) + 3(205.2)] = 707.6 − 869.2 = −161.6 J/(mol<sub>rxn</sub>·K). Accept −162 J/(mol<sub>rxn</sub>·K). The units may be written J/(mol·K) or J/K."
+      }
+     ],
+     "model": "<p>ΔS° = ΣS°(products) − ΣS°(reactants)</p><p>ΔS° = [2(213.8) + 4(70.0)] − [2(126.8) + 3(205.2)] J/(mol<sub>rxn</sub>·K)</p><p>ΔS° = 707.6 − 869.2 = −161.6 J/(mol<sub>rxn</sub>·K)</p><p>The negative sign agrees with the prediction in part (a).</p>",
+     "errors": "<p>Subtracting products from reactants gives +161.6 J/(mol<sub>rxn</sub>·K). Leaving out O<sub>2</sub>(g) because it is an element (treating S° like ΔH°<sub>f</sub>, which is zero for elements) gives 707.6 − 253.6 = +454.0 J/(mol<sub>rxn</sub>·K); standard molar entropies of elements are not zero. Ignoring the coefficients gives (213.8 + 70.0) − (126.8 + 205.2) = −48.2 J/(mol<sub>rxn</sub>·K).</p>",
+     "numeric": {
+      "value": -161.6,
+      "tol": 0.01,
+      "unit": "J/(mol<sub>rxn</sub>·K)"
+     }
+    },
+    {
+     "label": "(c)",
+     "points": 2,
+     "topic": "9.3",
+     "prompt": "<p>Calculate the value of ΔH°, in kJ/mol<sub>rxn</sub>, for the combustion reaction. Then use your value of ΔH° and the value of ΔS° from part (b) to calculate ΔG°, in kJ/mol<sub>rxn</sub>, at 298 K.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value of ΔH°: ΔH° = [2(−393.5) + 4(−285.8)] − [2(−238.7) + 3(0)] = −1930.2 − (−477.4) = −1452.8 kJ/mol<sub>rxn</sub>. Accept −1453 kJ/mol<sub>rxn</sub>."
+      },
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value of ΔG°, consistent with the first point and with part (b), with ΔS° converted to kJ: ΔG° = −1452.8 kJ/mol<sub>rxn</sub> − (298 K)(−0.1616 kJ/(mol<sub>rxn</sub>·K)) = −1404.6 kJ/mol<sub>rxn</sub>. Accept −1404 to −1405 kJ/mol<sub>rxn</sub>. A response that does not convert J to kJ (giving +4.67 × 10<sup>4</sup>) does not earn this point."
+      }
+     ],
+     "model": "<p>ΔH° = ΣΔH°<sub>f</sub>(products) − ΣΔH°<sub>f</sub>(reactants)</p><p>ΔH° = [2(−393.5) + 4(−285.8)] − [2(−238.7) + 3(0)] = (−787.0 − 1143.2) − (−477.4) = −1452.8 kJ/mol<sub>rxn</sub></p><p>Convert ΔS° to kilojoules: −161.6 J/(mol<sub>rxn</sub>·K) × (1 kJ/1000 J) = −0.1616 kJ/(mol<sub>rxn</sub>·K)</p><p>ΔG° = ΔH° − TΔS° = −1452.8 kJ/mol<sub>rxn</sub> − (298 K)(−0.1616 kJ/(mol<sub>rxn</sub>·K))</p><p>ΔG° = −1452.8 + 48.2 = −1404.6 kJ/mol<sub>rxn</sub></p>",
+     "errors": "<p>Not converting ΔS° from J to kJ gives −1452.8 − (298)(−161.6) = +4.67 × 10<sup>4</sup>, a value that mixes kJ and J. Using 25 instead of 298 K gives −1448.8 kJ/mol<sub>rxn</sub>. Adding TΔS° instead of subtracting it gives −1501.0 kJ/mol<sub>rxn</sub>. Forgetting the coefficient 4 on H<sub>2</sub>O gives ΔH° = −595.4 kJ/mol<sub>rxn</sub>. Giving O<sub>2</sub>(g) a nonzero ΔH°<sub>f</sub> is wrong: elements in their standard states have ΔH°<sub>f</sub> = 0.</p>",
+     "numeric": {
+      "value": -1404.6,
+      "tol": 0.01,
+      "unit": "kJ/mol<sub>rxn</sub>"
+     }
+    },
+    {
+     "label": "(d)",
+     "points": 1,
+     "topic": "9.3",
+     "prompt": "<p>A student claims that, because ΔH° is so large and negative, the combustion of methanol is thermodynamically favored at every temperature. Do you agree or disagree with the claim? Justify your answer in terms of the signs of ΔH° and ΔS°. Assume that ΔH° and ΔS° do not change with temperature.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For disagreeing with a valid justification, consistent with the signs from parts (b) and (c): ΔH° &lt; 0 but ΔS° &lt; 0, so the −TΔS° term in ΔG° = ΔH° − TΔS° is positive and grows as T increases; above a certain temperature (T = ΔH°/ΔS° ≈ 9.0 × 10<sup>3</sup> K) −TΔS° outweighs ΔH° and ΔG° becomes positive. Accept a statement that a reaction with ΔH° &lt; 0 and ΔS° &lt; 0 is thermodynamically favored only at low temperatures. The calculated temperature is not required. Agreeing, or a justification that considers only ΔH°, does not earn the point."
+      }
+     ],
+     "model": "<p>I disagree.</p><p>ΔG° = ΔH° − TΔS°. ΔH° is negative, which favors the reaction, but ΔS° is negative too, so the term −TΔS° is positive and becomes larger as the temperature increases. At low temperatures the large negative ΔH° dominates and ΔG° &lt; 0. At a high enough temperature, −TΔS° becomes larger than the magnitude of ΔH°, and ΔG° &gt; 0.</p><p>The crossover temperature is T = ΔH°/ΔS° = (−1452.8 kJ/mol<sub>rxn</sub>)/(−0.1616 kJ/(mol<sub>rxn</sub>·K)) = 8.99 × 10<sup>3</sup> K. The reaction is thermodynamically favored only below about 9.0 × 10<sup>3</sup> K, not at every temperature (although that temperature is far above any ordinary flame temperature).</p>",
+     "errors": "<p>Agreeing because ΔH° is very negative ignores the entropy term: the four sign combinations of ΔH° and ΔS° give \"always favored\" only when ΔH° &lt; 0 <i>and</i> ΔS° &gt; 0. Saying that ΔG° becomes more negative as T rises reverses the sign of −TΔS° when ΔS° &lt; 0. Calculating the crossover with ΔS° in J/(mol<sub>rxn</sub>·K) gives 8.99 K, a temperature at which the reaction would be <i>unfavored</i> — clearly not consistent with methanol burning at room temperature.</p>"
+    },
+    {
+     "label": "(e)",
+     "points": 1,
+     "topic": "9.4",
+     "prompt": "<p>Although ΔG° for the combustion is large and negative at 298 K, a sample of methanol can stand open to the air at 298 K for a long time without burning. When a spark is applied, the methanol burns rapidly. Explain both observations.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For a valid explanation that includes both ideas: (1) the reaction has a large activation energy, so at 298 K only a negligible fraction of collisions between CH<sub>3</sub>OH and O<sub>2</sub> molecules has enough energy to react and the rate is immeasurably slow (the reaction is under kinetic control even though it is thermodynamically favored); and (2) the spark supplies energy that raises molecules in a small region above the activation energy. Accept the further note that the energy released by the exothermic reaction then heats neighboring molecules and keeps the combustion going. A response stating that the reaction is not thermodynamically favored at 298 K, or that the spark lowers the activation energy, changes ΔG°, or acts as a catalyst, does not earn the point."
+      }
+     ],
+     "model": "<p>Thermodynamic favorability says nothing about rate. To react, bonds in CH<sub>3</sub>OH and O<sub>2</sub> (C–H, O–H, O=O) must begin to break, so the combustion has a large activation energy. At 298 K only a negligible fraction of collisions between CH<sub>3</sub>OH and O<sub>2</sub> molecules has energy equal to or greater than E<sub>a</sub>, so the reaction is too slow to observe: it is under kinetic control.</p><p>A spark heats a small region to a very high temperature, so a large fraction of the molecules there have energy ≥ E<sub>a</sub> and react. Because the reaction is highly exothermic, the energy it releases raises nearby molecules above E<sub>a</sub>, and the combustion spreads and sustains itself. The spark does not change ΔG° or E<sub>a</sub>.</p>",
+     "errors": "<p>Saying that methanol does not burn at 298 K because the reaction is not favored contradicts the negative ΔG°. Saying that the spark \"lowers the activation energy\" or \"makes ΔG° negative\" describes a catalyst or a change in thermodynamics, neither of which a spark provides. Explaining only one of the two observations, or saying only that the spark \"starts the reaction\" without linking it to the activation energy, does not earn the point.</p>"
+    },
+    {
+     "label": "(f)",
+     "points": 2,
+     "topic": "9.9",
+     "prompt": "<p>Determine the number of moles of electrons transferred in the balanced overall equation. Then use your value of ΔG° from part (c) to calculate the standard cell potential, E°, of the fuel cell.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct number of moles of electrons with a valid basis: n = 12 mol e<sup>−</sup> per mol<sub>rxn</sub>, because the half-reaction at electrode A must be multiplied by 2 and the half-reaction at electrode B by 3 to give the overall equation (2 × 6 = 3 × 4 = 12). Accept the reasoning that each C atom changes from an oxidation number of −2 to +4 (6 e<sup>−</sup>) and there are 2 C atoms."
+      },
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value of E°, consistent with part (c) and the value of n, with ΔG° converted to joules: E° = −ΔG°/(nF) = −(−1.4046 × 10<sup>6</sup> J/mol<sub>rxn</sub>)/[(12 mol e<sup>−</sup>/mol<sub>rxn</sub>)(96,485 C/mol e<sup>−</sup>)] = 1.21 V. Accept 1.21 to 1.22 V. A negative value does not earn the point."
+      }
+     ],
+     "model": "<p>Electrode A: 2 × [CH<sub>3</sub>OH + H<sub>2</sub>O → CO<sub>2</sub> + 6 H<sup>+</sup> + 6 e<sup>−</sup>] gives 12 e<sup>−</sup>.<br>Electrode B: 3 × [O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup> → 2 H<sub>2</sub>O] uses 12 e<sup>−</sup>.</p><p>Adding the half-reactions gives 2 CH<sub>3</sub>OH + 3 O<sub>2</sub> → 2 CO<sub>2</sub> + 4 H<sub>2</sub>O (H<sup>+</sup>, e<sup>−</sup> and 2 H<sub>2</sub>O cancel), so n = 12 mol e<sup>−</sup> per mol<sub>rxn</sub>.</p><p>ΔG° = −nFE°, so E° = −ΔG°/(nF)</p><p>E° = −(−1404.6 × 10<sup>3</sup> J/mol<sub>rxn</sub>) ÷ [(12 mol e<sup>−</sup>/mol<sub>rxn</sub>)(96,485 C/mol e<sup>−</sup>)] = 1.21 J/C = 1.21 V (since 1 J = 1 C·V)</p>",
+     "errors": "<p>Using n = 6 (one methanol half-reaction as written) gives 2.43 V, and using n = 4 gives 3.64 V; n must be the number of electrons transferred in the balanced overall equation. Leaving ΔG° in kJ gives 1.21 × 10<sup>−3</sup> V. Dropping the negative sign in ΔG° = −nFE° gives −1.21 V, which would describe a cell whose reaction is not thermodynamically favored.</p>",
+     "numeric": {
+      "value": 1.21,
+      "tol": 0.02,
+      "unit": "V"
+     }
+    },
+    {
+     "label": "(g)",
+     "points": 1,
+     "topic": "9.8",
+     "prompt": "<p>Identify electrode A as the anode or the cathode, and justify your answer. Then describe the direction in which electrons move through the external circuit and the direction in which H<sup>+</sup> ions move through the membrane as the fuel cell operates. (On paper you would complete the diagram by drawing arrows.)</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For all three correct: electrode A is the anode because oxidation occurs there (CH<sub>3</sub>OH loses electrons; C goes from −2 to +4); electrons move through the external circuit from electrode A to electrode B; H<sup>+</sup> ions move through the membrane from the electrode A compartment toward electrode B, where they are consumed. Accept arrows drawn on the diagram that show these directions."
+      }
+     ],
+     "model": "<p>Electrode A is the anode: methanol is oxidized there (electrons appear as products of the half-reaction, and the oxidation number of C rises from −2 in CH<sub>3</sub>OH to +4 in CO<sub>2</sub>).</p><p>Electrons released at electrode A travel through the external wire and the voltmeter to electrode B (the cathode), where O<sub>2</sub> is reduced.</p><p>H<sup>+</sup> ions are produced at electrode A and consumed at electrode B, so they move through the proton-exchange membrane from the electrode A side to the electrode B side. This movement of positive charge keeps both compartments electrically neutral and completes the circuit.</p><p>Completed diagram: the label under electrode A reads anode and under electrode B cathode; e<sup>−</sup> arrows on the wire point from A to B; the arrow in the membrane points from A toward B and is labeled H<sup>+</sup>.</p>",
+     "modelFigures": [
+      {
+       "type": "cell",
+       "alt": "Completed fuel-cell diagram. Electrode A on the left is labeled anode and electrode B on the right is labeled cathode. Arrows on the external wire show electrons moving from electrode A to electrode B, and an arrow in the proton-exchange membrane shows H+ ions moving toward electrode B.",
+       "mode": "galvanic",
+       "left": {
+        "electrode": "Pt",
+        "solution": "CH<sub>3</sub>OH and H<sub>2</sub>O",
+        "label": "A: anode"
+       },
+       "right": {
+        "electrode": "Pt",
+        "solution": "O<sub>2</sub>(g) and H<sub>2</sub>O",
+        "label": "B: cathode"
+       },
+       "bridge": "proton-exchange membrane",
+       "device": "voltmeter",
+       "electrons": "left-to-right",
+       "ions": {
+        "cations": "right",
+        "cationLabel": "H<sup>+</sup>"
+       }
+      }
+     ],
+     "errors": "<p>Calling electrode A the cathode because it is where the fuel \"enters\" confuses the fuel with the reduction reaction: the anode is always where oxidation occurs. Saying that electrons travel through the membrane is wrong; the membrane carries ions only, and electrons travel through the external circuit. Having H<sup>+</sup> move toward electrode A reverses the flow: H<sup>+</sup> is produced at A and consumed at B. Labeling the electrodes positive or negative is not what is asked.</p>"
+    },
+    {
+     "label": "(h)",
+     "points": 1,
+     "topic": "9.10",
+     "prompt": "<p>In practice the CO<sub>2</sub> produced at electrode A is not removed quickly, and the fuel cell operates with a partial pressure of CO<sub>2</sub> of 2.0 atm while O<sub>2</sub> is supplied at 1.0 atm. Predict whether the cell potential under these conditions is greater than, less than, or equal to E°. Justify your prediction by comparing the value of the reaction quotient, Q, with 1.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct prediction with a valid justification: less than E°, because Q = (P<sub>CO<sub>2</sub></sub>)<sup>2</sup>/(P<sub>O<sub>2</sub></sub>)<sup>3</sup> = (2.0)<sup>2</sup>/(1.0)<sup>3</sup> = 4.0, which is greater than 1 (Q = 1 under standard conditions), and a cell potential is less than E° when Q &gt; 1. Accept reasoning with E = E° − (RT/nF) ln Q showing that ln Q &gt; 0, so E &lt; E°. A justification based on Le Châtelier's principle (\"the reaction shifts left\") does not earn the point."
+      }
+     ],
+     "model": "<p>Less than E°.</p><p>The liquids (CH<sub>3</sub>OH and H<sub>2</sub>O) do not appear in Q, so Q = (P<sub>CO<sub>2</sub></sub>)<sup>2</sup>/(P<sub>O<sub>2</sub></sub>)<sup>3</sup> = (2.0)<sup>2</sup>/(1.0)<sup>3</sup> = 4.0.</p><p>Under standard conditions Q = 1 and E = E°. Here Q &gt; 1, which means the mixture is closer to the products than at standard conditions, so the driving force of the cell reaction, and therefore the cell potential, is smaller: E &lt; E°. In the Nernst equation E = E° − (RT/nF) ln Q, ln 4.0 &gt; 0, so E is slightly less than E° (about 1.210 V compared with 1.213 V; the change is small because n = 12).</p>",
+     "errors": "<p>Saying the reaction \"shifts to the left\" uses Le Châtelier's principle, which applies to systems at equilibrium; an operating cell is not at equilibrium, so the reasoning must compare Q with 1. Writing Q upside down ((P<sub>O<sub>2</sub></sub>)<sup>3</sup>/(P<sub>CO<sub>2</sub></sub>)<sup>2</sup> = 0.25) leads to the wrong prediction. Including the liquids in Q, or forgetting the exponent 2 on P<sub>CO<sub>2</sub></sub>, does not change the direction here but shows a misunderstanding of Q. Saying the potential is unchanged because E° is a constant confuses E with E°.</p>"
+    }
+   ]
+  },
+  {
+   "id": "u9-frq2",
+   "kind": "long",
+   "points": 10,
+   "title": "A copper–silver cell: running it and recharging it",
+   "topics": [
+    "9.8",
+    "9.9",
+    "9.5",
+    "9.10",
+    "9.11",
+    "9.7",
+    "4.9"
+   ],
+   "intro": "<p>A student builds the galvanic cell shown below at 298 K. A copper electrode is placed in 1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>(aq), a silver electrode is placed in 1.0 M AgNO<sub>3</sub>(aq), the two solutions are connected by a salt bridge containing KNO<sub>3</sub>(aq), and the electrodes are connected through a voltmeter. Standard reduction potentials at 298 K are given in the table below.</p>",
+   "figures": [
+    {
+     "type": "cell",
+     "alt": "Galvanic cell. Left beaker: copper electrode in 1.0 M Cu(NO3)2. Right beaker: silver electrode in 1.0 M AgNO3. The beakers are joined by a KNO3(aq) salt bridge, and the electrodes are connected through a voltmeter. No reading is shown, and the anode and cathode are not labeled.",
+     "mode": "galvanic",
+     "left": {
+      "electrode": "Cu",
+      "solution": "1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>"
+     },
+     "right": {
+      "electrode": "Ag",
+      "solution": "1.0 M AgNO<sub>3</sub>"
+     },
+     "bridge": "KNO<sub>3</sub>(aq)",
+     "device": "voltmeter"
+    },
+    {
+     "type": "table",
+     "alt": "Standard reduction potentials at 298 K: Ag+ plus one electron gives Ag(s), +0.80 V; Cu2+ plus two electrons gives Cu(s), +0.34 V.",
+     "headers": [
+      "Half-reaction",
+      "E° (V)"
+     ],
+     "rows": [
+      [
+       "Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s)",
+       "+0.80"
+      ],
+      [
+       "Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s)",
+       "+0.34"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "points": 1,
+     "topic": "9.8",
+     "prompt": "<p>Write the balanced net ionic equation for the overall reaction that occurs as the galvanic cell operates.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct balanced equation: Cu(s) + 2 Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2 Ag(s). Accept the equation without state symbols. An equation that is not balanced for charge (Cu + Ag<sup>+</sup> → Cu<sup>2+</sup> + Ag), that is written in the reverse direction, or that includes NO<sub>3</sub><sup>−</sup> does not earn the point."
+      }
+     ],
+     "model": "<p>Ag<sup>+</sup> has the higher reduction potential (+0.80 V &gt; +0.34 V), so Ag<sup>+</sup> is reduced and Cu is oxidized.</p><p>Oxidation: Cu(s) → Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup><br>Reduction: 2 × [Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s)]</p><p>Overall: Cu(s) + 2 Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2 Ag(s)</p>",
+     "errors": "<p>Writing Cu + Ag<sup>+</sup> → Cu<sup>2+</sup> + Ag balances atoms but not charge (+1 on the left, +2 on the right); the silver half-reaction must be doubled so that 2 electrons are gained for every 2 lost. Writing the reverse reaction (Ag reducing Cu<sup>2+</sup>) picks the half-reaction with the lower reduction potential as the reduction. Including NO<sub>3</sub><sup>−</sup> or K<sup>+</sup> gives a complete ionic equation, not a net ionic equation.</p>"
+    },
+    {
+     "label": "(b)",
+     "points": 1,
+     "topic": "9.9",
+     "prompt": "<p>Calculate the value of the standard cell potential, E°<sub>cell</sub>.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value: E°<sub>cell</sub> = E°(cathode) − E°(anode) = +0.80 V − (+0.34 V) = +0.46 V. A response that multiplies the silver potential by 2 (giving 1.26 V) does not earn the point."
+      }
+     ],
+     "model": "<p>The cathode is the silver half-cell (reduction of Ag<sup>+</sup>) and the anode is the copper half-cell (oxidation of Cu).</p><p>E°<sub>cell</sub> = E°(cathode) − E°(anode) = +0.80 V − (+0.34 V) = +0.46 V</p><p>The potential of the silver half-reaction is not multiplied by 2: a reduction potential is an intensive property (energy per coulomb), so it does not depend on how many times the half-reaction is written.</p>",
+     "errors": "<p>Doubling E° for silver because its half-reaction is doubled gives 2(0.80) − 0.34 = 1.26 V. Subtracting in the wrong order gives −0.46 V, which would mean the reaction in part (a) is not thermodynamically favored. Adding the two reduction potentials gives 1.14 V.</p>",
+     "numeric": {
+      "value": 0.46,
+      "tol": 0.02,
+      "unit": "V"
+     }
+    },
+    {
+     "label": "(c)",
+     "points": 1,
+     "topic": "9.9",
+     "prompt": "<p>Calculate the value of ΔG°, in kJ/mol<sub>rxn</sub>, for the cell reaction.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value, consistent with parts (a) and (b): ΔG° = −nFE° = −(2 mol e<sup>−</sup>/mol<sub>rxn</sub>)(96,485 C/mol e<sup>−</sup>)(0.46 J/C) = −8.88 × 10<sup>4</sup> J/mol<sub>rxn</sub> = −88.8 kJ/mol<sub>rxn</sub>. Accept −88 to −89 kJ/mol<sub>rxn</sub>. A value with n = 1 or with the wrong sign does not earn the point."
+      }
+     ],
+     "model": "<p>In the balanced equation from part (a), 2 mol of electrons are transferred per mole of reaction (Cu → Cu<sup>2+</sup> + 2 e<sup>−</sup>), so n = 2.</p><p>ΔG° = −nFE° = −(2 mol e<sup>−</sup>/mol<sub>rxn</sub>)(96,485 C/mol e<sup>−</sup>)(0.46 V)</p><p>Since 1 V = 1 J/C: ΔG° = −88,800 J/mol<sub>rxn</sub> = −88.8 kJ/mol<sub>rxn</sub></p>",
+     "errors": "<p>Using n = 1 (from the silver half-reaction as written in the table) gives −44.4 kJ/mol<sub>rxn</sub>. Using E° = 1.26 V gives −243 kJ/mol<sub>rxn</sub>. Reporting −88,800 with the unit kJ, or forgetting the minus sign (a positive ΔG° would contradict a positive E°), also loses the point.</p>",
+     "numeric": {
+      "value": -88.8,
+      "tol": 0.02,
+      "unit": "kJ/mol<sub>rxn</sub>"
+     }
+    },
+    {
+     "label": "(d)",
+     "points": 1,
+     "topic": "9.5",
+     "prompt": "<p>Calculate the value of the equilibrium constant, K, for the cell reaction at 298 K. Then state what the magnitude of K indicates about the relative amounts of reactants and products in the equilibrium mixture.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value, consistent with part (c), and a correct interpretation: ln K = −ΔG°/(RT) = (8.88 × 10<sup>4</sup> J/mol<sub>rxn</sub>)/[(8.314 J/(mol<sub>rxn</sub>·K))(298 K)] = 35.8, so K = 3.6 × 10<sup>15</sup>; K ≫ 1, so products are strongly favored: at equilibrium almost all of the Ag<sup>+</sup> has been converted, and [Cu<sup>2+</sup>] is far greater than [Ag<sup>+</sup>]<sup>2</sup>. Accept 3.6 × 10<sup>15</sup> to 3.7 × 10<sup>15</sup> (3.7 × 10<sup>15</sup> comes from the rounded value −88.8 kJ/mol<sub>rxn</sub>) or any value consistent with the ΔG° from part (c); K is very sensitive to rounding of ΔG°."
+      }
+     ],
+     "model": "<p>ΔG° = −RT ln K, so ln K = −ΔG°/(RT)</p><p>ln K = −(−88,766 J/mol<sub>rxn</sub>) ÷ [(8.314 J/(mol<sub>rxn</sub>·K))(298 K)] = 35.8</p><p>K = e<sup>35.8</sup> = 3.6 × 10<sup>15</sup></p><p>Because K is much greater than 1, the equilibrium mixture consists almost entirely of products: the reaction goes essentially to completion, leaving only a tiny concentration of Ag<sup>+</sup>(aq).</p>",
+     "errors": "<p>Using ΔG° in kJ with R in J/(mol·K) gives ln K = 0.0358 and K ≈ 1.04, which would wrongly suggest similar amounts of reactants and products. Dropping the minus sign gives K = 2.8 × 10<sup>−16</sup> (reactants favored), which contradicts ΔG° &lt; 0. Using 25 instead of 298 K gives an absurdly large exponent. A correct K without a statement about the equilibrium mixture does not earn the point.</p>",
+     "numeric": {
+      "value": 3600000000000000.0,
+      "tol": 0.15
+     }
+    },
+    {
+     "label": "(e)",
+     "points": 1,
+     "topic": "9.8",
+     "prompt": "<p>Identify the electrode that is the anode in the galvanic cell. Then state whether NO<sub>3</sub><sup>−</sup> ions in the salt bridge move toward the copper half-cell or toward the silver half-cell as the cell operates, and justify your answer in terms of the charge balance in the two solutions.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct anode and direction with a valid justification: the copper electrode is the anode (Cu is oxidized to Cu<sup>2+</sup>); NO<sub>3</sub><sup>−</sup> ions move toward the copper half-cell, because the formation of Cu<sup>2+</sup> ions there adds positive charge to that solution (while removal of Ag<sup>+</sup> at the cathode leaves excess negative charge in the silver solution), and the anions migrate to keep each solution electrically neutral. Accept \"toward the anode.\" A justification stating that NO<sub>3</sub><sup>−</sup> is attracted to the copper metal or to electrons, or that ions carry electrons through the bridge, does not earn the point."
+      }
+     ],
+     "model": "<p>The copper electrode is the anode, because oxidation, Cu(s) → Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup>, occurs there.</p><p>NO<sub>3</sub><sup>−</sup> ions move toward the copper half-cell. As the cell runs, Cu<sup>2+</sup> ions enter the copper solution, which would build up excess positive charge, while Ag<sup>+</sup> ions leave the silver solution as they are reduced, which would leave excess NO<sub>3</sub><sup>−</sup>. Anions from the salt bridge migrate into the copper compartment (and K<sup>+</sup> ions into the silver compartment), keeping both solutions electrically neutral so that current can continue to flow.</p><p>Completed diagram: Cu labeled anode, Ag labeled cathode, e<sup>−</sup> arrows from Cu to Ag on the wire, NO<sub>3</sub><sup>−</sup> arrow toward the Cu beaker and K<sup>+</sup> arrow toward the Ag beaker in the salt bridge.</p>",
+     "modelFigures": [
+      {
+       "type": "cell",
+       "alt": "Completed galvanic cell diagram. The copper electrode on the left is labeled anode and the silver electrode on the right is labeled cathode. Arrows on the wire show electrons moving from copper to silver. In the salt bridge, NO3− ions move toward the copper beaker and K+ ions move toward the silver beaker.",
+       "mode": "galvanic",
+       "left": {
+        "electrode": "Cu",
+        "solution": "1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>",
+        "label": "Anode"
+       },
+       "right": {
+        "electrode": "Ag",
+        "solution": "1.0 M AgNO<sub>3</sub>",
+        "label": "Cathode"
+       },
+       "bridge": "KNO<sub>3</sub>(aq)",
+       "device": "voltmeter",
+       "electrons": "left-to-right",
+       "ions": {
+        "anions": "left",
+        "cations": "right",
+        "anionLabel": "NO<sub>3</sub><sup>−</sup>",
+        "cationLabel": "K<sup>+</sup>"
+       }
+      }
+     ],
+     "errors": "<p>Choosing silver as the anode because it is the electrode with the larger potential reverses the definition: the half-cell with the higher reduction potential is where reduction occurs. Saying NO<sub>3</sub><sup>−</sup> moves toward silver \"to replace the Ag<sup>+</sup> ions\" sends anions toward the cathode, which would increase the charge imbalance. Saying that electrons move through the salt bridge, or that NO<sub>3</sub><sup>−</sup> is attracted by the copper metal itself, misdescribes how the circuit is completed.</p>"
+    },
+    {
+     "label": "(f)",
+     "points": 1,
+     "topic": "9.10",
+     "prompt": "<p>The student builds a second cell that is identical except that the 1.0 M Cu(NO<sub>3</sub>)<sub>2</sub> is replaced with 0.010 M Cu(NO<sub>3</sub>)<sub>2</sub>. Predict whether the initial cell potential of the second cell is greater than, less than, or equal to 0.46 V. Justify your prediction in terms of the reaction quotient, Q.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct prediction with a valid justification, consistent with part (a): greater than 0.46 V, because Q = [Cu<sup>2+</sup>]/[Ag<sup>+</sup>]<sup>2</sup> = 0.010/(1.0)<sup>2</sup> = 0.010, which is less than 1, and the cell potential is greater than E° when Q &lt; 1. Accept the Nernst equation used to support the reasoning (E = 0.46 V − (RT/2F) ln 0.010 ≈ 0.52 V). A justification based on Le Châtelier's principle, or on the number of ions available to carry current, does not earn the point."
+      }
+     ],
+     "model": "<p>Greater than 0.46 V.</p><p>For Cu(s) + 2 Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2 Ag(s), Q = [Cu<sup>2+</sup>]/[Ag<sup>+</sup>]<sup>2</sup> (solids are omitted).</p><p>Q = 0.010/(1.0)<sup>2</sup> = 0.010. Under standard conditions Q = 1 and E = E° = 0.46 V. Here Q &lt; 1: the mixture is farther from equilibrium (K = 3.6 × 10<sup>15</sup>) than the standard mixture, so the reaction has a greater driving force and E &gt; E°.</p><p>Support from the Nernst equation: E = E° − (RT/nF) ln Q = 0.46 V − [(8.314)(298)/((2)(96,485))] ln(0.010) = 0.46 V + 0.059 V ≈ 0.52 V.</p>",
+     "errors": "<p>Writing Q upside down ([Ag<sup>+</sup>]<sup>2</sup>/[Cu<sup>2+</sup>] = 100) leads to the prediction \"less than.\" Arguing that the reaction \"shifts right\" uses Le Châtelier's principle, which does not apply to a cell that is not at equilibrium. Predicting a smaller potential because \"fewer ions carry less current\" confuses current with potential. Predicting no change because E° does not depend on concentration confuses E with E°.</p>"
+    },
+    {
+     "label": "(g)",
+     "points": 2,
+     "topic": "9.11",
+     "prompt": "<p>The original cell is allowed to operate for several hours. The student then replaces the voltmeter with an external power supply, as shown below, and passes a constant current of 0.750 A through the cell so that Cu<sup>2+</sup> ions are reduced and copper metal is redeposited on the copper electrode.</p><p>Calculate the time, in seconds, needed to deposit 0.500 g of Cu on the copper electrode.</p>",
+     "figures": [
+      {
+       "type": "cell",
+       "alt": "Recharging setup. The same two beakers: copper electrode in Cu(NO3)2 solution on the left and silver electrode in AgNO3 solution on the right, joined by the KNO3(aq) salt bridge. The voltmeter has been replaced by an external power supply. Arrows on the wire show electrons moving from the silver electrode to the copper electrode.",
+       "mode": "electrolytic",
+       "left": {
+        "electrode": "Cu",
+        "solution": "Cu(NO<sub>3</sub>)<sub>2</sub>(aq)"
+       },
+       "right": {
+        "electrode": "Ag",
+        "solution": "AgNO<sub>3</sub>(aq)"
+       },
+       "bridge": "KNO<sub>3</sub>(aq)",
+       "device": "power",
+       "electrons": "right-to-left"
+      }
+     ],
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct number of moles of electrons: mol Cu = 0.500 g ÷ 63.55 g/mol = 7.87 × 10<sup>−3</sup> mol; Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu, so mol e<sup>−</sup> = 2(7.87 × 10<sup>−3</sup>) = 1.57 × 10<sup>−2</sup> mol e<sup>−</sup>."
+      },
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated time, consistent with the number of moles of electrons: q = (1.574 × 10<sup>−2</sup> mol e<sup>−</sup>)(96,485 C/mol e<sup>−</sup>) = 1.52 × 10<sup>3</sup> C; t = q/I = (1.52 × 10<sup>3</sup> C)/(0.750 C/s) = 2.02 × 10<sup>3</sup> s. Accept 2.02 × 10<sup>3</sup> to 2.03 × 10<sup>3</sup> s. An answer reported only in minutes (33.7 min) does not earn the point, because seconds were asked for."
+      }
+     ],
+     "model": "<p>mol Cu = 0.500 g × (1 mol/63.55 g) = 7.868 × 10<sup>−3</sup> mol Cu</p><p>Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s), so mol e<sup>−</sup> = 2 × 7.868 × 10<sup>−3</sup> = 1.574 × 10<sup>−2</sup> mol e<sup>−</sup></p><p>q = (1.574 × 10<sup>−2</sup> mol e<sup>−</sup>)(96,485 C/mol e<sup>−</sup>) = 1.518 × 10<sup>3</sup> C</p><p>I = q/t, so t = q/I = (1.518 × 10<sup>3</sup> C)/(0.750 C/s) = 2.02 × 10<sup>3</sup> s (about 33.7 min)</p>",
+     "errors": "<p>Ignoring the 2 electrons per Cu atom gives 1.01 × 10<sup>3</sup> s; dividing by 2 instead of multiplying gives 506 s. Using the molar mass of silver, or of Cu(NO<sub>3</sub>)<sub>2</sub>, gives the wrong number of moles. Multiplying q by the current instead of dividing gives a quantity with units of C·A, not seconds.</p>",
+     "numeric": {
+      "value": 2024,
+      "tol": 0.01,
+      "unit": "s"
+     }
+    },
+    {
+     "label": "(h)",
+     "points": 1,
+     "topic": "9.8",
+     "prompt": "<p>During the recharging process shown in part (g), identify the electrode that is the anode, and write the balanced half-reaction for the process that occurs at that electrode.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct electrode and half-reaction: the silver electrode is the anode, Ag(s) → Ag<sup>+</sup>(aq) + e<sup>−</sup>. Accept 2 Ag(s) → 2 Ag<sup>+</sup>(aq) + 2 e<sup>−</sup>. Identifying the copper electrode as the anode, or writing a reduction half-reaction, does not earn the point."
+      }
+     ],
+     "model": "<p>The silver electrode is the anode. In both galvanic and electrolytic cells the anode is the electrode where oxidation occurs; during recharging Cu<sup>2+</sup> is reduced at the copper electrode (the cathode), so oxidation must occur at the silver electrode, which is also the electrode that electrons leave in the diagram.</p><p>Ag(s) → Ag<sup>+</sup>(aq) + e<sup>−</sup></p>",
+     "errors": "<p>Keeping copper as the anode because it was the anode in the galvanic cell forgets that the names follow the process: when the reaction is reversed, oxidation moves to the silver electrode. Writing Ag<sup>+</sup> + e<sup>−</sup> → Ag shows a reduction, which happens at a cathode. Writing Cu → Cu<sup>2+</sup> + 2 e<sup>−</sup> describes the discharging reaction, not recharging.</p>"
+    },
+    {
+     "label": "(i)",
+     "points": 1,
+     "topic": "9.7",
+     "prompt": "<p>A classmate suggests recharging the cell with a 0.30 V power supply. Assuming standard concentrations, explain why the power supply must provide a potential greater than 0.46 V. Your explanation should refer to the sign of ΔG° for the reaction that occurs during recharging.</p>",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For a valid explanation, consistent with part (c): the recharging reaction, Cu<sup>2+</sup>(aq) + 2 Ag(s) → Cu(s) + 2 Ag<sup>+</sup>(aq), is the reverse of the cell reaction, so ΔG° = +88.8 kJ/mol<sub>rxn</sub> (E° = −0.46 V) and it is not thermodynamically favored; it can occur only if an external source supplies at least that much energy, which requires an applied potential greater than 0.46 V (a 0.30 V supply provides only about 2(96,485)(0.30) = 57.9 kJ per mol<sub>rxn</sub>, less than 88.8 kJ). Accept an explanation that the applied potential must exceed the 0.46 V that the cell itself produces in the opposite direction, provided the positive ΔG° is cited."
+      }
+     ],
+     "model": "<p>During recharging the reaction is reversed: Cu<sup>2+</sup>(aq) + 2 Ag(s) → Cu(s) + 2 Ag<sup>+</sup>(aq). For this reaction ΔG° = +88.8 kJ/mol<sub>rxn</sub> and E° = −0.46 V, so it is not thermodynamically favored and will not occur on its own.</p><p>An external energy source can drive an unfavored reaction only if it supplies at least +88.8 kJ of electrical work for each mole of reaction. The work supplied is nFE<sub>applied</sub>, so E<sub>applied</sub> must be greater than 88.8 × 10<sup>3</sup> J ÷ [(2)(96,485 C)] = 0.46 V.</p><p>A 0.30 V supply provides only (2)(96,485 C)(0.30 V) = 5.79 × 10<sup>4</sup> J = 57.9 kJ per mole of reaction, less than 88.8 kJ. The cell's own 0.46 V would win, and the thermodynamically favored discharging reaction (Cu dissolving, Ag depositing) would continue instead.</p>",
+     "errors": "<p>Saying that 0.46 V is needed \"to overcome the activation energy\" confuses thermodynamics with kinetics. Stating that ΔG° for recharging is negative (copying the sign from part (c)) misses that reversing a reaction reverses the sign of ΔG°. Saying the power supply makes ΔG° negative is incorrect: ΔG° of the reaction is unchanged; the external source supplies the energy needed to drive the unfavored reaction.</p>"
+    }
+   ]
+  }
+ ]
+}

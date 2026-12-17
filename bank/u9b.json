@@ -1,0 +1,372 @@
+{
+  "kind": "mcq",
+  "packet": "u9b",
+  "unit": 9,
+  "sets": {
+    "s1": {
+      "intro": "<p>A galvanic cell is built at 298 K as shown below. The left half-cell is a copper electrode in 1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>(aq). The right half-cell is an inert platinum electrode in a solution that is 1.0 M in both Fe(NO<sub>3</sub>)<sub>3</sub> and Fe(NO<sub>3</sub>)<sub>2</sub>. The half-cells are joined by a KNO<sub>3</sub>(aq) salt bridge, and the electrodes are connected through a voltmeter. Standard reduction potentials are given in the table.</p>",
+      "figures": [
+        {
+          "type": "cell",
+          "alt": "Galvanic cell: on the left a copper electrode in 1.0 M copper(II) nitrate; on the right a platinum electrode in a solution 1.0 M in iron(III) nitrate and 1.0 M in iron(II) nitrate; a potassium nitrate salt bridge joins the beakers and a voltmeter is on the wire. The electrodes are not labeled anode or cathode.",
+          "mode": "galvanic",
+          "left": { "electrode": "Cu", "solution": "1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>" },
+          "right": { "electrode": "Pt", "solution": "1.0 M Fe(NO<sub>3</sub>)<sub>3</sub> + 1.0 M Fe(NO<sub>3</sub>)<sub>2</sub>" },
+          "bridge": "KNO<sub>3</sub>(aq)",
+          "device": "voltmeter"
+        },
+        {
+          "type": "table",
+          "alt": "Standard reduction potentials at 298 K: iron(III) plus one electron gives iron(II), +0.77 V; copper(II) plus two electrons gives copper metal, +0.34 V.",
+          "headers": ["Half-reaction", "E° (V)"],
+          "rows": [
+            ["Fe<sup>3+</sup>(aq) + e<sup>−</sup> → Fe<sup>2+</sup>(aq)", "+0.77"],
+            ["Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s)", "+0.34"]
+          ]
+        }
+      ]
+    }
+  },
+  "questions": [
+    {
+      "id": "u9b-01",
+      "topic": "9.1",
+      "skill": "justify",
+      "difficulty": 2,
+      "stem": "<p>A sealed, rigid container holds a fixed amount of N<sub>2</sub>(g). The distribution of molecular speeds in the sample at 300 K and at 600 K is shown below.</p>",
+      "figures": [
+        {
+          "type": "mb",
+          "alt": "Two Maxwell–Boltzmann speed distributions for the same nitrogen sample: the 300 K curve is tall and narrow with its peak at a lower speed; the 600 K curve is lower and broader, with its peak at a higher speed and a longer tail toward high speeds.",
+          "xLabel": "Molecular speed",
+          "yLabel": "Number of molecules",
+          "curves": [{ "label": "300 K", "peak": 1.0 }, { "label": "600 K", "peak": 1.41 }]
+        }
+      ],
+      "ask": "<p>Which of the following correctly compares the entropy of the sample at the two temperatures and gives the best explanation?</p>",
+      "choices": [
+        "S is greater at 600 K, because the faster-moving molecules spread out into a larger volume of the container.",
+        "S is greater at 600 K, because the molecules' kinetic energies are spread over a wider range of values, so energy is more dispersed.",
+        "S is the same at both temperatures, because the number of molecules and the volume of the container do not change.",
+        "S is less at 600 K, because the lower peak of the 600 K curve means that fewer molecules occupy the available energy states."
+      ],
+      "answer": 1,
+      "solution": "<p>Entropy increases when matter is more dispersed or when energy is more dispersed (spread over more accessible energy states).</p><p>The container is sealed and rigid, so the number of molecules and the volume are the same at both temperatures: matter dispersal does not change.</p><p>The 600 K curve is broader: the molecules have a much wider range of speeds, and therefore of kinetic energies. The energy of the sample is distributed over more accessible energy states, so S is greater at 600 K.</p><p>Both curves enclose the same area because they describe the same number of molecules; the lower peak only means the molecules are spread over more speeds.</p>",
+      "rationales": [
+        "The container is rigid, so the gas fills the same volume at both temperatures and matter dispersal is unchanged. The entropy increase comes from the wider spread of molecular energies, not from a larger volume.",
+        "Correct. The broader 600 K distribution shows kinetic energy spread over more energy states, so energy is more dispersed and the entropy is greater.",
+        "A fixed number of molecules in a fixed volume fixes matter dispersal, but entropy also depends on energy dispersal. Heating broadens the range of molecular energies, so S increases with temperature.",
+        "A lower peak does not mean fewer molecules: both curves enclose the same area because the sample is the same. The lower, broader curve shows molecules spread over more speeds, which means greater entropy."
+      ],
+      "takeaway": "Higher temperature broadens the distribution of particle kinetic energies, so energy is more dispersed and entropy is greater, even at fixed volume and amount."
+    },
+    {
+      "id": "u9b-02",
+      "topic": "9.3",
+      "also": ["9.2", "6.8"],
+      "skill": "calc",
+      "difficulty": 3,
+      "stem": "<p>Lime, CaO(s), is made by heating limestone in a kiln.</p><p>CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g)</p><p>The standard enthalpies of formation are CaCO<sub>3</sub>(s) −1206.9 kJ/mol, CaO(s) −635.1 kJ/mol and CO<sub>2</sub>(g) −393.5 kJ/mol. The standard molar entropies are CaCO<sub>3</sub>(s) 91.7 J/(mol·K), CaO(s) 38.1 J/(mol·K) and CO<sub>2</sub>(g) 213.8 J/(mol·K). Assuming that ΔH° and ΔS° do not change with temperature, what is the minimum temperature that must be exceeded for the decomposition to be thermodynamically favored under standard conditions?</p>",
+      "choices": ["1.11 K", "708 K", "840 K", "1.11 × 10<sup>3</sup> K"],
+      "ordered": true,
+      "answer": 3,
+      "solution": "<p>ΔH° = [(−635.1) + (−393.5)] − (−1206.9) = +178.3 kJ/mol<sub>rxn</sub></p><p>ΔS° = (38.1 + 213.8) − 91.7 = +160.2 J/(mol·K) = +0.1602 kJ/(mol·K)</p><p>Both are positive, so ΔG° = ΔH° − TΔS° is negative only when TΔS° &gt; ΔH°. At the crossover temperature ΔG° = 0:</p><p>T = ΔH°/ΔS° = (178.3 kJ/mol<sub>rxn</sub>) ÷ (0.1602 kJ/(mol·K)) = 1.11 × 10<sup>3</sup> K</p><p>Above about 1113 K the decomposition is thermodynamically favored.</p>",
+      "rationales": [
+        "This divides 178.3 kJ by 160.2 J/K without converting ΔS° to kJ/K (178.3 ÷ 160.2 = 1.11). The energy units must match: 178.3 kJ is 178,300 J, so T is 1000 times larger.",
+        "This leaves out the entropy of CaCO<sub>3</sub>: ΔS° = 38.1 + 213.8 = 251.9 J/(mol·K), and 178,300 ÷ 251.9 = 708 K. ΔS° is products minus reactants, so S° of CaCO<sub>3</sub> must be subtracted.",
+        "This is the correct crossover, 1113 K, with 273 subtracted: the Celsius temperature labeled as kelvin. T = ΔH°/ΔS° already comes out in kelvin because ΔS° is expressed per kelvin.",
+        "Correct. ΔH° = +178.3 kJ/mol<sub>rxn</sub> and ΔS° = +0.1602 kJ/(mol·K), so T = 178.3 ÷ 0.1602 = 1.11 × 10<sup>3</sup> K, above which TΔS° outweighs ΔH°."
+      ],
+      "takeaway": "For a crossover temperature, put ΔH° and ΔS° in the same energy unit before dividing; T = ΔH°/ΔS° comes out directly in kelvin."
+    },
+    {
+      "id": "u9b-03",
+      "topic": "9.9",
+      "also": ["9.5"],
+      "skill": "justify",
+      "difficulty": 2,
+      "stem": "<p>A student places a piece of copper metal in 1.0 M HCl(aq) at 25°C and asks whether the following reaction is thermodynamically favored under standard conditions.</p><p>Cu(s) + 2 H<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + H<sub>2</sub>(g)</p><p>The standard reduction potentials are E°(Cu<sup>2+</sup>/Cu) = +0.34 V and E°(H<sup>+</sup>/H<sub>2</sub>) = 0.00 V. Which of the following is the correct prediction with a valid justification?</p>",
+      "choices": [
+        "Favored, because H<sup>+</sup> ions in a strong acid oxidize metals, so ΔG° &lt; 0 when any metal is placed in the acid",
+        "Favored, because E° = 0.34 V − 0.00 V = +0.34 V, so ΔG° &lt; 0 and K &gt; 1",
+        "Not favored, because E° = 0.00 V − 0.34 V = −0.34 V, so ΔG° &gt; 0 and K &lt; 1",
+        "Not favored, because Cl<sup>−</sup> ions cannot be reduced, so no species in the acid can accept electrons from Cu"
+      ],
+      "answer": 2,
+      "solution": "<p>In the reaction as written, Cu is oxidized (the anode half-reaction) and H<sup>+</sup> is reduced (the cathode half-reaction).</p><p>E° = E°(cathode) − E°(anode) = 0.00 V − (+0.34 V) = −0.34 V</p><p>Because ΔG° = −nFE°, a negative E° gives a positive ΔG° (here −(2)(96,485)(−0.34) J ≈ +66 kJ/mol<sub>rxn</sub>), and ΔG° &gt; 0 means K &lt; 1.</p><p>The reaction is not thermodynamically favored: H<sup>+</sup> is a weaker oxidizing agent than Cu<sup>2+</sup>, so it cannot oxidize copper, and copper does not dissolve in 1.0 M HCl.</p>",
+      "rationales": [
+        "This overgeneralizes from metals such as Zn and Mg, whose reduction potentials are negative. H<sup>+</sup> (0.00 V) can oxidize only metals with E° below 0.00 V; Cu<sup>2+</sup>/Cu is +0.34 V, so copper is not oxidized.",
+        "This subtracts in the wrong order, treating copper as the cathode. In the reaction as written Cu is oxidized, so it is the anode: E° = E°(cathode) − E°(anode) = 0.00 − 0.34 = −0.34 V.",
+        "Correct. Cu is the anode and H<sup>+</sup> is reduced at the cathode, so E° = 0.00 − 0.34 = −0.34 V; a negative E° means ΔG° = −nFE° &gt; 0 and K &lt; 1.",
+        "The conclusion is right but the reason is not: Cl<sup>−</sup> is a spectator ion, and the species that would accept electrons is H<sup>+</sup>. The reaction is unfavored because H<sup>+</sup>/H<sub>2</sub> has a lower reduction potential than Cu<sup>2+</sup>/Cu."
+      ],
+      "takeaway": "Assign anode and cathode from the equation as written, then E° = E°(cathode) − E°(anode); E° &lt; 0 means ΔG° &gt; 0 and K &lt; 1."
+    },
+    {
+      "id": "u9b-04",
+      "topic": "9.5",
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>For the reaction H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g), the equilibrium constant is K = 54 at 425°C. What is the value of ΔG° for the reaction at 425°C?</p>",
+      "choices": ["−23.1 kJ/mol<sub>rxn</sub>", "−14.1 kJ/mol<sub>rxn</sub>", "−10.1 kJ/mol<sub>rxn</sub>", "+23.1 kJ/mol<sub>rxn</sub>"],
+      "ordered": true,
+      "answer": 0,
+      "solution": "<p>Convert to kelvin: T = 425 + 273 = 698 K.</p><p>ΔG° = −RT ln K = −(8.314 J/(mol·K))(698 K)(ln 54)</p><p>ln 54 = 3.99, so ΔG° = −2.31 × 10<sup>4</sup> J/mol<sub>rxn</sub> = −23.1 kJ/mol<sub>rxn</sub></p><p>The negative value agrees with K &gt; 1: products are favored at equilibrium at this temperature.</p>",
+      "rationales": [
+        "Correct. With T = 698 K, ΔG° = −(8.314)(698)(ln 54) = −2.31 × 10<sup>4</sup> J/mol<sub>rxn</sub> = −23.1 kJ/mol<sub>rxn</sub>, negative because K &gt; 1.",
+        "This uses the Celsius temperature: −(8.314)(425)(ln 54) = −14.1 kJ. Thermodynamic equations need absolute temperature, so 425°C must first be converted to 698 K.",
+        "This uses the base-10 logarithm: −(8.314)(698)(log 54) = −10.1 kJ. The relationship ΔG° = −RT ln K requires the natural logarithm.",
+        "This drops the minus sign in ΔG° = −RT ln K. Since K &gt; 1, ln K is positive and ΔG° must be negative; a positive ΔG° would correspond to K &lt; 1."
+      ],
+      "takeaway": "In ΔG° = −RT ln K use kelvin, the natural logarithm and R in joules; K &gt; 1 always gives a negative ΔG°."
+    },
+    {
+      "id": "u9b-05",
+      "topic": "9.6",
+      "also": ["3.10"],
+      "skill": "concept",
+      "difficulty": 2,
+      "stem": "<p>When octane, C<sub>8</sub>H<sub>18</sub>(l), is shaken with water and allowed to stand, two separate liquid layers form. Almost none of the octane dissolves, even though mixing two liquids would disperse their molecules. Which of the following best explains why mixing octane with water is not thermodynamically favored?</p>",
+      "choices": [
+        "Octane is less dense than water, so gravity keeps the two liquids in separate layers no matter how strongly their molecules attract each other.",
+        "Octane molecules are too large to fit into the spaces between water molecules, so they cannot be spread out evenly through the water.",
+        "Separating octane molecules from one another is endothermic, and a process that absorbs energy can never be thermodynamically favored.",
+        "Hydrogen bonds between water molecules would be replaced by weaker water–octane attractions, and water would become more ordered around octane."
+      ],
+      "answer": 3,
+      "solution": "<p>Whether mixing is favored depends on ΔG = ΔH − TΔS for the whole process.</p><p>Enthalpy: water molecules cannot hydrogen-bond to octane. The only water–octane attractions are weak dipole–induced dipole and London dispersion forces, which cannot make up for the water–water hydrogen bonds disrupted to make room for octane, so mixing gains no favorable enthalpy change.</p><p>Entropy: to keep as many hydrogen bonds as possible, water molecules next to nonpolar octane arrange into ordered cages. This ordering cancels the dispersal gained by mixing and can even make ΔS of mixing negative.</p><p>With no favorable ΔH and no entropy gain, ΔG of mixing is positive, so the liquids stay separate.</p>",
+      "rationales": [
+        "Density decides which layer is on top, not whether the liquids mix: ethanol is less dense than water and still mixes completely. Mixing depends on the attractions broken and formed and on the entropy change.",
+        "Molecular size does not prevent mixing; sucrose molecules, larger than octane, dissolve readily in water. What matters is that octane cannot form attractions with water strong enough to replace the hydrogen bonds that must break.",
+        "Endothermic processes can be favored when TΔS is large enough; NH<sub>4</sub>NO<sub>3</sub> dissolves although dissolving absorbs energy. Octane and water fail to mix because weak water–octane attractions and ordering of water leave ΔG &gt; 0, not because energy is absorbed.",
+        "Correct. Breaking strong water–water hydrogen bonds is not repaid by weak water–octane attractions, and ordering of water around octane cancels the entropy gain of mixing, so ΔG of mixing is positive."
+      ],
+      "takeaway": "For dissolving, weigh the attractions broken against those formed (ΔH) and the change in dispersal, including ordering of water (ΔS), before judging ΔG."
+    },
+    {
+      "id": "u9b-06",
+      "topic": "9.7",
+      "also": ["9.5"],
+      "skill": "calc",
+      "difficulty": 1,
+      "stem": "<p>In some organisms the synthesis of sucrose is coupled to the hydrolysis of ATP. Data for the two reactions at 298 K are given.</p><p>Reaction 1: glucose + fructose → sucrose + H<sub>2</sub>O; ΔG°<sub>1</sub> = +27.0 kJ/mol<sub>rxn</sub>; K<sub>1</sub> = 1.8 × 10<sup>−5</sup></p><p>Reaction 2: ATP + H<sub>2</sub>O → ADP + P<sub>i</sub>; ΔG°<sub>2</sub> = −30.5 kJ/mol<sub>rxn</sub>; K<sub>2</sub> = 2.2 × 10<sup>5</sup></p><p>Which of the following gives ΔG° and K at 298 K for the overall reaction glucose + fructose + ATP → sucrose + ADP + P<sub>i</sub>?</p>",
+      "choices": [
+        "ΔG° = −3.5 kJ/mol<sub>rxn</sub>; K ≈ 2.2 × 10<sup>5</sup>",
+        "ΔG° = −3.5 kJ/mol<sub>rxn</sub>; K ≈ 4.0",
+        "ΔG° = +57.5 kJ/mol<sub>rxn</sub>; K ≈ 4.0",
+        "ΔG° = −57.5 kJ/mol<sub>rxn</sub>; K ≈ 1.2 × 10<sup>10</sup>"
+      ],
+      "answer": 1,
+      "solution": "<p>Adding Reaction 1 and Reaction 2 cancels H<sub>2</sub>O (a product of Reaction 1 and a reactant of Reaction 2) and gives the overall reaction.</p><p>When reactions are added, their ΔG° values add: ΔG° = (+27.0) + (−30.5) = −3.5 kJ/mol<sub>rxn</sub>.</p><p>Because ΔG° = −RT ln K, adding ΔG° values adds the ln K values, so the K values multiply: K = K<sub>1</sub>K<sub>2</sub> = (1.8 × 10<sup>−5</sup>)(2.2 × 10<sup>5</sup>) = 4.0.</p><p>ΔG° &lt; 0 and K &gt; 1: coupling to ATP hydrolysis makes sucrose synthesis thermodynamically favored.</p>",
+      "rationales": [
+        "ΔG° is right, but K was found by adding K<sub>1</sub> + K<sub>2</sub> ≈ 2.2 × 10<sup>5</sup>. Since ln K is proportional to −ΔG°, adding ΔG° values multiplies the equilibrium constants.",
+        "Correct. Adding the reactions adds ΔG° (27.0 − 30.5 = −3.5 kJ/mol<sub>rxn</sub>) and multiplies K ((1.8 × 10<sup>−5</sup>)(2.2 × 10<sup>5</sup>) = 4.0).",
+        "+57.5 kJ comes from subtracting ΔG°<sub>2</sub> from ΔG°<sub>1</sub>, 27.0 − (−30.5). The reactions are added, so their ΔG° values add; besides, a positive ΔG° cannot go with K &gt; 1.",
+        "−57.5 kJ and K<sub>2</sub>/K<sub>1</sub> correspond to reversing Reaction 1 before adding (−30.5 − 27.0). Reaction 1 runs forward in the overall reaction, so it is added as written."
+      ],
+      "takeaway": "When reactions are added, add their ΔG° values and multiply their K values; reversing a reaction changes the sign of ΔG° and inverts K."
+    },
+    {
+      "id": "u9b-07",
+      "topic": "9.8",
+      "skill": "justify",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>As the cell operates, in which direction do K<sup>+</sup> ions in the salt bridge move, and why?</p>",
+      "choices": [
+        "Toward the Pt compartment, because the reduction of Fe<sup>3+</sup> to Fe<sup>2+</sup> there removes positive charge from that solution",
+        "Toward the Cu compartment, because cations are attracted to the anode, where the oxidation of Cu releases electrons",
+        "Toward the Pt compartment, because K<sup>+</sup> ions are reduced to potassium metal on the surface of the Pt electrode",
+        "Toward neither compartment, because Pt does not react, so no charge imbalance develops in the right compartment"
+      ],
+      "answer": 0,
+      "solution": "<p>Fe<sup>3+</sup>/Fe<sup>2+</sup> has the higher reduction potential (+0.77 V versus +0.34 V), so Fe<sup>3+</sup> is reduced at the Pt electrode (cathode) and Cu is oxidized at the Cu electrode (anode):</p><p>Cu(s) + 2 Fe<sup>3+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2 Fe<sup>2+</sup>(aq)</p><p>In the right compartment each Fe<sup>3+</sup> becomes Fe<sup>2+</sup>, so positive charge is lost and NO<sub>3</sub><sup>−</sup> is left in excess. In the left compartment Cu<sup>2+</sup> ions form, adding positive charge.</p><p>To keep both solutions electrically neutral, K<sup>+</sup> ions migrate toward the Pt (cathode) compartment and NO<sub>3</sub><sup>−</sup> ions migrate toward the Cu (anode) compartment.</p>",
+      "rationales": [
+        "Correct. Fe<sup>3+</sup> is reduced at the Pt cathode, lowering the positive charge in that solution, so K<sup>+</sup> moves toward the Pt compartment to keep it neutral.",
+        "The Cu compartment gains positive charge as Cu<sup>2+</sup> forms, so cations move away from it and NO<sub>3</sub><sup>−</sup> moves toward it. Ions migrate to restore neutrality, not toward the electrode that releases electrons.",
+        "The direction is right, but K<sup>+</sup> is not reduced: it is far harder to reduce than Fe<sup>3+</sup>, so Fe<sup>3+</sup> is the species that gains electrons at Pt. K<sup>+</sup> only carries charge into the compartment.",
+        "An inert electrode does not react itself, but it is the site where Fe<sup>3+</sup> gains electrons. Converting Fe<sup>3+</sup> to Fe<sup>2+</sup> changes the charge of that solution, so ions must migrate."
+      ],
+      "takeaway": "In the salt bridge, cations move toward the cathode compartment and anions toward the anode compartment, even when the cathode is an inert electrode."
+    },
+    {
+      "id": "u9b-08",
+      "topic": "9.9",
+      "also": ["9.8"],
+      "skill": "calc",
+      "difficulty": 2,
+      "set": "s1",
+      "stem": "<p>What is the value of ΔG° for the reaction that occurs as the cell operates?</p>",
+      "choices": ["−232 kJ/mol<sub>rxn</sub>", "−166 kJ/mol<sub>rxn</sub>", "−83.0 kJ/mol<sub>rxn</sub>", "−41.5 kJ/mol<sub>rxn</sub>"],
+      "ordered": true,
+      "answer": 2,
+      "solution": "<p>Cathode: 2 Fe<sup>3+</sup> + 2 e<sup>−</sup> → 2 Fe<sup>2+</sup>; anode: Cu → Cu<sup>2+</sup> + 2 e<sup>−</sup>. Overall: Cu(s) + 2 Fe<sup>3+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2 Fe<sup>2+</sup>(aq), so n = 2 mol e<sup>−</sup>.</p><p>E° = E°(cathode) − E°(anode) = 0.77 V − 0.34 V = 0.43 V (the Fe<sup>3+</sup> potential is not doubled).</p><p>ΔG° = −nFE° = −(2 mol e<sup>−</sup>)(96,485 C/mol e<sup>−</sup>)(0.43 V) = −8.30 × 10<sup>4</sup> C·V = −8.30 × 10<sup>4</sup> J</p><p>ΔG° = −83.0 kJ/mol<sub>rxn</sub></p>",
+      "rationales": [
+        "This doubles the Fe<sup>3+</sup> potential because of the coefficient 2: E° = 2(0.77) − 0.34 = 1.20 V, then −(2)(96,485)(1.20) J. A reduction potential is intensive and is never multiplied by a coefficient.",
+        "This uses n = 4, counting the 2 electrons lost by Cu and the 2 electrons gained by the Fe<sup>3+</sup> ions as separate transfers. The same 2 electrons are lost and gained, so n = 2.",
+        "Correct. n = 2 and E° = 0.77 − 0.34 = 0.43 V, so ΔG° = −(2)(96,485)(0.43) J = −83.0 kJ/mol<sub>rxn</sub>.",
+        "This uses n = 1 from the Fe<sup>3+</sup>/Fe<sup>2+</sup> half-reaction as written. In the balanced overall equation two Fe<sup>3+</sup> ions each gain one electron from one Cu atom, so 2 mol e<sup>−</sup> are transferred."
+      ],
+      "takeaway": "Take n from the balanced overall equation, calculate E° without scaling potentials, and convert C·V (joules) to kilojoules."
+    },
+    {
+      "id": "u9b-09",
+      "topic": "9.10",
+      "also": ["9.9", "7.3"],
+      "skill": "justify",
+      "difficulty": 3,
+      "set": "s1",
+      "stem": "<p>The right half-cell is replaced with a solution that is 0.10 M Fe(NO<sub>3</sub>)<sub>3</sub> and 1.0 M Fe(NO<sub>3</sub>)<sub>2</sub>; the Cu(NO<sub>3</sub>)<sub>2</sub> solution is still 1.0 M. How does the initial cell potential compare with E°<sub>cell</sub> = 0.43 V?</p>",
+      "choices": [
+        "Greater than 0.43 V, because Q = 0.010 for the cell reaction, and the cell potential exceeds E° whenever Q &lt; 1",
+        "Equal to 0.43 V, because the cell potential depends only on the identities of the two half-reactions, not on concentrations",
+        "Less than 0.43 V, because fewer Fe<sup>3+</sup> ions are present in the solution to carry electric current through it",
+        "Less than 0.43 V, because Q = 100 for the cell reaction, and the cell potential is below E° whenever Q &gt; 1"
+      ],
+      "answer": 3,
+      "solution": "<p>Cell reaction: Cu(s) + 2 Fe<sup>3+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2 Fe<sup>2+</sup>(aq). The solid is left out of Q:</p><p>Q = [Cu<sup>2+</sup>][Fe<sup>2+</sup>]<sup>2</sup>/[Fe<sup>3+</sup>]<sup>2</sup> = (1.0)(1.0)<sup>2</sup>/(0.10)<sup>2</sup> = 100</p><p>Standard conditions correspond to Q = 1. With Q &gt; 1 the mixture is closer to K (closer to equilibrium) than the standard mixture, so the cell has less driving force and E &lt; E°.</p><p>The Nernst equation confirms the direction and size: E = 0.43 V − [(8.314)(298)/((2)(96,485))] ln 100 ≈ 0.43 V − 0.06 V = 0.37 V.</p>",
+      "rationales": [
+        "This inverts Q, putting [Fe<sup>3+</sup>]<sup>2</sup> in the numerator: (0.10)<sup>2</sup>/1.0 = 0.010. Q is products over reactants; Fe<sup>3+</sup> is a reactant, so lowering [Fe<sup>3+</sup>] makes Q greater than 1 and E smaller than E°.",
+        "This confuses E with E°. E° depends only on the half-reactions, but the actual cell potential depends on Q; with Q ≠ 1 the measured potential differs from 0.43 V.",
+        "The claim is right but the reason is not: the cell potential is not set by how many ions carry current. It falls because Q = 100 &gt; 1, which lowers E according to E = E° − (RT/nF) ln Q.",
+        "Correct. Lowering [Fe<sup>3+</sup>] makes Q = (1.0)(1.0)<sup>2</sup>/(0.10)<sup>2</sup> = 100 &gt; 1, so E is below E°, about 0.37 V."
+      ],
+      "takeaway": "Compare Q with 1: Q &gt; 1 gives E &lt; E° and Q &lt; 1 gives E &gt; E°; raise each concentration to its coefficient when writing Q."
+    },
+    {
+      "id": "u9b-10",
+      "topic": "9.4",
+      "also": ["5.6"],
+      "skill": "model",
+      "difficulty": 1,
+      "stem": "<p>For the conversion C(diamond) → C(graphite), ΔG° = −2.9 kJ/mol<sub>rxn</sub> at 298 K. A qualitative energy diagram for the conversion is shown below.</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Qualitative energy profile: C(diamond) on the left is slightly higher in energy than C(graphite) on the right, and the two are separated by a very high energy barrier.",
+          "yLabel": "Free energy",
+          "path": [{ "e": 22, "label": "C(diamond)" }, { "ts": 100 }, { "e": 14, "label": "C(graphite)" }]
+        }
+      ],
+      "ask": "<p>Which of the following best explains why diamonds do not visibly change into graphite at room temperature, even over many years?</p>",
+      "choices": [
+        "The conversion is not thermodynamically favored, because graphite is less stable than diamond at 298 K.",
+        "The conversion is thermodynamically favored, but its activation energy is so large that the rate is immeasurably slow.",
+        "The conversion is not thermodynamically favored, because the very high energy barrier makes K less than 1.",
+        "The conversion does not occur, because diamond and graphite are already at equilibrium with each other at 298 K."
+      ],
+      "answer": 1,
+      "solution": "<p>ΔG° &lt; 0, and the diagram shows graphite lower in energy than diamond, so the conversion is thermodynamically favored (K &gt; 1).</p><p>Thermodynamic favorability says nothing about rate. The diagram also shows a very high barrier: diamond is a covalent network, and many strong C–C bonds must be broken to rearrange it into graphite. Almost no atoms have enough energy to cross that barrier at 298 K, so the rate is immeasurably slow.</p><p>The conversion is under kinetic control: diamonds persist because the reaction is too slow to observe, not because it is unfavored.</p>",
+      "rationales": [
+        "This contradicts the data: ΔG° &lt; 0 and the diagram places graphite lower in energy, so graphite is the more stable form at 298 K. Diamond lasts because of the slow rate, not because it is more stable.",
+        "Correct. ΔG° &lt; 0 makes the conversion favored, but the very large activation energy makes it far too slow to observe at room temperature.",
+        "The barrier height controls the rate, not K. K depends only on ΔG° through ΔG° = −RT ln K, and ΔG° &lt; 0 means K &gt; 1, however high the barrier is.",
+        "At equilibrium ΔG for the conversion would be 0, but for two pure solids ΔG = ΔG° = −2.9 kJ/mol<sub>rxn</sub>, so there is a net driving force toward graphite. The conversion is simply too slow to observe."
+      ],
+      "takeaway": "ΔG° tells whether a process is favored; the activation energy tells how fast it goes. A favored process with a huge E<sub>a</sub> is under kinetic control."
+    },
+    {
+      "id": "u9b-11",
+      "topic": "9.2",
+      "skill": "calc",
+      "difficulty": 2,
+      "stem": "<p>Hydrogen burns in oxygen to form liquid water.</p><p>2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l)</p><p>The standard molar entropies are H<sub>2</sub>(g) 130.7 J/(mol·K), O<sub>2</sub>(g) 205.2 J/(mol·K) and H<sub>2</sub>O(l) 70.0 J/(mol·K). What is ΔS° for the reaction?</p>",
+      "choices": ["−326.6 J/(mol·K)", "−195.9 J/(mol·K)", "+140.0 J/(mol·K)", "+326.6 J/(mol·K)"],
+      "ordered": true,
+      "answer": 0,
+      "solution": "<p>ΔS° = ΣS°(products) − ΣS°(reactants), with each S° multiplied by its coefficient. Elements in their standard states have nonzero absolute entropies and must be included.</p><p>ΣS°(products) = 2(70.0) = 140.0 J/K</p><p>ΣS°(reactants) = 2(130.7) + 205.2 = 466.6 J/K</p><p>ΔS° = 140.0 − 466.6 = −326.6 J/(mol·K)</p><p>The negative sign matches the change from 3 mol of gas to a liquid.</p>",
+      "rationales": [
+        "Correct. 2(70.0) − [2(130.7) + 205.2] = 140.0 − 466.6 = −326.6 J/(mol·K), negative as expected when 3 mol of gas become a liquid.",
+        "This leaves out the coefficient 2 on H<sub>2</sub>: 140.0 − (130.7 + 205.2) = −195.9. Every S° must be multiplied by its coefficient in the balanced equation.",
+        "This treats S° of the elements H<sub>2</sub> and O<sub>2</sub> as zero, as is done for ΔH°<sub>f</sub>. Absolute entropies of elements are not zero, so their 466.6 J/K must be subtracted.",
+        "This subtracts products from reactants: 466.6 − 140.0. ΔS° is products minus reactants, and a positive value would contradict the loss of 3 mol of gas."
+      ],
+      "takeaway": "S° values of elements are not zero; ΔS° = ΣnS°(products) − ΣnS°(reactants), with every coefficient included."
+    },
+    {
+      "id": "u9b-12",
+      "topic": "9.11",
+      "skill": "lab",
+      "difficulty": 3,
+      "stem": "<p>To determine the Faraday constant, a student weighs a clean, dry copper cathode (12.345 g), electrolyzes CuSO<sub>4</sub>(aq) at a constant current of 0.500 A for 30.0 min, rinses the cathode, and weighs it again (12.650 g). The student calculates F = It·M/(2Δm), where M is the molar mass of Cu and Δm is the mass gained by the cathode. The student then realizes that the cathode was still wet with rinse water when it was weighed the second time. How does this error affect the calculated value of F?</p>",
+      "choices": [
+        "Too high, because a larger mass of copper on the cathode means that more charge passed through the cell",
+        "No effect, because rinse water is not copper and does not change the moles of Cu actually deposited",
+        "Too low, because the measured mass gain is too large, so the calculated moles of electrons are too large",
+        "Too low, because the water on the cathode decreased the current that flowed during the 30.0 min"
+      ],
+      "answer": 2,
+      "solution": "<p>F = q/(mol e<sup>−</sup>). The charge comes from the current and the time and is not affected: q = It = (0.500 A)(30.0 × 60 s) = 900 C.</p><p>The moles of electrons come from the mass gained: mol e<sup>−</sup> = 2Δm/M. Rinse water on the cathode adds mass, so the measured Δm (0.305 g) is larger than the true mass of Cu deposited.</p><p>A Δm that is too large gives too many moles of electrons, and dividing the correct q by too many moles gives a value of F that is too low. Indeed, (900 C)(63.55 g/mol)/(2 × 0.305 g) = 9.38 × 10<sup>4</sup> C/mol e<sup>−</sup>, below 96,485.</p>",
+      "rationales": [
+        "This reverses the relationship in F = q/(mol e<sup>−</sup>). The charge is fixed by It = 900 C; extra apparent mass raises the calculated moles of electrons in the denominator, which lowers F.",
+        "The actual moles of Cu are unchanged, but the student calculates them from the weighed mass, which includes the water. The calculation therefore uses a mass gain that is too large.",
+        "Correct. The water adds to Δm, so the calculated mol e<sup>−</sup> = 2Δm/M is too large while q = It is correct, and F = q/(mol e<sup>−</sup>) comes out too low.",
+        "The conclusion is right but the cause is wrong: the cathode was weighed wet only after the electrolysis ended, so the current and q = It = 900 C were unaffected. The error enters through the mass."
+      ],
+      "takeaway": "To predict the effect of an error, find which measured quantity it changes and follow it through the equation; here extra mass enlarges the denominator of F."
+    },
+    {
+      "id": "u9b-13",
+      "topic": "9.3",
+      "also": ["9.1"],
+      "skill": "concept",
+      "difficulty": 1,
+      "stem": "<p>Ozone decomposes according to the equation shown.</p><p>2 O<sub>3</sub>(g) → 3 O<sub>2</sub>(g)   ΔH° = −285 kJ/mol<sub>rxn</sub></p><p>Assuming that ΔH° and ΔS° do not depend on temperature, which of the following correctly describes the thermodynamic favorability of the reaction?</p>",
+      "choices": [
+        "Favored only at low temperatures, because O<sub>2</sub> molecules are simpler than O<sub>3</sub> molecules, so ΔS° &lt; 0",
+        "Favored only at high temperatures, because the TΔS° term must become larger than ΔH° for ΔG° to be negative",
+        "Not favored at any temperature, because bonds in O<sub>3</sub> must be broken before any O<sub>2</sub> molecules can form",
+        "Favored at all temperatures, because ΔH° &lt; 0 and ΔS° &gt; 0, so ΔG° = ΔH° − TΔS° is always negative"
+      ],
+      "answer": 3,
+      "solution": "<p>Sign of ΔS°: 2 mol of gas become 3 mol of gas, so matter is more dispersed and ΔS° &gt; 0.</p><p>Sign of ΔH°: given as −285 kJ/mol<sub>rxn</sub> (exothermic).</p><p>In ΔG° = ΔH° − TΔS°, ΔH° is negative and −TΔS° is negative at every temperature (T &gt; 0 and ΔS° &gt; 0). Both terms make ΔG° negative, so the decomposition is thermodynamically favored at all temperatures.</p><p>How fast it occurs is a separate, kinetic question.</p>",
+      "rationales": [
+        "The number of moles of gas controls the sign of ΔS° here: 2 mol of gas becoming 3 mol of gas increases dispersal, so ΔS° &gt; 0. Each O<sub>2</sub> molecule is simpler, but there are more of them.",
+        "This treats ΔH° as if it opposed the reaction. ΔH° is already negative, so ΔG° is negative even at low T; TΔS° must outweigh ΔH° only when ΔH° &gt; 0 and ΔS° &gt; 0.",
+        "Breaking bonds in the first step affects the activation energy and the rate, not favorability. Overall the reaction releases 285 kJ/mol<sub>rxn</sub> and increases entropy, so ΔG° &lt; 0 at every temperature.",
+        "Correct. With ΔH° &lt; 0 and ΔS° &gt; 0, both ΔH° and −TΔS° are negative, so ΔG° &lt; 0 at every temperature."
+      ],
+      "takeaway": "Predict the sign of ΔS° from the moles of gas, then apply the sign table: ΔH° &lt; 0 with ΔS° &gt; 0 is favored at all temperatures."
+    },
+    {
+      "id": "u9b-14",
+      "topic": "9.5",
+      "also": ["7.3"],
+      "skill": "model",
+      "difficulty": 2,
+      "stem": "<p>Two gas-phase reactions, X(g) ⇌ Y(g) and A(g) ⇌ B(g), are each allowed to reach equilibrium at 298 K in separate containers of equal volume. The diagrams below represent the two equilibrium mixtures.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Two boxes of gas particles. Reaction 1 at equilibrium contains 2 X particles and 8 Y particles. Reaction 2 at equilibrium contains 6 A particles and 4 B particles.",
+          "atoms": {
+            "X": { "label": "X", "size": 0.8, "tone": 1 },
+            "Y": { "label": "Y", "size": 0.8, "tone": 2 },
+            "A": { "label": "A", "size": 0.8, "tone": 3 },
+            "B": { "label": "B", "size": 0.8, "tone": 4 }
+          },
+          "boxes": [
+            { "title": "Reaction 1 at equilibrium", "layout": "gas", "items": [{ "mol": ["X"], "n": 2 }, { "mol": ["Y"], "n": 8 }] },
+            { "title": "Reaction 2 at equilibrium", "layout": "gas", "items": [{ "mol": ["A"], "n": 6 }, { "mol": ["B"], "n": 4 }] }
+          ]
+        }
+      ],
+      "ask": "<p>Which of the following correctly gives the signs of ΔG°<sub>1</sub> for X(g) ⇌ Y(g) and ΔG°<sub>2</sub> for A(g) ⇌ B(g) at 298 K?</p>",
+      "choices": [
+        "ΔG°<sub>1</sub> &lt; 0 and ΔG°<sub>2</sub> &gt; 0",
+        "ΔG°<sub>1</sub> &lt; 0 and ΔG°<sub>2</sub> &lt; 0",
+        "ΔG°<sub>1</sub> &lt; 0 and ΔG°<sub>2</sub> = 0",
+        "ΔG°<sub>1</sub> &gt; 0 and ΔG°<sub>2</sub> &lt; 0"
+      ],
+      "answer": 0,
+      "solution": "<p>Each reaction has one mole of gas on each side, so the volume cancels and K equals the ratio of particle counts.</p><p>Reaction 1: K<sub>1</sub> = [Y]/[X] = 8/2 = 4 &gt; 1. Reaction 2: K<sub>2</sub> = [B]/[A] = 4/6 ≈ 0.67 &lt; 1.</p><p>From ΔG° = −RT ln K: K &gt; 1 gives ln K &gt; 0 and ΔG° &lt; 0; K &lt; 1 gives ln K &lt; 0 and ΔG° &gt; 0.</p><p>So ΔG°<sub>1</sub> &lt; 0 (about −3.4 kJ/mol<sub>rxn</sub>) and ΔG°<sub>2</sub> &gt; 0 (about +1.0 kJ/mol<sub>rxn</sub>). Both values are small, consistent with mixtures that contain appreciable amounts of both reactant and product.</p>",
+      "rationales": [
+        "Correct. K<sub>1</sub> = 8/2 = 4 &gt; 1 gives ΔG°<sub>1</sub> &lt; 0, and K<sub>2</sub> = 4/6 ≈ 0.67 &lt; 1 gives ΔG°<sub>2</sub> &gt; 0, from ΔG° = −RT ln K.",
+        "This assumes that any product at equilibrium means ΔG° &lt; 0. Every reaction forms some product (K &gt; 0); the sign of ΔG° depends on whether K is greater or less than 1, and K<sub>2</sub> = 4/6 is less than 1.",
+        "ΔG° = 0 would require K = 1, equal numbers of A and B here. Every equilibrium mixture contains both species and has ΔG = 0, but ΔG° is zero only when K = 1.",
+        "This inverts both ratios, taking K as reactant over product (2/8 and 6/4). K is product over reactant, so K<sub>1</sub> = 4 and K<sub>2</sub> ≈ 0.67, which reverses both signs."
+      ],
+      "takeaway": "Read K from the particle ratio (products over reactants); then K &gt; 1 means ΔG° &lt; 0 and K &lt; 1 means ΔG° &gt; 0."
+    }
+  ]
+}

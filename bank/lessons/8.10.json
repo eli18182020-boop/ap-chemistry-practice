@@ -1,0 +1,974 @@
+{
+  "kind": "lesson",
+  "topic": "8.10",
+  "minutes": 25,
+  "hook": "Two bottles on a lab shelf are both labeled \"acetate buffer, pH 4.74\". Add a spoonful of acid to one and its pH barely flickers; add the same spoonful to the other and its pH crashes. Same pH, same chemicals: what is different, and how could you tell from the label?",
+  "goals": [
+    "Define buffer capacity and explain it in terms of the reactions of each buffer component with added acid or base",
+    "Explain why increasing the concentrations of both components at the same ratio increases capacity but leaves the pH unchanged",
+    "Predict whether a buffer with unequal amounts of acid and base has more capacity against added acid or added base, and justify the prediction",
+    "Calculate the maximum moles of strong acid or strong base a buffer can neutralize from the amounts of its components",
+    "Choose concentrations and a ratio for a buffer that must absorb mainly acid or mainly base"
+  ],
+  "builds": [
+    "8.4",
+    "8.8",
+    "8.9"
+  ],
+  "sections": [
+    {
+      "heading": "Every buffer has a limit",
+      "body": "<p>A buffer resists pH change because each of its two members destroys one kind of intruder (topic 8.8):</p><ul><li>the <b>base member</b> A<sup>−</sup> neutralizes added acid: A<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → HA(aq) + H<sub>2</sub>O(l)</li><li>the <b>acid member</b> HA neutralizes added base: HA(aq) + OH<sup>−</sup>(aq) → A<sup>−</sup>(aq) + H<sub>2</sub>O(l)</li></ul><p>Both reactions go essentially to completion, one particle for one particle. So the protection is not unlimited: each A<sup>−</sup> can take care of exactly one H<sub>3</sub>O<sup>+</sup>, and each HA of exactly one OH<sup>−</sup>. Think of the buffer as having two separate accounts, an \"acid account\" holding the A<sup>−</sup> and a \"base account\" holding the HA. Every added H<sub>3</sub>O<sup>+</sup> is a withdrawal from the A<sup>−</sup> account. When that account runs dry, the next H<sub>3</sub>O<sup>+</sup> has nothing to react with, it stays in solution as a strong acid, and the pH falls steeply.</p><p><b>Buffer capacity</b> is the amount of strong acid or strong base a buffer can neutralize before its pH changes significantly. Because the accounts are counted in particles, capacity is set by the <b>amounts</b> (moles) of the two components, not by the pH and not by the pK<sub>a</sub>. A buffer has two capacities, one against acid and one against base, and they need not be equal.</p>",
+      "callout": {
+        "kind": "key",
+        "text": "Capacity against added acid is set by the moles of the base member A<sup>−</sup>; capacity against added base is set by the moles of the acid member HA."
+      },
+      "covers": [
+        "8.10.A.1",
+        "8.10.A.2"
+      ]
+    },
+    {
+      "heading": "See it: two buffers with the same ratio",
+      "body": "<p>Here is a thought experiment you can count. Buffer X contains 2 HA and 2 A<sup>−</sup>; buffer Y contains 6 HA and 6 A<sup>−</sup> in the same volume. Both have a 1 : 1 ratio, so (from the Henderson–Hasselbalch equation, topic 8.9) both have pH = pK<sub>a</sub>. On a pH meter they look identical.</p><p>Now add 3 H<sub>3</sub>O<sup>+</sup> to each.</p><ul><li><b>Buffer X:</b> its 2 A<sup>−</sup> react with 2 of the H<sub>3</sub>O<sup>+</sup>, becoming 2 more HA. The third H<sub>3</sub>O<sup>+</sup> finds no A<sup>−</sup> left and stays free. X now holds 4 HA and 1 H<sub>3</sub>O<sup>+</sup> and no base member at all: it is no longer a buffer, and the free strong acid makes the pH drop sharply.</li><li><b>Buffer Y:</b> 3 of its 6 A<sup>−</sup> react, leaving 3 A<sup>−</sup> and 9 HA. Every H<sub>3</sub>O<sup>+</sup> was consumed. Y is still a buffer; its ratio moved from 1 to 1/3, so its pH fell only by log 3 ≈ 0.48 unit.</li></ul><p>Same starting pH, very different fates. The only difference was how many particles of each member were available. That is buffer capacity at the particle level.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Before adding acid. Buffer X contains 2 HA molecules and 2 A− ions. Buffer Y, same volume, contains 6 HA molecules and 6 A− ions. Both have a 1 : 1 ratio. Water molecules are not drawn.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 1.0,
+              "tone": 2
+            },
+            "Am": {
+              "label": "A<sup>−</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            },
+            "O": {
+              "label": "O",
+              "size": 0.9,
+              "tone": 5
+            }
+          },
+          "boxes": [
+            {
+              "title": "Buffer X, before",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 2
+                }
+              ]
+            },
+            {
+              "title": "Buffer Y, before",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "particles",
+          "alt": "After 3 H3O+ ions are added to each buffer. Buffer X now contains 4 HA molecules, no A− and 1 leftover H3O+ ion: its base member is used up. Buffer Y contains 9 HA molecules and 3 A− ions and no free H3O+: it is still a buffer. Water molecules and the spectator anions of the added acid are not drawn.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 1.0,
+              "tone": 2
+            },
+            "Am": {
+              "label": "A<sup>−</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            },
+            "O": {
+              "label": "O",
+              "size": 0.9,
+              "tone": 5
+            }
+          },
+          "boxes": [
+            {
+              "title": "X after 3 H<sub>3</sub>O<sup>+</sup>",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "O",
+                    "H",
+                    "H",
+                    "H"
+                  ],
+                  "n": 1,
+                  "shape": "trigonal"
+                }
+              ]
+            },
+            {
+              "title": "Y after 3 H<sub>3</sub>O<sup>+</sup>",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 9
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "covers": [
+        "8.10.A.1"
+      ]
+    },
+    {
+      "heading": "More concentrated: same pH, more capacity",
+      "body": "<p>The thought experiment generalizes. Suppose you multiply the concentrations of <b>both</b> components by the same factor k, say from 0.10 M HA + 0.10 M A<sup>−</sup> to 1.0 M HA + 1.0 M A<sup>−</sup>. What changes?</p><ul><li><b>The pH does not.</b> The Henderson–Hasselbalch equation depends only on the ratio: pH = pK<sub>a</sub> + log(k[A<sup>−</sup>]/k[HA]) = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA]). The k cancels. Both buffers have pH 4.74 if the acid is acetic acid.</li><li><b>The capacity does.</b> One liter of the 1.0 M buffer holds 1.0 mol of each component; one liter of the 0.10 M buffer holds only 0.10 mol. The concentrated buffer can neutralize ten times as many moles of acid, and ten times as many moles of base.</li></ul><p>The graph is a demonstration you could do in the lab: add solid NaOH, a little at a time, to 1.00 L of each buffer and record the pH. The 0.10 M buffer drifts upward and then shoots up near 0.10 mol of NaOH, the point where its 0.10 mol of HA is used up. The 1.0 M buffer has hardly moved at 0.15 mol, because it still has 0.85 mol of HA left to react.</p><p>A second way to see why the concentrated buffer changes less: adding 0.05 mol OH<sup>−</sup> changes the 0.10 M buffer's ratio from 0.10/0.10 to 0.15/0.05 (a factor of 3), but changes the 1.0 M buffer's ratio only from 1.00/1.00 to 1.05/0.95 (a factor of 1.1). The same addition is a big fraction of a small reservoir but a small fraction of a big one.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "pH versus moles of NaOH added to 1.00 L of two acetate buffers, both starting at pH 4.74. The 0.10 M buffer (0.10 M acetic acid and 0.10 M acetate) rises gradually to about 6.3 at 0.095 mol, jumps to 9.0 at 0.10 mol and to about 12.7 at 0.15 mol. The 1.0 M buffer (1.0 M of each) rises only from 4.74 to 4.88 over the whole range up to 0.15 mol.",
+          "xLabel": "Moles of NaOH added to 1.00 L",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 0.15,
+            "ticks": [
+              0,
+              0.03,
+              0.06,
+              0.09,
+              0.12,
+              0.15
+            ]
+          },
+          "y": {
+            "min": 2,
+            "max": 14,
+            "ticks": [
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "name": "0.10 M HA + 0.10 M A<sup>−</sup>",
+              "pts": [
+                [
+                  0,
+                  4.74
+                ],
+                [
+                  0.02,
+                  4.92
+                ],
+                [
+                  0.04,
+                  5.11
+                ],
+                [
+                  0.06,
+                  5.35
+                ],
+                [
+                  0.08,
+                  5.7
+                ],
+                [
+                  0.09,
+                  6.02
+                ],
+                [
+                  0.095,
+                  6.34
+                ],
+                [
+                  0.1,
+                  9.02
+                ],
+                [
+                  0.105,
+                  11.7
+                ],
+                [
+                  0.11,
+                  12.0
+                ],
+                [
+                  0.12,
+                  12.3
+                ],
+                [
+                  0.14,
+                  12.6
+                ],
+                [
+                  0.15,
+                  12.7
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "1.0 M HA + 1.0 M A<sup>−</sup>",
+              "pts": [
+                [
+                  0,
+                  4.74
+                ],
+                [
+                  0.02,
+                  4.76
+                ],
+                [
+                  0.04,
+                  4.78
+                ],
+                [
+                  0.06,
+                  4.8
+                ],
+                [
+                  0.08,
+                  4.81
+                ],
+                [
+                  0.1,
+                  4.83
+                ],
+                [
+                  0.12,
+                  4.85
+                ],
+                [
+                  0.14,
+                  4.87
+                ],
+                [
+                  0.15,
+                  4.88
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Raise the concentrations of both components at the same ratio and the pH stays the same while the capacity grows in proportion."
+      },
+      "covers": [
+        "8.10.A.1"
+      ]
+    },
+    {
+      "heading": "Unequal amounts: lopsided protection",
+      "body": "<p>Now keep the total amount of the pair fixed but change the ratio. Take 1.00 L of an acetate buffer with 0.15 mol CH<sub>3</sub>COOH and 0.05 mol CH<sub>3</sub>COO<sup>−</sup>. Its pH is 4.74 + log(0.05/0.15) = 4.26, and its two accounts are unequal:</p><ul><li><b>against added base</b>, it has 0.15 mol of HA to spend;</li><li><b>against added acid</b>, it has only 0.05 mol of A<sup>−</sup> to spend.</li></ul><p>The graph follows both experiments from the same starting buffer. Adding HCl (falling curve), the pH collapses after about 0.05 mol, when the acetate is gone. Adding NaOH (rising curve), the pH climbs slowly and does not shoot up until about 0.15 mol, three times as much.</p><p>So a buffer with <b>more acid member than base member</b> has <b>more capacity against added base</b> than against added acid, and a buffer with <b>more base member than acid member</b> has more capacity against added acid. The rule is easy to rebuild instead of memorizing: added acid is eaten by the base member, so the larger the base member, the more acid the buffer can take, and the other way around.</p><p>This also links capacity to pH. A buffer whose pH is below its pK<sub>a</sub> has more HA than A<sup>−</sup>, so it is better at absorbing base; a buffer whose pH is above pK<sub>a</sub> is better at absorbing acid. A buffer at pH = pK<sub>a</sub> (equal amounts) has equal capacity in both directions.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Starting from the same 1.00 L buffer of 0.15 mol acetic acid and 0.05 mol acetate (pH about 4.26). Adding HCl, the pH falls slowly to about 3.5 at 0.04 mol and then drops sharply to 2.7 at 0.05 mol and about 1.3 at 0.10 mol. Adding NaOH, the pH rises slowly to about 5.2 at 0.10 mol and 6.0 at 0.14 mol, then jumps to 9.0 at 0.15 mol and about 12.7 at 0.20 mol.",
+          "xLabel": "Moles of strong acid or strong base added to 1.00 L",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 0.2,
+            "ticks": [
+              0,
+              0.05,
+              0.1,
+              0.15,
+              0.2
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "name": "NaOH added",
+              "pts": [
+                [
+                  0,
+                  4.27
+                ],
+                [
+                  0.01,
+                  4.38
+                ],
+                [
+                  0.02,
+                  4.48
+                ],
+                [
+                  0.03,
+                  4.57
+                ],
+                [
+                  0.04,
+                  4.66
+                ],
+                [
+                  0.05,
+                  4.74
+                ],
+                [
+                  0.06,
+                  4.83
+                ],
+                [
+                  0.08,
+                  5.01
+                ],
+                [
+                  0.1,
+                  5.22
+                ],
+                [
+                  0.12,
+                  5.5
+                ],
+                [
+                  0.14,
+                  6.02
+                ],
+                [
+                  0.145,
+                  6.34
+                ],
+                [
+                  0.15,
+                  9.02
+                ],
+                [
+                  0.155,
+                  11.7
+                ],
+                [
+                  0.16,
+                  12.0
+                ],
+                [
+                  0.18,
+                  12.48
+                ],
+                [
+                  0.2,
+                  12.7
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "HCl added",
+              "pts": [
+                [
+                  0,
+                  4.27
+                ],
+                [
+                  0.01,
+                  4.14
+                ],
+                [
+                  0.02,
+                  3.99
+                ],
+                [
+                  0.03,
+                  3.79
+                ],
+                [
+                  0.04,
+                  3.48
+                ],
+                [
+                  0.045,
+                  3.21
+                ],
+                [
+                  0.05,
+                  2.72
+                ],
+                [
+                  0.055,
+                  2.25
+                ],
+                [
+                  0.06,
+                  1.99
+                ],
+                [
+                  0.08,
+                  1.52
+                ],
+                [
+                  0.1,
+                  1.3
+                ],
+                [
+                  0.12,
+                  1.15
+                ],
+                [
+                  0.14,
+                  1.05
+                ],
+                [
+                  0.16,
+                  0.96
+                ],
+                [
+                  0.18,
+                  0.89
+                ],
+                [
+                  0.2,
+                  0.82
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "For any capacity question, write down two numbers: moles of HA (protection against base) and moles of A<sup>−</sup> (protection against acid). Then compare the number that matches the threat."
+      },
+      "covers": [
+        "8.10.A.2"
+      ]
+    },
+    {
+      "heading": "What counts as a significant change? The useful range",
+      "body": "<p>\"Before the pH changes significantly\" needs a yardstick. A common one is one pH unit, which by the Henderson–Hasselbalch equation is a tenfold change in the ratio. That is also why a buffer is said to work in the range <b>pK<sub>a</sub> − 1 to pK<sub>a</sub> + 1</b>: inside it the ratio [A<sup>−</sup>]/[HA] stays between 0.1 and 10, so the smaller member is still at least about one eleventh of the pair. Outside it, the smaller member is so scarce that the next small addition uses it up.</p><p>The table puts numbers on the two buffers of this lesson, each containing 0.20 mol of the pair in 1.00 L. (These numbers are an illustration: the AP exam asks you to compare capacities, not to calculate pH changes.) The equal buffer can take 0.082 mol of either strong acid or strong base before its pH moves one unit. The lopsided buffer can take 0.104 mol of base but only 0.044 mol of acid: the same total amount, divided differently.</p><p>Notice that the <b>absolute limit</b> (the moles of the reacting member) is always a little more than the amount that moves the pH by one unit, because the pH starts changing quickly as that member runs low. For quick comparisons, the moles of each member are all you need.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Two 1.00 L acetate buffers each containing 0.20 mol of the pair. Equal buffer, 0.10 mol HA and 0.10 mol A−, pH 4.74: strong acid to lower pH by 1 unit 0.082 mol; strong base to raise pH by 1 unit 0.082 mol; absolute limits 0.10 mol acid and 0.10 mol base. Lopsided buffer, 0.15 mol HA and 0.05 mol A−, pH 4.26: acid 0.044 mol, base 0.104 mol; absolute limits 0.05 mol acid and 0.15 mol base.",
+          "headers": [
+            "1.00 L buffer",
+            "pH",
+            "Acid that lowers pH by 1",
+            "Base that raises pH by 1",
+            "Absolute limit (acid / base)"
+          ],
+          "rows": [
+            [
+              "0.10 mol HA + 0.10 mol A<sup>−</sup>",
+              "4.74",
+              "0.082 mol",
+              "0.082 mol",
+              "0.10 mol / 0.10 mol"
+            ],
+            [
+              "0.15 mol HA + 0.05 mol A<sup>−</sup>",
+              "4.26",
+              "0.044 mol",
+              "0.104 mol",
+              "0.05 mol / 0.15 mol"
+            ]
+          ],
+          "caption": "Same total amount of buffer, different split: equal amounts protect equally; extra HA protects more against base."
+        }
+      ],
+      "covers": [
+        "8.10.A.1",
+        "8.10.A.2"
+      ]
+    },
+    {
+      "heading": "Dilution, volume and the total amount",
+      "body": "<p>Capacity is about moles, and moles = molarity × volume. That gives two subtle points the exam likes.</p><p><b>Diluting a buffer with water.</b> The ratio does not change, so the pH stays essentially the same, but every milliliter now contains fewer moles of each member. Compare equal volumes and the diluted buffer has less capacity. (The whole diluted solution still contains the same total moles as before dilution; what has dropped is the capacity per liter, which is what a comparison of two solutions of equal volume measures.) A buffer that is diluted enormously also starts to lose its pH, because the members are no longer present in substantial amounts compared with the H<sub>3</sub>O<sup>+</sup> and OH<sup>−</sup> of water.</p><p><b>Comparing different volumes.</b> If two buffers have different volumes, compare total moles, not molarities. 500 mL of a 0.10 M buffer holds 0.050 mol of each member; 50 mL of a 0.50 M buffer holds only 0.025 mol. The more dilute solution has the greater total capacity here, simply because there is more of it.</p><p><b>Concentration of the pair versus the ratio.</b> Two separate knobs control a buffer: the ratio sets the pH, the amounts set the capacity. You can turn one without the other, which is exactly what the first two sections showed.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "\"More concentrated buffer\" does not mean \"more acidic\" or \"more basic\". With the same ratio, a 1.0 M and a 0.10 M acetate buffer have the same pH; only their capacities differ."
+      },
+      "covers": [
+        "8.10.A.1"
+      ]
+    },
+    {
+      "heading": "Designing a buffer for the job",
+      "body": "<p>When you build a buffer for a real use, ask what it must absorb.</p><ol><li><b>Pick the acid</b> with pK<sub>a</sub> close to the target pH (topic 8.9), so that both members can be present in large amounts.</li><li><b>Pick the ratio</b> for the target pH. If the process will mainly <i>produce acid</i> (many enzyme reactions and fermentations do), it helps to sit a little above pK<sub>a</sub>, with extra base member. If it will mainly <i>produce base</i>, sit a little below pK<sub>a</sub>, with extra acid member. If threats can come from both sides, a ratio near 1 (pH ≈ pK<sub>a</sub>) gives balanced protection.</li><li><b>Pick the concentrations</b> high enough that the moles of the reacting member comfortably exceed the moles of acid or base expected. Doubling both concentrations doubles the capacity at no cost in pH.</li></ol><p><b>In the lab.</b> When students prepare and test a buffer, the common errors show up as capacity problems. Weighing out too little of the salt lowers the amount of A<sup>−</sup>: the pH comes out below the target and the buffer fails early when acid is added. Making up the buffer in too much water lowers the capacity per milliliter without changing the pH, so a pH reading alone cannot catch that error; only adding acid or base and watching how soon the pH breaks reveals it.</p>",
+      "covers": [
+        "8.10.A.1",
+        "8.10.A.2"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Capacity limits: one member for each threat",
+      "eq": "n<sub>H<sub>3</sub>O<sup>+</sup>, max</sub> ≈ n<sub>A<sup>−</sup></sub> = [A<sup>−</sup>] × V&nbsp;&nbsp;and&nbsp;&nbsp;n<sub>OH<sup>−</sup>, max</sub> ≈ n<sub>HA</sub> = [HA] × V",
+      "meaning": "n<sub>H<sub>3</sub>O<sup>+</sup>, max</sub> = moles of strong acid the buffer can neutralize before its base member is used up; n<sub>OH<sup>−</sup>, max</sub> = moles of strong base before its acid member is used up; [A<sup>−</sup>], [HA] in M; V = volume of buffer in L",
+      "why": "<p>Count particles. The buffering reactions A<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HA + H<sub>2</sub>O and HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O have 1 : 1 coefficients and go essentially to completion. So each mole of A<sup>−</sup> can neutralize at most one mole of H<sub>3</sub>O<sup>+</sup>, and each mole of HA at most one mole of OH<sup>−</sup>. Once the added acid equals the moles of A<sup>−</sup>, there is nothing left to react with the next H<sub>3</sub>O<sup>+</sup>, and the excess strong acid sets the pH. That is the steep drop in the particle diagram and in the graphs. Moles of each member come from molarity × volume, which is why both the concentration and the amount of buffer matter. The values are upper limits: the pH already changes noticeably as the reacting member gets close to zero.</p>",
+      "when": "Use to compare capacities or to decide whether a given addition will overwhelm a buffer. For a weak-base buffer, the base member is B (such as NH<sub>3</sub>) and the acid member is BH<sup>+</sup> (such as NH<sub>4</sub><sup>+</sup>). It gives the absolute limit, not the point where the pH has changed by a set amount.",
+      "forms": [
+        "n<sub>A<sup>−</sup></sub> = M<sub>A<sup>−</sup></sub> × V",
+        "V<sub>buffer</sub> needed = n<sub>acid expected</sub> ÷ [A<sup>−</sup>]"
+      ],
+      "setups": [
+        {
+          "situation": "<p>250. mL of a buffer is 0.40 M HA and 0.40 M A<sup>−</sup>. What is the most strong acid, and the most strong base, it can neutralize?</p>",
+          "setup": "n<sub>A<sup>−</sup></sub> = 0.250 L × 0.40 M; n<sub>HA</sub> = 0.250 L × 0.40 M",
+          "result": "0.10 mol of strong acid and 0.10 mol of strong base"
+        },
+        {
+          "situation": "<p>A buffer contains 0.30 mol CH<sub>3</sub>COOH and 0.10 mol CH<sub>3</sub>COONa. Against which addition is it more effective?</p>",
+          "setup": "against base: n<sub>HA</sub> = 0.30 mol; against acid: n<sub>A<sup>−</sup></sub> = 0.10 mol",
+          "result": "Against added base (three times the capacity it has against acid)"
+        },
+        {
+          "situation": "<p>Which has the greater total capacity: 500. mL of a buffer that is 0.10 M in each member, or 50.0 mL of a buffer that is 0.50 M in each member?</p>",
+          "setup": "0.500 L × 0.10 M = 0.050 mol of each member; 0.0500 L × 0.50 M = 0.025 mol of each member",
+          "result": "The 500. mL of 0.10 M buffer (twice as many moles)"
+        },
+        {
+          "situation": "<p>100. mL of a buffer is 0.20 M NH<sub>3</sub> and 0.10 M NH<sub>4</sub>Cl. Is it still a buffer after 0.015 mol HCl is added?</p>",
+          "setup": "n<sub>NH<sub>3</sub></sub> = 0.100 L × 0.20 M = 0.020 mol &gt; 0.015 mol H<sub>3</sub>O<sup>+</sup>; after: 0.005 mol NH<sub>3</sub>, 0.010 + 0.015 = 0.025 mol NH<sub>4</sub><sup>+</sup>",
+          "result": "Yes, but barely: ratio 0.005/0.025 = 0.2, close to the edge of the useful range"
+        },
+        {
+          "situation": "<p>How many grams of NaOH (40.00 g/mol) can 1.00 L of a buffer that is 0.25 M HA and 0.25 M A<sup>−</sup> absorb before the HA is used up?</p>",
+          "setup": "n<sub>OH<sup>−</sup>, max</sub> = n<sub>HA</sub> = 1.00 L × 0.25 M = 0.25 mol; mass = 0.25 mol × 40.00 g/mol",
+          "result": "10. g of NaOH"
+        }
+      ]
+    },
+    {
+      "name": "Same ratio, same pH: capacity scales, pH does not",
+      "eq": "pH = pK<sub>a</sub> + log(k n<sub>A<sup>−</sup></sub> / k n<sub>HA</sub>) = pK<sub>a</sub> + log(n<sub>A<sup>−</sup></sub>/n<sub>HA</sub>)",
+      "meaning": "k = the factor by which both amounts (or both concentrations) are multiplied; n<sub>A<sup>−</sup></sub>, n<sub>HA</sub> = moles (or M) of the base and acid members; pK<sub>a</sub> of the acid member",
+      "why": "<p>The Henderson–Hasselbalch equation (topic 8.9) contains the two amounts only as a ratio. Multiply both by the same factor k, whether by dissolving more of each or by making the same buffer ten times more concentrated, and k appears in the numerator and the denominator and cancels. The log term, and with it the pH, is unchanged. But the capacities, which are the amounts themselves (previous equation), are multiplied by k. So the pH and the capacity are controlled by different things: the pH by the ratio, the capacity by the size of the amounts. The graph of the 0.10 M and 1.0 M acetate buffers shows both facts at once: both curves start at the same pH, 4.74, but the 1.0 M curve stays flat ten times longer. The cancellation also explains why dilution with water, which divides both concentrations by the same factor, does not change the pH.</p>",
+      "when": "Holds whenever both members are present in substantial amounts. At extreme dilution the approximation behind the equation fails and the pH drifts; at the very high concentrations of real laboratory practice small deviations also appear, but they are ignored on the AP exam.",
+      "forms": [
+        "Capacity ∝ k at a fixed ratio",
+        "Ratio n<sub>A<sup>−</sup></sub>/n<sub>HA</sub> = 10<sup>(pH − pKa)</sup>, independent of k"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Compare an acetate buffer that is 1.0 M CH<sub>3</sub>COOH + 1.0 M CH<sub>3</sub>COONa with one that is 0.10 M + 0.10 M (pK<sub>a</sub> 4.74). Give the pH of each and the moles of HCl 1.0 L of each can absorb before the acetate is gone.</p>",
+          "setup": "pH = 4.74 + log(1.0/1.0) and 4.74 + log(0.10/0.10); capacity = 1.0 L × 1.0 M and 1.0 L × 0.10 M",
+          "result": "Both pH 4.74; 1.0 mol versus 0.10 mol of HCl"
+        },
+        {
+          "situation": "<p>A buffer that is 0.30 M HA and 0.20 M A<sup>−</sup> is diluted fivefold with water. Find the new concentrations, the change in pH, and the change in capacity per liter.</p>",
+          "setup": "0.30/5 = 0.060 M HA, 0.20/5 = 0.040 M A<sup>−</sup>; pH = pK<sub>a</sub> + log(0.040/0.060) = pK<sub>a</sub> + log(0.20/0.30)",
+          "result": "pH unchanged (pK<sub>a</sub> − 0.18); capacity per liter is 1/5 of the original"
+        },
+        {
+          "situation": "<p>Buffer A is 0.20 M CH<sub>3</sub>COOH + 0.10 M CH<sub>3</sub>COONa; buffer B is 0.40 M + 0.20 M. Compare their pH and capacity.</p>",
+          "setup": "both ratios = 0.50; pH = 4.74 + log(0.50); B has twice the moles of each member per liter",
+          "result": "Both pH 4.44; B has twice the capacity against acid and against base"
+        },
+        {
+          "situation": "<p>Buffer C is 0.50 M HA + 0.50 M A<sup>−</sup>; buffer D is 0.50 M HA + 0.10 M A<sup>−</sup> (acetic acid, pK<sub>a</sub> 4.74). Which has the higher pH, and which has more capacity against added acid?</p>",
+          "setup": "C: pH = 4.74 + log(1.0); D: pH = 4.74 + log(0.10/0.50); against acid compare n<sub>A<sup>−</sup></sub>: 0.50 versus 0.10 mol/L",
+          "result": "C has the higher pH (4.74 versus 4.04) and five times the capacity against acid; both have the same capacity against base"
+        }
+      ]
+    },
+    {
+      "name": "The useful buffer range",
+      "eq": "pK<sub>a</sub> − 1 ≤ pH ≤ pK<sub>a</sub> + 1&nbsp;&nbsp;⇔&nbsp;&nbsp;0.1 ≤ [A<sup>−</sup>]/[HA] ≤ 10",
+      "meaning": "pK<sub>a</sub> of the acid member; [A<sup>−</sup>]/[HA] = base-to-acid ratio; the range is a rule of thumb for where a buffer still has a useful capacity in both directions",
+      "why": "<p>Put the edges of the ratio into the Henderson–Hasselbalch equation: a ratio of 10 gives pK<sub>a</sub> + log 10 = pK<sub>a</sub> + 1, and a ratio of 0.1 gives pK<sub>a</sub> − 1. Why stop there? At a ratio of 10 the acid member is only 1 part in 11 of the pair, so the buffer's capacity against base is less than a tenth of its total amount, and a small addition of base uses it up. Inside the range both members are at least about 9% of the pair, so the buffer can still absorb some acid and some base. The same algebra shows how much an equal buffer can take: to lower the pH of a buffer holding n mol of each member by one unit, the added acid x must make (n − x)/(n + x) = 0.1, which gives x = 9n/11, about 82% of n.</p>",
+      "when": "A rule of thumb, not a sharp boundary; use it to choose an acid (pK<sub>a</sub> within about 1 of the target) and to judge whether a mixture is a useful buffer. It does not replace comparing moles when two buffers' capacities are compared.",
+      "forms": [
+        "Upper edge: ratio 10, pH = pK<sub>a</sub> + 1",
+        "Lower edge: ratio 0.1, pH = pK<sub>a</sub> − 1",
+        "Equal buffer (n each): acid or base that shifts pH by 1 unit = 9n/11"
+      ],
+      "setups": [
+        {
+          "situation": "<p>What is the useful pH range of an acetate buffer (pK<sub>a</sub> 4.74)? Of an NH<sub>3</sub>/NH<sub>4</sub><sup>+</sup> buffer (pK<sub>a</sub> 9.26)?</p>",
+          "setup": "4.74 ± 1 and 9.26 ± 1",
+          "result": "3.74–5.74 for acetate; 8.26–10.26 for ammonia"
+        },
+        {
+          "situation": "<p>A solution is 0.50 M CH<sub>3</sub>COOH and 0.010 M CH<sub>3</sub>COONa. Is it a useful buffer?</p>",
+          "setup": "ratio = 0.010/0.50 = 0.020; pH = 4.74 + log(0.020) = 4.74 − 1.70",
+          "result": "pH 3.04, outside 3.74–5.74: poor capacity against acid (only 0.010 mol acetate per liter)"
+        },
+        {
+          "situation": "<p>An equal buffer contains 0.20 mol of each member. About how much strong acid lowers its pH by one unit? (Illustration only; the exam does not ask you to compute pH changes.)</p>",
+          "setup": "(0.20 − x)/(0.20 + x) = 0.10 → x = 9(0.20)/11",
+          "result": "x = 0.16 mol of strong acid"
+        },
+        {
+          "situation": "<p>For a buffer at the upper edge of its range, what fraction of the pair is the acid member, and what does that mean for added base?</p>",
+          "setup": "ratio 10 : 1 → acid member = 1/(10 + 1) of the pair",
+          "result": "About 9% of the pair; little capacity remains against added base"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "buffer capacity",
+      "def": "The amount of strong acid or strong base a buffer can neutralize before its pH changes significantly; set by the moles of the buffer components."
+    },
+    {
+      "term": "capacity against acid",
+      "def": "The buffer's ability to absorb added H<sub>3</sub>O<sup>+</sup>; limited by the moles of the base member (A<sup>−</sup>, or B in a weak-base buffer)."
+    },
+    {
+      "term": "capacity against base",
+      "def": "The buffer's ability to absorb added OH<sup>−</sup>; limited by the moles of the acid member (HA, or BH<sup>+</sup>)."
+    },
+    {
+      "term": "buffer components",
+      "def": "The two members of the weak conjugate acid–base pair in a buffer, such as CH<sub>3</sub>COOH and CH<sub>3</sub>COO<sup>−</sup>."
+    },
+    {
+      "term": "buffer ratio",
+      "def": "[A<sup>−</sup>]/[HA]; it determines the pH of the buffer (with pK<sub>a</sub>) but not its capacity."
+    },
+    {
+      "term": "useful buffer range",
+      "def": "Roughly pK<sub>a</sub> ± 1, the pH range in which both components are present in large enough amounts to absorb both acid and base."
+    },
+    {
+      "term": "buffer breakthrough",
+      "def": "Informal name for the point at which one component is used up and the pH changes sharply because excess strong acid or base remains."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Same pH, different capacity",
+      "problem": "<p>Buffer P is 0.050 M HF and 0.050 M NaF; buffer Q is 0.50 M HF and 0.50 M NaF (K<sub>a</sub> of HF = 6.8 × 10<sup>−4</sup>). You have 500. mL of each. (a) Compare their pH values. (b) What is the most HCl each can neutralize? (c) Predict what happens when 0.030 mol HCl is added to each.</p>",
+      "steps": [
+        "<p><b>(a) pH depends on the ratio.</b> pK<sub>a</sub> = −log(6.8 × 10<sup>−4</sup>) = 3.17. Both ratios are 1, so both have pH = 3.17 + log 1 = 3.17.</p>",
+        "<p><b>(b) Which member reacts with HCl?</b> The base member: F<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → HF(aq) + H<sub>2</sub>O(l). So the limit is the moles of F<sup>−</sup>.</p>",
+        "<p>P: 0.500 L × 0.050 M = 0.025 mol F<sup>−</sup>. Q: 0.500 L × 0.50 M = 0.25 mol F<sup>−</sup>. Q can neutralize ten times as much acid.</p>",
+        "<p><b>(c) Compare the addition with each limit.</b> P: 0.030 mol &gt; 0.025 mol, so all the F<sup>−</sup> is used up and 0.005 mol H<sub>3</sub>O<sup>+</sup> is left over as a strong acid. P is no longer a buffer and its pH falls sharply.</p>",
+        "<p>Q: 0.030 mol &lt; 0.25 mol, so all the H<sub>3</sub>O<sup>+</sup> is consumed, leaving 0.22 mol F<sup>−</sup> and 0.28 mol HF. Q is still a buffer with a ratio near 1, so its pH drops only slightly (about 0.1 unit).</p>"
+      ],
+      "answer": "Both start at pH 3.17; P can neutralize 0.025 mol HCl and is overwhelmed by 0.030 mol, while Q can neutralize 0.25 mol and barely changes."
+    },
+    {
+      "title": "Which way is a lopsided buffer stronger?",
+      "problem": "<p>A 1.00 L buffer contains 0.30 mol CH<sub>3</sub>COOH and 0.10 mol CH<sub>3</sub>COONa (pK<sub>a</sub> 4.74). (a) Find its pH. (b) Is it more effective against added strong acid or strong base? (c) Keeping 0.40 mol of the pair in total, how should it be changed to protect equally in both directions, and what would its pH be?</p>",
+      "steps": [
+        "<p><b>(a)</b> pH = 4.74 + log(0.10/0.30) = 4.74 − 0.48 = 4.26. Below pK<sub>a</sub>, as expected with more acid than base.</p>",
+        "<p><b>(b) Match each member to its threat.</b> Added OH<sup>−</sup> is neutralized by CH<sub>3</sub>COOH (0.30 mol available); added H<sub>3</sub>O<sup>+</sup> by CH<sub>3</sub>COO<sup>−</sup> (0.10 mol available).</p>",
+        "<p>Since 0.30 mol &gt; 0.10 mol, the buffer is more effective against added <b>base</b>, about three times more.</p>",
+        "<p><b>(c)</b> Equal protection needs equal amounts: 0.20 mol CH<sub>3</sub>COOH and 0.20 mol CH<sub>3</sub>COO<sup>−</sup>. Then pH = 4.74 + log 1 = 4.74. (Adding 0.10 mol NaOH to the original buffer would do exactly this.)</p>"
+      ],
+      "answer": "pH 4.26; more effective against added base (0.30 mol HA versus 0.10 mol A<sup>−</sup>); 0.20 mol of each gives equal protection at pH 4.74."
+    },
+    {
+      "title": "Evaluating a claim (free-response style)",
+      "problem": "<p>Buffer X is 0.10 M NH<sub>3</sub> and 0.10 M NH<sub>4</sub>Cl; buffer Y is 1.0 M NH<sub>3</sub> and 1.0 M NH<sub>4</sub>Cl. A student claims that Y has the higher pH because it contains more base. (a) Evaluate the claim. (b) Which buffer, in equal volumes, can neutralize more added HCl? Justify your answer.</p>",
+      "steps": [
+        "<p><b>(a) Claim:</b> the student is incorrect; the two buffers have the same pH.</p>",
+        "<p><b>Evidence and reasoning:</b> the pH of a buffer depends on pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup> and on the ratio [NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>], by pH = pK<sub>a</sub> + log([NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>]). Both ratios are 1, so both pH values equal pK<sub>a</sub>. Y contains more base, but also proportionally more conjugate acid.</p>",
+        "<p><b>(b) Claim:</b> Y can neutralize more HCl.</p>",
+        "<p><b>Reasoning:</b> added acid reacts with the base member, NH<sub>3</sub>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → NH<sub>4</sub><sup>+</sup>(aq) + H<sub>2</sub>O(l). In equal volumes Y contains ten times as many moles of NH<sub>3</sub>, so it can consume ten times as much H<sub>3</sub>O<sup>+</sup> before the NH<sub>3</sub> is used up and the pH drops sharply.</p>"
+      ],
+      "answer": "Same pH (same 1 : 1 ratio); Y has greater capacity because it contains more moles of NH<sub>3</sub> to react with added H<sub>3</sub>O<sup>+</sup>."
+    },
+    {
+      "title": "Designing a buffer for a reaction that makes acid",
+      "problem": "<p>An enzyme works best near pH 4.9, and the reaction it catalyzes releases acid. A student will use an acetate buffer (pK<sub>a</sub> 4.74) and must be able to absorb up to 0.040 mol of H<sub>3</sub>O<sup>+</sup> in 0.500 L. Choose the ratio and a minimum concentration of acetate.</p>",
+      "steps": [
+        "<p><b>Is the acid suitable?</b> 4.9 is within 1 unit of 4.74, so acetate can buffer here.</p>",
+        "<p><b>Ratio for pH 4.9:</b> [CH<sub>3</sub>COO<sup>−</sup>]/[CH<sub>3</sub>COOH] = 10<sup>(4.90 − 4.74)</sup> = 10<sup>0.16</sup> = 1.4. More base member than acid member, which is exactly what a buffer facing added acid needs.</p>",
+        "<p><b>Capacity against acid is set by the acetate.</b> To absorb 0.040 mol H<sub>3</sub>O<sup>+</sup>, the buffer needs more than 0.040 mol CH<sub>3</sub>COO<sup>−</sup>, in fact comfortably more, so the ratio does not fall below about 0.1 by the end.</p>",
+        "<p><b>Minimum concentration:</b> 0.040 mol ÷ 0.500 L = 0.080 M is the absolute minimum; a sensible design uses several times that, for example 0.40 M acetate with 0.40/1.4 ≈ 0.28 M acetic acid. After 0.040 mol H<sub>3</sub>O<sup>+</sup> (0.080 M) the ratio would still be (0.40 − 0.08)/(0.28 + 0.08) ≈ 0.9, well inside the useful range.</p>"
+      ],
+      "answer": "Use [CH<sub>3</sub>COO<sup>−</sup>]/[CH<sub>3</sub>COOH] ≈ 1.4 with acetate well above 0.080 M (for example 0.40 M acetate and 0.28 M acetic acid)."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "A more concentrated buffer has a different (lower or higher) pH.",
+      "right": "With the same ratio the pH is the same; only the capacity is greater."
+    },
+    {
+      "wrong": "More HA means more capacity against added acid.",
+      "right": "Added acid is consumed by the base member, so more A<sup>−</sup> means more capacity against acid; more HA means more capacity against base."
+    },
+    {
+      "wrong": "Judging capacity from the pH or the pK<sub>a</sub> of the buffer.",
+      "right": "Two buffers with the same pH can have very different capacities; compare the moles of HA and of A<sup>−</sup>."
+    },
+    {
+      "wrong": "A buffer can absorb any amount of acid or base.",
+      "right": "Once the added moles exceed the moles of the reacting member, the excess strong acid or base remains and the pH changes sharply."
+    },
+    {
+      "wrong": "Comparing molarities of buffers that have different volumes.",
+      "right": "Capacity is moles = M × V; a larger volume of a more dilute buffer can hold more moles of each member."
+    },
+    {
+      "wrong": "Diluting a buffer with water raises (or lowers) its pH.",
+      "right": "Dilution keeps the ratio, so the pH stays essentially the same; it lowers the capacity per liter."
+    },
+    {
+      "wrong": "A buffer is equally good against acid and base whatever its ratio.",
+      "right": "Only equal amounts (pH = pK<sub>a</sub>) give equal capacity; otherwise the larger member decides which threat the buffer handles better."
+    }
+  ],
+  "details": [
+    "Capacity is counted in moles: each mole of A<sup>−</sup> neutralizes at most one mole of H<sub>3</sub>O<sup>+</sup>, each mole of HA at most one mole of OH<sup>−</sup> (1 : 1 coefficients).",
+    "A buffer at pH = pK<sub>a</sub> has equal capacity against acid and base; this is also where its pH changes least for a given small addition.",
+    "A buffer whose pH is above its pK<sub>a</sub> has more base member and so more capacity against added acid; below pK<sub>a</sub>, more capacity against added base.",
+    "Doubling the concentrations of both components doubles the capacity and leaves the pH unchanged.",
+    "The useful range is about pK<sub>a</sub> ± 1, where the ratio is between 0.1 and 10.",
+    "When a buffer is exhausted, the pH is set by the excess strong acid or base, as in the steep part of a titration curve.",
+    "For a weak-base buffer such as NH<sub>3</sub>/NH<sub>4</sub><sup>+</sup>, NH<sub>3</sub> protects against acid and NH<sub>4</sub><sup>+</sup> protects against base.",
+    "Diluting a buffer leaves the pH essentially unchanged but lowers the capacity of each milliliter; a measured pH alone cannot reveal that a buffer is too dilute.",
+    "A strong acid with its salt (HCl/NaCl) has no buffer capacity against added acid, because Cl<sup>−</sup> does not react with H<sub>3</sub>O<sup>+</sup>.",
+    "In a weak acid–strong base titration the buffer region is widest and flattest around the half-equivalence point, where the two members are equal."
+  ],
+  "exam": "<p>Multiple-choice questions show two or more buffers (as concentrations, as amounts, or as particle diagrams) and ask which has the greatest capacity against added acid or base, or which has the higher pH; the trap is to think that the more concentrated buffer has a different pH, or to pick the buffer with more HA for protection against acid. Particle-diagram questions want you to count the particles of the member that reacts with the threat.</p><p>In free-response questions you may be asked to compare two buffers, to explain why one resists added base better, or to propose how to increase capacity without changing the pH. A full-credit answer names the component that reacts (with a net ionic equation such as HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O), compares the moles of that component, and, if pH is involved, states that the pH depends on the ratio [A<sup>−</sup>]/[HA], which is unchanged when both concentrations are scaled together.</p>",
+  "checks": [
+    {
+      "q": "<p>Buffer 1 is 0.10 M CH<sub>3</sub>COOH and 0.10 M CH<sub>3</sub>COONa. Buffer 2 is 0.50 M CH<sub>3</sub>COOH and 0.50 M CH<sub>3</sub>COONa. Which statement is correct?</p>",
+      "choices": [
+        "Buffer 2 has a lower pH and a greater capacity.",
+        "Both have the same pH, and buffer 2 has the greater capacity.",
+        "Both have the same pH and the same capacity.",
+        "Buffer 2 has a higher pH and the same capacity."
+      ],
+      "answer": 1,
+      "rationales": [
+        "Buffer 2 has more acid, but also proportionally more base; the ratio is 1 in both, so the pH values are equal.",
+        "Correct. The ratio [A<sup>−</sup>]/[HA] is 1 in both, so pH = pK<sub>a</sub> for both, but buffer 2 contains five times as many moles of each member per liter.",
+        "Equal pH does not mean equal capacity; capacity depends on the amounts of the members, which differ fivefold.",
+        "The pH depends on the ratio, not on the concentrations, and the capacity is larger for the more concentrated buffer."
+      ]
+    },
+    {
+      "q": "<p>A buffer contains 0.40 mol HNO<sub>2</sub> and 0.10 mol NaNO<sub>2</sub> in 1.0 L. Against which addition does it have more capacity?</p>",
+      "choices": [
+        "Added strong acid",
+        "Added strong base",
+        "Equal capacity against both"
+      ],
+      "answer": 1,
+      "rationales": [
+        "Added acid reacts with NO<sub>2</sub><sup>−</sup>, of which there is only 0.10 mol; the larger member is HNO<sub>2</sub>.",
+        "Correct. Added OH<sup>−</sup> reacts with HNO<sub>2</sub> (HNO<sub>2</sub> + OH<sup>−</sup> → NO<sub>2</sub><sup>−</sup> + H<sub>2</sub>O), and there are 0.40 mol of it versus 0.10 mol of NO<sub>2</sub><sup>−</sup>.",
+        "Capacities are equal only when the two members are present in equal amounts; here the ratio is 1 : 4."
+      ]
+    },
+    {
+      "q": "<p>Each box represents an equal volume of an HA/A<sup>−</sup> buffer; water is not drawn. Which buffer can neutralize the most added OH<sup>−</sup> before its pH changes sharply?</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Three buffer boxes of equal volume. Buffer 1: 2 HA and 6 A−. Buffer 2: 4 HA and 4 A−. Buffer 3: 6 HA and 2 A−.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 1.0,
+              "tone": 2
+            },
+            "Am": {
+              "label": "A<sup>−</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            },
+            "O": {
+              "label": "O",
+              "size": 0.9,
+              "tone": 5
+            }
+          },
+          "boxes": [
+            {
+              "title": "Buffer 1",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "Buffer 2",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "Buffer 3",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "choices": [
+        "Buffer 1",
+        "Buffer 2",
+        "Buffer 3",
+        "All three equally, since each contains 8 particles of the pair"
+      ],
+      "answer": 2,
+      "rationales": [
+        "Buffer 1 has the most A<sup>−</sup>, which protects against added acid; against OH<sup>−</sup> it has only 2 HA.",
+        "Buffer 2 has equal amounts and balanced protection, but only 4 HA, fewer than buffer 3.",
+        "Correct. OH<sup>−</sup> is neutralized by HA (HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O), and buffer 3 has the most HA (6).",
+        "The total amount of the pair is the same, but the capacity against base depends only on the HA, which differs."
+      ]
+    },
+    {
+      "q": "<p>A student wants to increase the capacity of an acetate buffer without changing its pH. Which change works?</p>",
+      "choices": [
+        "Add more sodium acetate only",
+        "Add more acetic acid only",
+        "Add more acetic acid and sodium acetate in the same mole ratio as in the buffer",
+        "Add water"
+      ],
+      "answer": 2,
+      "rationales": [
+        "Adding only the base member raises the ratio [A<sup>−</sup>]/[HA], so the pH increases.",
+        "Adding only the acid member lowers the ratio, so the pH decreases.",
+        "Correct. Keeping the ratio fixed keeps the pH (Henderson–Hasselbalch), and the larger amounts give more capacity.",
+        "Water keeps the ratio but lowers the amount of each member per liter, so it decreases the capacity per liter."
+      ]
+    },
+    {
+      "q": "<p>Two buffers of the same acid have pH = pK<sub>a</sub> + 0.5 and pH = pK<sub>a</sub> − 0.5, and both contain the same total moles of the pair. Which one is better at absorbing added acid?</p>",
+      "choices": [
+        "The one at pK<sub>a</sub> + 0.5",
+        "The one at pK<sub>a</sub> − 0.5",
+        "They are equally good"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. A pH above pK<sub>a</sub> means [A<sup>−</sup>] &gt; [HA]; with more base member, it can neutralize more added H<sub>3</sub>O<sup>+</sup>.",
+        "Below pK<sub>a</sub> the acid member is in excess; that buffer is better against added base, not acid.",
+        "With the same total amount, the split between HA and A<sup>−</sup> differs, so the capacities against acid differ."
+      ]
+    }
+  ],
+  "summary": [
+    "Buffer capacity is the amount of strong acid or base a buffer can neutralize before its pH changes significantly.",
+    "Added acid is consumed by the base member and added base by the acid member, one mole for one mole, so each capacity is set by the moles of that member.",
+    "Raising the concentrations of both components at the same ratio leaves the pH unchanged (the ratio in Henderson–Hasselbalch is the same) but increases the capacity.",
+    "A buffer with more acid member than base member has more capacity against added base; one with more base member has more capacity against added acid; equal amounts protect equally.",
+    "A buffer is useful within about pK<sub>a</sub> ± 1; once a member is used up, the excess strong acid or base makes the pH change sharply.",
+    "Diluting a buffer leaves its pH essentially unchanged but lowers its capacity per liter; compare total moles when volumes differ."
+  ]
+}

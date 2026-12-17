@@ -1,0 +1,785 @@
+{
+ "kind": "lesson",
+ "topic": "1.4",
+ "minutes": 35,
+ "hook": "A bottle of calcium supplement says each tablet contains 1.20 g of calcium carbonate, but the tablet itself weighs 1.50 g. How could a chemist check the label, or tell whether a white powder sold as \"pure\" really is, without seeing a single particle?",
+ "goals": [
+  "Distinguish pure substances from mixtures at the particle level and explain why only mixtures have variable composition",
+  "Calculate the mass percent of a component in a mixture from separation or elemental-analysis data",
+  "Use the mass of an element found in only one component to calculate how much of that component a mixture contains",
+  "Use elemental analysis (mass percent or relative numbers of atoms) to judge whether a sample is pure",
+  "Predict which impurity could explain a measured composition, and justify the choice with numbers",
+  "Predict how a lab error changes a calculated mass percent"
+ ],
+ "builds": [
+  "1.1",
+  "1.3"
+ ],
+ "sections": [
+  {
+   "heading": "Pure substances and mixtures, particle by particle",
+   "body": "<p>Look at matter at the particle level and ask one question: <b>how many kinds of particle are there?</b></p><ul><li>A <b>pure substance</b> contains particles of only one kind. In an element they are all the same atom (neon) or the same molecule (O<sub>2</sub>); in a compound they are all the same molecule (H<sub>2</sub>O) or the same formula unit (NaCl).</li><li>A <b>mixture</b> contains particles of two or more kinds that are physically mingled but not chemically bonded to each other: N<sub>2</sub> and O<sub>2</sub> molecules in air, Na<sup>+</sup>, Cl<sup>−</sup> and H<sub>2</sub>O in salt water, grains of salt among grains of sand.</li></ul><p>The diagram shows the difference. Boxes 1 to 3 are pure substances even though box 3 contains two elements: every particle in it is the same H<sub>2</sub>O molecule. Box 4 is a mixture because it holds two different kinds of particle.</p><p>A compound is not a mixture of its elements. In water the H and O atoms are bonded together in a fixed 2 : 1 ratio, and water's properties are nothing like those of hydrogen gas or oxygen gas. In a mixture of H<sub>2</sub> and O<sub>2</sub>, each gas keeps its own properties, and you can mix them in any ratio you like.</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Four boxes. Box 1, an element made of atoms: 8 separate neon atoms. Box 2, an element made of molecules: 6 O2 molecules. Box 3, a compound: 6 H2O molecules, all identical. Box 4, a mixture: 4 N2 molecules and 3 O2 molecules, two different kinds of particle.",
+     "atoms": {
+      "Ne": {
+       "label": "Ne",
+       "size": 0.9,
+       "tone": 5
+      },
+      "O": {
+       "label": "O",
+       "size": 0.85,
+       "tone": 2
+      },
+      "H": {
+       "label": "H",
+       "size": 0.55,
+       "tone": 1
+      },
+      "N": {
+       "label": "N",
+       "size": 0.85,
+       "tone": 4
+      }
+     },
+     "boxes": [
+      {
+       "title": "1: element (atoms)",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "Ne"
+         ],
+         "n": 8
+        }
+       ]
+      },
+      {
+       "title": "2: element (molecules)",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "O",
+          "O"
+         ],
+         "n": 6
+        }
+       ]
+      },
+      {
+       "title": "3: compound",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "O",
+          "H",
+          "H"
+         ],
+         "n": 6,
+         "shape": "bent"
+        }
+       ]
+      },
+      {
+       "title": "4: mixture",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "N",
+          "N"
+         ],
+         "n": 4
+        },
+        {
+         "mol": [
+          "O",
+          "O"
+         ],
+         "n": 3
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "Pure substance: one kind of particle (atom, molecule or formula unit). Mixture: two or more kinds of particle, in proportions that can vary."
+   },
+   "covers": [
+    "1.4.A.1"
+   ]
+  },
+  {
+   "heading": "Why only mixtures have variable composition",
+   "body": "<p>Topic 1.3 showed that a pure compound has a fixed composition because every one of its particles is identical: every NaCl formula unit is one Na<sup>+</sup> and one Cl<sup>−</sup>, so every sample of NaCl is 60.66% chlorine by mass, whether it comes from a mine, the sea or a lab.</p><p>A mixture has no such rule. Its particles are not bonded to each other, so nothing fixes how many of each kind there are. You can stir 1 g of salt or 10 g of salt into the same sand, and the result is a mixture either way. Its composition, and therefore its elemental composition, depends on how much of each component went in. The table makes this visible: pure sodium chloride always has the same percent of chlorine, but salt–sand mixtures can have any value from 0% (pure sand) up to 60.66% (pure salt).</p><p>Mixtures come in two broad types. In a <b>homogeneous mixture</b> (a <b>solution</b>), the composition is the same throughout, at the particle level: salt water, air, brass. In a <b>heterogeneous mixture</b>, regions of different composition can be seen or separated: salt and sand, oil and water. Either way, the proportions can vary from one sample to the next. Because the components keep their identities, a mixture can usually be separated by physical means (filtering, evaporating, distilling, chromatography), which is one way to measure its composition.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Chlorine content of pure sodium chloride and of salt–sand mixtures. Pure NaCl from a mine, from seawater or from a lab is 60.66 percent chlorine every time. A salt–sand mixture that is 10 percent NaCl is 6.07 percent chlorine; 50 percent NaCl gives 30.33 percent chlorine; 90 percent NaCl gives 54.59 percent chlorine.",
+     "headers": [
+      "Sample",
+      "Mass % NaCl",
+      "Mass % Cl"
+     ],
+     "rows": [
+      [
+       "pure NaCl, from a mine",
+       "100%",
+       "60.66%"
+      ],
+      [
+       "pure NaCl, from seawater",
+       "100%",
+       "60.66%"
+      ],
+      [
+       "pure NaCl, made in a lab",
+       "100%",
+       "60.66%"
+      ],
+      [
+       "salt–sand mixture A",
+       "10.0%",
+       "6.07%"
+      ],
+      [
+       "salt–sand mixture B",
+       "50.0%",
+       "30.33%"
+      ],
+      [
+       "salt–sand mixture C",
+       "90.0%",
+       "54.59%"
+      ]
+     ],
+     "caption": "A pure compound has one composition; a mixture can have many."
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Homogeneous does not mean pure. Salt water looks uniform, but it contains more than one kind of particle and its composition can vary, so it is a mixture."
+   },
+   "covers": [
+    "1.4.A.1"
+   ]
+  },
+  {
+   "heading": "Mass percent of a component",
+   "body": "<p>The composition of a mixture is usually reported as the <b>mass percent</b> of each component: the mass of that component divided by the mass of the whole sample, times 100. If a 5.00 g mixture contains 1.85 g of salt, the salt is 1.85 ÷ 5.00 × 100 = 37.0% of the mixture by mass.</p><p>Because mass is conserved when substances are mixed, the masses of the components add up to the total mass, and the mass percents of all the components add up to 100%. That gives a useful shortcut: in a two-component mixture, measure one component and find the other by difference.</p><p>Notice the difference between two percents that sound alike. The <b>mass percent of a component</b> (how much of the sample is NaCl) is a property of this particular mixture. The <b>mass percent of an element in a compound</b> (how much of NaCl is chlorine) is fixed by the formula. Mixture problems use both: the fixed percent inside each compound and the variable percent of each compound in the sample.</p>",
+   "callout": {
+    "kind": "tip",
+    "text": "The denominator of a mixture's mass percent is always the mass of the whole sample, never the mass of another component."
+   },
+   "covers": [
+    "1.4.A.1"
+   ]
+  },
+  {
+   "heading": "Measuring a component through one of its elements",
+   "body": "<p>Often a component cannot simply be picked out and weighed, but one of its elements can be measured, for example by precipitating it or by an instrument that analyzes elements. If that element occurs in <b>only one</b> component, it acts as a tag: every atom of it found in the sample came from that component.</p><p>The reasoning chain, from the basics:</p><ol><li>Measured: the mass of the tag element in the sample.</li><li>Moles of the element: mass ÷ atomic mass (n = m/M).</li><li>Moles of the component: the formula says how many atoms of the element are in one formula unit (one Cl per NaCl, so mol NaCl = mol Cl).</li><li>Mass of the component: moles × molar mass of the component.</li><li>Mass percent: mass of the component ÷ mass of the whole sample × 100.</li></ol><p>Steps 2 to 4 collapse into one factor: mass of component = mass of element × (molar mass of component) ÷ (subscript × atomic mass of element). For chlorine in NaCl the factor is 58.44 ÷ 35.45 = 1.649: every gram of chlorine found means 1.649 g of NaCl was present. This works only if the tag element is in just one component. If the sand also contained chlorine, the chlorine could not be assigned to the NaCl alone.</p>",
+   "covers": [
+    "1.4.A.2"
+   ]
+  },
+  {
+   "heading": "Elemental analysis and purity",
+   "body": "<p><b>Elemental analysis</b> measures how much of each element a sample contains, as mass percents or as relative numbers of atoms. It is one of the main ways to test purity, because the law of definite proportions gives a target: a pure compound must match the composition calculated from its formula.</p><ul><li>If the measured percent of an element agrees with the theoretical percent (within experimental uncertainty), the data are <b>consistent with</b> a pure sample. (They do not prove purity: an impurity with nearly the same composition would go unnoticed.)</li><li>If it differs by more than the uncertainty, the sample is <b>not pure</b>.</li></ul><p>The direction of the difference says something about the impurity. The mass of an element in a mixture is the sum of its masses in each component, so <b>the percent of an element in a mixture always lies between its percents in the pure components</b>. The graph shows this for mixtures of NaCl (60.66% Cl) and KCl (47.55% Cl): every possible mixture falls on the line between the two pure values. So:</p><ul><li>a measured percent <b>higher</b> than the pure compound's means the impurity is <b>richer</b> in that element;</li><li>a measured percent <b>lower</b> means the impurity is <b>poorer</b> in that element, or contains none of it.</li></ul><p>A sample labeled KCl that analyzes as 49.8% Cl cannot be pure KCl (47.55%). An impurity of NaCl could explain it; an impurity with no chlorine, such as KNO<sub>3</sub>, could only lower the chlorine percent.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Mass percent of chlorine in mixtures of NaCl and KCl plotted against the mass fraction of NaCl. A straight line runs from 47.55 percent chlorine for pure KCl (fraction 0) to 60.66 percent chlorine for pure NaCl (fraction 1). Point S marks a sample with 49.8 percent chlorine at fraction 0.17.",
+     "xLabel": "Mass fraction of NaCl in the mixture",
+     "yLabel": "Mass % Cl",
+     "x": {
+      "min": 0,
+      "max": 1,
+      "ticks": [
+       0,
+       0.2,
+       0.4,
+       0.6,
+       0.8,
+       1
+      ]
+     },
+     "y": {
+      "min": 44,
+      "max": 64,
+      "ticks": [
+       44,
+       48,
+       52,
+       56,
+       60,
+       64
+      ]
+     },
+     "series": [
+      {
+       "pts": [
+        [
+         0,
+         47.55
+        ],
+        [
+         1,
+         60.66
+        ]
+       ],
+       "mode": "line"
+      }
+     ],
+     "marks": [
+      {
+       "x": 0,
+       "y": 47.55,
+       "text": "pure KCl"
+      },
+      {
+       "x": 1,
+       "y": 60.66,
+       "text": "pure NaCl"
+      },
+      {
+       "x": 0.172,
+       "y": 49.8,
+       "text": "S"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "callout": {
+    "kind": "exam",
+    "text": "To justify an impurity, give three numbers: the theoretical percent for the pure compound, the measured percent, and the percent in the proposed impurity; the measured value must lie between the other two."
+   },
+   "covers": [
+    "1.4.A.2"
+   ]
+  },
+  {
+   "heading": "Relative numbers of atoms",
+   "body": "<p>Elemental analysis can also report the <b>relative numbers of atoms</b> of the elements, a mole ratio. For a pure compound, that ratio must be the ratio in its formula, because the formula is a count of atoms. For a mixture, the ratio is an average over all the particles and need not be a small whole-number ratio at all.</p><p>The diagram shows a sample of gas that contains only carbon and oxygen. It holds 3 CO molecules and 2 CO<sub>2</sub> molecules: 5 C atoms and 3 + 4 = 7 O atoms, a ratio of 1 : 1.4. Neither CO (1 : 1) nor CO<sub>2</sub> (1 : 2) has that ratio; it is a mixture of the two, and the ratio lies between theirs.</p><p>The same reasoning applies to ionic solids. An iron chloride sample whose analysis gives Fe : Cl = 1 : 2.68 is neither pure FeCl<sub>2</sub> (1 : 2) nor pure FeCl<sub>3</sub> (1 : 3), so it must be a mixture of compounds; worked example 3 finds how much of each it contains. Two cautions:</p><ul><li>Measured ratios carry experimental error, so 1 : 2.02 is consistent with FeCl<sub>2</sub>, while 1 : 2.68 is far outside any reasonable error.</li><li>A ratio that matches a formula is consistent with purity but does not prove it: a mixture of FeCl<sub>2</sub> and an impurity containing neither iron nor chlorine (sand, say) still shows a 1 : 2 ratio of the iron and chlorine present. Mass data (percent by mass) reveal that kind of impurity.</li></ul>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "A box of gas containing 3 carbon monoxide molecules and 2 carbon dioxide molecules: 5 carbon atoms and 7 oxygen atoms in all, a C to O ratio of 1 to 1.4.",
+     "atoms": {
+      "C": {
+       "label": "C",
+       "size": 0.9,
+       "tone": 1
+      },
+      "O": {
+       "label": "O",
+       "size": 0.85,
+       "tone": 2
+      }
+     },
+     "boxes": [
+      {
+       "title": "3 CO + 2 CO<sub>2</sub>: 5 C, 7 O",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "C",
+          "O"
+         ],
+         "n": 3
+        },
+        {
+         "mol": [
+          "C",
+          "O",
+          "O"
+         ],
+         "n": 2,
+         "shape": "linear"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "covers": [
+    "1.4.A.2"
+   ]
+  },
+  {
+   "heading": "Tracing errors in a mixture analysis",
+   "body": "<p>Free-response questions often describe a separation or analysis and then ask how a mistake changes the result. The method is always the same: name the measured mass that is wrong, say whether it is too high or too low, and follow it through every step to the final percent.</p><p>Consider separating a salt–sand mixture: weigh the mixture, add water to dissolve the salt, filter off the sand, dry and weigh the sand, and find the salt by difference. The table traces four common errors. Notice how a component found <i>by difference</i> moves opposite to the one actually weighed: if the sand appears too heavy, the salt calculated from total − sand appears too light.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Effect of errors in a salt–sand separation where the salt is found by difference. Sand weighed while still wet: sand mass too high, calculated percent salt too low. Some sand passes through the filter paper and is lost: sand mass too low, percent salt too high. Not all the salt dissolves, so some stays with the sand: sand mass too high, percent salt too low. Some solid spilled before the mixture was weighed: no effect if the remaining sample is weighed and analyzed.",
+     "headers": [
+      "Error",
+      "Measured sand mass",
+      "Calculated mass % salt (by difference)"
+     ],
+     "rows": [
+      [
+       "sand weighed while still wet",
+       "too high",
+       "too low"
+      ],
+      [
+       "some sand passes through the filter and is lost",
+       "too low",
+       "too high"
+      ],
+      [
+       "some salt fails to dissolve and stays with the sand",
+       "too high",
+       "too low"
+      ],
+      [
+       "sample spilled before it was weighed (remaining sample analyzed)",
+       "correct for the sample used",
+       "no effect"
+      ]
+     ],
+     "caption": "Salt = total − sand, so an error in the sand mass moves the salt the other way."
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "State the direction of each change explicitly (\"the measured mass of sand is too large, so the calculated mass of salt is too small\"); \"the answer would be inaccurate\" earns no credit."
+   },
+   "covers": [
+    "1.4.A.1",
+    "1.4.A.2"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "Mass percent of a component in a mixture",
+   "eq": "mass % of component = (mass of component/mass of whole sample) × 100",
+   "meaning": "mass of component (g); mass of the whole sample, all components together (g); the mass percents of all components add up to 100%",
+   "why": "<p>A percent is a part divided by the whole, scaled to 100. Here the part is one component and the whole is everything in the sample. Since mixing does not create or destroy mass, the component masses add up exactly to the total, so the fractions add up to 1 and the percents to 100%. That is why a two-component mixture needs only one measured component: the other is the total minus the first.</p><p>When the component is measured through one of its elements, chain the relationships you already know: element mass → element moles (n = m/M) → component moles (from its formula) → component mass (m = nM). Every factor is a fixed property of a pure compound; only the final division by the sample mass describes the mixture.</p>",
+   "when": "Applies to any mixture once you know the mass of the component and of the whole sample. If the component is found through an element, that element must occur in no other component. The result describes this sample only; another sample of the \"same\" mixture can differ.",
+   "forms": [
+    "mass of component = (mass %/100) × mass of sample",
+    "mass of component = mass of element × (molar mass of component) ÷ (subscript × atomic mass of element)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Separation data: a 5.00 g salt–sand mixture is stirred with water and filtered; the dried sand has a mass of 3.15 g. What is the mass percent of salt?</p>",
+     "setup": "mass of salt = 5.00 g − 3.15 g = 1.85 g; mass % salt = 1.85 g ÷ 5.00 g × 100",
+     "result": "37.0% salt"
+    },
+    {
+     "situation": "<p>Through an element: a 3.50 g mixture of KCl and sand is analyzed and found to contain 0.950 g of chlorine; the sand contains no chlorine. What is the mass percent of KCl?</p>",
+     "setup": "mass KCl = 0.950 g Cl × (74.55 g KCl ÷ 35.45 g Cl) = 1.998 g; mass % = 1.998 ÷ 3.50 × 100",
+     "result": "57.1% KCl"
+    },
+    {
+     "situation": "<p>Through a precipitate: the chloride in a 1.000 g mixture of NaCl and NaNO<sub>3</sub> is precipitated completely as AgCl (143.32 g/mol), which has a mass of 1.434 g. What is the mass percent of NaCl?</p>",
+     "setup": "mass Cl = 1.434 g × (35.45 ÷ 143.32) = 0.3547 g; mass NaCl = 0.3547 g × (58.44 ÷ 35.45) = 0.5847 g; ÷ 1.000 g × 100",
+     "result": "58.5% NaCl"
+    },
+    {
+     "situation": "<p>Working forward: a 1.250 g tablet is 40.0% CaCO<sub>3</sub> by mass. What mass of calcium does it contain? (Combine with the mass percent of Ca in CaCO<sub>3</sub>, topic 1.3.)</p>",
+     "setup": "mass CaCO<sub>3</sub> = 0.400 × 1.250 g = 0.500 g; mass Ca = 0.500 g × (40.08 ÷ 100.09)",
+     "result": "0.200 g Ca"
+    }
+   ]
+  },
+  {
+   "name": "Percent of an element in a mixture",
+   "eq": "P<sub>mix</sub> = w<sub>A</sub>P<sub>A</sub> + w<sub>B</sub>P<sub>B</sub>",
+   "meaning": "P<sub>mix</sub> = mass percent of an element in the mixture; P<sub>A</sub>, P<sub>B</sub> = mass percents of that element in pure A and pure B (from their formulas); w<sub>A</sub>, w<sub>B</sub> = mass fractions of A and B in the mixture (w<sub>A</sub> + w<sub>B</sub> = 1)",
+   "why": "<p>Follow the element. In 100 g of mixture there are 100w<sub>A</sub> grams of A and 100w<sub>B</sub> grams of B. Pure A is P<sub>A</sub>% element, so the A contributes w<sub>A</sub>P<sub>A</sub> grams of the element; the B contributes w<sub>B</sub>P<sub>B</sub> grams. Their sum is the grams of element in 100 g of mixture, which is the percent P<sub>mix</sub>.</p><p>This is the same weighted average you met for atomic mass in topic 1.2, with mass fractions as the weights. Because w<sub>B</sub> = 1 − w<sub>A</sub>, P<sub>mix</sub> changes along a straight line from P<sub>B</sub> (pure B) to P<sub>A</sub> (pure A), as the graph for NaCl–KCl mixtures shows. Two consequences follow at once: a mixture's percent must lie between its components' percents, and solving the line for w<sub>A</sub> gives the composition: w<sub>A</sub> = (P<sub>mix</sub> − P<sub>B</sub>)/(P<sub>A</sub> − P<sub>B</sub>).</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Mass percent of chlorine in NaCl–KCl mixtures against the mass fraction of NaCl: a straight line from 47.55 percent at fraction 0 (pure KCl) to 60.66 percent at fraction 1 (pure NaCl). Point M marks a mixture with 52.00 percent chlorine at fraction 0.339.",
+     "xLabel": "Mass fraction of NaCl (w<sub>A</sub>)",
+     "yLabel": "Mass % Cl in mixture",
+     "x": {
+      "min": 0,
+      "max": 1,
+      "ticks": [
+       0,
+       0.2,
+       0.4,
+       0.6,
+       0.8,
+       1
+      ]
+     },
+     "y": {
+      "min": 44,
+      "max": 64,
+      "ticks": [
+       44,
+       48,
+       52,
+       56,
+       60,
+       64
+      ]
+     },
+     "series": [
+      {
+       "pts": [
+        [
+         0,
+         47.55
+        ],
+        [
+         1,
+         60.66
+        ]
+       ],
+       "mode": "line"
+      }
+     ],
+     "marks": [
+      {
+       "x": 0.339,
+       "y": 52.0,
+       "text": "M"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "Applies to a mixture of known components whose formulas (and so P<sub>A</sub> and P<sub>B</sub>) are known; with three components there are too many unknowns for one measurement. If B contains none of the element, P<sub>B</sub> = 0 and w<sub>A</sub> = P<sub>mix</sub>/P<sub>A</sub>. Use mass fractions, not mole fractions.",
+   "forms": [
+    "w<sub>A</sub> = (P<sub>mix</sub> − P<sub>B</sub>)/(P<sub>A</sub> − P<sub>B</sub>)",
+    "w<sub>A</sub> = P<sub>mix</sub>/P<sub>A</sub> when B contains none of the element"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Predict: what is the mass percent of chlorine in a mixture that is 25.0% NaCl (60.66% Cl) and 75.0% KCl (47.55% Cl) by mass?</p>",
+     "setup": "P<sub>mix</sub> = (0.250)(60.66) + (0.750)(47.55)",
+     "result": "50.83% Cl"
+    },
+    {
+     "situation": "<p>Solve for the composition: a mixture of NaCl and KCl is 52.00% Cl by mass. What is the mass percent of NaCl?</p>",
+     "setup": "w<sub>NaCl</sub> = (52.00 − 47.55)/(60.66 − 47.55) = 4.45/13.11",
+     "result": "0.339: the mixture is 33.9% NaCl"
+    },
+    {
+     "situation": "<p>Impurity with none of the element: a calcium carbonate tablet with an inert, calcium-free filler analyzes as 30.0% Ca. Pure CaCO<sub>3</sub> is 40.04% Ca. What is the mass percent of CaCO<sub>3</sub>?</p>",
+     "setup": "w = P<sub>mix</sub>/P<sub>A</sub> = 30.0/40.04",
+     "result": "0.749: 74.9% CaCO<sub>3</sub>"
+    },
+    {
+     "situation": "<p>Choosing an impurity: a sample sold as pure KCl (47.55% Cl) analyzes as 49.8% Cl. Which possible impurity could explain it: NaCl (60.66% Cl), KNO<sub>3</sub> (0% Cl) or KBr (0% Cl)? If it is NaCl, how much is present?</p>",
+     "setup": "49.8 lies between 47.55 and 60.66 only for NaCl; w<sub>KCl</sub> = (49.8 − 60.66)/(47.55 − 60.66) = 0.828",
+     "result": "NaCl only; about 17% NaCl and 83% KCl"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "pure substance",
+   "def": "Matter made of only one kind of particle (one kind of atom, molecule or formula unit), with a fixed composition."
+  },
+  {
+   "term": "mixture",
+   "def": "Matter containing two or more kinds of particle that are not chemically bonded to each other, in proportions that can vary."
+  },
+  {
+   "term": "homogeneous mixture (solution)",
+   "def": "A mixture with the same composition throughout, down to the particle level, such as salt water or air."
+  },
+  {
+   "term": "heterogeneous mixture",
+   "def": "A mixture with regions of different composition, such as salt and sand."
+  },
+  {
+   "term": "component",
+   "def": "One of the substances that make up a mixture."
+  },
+  {
+   "term": "mass percent of a component",
+   "def": "(mass of the component ÷ mass of the whole mixture) × 100; it varies from one mixture to another."
+  },
+  {
+   "term": "elemental analysis",
+   "def": "Measuring the amount of each element in a sample, reported as mass percents or as relative numbers of atoms."
+  },
+  {
+   "term": "purity",
+   "def": "The extent to which a sample consists of a single substance; a pure sample matches the composition calculated from its formula."
+  },
+  {
+   "term": "impurity",
+   "def": "A substance present in a sample other than the intended one."
+  },
+  {
+   "term": "mass fraction",
+   "def": "The mass of a component divided by the total mass of the mixture (mass percent ÷ 100); the mass fractions of all components add up to 1."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Checking a supplement label",
+   "problem": "<p>A 1.500 g calcium supplement tablet contains calcium carbonate, CaCO<sub>3</sub>, and a calcium-free binder. Elemental analysis shows that the tablet contains 0.480 g of calcium. What is the mass percent of CaCO<sub>3</sub> in the tablet, and is a label claim of 1.20 g CaCO<sub>3</sub> per tablet supported?</p>",
+   "steps": [
+    "<p>Plan. Known: the mass of Ca and of the whole tablet. Needed: the mass of CaCO<sub>3</sub>. Connection: Ca is found only in the CaCO<sub>3</sub>, so Ca mass → mol Ca → mol CaCO<sub>3</sub> → mass CaCO<sub>3</sub>.</p>",
+    "<p>Moles of calcium: 0.480 g ÷ 40.08 g/mol = 0.01198 mol Ca.</p>",
+    "<p>Each formula unit of CaCO<sub>3</sub> contains one Ca, so mol CaCO<sub>3</sub> = 0.01198 mol.</p>",
+    "<p>Mass of CaCO<sub>3</sub>: M = 40.08 + 12.01 + 3(16.00) = 100.09 g/mol, so 0.01198 mol × 100.09 g/mol = 1.199 g.</p>",
+    "<p>Mass percent: 1.199 g ÷ 1.500 g × 100 = 79.9% CaCO<sub>3</sub>.</p>",
+    "<p>Compare with the label: 1.199 g rounds to 1.20 g, so the analysis supports the claim.</p>"
+   ],
+   "answer": "79.9% CaCO<sub>3</sub> (1.20 g per tablet), which supports the label."
+  },
+  {
+   "title": "Is the sample pure? Which impurity?",
+   "problem": "<p>A student is given a white solid labeled \"potassium chloride, KCl\". Elemental analysis shows it is 49.8% chlorine by mass, with an uncertainty of ±0.2%. (a) Is the sample pure KCl? (b) A classmate suggests the impurity is potassium nitrate, KNO<sub>3</sub>; another suggests sodium chloride, NaCl. Which suggestion is consistent with the data? Justify your answers.</p>",
+   "steps": [
+    "<p>Plan. Purity means matching the composition fixed by the formula, so first calculate the theoretical percent of Cl in KCl, then compare.</p>",
+    "<p>Theoretical: % Cl in KCl = 35.45 ÷ (39.10 + 35.45) × 100 = 35.45 ÷ 74.55 × 100 = 47.55%.</p>",
+    "<p>(a) Claim: the sample is not pure KCl. Evidence: 49.8 ± 0.2% Cl differs from 47.55% by much more than the uncertainty. Reasoning: by the law of definite proportions, every sample of pure KCl has the same composition, 47.55% Cl.</p>",
+    "<p>(b) Calculate the percent of Cl in each candidate: KNO<sub>3</sub> contains no Cl (0%); NaCl is 35.45 ÷ 58.44 × 100 = 60.66% Cl.</p>",
+    "<p>Claim: NaCl is consistent and KNO<sub>3</sub> is not. Reasoning: the mass percent of an element in a mixture is a weighted average of its percents in the components, so it must lie between them. A KCl–KNO<sub>3</sub> mixture would be between 0% and 47.55% Cl, below pure KCl; a KCl–NaCl mixture is between 47.55% and 60.66%, which includes the measured 49.8%.</p>"
+   ],
+   "answer": "Not pure (49.8% versus 47.55% Cl); NaCl (60.66% Cl) can raise the chlorine percent, KNO<sub>3</sub> (0% Cl) cannot."
+  },
+  {
+   "title": "Relative numbers of atoms reveal a mixture",
+   "problem": "<p>A 1.000 g sample of a solid thought to be iron(III) chloride, FeCl<sub>3</sub>, contains only iron and chlorine: 0.3700 g Fe and 0.6300 g Cl. (a) Show that the sample is not pure FeCl<sub>3</sub>. (b) Assuming it is a mixture of FeCl<sub>2</sub> and FeCl<sub>3</sub>, find the mass percent of FeCl<sub>3</sub>.</p>",
+   "steps": [
+    "<p>Plan. Formulas are atom counts, so compare the measured mole ratio Cl : Fe with the ratio in each formula.</p>",
+    "<p>Moles: Fe = 0.3700 g ÷ 55.85 g/mol = 0.006625 mol; Cl = 0.6300 g ÷ 35.45 g/mol = 0.01777 mol.</p>",
+    "<p>(a) Ratio: 0.01777 ÷ 0.006625 = 2.68 Cl per Fe. Pure FeCl<sub>3</sub> must have exactly 3, so the sample is not pure FeCl<sub>3</sub> (and with 2.68 it is not pure FeCl<sub>2</sub> either).</p>",
+    "<p>(b) Set up two counts. Let a = mol FeCl<sub>2</sub> and b = mol FeCl<sub>3</sub>. Iron atoms: a + b = 0.006625. Chlorine atoms: 2a + 3b = 0.01777.</p>",
+    "<p>Subtract twice the first equation from the second: b = 0.01777 − 2(0.006625) = 0.004522 mol FeCl<sub>3</sub>; then a = 0.006625 − 0.004522 = 0.002103 mol FeCl<sub>2</sub>.</p>",
+    "<p>Convert to masses: FeCl<sub>3</sub> = 0.004522 mol × 162.20 g/mol = 0.7334 g; FeCl<sub>2</sub> = 0.002103 mol × 126.75 g/mol = 0.2666 g. Check: 0.7334 + 0.2666 = 1.000 g, the whole sample.</p>",
+    "<p>Mass percent of FeCl<sub>3</sub> = 0.7334 g ÷ 1.000 g × 100 = 73.3%.</p>"
+   ],
+   "answer": "Cl : Fe = 2.68, not 3, so the sample is impure; it is 73.3% FeCl<sub>3</sub> (and 26.7% FeCl<sub>2</sub>) by mass."
+  },
+  {
+   "title": "How a wet residue changes the result",
+   "problem": "<p>A student separates a salt–sand mixture: a 6.00 g sample is stirred with water and filtered, and the sand is weighed. The salt is found by difference. The student weighs the sand while it is still damp and gets 4.20 g; completely dry, it would have weighed 3.90 g. Calculate the student's percent salt and the true percent, and explain the direction of the error.</p>",
+   "steps": [
+    "<p>Student's result: salt = 6.00 − 4.20 = 1.80 g; 1.80 ÷ 6.00 × 100 = 30.0% salt.</p>",
+    "<p>True result: salt = 6.00 − 3.90 = 2.10 g; 2.10 ÷ 6.00 × 100 = 35.0% salt.</p>",
+    "<p>Explain: the water left in the sand made the measured mass of sand too large. Because the salt is calculated as total − sand, a sand mass that is too large gives a salt mass that is too small, so the calculated percent of salt is too low.</p>"
+   ],
+   "answer": "30.0% (student) versus 35.0% (true): the damp sand is too heavy, so the salt found by difference is too low."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Calling a compound such as water a mixture because it contains two elements.",
+   "right": "A compound is one kind of particle with its atoms bonded in a fixed ratio; a mixture contains two or more kinds of particle."
+  },
+  {
+   "wrong": "Calling a homogeneous mixture (salt water, air) a pure substance because it looks uniform.",
+   "right": "Count the kinds of particle: two or more kinds in variable proportions make it a mixture, however uniform it looks."
+  },
+  {
+   "wrong": "Reporting the mass percent of the element (for example, Cl) when the question asks for the mass percent of the compound (NaCl).",
+   "right": "Convert the element's mass to the compound's mass first: × (molar mass of compound) ÷ (subscript × atomic mass of element)."
+  },
+  {
+   "wrong": "Dividing by the mass of the other component instead of the whole sample.",
+   "right": "Mass percent of a component = mass of component ÷ mass of the whole mixture × 100."
+  },
+  {
+   "wrong": "Choosing an impurity just because it contains the element, without checking which way it moves the percent.",
+   "right": "Calculate the element's percent in each candidate; the measured value must lie between the pure compound's value and the impurity's value."
+  },
+  {
+   "wrong": "Concluding that a sample is pure because its composition matches the formula.",
+   "right": "Matching data are consistent with purity but do not prove it; data that differ beyond the uncertainty do prove the sample is impure."
+  },
+  {
+   "wrong": "Using mole fractions in the weighted-average equation for mass percent.",
+   "right": "The weights in P<sub>mix</sub> = w<sub>A</sub>P<sub>A</sub> + w<sub>B</sub>P<sub>B</sub> are mass fractions."
+  },
+  {
+   "wrong": "Saying an error makes the result \"inaccurate\" without a direction.",
+   "right": "Name the measured mass that is wrong, whether it is too high or too low, and how that moves the calculated result."
+  }
+ ],
+ "details": [
+  "A pure substance can be an element or a compound; a compound with two or more elements is still pure if all its particles are identical.",
+  "Ionic compounds are pure substances made of formula units, even though they contain two kinds of ion: the ions are in a fixed ratio.",
+  "The components of a mixture keep their own properties and can be separated by physical methods such as filtration, evaporation, distillation or chromatography.",
+  "Solutions are homogeneous mixtures; the composition of a solution can vary (a little or a lot of salt in water) and is described by concentration in Unit 3.",
+  "The mass percents of all the components of a mixture add up to 100%.",
+  "The percent of an element in a mixture always lies between its percents in the pure components.",
+  "A measured percent higher than the pure compound's value points to an impurity richer in that element; a lower value points to an impurity poorer in it or free of it.",
+  "An element can be used to measure a component only if it is found in that component alone.",
+  "Mass of component = mass of element × (molar mass of component) ÷ (subscript × atomic mass of element): for Cl in NaCl the factor is 58.44 ÷ 35.45 = 1.649.",
+  "Relative numbers of atoms (a mole ratio) that are not the ratio in the expected formula show the sample is not that pure compound; a non-whole-number ratio such as 1 : 2.68 points to a mixture.",
+  "Agreement with the theoretical composition is consistent with purity but is not proof; disagreement beyond the experimental uncertainty is proof of impurity.",
+  "A component found by difference moves in the opposite direction to an error in the component that was weighed."
+ ],
+ "exam": "<p>Topic 1.4 appears in multiple-choice questions and, more often, inside laboratory free-response questions. Typical multiple-choice tasks: identify which particle diagram shows a mixture or a pure substance; calculate the mass percent of a compound in a mixture from the mass of one of its elements; decide which impurity could explain a measured mass percent; or pick the possible composition of a mixture from a range of values. Free-response questions describe an analysis (a precipitate, a separation, an elemental analysis) and ask you to calculate a mass percent, to judge whether a sample is pure, and to predict the effect of an error. To earn the points: show the setup with units (element mass → moles → compound mass → percent), compare a measured value with a calculated theoretical value when judging purity, support an impurity claim with the percents of the candidates and the idea that a mixture's value lies between its components', and state the direction of every change in an error question.</p>",
+ "checks": [
+  {
+   "q": "<p>The diagram shows three samples at the particle level. Which one is a mixture?</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Three boxes. Box 1: 6 identical H2O molecules. Box 2: 4 H2 molecules and 3 O2 molecules. Box 3: 8 separate argon atoms.",
+     "atoms": {
+      "O": {
+       "label": "O",
+       "size": 0.85,
+       "tone": 2
+      },
+      "H": {
+       "label": "H",
+       "size": 0.55,
+       "tone": 1
+      },
+      "Ar": {
+       "label": "Ar",
+       "size": 0.9,
+       "tone": 5
+      }
+     },
+     "boxes": [
+      {
+       "title": "Box 1",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "O",
+          "H",
+          "H"
+         ],
+         "n": 6,
+         "shape": "bent"
+        }
+       ]
+      },
+      {
+       "title": "Box 2",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "H",
+          "H"
+         ],
+         "n": 4
+        },
+        {
+         "mol": [
+          "O",
+          "O"
+         ],
+         "n": 3
+        }
+       ]
+      },
+      {
+       "title": "Box 3",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "Ar"
+         ],
+         "n": 8
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "choices": [
+    "Box 1",
+    "Box 2",
+    "Box 3"
+   ],
+   "answer": 1,
+   "rationales": [
+    "Box 1 contains two elements, but every particle is the same H<sub>2</sub>O molecule, so it is a pure compound; containing two elements does not make a mixture.",
+    "Correct. Box 2 contains two different kinds of particle, H<sub>2</sub> and O<sub>2</sub> molecules, not bonded to each other, so it is a mixture.",
+    "Box 3 contains only argon atoms, one kind of particle, so it is a pure element."
+   ]
+  },
+  {
+   "q": "<p>A sample is a mixture of NaCl (60.66% Cl by mass) and KCl (47.55% Cl by mass) only. Which of these could be its measured mass percent of chlorine?</p>",
+   "choices": [
+    "45.2%",
+    "62.0%",
+    "53.1%"
+   ],
+   "answer": 2,
+   "rationales": [
+    "This is below the percent in KCl, the poorer component; no mixture of the two can have less chlorine than both components.",
+    "This is above the percent in NaCl; a mixture cannot be richer in chlorine than its richest component.",
+    "Correct. The percent of an element in a mixture is a weighted average of the components' percents, so it must lie between 47.55% and 60.66%."
+   ]
+  },
+  {
+   "q": "<p>A sample labeled pure calcium carbonate, CaCO<sub>3</sub> (40.04% Ca by mass), is found to be 36.5% Ca. Which substance could be the only impurity?</p>",
+   "choices": [
+    "Calcium oxide, CaO (71.47% Ca)",
+    "Silicon dioxide, SiO<sub>2</sub> (0% Ca)",
+    "Calcium hydroxide, Ca(OH)<sub>2</sub> (54.09% Ca)"
+   ],
+   "answer": 1,
+   "rationales": [
+    "CaO is richer in calcium than CaCO<sub>3</sub>, so mixing it in would raise the percent of Ca above 40.04%, not lower it.",
+    "Correct. The measured 36.5% is below 40.04%, so the impurity must be poorer in calcium; SiO<sub>2</sub> contains none, and a CaCO<sub>3</sub>–SiO<sub>2</sub> mixture can have any value between 0% and 40.04%.",
+    "Ca(OH)<sub>2</sub> contains calcium, but more of it by mass than CaCO<sub>3</sub>, so it would raise the percent of Ca; containing the element is not enough, the direction matters."
+   ]
+  },
+  {
+   "q": "<p>A 2.00 g mixture of KCl (74.55 g/mol) and sand contains 0.710 g of chlorine. The sand contains no chlorine. What is the mass percent of KCl in the mixture?</p>",
+   "choices": [
+    "35.5%",
+    "74.7%",
+    "25.3%",
+    "64.5%"
+   ],
+   "answer": 1,
+   "rationales": [
+    "35.5% is the mass percent of chlorine in the mixture (0.710 ÷ 2.00); the question asks for KCl, which also includes the potassium.",
+    "Correct. Mass of KCl = 0.710 g × (74.55 ÷ 35.45) = 1.49 g, and 1.49 ÷ 2.00 × 100 = 74.7%.",
+    "25.3% is the percent of sand, found by subtracting the correct answer from 100%; the question asks for KCl.",
+    "This subtracts the chlorine percent from 100%, treating everything but chlorine as KCl; the potassium belongs to the KCl and the sand does not."
+   ]
+  },
+  {
+   "q": "<p>A gas sample known to contain only CO and/or CO<sub>2</sub> is analyzed, and its atoms are found in the ratio C : O = 1 : 1.40. What can be concluded?</p>",
+   "choices": [
+    "It is pure CO, because CO has fewer O atoms than CO<sub>2</sub>.",
+    "It is pure CO<sub>2</sub>, because 1.40 rounds to 1.",
+    "It is a mixture of CO and CO<sub>2</sub>."
+   ],
+   "answer": 2,
+   "rationales": [
+    "Pure CO would have exactly 1 O per C; 1.40 is far from 1, and having more O than CO is the point.",
+    "Rounding 1.40 to 1 would describe CO, not CO<sub>2</sub>, and a ratio this far from a whole number cannot be blamed on measurement error.",
+    "Correct. A pure compound must show its formula's ratio (1 : 1 or 1 : 2); 1 : 1.40 lies between them, so both are present (40% of the molecules are CO<sub>2</sub>)."
+   ]
+  }
+ ],
+ "summary": [
+  "A pure substance contains one kind of particle; a mixture contains two or more kinds of particle that are not bonded to each other.",
+  "A pure compound has a fixed composition; a mixture's composition, and so its elemental composition, varies with the proportions of its components.",
+  "Mass percent of a component = mass of component ÷ mass of the whole sample × 100; the percents of all components add up to 100%.",
+  "If an element is found in only one component, its mass gives the component's mass: element mass → moles → component moles → component mass.",
+  "Elemental analysis tests purity: a pure sample must match the composition calculated from its formula, in mass percents and in relative numbers of atoms.",
+  "The percent of an element in a mixture is a weighted average of its percents in the components, so it lies between them; this identifies which impurities are possible.",
+  "In error questions, name the wrong measurement and its direction, and trace it to the result; a component found by difference moves the opposite way."
+ ]
+}

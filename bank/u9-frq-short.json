@@ -1,0 +1,169 @@
+{
+ "kind": "frq",
+ "packet": "u9frq",
+ "unit": 9,
+ "frqs": [
+  {
+   "id": "u9-frq3",
+   "kind": "short",
+   "points": 4,
+   "title": "Why does ammonium chloride dissolve if dissolving it gets cold?",
+   "topics": ["9.6", "9.3", "9.1", "6.4"],
+   "intro": "<p>NH<sub>4</sub>Cl(s) → NH<sub>4</sub><sup>+</sup>(aq) + Cl<sup>−</sup>(aq)</p><p>A student dissolves a sample of ammonium chloride, NH<sub>4</sub>Cl, in distilled water in a coffee-cup calorimeter. All of the solid dissolves, and the temperature of the solution decreases. The student's data are given in the table below. Assume that the calorimeter absorbs a negligible amount of heat, that the specific heat capacity of the solution is 4.18 J/(g·°C), and that the mass of the solution is the sum of the masses of the water and the solid.</p><p>For the dissolution of NH<sub>4</sub>Cl at 298 K, ΔS°<sub>soln</sub> = +75.3 J/(mol·K).</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Calorimetry data: mass of NH4Cl(s) 5.35 g; mass of distilled water 50.0 g; initial temperature of the water 22.0 degrees C; lowest temperature of the solution 15.6 degrees C.",
+     "headers": ["Measurement", "Value"],
+     "rows": [
+      ["Mass of NH<sub>4</sub>Cl(s)", "5.35 g"],
+      ["Mass of distilled water", "50.0 g"],
+      ["Initial temperature of the water", "22.0°C"],
+      ["Lowest temperature of the solution", "15.6°C"]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "prompt": "<p>Calculate the molar enthalpy of solution, ΔH°<sub>soln</sub>, of NH<sub>4</sub>Cl in kJ/mol. Include the algebraic sign of your answer.</p>",
+     "points": 1,
+     "topic": "6.4",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value with the correct (positive) sign and supporting work: q<sub>solution</sub> = mcΔT = (55.35 g)(4.18 J/(g·°C))(15.6°C − 22.0°C) = −1.48 × 10<sup>3</sup> J; q<sub>soln process</sub> = −q<sub>solution</sub> = +1.48 kJ; n(NH<sub>4</sub>Cl) = 5.35 g ÷ 53.49 g/mol = 0.100 mol; ΔH°<sub>soln</sub> = +1.48 kJ ÷ 0.100 mol = +14.8 kJ/mol. Accept +14.8 to +14.9 kJ/mol. A negative value, or a value per gram or per experiment (1.48 kJ) instead of per mole, does not earn the point."
+      }
+     ],
+     "model": "<p>Mass of solution = 50.0 g + 5.35 g = 55.35 g; ΔT = 15.6°C − 22.0°C = −6.4°C</p><p>Heat gained by the solution: q<sub>solution</sub> = mcΔT = (55.35 g)(4.18 J/(g·°C))(−6.4°C) = −1.48 × 10<sup>3</sup> J = −1.48 kJ</p><p>The solution lost energy, and that energy was absorbed by the dissolving process, so q<sub>dissolution</sub> = −q<sub>solution</sub> = +1.48 kJ.</p><p>Molar mass of NH<sub>4</sub>Cl = 14.01 + 4(1.008) + 35.45 = 53.49 g/mol; n = 5.35 g ÷ 53.49 g/mol = 0.100 mol</p><p>ΔH°<sub>soln</sub> = +1.48 kJ ÷ 0.100 mol = +14.8 kJ/mol (endothermic, consistent with the temperature drop)</p>",
+     "errors": "<p>Reporting −14.8 kJ/mol: the negative q belongs to the solution (the surroundings), which cooled because the dissolving process absorbed energy, so ΔH°<sub>soln</sub> is positive. Using only the 50.0 g of water gives +13.4 kJ/mol, which ignores the stated assumption about the mass of the solution. Stopping at 1.48 kJ (the heat for this sample) or dividing by the mass in grams instead of the moles does not give a molar enthalpy. Mixing J and kJ (for example, writing 1480 kJ ÷ 0.100 mol = 14,800 kJ/mol) gives a value 1000 times too large.</p>",
+     "numeric": { "value": 14.8, "tol": 0.02, "unit": "kJ/mol" }
+    },
+    {
+     "label": "(b)",
+     "prompt": "<p>Using your answer to part (a) and the value of ΔS°<sub>soln</sub> given above, calculate ΔG°<sub>soln</sub> for the dissolution of NH<sub>4</sub>Cl at 298 K, in kJ/mol.</p>",
+     "points": 1,
+     "topic": "9.3",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value, consistent with part (a), with ΔS° converted to kJ/(mol·K): ΔG° = ΔH° − TΔS° = +14.8 kJ/mol − (298 K)(0.0753 kJ/(mol·K)) = −7.6 kJ/mol. Accept −7.6 to −7.7 kJ/mol. Accept a value consistent with an incorrect ΔH°<sub>soln</sub> from part (a) (for example, −14.8 − 22.4 = −37.2 kJ/mol if part (a) gave −14.8 kJ/mol)."
+      }
+     ],
+     "model": "<p>Convert ΔS° to kJ: +75.3 J/(mol·K) × (1 kJ/1000 J) = +0.0753 kJ/(mol·K)</p><p>ΔG°<sub>soln</sub> = ΔH° − TΔS° = (+14.8 kJ/mol) − (298 K)(+0.0753 kJ/(mol·K))</p><p>ΔG°<sub>soln</sub> = 14.8 kJ/mol − 22.4 kJ/mol = −7.6 kJ/mol</p><p>Because ΔG°<sub>soln</sub> &lt; 0, dissolving NH<sub>4</sub>Cl is thermodynamically favored at 298 K.</p>",
+     "errors": "<p>Not converting ΔS° from J to kJ gives 14.8 − (298)(75.3) = −2.24 × 10<sup>4</sup>, a meaningless mix of kJ and J. Using 25 instead of 298 K gives +12.9 kJ/mol and the wrong conclusion that dissolving is not favored. Adding TΔS° instead of subtracting it gives +37.2 kJ/mol.</p>",
+     "numeric": { "value": -7.6, "tol": 0.03, "unit": "kJ/mol" }
+    },
+    {
+     "label": "(c)",
+     "prompt": "<p>A classmate claims that NH<sub>4</sub>Cl should not dissolve in water at 298 K because the process is endothermic. Explain why NH<sub>4</sub>Cl does dissolve. In your explanation, refer to the attractions between particles that are overcome and formed during dissolving, and to the particle-level reason that ΔS°<sub>soln</sub> is positive.</p>",
+     "points": 1,
+     "topic": "9.6",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For a valid explanation that includes all three of the following: (1) the process is endothermic because the energy required to overcome the ion–ion (ionic) attractions in the NH<sub>4</sub>Cl crystal (and hydrogen bonds between water molecules) is greater than the energy released when ion–dipole attractions form between the ions and water molecules; (2) ΔS°<sub>soln</sub> &gt; 0 because the NH<sub>4</sub><sup>+</sup> and Cl<sup>−</sup> ions go from fixed positions in an ordered lattice to being dispersed throughout the solution, where many more arrangements are possible; (3) the entropy term outweighs the enthalpy term (TΔS° &gt; ΔH°, or 22.4 kJ/mol &gt; 14.8 kJ/mol), so ΔG°<sub>soln</sub> &lt; 0 and dissolving is thermodynamically favored. Accept a reference to the negative ΔG°<sub>soln</sub> from part (b) for (3). Accept 'more microstates' or 'matter is more dispersed' for (2)."
+      }
+     ],
+     "model": "<p>Dissolving requires overcoming the strong ion–ion attractions between NH<sub>4</sub><sup>+</sup> and Cl<sup>−</sup> ions in the crystal and some of the hydrogen bonds between water molecules; both steps absorb energy. Energy is released when the separated ions form ion–dipole attractions with water molecules (the δ− oxygen ends of water molecules toward NH<sub>4</sub><sup>+</sup>, the δ+ hydrogen ends toward Cl<sup>−</sup>). For NH<sub>4</sub>Cl, the energy absorbed is greater than the energy released, so ΔH°<sub>soln</sub> &gt; 0 and the solution cools.</p><p>ΔS°<sub>soln</sub> is positive because the ions leave fixed positions in an ordered crystal lattice and become dispersed throughout the whole volume of the solution, where they can be arranged in far more ways (matter is more dispersed).</p><p>An endothermic process can still be thermodynamically favored: at 298 K, TΔS° = (298 K)(0.0753 kJ/(mol·K)) = 22.4 kJ/mol is larger than ΔH° = 14.8 kJ/mol, so ΔG° = ΔH° − TΔS° = −7.6 kJ/mol &lt; 0. The favorable increase in entropy outweighs the unfavorable enthalpy change, so NH<sub>4</sub>Cl dissolves.</p>",
+     "errors": "<p>Saying only that 'entropy increases' without the particle-level reason (ions dispersed from a lattice into solution) or without comparing TΔS° with ΔH° does not earn the point. Saying that bonds form when NH<sub>4</sub>Cl dissolves and release energy contradicts the observed cooling. Describing the ions as 'breaking apart into atoms', or calling the attractions in the solid intermolecular forces or hydrogen bonds between NH<sub>4</sub>Cl molecules, misidentifies the particles: NH<sub>4</sub>Cl is an ionic solid. Claiming the reaction is favored because the solution 'absorbs heat from the surroundings' confuses the direction of energy flow with favorability.</p>"
+    },
+    {
+     "label": "(d)",
+     "prompt": "<p>In a separate experiment, the student stirs excess NH<sub>4</sub>Cl(s) with water at 25°C until no more solid dissolves, leaving undissolved solid in contact with the saturated solution. The mixture is then heated to 50°C and stirred. Predict whether additional NH<sub>4</sub>Cl(s) will dissolve. Justify your prediction using ΔG° = ΔH° − TΔS°, assuming that ΔH°<sub>soln</sub> and ΔS°<sub>soln</sub> do not change with temperature.</p>",
+     "points": 1,
+     "topic": "9.3",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct prediction with a valid justification: yes, more NH<sub>4</sub>Cl dissolves, because ΔS°<sub>soln</sub> &gt; 0, so the −TΔS° term becomes more negative as T increases; ΔG°<sub>soln</sub> becomes more negative (−9.5 kJ/mol at 323 K, consistent with part (a)), so K for dissolution becomes larger (ΔG° = −RT ln K) and the solubility increases. Accept a justification that states ΔG° becomes more negative and therefore dissolving is more favored, without mentioning K. A Le Châtelier argument alone (an endothermic process is favored by heating) does not earn the point, because the prompt asks for ΔG° = ΔH° − TΔS°."
+      }
+     ],
+     "model": "<p>Yes, additional NH<sub>4</sub>Cl will dissolve.</p><p>In ΔG° = ΔH° − TΔS°, ΔH° = +14.8 kJ/mol does not change, but because ΔS° is positive the −TΔS° term becomes more negative as T increases. At 50°C (323 K):</p><p>ΔG° = 14.8 kJ/mol − (323 K)(0.0753 kJ/(mol·K)) = 14.8 − 24.3 = −9.5 kJ/mol</p><p>This is more negative than −7.6 kJ/mol at 298 K. Because ΔG° = −RT ln K, a more negative ΔG° corresponds to a larger equilibrium constant for dissolution, so the saturated solution can hold more dissolved NH<sub>4</sub>Cl at 50°C and some of the excess solid dissolves.</p>",
+     "errors": "<p>Using 50 instead of 323 K in the calculation, or plugging in the temperature in °C at all, gives a positive ΔG° and the wrong prediction. Claiming 'solids always dissolve better when heated' is not a justification (for some salts with ΔS°<sub>soln</sub> &lt; 0, solubility decreases with temperature). Saying ΔG° becomes more positive because T is larger comes from treating −TΔS° as a positive term, which ignores the sign of ΔS°. Stating only that the particles move faster at 50°C is a rate argument, not a thermodynamic one.</p>"
+    }
+   ]
+  },
+  {
+   "id": "u9-frq4",
+   "kind": "short",
+   "points": 4,
+   "title": "Smelting zinc oxide with carbon",
+   "topics": ["9.7", "9.5", "9.3", "9.2", "9.1"],
+   "intro": "<p>Zinc metal is produced by heating zinc oxide, ZnO(s), with carbon in a furnace. The decomposition of ZnO (reaction 1) is coupled to the oxidation of carbon (reaction 2). Values of ΔG° at 298 K are given for the two reactions; K<sub>1</sub> and K<sub>2</sub> are their equilibrium constants at 298 K.</p><p>Reaction 1: ZnO(s) → Zn(s) + ½ O<sub>2</sub>(g)    ΔG°<sub>1</sub> = +320.5 kJ/mol<sub>rxn</sub></p><p>Reaction 2: C(s) + ½ O<sub>2</sub>(g) → CO(g)    ΔG°<sub>2</sub> = −137.2 kJ/mol<sub>rxn</sub></p><p>Overall: ZnO(s) + C(s) → Zn(s) + CO(g)    ΔH° = +240.0 kJ/mol<sub>rxn</sub></p><p>The table below gives standard molar entropies at 298 K.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Standard molar entropies at 298 K in J/(mol·K): ZnO(s) 43.7; C(s), graphite, 5.7; Zn(s) 41.6; CO(g) 197.7.",
+     "headers": ["Substance", "S° (J/(mol·K))"],
+     "rows": [
+      ["ZnO(s)", "43.7"],
+      ["C(s) (graphite)", "5.7"],
+      ["Zn(s)", "41.6"],
+      ["CO(g)", "197.7"]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "prompt": "<p>Calculate ΔG° at 298 K for the overall reaction by combining reaction 1 and reaction 2.</p>",
+     "points": 1,
+     "topic": "9.7",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value with supporting work showing that the two reactions are added (½ O<sub>2</sub> cancels) and their ΔG° values are added: ΔG° = +320.5 kJ/mol<sub>rxn</sub> + (−137.2 kJ/mol<sub>rxn</sub>) = +183.3 kJ/mol<sub>rxn</sub>. Accept +183 kJ/mol<sub>rxn</sub>. Accept +183.4 kJ/mol<sub>rxn</sub> calculated from ΔH° − TΔS° with ΔS° from the table."
+      }
+     ],
+     "model": "<p>Adding the two reactions cancels the ½ O<sub>2</sub>(g) produced in reaction 1 and consumed in reaction 2:</p><p>ZnO(s) → Zn(s) + ½ O<sub>2</sub>(g)    +320.5 kJ/mol<sub>rxn</sub><br>C(s) + ½ O<sub>2</sub>(g) → CO(g)    −137.2 kJ/mol<sub>rxn</sub><br>ZnO(s) + C(s) → Zn(s) + CO(g)</p><p>Because free energy is a state function, ΔG° values add when reactions add: ΔG° = +320.5 + (−137.2) = +183.3 kJ/mol<sub>rxn</sub></p>",
+     "errors": "<p>Subtracting instead of adding (320.5 − (−137.2) = +457.7 kJ/mol<sub>rxn</sub>) treats reaction 2 as if it were reversed, but it is used as written. Doubling reaction 2 to 'use up' one whole O<sub>2</sub> gives 320.5 − 274.4 = +46.1 kJ/mol<sub>rxn</sub> and the wrong overall equation (2 CO would form). Writing −183.3 kJ/mol<sub>rxn</sub> is a sign slip: the favored carbon oxidation is not large enough to make the coupled reaction favored at 298 K.</p>",
+     "numeric": { "value": 183.3, "tol": 0.01, "unit": "kJ/mol<sub>rxn</sub>" }
+    },
+    {
+     "label": "(b)",
+     "prompt": "<p>Write an expression for the equilibrium constant, K, of the overall reaction in terms of K<sub>1</sub> and K<sub>2</sub>. Then state whether K is greater than 1 or less than 1 at 298 K, and justify your answer.</p>",
+     "points": 1,
+     "topic": "9.5",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct expression AND the correct claim with a valid justification, consistent with part (a): K = K<sub>1</sub> × K<sub>2</sub>; K &lt; 1, because ΔG° for the overall reaction is positive and ΔG° = −RT ln K, so ln K &lt; 0. Accept a calculated value, K = e<sup>−183,300/((8.314)(298))</sup> ≈ 7 × 10<sup>−33</sup>, as the justification. Accept a justification that K<sub>1</sub> (about 10<sup>−56</sup>) is much smaller than 1/K<sub>2</sub>."
+      }
+     ],
+     "model": "<p>When reactions are added, their equilibrium constants are multiplied: K = K<sub>1</sub>K<sub>2</sub>.</p><p>K is less than 1. From part (a), ΔG° = +183.3 kJ/mol<sub>rxn</sub> &gt; 0. Since ΔG° = −RT ln K, a positive ΔG° means ln K is negative, so K &lt; 1.</p><p>(K = e<sup>−ΔG°/RT</sup> = e<sup>−(183,300 J/mol)/((8.314 J/(mol·K))(298 K))</sup> = e<sup>−74.0</sup> ≈ 7 × 10<sup>−33</sup>: at 298 K essentially no zinc forms.)</p>",
+     "errors": "<p>Writing K = K<sub>1</sub> + K<sub>2</sub> confuses adding ΔG° values (which add) with combining K values (which multiply, because ln K is proportional to ΔG°). Writing K = K<sub>2</sub>/K<sub>1</sub> treats reaction 1 as reversed. Claiming K &gt; 1 'because reaction 2 is favored' looks at only one of the coupled reactions. Using ΔG° in kJ with R in J gives e<sup>−0.074</sup> ≈ 0.93, which happens to be less than 1 but is not a valid calculation.</p>"
+    },
+    {
+     "label": "(c)",
+     "prompt": "<p>Use the data in the table to calculate ΔS° for the overall reaction. Then calculate the temperature, in kelvins, above which the overall reaction is thermodynamically favored. Assume that ΔH° and ΔS° do not change with temperature.</p>",
+     "points": 1,
+     "topic": "9.3",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated values of both ΔS° and T, with ΔS° converted to kJ: ΔS° = [41.6 + 197.7] − [43.7 + 5.7] = +189.9 J/(mol<sub>rxn</sub>·K); the reaction is favored when ΔG° = ΔH° − TΔS° &lt; 0, so T &gt; ΔH°/ΔS° = (240.0 kJ/mol<sub>rxn</sub>)/(0.1899 kJ/(mol<sub>rxn</sub>·K)) = 1.26 × 10<sup>3</sup> K. Accept 1264 K, 1260 K or 1.3 × 10<sup>3</sup> K. A temperature in °C (991°C) does not earn the point, because the question asks for kelvins."
+      }
+     ],
+     "model": "<p>ΔS° = ΣS°(products) − ΣS°(reactants) = [S°(Zn) + S°(CO)] − [S°(ZnO) + S°(C)]</p><p>ΔS° = (41.6 + 197.7) − (43.7 + 5.7) = 239.3 − 49.4 = +189.9 J/(mol<sub>rxn</sub>·K) = +0.1899 kJ/(mol<sub>rxn</sub>·K)</p><p>The reaction is thermodynamically favored when ΔG° = ΔH° − TΔS° &lt; 0, that is, when TΔS° &gt; ΔH°. At the crossover temperature ΔG° = 0:</p><p>T = ΔH°/ΔS° = (240.0 kJ/mol<sub>rxn</sub>) ÷ (0.1899 kJ/(mol<sub>rxn</sub>·K)) = 1.26 × 10<sup>3</sup> K</p><p>Above about 1.26 × 10<sup>3</sup> K the overall reaction is thermodynamically favored.</p>",
+     "errors": "<p>Dividing 240.0 kJ by 189.9 J without converting gives 1.26 K, an impossible furnace temperature. Leaving out the S° of C(graphite) gives ΔS° = +195.6 J/(mol·K) and 1.23 × 10<sup>3</sup> K: elements have nonzero standard entropies, unlike their ΔH°<sub>f</sub>. Calculating reactants minus products gives a negative ΔS° and a negative temperature. Subtracting 273 and reporting 991 does not answer in kelvins.</p>",
+     "numeric": { "value": 1264, "tol": 0.01, "unit": "K" }
+    },
+    {
+     "label": "(d)",
+     "prompt": "<p>Explain at the particle level why ΔS° for the overall reaction is large and positive. Then explain how the large positive ΔS° makes the overall reaction thermodynamically favored at the temperature of the furnace, about 1400 K, even though it is not favored at 298 K.</p>",
+     "points": 1,
+     "topic": "9.1",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For a valid explanation of both, consistent with part (c): ΔS° is large and positive because the reactants are both solids while one of the products, CO, is a gas (0 mol of gas → 1 mol of gas); gas particles are far more dispersed and have many more possible arrangements (positions and energies) than particles held in a solid. ΔH° is positive (unfavorable), but as T increases the −TΔS° term becomes more negative; above about 1.26 × 10<sup>3</sup> K, TΔS° is larger than ΔH°, so ΔG° = ΔH° − TΔS° &lt; 0 (at 1400 K, ΔG° ≈ −26 kJ/mol<sub>rxn</sub>). Accept 'the entropy term outweighs the enthalpy term at high temperature'."
+      }
+     ],
+     "model": "<p>Both reactants, ZnO and C, are solids, in which particles are held in fixed positions. One product, CO, is a gas: its molecules move freely through a far larger volume and can be arranged in vastly more ways. Converting 0 mol of gas into 1 mol of gas greatly increases the dispersal of matter, so ΔS° is large and positive (+189.9 J/(mol<sub>rxn</sub>·K)).</p><p>ΔH° = +240.0 kJ/mol<sub>rxn</sub> opposes the reaction at every temperature. In ΔG° = ΔH° − TΔS°, the −TΔS° term grows more negative in proportion to T. At 298 K, TΔS° is only 56.6 kJ/mol<sub>rxn</sub>, much less than ΔH°, so ΔG° &gt; 0. At 1400 K, which is above the crossover temperature of 1.26 × 10<sup>3</sup> K from part (c), TΔS° = (1400 K)(0.1899 kJ/(mol<sub>rxn</sub>·K)) = 265.9 kJ/mol<sub>rxn</sub>, which exceeds ΔH°, so ΔG° = 240.0 − 265.9 = −25.9 kJ/mol<sub>rxn</sub> and the reaction is thermodynamically favored.</p>",
+     "errors": "<p>Saying ΔS° is positive because 'two reactants form two products' or because 'Zn is more disordered than ZnO' misses the key point: a gas forms from solids. Saying that the high temperature speeds up the reaction or helps particles overcome the activation energy is a kinetic argument and does not explain why ΔG° changes sign. Claiming that ΔH° becomes negative at high temperature contradicts the assumption that ΔH° is constant; it is the TΔS° term that changes.</p>"
+    }
+   ]
+  }
+ ]
+}

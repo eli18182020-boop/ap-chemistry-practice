@@ -50,6 +50,7 @@
 .learn .ln-unit-prog-top { margin-top: 12px; max-width: 420px; }
 .learn .ln-unit-acts { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: flex-start; }
 .learn .ln-unit-more { flex: 1 1 260px; min-width: 0; }
+.learn .ln-unit-more[open] { flex-basis: 100%; } /* the open topic list takes the card's full width; Open Unit moves below it */
 .learn .ln-unit-open { flex: none; }
 .learn .ln-unit-topics { list-style: none; padding: 0; display: grid; gap: 6px; }
 .learn .ln-unit-topics li { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -150,6 +151,7 @@
 .learn .ln-symlist > div:last-child { border-bottom: 0; }
 .learn .ln-symlist dt { font-family: var(--font-read); font-weight: 600; font-size: 1.05rem; }
 .learn .ln-symlist dd { margin: 0; overflow-wrap: anywhere; }
+.learn .ln-symlist > .ln-sym-note { grid-template-columns: minmax(0, 1fr); color: var(--ink-2); }
 /* "Why it works" is how this student learns, so it gets the strongest box of the card */
 .learn .ln-eqwhy { margin-top: 16px; border: 1px solid var(--accent); border-left-width: 5px; background: var(--accent-soft); border-radius: 0 10px 10px 0; padding: 12px 16px 14px; max-width: 76ch; }
 .learn .ln-eqwhy-h { display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: 1rem; margin-bottom: 6px; }

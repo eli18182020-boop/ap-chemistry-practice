@@ -1,0 +1,660 @@
+{
+ "kind": "lesson",
+ "topic": "5.9",
+ "minutes": 30,
+ "hook": "The reaction 2 NO(g) + Br<sub>2</sub>(g) → 2 NOBr(g) is third order: its rate depends on [NO]<sup>2</sup>[Br<sub>2</sub>], as if three molecules had to collide at the same instant, something that almost never happens. How can two-molecule collisions produce a three-molecule rate law, and how do you get a rate law from a mechanism whose slow step uses a species you can never put in a bottle?",
+ "goals": [
+  "Explain why a fast, reversible step that comes before a slow step stays essentially at equilibrium",
+  "Use the pre-equilibrium approximation to replace the concentration of an intermediate in a rate law",
+  "Derive the rate law predicted by a mechanism whose first step is not rate limiting, and express its rate constant in terms of the step constants",
+  "Determine whether such a mechanism is consistent with an experimental rate law",
+  "Explain how a mechanism built from bimolecular steps can produce a third-order rate law"
+ ],
+ "builds": [
+  "5.4",
+  "5.7",
+  "5.8",
+  "5.2"
+ ],
+ "sections": [
+  {
+   "heading": "The problem: an intermediate in the slow step",
+   "body": "<p>In topic 5.8 the slow step was the first step, so its reactants were substances you put in the flask and its rate law was the answer. Now look at a mechanism where the slow step comes <b>second</b>. For 2 NO(g) + Br<sub>2</sub>(g) → 2 NOBr(g), experiments give rate = k[NO]<sup>2</sup>[Br<sub>2</sub>]. A proposed mechanism is:</p><ul><li>Step 1 (fast, reversible): NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub></li><li>Step 2 (slow): NOBr<sub>2</sub> + NO → 2 NOBr</li></ul><p>The steps add up (NOBr<sub>2</sub> cancels), and NOBr<sub>2</sub> is an intermediate. The rate of the reaction is the rate of the slow step, so</p><p>rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO]</p><p>This is true, but it is not a usable answer. NOBr<sub>2</sub> exists only fleetingly inside the reaction mixture. You cannot weigh it out, set its concentration or vary it in an initial-rates experiment, and an experimental rate law can only contain concentrations that the experimenter controls. To compare the mechanism with the data, [NOBr<sub>2</sub>] must be expressed in terms of [NO] and [Br<sub>2</sub>].</p><p>That requires an <b>approximation</b>, an assumption about how the steps behave that is very nearly true. When the first step is fast and reversible, the standard one is the <b>pre-equilibrium approximation</b>: the fast first step is treated as if it were at equilibrium. The rest of this lesson explains why that assumption is justified and how to use it.</p>",
+   "callout": {
+    "kind": "key",
+    "text": "If the first step is not rate limiting, the slow step's rate law usually contains an intermediate, and an approximation (pre-equilibrium) is needed to turn it into a rate law with reactants only."
+   },
+   "covers": [
+    "5.9.A.1"
+   ]
+  },
+  {
+   "heading": "Why the fast step stays at equilibrium",
+   "body": "<p>Follow one NOBr<sub>2</sub> molecule after it forms. It has two possible fates: fall apart back into NO + Br<sub>2</sub> (the reverse of step 1, which is fast) or be hit by NO in the slow step 2. Because step 1 is fast in both directions and step 2 is slow, falling apart wins almost every time. Only a rare NOBr<sub>2</sub> survives long enough to react in step 2.</p><p>The table puts numbers on it for one mixture (illustrative but self-consistent values: k<sub>1</sub> = 6.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup>, k<sub>−1</sub> = 3.0 × 10<sup>5</sup> s<sup>−1</sup>, k<sub>2</sub> = 2.0 × 10<sup>2</sup> M<sup>−1</sup>·s<sup>−1</sup>, [NO] = 0.10 M, [Br<sub>2</sub>] = 0.050 M). NOBr<sub>2</sub> forms at 30 M/s and falls apart at almost exactly 30 M/s, while step 2 drains it at only 0.0020 M/s. For every NOBr<sub>2</sub> that goes on to products, about 15,000 go back to NO and Br<sub>2</sub>.</p><p>Picture a busy shop doorway: thousands of people walk in and out every minute, and a handful leave by a narrow back exit. The number of people inside is set by the in-and-out traffic at the front door, and the back exit barely disturbs it. In the same way, the slow leak through step 2 barely disturbs step 1, so <b>the forward and reverse rates of step 1 stay equal</b>, which is the definition of equilibrium (topic 7.2). That equality is what lets us solve for the intermediate.</p><p>On an energy profile the situation looks like a low first hump whose reverse barrier (from the intermediate back to the reactants) is small, followed by a much taller second hump. The intermediate crosses the small barrier back far more easily than the big one forward.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Demonstration with illustrative numbers for the NO + Br2 mechanism at [NO] = 0.10 M, [Br2] = 0.050 M and [NOBr2] = 1.0 × 10^−4 M. Step 1 forward rate: 30 M/s. Step 1 reverse rate: 30 M/s. Step 2 rate: 0.0020 M/s. Fate of NOBr2: about 15,000 fall apart for every one that reacts in step 2.",
+     "headers": [
+      "Process",
+      "Rate law",
+      "Rate in this mixture (M/s)"
+     ],
+     "rows": [
+      [
+       "Step 1 forward: NO + Br<sub>2</sub> → NOBr<sub>2</sub>",
+       "k<sub>1</sub>[NO][Br<sub>2</sub>]",
+       "30"
+      ],
+      [
+       "Step 1 reverse: NOBr<sub>2</sub> → NO + Br<sub>2</sub>",
+       "k<sub>−1</sub>[NOBr<sub>2</sub>]",
+       "30"
+      ],
+      [
+       "Step 2 (slow): NOBr<sub>2</sub> + NO → 2 NOBr",
+       "k<sub>2</sub>[NOBr<sub>2</sub>][NO]",
+       "0.0020"
+      ]
+     ],
+     "caption": "The reverse of step 1 is about 15,000 times faster than step 2, so step 1 stays at equilibrium while step 2 slowly drains it."
+    },
+    {
+     "type": "profile",
+     "alt": "Energy profile for a fast reversible first step followed by a slow second step, in kJ/mol. Reactants at 0 rise over a low first peak at 30 to an intermediate at 20, then over a tall second peak at 80 down to products at −30. The first step's forward barrier is 30 and its reverse barrier is only 10; the second step's barrier, from the intermediate, is 60.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 30
+      },
+      {
+       "e": 20,
+       "label": "Intermediate"
+      },
+      {
+       "ts": 80
+      },
+      {
+       "e": -30,
+       "label": "Products"
+      }
+     ]
+    }
+   ],
+   "covers": [
+    "5.9.A.1"
+   ]
+  },
+  {
+   "heading": "The procedure, step by step",
+   "body": "<p>Here is the method, applied to the NO + Br<sub>2</sub> mechanism. Learn the four moves; every pre-equilibrium problem uses them.</p><ol><li><b>Write the rate law of the slow step.</b> rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO]. It contains the intermediate.</li><li><b>Set forward rate = reverse rate for the fast reversible step</b>, each written from the step's coefficients: k<sub>1</sub>[NO][Br<sub>2</sub>] = k<sub>−1</sub>[NOBr<sub>2</sub>].</li><li><b>Solve that equation for the intermediate:</b> [NOBr<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO][Br<sub>2</sub>].</li><li><b>Substitute and combine the constants:</b> rate = k<sub>2</sub> × (k<sub>1</sub>/k<sub>−1</sub>)[NO][Br<sub>2</sub>] × [NO] = (k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>[Br<sub>2</sub>]. Call the combination k: rate = k[NO]<sup>2</sup>[Br<sub>2</sub>].</li></ol><p>Then do what topic 5.8 taught: compare the result with the experimental rate law. Here they match, so the mechanism is consistent with the data.</p><p>Look at how [NO]<sup>2</sup> arose. One NO comes from the equilibrium (it helped make the intermediate) and one from the slow step itself. Multiply the concentrations out carefully; dropping one of them is the commonest algebra slip in these problems.</p><p>The intermediate's concentration, (k<sub>1</sub>/k<sub>−1</sub>)[NO][Br<sub>2</sub>], is just the equilibrium expression of step 1 in disguise: rearranged, it says [NOBr<sub>2</sub>]/([NO][Br<sub>2</sub>]) = k<sub>1</sub>/k<sub>−1</sub>, a constant. That ratio is the equilibrium constant of step 1, K<sub>1</sub>. So the procedure can also be written rate = k<sub>2</sub>K<sub>1</sub>[NO]<sup>2</sup>[Br<sub>2</sub>].</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "The four moves of the pre-equilibrium method for the model mechanism A + B ⇌ I (fast), I + C → products (slow), and for the NO + Br2 example. Move 1: slow-step rate law, rate = k2[I][C]; for the example rate = k2[NOBr2][NO]. Move 2: equal rates for the fast step, k1[A][B] = k−1[I]; example k1[NO][Br2] = k−1[NOBr2]. Move 3: solve for the intermediate, [I] = (k1/k−1)[A][B]; example [NOBr2] = (k1/k−1)[NO][Br2]. Move 4: substitute and combine, rate = (k1k2/k−1)[A][B][C]; example rate = k[NO]^2[Br2].",
+     "headers": [
+      "Move",
+      "Model: A + B ⇌ I (fast); I + C → P (slow)",
+      "Example: NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub>; NOBr<sub>2</sub> + NO → 2 NOBr"
+     ],
+     "rows": [
+      [
+       "1. Slow-step rate law",
+       "rate = k<sub>2</sub>[I][C]",
+       "rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO]"
+      ],
+      [
+       "2. Fast step: forward = reverse",
+       "k<sub>1</sub>[A][B] = k<sub>−1</sub>[I]",
+       "k<sub>1</sub>[NO][Br<sub>2</sub>] = k<sub>−1</sub>[NOBr<sub>2</sub>]"
+      ],
+      [
+       "3. Solve for the intermediate",
+       "[I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B]",
+       "[NOBr<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO][Br<sub>2</sub>]"
+      ],
+      [
+       "4. Substitute, combine constants",
+       "rate = (k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>)[A][B][C]",
+       "rate = k[NO]<sup>2</sup>[Br<sub>2</sub>]"
+      ]
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "Show three lines on a free-response answer: the slow-step rate law, the fast equilibrium solved for the intermediate, and the substituted rate law with one combined k. Then compare it with the experimental rate law in a sentence."
+   },
+   "covers": [
+    "5.9.A.1"
+   ]
+  },
+  {
+   "heading": "What the derived rate law tells you",
+   "body": "<p>Step back and look at what the method produced.</p><ul><li><b>The reactants of the fast step appear in the rate law</b>, even though the fast step is not rate determining. They appear because they set how much intermediate is available to the slow step. Double [Br<sub>2</sub>] and the equilibrium makes twice as much NOBr<sub>2</sub>, so the slow step runs twice as fast.</li><li><b>A third-order rate law without a three-body collision.</b> Each step in the mechanism is bimolecular. The rate law looks termolecular because the slow step needs an NO to meet an NOBr<sub>2</sub>, and the amount of NOBr<sub>2</sub> is itself proportional to [NO][Br<sub>2</sub>]. This is why chemists prefer such a mechanism to a single termolecular step: three particles meeting at the same instant is very unlikely (topic 5.4).</li><li><b>The experimental k is a combination of step constants</b>: k = k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub> = K<sub>1</sub>k<sub>2</sub>. It is still a single constant at a given temperature, with the units of a third-order rate constant, M<sup>−2</sup>·s<sup>−1</sup>.</li><li><b>Steps after the slow step still do not count.</b> In 2 NO + 2 H<sub>2</sub> → N<sub>2</sub> + 2 H<sub>2</sub>O, a likely mechanism is 2 NO ⇌ N<sub>2</sub>O<sub>2</sub> (fast), N<sub>2</sub>O<sub>2</sub> + H<sub>2</sub> → N<sub>2</sub>O + H<sub>2</sub>O (slow), N<sub>2</sub>O + H<sub>2</sub> → N<sub>2</sub> + H<sub>2</sub>O (fast). The predicted rate law is k[NO]<sup>2</sup>[H<sub>2</sub>]: first order in H<sub>2</sub>, not second, because the second H<sub>2</sub> reacts after the bottleneck.</li></ul><p>Notice the limit of the evidence. A single termolecular step NO + NO + Br<sub>2</sub> → 2 NOBr would also predict k[NO]<sup>2</sup>[Br<sub>2</sub>]. The rate law cannot tell the two mechanisms apart; the pre-equilibrium mechanism is preferred because its steps are more probable. Consistent, again, is not the same as proven.</p>",
+   "covers": []
+  },
+  {
+   "heading": "Variations you may meet",
+   "body": "<p>The four moves never change, but the fast step can take different forms. In each case, write the fast step's forward and reverse rates <b>from its own coefficients</b>.</p><ul><li><b>Two identical molecules in the fast step.</b> For 2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g): 2 NO ⇌ N<sub>2</sub>O<sub>2</sub> (fast), N<sub>2</sub>O<sub>2</sub> + O<sub>2</sub> → 2 NO<sub>2</sub> (slow). Equal rates: k<sub>1</sub>[NO]<sup>2</sup> = k<sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>], so [N<sub>2</sub>O<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup> and rate = k[NO]<sup>2</sup>[O<sub>2</sub>].</li><li><b>A catalyst in the fast step.</b> If an acid catalyst H<sup>+</sup> first protonates a reactant S in a fast equilibrium, S + H<sup>+</sup> ⇌ SH<sup>+</sup>, and SH<sup>+</sup> then reacts slowly, the rate law becomes k[S][H<sup>+</sup>]: the catalyst appears because it helps make the intermediate (topic 5.11).</li><li><b>A molecule splitting in two.</b> If the fast step is Cl<sub>2</sub> ⇌ 2 Cl, then k<sub>1</sub>[Cl<sub>2</sub>] = k<sub>−1</sub>[Cl]<sup>2</sup> and [Cl] = (k<sub>1</sub>[Cl<sub>2</sub>]/k<sub>−1</sub>)<sup>½</sup>. A slow step Cl + CHCl<sub>3</sub> → HCl + CCl<sub>3</sub> then gives rate = k[CHCl<sub>3</sub>][Cl<sub>2</sub>]<sup>½</sup>: a <b>fractional order</b>, which a single elementary step could never produce.</li><li><b>A product of the fast step.</b> If the fast step is O<sub>3</sub> ⇌ O<sub>2</sub> + O and the slow step is O + O<sub>3</sub> → 2 O<sub>2</sub>, then [O] = (k<sub>1</sub>/k<sub>−1</sub>)[O<sub>3</sub>]/[O<sub>2</sub>] and rate = k[O<sub>3</sub>]<sup>2</sup>/[O<sub>2</sub>]. Adding O<sub>2</sub> slows the reaction, because it pushes the fast equilibrium back and lowers [O].</li></ul><p>The last two patterns are uncommon on the AP exam, but they show why the method is powerful: it explains rate laws with orders of ½ or −1 that no single collision could produce.</p>",
+   "covers": [
+    "5.9.A.1"
+   ]
+  },
+  {
+   "heading": "Slow first step or fast first step? Choosing the method",
+   "body": "<p>On the exam, read the labels on the steps before writing anything.</p><ul><li><b>The first step is slow:</b> the rate law is the rate law of step 1 (topic 5.8). Do not use the pre-equilibrium method.</li><li><b>The first step is fast and reversible (often written with ⇌) and a later step is slow:</b> write the slow step's rate law and replace each intermediate with the pre-equilibrium approximation.</li></ul><p>The same overall equation can have mechanisms of both kinds, and they usually predict different rate laws, which is exactly how data choose between them. The table compares two proposals for 2 NO + Br<sub>2</sub> → 2 NOBr, whose experimental rate law is k[NO]<sup>2</sup>[Br<sub>2</sub>]. Both add up to the overall equation; only the second predicts the right rate law.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Two mechanisms for 2 NO + Br2 → 2 NOBr compared with the experimental rate law rate = k[NO]^2[Br2]. Mechanism A: step 1 (slow) NO + Br2 → NOBr2, step 2 (fast) NOBr2 + NO → 2 NOBr; predicted rate law k[NO][Br2]; not consistent. Mechanism B: step 1 (fast, reversible) NO + Br2 ⇌ NOBr2, step 2 (slow) NOBr2 + NO → 2 NOBr; predicted rate law k[NO]^2[Br2] by the pre-equilibrium approximation; consistent.",
+     "headers": [
+      "Mechanism",
+      "Steps",
+      "Method",
+      "Predicted rate law",
+      "Verdict"
+     ],
+     "rows": [
+      [
+       "A",
+       "NO + Br<sub>2</sub> → NOBr<sub>2</sub> (slow)<br>NOBr<sub>2</sub> + NO → 2 NOBr (fast)",
+       "Slow first step: use its rate law",
+       "k[NO][Br<sub>2</sub>]",
+       "Not consistent"
+      ],
+      [
+       "B",
+       "NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub> (fast)<br>NOBr<sub>2</sub> + NO → 2 NOBr (slow)",
+       "Pre-equilibrium",
+       "k[NO]<sup>2</sup>[Br<sub>2</sub>]",
+       "Consistent"
+      ]
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Never use the fast step's rate law as the answer (rate = k[NO][Br<sub>2</sub>] for Mechanism B). The fast step only supplies the expression for the intermediate; the rate itself is always set by the slow step."
+   },
+   "covers": [
+    "5.9.A.1"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "The fast-equilibrium condition (solving for the intermediate)",
+   "eq": "k<sub>1</sub>[A][B] = k<sub>−1</sub>[I]   so   [I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B] = K<sub>1</sub>[A][B]",
+   "meaning": "Fast reversible step A + B ⇌ I; k<sub>1</sub> = forward rate constant (here M<sup>−1</sup>·s<sup>−1</sup>), k<sub>−1</sub> = reverse rate constant (here s<sup>−1</sup>); [I] = concentration of the intermediate (M); K<sub>1</sub> = k<sub>1</sub>/k<sub>−1</sub> = equilibrium constant of step 1",
+   "why": "<p>Start from the definition of equilibrium: the forward and reverse rates are equal. Step 1 is elementary in both directions, so each rate can be written from coefficients: forward rate = k<sub>1</sub>[A][B] (a collision of A with B), reverse rate = k<sub>−1</sub>[I] (one I falling apart). Setting them equal and dividing both sides by k<sub>−1</sub> gives [I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B].</p><p>Why may we assume equilibrium when step 2 is constantly removing I? Because step 2 removes I far more slowly than the reverse of step 1 does. The graph shows the rates of a model mixture: within a moment of mixing, the forward and reverse rates of step 1 meet and stay equal, while the rate of the slow step 2 is tiny by comparison. A leak that small cannot noticeably pull step 1 away from equality.</p><p>The ratio k<sub>1</sub>/k<sub>−1</sub> is the equilibrium constant of step 1, because rearranging gives [I]/([A][B]) = k<sub>1</sub>/k<sub>−1</sub>, which has the form of an equilibrium expression (Unit 7). A step with a large forward constant and a small reverse constant builds up more intermediate.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Qualitative graph of rates versus time just after mixing for a fast reversible step followed by a slow step. The forward rate of step 1 starts high and drops; the reverse rate of step 1 starts at zero and rises; the two meet after a very short time and stay equal and nearly constant. The rate of the slow step 2 stays close to zero throughout.",
+     "xLabel": "Time after mixing",
+     "yLabel": "Rate",
+     "x": {
+      "min": 0,
+      "max": 10,
+      "ticks": "none"
+     },
+     "y": {
+      "min": 0,
+      "max": 10,
+      "ticks": "none"
+     },
+     "series": [
+      {
+       "name": "Step 1 forward",
+       "pts": [
+        [
+         0,
+         9
+        ],
+        [
+         0.5,
+         7.4
+        ],
+        [
+         1,
+         6.6
+        ],
+        [
+         1.5,
+         6.2
+        ],
+        [
+         2,
+         6.05
+        ],
+        [
+         3,
+         6.0
+        ],
+        [
+         10,
+         5.9
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "Step 1 reverse",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         0.5,
+         3.6
+        ],
+        [
+         1,
+         5.0
+        ],
+        [
+         1.5,
+         5.6
+        ],
+        [
+         2,
+         5.85
+        ],
+        [
+         3,
+         6.0
+        ],
+        [
+         10,
+         5.9
+        ]
+       ],
+       "mode": "curve",
+       "dash": true
+      },
+      {
+       "name": "Step 2 (slow)",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0.08
+        ],
+        [
+         2,
+         0.1
+        ],
+        [
+         10,
+         0.1
+        ]
+       ],
+       "mode": "curve"
+      }
+     ]
+    }
+   ],
+   "when": "Use it only for a step that is fast and reversible and is followed by a slower step. Write both rates from the fast step's own coefficients (a coefficient of 2 becomes a square). Do not use it when the first step is the slow one; then the first step's rate law is the answer.",
+   "forms": [
+    "k<sub>1</sub>/k<sub>−1</sub> = [I]/([A][B])",
+    "For 2 A ⇌ I: [I] = (k<sub>1</sub>/k<sub>−1</sub>)[A]<sup>2</sup>",
+    "For A ⇌ 2 I: [I] = (k<sub>1</sub>[A]/k<sub>−1</sub>)<sup>½</sup>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Fast reversible step: NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub>. Express [NOBr<sub>2</sub>] in terms of reactant concentrations. (Unknown: the intermediate.)</p>",
+     "setup": "<p>k<sub>1</sub>[NO][Br<sub>2</sub>] = k<sub>−1</sub>[NOBr<sub>2</sub>]</p>",
+     "result": "[NOBr<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO][Br<sub>2</sub>]"
+    },
+    {
+     "situation": "<p>Fast reversible step: 2 NO ⇌ N<sub>2</sub>O<sub>2</sub>. Express [N<sub>2</sub>O<sub>2</sub>]. (A coefficient of 2.)</p>",
+     "setup": "<p>k<sub>1</sub>[NO]<sup>2</sup> = k<sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>]</p>",
+     "result": "[N<sub>2</sub>O<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>"
+    },
+    {
+     "situation": "<p>With k<sub>1</sub> = 6.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup> and k<sub>−1</sub> = 3.0 × 10<sup>5</sup> s<sup>−1</sup> for NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub>, find [NOBr<sub>2</sub>] when [NO] = 0.10 M and [Br<sub>2</sub>] = 0.050 M. (Numbers and units.)</p>",
+     "setup": "<p>[NOBr<sub>2</sub>] = (6.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup> ÷ 3.0 × 10<sup>5</sup> s<sup>−1</sup>)(0.10 M)(0.050 M) = (0.020 M<sup>−1</sup>)(5.0 × 10<sup>−3</sup> M<sup>2</sup>)</p>",
+     "result": "[NOBr<sub>2</sub>] = 1.0 × 10<sup>−4</sup> M, tiny compared with the reactants"
+    },
+    {
+     "situation": "<p>Fast reversible step: Cl<sub>2</sub> ⇌ 2 Cl. Express [Cl]. (The intermediate has a coefficient of 2.)</p>",
+     "setup": "<p>k<sub>1</sub>[Cl<sub>2</sub>] = k<sub>−1</sub>[Cl]<sup>2</sup> → [Cl]<sup>2</sup> = (k<sub>1</sub>/k<sub>−1</sub>)[Cl<sub>2</sub>]</p>",
+     "result": "[Cl] = (k<sub>1</sub>/k<sub>−1</sub>)<sup>½</sup>[Cl<sub>2</sub>]<sup>½</sup>"
+    },
+    {
+     "situation": "<p>Fast reversible step: O<sub>3</sub> ⇌ O<sub>2</sub> + O. Express [O]. (A product of the fast step is on the reverse side.)</p>",
+     "setup": "<p>k<sub>1</sub>[O<sub>3</sub>] = k<sub>−1</sub>[O<sub>2</sub>][O]</p>",
+     "result": "[O] = (k<sub>1</sub>/k<sub>−1</sub>)[O<sub>3</sub>]/[O<sub>2</sub>]"
+    }
+   ]
+  },
+  {
+   "name": "The rate law from a slow step after a fast equilibrium",
+   "eq": "rate = k<sub>2</sub>[I][C] = (k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>)[A][B][C] = k[A][B][C]",
+   "meaning": "Mechanism A + B ⇌ I (fast) then I + C → products (slow); rate in M/s; k<sub>2</sub> = rate constant of the slow step; [A], [B], [C] = reactant concentrations (M); k = k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub> = the experimental rate constant",
+   "why": "<p>Two facts combine. From topic 5.8: the rate of the reaction equals the rate of the slow step, and the slow step is elementary, so rate = k<sub>2</sub>[I][C]. From the fast equilibrium: [I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B]. Substituting the second into the first replaces something we cannot control ([I]) with things we can ([A] and [B]): rate = k<sub>2</sub>(k<sub>1</sub>/k<sub>−1</sub>)[A][B][C].</p><p>The logic in words: the slow step runs at a rate proportional to how much intermediate is present and how much C it can hit; the amount of intermediate is proportional to [A][B], because the fast equilibrium keeps it in proportion. A proportion inside a proportion multiplies, so the rate is proportional to [A][B][C]. Every reactant that is needed to make the slow step's reactants, up to and including the slow step, appears in the rate law; reactants that enter only after the slow step do not.</p>",
+   "when": "Use when a fast reversible step comes before the slow step and the slow step contains an intermediate. If the slow step is first, use its rate law directly. If a species appears both in the fast step and in the slow step, its exponents add (NO in the NOBr example gives [NO]<sup>2</sup>).",
+   "forms": [
+    "k = rate/([A][B][C])",
+    "k<sub>2</sub> = kk<sub>−1</sub>/k<sub>1</sub> = k/K<sub>1</sub>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>2 NO + Br<sub>2</sub> → 2 NOBr; fast: NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub>; slow: NOBr<sub>2</sub> + NO → 2 NOBr. Predict the rate law.</p>",
+     "setup": "<p>rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO] = k<sub>2</sub>(k<sub>1</sub>/k<sub>−1</sub>)[NO][Br<sub>2</sub>][NO]</p>",
+     "result": "rate = k[NO]<sup>2</sup>[Br<sub>2</sub>]"
+    },
+    {
+     "situation": "<p>2 NO + O<sub>2</sub> → 2 NO<sub>2</sub>; fast: 2 NO ⇌ N<sub>2</sub>O<sub>2</sub>; slow: N<sub>2</sub>O<sub>2</sub> + O<sub>2</sub> → 2 NO<sub>2</sub>. Predict the rate law.</p>",
+     "setup": "<p>rate = k<sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>] = k<sub>2</sub>(k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>[O<sub>2</sub>]</p>",
+     "result": "rate = k[NO]<sup>2</sup>[O<sub>2</sub>]"
+    },
+    {
+     "situation": "<p>2 NO + 2 H<sub>2</sub> → N<sub>2</sub> + 2 H<sub>2</sub>O; fast: 2 NO ⇌ N<sub>2</sub>O<sub>2</sub>; slow: N<sub>2</sub>O<sub>2</sub> + H<sub>2</sub> → N<sub>2</sub>O + H<sub>2</sub>O; fast: N<sub>2</sub>O + H<sub>2</sub> → N<sub>2</sub> + H<sub>2</sub>O. Predict the rate law. (A fast step after the slow step.)</p>",
+     "setup": "<p>rate = k<sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][H<sub>2</sub>] = k<sub>2</sub>(k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>[H<sub>2</sub>]; the third step does not count</p>",
+     "result": "rate = k[NO]<sup>2</sup>[H<sub>2</sub>]: first order in H<sub>2</sub> although its coefficient is 2"
+    },
+    {
+     "situation": "<p>2 O<sub>3</sub> → 3 O<sub>2</sub>; fast: O<sub>3</sub> ⇌ O<sub>2</sub> + O; slow: O + O<sub>3</sub> → 2 O<sub>2</sub>. Predict the rate law and the effect of doubling [O<sub>2</sub>] at constant [O<sub>3</sub>].</p>",
+     "setup": "<p>rate = k<sub>2</sub>[O][O<sub>3</sub>] = k<sub>2</sub>(k<sub>1</sub>/k<sub>−1</sub>)([O<sub>3</sub>]/[O<sub>2</sub>])[O<sub>3</sub>]; factor = (2)<sup>−1</sup></p>",
+     "result": "rate = k[O<sub>3</sub>]<sup>2</sup>[O<sub>2</sub>]<sup>−1</sup>; doubling [O<sub>2</sub>] halves the rate"
+    },
+    {
+     "situation": "<p>Chlorination of chloroform: fast Cl<sub>2</sub> ⇌ 2 Cl; slow Cl + CHCl<sub>3</sub> → HCl + CCl<sub>3</sub>; fast CCl<sub>3</sub> + Cl → CCl<sub>4</sub>. Predict the rate law and the effect of making [Cl<sub>2</sub>] four times larger.</p>",
+     "setup": "<p>rate = k<sub>2</sub>[Cl][CHCl<sub>3</sub>] = k<sub>2</sub>(k<sub>1</sub>/k<sub>−1</sub>)<sup>½</sup>[Cl<sub>2</sub>]<sup>½</sup>[CHCl<sub>3</sub>]; factor = 4<sup>½</sup></p>",
+     "result": "rate = k[CHCl<sub>3</sub>][Cl<sub>2</sub>]<sup>½</sup>; the rate doubles"
+    },
+    {
+     "situation": "<p>Acid-catalyzed reaction of formic acid: fast HCOOH + H<sup>+</sup> ⇌ HCOOH<sub>2</sub><sup>+</sup>; slow HCOOH<sub>2</sub><sup>+</sup> → HCO<sup>+</sup> + H<sub>2</sub>O; fast HCO<sup>+</sup> → CO + H<sup>+</sup>. Predict the rate law. (A catalyst in the fast step.)</p>",
+     "setup": "<p>rate = k<sub>2</sub>[HCOOH<sub>2</sub><sup>+</sup>] = k<sub>2</sub>(k<sub>1</sub>/k<sub>−1</sub>)[HCOOH][H<sup>+</sup>]</p>",
+     "result": "rate = k[HCOOH][H<sup>+</sup>]: the catalyst H<sup>+</sup> appears in the rate law"
+    }
+   ]
+  },
+  {
+   "name": "The experimental rate constant is a combination",
+   "eq": "k = k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub> = K<sub>1</sub>k<sub>2</sub>",
+   "meaning": "k = the rate constant measured in the experiment; k<sub>1</sub>, k<sub>−1</sub> = forward and reverse rate constants of the fast step; k<sub>2</sub> = rate constant of the slow step; K<sub>1</sub> = k<sub>1</sub>/k<sub>−1</sub> = equilibrium constant of the fast step",
+   "why": "<p>The derivation above produced rate = (k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>)[A][B][C]. An experiment cannot see the individual step constants; it measures how the rate depends on [A], [B] and [C] and finds a single number in front. That number must be the combination k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>. Each step constant is fixed at a given temperature, so their combination is fixed too: it behaves exactly like an ordinary rate constant.</p><p>A units check confirms it. For NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub>, k<sub>1</sub> is a bimolecular constant (M<sup>−1</sup>·s<sup>−1</sup>) and k<sub>−1</sub> is unimolecular (s<sup>−1</sup>), so k<sub>1</sub>/k<sub>−1</sub> has units of M<sup>−1</sup>. Multiplying by the bimolecular k<sub>2</sub> (M<sup>−1</sup>·s<sup>−1</sup>) gives M<sup>−2</sup>·s<sup>−1</sup>, exactly the units of k for a third-order rate law (topic 5.2). The algebra and the units agree.</p>",
+   "when": "Holds whenever the pre-equilibrium approximation is valid (reverse of the fast step much faster than the slow step). The combination depends on temperature through all three step constants. You are not expected to measure the individual step constants.",
+   "forms": [
+    "K<sub>1</sub> = k/k<sub>2</sub>",
+    "k<sub>2</sub> = k/K<sub>1</sub>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>For the NO + Br<sub>2</sub> mechanism, k<sub>1</sub> = 6.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup>, k<sub>−1</sub> = 3.0 × 10<sup>5</sup> s<sup>−1</sup> and k<sub>2</sub> = 2.0 × 10<sup>2</sup> M<sup>−1</sup>·s<sup>−1</sup>. Find the experimental k with units. (Unknown: k.)</p>",
+     "setup": "<p>k = (6.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup>)(2.0 × 10<sup>2</sup> M<sup>−1</sup>·s<sup>−1</sup>)/(3.0 × 10<sup>5</sup> s<sup>−1</sup>)</p>",
+     "result": "k = 4.0 M<sup>−2</sup>·s<sup>−1</sup>"
+    },
+    {
+     "situation": "<p>Using k = 4.0 M<sup>−2</sup>·s<sup>−1</sup>, find the rate of the reaction when [NO] = 0.10 M and [Br<sub>2</sub>] = 0.050 M, and check it against the rate of step 2 in the demonstration table. (Unknown: the rate.)</p>",
+     "setup": "<p>rate = (4.0 M<sup>−2</sup>·s<sup>−1</sup>)(0.10 M)<sup>2</sup>(0.050 M)</p>",
+     "result": "rate = 2.0 × 10<sup>−3</sup> M/s, the same as k<sub>2</sub>[NOBr<sub>2</sub>][NO] = (2.0 × 10<sup>2</sup>)(1.0 × 10<sup>−4</sup>)(0.10)"
+    },
+    {
+     "situation": "<p>An experiment gives k = 4.0 M<sup>−2</sup>·s<sup>−1</sup>, and the fast step has K<sub>1</sub> = 0.020 M<sup>−1</sup>. Find the rate constant of the slow step. (Unknown: k<sub>2</sub>.)</p>",
+     "setup": "<p>k<sub>2</sub> = k/K<sub>1</sub> = (4.0 M<sup>−2</sup>·s<sup>−1</sup>)/(0.020 M<sup>−1</sup>)</p>",
+     "result": "k<sub>2</sub> = 2.0 × 10<sup>2</sup> M<sup>−1</sup>·s<sup>−1</sup>"
+    },
+    {
+     "situation": "<p>For 2 NO + O<sub>2</sub> → 2 NO<sub>2</sub> by the 2 NO ⇌ N<sub>2</sub>O<sub>2</sub> mechanism, what units must the experimental k have? (A units argument.)</p>",
+     "setup": "<p>k<sub>1</sub>/k<sub>−1</sub>: (M<sup>−1</sup>·s<sup>−1</sup>)/(s<sup>−1</sup>) = M<sup>−1</sup>; times k<sub>2</sub> (M<sup>−1</sup>·s<sup>−1</sup>)</p>",
+     "result": "M<sup>−2</sup>·s<sup>−1</sup>, matching the third-order rate law k[NO]<sup>2</sup>[O<sub>2</sub>]"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "pre-equilibrium approximation",
+   "def": "The assumption that a fast, reversible step that precedes the slow step stays at equilibrium, so its forward and reverse rates can be set equal to find the concentration of an intermediate."
+  },
+  {
+   "term": "fast reversible step",
+   "def": "An elementary step that proceeds quickly in both directions (written with ⇌), much faster than the slow step that follows it."
+  },
+  {
+   "term": "rate-limiting step",
+   "def": "The slowest step of a mechanism; its rate law is the starting point for the rate law of the reaction."
+  },
+  {
+   "term": "intermediate",
+   "def": "A species made in one step and used in a later step; it must be replaced by reactant concentrations before a rate law is final."
+  },
+  {
+   "term": "k<sub>1</sub>, k<sub>−1</sub>",
+   "def": "The forward and reverse rate constants of step 1; the subscript −1 marks the reverse of step 1."
+  },
+  {
+   "term": "K<sub>1</sub> (equilibrium constant of a step)",
+   "def": "The ratio k<sub>1</sub>/k<sub>−1</sub>, equal to [products of step 1]/[reactants of step 1] at equilibrium, each raised to its coefficient."
+  },
+  {
+   "term": "experimental (observed) rate constant",
+   "def": "The single constant in the measured rate law; for a pre-equilibrium mechanism it equals k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>."
+  },
+  {
+   "term": "termolecular step",
+   "def": "An elementary step in which three particles collide at once; rare, so a third-order rate law is usually explained by a fast equilibrium plus a bimolecular slow step."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Deriving and testing the NOBr rate law",
+   "problem": "<p>For 2 NO(g) + Br<sub>2</sub>(g) → 2 NOBr(g), the experimental rate law is rate = k[NO]<sup>2</sup>[Br<sub>2</sub>]. Show that the mechanism step 1 (fast, reversible) NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub>, step 2 (slow) NOBr<sub>2</sub> + NO → 2 NOBr is consistent with it.</p>",
+   "steps": [
+    "<p>What do I know? A mechanism with a fast reversible first step and a slow second step, and the experimental rate law. What do I need? The rate law the mechanism predicts, written in reactants only. Which method? The slow step is not first and contains an intermediate, so use the pre-equilibrium approximation.</p>",
+    "<p>Check the steps add up: NO + Br<sub>2</sub> + NOBr<sub>2</sub> + NO → NOBr<sub>2</sub> + 2 NOBr; cancel NOBr<sub>2</sub>: 2 NO + Br<sub>2</sub> → 2 NOBr. Correct.</p>",
+    "<p>Slow-step rate law (the rate of the reaction): rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO].</p>",
+    "<p>Fast step at equilibrium, forward rate = reverse rate: k<sub>1</sub>[NO][Br<sub>2</sub>] = k<sub>−1</sub>[NOBr<sub>2</sub>], so [NOBr<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO][Br<sub>2</sub>].</p>",
+    "<p>Substitute: rate = k<sub>2</sub>(k<sub>1</sub>/k<sub>−1</sub>)[NO][Br<sub>2</sub>][NO] = (k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>[Br<sub>2</sub>].</p>",
+    "<p>Combine the constants into k = k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>: rate = k[NO]<sup>2</sup>[Br<sub>2</sub>]. This matches the experimental rate law, and the steps add up, so the mechanism is consistent with the data.</p>"
+   ],
+   "answer": "rate = (k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>[Br<sub>2</sub>] = k[NO]<sup>2</sup>[Br<sub>2</sub>], matching the experimental rate law: consistent."
+  },
+  {
+   "title": "From data to rate law to mechanism: NO and H<sub>2</sub>",
+   "problem": "<p>For 2 NO(g) + 2 H<sub>2</sub>(g) → N<sub>2</sub>(g) + 2 H<sub>2</sub>O(g) at a certain temperature, the initial-rate data are shown. (a) Determine the rate law and k. (b) Is this mechanism consistent with it? Step 1 (fast, reversible): 2 NO ⇌ N<sub>2</sub>O<sub>2</sub>; step 2 (slow): N<sub>2</sub>O<sub>2</sub> + H<sub>2</sub> → N<sub>2</sub>O + H<sub>2</sub>O; step 3 (fast): N<sub>2</sub>O + H<sub>2</sub> → N<sub>2</sub> + H<sub>2</sub>O.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Initial-rate data. Trial 1: [NO] 0.010 M, [H2] 0.010 M, rate 1.2 × 10^−4 M/s. Trial 2: [NO] 0.020 M, [H2] 0.010 M, rate 4.8 × 10^−4 M/s. Trial 3: [NO] 0.010 M, [H2] 0.020 M, rate 2.4 × 10^−4 M/s.",
+     "headers": [
+      "Trial",
+      "[NO]<sub>0</sub> (M)",
+      "[H<sub>2</sub>]<sub>0</sub> (M)",
+      "Initial rate (M/s)"
+     ],
+     "rows": [
+      [
+       "1",
+       "0.010",
+       "0.010",
+       "1.2 × 10<sup>−4</sup>"
+      ],
+      [
+       "2",
+       "0.020",
+       "0.010",
+       "4.8 × 10<sup>−4</sup>"
+      ],
+      [
+       "3",
+       "0.010",
+       "0.020",
+       "2.4 × 10<sup>−4</sup>"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    "<p>(a) Order in NO: trials 1 and 2, [NO] doubles, [H<sub>2</sub>] constant; the rate goes from 1.2 × 10<sup>−4</sup> to 4.8 × 10<sup>−4</sup> M/s, a factor of 4.0 = 2<sup>m</sup>, so m = 2.</p>",
+    "<p>Order in H<sub>2</sub>: trials 1 and 3, [H<sub>2</sub>] doubles; the rate doubles (factor 2.0 = 2<sup>n</sup>), so n = 1. Rate law: rate = k[NO]<sup>2</sup>[H<sub>2</sub>].</p>",
+    "<p>k from trial 1: k = (1.2 × 10<sup>−4</sup> M/s)/((0.010 M)<sup>2</sup>(0.010 M)) = (1.2 × 10<sup>−4</sup> M/s)/(1.0 × 10<sup>−6</sup> M<sup>3</sup>) = 1.2 × 10<sup>2</sup> M<sup>−2</sup>·s<sup>−1</sup>.</p>",
+    "<p>(b) Do the steps add up? 2 NO + N<sub>2</sub>O<sub>2</sub> + H<sub>2</sub> + N<sub>2</sub>O + H<sub>2</sub> → N<sub>2</sub>O<sub>2</sub> + N<sub>2</sub>O + H<sub>2</sub>O + N<sub>2</sub> + H<sub>2</sub>O; cancel N<sub>2</sub>O<sub>2</sub> and N<sub>2</sub>O: 2 NO + 2 H<sub>2</sub> → N<sub>2</sub> + 2 H<sub>2</sub>O. Yes.</p>",
+    "<p>Slow step 2: rate = k<sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][H<sub>2</sub>]. N<sub>2</sub>O<sub>2</sub> is an intermediate, so use the fast equilibrium: k<sub>1</sub>[NO]<sup>2</sup> = k<sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>], [N<sub>2</sub>O<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>.</p>",
+    "<p>Substitute: rate = (k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>[H<sub>2</sub>]. Step 3 comes after the slow step, so the second H<sub>2</sub> does not appear. The predicted rate law matches the experimental one: the mechanism is consistent.</p>"
+   ],
+   "answer": "(a) rate = k[NO]<sup>2</sup>[H<sub>2</sub>], k = 1.2 × 10<sup>2</sup> M<sup>−2</sup>·s<sup>−1</sup>; (b) yes: the mechanism predicts (k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>[H<sub>2</sub>]."
+  },
+  {
+   "title": "Explaining the approximation in words",
+   "problem": "<p>A student says: “The reaction 2 NO + O<sub>2</sub> → 2 NO<sub>2</sub> is third order, rate = k[NO]<sup>2</sup>[O<sub>2</sub>], so it must happen in one step in which two NO molecules and one O<sub>2</sub> molecule collide.” (a) Explain why a chemist would prefer the mechanism 2 NO ⇌ N<sub>2</sub>O<sub>2</sub> (fast), N<sub>2</sub>O<sub>2</sub> + O<sub>2</sub> → 2 NO<sub>2</sub> (slow). (b) Justify treating the first step as being at equilibrium.</p>",
+   "steps": [
+    "<p>(a) Claim: the two-step mechanism is more plausible and is still consistent with the data.</p>",
+    "<p>Evidence: a single step would be termolecular, requiring three molecules to collide at the same instant, which is far less probable than a two-molecule collision. The proposed mechanism uses only bimolecular steps.</p>",
+    "<p>Reasoning: the mechanism still predicts the third-order rate law. The slow step gives rate = k<sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>], and the fast equilibrium gives [N<sub>2</sub>O<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>, so rate = k[NO]<sup>2</sup>[O<sub>2</sub>]. The rate law alone cannot tell the two mechanisms apart, so the more probable steps are preferred.</p>",
+    "<p>(b) Because step 1 is fast in both directions and step 2 is slow, N<sub>2</sub>O<sub>2</sub> falls back apart into NO much faster than it is used up by O<sub>2</sub>. The slow drain by step 2 is too small to disturb step 1, so its forward and reverse rates remain essentially equal: step 1 stays at equilibrium.</p>"
+   ],
+   "answer": "Only bimolecular steps (more probable than a termolecular collision) and still rate = k[NO]<sup>2</sup>[O<sub>2</sub>]; step 1's reverse is much faster than step 2, so its forward and reverse rates stay equal."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Stopping at rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO].",
+   "right": "A rate law that contains an intermediate is not final; replace [NOBr<sub>2</sub>] using the fast equilibrium."
+  },
+  {
+   "wrong": "Using the fast first step's rate law as the answer (rate = k[NO][Br<sub>2</sub>]).",
+   "right": "The rate is set by the slow step; the fast step only supplies the expression for the intermediate."
+  },
+  {
+   "wrong": "For 2 NO ⇌ N<sub>2</sub>O<sub>2</sub>, writing k<sub>1</sub>[NO] = k<sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>].",
+   "right": "Write both rates from the step's coefficients: k<sub>1</sub>[NO]<sup>2</sup> = k<sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>]."
+  },
+  {
+   "wrong": "Losing a factor while substituting and writing k[NO][Br<sub>2</sub>].",
+   "right": "Multiply every concentration out: [NO] from the equilibrium times [NO] from the slow step gives [NO]<sup>2</sup>."
+  },
+  {
+   "wrong": "Using the pre-equilibrium method when the first step is the slow one.",
+   "right": "If step 1 is slow, its rate law is the answer (topic 5.8); pre-equilibrium is for a fast reversible step before the slow step."
+  },
+  {
+   "wrong": "Including reactants of a fast step that comes after the slow step (writing [H<sub>2</sub>]<sup>2</sup> for the NO + H<sub>2</sub> mechanism).",
+   "right": "Only reactants up to and including the slow step appear; the H<sub>2</sub> of step 3 does not."
+  },
+  {
+   "wrong": "Writing the final constant as k<sub>2</sub> alone.",
+   "right": "The experimental k is the combination k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub> (= K<sub>1</sub>k<sub>2</sub>); writing it as one symbol k is fine once you say what it stands for."
+  },
+  {
+   "wrong": "Thinking a third-order rate law requires a termolecular step.",
+   "right": "A fast equilibrium followed by a bimolecular slow step gives a third-order rate law with only two-particle collisions."
+  }
+ ],
+ "details": [
+  "The subscript −1 (k<sub>−1</sub>) names the rate constant of the reverse of step 1.",
+  "A double arrow ⇌ on a step, or the words fast and reversible, signals that the pre-equilibrium approximation is expected.",
+  "The fast equilibrium is written with the step's own coefficients: 2 NO ⇌ N<sub>2</sub>O<sub>2</sub> gives k<sub>1</sub>[NO]<sup>2</sup> = k<sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>].",
+  "k<sub>1</sub>/k<sub>−1</sub> is the equilibrium constant K<sub>1</sub> of the fast step, so the rate law can be written rate = k<sub>2</sub>K<sub>1</sub>[…].",
+  "The approximation is valid when the reverse of the fast step is much faster than the slow step; the intermediate then stays at a small, nearly constant concentration.",
+  "A species that takes part in both the fast step and the slow step has its exponents added in the rate law.",
+  "The combined constant k = k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub> is a single constant at a fixed temperature, and its units match the overall order.",
+  "A rate law with a fractional order (½) or a negative order (a product in the denominator) cannot come from one elementary step; it points to a pre-equilibrium in the mechanism.",
+  "A catalyst that takes part in the fast equilibrium (for example H<sup>+</sup> protonating a reactant) appears in the rate law.",
+  "A pre-equilibrium mechanism and a single termolecular step can predict the same rate law; kinetics alone cannot tell them apart, so the mechanism with more probable steps is preferred.",
+  "Topic 5.9 always ends the same way as topic 5.8: compare the derived rate law with the experimental one and state whether the mechanism is consistent."
+ ],
+ "exam": "<p>The pre-equilibrium approximation usually appears as the last step of a kinetics free-response question: after you determine a rate law from data, you are given a mechanism with a fast reversible first step and a slow second step and asked whether it is consistent with the rate law, or asked to show how the mechanism leads to the rate law. Earn the points by writing the slow-step rate law, setting the forward and reverse rates of the fast step equal, solving for the intermediate, substituting, and stating that the result does (or does not) match. Multiple-choice questions ask which rate law a mechanism predicts (traps: the fast step's rate law, a rate law still containing the intermediate, or one missing a squared term) or which of several mechanisms fits a third-order rate law. Explanations should say that the fast step is at equilibrium because its reverse is much faster than the slow step that consumes the intermediate.</p>",
+ "checks": [
+  {
+   "q": "<p>A mechanism is A + B ⇌ I (fast, reversible) followed by I + C → D (slow). Which rate law does it predict?</p>",
+   "choices": [
+    "rate = k[A][B]",
+    "rate = k[I][C]",
+    "rate = k[A][B][C]",
+    "rate = k[A][C]"
+   ],
+   "answer": 2,
+   "rationales": [
+    "This is the rate law of the fast step; the rate is set by the slow step, which also needs C.",
+    "This is the slow step's rate law, but it still contains the intermediate I, which must be replaced.",
+    "Correct. The slow step gives rate = k<sub>2</sub>[I][C], and the fast equilibrium gives [I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B], so rate = k[A][B][C].",
+    "This drops B, which is needed to make the intermediate; [I] is proportional to [A][B], not to [A] alone."
+   ]
+  },
+  {
+   "q": "<p>Why can a fast, reversible first step be treated as being at equilibrium even though a later step keeps consuming its product?</p>",
+   "choices": [
+    "Because the intermediate is consumed by the slow step far more slowly than it re-forms the reactants, so the forward and reverse rates of the fast step stay nearly equal.",
+    "Because the fast step has no activation energy.",
+    "Because the slow step produces more intermediate.",
+    "Because all elementary steps are at equilibrium at all times."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. The slow drain is tiny compared with the fast traffic in both directions of step 1, so the fast step's forward and reverse rates remain essentially equal.",
+    "Every step has an activation energy; the fast step simply has a small one, in both directions.",
+    "The slow step consumes the intermediate; it does not produce it.",
+    "Only a step whose reverse is much faster than the steps that drain it stays at equilibrium; the slow step itself, for example, is not at equilibrium."
+   ]
+  },
+  {
+   "q": "<p>For 2 NO + O<sub>2</sub> → 2 NO<sub>2</sub>, the mechanism is 2 NO ⇌ N<sub>2</sub>O<sub>2</sub> (fast), N<sub>2</sub>O<sub>2</sub> + O<sub>2</sub> → 2 NO<sub>2</sub> (slow). What rate law does it predict?</p>",
+   "choices": [
+    "rate = k[NO][O<sub>2</sub>]",
+    "rate = k[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>]",
+    "rate = k[NO]<sup>2</sup>",
+    "rate = k[NO]<sup>2</sup>[O<sub>2</sub>]"
+   ],
+   "answer": 3,
+   "rationales": [
+    "This treats the fast equilibrium as if it were NO ⇌ N<sub>2</sub>O<sub>2</sub>; the coefficient 2 makes [N<sub>2</sub>O<sub>2</sub>] proportional to [NO]<sup>2</sup>.",
+    "This contains the intermediate N<sub>2</sub>O<sub>2</sub>, which must be replaced using the fast equilibrium.",
+    "This is the rate law of the fast step alone; it ignores O<sub>2</sub>, which reacts in the slow step.",
+    "Correct. [N<sub>2</sub>O<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>, so rate = k<sub>2</sub>(k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>[O<sub>2</sub>]."
+   ]
+  },
+  {
+   "q": "<p>In the mechanism NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub> (fast), NOBr<sub>2</sub> + NO → 2 NOBr (slow), what happens to the rate if [NO] is doubled at constant [Br<sub>2</sub>]?</p>",
+   "choices": [
+    "It doubles.",
+    "It quadruples.",
+    "It stays the same.",
+    "It is cut in half."
+   ],
+   "answer": 1,
+   "rationales": [
+    "This counts NO only once; NO is needed both to make the intermediate and in the slow step, so the rate law has [NO]<sup>2</sup>.",
+    "Correct. rate = k[NO]<sup>2</sup>[Br<sub>2</sub>], so doubling [NO] gives 2<sup>2</sup> = 4 times the rate.",
+    "NO is a reactant of the slow step and of the fast step before it, so its concentration matters.",
+    "A rate decreases with a concentration only if that species is in the denominator of the rate law, which NO is not."
+   ]
+  },
+  {
+   "q": "<p>For a mechanism with a fast pre-equilibrium (constants k<sub>1</sub> forward, k<sub>−1</sub> reverse) followed by a slow step (k<sub>2</sub>), what does the experimentally measured rate constant k equal?</p>",
+   "choices": [
+    "k<sub>2</sub>",
+    "k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>",
+    "k<sub>1</sub> + k<sub>2</sub>"
+   ],
+   "answer": 1,
+   "rationales": [
+    "k<sub>2</sub> multiplies [I], but [I] itself brings the factor k<sub>1</sub>/k<sub>−1</sub> when it is replaced.",
+    "Correct. Substituting [I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B] into rate = k<sub>2</sub>[I][C] gives the combination k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>.",
+    "Rate constants of successive steps are not added; the substitution multiplies them, and the reverse constant divides."
+   ]
+  }
+ ],
+ "summary": [
+  "When the slow step is not the first step, its rate law usually contains an intermediate, which cannot appear in a final rate law.",
+  "If a fast, reversible step comes before the slow step, its reverse is much faster than the slow step, so it stays at equilibrium: forward rate = reverse rate.",
+  "Pre-equilibrium procedure: write the slow-step rate law, set the fast step's forward and reverse rates equal (using its coefficients), solve for the intermediate, substitute and combine the constants.",
+  "For A + B ⇌ I (fast), I + C → P (slow): rate = (k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>)[A][B][C]; the experimental k is the combination k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub> = K<sub>1</sub>k<sub>2</sub>.",
+  "Reactants of the fast step appear in the rate law because they set the amount of intermediate; reactants that enter after the slow step do not.",
+  "A fast equilibrium plus a bimolecular slow step explains a third-order rate law without a termolecular collision.",
+  "Finish by comparing the derived rate law with the experimental rate law: a match means the mechanism is consistent, not proven."
+ ]
+}

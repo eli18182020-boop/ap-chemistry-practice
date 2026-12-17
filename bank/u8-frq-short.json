@@ -1,0 +1,557 @@
+{
+ "kind": "frq",
+ "packet": "u8frq",
+ "unit": 8,
+ "frqs": [
+  {
+   "id": "u8-frq3",
+   "kind": "short",
+   "points": 4,
+   "title": "Water autoionization at body temperature and a strong base solution",
+   "topics": [
+    "8.1",
+    "8.2",
+    "1.1",
+    "3.7"
+   ],
+   "intro": "<p>2 H<sub>2</sub>O(l) ⇌ H<sub>3</sub>O<sup>+</sup>(aq) + OH<sup>−</sup>(aq)</p><p>Pure water ionizes slightly, as represented by the equation shown; the equilibrium constant for this reaction is K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>]. The table below gives the value of K<sub>w</sub> at four temperatures. Human body temperature is 37°C.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Table of the value of Kw at four temperatures: 0 degrees C, 1.1 × 10^−15; 25 degrees C, 1.0 × 10^−14; 37 degrees C, 2.4 × 10^−14; 50 degrees C, 5.5 × 10^−14.",
+     "headers": [
+      "Temperature (°C)",
+      "K<sub>w</sub>"
+     ],
+     "rows": [
+      [
+       "0",
+       "1.1 × 10<sup>−15</sup>"
+      ],
+      [
+       "25",
+       "1.0 × 10<sup>−14</sup>"
+      ],
+      [
+       "37",
+       "2.4 × 10<sup>−14</sup>"
+      ],
+      [
+       "50",
+       "5.5 × 10<sup>−14</sup>"
+      ]
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "prompt": "<p>Calculate the pH of pure water at 37°C.</p>",
+     "points": 1,
+     "topic": "8.1",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value with supporting work: in pure water [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>], so K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>]<sup>2</sup> and [H<sub>3</sub>O<sup>+</sup>] = √(2.4 × 10<sup>−14</sup>) = 1.5 × 10<sup>−7</sup> M; pH = −log(1.5 × 10<sup>−7</sup>) = 6.81. Accept 6.8. Accept pH = ½ pK<sub>w</sub> = ½(13.62) = 6.81."
+      }
+     ],
+     "model": "<p>Autoionization produces H<sub>3</sub>O<sup>+</sup> and OH<sup>−</sup> in a 1 : 1 ratio, so in pure water [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] = x.</p><p>K<sub>w</sub> = x<sup>2</sup> = 2.4 × 10<sup>−14</sup> at 37°C, so x = √(2.4 × 10<sup>−14</sup>) = 1.55 × 10<sup>−7</sup> M</p><p>pH = −log(1.55 × 10<sup>−7</sup>) = 6.81</p>",
+     "errors": "<p>Writing pH = 7.00 without calculating: pH 7.00 is neutral only at 25°C, where K<sub>w</sub> = 1.0 × 10<sup>−14</sup>. Taking −log(2.4 × 10<sup>−14</sup>) = 13.62 and stopping there (or calling that the pH) forgets that K<sub>w</sub> is the product of two equal concentrations, so the square root (or half of pK<sub>w</sub>) is needed. Using 14.00 − pOH at 37°C is also wrong, because pH + pOH = 14.00 holds only at 25°C; at 37°C pH + pOH = 13.62.</p>",
+     "numeric": {
+      "value": 6.81,
+      "tol": 0.003
+     }
+    },
+    {
+     "label": "(b)",
+     "prompt": "<p>A student claims that pure water at 37°C is acidic because its pH is less than 7. Explain why the student's claim is incorrect.</p>",
+     "points": 1,
+     "topic": "8.1",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For a valid explanation: pure water at 37°C is neutral (not acidic) because [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>]; each autoionization produces one H<sub>3</sub>O<sup>+</sup> and one OH<sup>−</sup>, and pH 7.00 is the neutral point only at 25°C. Accept \"pH = pOH = 6.81, so the water is neutral.\" A response that says only that the neutral pH changes with temperature, without stating that [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] (or pH = pOH), does not earn the point."
+      }
+     ],
+     "model": "<p>The claim is incorrect. A solution is acidic only when [H<sub>3</sub>O<sup>+</sup>] &gt; [OH<sup>−</sup>]. In pure water each ionization produces one H<sub>3</sub>O<sup>+</sup> and one OH<sup>−</sup>, so [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] = 1.5 × 10<sup>−7</sup> M at 37°C and the water is neutral. The neutral pH equals 7.00 only at 25°C, where K<sub>w</sub> = 1.0 × 10<sup>−14</sup>; at 37°C K<sub>w</sub> is larger, so the neutral pH is 6.81 (and pOH is also 6.81).</p>",
+     "errors": "<p>Defining neutral as \"pH = 7\" instead of [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] cannot earn the point. Saying \"the water is acidic because there is more H<sub>3</sub>O<sup>+</sup> at higher temperature\" ignores that [OH<sup>−</sup>] increases by exactly the same amount. Saying only \"pH 7 is neutral only at 25°C\" restates the fact without explaining what makes water neutral.</p>"
+    },
+    {
+     "label": "(c)",
+     "prompt": "<p>Using the data in the table, determine whether the autoionization of water is endothermic or exothermic. Justify your answer.</p>",
+     "points": 1,
+     "topic": "8.1",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct determination and a valid justification: endothermic, because K<sub>w</sub> increases as the temperature increases, and an increase in K with increasing temperature means that raising the temperature shifts the equilibrium toward products, which is the behavior of an endothermic reaction. Accept a Le Châtelier argument that treats heat as a reactant (adding heat shifts the equilibrium to the right, increasing [H<sub>3</sub>O<sup>+</sup>] and [OH<sup>−</sup>] and therefore K<sub>w</sub>)."
+      }
+     ],
+     "model": "<p>Autoionization is endothermic. The table shows K<sub>w</sub> increasing steadily from 1.1 × 10<sup>−15</sup> at 0°C to 5.5 × 10<sup>−14</sup> at 50°C. For an endothermic reaction heat acts as a reactant, so raising the temperature shifts the equilibrium toward the products, H<sub>3</sub>O<sup>+</sup> and OH<sup>−</sup>, and K increases. A K that increases with temperature therefore belongs to an endothermic forward reaction. (For an exothermic reaction K would decrease as the temperature rises.)</p>",
+     "errors": "<p>Calling the process exothermic reverses the relationship between K and temperature. Saying that K<sub>w</sub> increases \"because the particles move faster\" or \"because more collisions occur\" confuses rate with equilibrium position and does not earn the point; temperature changes K only through the sign of ΔH°. Stating \"endothermic\" with no reference to the trend in K<sub>w</sub> in the table is not a justification.</p>"
+    },
+    {
+     "label": "(d)",
+     "prompt": "<p>A student dissolves 0.1216 g of Sr(OH)<sub>2</sub>(s) in enough distilled water to make 250.0 mL of solution. Sr(OH)<sub>2</sub> is a strong base. The student then uses a 10.00 mL volumetric pipet to transfer 10.00 mL of this solution into a 100.0 mL volumetric flask, adds distilled water to the mark and mixes. All solutions are at 25°C. Calculate the pH of the diluted solution.</p>",
+     "points": 1,
+     "topic": "8.2",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value with supporting work that uses two OH<sup>−</sup> ions per formula unit and the tenfold dilution: 0.1216 g ÷ 121.64 g/mol = 1.000 × 10<sup>−3</sup> mol Sr(OH)<sub>2</sub>; 1.000 × 10<sup>−3</sup> mol ÷ 0.2500 L = 4.000 × 10<sup>−3</sup> M; [OH<sup>−</sup>] = 2(4.000 × 10<sup>−3</sup> M) = 8.00 × 10<sup>−3</sup> M before dilution and (8.00 × 10<sup>−3</sup> M)(10.00 mL ÷ 100.0 mL) = 8.00 × 10<sup>−4</sup> M after; pOH = 3.097; at 25°C pH = 14.00 − 3.097 = 10.90. Accept 10.9. Accept finding the pH of the undiluted solution (11.90) and subtracting 1.00 because a tenfold dilution decreases [OH<sup>−</sup>] tenfold. Accept [H<sub>3</sub>O<sup>+</sup>] = (1.0 × 10<sup>−14</sup>)/(8.00 × 10<sup>−4</sup>) = 1.25 × 10<sup>−11</sup> M, pH = 10.90."
+      }
+     ],
+     "model": "<p>Molar mass of Sr(OH)<sub>2</sub> = 87.62 + 2(16.00 + 1.008) = 121.64 g/mol</p><p>n(Sr(OH)<sub>2</sub>) = 0.1216 g ÷ 121.64 g/mol = 1.000 × 10<sup>−3</sup> mol</p><p>[Sr(OH)<sub>2</sub>] = 1.000 × 10<sup>−3</sup> mol ÷ 0.2500 L = 4.000 × 10<sup>−3</sup> M</p><p>Sr(OH)<sub>2</sub>(s) → Sr<sup>2+</sup>(aq) + 2 OH<sup>−</sup>(aq) dissociates completely, so [OH<sup>−</sup>] = 2 × 4.000 × 10<sup>−3</sup> M = 8.00 × 10<sup>−3</sup> M (pH 11.90 before dilution)</p><p>Dilution, M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>: [OH<sup>−</sup>] = (8.00 × 10<sup>−3</sup> M)(10.00 mL) ÷ 100.0 mL = 8.00 × 10<sup>−4</sup> M</p><p>pOH = −log(8.00 × 10<sup>−4</sup>) = 3.097; at 25°C, pH = 14.00 − 3.097 = 10.90</p><p>The tenfold dilution keeps the moles of OH<sup>−</sup> the same but spreads them through ten times the volume, so [OH<sup>−</sup>] falls to one-tenth, pOH rises by log 10 = 1.00 and the pH falls by exactly 1.00 unit. The change is a full unit because Sr(OH)<sub>2</sub> is a strong base whose OH<sup>−</sup> is already completely released.</p>",
+     "errors": "<p>Forgetting that each formula unit releases two OH<sup>−</sup> ions gives pH 10.60. Ignoring the dilution gives the pH of the original solution, 11.90. Diluting to a total volume of 110.0 mL (adding 100.0 mL of water) is not what the procedure describes and gives pH 10.86. Saying the pH increases on dilution is backward: diluting a base moves its pH down toward 7. Reporting the pOH (3.10) as the pH, setting up an ICE table with a K<sub>b</sub> for a strong base, or using the 37°C value of K<sub>w</sub> for a solution at 25°C also loses the point.</p>",
+     "numeric": {
+      "value": 10.9,
+      "tol": 0.002
+     }
+    }
+   ]
+  },
+  {
+   "id": "u8-frq4",
+   "kind": "short",
+   "points": 4,
+   "title": "Methylamine as a weak base",
+   "topics": [
+    "8.3",
+    "8.6",
+    "8.1",
+    "8.5",
+    "8.4"
+   ],
+   "intro": "<p>Methylamine, CH<sub>3</sub>NH<sub>2</sub>, is a weak base used in the manufacture of pharmaceuticals and pesticides. The Lewis diagram of a CH<sub>3</sub>NH<sub>2</sub> molecule is shown below. For CH<sub>3</sub>NH<sub>2</sub>, K<sub>b</sub> = 4.4 × 10<sup>−4</sup> at 25°C. All solutions in this question are at 25°C.</p>",
+   "figures": [
+    {
+     "type": "lewis",
+     "alt": "Lewis diagram of methylamine, CH3NH2. A carbon atom is joined by single bonds to three hydrogen atoms and to a nitrogen atom. The nitrogen atom is joined by single bonds to two hydrogen atoms and has one lone pair of electrons.",
+     "structures": [
+      {
+       "label": "CH<sub>3</sub>NH<sub>2</sub>",
+       "atoms": [
+        {
+         "el": "C",
+         "x": 0,
+         "y": 0
+        },
+        {
+         "el": "H",
+         "x": -1,
+         "y": 0
+        },
+        {
+         "el": "H",
+         "x": 0,
+         "y": 1
+        },
+        {
+         "el": "H",
+         "x": 0,
+         "y": -1
+        },
+        {
+         "el": "N",
+         "x": 1,
+         "y": 0,
+         "lp": 1
+        },
+        {
+         "el": "H",
+         "x": 1.6,
+         "y": 0.8
+        },
+        {
+         "el": "H",
+         "x": 1.6,
+         "y": -0.8
+        }
+       ],
+       "bonds": [
+        [
+         0,
+         1,
+         1
+        ],
+        [
+         0,
+         2,
+         1
+        ],
+        [
+         0,
+         3,
+         1
+        ],
+        [
+         0,
+         4,
+         1
+        ],
+        [
+         4,
+         5,
+         1
+        ],
+        [
+         4,
+         6,
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "parts": [
+    {
+     "label": "(a)",
+     "prompt": "<p>Write the balanced equation for the reaction of CH<sub>3</sub>NH<sub>2</sub> with water. Identify both conjugate acid–base pairs in the reaction.</p>",
+     "points": 1,
+     "topic": "8.1",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For a correct balanced equation and both conjugate acid–base pairs correctly identified: CH<sub>3</sub>NH<sub>2</sub>(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq); the pairs are CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>/CH<sub>3</sub>NH<sub>2</sub> and H<sub>2</sub>O/OH<sup>−</sup>. Accept → in place of ⇌; state symbols are not required. Accept the pairs shown by labels on the equation (acid, base, conjugate acid, conjugate base) or listed in either order (base/acid)."
+      }
+     ],
+     "model": "<p>CH<sub>3</sub>NH<sub>2</sub>(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)</p><p>CH<sub>3</sub>NH<sub>2</sub> (base) accepts H<sup>+</sup> from H<sub>2</sub>O (acid).</p><ul><li>Pair 1: CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> (conjugate acid) and CH<sub>3</sub>NH<sub>2</sub> (base)</li><li>Pair 2: H<sub>2</sub>O (acid) and OH<sup>−</sup> (conjugate base)</li></ul><p>The two members of each pair differ by exactly one H<sup>+</sup>.</p>",
+     "errors": "<p>Writing methylamine as an acid (CH<sub>3</sub>NH<sub>2</sub> + H<sub>2</sub>O ⇌ CH<sub>3</sub>NH<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>) reverses its role. Writing CH<sub>3</sub>NH<sub>3</sub>OH as a product treats the amine like a metal hydroxide. Pairing CH<sub>3</sub>NH<sub>2</sub> with OH<sup>−</sup> or H<sub>2</sub>O with CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> is wrong: a conjugate pair is two species that differ by one H<sup>+</sup>, one on each side of the equation.</p>"
+    },
+    {
+     "label": "(b)",
+     "prompt": "<p>Using the Lewis diagram, identify the atom in CH<sub>3</sub>NH<sub>2</sub> that accepts a proton, and explain what feature of the molecule allows it to act as a Brønsted–Lowry base.</p>",
+     "points": 1,
+     "topic": "8.6",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For identifying the nitrogen atom and a valid explanation: the N atom has a lone (nonbonding) pair of electrons, which forms a new covalent bond to H<sup>+</sup> taken from water, giving CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>. Accept \"unshared pair\" or \"nonbonding pair\" of electrons on N. A response that names only the electronegativity of N, the presence of H atoms, or a hydroxide group does not earn the point."
+      }
+     ],
+     "model": "<p>The nitrogen atom accepts the proton. In the Lewis diagram N has a lone pair of electrons, which is not used in bonding. A Brønsted–Lowry base must accept H<sup>+</sup>, and H<sup>+</sup> has no electrons of its own, so the base must supply the electron pair for the new bond. The lone pair on N forms an N–H bond with an H<sup>+</sup> taken from a water molecule, producing the methylammonium ion, CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>, shown below: N now has four bonds, no lone pair, and a formal charge of +1. The carbon atom has no lone pairs (all four of its electron pairs are bonding), so it cannot accept a proton.</p>",
+     "modelFigures": [
+      {
+       "type": "lewis",
+       "alt": "Lewis diagram of the methylammonium ion, CH3NH3+, in square brackets with an overall charge of +1. The carbon atom is bonded to three hydrogen atoms and to the nitrogen atom. The nitrogen atom is bonded to three hydrogen atoms, has no lone pair, and carries a formal charge of +1.",
+       "structures": [
+        {
+         "label": "CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>",
+         "atoms": [
+          {
+           "el": "C",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": -1,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": 0,
+           "y": 1
+          },
+          {
+           "el": "H",
+           "x": 0,
+           "y": -1
+          },
+          {
+           "el": "N",
+           "x": 1,
+           "y": 0,
+           "charge": "+"
+          },
+          {
+           "el": "H",
+           "x": 1,
+           "y": 1
+          },
+          {
+           "el": "H",
+           "x": 1,
+           "y": -1
+          },
+          {
+           "el": "H",
+           "x": 2,
+           "y": 0
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           2,
+           1
+          ],
+          [
+           0,
+           3,
+           1
+          ],
+          [
+           0,
+           4,
+           1
+          ],
+          [
+           4,
+           5,
+           1
+          ],
+          [
+           4,
+           6,
+           1
+          ],
+          [
+           4,
+           7,
+           1
+          ]
+         ],
+         "bracket": "+"
+        }
+       ]
+      }
+     ],
+     "errors": "<p>Saying CH<sub>3</sub>NH<sub>2</sub> is a base \"because it contains OH<sup>−</sup>\" or \"because it releases OH<sup>−</sup>\" confuses the Arrhenius idea with the structure: there is no OH group in the molecule; OH<sup>−</sup> comes from the water that donated the proton. Citing only \"N is electronegative\" or \"it has H atoms\" does not explain proton acceptance; the lone pair is the essential feature. Identifying a C or H atom as the proton acceptor also loses the point.</p>"
+    },
+    {
+     "label": "(c)",
+     "prompt": "<p>Calculate the pH of 0.250 M CH<sub>3</sub>NH<sub>2</sub>(aq).</p>",
+     "points": 1,
+     "topic": "8.3",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct calculated value with supporting work: K<sub>b</sub> = [CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>][OH<sup>−</sup>]/[CH<sub>3</sub>NH<sub>2</sub>] = x<sup>2</sup>/(0.250 − x) ≈ x<sup>2</sup>/0.250 = 4.4 × 10<sup>−4</sup>; x = [OH<sup>−</sup>] = 1.05 × 10<sup>−2</sup> M; pOH = 1.98; pH = 14.00 − 1.98 = 12.02. Accept values from 12.01 to 12.02 (12.01 comes from solving without the approximation)."
+      }
+     ],
+     "model": "<p>CH<sub>3</sub>NH<sub>2</sub>(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)</p><p>Initial: [CH<sub>3</sub>NH<sub>2</sub>] = 0.250 M, [CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>] = 0, [OH<sup>−</sup>] ≈ 0<br>Change: −x, +x, +x<br>Equilibrium: 0.250 − x, x, x</p><p>K<sub>b</sub> = x<sup>2</sup>/(0.250 − x) = 4.4 × 10<sup>−4</sup>. Because K<sub>b</sub> is small, x ≪ 0.250, so x<sup>2</sup>/0.250 ≈ 4.4 × 10<sup>−4</sup>.</p><p>x = √((4.4 × 10<sup>−4</sup>)(0.250)) = 1.05 × 10<sup>−2</sup> M = [OH<sup>−</sup>]</p><p>Check: (1.05 × 10<sup>−2</sup> ÷ 0.250) × 100% = 4.2% ionized, less than 5%, so the approximation is acceptable.</p><p>pOH = −log(1.05 × 10<sup>−2</sup>) = 1.98; at 25°C, pH = 14.00 − 1.98 = 12.02</p>",
+     "errors": "<p>Using K<sub>b</sub> as if it were K<sub>a</sub> and reporting −log(1.05 × 10<sup>−2</sup>) = 1.98 as the pH gives an acidic pH for a base. Treating methylamine as a strong base ([OH<sup>−</sup>] = 0.250 M) gives pH 13.40. Forgetting the square root (x = K<sub>b</sub> × 0.250 = 1.1 × 10<sup>−4</sup> M) gives pH 10.04. Stopping at pOH = 1.98 without converting to pH also loses the point.</p>",
+     "numeric": {
+      "value": 12.02,
+      "tol": 0.002
+     }
+    },
+    {
+     "label": "(d)",
+     "prompt": "<p>A 25.0 mL sample of 0.250 M CH<sub>3</sub>NH<sub>2</sub>(aq) is titrated with 0.250 M HCl(aq). The equivalence point is reached after 25.0 mL of HCl(aq) has been added. Predict whether the pH at the equivalence point is less than 7, equal to 7, or greater than 7. Justify your prediction by identifying the major species (other than water) present in the solution at the equivalence point.</p>",
+     "points": 1,
+     "topic": "8.5",
+     "rubric": [
+      {
+       "pts": 1,
+       "criterion": "For the correct prediction and a valid justification: less than 7, because at the equivalence point all the CH<sub>3</sub>NH<sub>2</sub> has been converted to CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> (with Cl<sup>−</sup> as the spectator ion), and CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>, the conjugate acid of a weak base, is a weak acid that reacts with water to produce H<sub>3</sub>O<sup>+</sup> (CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> + H<sub>2</sub>O ⇌ CH<sub>3</sub>NH<sub>2</sub> + H<sub>3</sub>O<sup>+</sup>). Accept a correct calculation showing a pH below 7 (5.77) with CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> identified as the species responsible. Accept a statement that Cl<sup>−</sup> has a negligible effect on pH but do not require it."
+      }
+     ],
+     "model": "<p>The pH at the equivalence point is less than 7.</p><p>During the titration H<sub>3</sub>O<sup>+</sup> from the HCl reacts essentially completely with the weak base: CH<sub>3</sub>NH<sub>2</sub>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>(aq) + H<sub>2</sub>O(l). At the equivalence point the moles of HCl added equal the moles of CH<sub>3</sub>NH<sub>2</sub> originally present (6.25 × 10<sup>−3</sup> mol), so neither is left in significant amount. The major species are CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> and Cl<sup>−</sup>.</p><p>CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> is the conjugate acid of a weak base, so it is a weak acid: CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>NH<sub>2</sub>(aq) + H<sub>3</sub>O<sup>+</sup>(aq). Cl<sup>−</sup>, the conjugate base of the strong acid HCl, does not react with water to any significant extent. The H<sub>3</sub>O<sup>+</sup> produced by CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> makes the solution acidic.</p><p>Check: [CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>] = 6.25 × 10<sup>−3</sup> mol ÷ 0.0500 L = 0.125 M; K<sub>a</sub> = K<sub>w</sub>/K<sub>b</sub> = (1.0 × 10<sup>−14</sup>)/(4.4 × 10<sup>−4</sup>) = 2.3 × 10<sup>−11</sup>; [H<sub>3</sub>O<sup>+</sup>] = √((2.3 × 10<sup>−11</sup>)(0.125)) = 1.7 × 10<sup>−6</sup> M, pH = 5.77. The titration curve below shows this equivalence point, and the half-equivalence point at 12.5 mL where pH = pK<sub>a</sub> of CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> = 10.64.</p>",
+     "modelFigures": [
+      {
+       "type": "xy",
+       "alt": "Titration curve for 25.0 mL of 0.250 M CH3NH2 titrated with 0.250 M HCl, pH versus volume of HCl added from 0 to 50 mL. The pH starts at 12.02, falls slowly through a buffer region and passes through pH 10.64 at 12.5 mL (the half-equivalence point, where pH equals the pKa of CH3NH3+). Near 25.0 mL the pH drops steeply; the equivalence point at 25.0 mL has pH 5.77, below the dashed line at pH 7. After the equivalence point the pH levels off near 1.1 at 50 mL.",
+       "xLabel": "Volume of 0.250 M HCl added (mL)",
+       "yLabel": "pH",
+       "x": {
+        "min": 0,
+        "max": 50,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 14,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10,
+         12,
+         14
+        ]
+       },
+       "series": [
+        {
+         "name": "Titration of CH<sub>3</sub>NH<sub>2</sub> with HCl",
+         "pts": [
+          [
+           0,
+           12.02
+          ],
+          [
+           1,
+           11.79
+          ],
+          [
+           2.5,
+           11.53
+          ],
+          [
+           5,
+           11.22
+          ],
+          [
+           7.5,
+           11.0
+          ],
+          [
+           10,
+           10.81
+          ],
+          [
+           12.5,
+           10.64
+          ],
+          [
+           15,
+           10.46
+          ],
+          [
+           17.5,
+           10.27
+          ],
+          [
+           20,
+           10.04
+          ],
+          [
+           22,
+           9.78
+          ],
+          [
+           23,
+           9.58
+          ],
+          [
+           24,
+           9.26
+          ],
+          [
+           24.5,
+           8.95
+          ],
+          [
+           24.8,
+           8.55
+          ],
+          [
+           24.9,
+           8.25
+          ],
+          [
+           24.95,
+           7.94
+          ],
+          [
+           25,
+           5.77
+          ],
+          [
+           25.05,
+           3.6
+          ],
+          [
+           25.1,
+           3.3
+          ],
+          [
+           25.2,
+           3.0
+          ],
+          [
+           25.5,
+           2.61
+          ],
+          [
+           26,
+           2.31
+          ],
+          [
+           27,
+           2.02
+          ],
+          [
+           28,
+           1.85
+          ],
+          [
+           30,
+           1.64
+          ],
+          [
+           32.5,
+           1.49
+          ],
+          [
+           35,
+           1.38
+          ],
+          [
+           40,
+           1.24
+          ],
+          [
+           45,
+           1.15
+          ],
+          [
+           50,
+           1.08
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "pH 7",
+         "pts": [
+          [
+           0,
+           7
+          ],
+          [
+           50,
+           7
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "marks": [
+        {
+         "x": 12.5,
+         "y": 10.64,
+         "text": "Half-equivalence, pH 10.64"
+        },
+        {
+         "x": 25.0,
+         "y": 5.77,
+         "text": "Equivalence, pH 5.77"
+        }
+       ],
+       "grid": true
+      }
+     ],
+     "errors": "<p>Predicting pH = 7 because \"the acid and base have neutralized each other\" applies only to a strong acid–strong base titration; here the product CH<sub>3</sub>NH<sub>3</sub><sup>+</sup> is itself a weak acid. Predicting a pH above 7 because methylamine is a base ignores that no CH<sub>3</sub>NH<sub>2</sub> remains at the equivalence point. Naming HCl or CH<sub>3</sub>NH<sub>2</sub> as a major species at the equivalence point, or claiming that Cl<sup>−</sup> makes the solution acidic, does not earn the point.</p>"
+    }
+   ]
+  }
+ ]
+}

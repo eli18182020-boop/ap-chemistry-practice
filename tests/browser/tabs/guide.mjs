@@ -74,7 +74,7 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
   await step('guide: unknown ids', async () => {
     await go(p, 'guide-qq')
     const u = await p.evaluate(() => ({ note: (document.querySelector('.gd-unknown') || {}).textContent || '', y: scrollY, units: document.querySelectorAll('.gd-unit').length }))
-    ok(/qq/.test(u.note) && u.y === 0 && u.units === 6, '#guide-qq shows the whole guide from the top with a short note')
+    ok(/qq/.test(u.note) && u.units === 9 && u.y === 0, '#guide-qq shows the whole guide from the top with a short note')
   })
 
   await step('guide: reference dialogs and review cards', async () => {

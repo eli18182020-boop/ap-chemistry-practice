@@ -1,0 +1,16 @@
+{
+  "checked": 8,
+  "validatorPassed": true,
+  "mismatches": [],
+  "fixes": [
+    "u8-frq3(b): one point required two unrelated ideas (why pure water at 37 C is neutral AND whether autoionization is endothermic), so a student with one right scored 0. Split: (b) now asks only for the neutral explanation ([H3O+] = [OH-]); rubric states that 'neutral pH changes with temperature' alone, without [H3O+] = [OH-] or pH = pOH, does not earn the point.",
+    "u8-frq3(c) (new): the endothermic/exothermic determination is its own 1-point part with 'Justify'; rubric requires the Kw-increases-with-T trend linked to an endothermic shift toward products (Le Chatelier heat-as-reactant accepted). Removed the misleading 'breaking an O-H bond requires energy' rationale (an O-H bond also forms in H3O+).",
+    "u8-frq3(c)+(d) old: the Sr(OH)2 pH and the dilution were two 1-point parts; to keep 4 points they are merged into one calculation, new (d): 0.1216 g Sr(OH)2 in 250.0 mL, 10.00 mL diluted to 100.0 mL, calculate the pH of the diluted solution (10.90). The old (d) prompt also gave its own answer away ('explain why this dilution changes the pH by one unit'). Rubric accepts 11.90 - 1.00 and the [H3O+] route; errors list 10.60 (one OH-), 11.90 (no dilution), 10.86 (110.0 mL total), all checked with python; numeric 10.90 tol 0.002 excludes each.",
+    "All other numbers checked with python and confirmed: pH of water at 37 C 6.81; Sr(OH)2 M = 121.64, [OH-] = 8.00e-3 M, pH 11.90; methylamine pH 12.02 (12.01 by the quadratic); equivalence pH 5.77; half-equivalence pH 10.64; every titration-curve point matches an exact charge-balance calculation to 0.01."
+  ],
+  "concerns": [
+    "u8-frq4(a) still gives 1 point for the balanced equation plus both conjugate pairs. The two are closely related (the pairs come straight from the equation), so it was left as is, but a stricter reading of 'one criterion per point' would split them.",
+    "bank/plan/u8.json still describes the old u8-frq3 part layout (the planner's blueprint only; the app does not read it).",
+    "Requirements that apply to the whole unit (a polyprotic curve question and an indicator-choice question) are met in u8-frq-long.json (diprotic H2X curve, phenolphthalein/indicator parts), not in this short file. That file was not re-verified here."
+  ]
+}

@@ -1,0 +1,1198 @@
+{
+ "kind": "lesson",
+ "topic": "3.4",
+ "minutes": 45,
+ "hook": "A bag of chips bought at the beach puffs up like a pillow on a mountain road, a car tire looks softer on a freezing morning, and a basketball left in a hot car feels harder. One equation, built from four simple experiments, explains all three and lets you calculate exactly how much.",
+ "goals": [
+  "Explain, with the particle picture and with proportional reasoning, how P, V, n and T of a gas depend on one another when one variable changes",
+  "Calculate any one of P, V, n or T (or a mass, density or molar mass) with PV = nRT, converting to kelvins and matching R to the units",
+  "Calculate new conditions with P<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>/T<sub>2</sub> for a fixed amount of gas",
+  "Calculate partial pressures and mole fractions in a gas mixture, including a gas collected over water",
+  "Calculate amounts of gas in reactions using PV = nRT or the molar volume at STP",
+  "Identify and sketch graphs of P against V, 1/V, T and n, and read relationships from them"
+ ],
+ "builds": [
+  "1.1",
+  "3.3"
+ ],
+ "sections": [
+  {
+   "heading": "Four numbers describe a gas sample",
+   "body": "<p>From topic 3.3 you know the picture of a gas: particles far apart compared with their own size, moving fast in straight lines and filling whatever container they are in. Because the particles barely notice one another, almost every gas behaves the same way, and a sample can be described completely by just four quantities.</p><ul><li><b>Pressure, P</b>: force per unit area on the walls. It comes from the particles hitting the walls; each hit gives the wall a tiny push, and billions of hits per second add up to a steady pressure. Units: atmospheres (atm), torr, mm Hg or kilopascals (kPa). 1 atm = 760 torr = 760 mm Hg = 101.3 kPa.</li><li><b>Volume, V</b>: the space the gas fills, which is the volume of its container. Use liters (1 L = 1000 mL).</li><li><b>Amount, n</b>: the number of moles of gas particles (from grams with n = m/M, topic 1.1).</li><li><b>Temperature, T</b>: always in <b>kelvins</b> in gas calculations: K = °C + 273.</li></ul><p>Why kelvins? On the Kelvin scale, zero means the particles have their lowest possible energy, so doubling a Kelvin temperature really doubles how energetically the particles move (topic 3.5). The Celsius zero is just the freezing point of water, an arbitrary choice: 20°C is not \"twice as hot\" as 10°C (293 K versus 283 K is only 3.5% hotter). Every proportion in this topic works only with kelvins.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Pressure units and their equivalents: 1 atm equals 760 torr, 760 mm Hg and 101.3 kPa. R equals 0.08206 L·atm/(mol·K), 62.36 L·torr/(mol·K) and 8.314 L·kPa/(mol·K), which is the same as 8.314 J/(mol·K).",
+     "headers": [
+      "Pressure unit",
+      "Equal to 1 atm",
+      "Matching value of R"
+     ],
+     "rows": [
+      [
+       "atmosphere (atm)",
+       "1 atm",
+       "0.08206 L·atm/(mol·K)"
+      ],
+      [
+       "torr",
+       "760 torr",
+       "62.36 L·torr/(mol·K)"
+      ],
+      [
+       "millimeter of mercury (mm Hg)",
+       "760 mm Hg (1 mm Hg = 1 torr)",
+       "62.36 L·mm Hg/(mol·K)"
+      ],
+      [
+       "kilopascal (kPa)",
+       "101.3 kPa",
+       "8.314 L·kPa/(mol·K) = 8.314 J/(mol·K)"
+      ]
+     ],
+     "caption": "Pick the R whose pressure unit matches your pressure, or convert the pressure to atm first."
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "A temperature in °C in a gas law calculation or ratio is the most common way to lose the point. Convert to kelvins first, every time."
+   },
+   "covers": [
+    "3.4.A.1"
+   ]
+  },
+  {
+   "heading": "Four experiments, four proportionalities",
+   "body": "<p>The ideal gas law is built from four experiments. In each one, two variables are held constant, one is changed, and the fourth is watched. Each result makes sense once you picture the particles hitting the walls: pressure depends on <b>how often</b> particles hit the walls and <b>how hard</b> they hit.</p><ol><li><b>Boyle (n, T constant): P ∝ 1/V.</b> Squeeze a syringe to half its volume. The same particles at the same speed now have half as far to travel between walls, so each one hits a wall twice as often: the pressure doubles. P × V stays constant.</li><li><b>Charles (n, P constant): V ∝ T.</b> Warm a balloon. Faster particles hit harder and more often, so the gas pushes the rubber outward until the larger volume spreads out the hits enough that the pressure is back to the outside pressure. Doubling T (in K) doubles V.</li><li><b>Gay-Lussac (n, V constant): P ∝ T.</b> Heat a rigid, sealed can. The particles cannot spread out, so the harder, more frequent hits raise the pressure in direct proportion to the Kelvin temperature.</li><li><b>Avogadro (P, T constant): V ∝ n.</b> Blow more air into a balloon. Twice as many particles at the same temperature would give twice as many hits; the balloon grows to twice the volume to bring the pressure back down. In a rigid container (V constant) the same idea gives P ∝ n.</li></ol><p>Charles's experiment is how absolute zero was found. Plot the volume of a gas against its Celsius temperature and you get a straight line. Extend the line to lower temperatures and it reaches zero volume at −273°C, whatever the gas and whatever its amount. That temperature is 0 K. (Real gases condense to liquids before getting there, which is why the low-temperature part of the line is dashed.)</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Volume of 1.00 mol of gas at 1.00 atm plotted against Celsius temperature. The solid line runs from 10.1 L at −150°C through 22.4 L at 0°C to 38.8 L at 200°C. A dashed extension continues the straight line down to zero volume at −273°C.",
+     "xLabel": "Temperature (°C)",
+     "yLabel": "Volume (L)",
+     "x": {
+      "min": -300,
+      "max": 200,
+      "ticks": [
+       -300,
+       -200,
+       -100,
+       0,
+       100,
+       200
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 40,
+      "ticks": [
+       0,
+       10,
+       20,
+       30,
+       40
+      ]
+     },
+     "series": [
+      {
+       "name": "Measured gas",
+       "pts": [
+        [
+         -150,
+         10.11
+        ],
+        [
+         -100,
+         14.21
+        ],
+        [
+         0,
+         22.41
+        ],
+        [
+         100,
+         30.62
+        ],
+        [
+         200,
+         38.83
+        ]
+       ],
+       "mode": "line+points"
+      },
+      {
+       "name": "Extrapolation",
+       "pts": [
+        [
+         -273,
+         0
+        ],
+        [
+         -150,
+         10.11
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      }
+     ],
+     "marks": [
+      {
+       "x": -273,
+       "y": 0,
+       "text": "−273°C"
+      },
+      {
+       "x": 0,
+       "y": 22.41,
+       "text": "22.4 L"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "With the other two variables constant: P ∝ 1/V, V ∝ T, P ∝ T and V ∝ n (or P ∝ n), with T in kelvins."
+   },
+   "covers": [
+    "3.4.A.1",
+    "3.4.A.3"
+   ]
+  },
+  {
+   "heading": "Reading and drawing gas graphs",
+   "body": "<p>Each proportionality has a graph shape you should recognize instantly, because the exam often shows a graph and asks which variables are held constant or which relationship it shows.</p><ul><li><b>P against V</b> (n and T constant) is a falling curve (a hyperbola): doubling V halves P, so the curve drops steeply at small volumes and flattens at large ones. It never touches either axis.</li><li><b>P against 1/V</b> for the same data is a <b>straight line through the origin</b>. Plotting against 1/V turns an inverse relationship into a direct one; this is how you prove P ∝ 1/V from data. Likewise <b>PV against P</b> is a horizontal line for an ideal gas, because PV is constant.</li><li><b>V against T</b> (in K) and <b>P against T</b> (in K) are straight lines through the origin. Against °C they are straight lines that reach zero at −273°C, not at 0°C.</li><li><b>P against n</b> (V and T constant) and <b>V against n</b> (P and T constant) are straight lines through the origin.</li></ul><p>When two lines appear on one graph, ask what is different about the samples. On a P–T graph, the sample in the smaller container has the steeper line: at any temperature, the same particles crowded into half the volume hit the walls twice as often. The slope of a P–T line is nR/V, so it doubles when V is halved or n is doubled.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Pressure against volume for a gas at constant amount and temperature, with PV = 12.0 L·atm. The curve falls from 12.0 atm at 1.0 L to 6.0 atm at 2.0 L, 3.0 atm at 4.0 L and 1.0 atm at 12.0 L, getting flatter as volume increases.",
+     "xLabel": "Volume (L)",
+     "yLabel": "Pressure (atm)",
+     "x": {
+      "min": 0,
+      "max": 12,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10,
+       12
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 12,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10,
+       12
+      ]
+     },
+     "series": [
+      {
+       "name": "PV = 12.0 L·atm",
+       "pts": [
+        [
+         1,
+         12.0
+        ],
+        [
+         1.25,
+         9.6
+        ],
+        [
+         1.5,
+         8.0
+        ],
+        [
+         2,
+         6.0
+        ],
+        [
+         2.5,
+         4.8
+        ],
+        [
+         3,
+         4.0
+        ],
+        [
+         4,
+         3.0
+        ],
+        [
+         5,
+         2.4
+        ],
+        [
+         6,
+         2.0
+        ],
+        [
+         8,
+         1.5
+        ],
+        [
+         10,
+         1.2
+        ],
+        [
+         12,
+         1.0
+        ]
+       ],
+       "mode": "curve"
+      }
+     ],
+     "marks": [
+      {
+       "x": 2,
+       "y": 6,
+       "text": "(2, 6)"
+      },
+      {
+       "x": 4,
+       "y": 3,
+       "text": "(4, 3)"
+      }
+     ],
+     "grid": true
+    },
+    {
+     "type": "xy",
+     "alt": "The same data plotted as pressure against 1/V: a straight line through the origin, from 0 atm at 1/V = 0 to 12.0 atm at 1/V = 1.0 L⁻¹, with slope 12.0 L·atm.",
+     "xLabel": "1/V (L<sup>−1</sup>)",
+     "yLabel": "Pressure (atm)",
+     "x": {
+      "min": 0,
+      "max": 1,
+      "ticks": [
+       0,
+       0.2,
+       0.4,
+       0.6,
+       0.8,
+       1.0
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 12,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10,
+       12
+      ]
+     },
+     "series": [
+      {
+       "name": "PV = 12.0 L·atm",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         0.083,
+         1.0
+        ],
+        [
+         0.25,
+         3.0
+        ],
+        [
+         0.5,
+         6.0
+        ],
+        [
+         0.667,
+         8.0
+        ],
+        [
+         1.0,
+         12.0
+        ]
+       ],
+       "mode": "line+points"
+      }
+     ],
+     "grid": true
+    },
+    {
+     "type": "xy",
+     "alt": "Pressure against Kelvin temperature for 1.00 mol of gas in two rigid containers. Both lines start at the origin. For the 10.0 L container the pressure is 2.46 atm at 300 K; for the 20.0 L container it is 1.23 atm at 300 K, so the smaller container has the steeper line.",
+     "xLabel": "Temperature (K)",
+     "yLabel": "Pressure (atm)",
+     "x": {
+      "min": 0,
+      "max": 400,
+      "ticks": [
+       0,
+       100,
+       200,
+       300,
+       400
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 3.5,
+      "ticks": [
+       0,
+       0.5,
+       1.0,
+       1.5,
+       2.0,
+       2.5,
+       3.0,
+       3.5
+      ]
+     },
+     "series": [
+      {
+       "name": "1.00 mol in 10.0 L",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         100,
+         0.821
+        ],
+        [
+         200,
+         1.641
+        ],
+        [
+         300,
+         2.462
+        ],
+        [
+         400,
+         3.282
+        ]
+       ],
+       "mode": "line"
+      },
+      {
+       "name": "1.00 mol in 20.0 L",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         100,
+         0.41
+        ],
+        [
+         200,
+         0.821
+        ],
+        [
+         300,
+         1.231
+        ],
+        [
+         400,
+         1.641
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "To test a relationship from data, look for the plot that gives a straight line through the origin: P against 1/V for Boyle's law, V against T (K) for Charles's law."
+   },
+   "covers": [
+    "3.4.A.3"
+   ]
+  },
+  {
+   "heading": "Combining them: PV = nRT",
+   "body": "<p>A gas obeys all four proportionalities at once: V ∝ 1/P, V ∝ T and V ∝ n. A quantity proportional to several things is proportional to their product, so V ∝ nT/P. Turning a proportionality into an equation takes one constant, called the <b>gas constant R</b>: V = nRT/P, or</p><p><b>PV = nRT</b></p><p>R is the same for every gas, which is remarkable: it says that the identity of the particles does not matter, only how many there are. A gas that follows this equation exactly is called an <b>ideal gas</b>. Real gases follow it very closely at ordinary conditions (room temperature, about 1 atm) and less well at high pressure or low temperature, where their particles are crowded and attract one another (topic 3.6).</p><p>Using the equation is mostly bookkeeping. Before you substitute, write each quantity with its unit and fix any that do not match:</p><ul><li>T in kelvins (add 273 to °C).</li><li>V in liters (mL ÷ 1000).</li><li>n in moles (grams ÷ molar mass).</li><li>P in the unit of your R: atm with 0.08206 L·atm/(mol·K), torr with 62.36 L·torr/(mol·K).</li></ul><p>Then solve for the unknown symbol first and substitute last; that keeps the arithmetic clean and lets you check the units cancel.</p>",
+   "callout": {
+    "kind": "exam",
+    "text": "R and PV = nRT are on the AP equation sheet, in three unit versions; the exam expects you to choose the one that matches the pressure unit given."
+   },
+   "covers": [
+    "3.4.A.1"
+   ]
+  },
+  {
+   "heading": "Changing conditions: the before-and-after method",
+   "body": "<p>Many questions take one sample of gas and change its conditions: a balloon rises, a tank is heated, a piston is pushed. The number of moles does not change, so rearranging PV = nRT as PV/T = nR shows that <b>PV/T is the same before and after</b>:</p><p>P<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>/T<sub>2</sub></p><p>Cross out whatever is constant (a rigid container: V<sub>1</sub> = V<sub>2</sub>; constant temperature: T<sub>1</sub> = T<sub>2</sub>), then solve. You do not need R at all.</p><p>For \"what happens if\" questions with no numbers, reason with factors. Ask: which variables are held constant? Which proportionality is left? By what factor does the changed variable change? Example: a rigid tank at 300 K is heated to 450 K. V and n are constant, so P ∝ T, and T is multiplied by 450/300 = 1.5, so P is multiplied by 1.5. When two variables change, multiply their effects: tripling n while halving V multiplies P by 3 × 2 = 6.</p>",
+   "callout": {
+    "kind": "tip",
+    "text": "A quick sanity check: the new value should move the way the particle picture says. Heating at constant volume must raise P; compressing at constant T must raise P."
+   },
+   "covers": [
+    "3.4.A.1"
+   ]
+  },
+  {
+   "heading": "Mixtures of gases: partial pressures",
+   "body": "<p>Air is a mixture of N<sub>2</sub>, O<sub>2</sub>, Ar and other gases. How does each gas contribute to the pressure? In an ideal gas the particles do not attract or repel one another, and they take up almost none of the space. So an N<sub>2</sub> molecule hits the wall just as often and just as hard whether or not O<sub>2</sub> molecules are also present. Each gas behaves as if it were alone in the container.</p><p>The pressure one gas would exert alone in the container at the same temperature is its <b>partial pressure</b>, P<sub>A</sub> = n<sub>A</sub>RT/V. Because the hits simply add up, the total pressure is the sum of the partial pressures (<b>Dalton's law</b>):</p><p>P<sub>total</sub> = P<sub>A</sub> + P<sub>B</sub> + P<sub>C</sub> + …</p><p>Each partial pressure is proportional to that gas's number of moles, since R, T and V are the same for every gas in the container. So each gas's share of the total pressure equals its share of the particles, its <b>mole fraction</b> X<sub>A</sub> = n<sub>A</sub>/n<sub>total</sub>:</p><p>P<sub>A</sub> = X<sub>A</sub> × P<sub>total</sub></p><p>In the diagram, 10 particles exert 2.0 atm. Five of the ten are N<sub>2</sub> (X = 0.50), so N<sub>2</sub> supplies 1.0 atm; three are O<sub>2</sub> (X = 0.30, 0.60 atm); two are Ar (X = 0.20, 0.40 atm). The three add back to 2.0 atm. Notice that the mole fractions add up to exactly 1.</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "A container of gas with 10 particles: 5 N2 molecules, 3 O2 molecules and 2 Ar atoms, spread randomly through the box. The total pressure is 2.0 atm, so the partial pressures are 1.0 atm N2, 0.60 atm O2 and 0.40 atm Ar.",
+     "atoms": {
+      "N": {
+       "label": "N",
+       "size": 0.8,
+       "tone": 1
+      },
+      "O": {
+       "label": "O",
+       "size": 0.8,
+       "tone": 2
+      },
+      "Ar": {
+       "label": "Ar",
+       "size": 1.0,
+       "tone": 4
+      }
+     },
+     "boxes": [
+      {
+       "title": "P<sub>total</sub> = 2.0 atm",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "N",
+          "N"
+         ],
+         "n": 5
+        },
+        {
+         "mol": [
+          "O",
+          "O"
+         ],
+         "n": 3
+        },
+        {
+         "mol": [
+          "Ar"
+         ],
+         "n": 2
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Mole fractions come from moles, never from grams. Convert every mass to moles before dividing."
+   },
+   "covers": [
+    "3.4.A.2"
+   ]
+  },
+  {
+   "heading": "Adding a gas, and gases collected over water",
+   "body": "<p>Because each gas acts independently, adding a second gas to a <b>rigid</b> container at constant temperature does not change the partial pressure of the first gas. Its moles, the volume and the temperature are all unchanged, so P<sub>A</sub> = n<sub>A</sub>RT/V is unchanged. The total pressure rises by the partial pressure of the added gas, and the mole fraction of the first gas falls (it is now a smaller share of a larger total, and X<sub>A</sub> × P<sub>total</sub> still gives the same P<sub>A</sub>).</p><p>A common lab use of Dalton's law: a gas made in a reaction is collected by bubbling it into an inverted bottle filled with water. The water is pushed out, but the gas in the bottle is not pure; it is saturated with water vapor. When the water level inside the bottle is even with the level outside, the total pressure inside equals the atmospheric pressure, and</p><p>P<sub>gas</sub> = P<sub>total</sub> − P<sub>water vapor</sub></p><p>The vapor pressure of water depends only on temperature (topic 3.1), so it is read from a table and will be given in the question. Forget to subtract it and you will calculate too many moles of your gas.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Vapor pressure of water at several temperatures: 17.5 torr at 20°C, 19.8 torr at 22°C, 22.4 torr at 24°C, 23.8 torr at 25°C, 25.2 torr at 26°C and 31.8 torr at 30°C.",
+     "headers": [
+      "Temperature (°C)",
+      "20",
+      "22",
+      "24",
+      "25",
+      "26",
+      "30"
+     ],
+     "rows": [
+      [
+       "Vapor pressure of water (torr)",
+       "17.5",
+       "19.8",
+       "22.4",
+       "23.8",
+       "25.2",
+       "31.8"
+      ]
+     ],
+     "caption": "The water vapor pressure rises with temperature and does not depend on the amount of water or gas."
+    }
+   ],
+   "covers": [
+    "3.4.A.2"
+   ]
+  },
+  {
+   "heading": "Density and molar mass of a gas",
+   "body": "<p>Density is mass per volume, d = m/V. For a gas, substitute n = m/M (mass divided by molar mass) into PV = nRT:</p><p>PV = (m/M)RT, so m/V = PM/(RT), which is <b>d = PM/(RT)</b>, or rearranged, <b>M = dRT/P</b>.</p><p>Two consequences follow, and both are tested.</p><ul><li><b>At the same T and P, density is proportional to molar mass.</b> Equal volumes of gases at the same T and P contain equal numbers of particles (Avogadro), so the gas with heavier particles is denser. CO<sub>2</sub> (44.01 g/mol) is denser than air (about 29 g/mol) and settles in low places; He (4.00 g/mol) is much less dense and makes balloons float.</li><li><b>Measuring a density identifies a gas.</b> Weigh a known volume of an unknown gas at known T and P, and M = dRT/P gives its molar mass; compare with the molar masses of the candidates.</li></ul><p>Density also changes with conditions: heating a gas at constant pressure spreads the same mass over more volume, so d falls (d ∝ 1/T). That is why hot air rises and hot-air balloons fly. Compressing it raises d in proportion to P.</p>",
+   "covers": [
+    "3.4.A.1"
+   ]
+  },
+  {
+   "heading": "Gases in reactions: stoichiometry and molar volume",
+   "body": "<p>In a reaction, the balanced equation relates <b>moles</b>. PV = nRT is the bridge between a measured gas volume and moles, so a gas stoichiometry problem is a three-step chain: quantity given → moles of the given substance → moles of the wanted substance (mole ratio from the coefficients) → quantity wanted. Use n = PV/(RT) at either end where a gas appears.</p><p>Two shortcuts come from Avogadro's law.</p><ul><li><b>Volume ratios.</b> At the same T and P, volume is proportional to moles, so gas volumes react in the same ratio as the coefficients: in N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g), 1 L of N<sub>2</sub> reacts with 3 L of H<sub>2</sub> to give 2 L of NH<sub>3</sub>.</li><li><b>Molar volume at STP.</b> Standard temperature and pressure (STP) is 273 K (0°C) and 1 atm. There, V/n = RT/P = (0.08206)(273.15)/(1) = 22.4 L/mol for any ideal gas. One mole of He and one mole of CO<sub>2</sub> fill the same 22.4 L, even though the CO<sub>2</sub> has 11 times the mass.</li></ul><p>The 22.4 L/mol value holds <b>only at STP</b>. At 25°C and 1 atm the molar volume is 24.5 L/mol. Away from STP, use PV = nRT.</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Two identical boxes at the same temperature and pressure. The left box holds 6 helium atoms; the right box holds 6 carbon dioxide molecules. Equal volumes of gases at the same temperature and pressure contain equal numbers of particles.",
+     "atoms": {
+      "He": {
+       "label": "He",
+       "size": 0.6,
+       "tone": 3
+      },
+      "C": {
+       "label": "C",
+       "size": 0.8,
+       "tone": 6
+      },
+      "O": {
+       "label": "O",
+       "size": 0.8,
+       "tone": 2
+      }
+     },
+     "boxes": [
+      {
+       "title": "He, same T, P, V",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "He"
+         ],
+         "n": 6
+        }
+       ]
+      },
+      {
+       "title": "CO<sub>2</sub>, same T, P, V",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "C",
+          "O",
+          "O"
+         ],
+         "n": 6,
+         "shape": "linear"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "22.4 L/mol is the molar volume only at 0°C and 1 atm. At room temperature use PV = nRT (or 24.5 L/mol at 25°C and 1 atm)."
+   },
+   "covers": [
+    "3.4.A.1"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "Ideal gas law",
+   "eq": "PV = nRT",
+   "meaning": "P pressure (atm, torr or kPa); V volume (L); n amount of gas (mol); T temperature (K); R gas constant = 0.08206 L·atm/(mol·K) = 62.36 L·torr/(mol·K) = 8.314 L·kPa/(mol·K)",
+   "why": "<p>Start from the four experiments: with the other variables fixed, V ∝ 1/P (Boyle), V ∝ T (Charles), V ∝ n (Avogadro). If V is proportional to each of 1/P, T and n separately, it must be proportional to their product: V ∝ nT/P. (Check: doubling n alone doubles nT/P; doubling P alone halves it. Every single experiment is reproduced.) A proportionality becomes an equation by inserting a constant: V = R × nT/P, so PV = nRT.</p><p>Where does the number 0.08206 come from? Experiment: one mole of any gas at 273.15 K and 1.000 atm fills 22.414 L. Then R = PV/(nT) = (1.000 atm)(22.414 L)/[(1.000 mol)(273.15 K)] = 0.08206 L·atm/(mol·K). Converting atm to torr multiplies by 760: 62.36 L·torr/(mol·K).</p><p>At the particle level, pressure counts the force of wall collisions. More particles (n) means more hits; higher T means faster particles that hit more often and harder; a larger V means the hits are spread over more wall area and happen less often. That is exactly PV ∝ nT. The fact that R is the same for every gas reflects that in an ideal gas only the number of particles matters, not their identity.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "The four gas laws that combine into PV = nRT: Boyle, with n and T constant, P is proportional to 1/V; Charles, with n and P constant, V is proportional to T; Gay-Lussac, with n and V constant, P is proportional to T; Avogadro, with P and T constant, V is proportional to n.",
+     "headers": [
+      "Law",
+      "Held constant",
+      "Relationship",
+      "Graph"
+     ],
+     "rows": [
+      [
+       "Boyle",
+       "n, T",
+       "P ∝ 1/V (PV = constant)",
+       "P vs V: falling curve; P vs 1/V: line through origin"
+      ],
+      [
+       "Charles",
+       "n, P",
+       "V ∝ T (K)",
+       "V vs T: line through origin (K) or through −273°C"
+      ],
+      [
+       "Gay-Lussac",
+       "n, V",
+       "P ∝ T (K)",
+       "P vs T: line through origin (K)"
+      ],
+      [
+       "Avogadro",
+       "P, T",
+       "V ∝ n",
+       "V vs n: line through origin"
+      ]
+     ]
+    }
+   ],
+   "when": "Use it for any gas sample at one set of conditions, including each gas of a mixture (with its partial pressure). It describes ideal gases; real gases fit it within a few percent near room temperature and pressures up to a few atm, but deviate at high pressure and low temperature (topic 3.6). It does not apply to liquids or solids.",
+   "forms": [
+    "n = PV/(RT)",
+    "V = nRT/P",
+    "P = nRT/V",
+    "T = PV/(nR)"
+   ],
+   "setups": [
+    {
+     "situation": "<p><b>Find moles, then grams.</b> A 2.00 L flask holds CO<sub>2</sub> at 745 torr and 22°C. What mass of CO<sub>2</sub> is in the flask?</p>",
+     "setup": "<p>Convert: P = 745 torr × (1 atm/760 torr) = 0.980 atm; T = 22 + 273 = 295 K.</p><p>n = PV/(RT) = (0.980 atm)(2.00 L) / [(0.08206 L·atm/(mol·K))(295 K)] = 0.0810 mol</p><p>m = n × M = (0.0810 mol)(44.01 g/mol)</p>",
+     "result": "n = 0.0810 mol; m = 3.56 g CO<sub>2</sub>"
+    },
+    {
+     "situation": "<p><b>Find a volume from grams, answer in mL.</b> What volume does 0.500 g of N<sub>2</sub> occupy at 1.20 atm and 37°C?</p>",
+     "setup": "<p>n = 0.500 g ÷ 28.02 g/mol = 0.01784 mol; T = 37 + 273 = 310 K</p><p>V = nRT/P = (0.01784 mol)(0.08206 L·atm/(mol·K))(310 K) / (1.20 atm) = 0.378 L</p>",
+     "result": "V = 0.378 L = 378 mL"
+    },
+    {
+     "situation": "<p><b>Find a pressure in torr (match R to the unit).</b> 0.250 mol of He is in a 4.00 L container at 0°C. What is the pressure in torr?</p>",
+     "setup": "P = nRT/V = (0.250 mol)(62.36 L·torr/(mol·K))(273 K) / (4.00 L)",
+     "result": "P = 1.06 × 10<sup>3</sup> torr (1.40 atm)"
+    },
+    {
+     "situation": "<p><b>Find a temperature, answer in °C.</b> At what temperature does 1.50 mol of gas in a 10.0 L tank exert 4.00 atm?</p>",
+     "setup": "T = PV/(nR) = (4.00 atm)(10.0 L) / [(1.50 mol)(0.08206 L·atm/(mol·K))] = 325 K; 325 − 273",
+     "result": "T = 325 K = 52°C"
+    },
+    {
+     "situation": "<p><b>Pressure in kPa.</b> What volume do 2.00 mol of gas occupy at 101.3 kPa and 300 K?</p>",
+     "setup": "V = nRT/P = (2.00 mol)(8.314 L·kPa/(mol·K))(300 K) / (101.3 kPa)",
+     "result": "V = 49.2 L (the same answer as with 1.000 atm and 0.08206)"
+    }
+   ]
+  },
+  {
+   "name": "Combined gas law (fixed amount of gas)",
+   "eq": "P<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>/T<sub>2</sub>",
+   "meaning": "Subscript 1 = initial conditions, 2 = final conditions of the same sample; P in any pressure unit (the same on both sides); V in any volume unit (the same on both sides); T in K",
+   "why": "<p>Rearrange the ideal gas law to collect the variables that can change on one side: PV/T = nR. If no gas enters or leaves, n is constant, and R is always constant, so PV/T has one fixed value for that sample. Whatever the conditions were before (P<sub>1</sub>, V<sub>1</sub>, T<sub>1</sub>) and after (P<sub>2</sub>, V<sub>2</sub>, T<sub>2</sub>), both combinations equal the same nR, so they equal each other.</p><p>Because R cancels, any units work as long as they are the same on both sides: torr and torr, mL and mL. The one exception is temperature: it must be in kelvins, because the law is a proportion and only the Kelvin scale starts at true zero. A quick demonstration of why: heating from 20°C to 40°C does not double anything; in kelvins it is 293 K to 313 K, a 6.8% increase.</p><p>Each named law is this equation with one variable crossed out: T<sub>1</sub> = T<sub>2</sub> gives Boyle (P<sub>1</sub>V<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>); P<sub>1</sub> = P<sub>2</sub> gives Charles (V<sub>1</sub>/T<sub>1</sub> = V<sub>2</sub>/T<sub>2</sub>); V<sub>1</sub> = V<sub>2</sub> gives Gay-Lussac (P<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>/T<sub>2</sub>).</p>",
+   "when": "Use it when one sample of gas changes conditions and no gas is added, removed or produced (n constant). If moles change, use V<sub>1</sub>/n<sub>1</sub> = V<sub>2</sub>/n<sub>2</sub> (P, T constant) or PV = nRT at each stage. Temperatures must be in K.",
+   "forms": [
+    "V<sub>2</sub> = V<sub>1</sub> × (P<sub>1</sub>/P<sub>2</sub>) × (T<sub>2</sub>/T<sub>1</sub>)",
+    "P<sub>2</sub> = P<sub>1</sub> × (V<sub>1</sub>/V<sub>2</sub>) × (T<sub>2</sub>/T<sub>1</sub>)",
+    "T<sub>2</sub> = T<sub>1</sub> × (P<sub>2</sub>V<sub>2</sub>)/(P<sub>1</sub>V<sub>1</sub>)"
+   ],
+   "setups": [
+    {
+     "situation": "<p><b>Two variables change.</b> A 2.50 L weather balloon at 1.00 atm and 25°C rises to where the pressure is 0.500 atm and the temperature is −23°C. What is its new volume?</p>",
+     "setup": "V<sub>2</sub> = (2.50 L) × (1.00 atm / 0.500 atm) × (250 K / 298 K)",
+     "result": "V<sub>2</sub> = 4.19 L (the pressure drop expands it; the cooling shrinks it a little)"
+    },
+    {
+     "situation": "<p><b>Rigid tank (V constant): find P.</b> A sealed steel tank at 20°C holds gas at 3.00 atm. It is heated to 120°C. New pressure?</p>",
+     "setup": "P<sub>2</sub> = P<sub>1</sub> × T<sub>2</sub>/T<sub>1</sub> = (3.00 atm) × (393 K / 293 K)",
+     "result": "P<sub>2</sub> = 4.02 atm (using °C would give a nonsensical 18 atm)"
+    },
+    {
+     "situation": "<p><b>Constant temperature (Boyle).</b> A syringe holds 60.0 mL of air at 1.00 atm. The plunger is pushed in to 25.0 mL at constant temperature. New pressure?</p>",
+     "setup": "P<sub>2</sub> = P<sub>1</sub>V<sub>1</sub>/V<sub>2</sub> = (1.00 atm)(60.0 mL) / (25.0 mL)",
+     "result": "P<sub>2</sub> = 2.40 atm"
+    },
+    {
+     "situation": "<p><b>Find the temperature.</b> A gas at 27°C in a cylinder with a freely moving piston (constant P) is heated until its volume goes from 1.00 L to 1.50 L. Final temperature?</p>",
+     "setup": "T<sub>2</sub> = T<sub>1</sub> × V<sub>2</sub>/V<sub>1</sub> = (300 K)(1.50 L / 1.00 L) = 450 K; 450 − 273",
+     "result": "T<sub>2</sub> = 450 K = 177°C"
+    },
+    {
+     "situation": "<p><b>Moles change instead (Avogadro).</b> A balloon holds 0.0400 mol of gas in 1.00 L. Another 0.0200 mol is added at the same T and P. New volume?</p>",
+     "setup": "V<sub>2</sub> = V<sub>1</sub> × n<sub>2</sub>/n<sub>1</sub> = (1.00 L)(0.0600 mol / 0.0400 mol)",
+     "result": "V<sub>2</sub> = 1.50 L"
+    }
+   ]
+  },
+  {
+   "name": "Dalton's law and mole fraction",
+   "eq": "P<sub>total</sub> = P<sub>A</sub> + P<sub>B</sub> + …;  P<sub>A</sub> = X<sub>A</sub> × P<sub>total</sub>, with X<sub>A</sub> = n<sub>A</sub>/n<sub>total</sub>",
+   "meaning": "P<sub>A</sub> partial pressure of gas A (any pressure unit); P<sub>total</sub> total pressure of the mixture (same unit); X<sub>A</sub> mole fraction of A (no units, between 0 and 1); n<sub>A</sub> moles of A; n<sub>total</sub> total moles of gas",
+   "why": "<p>Ideal gas particles neither attract nor repel each other and occupy negligible space, so each gas in a mixture hits the walls exactly as it would alone. Its partial pressure is therefore P<sub>A</sub> = n<sub>A</sub>RT/V. The total pressure is the total force of all the hits, so add them: P<sub>total</sub> = n<sub>A</sub>RT/V + n<sub>B</sub>RT/V + … = (n<sub>A</sub> + n<sub>B</sub> + …)RT/V = n<sub>total</sub>RT/V. The mixture obeys PV = nRT with the total moles.</p><p>Now divide one gas's partial pressure by the total: P<sub>A</sub>/P<sub>total</sub> = (n<sub>A</sub>RT/V)/(n<sub>total</sub>RT/V). Everything cancels except n<sub>A</sub>/n<sub>total</sub> = X<sub>A</sub>. So P<sub>A</sub> = X<sub>A</sub>P<sub>total</sub>: each gas's share of the pressure is its share of the particles. Because the shares must add to the whole, the mole fractions add to 1.</p><p>This argument also shows why masses cannot be used: a heavy molecule does not push harder on average than a light one at the same temperature (it moves more slowly, topic 3.5), so pressure counts particles, not grams.</p>",
+   "when": "Use it for mixtures of gases that do not react with each other, at one temperature and volume. For gases collected over water, water vapor is one component: P<sub>gas</sub> = P<sub>total</sub> − P<sub>H<sub>2</sub>O</sub>. It assumes ideal behavior.",
+   "forms": [
+    "X<sub>A</sub> = P<sub>A</sub>/P<sub>total</sub>",
+    "P<sub>total</sub> = P<sub>A</sub>/X<sub>A</sub>",
+    "n<sub>A</sub> = P<sub>A</sub>V/(RT)",
+    "P<sub>gas</sub> = P<sub>total</sub> − P<sub>H<sub>2</sub>O</sub>"
+   ],
+   "setups": [
+    {
+     "situation": "<p><b>Add partial pressures.</b> A tank contains N<sub>2</sub> at 0.40 atm, O<sub>2</sub> at 0.25 atm and Ar at 0.10 atm. Total pressure?</p>",
+     "setup": "P<sub>total</sub> = 0.40 atm + 0.25 atm + 0.10 atm",
+     "result": "P<sub>total</sub> = 0.75 atm"
+    },
+    {
+     "situation": "<p><b>Mole fraction from masses.</b> A mixture of 4.00 g of He and 32.0 g of O<sub>2</sub> has a total pressure of 3.00 atm. Partial pressure of He?</p>",
+     "setup": "<p>n<sub>He</sub> = 4.00 g ÷ 4.00 g/mol = 1.00 mol; n<sub>O<sub>2</sub></sub> = 32.0 g ÷ 32.00 g/mol = 1.00 mol</p><p>X<sub>He</sub> = 1.00/(1.00 + 1.00) = 0.500; P<sub>He</sub> = (0.500)(3.00 atm)</p>",
+     "result": "P<sub>He</sub> = 1.50 atm, although the He is only 11% of the mass"
+    },
+    {
+     "situation": "<p><b>Partial pressure from mole fraction.</b> Air in a scuba tank at a total pressure of 2.50 atm has X<sub>O<sub>2</sub></sub> = 0.21. Partial pressure of O<sub>2</sub>?</p>",
+     "setup": "P<sub>O<sub>2</sub></sub> = X<sub>O<sub>2</sub></sub> × P<sub>total</sub> = (0.21)(2.50 atm)",
+     "result": "P<sub>O<sub>2</sub></sub> = 0.53 atm"
+    },
+    {
+     "situation": "<p><b>Moles of one component from its partial pressure.</b> In a 5.00 L flask at 300 K, the partial pressure of CO<sub>2</sub> is 0.150 atm. How many moles of CO<sub>2</sub>?</p>",
+     "setup": "n<sub>CO<sub>2</sub></sub> = P<sub>CO<sub>2</sub></sub>V/(RT) = (0.150 atm)(5.00 L) / [(0.08206 L·atm/(mol·K))(300 K)]",
+     "result": "n<sub>CO<sub>2</sub></sub> = 0.0305 mol"
+    },
+    {
+     "situation": "<p><b>Gas collected over water.</b> H<sub>2</sub> is collected over water at 25°C with a total pressure of 760. torr. The vapor pressure of water at 25°C is 23.8 torr. Partial pressure and mole fraction of H<sub>2</sub>?</p>",
+     "setup": "P<sub>H<sub>2</sub></sub> = 760. torr − 23.8 torr = 736.2 torr; X<sub>H<sub>2</sub></sub> = 736.2/760.",
+     "result": "P<sub>H<sub>2</sub></sub> = 736 torr; X<sub>H<sub>2</sub></sub> = 0.969"
+    },
+    {
+     "situation": "<p><b>Adding a gas to a rigid container.</b> A rigid flask holds N<sub>2</sub> at 1.20 atm. An equal number of moles of Ar is added at the same temperature. New P<sub>N<sub>2</sub></sub> and P<sub>total</sub>?</p>",
+     "setup": "P<sub>N<sub>2</sub></sub> = n<sub>N<sub>2</sub></sub>RT/V: n, T, V unchanged, so 1.20 atm; P<sub>Ar</sub> = 1.20 atm (same moles); P<sub>total</sub> = 1.20 + 1.20",
+     "result": "P<sub>N<sub>2</sub></sub> = 1.20 atm (unchanged); P<sub>total</sub> = 2.40 atm; X<sub>N<sub>2</sub></sub> falls from 1 to 0.500"
+    }
+   ]
+  },
+  {
+   "name": "Gas density and molar mass",
+   "eq": "d = PM/(RT)  and  M = dRT/P",
+   "meaning": "d density of the gas (g/L); M molar mass (g/mol); P pressure (atm, with R = 0.08206 L·atm/(mol·K)); T temperature (K)",
+   "why": "<p>Density is mass divided by volume, and the number of moles is mass divided by molar mass, n = m/M. Substitute that into the ideal gas law: PV = (m/M)RT. Multiply both sides by M and divide both sides by VRT: PM/(RT) = m/V = d. That is the whole derivation, and solving for M instead gives M = dRT/P.</p><p>Read the equation as a story. At a fixed T and P, every gas has the same number of moles per liter (n/V = P/RT), so the mass of a liter, the density, is just that number of moles times the mass of one mole: d ∝ M. The graph shows this: at 298 K and 1.00 atm the densities of He, N<sub>2</sub>, O<sub>2</sub>, CO<sub>2</sub> and Cl<sub>2</sub> fall on one straight line through the origin, with slope P/(RT) = 0.0409 mol/L. Raising T at constant P lowers the moles per liter, so d falls; raising P raises them, so d rises.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Density at 298 K and 1.00 atm plotted against molar mass for five gases: He 0.164 g/L, N2 1.15 g/L, O2 1.31 g/L, CO2 1.80 g/L and Cl2 2.90 g/L. The points lie on a straight line through the origin.",
+     "xLabel": "Molar mass (g/mol)",
+     "yLabel": "Density (g/L)",
+     "x": {
+      "min": 0,
+      "max": 80,
+      "ticks": [
+       0,
+       20,
+       40,
+       60,
+       80
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 3.5,
+      "ticks": [
+       0,
+       0.5,
+       1.0,
+       1.5,
+       2.0,
+       2.5,
+       3.0,
+       3.5
+      ]
+     },
+     "series": [
+      {
+       "name": "Gases at 298 K, 1.00 atm",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         4.0,
+         0.164
+        ],
+        [
+         28.02,
+         1.146
+        ],
+        [
+         32.0,
+         1.309
+        ],
+        [
+         44.01,
+         1.8
+        ],
+        [
+         70.9,
+         2.899
+        ]
+       ],
+       "mode": "line+points"
+      }
+     ],
+     "marks": [
+      {
+       "x": 4.0,
+       "y": 0.164,
+       "text": "He"
+      },
+      {
+       "x": 28.02,
+       "y": 1.146,
+       "text": "N<sub>2</sub>"
+      },
+      {
+       "x": 32.0,
+       "y": 1.309,
+       "text": "O<sub>2</sub>"
+      },
+      {
+       "x": 44.01,
+       "y": 1.8,
+       "text": "CO<sub>2</sub>"
+      },
+      {
+       "x": 70.9,
+       "y": 2.899,
+       "text": "Cl<sub>2</sub>"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "Use it for a pure gas, or for a mixture using its average molar mass, behaving ideally. Density must be in g/L (convert from g/mL by multiplying by 1000). It does not apply to liquids or solids, whose densities barely depend on P and T.",
+   "forms": [
+    "M = dRT/P",
+    "d = PM/(RT)",
+    "M = mRT/(PV) (from a measured mass and volume)"
+   ],
+   "setups": [
+    {
+     "situation": "<p><b>Identify a gas from its density.</b> An unknown gas has a density of 2.86 g/L at STP (273 K, 1.00 atm). Which is it: SO<sub>2</sub>, CO<sub>2</sub> or Cl<sub>2</sub>?</p>",
+     "setup": "M = dRT/P = (2.86 g/L)(0.08206 L·atm/(mol·K))(273 K) / (1.00 atm)",
+     "result": "M = 64.1 g/mol, which matches SO<sub>2</sub> (64.07 g/mol)"
+    },
+    {
+     "situation": "<p><b>Find a density.</b> Density of Cl<sub>2</sub> gas at 25°C and 1.00 atm?</p>",
+     "setup": "d = PM/(RT) = (1.00 atm)(70.90 g/mol) / [(0.08206 L·atm/(mol·K))(298 K)]",
+     "result": "d = 2.90 g/L"
+    },
+    {
+     "situation": "<p><b>Molar mass from lab data.</b> A 250.0 mL flask holds 0.430 g of a vaporized liquid at 100°C and 745 torr. Molar mass?</p>",
+     "setup": "<p>n = PV/(RT) = (745/760 atm)(0.2500 L) / [(0.08206 L·atm/(mol·K))(373 K)] = 0.00801 mol</p><p>M = m/n = 0.430 g ÷ 0.00801 mol</p>",
+     "result": "M = 53.7 g/mol"
+    },
+    {
+     "situation": "<p><b>Compare densities by ratio.</b> At the same T and P, how does the density of He compare with that of air (average molar mass 28.96 g/mol)?</p>",
+     "setup": "d<sub>He</sub>/d<sub>air</sub> = M<sub>He</sub>/M<sub>air</sub> = 4.00/28.96",
+     "result": "He is 0.138 times as dense as air (about 1/7), so a He balloon floats"
+    }
+   ]
+  },
+  {
+   "name": "Molar volume and gas stoichiometry",
+   "eq": "V = n × 22.4 L/mol (ideal gas at STP);  V<sub>A</sub>/V<sub>B</sub> = n<sub>A</sub>/n<sub>B</sub> (same T and P)",
+   "meaning": "V volume of gas (L); n moles; STP = 273 K (0°C) and 1 atm; V<sub>A</sub>, V<sub>B</sub> volumes of two gases measured at the same T and P",
+   "why": "<p>Solve the ideal gas law for the volume per mole: V/n = RT/P. Nothing in that expression depends on which gas it is, so at a given T and P every ideal gas has the same molar volume. At STP: V/n = (0.08206 L·atm/(mol·K))(273.15 K)/(1.00 atm) = 22.4 L/mol. At 25°C (298 K) and 1 atm: (0.08206)(298)/1 = 24.5 L/mol. The molar volume grows in proportion to T and shrinks as P rises.</p><p>The same fact gives the volume-ratio rule. At one T and P, V = n(RT/P), so volume is proportional to moles. Coefficients in a balanced equation are mole ratios, so for gases at the same T and P they are also volume ratios. That is why 1 L of N<sub>2</sub> needs exactly 3 L of H<sub>2</sub> to make 2 L of NH<sub>3</sub>: the 22.4 L (or any volume) per mole cancels from the ratio.</p><p>For any other stoichiometry, keep the chain in moles: n = PV/(RT) converts a gas volume to moles and back.</p>",
+   "when": "Use 22.4 L/mol only at STP (0°C and 1 atm) and only for gases. Use volume ratios only when every gas volume is measured at the same T and P. In all other cases convert with n = PV/(RT).",
+   "forms": [
+    "n = V/(22.4 L/mol) at STP",
+    "V<sub>B</sub> = V<sub>A</sub> × (coefficient of B / coefficient of A)",
+    "n = PV/(RT) at any conditions"
+   ],
+   "setups": [
+    {
+     "situation": "<p><b>Volume at STP.</b> What volume does 0.250 mol of O<sub>2</sub> occupy at STP?</p>",
+     "setup": "V = (0.250 mol)(22.4 L/mol)",
+     "result": "V = 5.60 L"
+    },
+    {
+     "situation": "<p><b>Moles from an STP volume.</b> How many moles are in 3.36 L of CH<sub>4</sub> at STP?</p>",
+     "setup": "n = 3.36 L ÷ 22.4 L/mol",
+     "result": "n = 0.150 mol"
+    },
+    {
+     "situation": "<p><b>Volume ratio.</b> N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g). What volume of NH<sub>3</sub> forms from 6.0 L of H<sub>2</sub> with excess N<sub>2</sub>, all at the same T and P?</p>",
+     "setup": "V<sub>NH<sub>3</sub></sub> = 6.0 L H<sub>2</sub> × (2 L NH<sub>3</sub> / 3 L H<sub>2</sub>)",
+     "result": "V = 4.0 L NH<sub>3</sub>"
+    },
+    {
+     "situation": "<p><b>Full stoichiometry, not at STP.</b> 2 KClO<sub>3</sub>(s) → 2 KCl(s) + 3 O<sub>2</sub>(g). What volume of O<sub>2</sub> at 25°C and 1.00 atm forms from 2.45 g of KClO<sub>3</sub> (122.55 g/mol)?</p>",
+     "setup": "<p>n<sub>KClO<sub>3</sub></sub> = 2.45 g ÷ 122.55 g/mol = 0.01999 mol; n<sub>O<sub>2</sub></sub> = 0.01999 × 3/2 = 0.02999 mol</p><p>V = nRT/P = (0.02999 mol)(0.08206 L·atm/(mol·K))(298 K) / (1.00 atm)</p>",
+     "result": "V = 0.733 L O<sub>2</sub>"
+    },
+    {
+     "situation": "<p><b>Why not 22.4 at room temperature?</b> Volume of 1.00 mol of ideal gas at 25°C and 1.00 atm?</p>",
+     "setup": "V = nRT/P = (1.00 mol)(0.08206 L·atm/(mol·K))(298 K) / (1.00 atm)",
+     "result": "V = 24.5 L, about 9% more than 22.4 L"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "pressure",
+   "def": "Force per unit area; in a gas it results from particles colliding with the container walls. Units: atm, torr, mm Hg, kPa (1 atm = 760 torr = 101.3 kPa)."
+  },
+  {
+   "term": "absolute zero",
+   "def": "0 K (−273°C), the lowest possible temperature, where the volume and pressure of an ideal gas extrapolate to zero."
+  },
+  {
+   "term": "ideal gas",
+   "def": "A gas whose particles have negligible volume and no attractions or repulsions, so it obeys PV = nRT exactly; real gases approach it at low pressure and high temperature."
+  },
+  {
+   "term": "gas constant (R)",
+   "def": "The constant in PV = nRT: 0.08206 L·atm/(mol·K) = 62.36 L·torr/(mol·K) = 8.314 J/(mol·K); the same for every gas."
+  },
+  {
+   "term": "Boyle's law",
+   "def": "At constant n and T, the pressure of a gas is inversely proportional to its volume (PV = constant)."
+  },
+  {
+   "term": "Charles's law",
+   "def": "At constant n and P, the volume of a gas is directly proportional to its Kelvin temperature."
+  },
+  {
+   "term": "Avogadro's law",
+   "def": "At constant T and P, the volume of a gas is directly proportional to its number of moles; equal volumes of gases at the same T and P contain equal numbers of particles."
+  },
+  {
+   "term": "partial pressure",
+   "def": "The pressure one gas in a mixture would exert if it were alone in the same container at the same temperature; P<sub>A</sub> = n<sub>A</sub>RT/V."
+  },
+  {
+   "term": "Dalton's law of partial pressures",
+   "def": "The total pressure of a mixture of gases equals the sum of the partial pressures of its components."
+  },
+  {
+   "term": "mole fraction (X)",
+   "def": "Moles of one component divided by the total moles in the mixture; it has no units, and the mole fractions of all components add to 1."
+  },
+  {
+   "term": "STP",
+   "def": "Standard temperature and pressure: 273 K (0°C) and 1 atm, where one mole of an ideal gas occupies 22.4 L."
+  },
+  {
+   "term": "molar volume",
+   "def": "The volume occupied by one mole of a substance; for an ideal gas it is RT/P, the same for every gas at a given T and P."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Mass of gas in a cylinder",
+   "problem": "<p>A 5.00 L steel cylinder contains argon at 3.50 atm and 22°C. What mass of argon is in the cylinder?</p>",
+   "steps": [
+    "<p><b>What do I know, what do I need?</b> Known: V = 5.00 L, P = 3.50 atm, T = 22°C. Wanted: mass. Mass comes from moles (m = nM), and moles of a gas come from PV = nRT. So the plan is P, V, T → n → m.</p>",
+    "<p><b>Fix the units.</b> T = 22 + 273 = 295 K. P is in atm, so use R = 0.08206 L·atm/(mol·K). V is already in liters.</p>",
+    "<p><b>Solve for n first, then substitute.</b> n = PV/(RT) = (3.50 atm)(5.00 L) / [(0.08206 L·atm/(mol·K))(295 K)] = 0.723 mol. The units atm, L, mol and K cancel to leave mol, a good check.</p>",
+    "<p><b>Convert moles to grams</b> with the molar mass of Ar from the periodic table: m = (0.723 mol)(39.95 g/mol) = 28.9 g.</p>",
+    "<p><b>Is it reasonable?</b> At STP, 5.00 L would hold about 5.00/22.4 = 0.22 mol. Here the pressure is 3.5 times higher, so about 3.5 × 0.22 ≈ 0.78 mol, slightly less because it is warmer than 0°C. 0.723 mol fits.</p>"
+   ],
+   "answer": "28.9 g of argon (0.723 mol)"
+  },
+  {
+   "title": "Partial pressures in a mixture made from masses",
+   "problem": "<p>A rigid 8.00 L container at 25°C holds 2.00 g of H<sub>2</sub> and 14.0 g of N<sub>2</sub>. Calculate the partial pressure of each gas, the total pressure and the mole fraction of H<sub>2</sub>.</p>",
+   "steps": [
+    "<p><b>Plan.</b> Each gas acts alone, so each partial pressure is P = nRT/V with that gas's own moles. First convert each mass to moles.</p>",
+    "<p><b>Moles.</b> n<sub>H<sub>2</sub></sub> = 2.00 g ÷ 2.016 g/mol = 0.992 mol. n<sub>N<sub>2</sub></sub> = 14.0 g ÷ 28.02 g/mol = 0.500 mol. (There is seven times more mass of N<sub>2</sub>, but twice as many moles of H<sub>2</sub>.)</p>",
+    "<p><b>Partial pressures</b>, with T = 298 K: P<sub>H<sub>2</sub></sub> = (0.992 mol)(0.08206 L·atm/(mol·K))(298 K)/(8.00 L) = 3.03 atm. P<sub>N<sub>2</sub></sub> = (0.500 mol)(0.08206)(298)/(8.00) = 1.53 atm.</p>",
+    "<p><b>Total pressure</b> by Dalton's law: P<sub>total</sub> = 3.03 + 1.53 = 4.56 atm.</p>",
+    "<p><b>Mole fraction and a check.</b> X<sub>H<sub>2</sub></sub> = 0.992/(0.992 + 0.500) = 0.665. Check: X<sub>H<sub>2</sub></sub> × P<sub>total</sub> = 0.665 × 4.56 atm = 3.03 atm, the same partial pressure found directly. The two routes always agree because both count particles.</p>"
+   ],
+   "answer": "P<sub>H<sub>2</sub></sub> = 3.03 atm, P<sub>N<sub>2</sub></sub> = 1.53 atm, P<sub>total</sub> = 4.56 atm, X<sub>H<sub>2</sub></sub> = 0.665"
+  },
+  {
+   "title": "Stoichiometry with a gas collected over water",
+   "problem": "<p>Zinc reacts with excess hydrochloric acid: Zn(s) + 2 HCl(aq) → ZnCl<sub>2</sub>(aq) + H<sub>2</sub>(g). The H<sub>2</sub> is collected over water at 24°C. The gas sample has a volume of 245 mL and a total pressure of 752 torr. The vapor pressure of water at 24°C is 22.4 torr. What mass of zinc reacted?</p>",
+   "steps": [
+    "<p><b>Plan the chain.</b> Gas data → moles of H<sub>2</sub> (PV = nRT) → moles of Zn (mole ratio 1 : 1) → grams of Zn. The trap is the pressure: the bottle holds H<sub>2</sub> <i>and</i> water vapor.</p>",
+    "<p><b>Partial pressure of the dry H<sub>2</sub>.</b> P<sub>H<sub>2</sub></sub> = 752 torr − 22.4 torr = 729.6 torr.</p>",
+    "<p><b>Moles of H<sub>2</sub>.</b> V = 0.245 L and T = 24 + 273 = 297 K. With the pressure in torr, use R = 62.36 L·torr/(mol·K): n = (729.6 torr)(0.245 L) / [(62.36 L·torr/(mol·K))(297 K)] = 9.65 × 10<sup>−3</sup> mol. (Converting to 0.960 atm and using 0.08206 gives the same result.)</p>",
+    "<p><b>Mole ratio.</b> The equation shows 1 mol Zn → 1 mol H<sub>2</sub>, so n<sub>Zn</sub> = 9.65 × 10<sup>−3</sup> mol.</p>",
+    "<p><b>Mass.</b> m = (9.65 × 10<sup>−3</sup> mol)(65.38 g/mol) = 0.631 g of Zn.</p>",
+    "<p><b>What if you forgot the water vapor?</b> Using 752 torr would give 3% more H<sub>2</sub> and an answer that is too large. An error analysis question may ask exactly that.</p>"
+   ],
+   "answer": "0.631 g of zinc"
+  },
+  {
+   "title": "Justifying a change in a rigid container (free-response style)",
+   "problem": "<p>A rigid 2.0 L flask contains N<sub>2</sub>(g) at 0.80 atm and 300 K. A sample of Ar(g) is injected and the temperature is kept at 300 K. The total pressure becomes 1.40 atm. (a) What happens to the partial pressure of N<sub>2</sub>? Justify your answer. (b) Calculate the mole fraction of N<sub>2</sub> after the Ar is added.</p>",
+   "steps": [
+    "<p><b>(a) Claim.</b> The partial pressure of N<sub>2</sub> stays 0.80 atm.</p>",
+    "<p><b>(a) Evidence and reasoning.</b> P<sub>N<sub>2</sub></sub> = n<sub>N<sub>2</sub></sub>RT/V. Adding Ar does not change the moles of N<sub>2</sub>, the volume (rigid flask) or the temperature, so P<sub>N<sub>2</sub></sub> is unchanged. At the particle level, ideal gas particles do not interact, so the N<sub>2</sub> molecules hit the walls just as often and as hard as before; the Ar atoms add their own collisions, which is why only the total pressure rises.</p>",
+    "<p><b>(b) Partial pressure of Ar.</b> By Dalton's law, P<sub>Ar</sub> = 1.40 atm − 0.80 atm = 0.60 atm.</p>",
+    "<p><b>(b) Mole fraction.</b> X<sub>N<sub>2</sub></sub> = P<sub>N<sub>2</sub></sub>/P<sub>total</sub> = 0.80 atm / 1.40 atm = 0.57. The mole fraction fell from 1 to 0.57 even though the partial pressure did not change: N<sub>2</sub> is now a smaller share of a larger number of particles.</p>"
+   ],
+   "answer": "(a) P<sub>N<sub>2</sub></sub> stays 0.80 atm, because n<sub>N<sub>2</sub></sub>, V and T are unchanged; (b) X<sub>N<sub>2</sub></sub> = 0.57"
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Heating a rigid container of gas from 20°C to 40°C doubles its pressure.",
+   "right": "Convert to kelvins: 293 K → 313 K multiplies P by 313/293 = 1.07, only a 7% increase."
+  },
+  {
+   "wrong": "Using a pressure in torr (or a volume in mL) with R = 0.08206 L·atm/(mol·K).",
+   "right": "Match the units: convert torr to atm (÷ 760) and mL to L (÷ 1000), or use R = 62.36 L·torr/(mol·K) with torr."
+  },
+  {
+   "wrong": "Using 22.4 L/mol for a gas at room temperature.",
+   "right": "22.4 L/mol is the molar volume only at STP (273 K, 1 atm); at other conditions use PV = nRT (24.5 L/mol at 25°C and 1 atm)."
+  },
+  {
+   "wrong": "Computing a mole fraction by dividing the mass of one gas by the total mass.",
+   "right": "Convert each mass to moles first; X<sub>A</sub> = n<sub>A</sub>/n<sub>total</sub>. Pressure counts particles, not grams."
+  },
+  {
+   "wrong": "Adding a second gas to a rigid container lowers (or raises) the partial pressure of the gas already there.",
+   "right": "At constant V and T, each partial pressure depends only on that gas's own moles; only the total pressure and the mole fractions change."
+  },
+  {
+   "wrong": "Using the total pressure for a gas collected over water.",
+   "right": "Subtract the vapor pressure of water at that temperature: P<sub>gas</sub> = P<sub>total</sub> − P<sub>H<sub>2</sub>O</sub>."
+  },
+  {
+   "wrong": "Saying a graph of V against T in °C passes through the origin.",
+   "right": "Against °C the line reaches zero volume at −273°C; only against kelvins does it pass through the origin."
+  },
+  {
+   "wrong": "A heavier gas exerts more pressure than a lighter one with the same moles, volume and temperature.",
+   "right": "PV = nRT has no molar mass in it: equal moles at the same V and T give equal pressures, whatever the gas."
+  }
+ ],
+ "details": [
+  "1 atm = 760 torr = 760 mm Hg = 101.3 kPa; 1 torr = 1 mm Hg.",
+  "K = °C + 273 on the AP exam (273.15 for precise work); STP means 273 K and 1 atm.",
+  "Use the R that matches the pressure unit: 0.08206 L·atm/(mol·K) or 62.36 L·torr/(mol·K); 8.314 J/(mol·K) is for energy calculations (or kPa with L).",
+  "In the combined gas law any pressure or volume unit works as long as both sides use the same one, but temperature must be in kelvins.",
+  "PV = nRT contains no molar mass and no identity of the gas: equal moles of any ideal gases at the same T and V exert equal pressures.",
+  "At constant T, P and V, equal volumes of gases contain equal numbers of particles (Avogadro), so at the same T and P, density is proportional to molar mass.",
+  "The mole fractions of all components of a mixture add to exactly 1, and the partial pressures add to the total pressure.",
+  "A gas expands to fill its whole container, so the volume of each gas in a mixture is the volume of the container.",
+  "On a P–T graph at constant n, the line for the smaller volume is steeper (slope = nR/V).",
+  "A plot of PV against P for an ideal gas at constant T is a horizontal line; a plot of P against 1/V is a straight line through the origin.",
+  "The vapor pressure of water depends only on temperature (about 24 torr at 25°C), so it is given in gas-over-water questions.",
+  "Gas volumes in a reaction are in the ratio of the coefficients only if they are measured at the same temperature and pressure.",
+  "Molar volume at STP is 22.4 L/mol; at 25°C and 1 atm it is 24.5 L/mol."
+ ],
+ "exam": "<p>Multiple-choice questions ask you to calculate one variable with PV = nRT (watch for °C, mL and torr), to predict a change by factors (\"the volume is halved and the Kelvin temperature doubled; the pressure is multiplied by what?\"), to find a partial pressure from masses or a mole fraction, to rank densities or identify a gas from M = dRT/P, and to recognize which graph shows P against V or V against T. Free-response questions often embed gas laws in a larger problem: a gas produced by a reaction (stoichiometry through n = PV/(RT)), a gas collected over water, a gas mixture in a rigid flask, or an equilibrium in which partial pressures appear. To earn the points, show the setup with units, convert to kelvins, carry the units through, and report the answer with sensible significant figures. When asked to justify how a variable changes, name the variables that are constant and the proportionality that remains (P = nRT/V with n, T and V unchanged, so P is unchanged), and add the particle-level reason when asked to explain.</p>",
+ "checks": [
+  {
+   "q": "<p>A sealed rigid container of gas is heated from 25°C to 50°C. By what factor does the pressure change?</p>",
+   "choices": [
+    "It doubles.",
+    "It increases by a factor of about 1.08.",
+    "It stays the same because the volume is fixed.",
+    "It is halved."
+   ],
+   "answer": 1,
+   "rationales": [
+    "This uses Celsius temperatures in a ratio; only Kelvin temperatures are proportional to pressure, and 50°C is not twice as hot as 25°C.",
+    "Correct. P ∝ T in kelvins at constant n and V: 323 K / 298 K = 1.08.",
+    "A fixed volume is exactly the condition for P ∝ T; the hotter particles hit the walls more often and harder, so P rises.",
+    "Heating a gas at constant volume cannot lower its pressure; this reverses the direct proportion."
+   ]
+  },
+  {
+   "q": "<p>A sample of gas is kept at constant temperature while its volume is changed. Which plot gives a straight line through the origin?</p>",
+   "choices": [
+    "P against V",
+    "P against 1/V",
+    "V against T",
+    "PV against V"
+   ],
+   "answer": 1,
+   "rationales": [
+    "P against V at constant T is a falling curve (a hyperbola), because P ∝ 1/V, not a straight line.",
+    "Correct. P = (nRT) × (1/V), so P is directly proportional to 1/V: a straight line through the origin with slope nRT.",
+    "Temperature is held constant here, so there is no V–T relationship to plot; V against T applies at constant P.",
+    "PV is constant at constant T, so this plot is a horizontal line, not a line through the origin."
+   ]
+  },
+  {
+   "q": "<p>A mixture contains 8.0 g of CH<sub>4</sub> (16.04 g/mol) and 8.0 g of O<sub>2</sub> (32.00 g/mol) at a total pressure of 1.50 atm. What is the partial pressure of CH<sub>4</sub>?</p>",
+   "choices": [
+    "0.75 atm",
+    "1.00 atm",
+    "0.50 atm"
+   ],
+   "answer": 1,
+   "rationales": [
+    "This splits the pressure by mass (equal masses); partial pressure follows moles, and there are twice as many moles of CH<sub>4</sub>.",
+    "Correct. n<sub>CH<sub>4</sub></sub> = 0.499 mol and n<sub>O<sub>2</sub></sub> = 0.250 mol, so X<sub>CH<sub>4</sub></sub> = 0.666 and P<sub>CH<sub>4</sub></sub> = 0.666 × 1.50 atm = 1.00 atm.",
+    "This is the partial pressure of O<sub>2</sub>, the gas with fewer moles; CH<sub>4</sub> has the larger mole fraction."
+   ]
+  },
+  {
+   "q": "<p>At the same temperature and pressure, which gas has the greatest density?</p>",
+   "choices": [
+    "NH<sub>3</sub>",
+    "Ne",
+    "CO<sub>2</sub>",
+    "N<sub>2</sub>"
+   ],
+   "answer": 2,
+   "rationales": [
+    "NH<sub>3</sub> (17.03 g/mol) is one of the lightest choices; at the same T and P, density is proportional to molar mass.",
+    "Ne (20.18 g/mol) has a smaller molar mass than CO<sub>2</sub>; same T and P means same moles per liter, so the heavier molecules give the denser gas.",
+    "Correct. d = PM/(RT); with P and T equal, the gas with the largest molar mass, CO<sub>2</sub> (44.01 g/mol), is the densest.",
+    "N<sub>2</sub> (28.02 g/mol) is lighter than CO<sub>2</sub>; the number of moles per liter is the same for every gas here, so mass per mole decides."
+   ]
+  },
+  {
+   "q": "<p>O<sub>2</sub> is collected over water at 26°C, where the vapor pressure of water is 25.2 torr. The total pressure is 765 torr. A student uses 765 torr in PV = nRT to find the moles of O<sub>2</sub>. How does the student's result compare with the true value?</p>",
+   "choices": [
+    "Too large",
+    "Too small",
+    "Correct, because water vapor does not count"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. The O<sub>2</sub> partial pressure is only 765 − 25.2 = 740 torr; using the larger total pressure in n = PV/(RT) gives too many moles.",
+    "A larger pressure in n = PV/(RT) gives more moles, not fewer; the student overestimated the pressure of the O<sub>2</sub>.",
+    "Water vapor is part of the gas in the bottle and contributes its own partial pressure, which must be subtracted."
+   ]
+  },
+  {
+   "q": "<p>The volume of a gas sample is halved and its Kelvin temperature is tripled, with no gas added or removed. By what factor does its pressure change?</p>",
+   "choices": [
+    "× 1.5",
+    "× 6",
+    "× 2/3"
+   ],
+   "answer": 1,
+   "rationales": [
+    "This multiplies by 3 and divides by 2; halving the volume doubles the pressure (P ∝ 1/V), it does not halve it.",
+    "Correct. P = nRT/V: tripling T multiplies P by 3, and halving V multiplies P by 2, so P is multiplied by 6.",
+    "This inverts the effect of temperature: P ∝ T, so tripling T triples P."
+   ]
+  }
+ ],
+ "summary": [
+  "A gas sample is described by P, V, n and T; in every gas calculation T must be in kelvins and the units must match R.",
+  "With the other variables held constant, P ∝ 1/V (Boyle), V ∝ T (Charles), P ∝ T (Gay-Lussac) and V ∝ n (Avogadro); together they give PV = nRT.",
+  "For one sample changing conditions, P<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>/T<sub>2</sub>; cancel what stays constant.",
+  "Each gas in a mixture acts independently: P<sub>total</sub> = P<sub>A</sub> + P<sub>B</sub> + … and P<sub>A</sub> = X<sub>A</sub>P<sub>total</sub>; for a gas collected over water, subtract the water vapor pressure.",
+  "M = dRT/P: at the same T and P, gas density is proportional to molar mass.",
+  "In reactions, convert gas volumes to moles with n = PV/(RT); 22.4 L/mol applies only at STP.",
+  "P against V is a falling curve; P against 1/V, V against T (K), P against T (K) and P against n are straight lines through the origin."
+ ]
+}
