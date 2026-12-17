@@ -292,14 +292,14 @@
         var rx = h.pick(KM_RX), n = h.pick([2, 3, 0.5, -2, -0.5, 2, 0.5, -2]), K = logPick(h, rx.lk[0], rx.lk[1], 2), KS = s2(K)
         var cv = Math.pow(K, n), a = Math.abs(n), inv = n < 0, pool = []
         var how = (inv ? 'reversed' : '') + (inv && a !== 1 ? ' and ' : '') + (a === 1 ? '' : a === 0.5 ? 'with all coefficients halved' : 'with all coefficients multiplied by ' + a)
-        function add(v, why) { pool.push({ text: s2(v), v: v, why: why }) }
+        // an equilibrium constant is never zero or negative, so a choice like that would be eliminated on sight
+        function add(v, why) { if (isFinite(v) && v > 0) pool.push({ text: s2(v), v: v, why: why }) }
         var rule = (inv ? 'reversing the reaction inverts K' : '') + (inv ? ', and ' : '') + (a === 0.5 ? 'halving the coefficients takes the square root' : 'multiplying the coefficients by ' + a + ' raises K to the power ' + a) + ', so <i>K</i>′ = <i>K</i><sup>' + nTxt(n) + '</sup>'
         add(K, 'This keeps the original value of K. K belongs to the reaction exactly as written: ' + rule + ' = ' + s2(cv) + '.')
         add(inv ? 1 / (a * K) : a * K, 'This ' + (a === 0.5 ? 'divides K by 2 (multiplies it by ½)' : 'multiplies K by ' + a) + (inv ? ' before inverting it' : '') + ', the way ΔH is scaled. Equilibrium constants are not scaled by multiplying: ' + rule + '.')
         add(Math.pow(K, (inv ? -1 : 1) / a), 'This ' + (a === 0.5 ? 'squares K instead of taking its square root' : 'takes the ' + (a === 2 ? 'square' : 'cube') + ' root of K instead of raising it to the power ' + a) + (inv ? ' (the inversion is right)' : '') + '. When the coefficients are multiplied by <i>n</i>, K is raised to the power <i>n</i>: ' + rule + '.')
         if (inv) {
           add(Math.pow(K, a), 'This ' + (a === 0.5 ? 'takes the square root' : 'squares K') + ' but forgets that the reaction is also reversed. A reversed reaction has the reciprocal equilibrium constant: ' + rule + '.')
-          add(-Math.pow(K, a), 'This changes the sign of K for the reversed reaction, the way the sign of ΔH changes. An equilibrium constant is always positive: ' + rule + '.')
         } else {
           add(Math.pow(K, -a), 'This also inverts K, but the reaction is not reversed: reactants and products stay on the same sides. Only the coefficients change, so <i>K</i>′ = <i>K</i><sup>' + nTxt(n) + '</sup> = ' + s2(cv) + '.')
         }
@@ -332,7 +332,7 @@
       function stepTxt(nm, a) { return a === 1 ? nm : nm + '<sup>' + nTxt(a) + '</sup>' }
       function what(a, i) { var b = Math.abs(a); return 'reaction ' + i + (a < 0 ? ' reversed' : '') + (b === 1 ? '' : b === 0.5 ? (a < 0 ? ' and' : '') + ' with its coefficients halved' : (a < 0 ? ' and' : '') + ' multiplied by ' + b) }
       var combo = stepTxt(n1, a1) + ' × ' + stepTxt(n2, a2), recipe = 'The target is ' + what(a1, 1) + ' plus ' + what(a2, 2)
-      function add2(v, why) { pool2.push({ text: s2(v), v: v, why: why }) }
+      function add2(v, why) { if (isFinite(v) && v > 0) pool2.push({ text: s2(v), v: v, why: why }) }
       add2(p(K1, a1) + p(K2, a2), 'This adjusts each K correctly but then adds them (' + s2(p(K1, a1)) + ' + ' + s2(p(K2, a2)) + '). When reactions are added, their equilibrium constants are multiplied: <i>K</i> = ' + combo + '.')
       function hs(a, ks, first) { var b = Math.abs(a); return (a < 0 ? (first ? '−' : ' − ') : (first ? '' : ' + ')) + (b === 1 ? '' : (b === 0.5 ? '½' : b) + ' × ') + ks }
       add2(a1 * K1 + a2 * K2, 'This treats K like ΔH in Hess’s law, multiplying each K by its coefficient and adding or subtracting (' + hs(a1, K1S, true) + hs(a2, K2S, false) + '). For equilibrium constants, adding reactions multiplies K values, reversing inverts K, and a coefficient becomes an exponent.')
@@ -382,6 +382,8 @@
         for (tries = 0; tries < 40; tries++) {
           K = logPick(h, d.lk[0], d.lk[1], 2); Kd = type === 'reverse' ? 1 / K : K
           n0 = moles ? h.step(0.2, 2, 0.1) : pickC0(); c0 = n0 / V
+          // mol ÷ L must come out exactly at two significant figures, so the printed molarity is the one used for the key
+          if (moles && Math.abs(h.roundSig(c0, 2) - c0) > 1e-9 * c0) continue
           if (type === 'common') b = h.step(0.1, 0.8, 0.05)
           x = type === 'common' ? Kd * c0 / b : Math.sqrt(Kd * c0)
           if (x / c0 < 0.05 && (!b || x / b < 0.05) && x > 1e-9) break
@@ -390,11 +392,11 @@
         KS = s2(K); C0 = s2(c0)
         var q = h.chance(0.5) ? 0 : 1, X = E(P[q]), Y = E(P[1 - q]), Rn = E(R), eqTxt = type === 'reverse' ? E(P[0] + '(g) + ' + P[1] + '(g) ⇌ ' + R + '(g)') : E(R + '(g) ⇌ ' + P[0] + '(g) + ' + P[1] + '(g)')
         if (type === 'common') { X = E(P[0]); Y = E(P[1]) }
-        var KdS = type === 'reverse' ? '1/' + KS + ' = ' + h.sig(Kd, 2) : KS
+        var KdS = type === 'reverse' ? '1/' + KS + ' = ' + h.sig(Kd, 3) : KS
         var start = moles ? h.sig(n0, 2) + ' mol of ' + Rn + ' is placed in an evacuated ' + h.sig(V, 3) + ' L rigid container' : 'A sealed container initially holds ' + C0 + ' M ' + Rn + (type === 'common' ? ' and ' + s2(b) + ' M ' + Y : ' and no ' + E(P[0]) + ' or ' + E(P[1]))
         stem = '<p>' + eqTxt + ' &nbsp;&nbsp;&nbsp;&nbsp; <i>K</i><sub>c</sub> = ' + KS + '</p><p>At a certain temperature the reaction represented by the equation has the equilibrium constant shown. ' + start + (moles ? ', which contains no ' + E(P[0]) + ' or ' + E(P[1]) + ' at first' : '') + ', and the system reaches equilibrium at this temperature.' + smallNote(Rn) + (type === 'common' ? ' (It is also small compared with the initial concentration of ' + Y + '.)' : '') + ' What is the equilibrium concentration of ' + X + '?</p>'
         cv = x
-        var setup = type === 'reverse' ? 'The container starts with only ' + Rn + ', so the reaction runs in reverse: ' + E(R + '(g) ⇌ ' + P[0] + '(g) + ' + P[1] + '(g)') + ', with <i>K</i> = 1/' + KS + ' = ' + h.sig(Kd, 2) + '.' : ''
+        var setup = type === 'reverse' ? 'The container starts with only ' + Rn + ', so the reaction runs in reverse: ' + E(R + '(g) ⇌ ' + P[0] + '(g) + ' + P[1] + '(g)') + ', with <i>K</i> = 1/' + KS + ' = ' + h.sig(Kd, 3) + '.' : ''
         var conv = moles ? ' The initial concentration is ' + h.sig(n0, 2) + ' mol ÷ ' + h.sig(V, 3) + ' L = ' + C0 + ' M.' : ''
         if (type === 'common') {
           sol = '<p>ICE table (M): ' + Rn + ' ' + C0 + ' − <i>x</i>, ' + X + ' <i>x</i>, ' + Y + ' ' + s2(b) + ' + <i>x</i>. With <i>x</i> small, ' + Rn + ' ≈ ' + C0 + ' M and ' + Y + ' ≈ ' + s2(b) + ' M.</p><p><i>K</i><sub>c</sub> = [' + X + '][' + Y + ']/[' + Rn + '] ≈ <i>x</i>(' + s2(b) + ')/' + C0 + ' = ' + KS + ', so <i>x</i> = (' + KS + ')(' + C0 + ')/' + s2(b) + ' = ' + M(x) + ', which is less than 5% of ' + C0 + ' M, so the approximation holds.</p>'
@@ -405,7 +407,7 @@
           add(b + x, 'This is the equilibrium concentration of ' + Y + ', ' + s2(b) + ' + <i>x</i>, not of ' + X + '. ' + X + ' starts at zero, so its equilibrium concentration is <i>x</i> itself.')
           take = 'When a product is present at the start, keep its initial concentration in K; with x small, x = K × [reactant] ÷ [product]₀.'.replace('₀', '<sub>0</sub>')
         } else {
-          var kk = type === 'reverse' ? h.sig(Kd, 2) : KS
+          var kk = type === 'reverse' ? h.sig(Kd, 3) : KS
           sol = '<p>' + (setup + conv + ' ').replace(/^ +/, '') + 'ICE table (M): ' + Rn + ' ' + C0 + ' − <i>x</i>, ' + E(P[0]) + ' <i>x</i>, ' + E(P[1]) + ' <i>x</i>. Because <i>K</i> is small, ' + C0 + ' − <i>x</i> ≈ ' + C0 + '.</p><p><i>x</i><sup>2</sup>/' + C0 + ' = ' + kk + ', so <i>x</i> = √(' + kk + ' × ' + C0 + ') = ' + M(x) + '. This is less than 5% of ' + C0 + ' M, so the approximation is justified, and [' + X + '] = <i>x</i>.</p>'
           add(Kd * c0, 'This forgets the square root. Setting up <i>x</i><sup>2</sup>/' + C0 + ' = ' + kk + ' gives <i>x</i><sup>2</sup> = ' + s2(Kd * c0) + '; the concentration is the square root of that number.')
           add(Math.sqrt(Kd / c0), 'This divides <i>K</i> by the initial concentration. From <i>x</i><sup>2</sup>/' + C0 + ' = ' + kk + ', <i>x</i><sup>2</sup> = ' + kk + ' × ' + C0 + ': the concentration multiplies <i>K</i>.')
@@ -427,7 +429,7 @@
         if (tries >= 40) return null
         KS = s2(K); C0 = s2(c0); cv = 2 * x2
         stem = '<p>' + E(dd.r + '(g) ⇌ 2 ' + dd.p + '(g)') + ' &nbsp;&nbsp;&nbsp;&nbsp; <i>K</i><sub>c</sub> = ' + KS + '</p><p>At a certain temperature the reaction represented by the equation has the equilibrium constant shown. A sealed container initially holds ' + C0 + ' M ' + A2 + ' and no ' + A + ', and the system reaches equilibrium at this temperature.' + smallNote(A2) + ' What is the equilibrium concentration of ' + A + '?</p>'
-        sol = '<p>ICE table (M): ' + A2 + ' ' + C0 + ' − <i>x</i>, ' + A + ' 2<i>x</i>. Because <i>K</i> is small, ' + C0 + ' − <i>x</i> ≈ ' + C0 + '.</p><p>(2<i>x</i>)<sup>2</sup>/' + C0 + ' = ' + KS + ', so 4<i>x</i><sup>2</sup> = ' + s2(K * c0) + ' and <i>x</i> = ' + M(x2) + ' (less than 5% of ' + C0 + ' M). Then [' + A + '] = 2<i>x</i> = ' + M(cv) + '.</p>'
+        sol = '<p>ICE table (M): ' + A2 + ' ' + C0 + ' − <i>x</i>, ' + A + ' 2<i>x</i>. Because <i>K</i> is small, ' + C0 + ' − <i>x</i> ≈ ' + C0 + '.</p><p>(2<i>x</i>)<sup>2</sup>/' + C0 + ' = ' + KS + ', so 4<i>x</i><sup>2</sup> = ' + h.sig(K * c0, 3) + ' and <i>x</i> = ' + h.sig(x2, 3) + ' M (less than 5% of ' + C0 + ' M). Then [' + A + '] = 2<i>x</i> = ' + M(cv) + '.</p>'
         add(2 * Math.sqrt(K * c0), 'This writes the ' + A + ' term as <i>x</i><sup>2</sup> instead of (2<i>x</i>)<sup>2</sup>, which gives <i>x</i> = ' + M(Math.sqrt(K * c0)) + ', and then doubles it. Each ' + A2 + ' that reacts makes two ' + A + ', so the term is (2<i>x</i>)<sup>2</sup> = 4<i>x</i><sup>2</sup>.')
         add(x2, 'This is <i>x</i>, the amount of ' + A2 + ' that reacts. The question asks for [' + A + '], which is 2<i>x</i>.')
         add(K * c0 / 2, 'This forgets the square root: from 4<i>x</i><sup>2</sup> = ' + s2(K * c0) + ' it takes <i>x</i> = ' + s2(K * c0 / 4) + ' and doubles it. <i>x</i><sup>2</sup> = ' + s2(K * c0 / 4) + ', so <i>x</i> is the square root of that number.')
@@ -449,12 +451,12 @@
           cv = askAB ? c0 - 2 * xs : xs
           ask = askAB ? AB : A2s
           stem = '<p>' + (asForm ? formEq : decEq) + ' &nbsp;&nbsp;&nbsp;&nbsp; <i>K</i><sub>c</sub> = ' + KS + '</p><p>At a certain temperature the reaction represented by the equation has the equilibrium constant shown. A sealed container initially holds ' + C0 + ' M ' + AB + ' and no ' + A2s + ' or ' + B2s + ', and the system reaches equilibrium at this temperature. What is the equilibrium concentration of ' + ask + '?</p>'
-          var KdTxt = asForm ? '1/' + KS + ' = ' + s2(Kd2) : KS
-          sol = '<p>' + (asForm ? 'The container starts with only ' + AB + ', so the reaction runs as ' + decEq + ', with <i>K</i> = 1/' + KS + ' = ' + s2(Kd2) + '. ' : '') + 'ICE table (M): ' + AB + ' ' + C0 + ' − 2<i>x</i>, ' + A2s + ' <i>x</i>, ' + B2s + ' <i>x</i>.</p><p><i>x</i><sup>2</sup>/(' + C0 + ' − 2<i>x</i>)<sup>2</sup> = ' + s2(Kd2) + ' is a perfect square: <i>x</i>/(' + C0 + ' − 2<i>x</i>) = √' + s2(Kd2) + ' = ' + h.sig(r, 3) + ', so <i>x</i> = ' + h.sig(r, 3) + ' × ' + C0 + '/(1 + 2 × ' + h.sig(r, 3) + ') = ' + M(xs) + '.' + (askAB ? ' [' + AB + '] = ' + C0 + ' − 2<i>x</i> = ' + M(cv) + '.' : ' [' + A2s + '] = <i>x</i>.') + '</p>'
+          var KdTxt = asForm ? '1/' + KS + ' = ' + h.sig(Kd2, 3) : KS
+          sol = '<p>' + (asForm ? 'The container starts with only ' + AB + ', so the reaction runs as ' + decEq + ', with <i>K</i> = 1/' + KS + ' = ' + h.sig(Kd2, 3) + '. ' : '') + 'ICE table (M): ' + AB + ' ' + C0 + ' − 2<i>x</i>, ' + A2s + ' <i>x</i>, ' + B2s + ' <i>x</i>.</p><p><i>x</i><sup>2</sup>/(' + C0 + ' − 2<i>x</i>)<sup>2</sup> = ' + h.sig(Kd2, 3) + ' is a perfect square: <i>x</i>/(' + C0 + ' − 2<i>x</i>) = √' + h.sig(Kd2, 3) + ' = ' + h.sig(r, 3) + ', so <i>x</i> = ' + h.sig(r, 3) + ' × ' + C0 + '/(1 + 2 × ' + h.sig(r, 3) + ') = ' + (askAB ? h.sig(xs, 3) + ' M. [' + AB + '] = ' + C0 + ' − 2<i>x</i> = ' + M(cv) + '.' : M(xs) + '. [' + A2s + '] = <i>x</i>.') + '</p>'
           var xa = c0 * r / (1 + r), xb = c0 * Kd2 / (1 + 2 * Kd2), xc = c0 * r
           function val(xx) { return askAB ? c0 - 2 * xx : xx }
           add(val(xa), 'This writes the equilibrium concentration of ' + AB + ' as ' + C0 + ' − <i>x</i>. Two ' + AB + ' are used for each ' + A2s + ' formed, so [' + AB + '] = ' + C0 + ' − 2<i>x</i>' + (askAB ? '' : ' and <i>x</i> = ' + M(xs)) + '.')
-          add(val(xb), 'This forgets to take the square root of <i>K</i>: it solves <i>x</i>/(' + C0 + ' − 2<i>x</i>) = ' + s2(Kd2) + '. Taking the square root of both sides of the perfect square gives ' + h.sig(r, 3) + ' on the right.')
+          add(val(xb), 'This forgets to take the square root of <i>K</i>: it solves <i>x</i>/(' + C0 + ' − 2<i>x</i>) = ' + h.sig(Kd2, 3) + '. Taking the square root of both sides of the perfect square gives ' + h.sig(r, 3) + ' on the right.')
           if (2 * r > 0.1 && xc < c0 / 2) add(val(xc), 'This drops 2<i>x</i> from ' + C0 + ' − 2<i>x</i> as if <i>x</i> were small, giving <i>x</i> = ' + h.sig(r, 3) + ' × ' + C0 + '. Here 2<i>x</i> is ' + h.fix(200 * xs / c0, 0) + '% of the initial concentration, far from negligible; solving the perfect square exactly needs no approximation.')
           if (askAB) { add(xs, 'This is <i>x</i>, the equilibrium concentration of ' + A2s + '. The question asks for [' + AB + '] = ' + C0 + ' − 2<i>x</i>.'); add(c0 - xs, 'This subtracts only <i>x</i> from the initial ' + AB + '. The coefficient of ' + AB + ' is 2, so its concentration falls by 2<i>x</i>: ' + C0 + ' − 2(' + s2(xs) + ').') }
           else { add(c0 - 2 * xs, 'This is the equilibrium concentration of ' + AB + ', ' + C0 + ' − 2<i>x</i>. The question asks for [' + A2s + '] = <i>x</i>.'); add(2 * xs, 'This doubles <i>x</i>, as if the coefficient of ' + AB + ' applied to ' + A2s + '. Each ' + A2s + ' formed uses two ' + AB + ', but [' + A2s + '] itself is <i>x</i>.') }
@@ -467,7 +469,7 @@
           cv = askP ? 2 * xf : c0 - xf
           ask = askP ? AB : A2s
           stem = '<p>' + formEq + ' &nbsp;&nbsp;&nbsp;&nbsp; <i>K</i><sub>c</sub> = ' + KS + '</p><p>At a certain temperature the reaction represented by the equation has the equilibrium constant shown. A sealed container initially holds ' + C0 + ' M ' + A2s + ', ' + C0 + ' M ' + B2s + ', and no ' + AB + ', and the system reaches equilibrium at this temperature. What is the equilibrium concentration of ' + ask + '?</p>'
-          sol = '<p>ICE table (M): ' + A2s + ' ' + C0 + ' − <i>x</i>, ' + B2s + ' ' + C0 + ' − <i>x</i>, ' + AB + ' 2<i>x</i>.</p><p>(2<i>x</i>)<sup>2</sup>/(' + C0 + ' − <i>x</i>)<sup>2</sup> = ' + KS + ' is a perfect square: 2<i>x</i>/(' + C0 + ' − <i>x</i>) = √' + KS + ' = ' + h.sig(rr, 3) + ', so <i>x</i> = ' + h.sig(rr, 3) + ' × ' + C0 + '/(2 + ' + h.sig(rr, 3) + ') = ' + M(xf) + '.' + (askP ? ' [' + AB + '] = 2<i>x</i> = ' + M(cv) + '.' : ' [' + A2s + '] = ' + C0 + ' − <i>x</i> = ' + M(cv) + '.') + '</p>'
+          sol = '<p>ICE table (M): ' + A2s + ' ' + C0 + ' − <i>x</i>, ' + B2s + ' ' + C0 + ' − <i>x</i>, ' + AB + ' 2<i>x</i>.</p><p>(2<i>x</i>)<sup>2</sup>/(' + C0 + ' − <i>x</i>)<sup>2</sup> = ' + KS + ' is a perfect square: 2<i>x</i>/(' + C0 + ' − <i>x</i>) = √' + KS + ' = ' + h.sig(rr, 3) + ', so <i>x</i> = ' + h.sig(rr, 3) + ' × ' + C0 + '/(2 + ' + h.sig(rr, 3) + ') = ' + h.sig(xf, 3) + ' M.' + (askP ? ' [' + AB + '] = 2<i>x</i> = ' + M(cv) + '.' : ' [' + A2s + '] = ' + C0 + ' − <i>x</i> = ' + M(cv) + '.') + '</p>'
           var xA = c0 * rr / (1 + rr), xB = c0 * K / (2 + K)
           function val2(xx) { return askP ? 2 * xx : c0 - xx }
           add(val2(xA), 'This writes the ' + AB + ' term as <i>x</i><sup>2</sup> instead of (2<i>x</i>)<sup>2</sup>. Two ' + AB + ' form for each ' + A2s + ' used, so [' + AB + '] = 2<i>x</i> and the square root of <i>K</i> equals 2<i>x</i>/(' + C0 + ' − <i>x</i>).')
@@ -609,6 +611,8 @@
     'Ba^2+': [['Ba(NO3)2', 1, 'sub2'], ['BaCl2', 1, 'sol2']], 'Ca^2+': [['Ca(NO3)2', 1, 'sub2'], ['CaCl2', 1, 'sol2']],
     'Pb^2+': [['Pb(NO3)2', 1, 'sub2']], 'Mg^2+': [['Mg(NO3)2', 1, 'sub2'], ['MgCl2', 1, 'sol2']], 'Sr^2+': [['Sr(NO3)2', 1, 'sub2']]
   }
+  // Donors that cannot be dissolved at every listed concentration at 25°C (Ba(OH)2 saturates near 0.27 M, Ba(NO3)2 near 0.39 M).
+  var CI_MAXC = { 'Ba(OH)2': 0.20, 'Ba(NO3)2': 0.30 }
   var CI_SALTS = ['AgCl', 'AgBr', 'BaSO4', 'CaCO3', 'PbSO4', 'CaF2', 'PbI2', 'Mg(OH)2', 'PbCl2', 'SrF2', 'Ag2CrO4', 'Ag2CO3']
 
   Gen.define({
@@ -623,7 +627,7 @@
       // stoichiometric notes are tested below; the common ion must stay essentially unchanged (n·s under 5% of it)
       var c, C, sv, tries
       for (tries = 0; tries < 30; tries++) {
-        c = h.pick([0.010, 0.020, 0.025, 0.050, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50]); C = k * c
+        c = h.pick([0.010, 0.020, 0.025, 0.050, 0.10, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50].filter(function (v) { return v <= (CI_MAXC[dn[0]] || 1) })); C = k * c
         sv = Math.pow(Ksp / Math.pow(C, n), 1 / m) / m
         if (n * sv < 0.05 * C) break
       }

@@ -1,0 +1,421 @@
+{
+  "kind": "lesson",
+  "topic": "9.8",
+  "minutes": 35,
+  "hook": "Drop a strip of zinc into blue copper(II) nitrate solution and the zinc grows a reddish coat of copper while the beaker warms slightly: electrons jump straight from zinc atoms to copper ions and their energy is wasted as heat. Put the zinc and the copper ions in separate beakers joined by a wire, and the very same electrons light a bulb on their way across. How does pulling one reaction apart turn it into a battery, and how can a power supply push the reaction backward?",
+  "goals": [
+    "Identify the parts of a galvanic or electrolytic cell (electrodes, solutions, wire, salt bridge, voltmeter, bulb or power supply) and explain the job of each",
+    "Identify the anode as the site of oxidation and the cathode as the site of reduction in every kind of cell",
+    "Predict the direction of electron flow in the wire and of ion flow in the salt bridge, and explain why the salt bridge is needed",
+    "Predict which electrode gains or loses mass, where a gas forms and how ion concentrations change, at the macroscopic and particle levels",
+    "Distinguish a galvanic cell (thermodynamically favored reaction) from an electrolytic cell (unfavored reaction driven by an external source)",
+    "Calculate mass changes at the electrodes from the electron balance between the two half-reactions"
+  ],
+  "builds": ["4.9", "9.3", "9.7"],
+  "sections": [
+    {
+      "heading": "One redox reaction, pulled apart",
+      "body": "<p>Start with a reaction you met in Unit 4. Zinc metal placed in a solution of copper(II) ions reacts:</p><p>Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s)</p><p>Each zinc atom hands two electrons straight to a copper(II) ion that collides with it. The reaction is thermodynamically favored (ΔG° &lt; 0, topic 9.3), so it happens on its own: the zinc gets coated with copper, the blue color of Cu<sup>2+</sup> fades, and the solution warms up. All the energy released ends up as heat.</p><p>Here is the central idea of electrochemistry. In that beaker the electrons travel less than a nanometer, from a zinc atom to a copper ion touching it. Suppose the zinc and the copper ions could <i>not</i> touch: zinc metal in one beaker, copper ions in another. The zinc atoms still tend to give up electrons and the copper ions still tend to take them, so if you join the two beakers with a metal wire, the wire is the only route the electrons have. A flow of electrons through a wire is an <b>electric current</b>, and a current can light a bulb or run a motor. The same reaction now does electrical work instead of only warming water.</p><p>This arrangement is an <b>electrochemical cell</b>: a redox reaction whose oxidation and reduction happen in separate places, with the electrons passing between them through an external circuit. Each place is a <b>half-cell</b>, made of an <b>electrode</b> (a solid that conducts electrons, often a strip of metal) dipping into a solution of ions. Each half-cell runs one half-reaction:</p><ul><li>Zinc half-cell: Zn(s) → Zn<sup>2+</sup>(aq) + 2e<sup>−</sup> (oxidation: electrons lost)</li><li>Copper half-cell: Cu<sup>2+</sup>(aq) + 2e<sup>−</sup> → Cu(s) (reduction: electrons gained)</li></ul><p>Add the two half-reactions and the electrons cancel, giving back the overall reaction. Every cell question in this topic comes down to these two half-reactions.</p>",
+      "callout": { "kind": "key", "text": "An electrochemical cell is one redox reaction pulled apart: oxidation in one place, reduction in another, and the electrons forced to travel between them through a wire." },
+      "covers": ["9.8.A.1"]
+    },
+    {
+      "heading": "The parts of a galvanic cell and the job of each",
+      "body": "<p>A <b>galvanic cell</b> (also called a <b>voltaic cell</b>) is an electrochemical cell that runs a thermodynamically favored redox reaction and so produces electrical energy. Every battery is one or more galvanic cells. The standard example is the zinc–copper cell in the first figure; the table lists what each part does.</p><p>Read the figure from left to right. Zinc atoms in the left electrode are oxidized, the electrons they release travel along the wire through the voltmeter, and at the surface of the right electrode copper(II) ions take those electrons and become copper atoms. The voltmeter shows how hard the reaction pushes the electrons: 1.10 V for this cell when both solutions are 1 M (topic 9.9 explains where that number comes from). If you replace the voltmeter with a bulb, the same push lights the bulb.</p><p>Some half-reactions have no solid metal that could serve as the electrode, for example 2H<sup>+</sup>(aq) + 2e<sup>−</sup> → H<sub>2</sub>(g) or Fe<sup>3+</sup>(aq) + e<sup>−</sup> → Fe<sup>2+</sup>(aq). Then the cell uses an <b>inert electrode</b>, usually platinum or graphite: it carries electrons to or from the ions at its surface but does not react itself, so its mass does not change.</p>",
+      "figures": [
+        {
+          "type": "cell",
+          "alt": "A zinc–copper galvanic cell. The left beaker holds a zinc electrode in 1.0 M zinc nitrate and is labeled anode; the right beaker holds a copper electrode in 1.0 M copper(II) nitrate and is labeled cathode. A wire through a voltmeter reading 1.10 V joins the electrodes, with electrons moving from left to right. A potassium nitrate salt bridge joins the solutions; anions move toward the left (zinc) beaker and cations toward the right (copper) beaker.",
+          "mode": "galvanic",
+          "left": { "electrode": "Zn", "solution": "1.0 M Zn(NO<sub>3</sub>)<sub>2</sub>", "label": "Anode" },
+          "right": { "electrode": "Cu", "solution": "1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>", "label": "Cathode" },
+          "bridge": "KNO<sub>3</sub>(aq)",
+          "device": "voltmeter",
+          "reading": "1.10 V",
+          "electrons": "left-to-right",
+          "ions": { "anions": "left", "cations": "right", "anionLabel": "NO<sub>3</sub><sup>−</sup>", "cationLabel": "K<sup>+</sup>" }
+        },
+        {
+          "type": "table",
+          "alt": "Table of the parts of the zinc–copper cell and their jobs. Anode: zinc strip where oxidation happens, releases electrons into the wire and dissolves. Cathode: copper strip where reduction happens, hands electrons to copper(II) ions so copper plates onto it. Solutions: supply the ions that react and receive the ions that form, and conduct by moving ions. Wire: the only path for electrons, from anode to cathode. Voltmeter or bulb: measures the cell potential or uses the electrical energy. Salt bridge: lets ions flow so both half-cells stay neutral and the circuit is complete.",
+          "headers": ["Part", "What it is here", "Its job"],
+          "rows": [
+            ["Anode", "Zn strip", "Site of oxidation: Zn atoms lose electrons to the wire and enter the solution as Zn<sup>2+</sup>, so the strip dissolves"],
+            ["Cathode", "Cu strip", "Site of reduction: delivers electrons from the wire to Cu<sup>2+</sup> ions at its surface, so copper plates onto it"],
+            ["Solutions", "Zn(NO<sub>3</sub>)<sub>2</sub>(aq) and Cu(NO<sub>3</sub>)<sub>2</sub>(aq)", "Supply the ions that are reduced (Cu<sup>2+</sup>) and take in the ions that form (Zn<sup>2+</sup>); carry charge by moving ions"],
+            ["Wire", "External metal conductor", "The only path for electrons, from anode to cathode"],
+            ["Voltmeter or bulb", "Measuring device or load", "The voltmeter reads the cell potential in volts; a bulb or motor uses the electrical energy"],
+            ["Salt bridge", "Tube of an unreactive salt solution such as KNO<sub>3</sub>", "Lets ions move between the half-cells so both solutions stay electrically neutral; completes the circuit"]
+          ]
+        }
+      ],
+      "covers": ["9.8.A.1"]
+    },
+    {
+      "heading": "Anode and cathode are named by the reaction",
+      "body": "<p>The two electrodes have names, and the names are defined by what happens there, nothing else:</p><ul><li>The <b>anode</b> is the electrode where <b>oxidation</b> occurs (a species loses electrons).</li><li>The <b>cathode</b> is the electrode where <b>reduction</b> occurs (a species gains electrons).</li></ul><p><b>This is true for every electrochemical cell, galvanic or electrolytic.</b> Memory aids: <i>An Ox, Red Cat</i> (anode–oxidation, reduction–cathode), or the vowels go together (Anode, Oxidation) and the consonants go together (Cathode, Reduction).</p><p>Why must it be this way round? Oxidation releases electrons, so the anode is where electrons <i>enter</i> the wire. Reduction uses up electrons, so the cathode is where electrons <i>leave</i> the wire and are taken by ions. The names simply follow the electrons.</p><p>Because the names come from the reaction, you cannot tell which electrode is the anode from its position in a drawing (left or right), from the metal it is made of, or from its size. The same copper strip can be the cathode in one cell (where Cu<sup>2+</sup> is reduced on it) and the anode in another (where it is oxidized, for example when paired with silver ions, or when a power supply forces it). To identify the anode, find the half-reaction that loses electrons.</p>",
+      "callout": { "kind": "warning", "text": "Do not decide the anode by position or by the metal. Write the two half-reactions first; the one that loses electrons is at the anode, in galvanic and electrolytic cells alike." },
+      "covers": ["9.8.A.3"]
+    },
+    {
+      "heading": "Electrons travel only through the wire",
+      "body": "<p>Electrons are produced at the anode and consumed at the cathode, so in the external circuit they always flow <b>through the wire from the anode to the cathode</b>. In the zinc–copper cell, every zinc atom that is oxidized pushes two electrons into the zinc strip; they travel through the wire into the copper strip and are picked up by a Cu<sup>2+</sup> ion at its surface.</p><p>Electrons do <i>not</i> travel through the solutions or the salt bridge. Water and dissolved salts contain no free-moving electrons; an electron cannot swim from one beaker to the other. Inside the solutions, charge is carried by <b>moving ions</b> instead. So the circuit is a loop with two kinds of carrier:</p><ol><li>electrons through the metal: anode → wire → cathode;</li><li>ions through the liquid: positive ions drift toward the cathode and negative ions toward the anode, through both solutions and the salt bridge.</li></ol><p>If any part of that loop is broken (the wire cut, or the salt bridge removed), no current flows anywhere in the loop.</p><p>A useful particle picture is a crowd moving around a running track: electrons cannot stop or pile up at one point, so the number of electrons leaving the anode each second equals the number arriving at the cathode each second. That equality is what makes mass calculations possible (see the equations section): every mole of electrons released at the anode is a mole of electrons taken up at the cathode.</p>",
+      "callout": { "kind": "key", "text": "Electrons: anode → cathode, through the wire only. Ions: through the solutions and the salt bridge. Never draw electrons in the salt bridge." },
+      "covers": ["9.8.A.1"]
+    },
+    {
+      "heading": "The salt bridge: why each beaker must stay neutral",
+      "body": "<p><b>Thought experiment: run the cell without a salt bridge.</b> At the anode, Zn atoms become Zn<sup>2+</sup> ions, so the left solution gains positive ions with no new negative ions to balance them. At the cathode, Cu<sup>2+</sup> ions are removed, leaving their NO<sub>3</sub><sup>−</sup> partners behind, so the right solution ends up with extra negative charge. Separated charge attracts and repels strongly: the positive left beaker pulls electrons back toward the anode and the negative right beaker pushes arriving electrons away. After a vanishingly small amount of reaction the electron flow stops and the bulb goes dark. Without a salt bridge (or a porous barrier) the circuit is open and no current flows.</p><p><b>The salt bridge fixes this.</b> It is a tube filled with a solution (often a gel) of a salt whose ions do not react with anything in the cell, such as KNO<sub>3</sub> or NaNO<sub>3</sub>. Its ions drift out to cancel the charge build-up:</p><ul><li><b>Anions move toward the anode compartment</b>, which is gaining positive ions (Zn<sup>2+</sup>) from oxidation.</li><li><b>Cations move toward the cathode compartment</b>, which is losing positive ions (Cu<sup>2+</sup>) to reduction.</li></ul><p>The figure shows the particle-level bookkeeping (water and the electrodes are not drawn). In the anode beaker two Zn atoms have become ions, adding four positive charges; four NO<sub>3</sub><sup>−</sup> ions arrive from the bridge. In the cathode beaker two Cu<sup>2+</sup> ions have plated out, removing four positive charges; four K<sup>+</sup> ions arrive. Count the charges in each box: every box is neutral. The bridge loses equal numbers of K<sup>+</sup> and NO<sub>3</sub><sup>−</sup>, so it stays neutral too.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Four solution boxes for a zinc–copper cell with a potassium nitrate salt bridge; water and electrodes are not drawn. Anode beaker at the start: 4 Zn2+ ions and 8 nitrate ions. Anode beaker later: 6 Zn2+ ions and 12 nitrate ions. Cathode beaker at the start: 4 Cu2+ ions and 8 nitrate ions. Cathode beaker later: 2 Cu2+ ions, 4 K+ ions and 8 nitrate ions. Every box is electrically neutral.",
+          "atoms": {
+            "Zn": { "label": "Zn<sup>2+</sup>", "size": 0.9, "tone": 1 },
+            "Cu": { "label": "Cu<sup>2+</sup>", "size": 0.9, "tone": 3 },
+            "N": { "label": "NO<sub>3</sub><sup>−</sup>", "size": 1.0, "tone": 2 },
+            "K": { "label": "K<sup>+</sup>", "size": 0.8, "tone": 5 }
+          },
+          "boxes": [
+            { "title": "Anode beaker: start", "layout": "solution", "items": [{ "mol": ["Zn"], "n": 4 }, { "mol": ["N"], "n": 8 }] },
+            { "title": "Anode beaker: later", "layout": "solution", "items": [{ "mol": ["Zn"], "n": 6 }, { "mol": ["N"], "n": 12 }] },
+            { "title": "Cathode beaker: start", "layout": "solution", "items": [{ "mol": ["Cu"], "n": 4 }, { "mol": ["N"], "n": 8 }] },
+            { "title": "Cathode beaker: later", "layout": "solution", "items": [{ "mol": ["Cu"], "n": 2 }, { "mol": ["K"], "n": 4 }, { "mol": ["N"], "n": 8 }] }
+          ]
+        }
+      ],
+      "callout": { "kind": "tip", "text": "To get the ion directions right, ask which beaker is gaining positive ions (the anode beaker): negative ions from the bridge go there. Positive ions from the bridge go to the beaker that is losing positive ions (the cathode beaker)." },
+      "covers": ["9.8.A.1"]
+    },
+    {
+      "heading": "What you can observe: mass, color, gas and concentration",
+      "body": "<p>The exam describes cells at two levels: what you would <i>see</i> (macroscopic) and what the particles are doing (particulate). Each observation comes straight from a half-reaction, as the table shows for the zinc–copper cell and for cells that make gases.</p><p>Three rules cover almost every question:</p><ul><li><b>A metal anode that is itself oxidized loses mass</b>: its atoms leave the solid as ions.</li><li><b>A cathode where metal ions are reduced gains mass</b>: new metal atoms are deposited (plated) on it.</li><li><b>An inert electrode (Pt, graphite) does not change mass</b>, and neither does an electrode where a gas forms. The gas appears as bubbles at that electrode.</li></ul><p>Concentrations change too. The ion made at the anode (Zn<sup>2+</sup>) becomes more concentrated in the anode compartment; the ion used up at the cathode (Cu<sup>2+</sup>) becomes less concentrated in the cathode compartment, which is why the blue color fades. As reactants are used up and products build up, the cell voltage slowly drops until the reaction reaches equilibrium and the cell is dead (topic 9.10).</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table linking observations to particle-level causes. Zinc anode gets thinner: Zn atoms leave as Zn2+ ions. Copper cathode gets heavier: Cu2+ ions gain electrons and stick as Cu atoms. Blue color fades in the cathode beaker: Cu2+ concentration falls. Zn2+ concentration rises in the anode beaker. Bubbles of H2 at a platinum cathode in acid: 2H+ + 2e− → H2. Bubbles of Cl2 at a graphite anode in chloride solution: 2Cl− → Cl2 + 2e−. Platinum or graphite electrode mass unchanged.",
+          "headers": ["What you see", "Where", "What the particles are doing"],
+          "rows": [
+            ["Strip gets thinner (loses mass)", "Zn anode", "Zn(s) → Zn<sup>2+</sup>(aq) + 2e<sup>−</sup>: atoms leave the solid as ions"],
+            ["Reddish metal builds up (gains mass)", "Cu cathode", "Cu<sup>2+</sup>(aq) + 2e<sup>−</sup> → Cu(s): ions become atoms on the surface"],
+            ["Blue color fades", "Cathode beaker", "[Cu<sup>2+</sup>] decreases as Cu<sup>2+</sup> is reduced"],
+            ["No visible change, but [Zn<sup>2+</sup>] rises", "Anode beaker", "Zn<sup>2+</sup> ions (colorless) are added to the solution"],
+            ["Bubbles of H<sub>2</sub>", "Pt cathode in acid", "2H<sup>+</sup>(aq) + 2e<sup>−</sup> → H<sub>2</sub>(g); Pt mass unchanged"],
+            ["Bubbles of Cl<sub>2</sub>", "Graphite anode in Cl<sup>−</sup> solution", "2Cl<sup>−</sup>(aq) → Cl<sub>2</sub>(g) + 2e<sup>−</sup>; graphite mass unchanged"]
+          ]
+        }
+      ],
+      "covers": ["9.8.A.1"]
+    },
+    {
+      "heading": "Galvanic versus electrolytic cells",
+      "body": "<p>A galvanic cell runs a reaction that is thermodynamically favored (ΔG° &lt; 0): the reaction itself pushes electrons through the wire, turning chemical energy into electrical energy. What if you want a reaction that is <i>not</i> favored (ΔG° &gt; 0), such as turning NaCl back into sodium metal and chlorine gas, or recharging a phone battery? You learned in topic 9.7 that an external energy source can drive an unfavored process. Electricity is such a source.</p><p>An <b>electrolytic cell</b> uses an external power supply (a battery or a DC source) to force an unfavored redox reaction to happen. The power supply works like an electron pump: it pulls electrons out of one electrode and pushes them into the other. The electrode that has electrons pulled out of it is where oxidation is forced (the anode); the electrode that has electrons pushed into it is where reduction is forced (the cathode). So the naming rule does not change: <b>oxidation at the anode, reduction at the cathode, and electrons through the wire from anode to cathode</b>. What changes is the driving force: the chemistry drives a galvanic cell; the power supply drives an electrolytic cell. To succeed, the supply must provide a voltage larger than the voltage the reaction would produce if it ran the other way (for the reverse of the Zn/Cu reaction, more than 1.10 V under standard conditions).</p><p>The figure shows an electrolytic cell drawn as a single container: molten sodium chloride with two graphite electrodes. Only Na<sup>+</sup> and Cl<sup>−</sup> are present. At the cathode Na<sup>+</sup> + e<sup>−</sup> → Na(l); at the anode 2Cl<sup>−</sup> → Cl<sub>2</sub>(g) + 2e<sup>−</sup>. Electrolysis calculations and the extra complications of water are topic 9.11.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Comparison of galvanic and electrolytic cells. Reaction: favored, delta G degree negative, for galvanic; unfavored, delta G degree positive, for electrolytic. Energy: chemical to electrical versus electrical to chemical. Device on the wire: voltmeter or load versus power supply. Anode: oxidation in both. Cathode: reduction in both. Electron flow in the wire: anode to cathode in both. Examples: batteries in use versus recharging, electroplating, producing Na, Al and Cl2.",
+          "headers": ["Feature", "Galvanic (voltaic) cell", "Electrolytic cell"],
+          "rows": [
+            ["Reaction", "Thermodynamically favored, ΔG° &lt; 0", "Thermodynamically unfavored, ΔG° &gt; 0"],
+            ["Energy change", "Chemical → electrical", "Electrical → chemical"],
+            ["On the wire", "Voltmeter or a load (bulb, motor)", "Power supply (battery symbol)"],
+            ["Anode", "Oxidation", "Oxidation"],
+            ["Cathode", "Reduction", "Reduction"],
+            ["Electrons in the wire", "Anode → cathode", "Anode → cathode (pumped by the supply)"],
+            ["Examples", "A battery powering a device", "Recharging a battery, electroplating, making Na, Al and Cl<sub>2</sub>"]
+          ]
+        },
+        {
+          "type": "cell",
+          "alt": "An electrolytic cell drawn as one container of molten sodium chloride with two graphite electrodes. A power supply on the wire pumps electrons from the left electrode, labeled anode, to the right electrode, labeled cathode.",
+          "mode": "electrolytic",
+          "single": true,
+          "left": { "electrode": "Graphite", "solution": "Molten NaCl", "label": "Anode" },
+          "right": { "electrode": "Graphite", "label": "Cathode" },
+          "device": "power",
+          "electrons": "left-to-right"
+        }
+      ],
+      "callout": { "kind": "key", "text": "Galvanic: favored reaction, makes electricity. Electrolytic: unfavored reaction, uses electricity. In both, oxidation is at the anode and electrons leave the anode through the wire." },
+      "covers": ["9.8.A.2", "9.8.A.3"]
+    },
+    {
+      "heading": "Which half-cell is the anode? Using reduction potentials",
+      "body": "<p>When a question shows a galvanic cell made of two half-cells, how do you know which way the reaction runs? Every half-reaction has a <b>standard reduction potential</b>, E°, a number in volts that measures how strongly its oxidized form attracts electrons (topic 9.9 builds this fully). The higher (more positive) the E°, the more readily that species is reduced.</p><p>In a galvanic cell the two half-cells compete for electrons, and the one with the stronger pull wins:</p><ul><li>The half-reaction with the <b>higher</b> reduction potential runs as a reduction: that electrode is the <b>cathode</b>.</li><li>The half-reaction with the <b>lower</b> reduction potential is forced to run backward, as an oxidation: that electrode is the <b>anode</b>.</li></ul><p>For zinc and copper: Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu has E° = +0.34 V and Zn<sup>2+</sup> + 2e<sup>−</sup> → Zn has E° = −0.76 V. Copper(II) wins the electrons, so copper is the cathode and zinc is the anode, exactly as observed. Pair copper with silver (E° = +0.80 V) instead, and silver ions win: now copper is the <i>anode</i> and dissolves.</p><p>In an electrolytic cell, the power supply decides, not the potentials: look at which electrode the supply pushes electrons into (cathode) and which it pulls them from (anode), or at which reaction the question says is being forced.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Standard reduction potentials at 25 degrees Celsius, from highest to lowest: silver ion to silver plus 0.80 volts; copper(II) to copper plus 0.34; hydrogen ion to hydrogen gas 0.00; lead(II) to lead minus 0.13; nickel(II) to nickel minus 0.25; zinc ion to zinc minus 0.76; magnesium ion to magnesium minus 2.37.",
+          "headers": ["Half-reaction (written as a reduction)", "E° (V) at 25 °C"],
+          "rows": [
+            ["Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s)", "+0.80"],
+            ["Cu<sup>2+</sup>(aq) + 2e<sup>−</sup> → Cu(s)", "+0.34"],
+            ["2H<sup>+</sup>(aq) + 2e<sup>−</sup> → H<sub>2</sub>(g)", "0.00"],
+            ["Pb<sup>2+</sup>(aq) + 2e<sup>−</sup> → Pb(s)", "−0.13"],
+            ["Ni<sup>2+</sup>(aq) + 2e<sup>−</sup> → Ni(s)", "−0.25"],
+            ["Zn<sup>2+</sup>(aq) + 2e<sup>−</sup> → Zn(s)", "−0.76"],
+            ["Mg<sup>2+</sup>(aq) + 2e<sup>−</sup> → Mg(s)", "−2.37"]
+          ],
+          "caption": "Higher in the table: stronger pull on electrons (cathode in a galvanic pairing). Lower: more easily oxidized (anode)."
+        }
+      ],
+      "callout": { "kind": "tip", "text": "In a galvanic cell, the higher reduction potential is the cathode. In an electrolytic cell, follow the power supply." },
+      "covers": ["9.8.A.2"]
+    },
+    {
+      "heading": "Reading any cell diagram: a routine",
+      "body": "<p>Cell diagrams are tools for analysis: from one picture you can say where each half-reaction happens and which way charge moves. Work through the same steps every time.</p><ol><li><b>Galvanic or electrolytic?</b> A voltmeter, bulb or motor on the wire means galvanic. A power supply (battery symbol) means electrolytic.</li><li><b>Find the oxidation.</b> Galvanic: the half-reaction with the lower reduction potential. Electrolytic: the reaction being forced, or the electrode the supply pulls electrons from. That electrode is the anode; the other is the cathode.</li><li><b>Write both half-reactions</b> and balance the electrons. Add them for the overall reaction.</li><li><b>Electrons</b>: through the wire from the anode to the cathode.</li><li><b>Salt bridge</b>: anions toward the anode compartment, cations toward the cathode compartment.</li><li><b>Observations</b>: metal anode loses mass and its ion concentration rises; cathode gains mass if a metal is deposited, and the reduced ion's concentration falls; gas forms where a gas is a product.</li></ol><p>Some questions write the cell in <b>line notation</b> instead of a picture, anode on the left: Zn(s) | Zn<sup>2+</sup>(aq) || Cu<sup>2+</sup>(aq) | Cu(s). A single line separates phases (solid from solution), and the double line stands for the salt bridge.</p><p>You will not be asked to label an electrode as positive or negative on the AP exam; the anode and cathode labels, decided by oxidation and reduction, are what count.</p>",
+      "callout": { "kind": "exam", "text": "Free-response parts often ask you to draw an arrow for electron flow, name the anode, write the cathode half-reaction, or say which electrode's mass increases. Each answer follows from step 2 of the routine." },
+      "covers": ["9.8.A.1", "9.8.A.2"]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Electron balance between the electrodes",
+      "eq": "mol e<sup>−</sup> released at the anode = mol e<sup>−</sup> through the wire = mol e<sup>−</sup> taken up at the cathode",
+      "meaning": "mol e<sup>−</sup> = moles of electrons; for each electrode, mol e<sup>−</sup> = (mol of substance reacting) × (electrons in its half-reaction per formula unit); mass (g) = mol × molar mass (g/mol)",
+      "why": "<p><b>Electrons cannot be created, destroyed or stored in the wire.</b> Every electron a zinc atom releases at the anode must go somewhere, and the only place it can go is through the wire to the cathode, where an ion takes it. If electrons piled up anywhere, that spot would become strongly negative and repel further electrons, stopping the current. So, over any period of time, the moles of electrons released at the anode equal the moles taken up at the cathode.</p><p><b>The half-reactions turn electrons into atoms.</b> Zn → Zn<sup>2+</sup> + 2e<sup>−</sup> says 1 mol of Zn releases 2 mol of electrons. Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu says 2 mol of electrons deposit 1 mol of Cu. Ag<sup>+</sup> + e<sup>−</sup> → Ag says 1 mol of electrons deposits 1 mol of Ag. Electrons are the common currency: convert the mass at one electrode to moles, to moles of electrons, then back to moles and mass at the other electrode. This is the same idea as balancing electrons when you add half-reactions in Unit 4; here you apply it to the masses of the electrodes.</p><p>The graph shows the idea for the Zn/Cu cell: as electrons pass, the zinc electrode loses 32.69 g per mole of electrons (65.38 g/mol ÷ 2) and the copper electrode gains 31.78 g per mole of electrons (63.55 g/mol ÷ 2). The two lines are nearly mirror images because both metals give or take 2 electrons per atom and have similar molar masses.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of the change in electrode mass against moles of electrons passed through the wire for a zinc–copper cell, from 0 to 0.10 mol of electrons. The copper cathode line rises from 0 to plus 3.18 g; the zinc anode line falls from 0 to minus 3.27 g. Both lines are straight.",
+          "xLabel": "Moles of electrons through the wire",
+          "yLabel": "Change in electrode mass (g)",
+          "x": { "min": 0, "max": 0.10, "ticks": [0, 0.02, 0.04, 0.06, 0.08, 0.10] },
+          "y": { "min": -4, "max": 4, "ticks": [-4, -3, -2, -1, 0, 1, 2, 3, 4] },
+          "series": [
+            { "name": "Cu cathode (gains 31.78 g per mol e<sup>−</sup>)", "pts": [[0, 0], [0.05, 1.589], [0.10, 3.178]], "mode": "line" },
+            { "name": "Zn anode (loses 32.69 g per mol e<sup>−</sup>)", "pts": [[0, 0], [0.05, -1.635], [0.10, -3.269]], "mode": "line", "dash": true }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Always, for any electrochemical cell (galvanic or electrolytic) and any time interval, because charge is conserved. It gives mass changes only for electrodes that are themselves oxidized or on which a solid is deposited; an inert electrode or one where a gas forms has no mass change.",
+      "forms": [
+        "mol e<sup>−</sup> = (mol of metal) × (e<sup>−</sup> per atom in its half-reaction)",
+        "mol of metal = (mol e<sup>−</sup>) ÷ (e<sup>−</sup> per atom)",
+        "mass = mol × molar mass"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Zn/Cu cell: the zinc anode loses 0.654 g. What mass of copper is deposited on the cathode?</p>",
+          "setup": "0.654 g Zn × (1 mol Zn / 65.38 g) × (2 mol e<sup>−</sup> / 1 mol Zn) × (1 mol Cu / 2 mol e<sup>−</sup>) × (63.55 g / 1 mol Cu)",
+          "result": "0.636 g Cu deposited (0.0100 mol Zn → 0.0200 mol e<sup>−</sup> → 0.0100 mol Cu)"
+        },
+        {
+          "situation": "<p>Cu/Ag cell (copper anode, silver cathode): the silver electrode gains 1.079 g. How much mass does the copper electrode lose? Note the different electron counts: Ag<sup>+</sup> takes 1 e<sup>−</sup>, Cu gives 2.</p>",
+          "setup": "1.079 g Ag × (1 mol Ag / 107.87 g) × (1 mol e<sup>−</sup> / 1 mol Ag) × (1 mol Cu / 2 mol e<sup>−</sup>) × (63.55 g / 1 mol Cu)",
+          "result": "0.318 g Cu lost (0.0100 mol e<sup>−</sup> → 0.00500 mol Cu)"
+        },
+        {
+          "situation": "<p>Al/Ni cell, 2Al(s) + 3Ni<sup>2+</sup>(aq) → 2Al<sup>3+</sup>(aq) + 3Ni(s): the aluminum anode loses 0.540 g. What mass of nickel (58.69 g/mol) is deposited?</p>",
+          "setup": "0.540 g Al × (1 mol Al / 26.98 g) × (3 mol e<sup>−</sup> / 1 mol Al) × (1 mol Ni / 2 mol e<sup>−</sup>) × (58.69 g / 1 mol Ni)",
+          "result": "1.76 g Ni (0.0200 mol Al → 0.0600 mol e<sup>−</sup> → 0.0300 mol Ni)"
+        },
+        {
+          "situation": "<p>Different unknown: a copper cathode gains 0.3178 g. How many moles of electrons passed through the wire?</p>",
+          "setup": "0.3178 g Cu × (1 mol Cu / 63.55 g) × (2 mol e<sup>−</sup> / 1 mol Cu)",
+          "result": "0.0100 mol e<sup>−</sup>"
+        },
+        {
+          "situation": "<p>The salt bridge's share: in the Zn/Cu cell, 0.0100 mol Zn dissolves. How much negative charge must the salt bridge deliver to the anode compartment (or how much positive charge must leave it) to keep it neutral?</p>",
+          "setup": "0.0100 mol Zn<sup>2+</sup> formed × 2 mol of positive charge per Zn<sup>2+</sup>",
+          "result": "0.0200 mol of charge, for example 0.0200 mol NO<sub>3</sub><sup>−</sup> entering from a KNO<sub>3</sub> bridge"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    { "term": "electrochemical cell", "def": "A device in which a redox reaction's oxidation and reduction occur at separate electrodes, with electrons passing between them through an external circuit." },
+    { "term": "half-cell", "def": "One side of an electrochemical cell: an electrode and the solution it dips into, where one half-reaction occurs." },
+    { "term": "electrode", "def": "A solid electrical conductor (metal or graphite) at whose surface electrons are transferred to or from the species in the solution." },
+    { "term": "inert electrode", "def": "An electrode such as platinum or graphite that conducts electrons but does not react, used when the half-reaction has no solid metal; its mass does not change." },
+    { "term": "anode", "def": "The electrode where oxidation occurs, in every type of cell; electrons leave the anode through the wire." },
+    { "term": "cathode", "def": "The electrode where reduction occurs, in every type of cell; electrons arrive at the cathode through the wire." },
+    { "term": "galvanic (voltaic) cell", "def": "An electrochemical cell in which a thermodynamically favored redox reaction (ΔG° &lt; 0) produces an electric current." },
+    { "term": "electrolytic cell", "def": "An electrochemical cell in which an external power supply drives a thermodynamically unfavored redox reaction (ΔG° &gt; 0)." },
+    { "term": "salt bridge", "def": "A tube of an unreactive salt solution (such as KNO<sub>3</sub>) joining the two half-cells; its ions move to keep both solutions electrically neutral, completing the circuit." },
+    { "term": "external circuit", "def": "The wire and any device on it (voltmeter, bulb, power supply) through which electrons travel from the anode to the cathode." },
+    { "term": "voltmeter", "def": "A device on the wire that measures the cell potential, the electrical push on the electrons, in volts." },
+    { "term": "standard reduction potential (E°)", "def": "The potential, in volts, of a half-reaction written as a reduction with all species in their standard states; a higher value means the species is more readily reduced." },
+    { "term": "electroplating", "def": "Using an electrolytic cell to deposit a thin layer of metal on an object made the cathode." },
+    { "term": "line notation", "def": "A shorthand for a cell, anode first: Zn(s) | Zn<sup>2+</sup>(aq) || Cu<sup>2+</sup>(aq) | Cu(s); single lines separate phases and the double line is the salt bridge." }
+  ],
+  "examples": [
+    {
+      "title": "Reading a nickel–silver cell from the diagram",
+      "problem": "<p>The cell shown is built from a nickel strip in 1.0 M Ni(NO<sub>3</sub>)<sub>2</sub> and a silver strip in 1.0 M AgNO<sub>3</sub>, joined by a KNO<sub>3</sub> salt bridge. Standard reduction potentials: Ag<sup>+</sup> + e<sup>−</sup> → Ag, E° = +0.80 V; Ni<sup>2+</sup> + 2e<sup>−</sup> → Ni, E° = −0.25 V. Identify the anode and cathode, write the overall reaction, give the direction of electron flow and of ion flow in the salt bridge, and say which electrode gains mass. If the silver electrode gains 2.16 g, what mass does the nickel electrode lose?</p>",
+      "figures": [
+        {
+          "type": "cell",
+          "alt": "A galvanic cell with a nickel electrode in 1.0 M nickel(II) nitrate in the left beaker and a silver electrode in 1.0 M silver nitrate in the right beaker, joined by a potassium nitrate salt bridge and a wire through a voltmeter. No anode or cathode labels and no arrows are shown.",
+          "mode": "galvanic",
+          "left": { "electrode": "Ni", "solution": "1.0 M Ni(NO<sub>3</sub>)<sub>2</sub>" },
+          "right": { "electrode": "Ag", "solution": "1.0 M AgNO<sub>3</sub>" },
+          "bridge": "KNO<sub>3</sub>(aq)",
+          "device": "voltmeter"
+        }
+      ],
+      "steps": [
+        "<p><b>What kind of cell?</b> A voltmeter, no power supply: galvanic, so the favored reaction runs on its own.</p>",
+        "<p><b>Which species wins the electrons?</b> Ag<sup>+</sup> has the higher reduction potential (+0.80 V vs −0.25 V), so Ag<sup>+</sup> is reduced. The silver electrode (right) is the <b>cathode</b>; nickel is oxidized, so the nickel electrode (left) is the <b>anode</b>.</p>",
+        "<p><b>Half-reactions.</b> Anode: Ni(s) → Ni<sup>2+</sup>(aq) + 2e<sup>−</sup>. Cathode: Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s). To balance electrons, double the silver half-reaction: 2Ag<sup>+</sup> + 2e<sup>−</sup> → 2Ag.</p>",
+        "<p><b>Overall:</b> Ni(s) + 2Ag<sup>+</sup>(aq) → Ni<sup>2+</sup>(aq) + 2Ag(s).</p>",
+        "<p><b>Electrons:</b> through the wire from the Ni anode to the Ag cathode (left to right). <b>Salt bridge:</b> NO<sub>3</sub><sup>−</sup> moves toward the Ni compartment (gaining Ni<sup>2+</sup>); K<sup>+</sup> moves toward the Ag compartment (losing Ag<sup>+</sup>).</p>",
+        "<p><b>Mass:</b> the Ag cathode gains mass (silver is deposited); the Ni anode loses mass (nickel dissolves). [Ni<sup>2+</sup>] rises and [Ag<sup>+</sup>] falls.</p>",
+        "<p><b>Mass calculation.</b> Know: 2.16 g Ag deposited. Need: mass of Ni lost. Link: electrons are shared, 1 e<sup>−</sup> per Ag and 2 e<sup>−</sup> per Ni. 2.16 g ÷ 107.87 g/mol = 0.0200 mol Ag = 0.0200 mol e<sup>−</sup>; ÷ 2 = 0.0100 mol Ni; × 58.69 g/mol = 0.588 g Ni.</p>"
+      ],
+      "answer": "Ni is the anode (oxidized, loses 0.588 g), Ag is the cathode (gains mass); Ni(s) + 2Ag<sup>+</sup> → Ni<sup>2+</sup> + 2Ag(s); electrons Ni → Ag in the wire; NO<sub>3</sub><sup>−</sup> toward the Ni side, K<sup>+</sup> toward the Ag side."
+    },
+    {
+      "title": "Explaining why the cell stops without a salt bridge",
+      "problem": "<p>A student builds the Zn/Cu cell and the voltmeter reads 1.10 V. When the student lifts the salt bridge out of the beakers, the reading immediately drops to zero. Explain why, in terms of the ions in the two half-cells.</p>",
+      "steps": [
+        "<p><b>Claim:</b> without the salt bridge, charge builds up in each half-cell, so electrons stop flowing and no voltage is measured across the open circuit.</p>",
+        "<p><b>Evidence from the half-reactions:</b> at the anode, Zn(s) → Zn<sup>2+</sup>(aq) + 2e<sup>−</sup> adds positive ions to the zinc solution; at the cathode, Cu<sup>2+</sup>(aq) + 2e<sup>−</sup> → Cu(s) removes positive ions from the copper solution, leaving excess NO<sub>3</sub><sup>−</sup>.</p>",
+        "<p><b>Reasoning:</b> with the bridge, anions flow toward the zinc compartment and cations toward the copper compartment, keeping both solutions neutral and completing the circuit. With the bridge removed, the zinc solution would become positively charged (attracting electrons back toward the anode) and the copper solution negatively charged (repelling electrons arriving at the cathode). The circuit is incomplete, so no current flows and the voltmeter reads zero.</p>"
+      ],
+      "answer": "Removing the salt bridge stops the ion flow that keeps each half-cell neutral; the circuit is broken, so electrons cannot flow and the voltage reads zero."
+    },
+    {
+      "title": "Recharging: driving the Zn/Cu reaction backward",
+      "problem": "<p>The Zn/Cu cell from this lesson is connected to a power supply that delivers 1.5 V and pumps electrons from the copper electrode into the zinc electrode, as in the figure. (a) Is this a galvanic or an electrolytic cell? (b) Write the half-reaction at each electrode and name each electrode. (c) Which electrode gains mass? (d) Which way do the salt-bridge anions move?</p>",
+      "figures": [
+        {
+          "type": "cell",
+          "alt": "The zinc–copper cell connected to a 1.5 V power supply. The zinc electrode in 1.0 M zinc nitrate is in the left beaker and the copper electrode in 1.0 M copper(II) nitrate is in the right beaker, with a potassium nitrate salt bridge. Electrons move through the wire from right (copper) to left (zinc). In the salt bridge, anions move toward the right beaker and cations toward the left beaker.",
+          "mode": "electrolytic",
+          "left": { "electrode": "Zn", "solution": "1.0 M Zn(NO<sub>3</sub>)<sub>2</sub>" },
+          "right": { "electrode": "Cu", "solution": "1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>" },
+          "bridge": "KNO<sub>3</sub>(aq)",
+          "device": "power",
+          "reading": "1.5 V",
+          "electrons": "right-to-left",
+          "ions": { "anions": "right", "cations": "left" }
+        }
+      ],
+      "steps": [
+        "<p><b>(a)</b> A power supply drives the electrons, and it forces them the opposite way to the favored direction (in the galvanic cell they flowed Zn → Cu). So this is an <b>electrolytic</b> cell running the unfavored reaction Cu(s) + Zn<sup>2+</sup>(aq) → Cu<sup>2+</sup>(aq) + Zn(s). The supply's 1.5 V exceeds the 1.10 V the favored reaction pushes back with, so it wins.</p>",
+        "<p><b>(b)</b> Electrons are pulled out of the copper electrode: copper is oxidized there, Cu(s) → Cu<sup>2+</sup>(aq) + 2e<sup>−</sup>, so <b>copper is now the anode</b>. Electrons are pushed into the zinc electrode, where Zn<sup>2+</sup>(aq) + 2e<sup>−</sup> → Zn(s), so <b>zinc is now the cathode</b>. Same hardware, roles swapped: the names follow the reactions.</p>",
+        "<p><b>(c)</b> Zinc metal is deposited on the zinc electrode, so the zinc cathode gains mass; the copper anode loses mass.</p>",
+        "<p><b>(d)</b> The copper compartment is gaining Cu<sup>2+</sup>, so anions move toward it (right); cations move toward the zinc compartment, which is losing Zn<sup>2+</sup> (left).</p>"
+      ],
+      "answer": "Electrolytic; Cu is the anode (Cu → Cu<sup>2+</sup> + 2e<sup>−</sup>, loses mass), Zn is the cathode (Zn<sup>2+</sup> + 2e<sup>−</sup> → Zn, gains mass); anions move toward the copper compartment."
+    }
+  ],
+  "mistakes": [
+    { "wrong": "In an electrolytic cell, oxidation happens at the cathode because the reaction is reversed.", "right": "Oxidation is at the anode and reduction at the cathode in every cell. Reversing the reaction swaps which electrode is the anode, not the definitions." },
+    { "wrong": "The anode is the electrode on the left of the diagram.", "right": "Position means nothing. The anode is wherever oxidation happens: in a galvanic cell the half-reaction with the lower reduction potential, in an electrolytic cell the electrode the supply pulls electrons from." },
+    { "wrong": "Electrons flow through the salt bridge (or the solution) from one beaker to the other.", "right": "Electrons travel only through the wire and electrodes, from anode to cathode. Ions carry the charge in the solutions and the salt bridge." },
+    { "wrong": "Anions in the salt bridge move toward the cathode because the cathode attracts negative things.", "right": "Anions move toward the anode compartment, which is gaining positive ions from oxidation; cations move toward the cathode compartment, which is losing positive ions to reduction." },
+    { "wrong": "The salt bridge supplies the electrons for the reduction.", "right": "The electrons come from the anode through the wire. The salt bridge only moves ions to keep both solutions electrically neutral." },
+    { "wrong": "The cathode loses mass because ions leave it.", "right": "When metal ions are reduced, metal atoms are deposited on the cathode, so it gains mass; a metal anode that is oxidized loses mass." },
+    { "wrong": "A galvanic cell's reaction has ΔG° &gt; 0 because it releases energy to the device.", "right": "A galvanic cell runs a favored reaction, ΔG° &lt; 0; an electrolytic cell runs an unfavored one, ΔG° &gt; 0, using energy from the power supply." },
+    { "wrong": "To find the copper deposited, use the same number of moles as the silver deposited.", "right": "Match moles of electrons, not moles of metal: 1 mol e<sup>−</sup> deposits 1 mol Ag but only ½ mol Cu." }
+  ],
+  "details": [
+    "Galvanic and voltaic mean the same thing; both are named after 18th-century scientists (Galvani and Volta).",
+    "The salt in a salt bridge must not react with the cell's ions: a KCl bridge next to a silver half-cell would precipitate AgCl, so KNO<sub>3</sub> or NaNO<sub>3</sub> is used there.",
+    "A porous barrier (unglazed porcelain, a membrane) can replace the salt bridge: it lets ions pass while keeping the solutions from mixing.",
+    "If the two solutions mixed freely, Cu<sup>2+</sup> would reach the zinc and react directly, so the electrons would not go through the wire.",
+    "An electrode where a gas is produced or consumed (such as the hydrogen electrode, H<sub>2</sub> bubbling over Pt in acid) does not change mass; the gas appears as bubbles.",
+    "In a galvanic cell the concentration of the anode's metal ion increases and the concentration of the cathode's metal ion decreases as the cell runs.",
+    "The voltmeter reading of a fresh standard Zn/Cu cell is 1.10 V; it is the same whether the beakers are small or large, because voltage does not depend on the amount of material (topic 9.9).",
+    "Two electrodes of the same metal can be anode and cathode in an electrolytic cell, as in silver plating: a silver anode dissolves while silver is deposited on the object made the cathode.",
+    "A rechargeable battery is a galvanic cell while it powers a device and an electrolytic cell while it is being charged; its anode and cathode swap roles.",
+    "Labeling an electrode as positive or negative is not assessed on the AP exam; identify electrodes as anode or cathode.",
+    "In line notation the anode half-cell is written on the left and the cathode on the right, with || for the salt bridge.",
+    "Molten salts conduct because their ions are free to move; solid ionic compounds do not, which is why electrolysis of NaCl uses the molten salt or a solution.",
+    "Electrons flow from anode to cathode in the wire even in an electrolytic cell: the power supply pulls them from the anode and pushes them into the cathode."
+  ],
+  "exam": "<p>Multiple-choice questions usually show a cell diagram (two beakers, a wire with a voltmeter or a power supply, a salt bridge) and a short table of reduction potentials, then ask which electrode is the anode, which way electrons or salt-bridge ions move, which electrode gains mass, or what is observed (color fading, bubbles). Others give a particulate view of an electrode surface and ask what is happening there. Free-response questions ask you to identify the anode or cathode, write a half-reaction, draw or describe electron flow, explain the role of the salt bridge, or say whether a cell is galvanic or electrolytic and why. To earn the points: name the electrode from the half-reaction (oxidation = anode), send electrons through the wire from anode to cathode, send anions toward the anode compartment, and justify a mass change with the half-reaction (metal ions reduced and deposited, or metal atoms oxidized and dissolved). Explanations should mention ions and charge neutrality explicitly; \"the salt bridge completes the circuit\" alone may not be enough without saying that its ions keep each solution neutral.</p>",
+  "checks": [
+    {
+      "q": "<p>In an electrolytic cell used to plate chromium onto a steel part, where does reduction occur?</p>",
+      "choices": [
+        "At the anode, because the reaction is forced in the unfavored direction",
+        "At the cathode, as in every electrochemical cell",
+        "At whichever electrode is connected to the larger terminal of the power supply, which can be either electrode"
+      ],
+      "answer": 1,
+      "rationales": [
+        "Forcing a reaction changes which half-reaction runs at each electrode, not the definitions: reduction always happens at the cathode.",
+        "Correct. The cathode is defined as the site of reduction in galvanic and electrolytic cells alike; here Cr<sup>3+</sup> ions are reduced to Cr on the steel part.",
+        "Electrode names do not come from terminals or sizes; they come from the reaction. The electrode where reduction happens is, by definition, the cathode."
+      ]
+    },
+    {
+      "q": "<p>A Zn/Cu galvanic cell has a KNO<sub>3</sub> salt bridge. Zinc is oxidized and Cu<sup>2+</sup> is reduced. Which way do the NO<sub>3</sub><sup>−</sup> ions in the salt bridge move?</p>",
+      "choices": [
+        "Toward the copper compartment, to supply electrons to the Cu<sup>2+</sup> ions",
+        "Toward the zinc compartment, to balance the Zn<sup>2+</sup> ions being formed there",
+        "They do not move; only the K<sup>+</sup> ions move",
+        "Toward the copper compartment, because the cathode is negative and attracts anions"
+      ],
+      "answer": 1,
+      "rationales": [
+        "Electrons reach Cu<sup>2+</sup> through the wire, not from the salt bridge; nitrate ions do not give electrons to Cu<sup>2+</sup>.",
+        "Correct. Oxidation adds Zn<sup>2+</sup> to the anode compartment, so anions from the bridge move there to keep the solution neutral.",
+        "Both kinds of bridge ions move: cations toward the cathode compartment and anions toward the anode compartment.",
+        "Reasoning from electrode charge leads to the wrong direction here and is not how the exam reasons; the cathode compartment is losing cations, so cations, not anions, move toward it."
+      ]
+    },
+    {
+      "q": "<p>A galvanic cell is made from a Mg strip in 1.0 M Mg(NO<sub>3</sub>)<sub>2</sub> and a Pb strip in 1.0 M Pb(NO<sub>3</sub>)<sub>2</sub>. E°(Mg<sup>2+</sup>/Mg) = −2.37 V and E°(Pb<sup>2+</sup>/Pb) = −0.13 V. Which electrode gains mass as the cell operates?</p>",
+      "choices": [
+        "The Mg electrode",
+        "Neither electrode changes mass",
+        "The Pb electrode",
+        "Both electrodes"
+      ],
+      "answer": 2,
+      "rationales": [
+        "Mg has the lower reduction potential, so it is oxidized at the anode: Mg atoms leave as Mg<sup>2+</sup> and the electrode loses mass.",
+        "Both electrodes are reacting metals here, not inert electrodes or gas electrodes, so their masses do change.",
+        "Correct. Pb<sup>2+</sup> has the higher reduction potential, so it is reduced at the Pb cathode and lead metal is deposited there.",
+        "Only the cathode gains mass; the Mg anode dissolves and loses mass."
+      ]
+    },
+    {
+      "q": "<p>Which statement correctly describes how charge moves in a working galvanic cell?</p>",
+      "choices": [
+        "Electrons move through the wire from anode to cathode, and ions move through the solutions and the salt bridge.",
+        "Electrons move through the wire from cathode to anode, and ions move through the salt bridge.",
+        "Electrons move through the wire from anode to cathode and return through the salt bridge.",
+        "Electrons move through the solutions from anode to cathode, and ions move through the wire."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Oxidation releases electrons at the anode, which travel through the wire to the cathode; inside the liquids, ions carry the charge.",
+        "Electrons are produced at the anode by oxidation and consumed at the cathode, so they flow from anode to cathode, not the reverse.",
+        "Electrons cannot travel through the salt bridge; the circuit is completed there by moving ions.",
+        "This swaps the carriers: electrons cannot move freely through solutions, and ions cannot move through a metal wire."
+      ]
+    },
+    {
+      "q": "<p>A cell diagram shows two electrodes in a solution of NiSO<sub>4</sub> connected by a wire through a battery. Nickel metal is deposited on one electrode. Which statement is true?</p>",
+      "choices": [
+        "The battery only measures the voltage, so the cell reaction must be thermodynamically favored.",
+        "Nickel is deposited at the anode, where electrons enter the solution.",
+        "Electrons flow through the wire from the electrode where nickel is deposited to the other electrode.",
+        "The cell reaction is thermodynamically unfavored and is driven by the battery."
+      ],
+      "answer": 3,
+      "rationales": [
+        "A battery on the wire is a power supply, which marks an electrolytic cell; a voltmeter would mark a galvanic cell.",
+        "Depositing nickel is a reduction (Ni<sup>2+</sup> + 2e<sup>−</sup> → Ni), so it happens at the cathode, not the anode.",
+        "Nickel is deposited at the cathode, and electrons flow through the wire toward the cathode, not away from it.",
+        "Correct. A power supply on the wire means an electrolytic cell, which uses external energy to drive a reaction with ΔG° &gt; 0."
+      ]
+    }
+  ],
+  "summary": [
+    "An electrochemical cell separates a redox reaction into an oxidation half-cell and a reduction half-cell, so the electrons must travel through an external wire.",
+    "Oxidation occurs at the anode and reduction at the cathode in every cell, galvanic or electrolytic.",
+    "Electrons flow through the wire from the anode to the cathode; ions carry the charge through the solutions and salt bridge.",
+    "The salt bridge keeps both half-cells electrically neutral: anions move toward the anode compartment and cations toward the cathode compartment; without it the current stops.",
+    "A metal anode that is oxidized loses mass; a cathode where metal ions are reduced gains mass; moles of electrons are equal at the two electrodes.",
+    "A galvanic cell runs a thermodynamically favored reaction (ΔG° &lt; 0) and produces electricity; in a galvanic cell the half-reaction with the higher reduction potential is the cathode.",
+    "An electrolytic cell uses a power supply to drive a thermodynamically unfavored reaction (ΔG° &gt; 0)."
+  ]
+}

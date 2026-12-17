@@ -1,0 +1,20 @@
+{
+ "checked": 84,
+ "mismatches": [],
+ "fixes": [
+  "u7-k-manip: about 62 of 300 questions offered a negative equilibrium constant as a choice (the 'Hess's law' a1*K1 + a2*K2 distractor and the 'changed the sign of K' distractor). Students can rule these out on sight, so those questions really had three choices. add/add2 now drop any value that is not positive, and the sign-change candidate is removed.",
+  "u7-small-x (moles variant): the initial molarity was printed to 2 sig figs (for example 1.1 mol / 4.00 L = 0.275 M printed as 0.28 M), but the key used the exact value, so the solution's own arithmetic did not reproduce the key in about 30 of 440 moles-variant questions. The generator now uses only mol/L values that come out exactly at 2 sig figs.",
+  "u7-small-x (reverse mode and perfect-square 'as formation' mode): the solution printed 1/K to 2 sig figs, which made 'x = √(3.0 × 10^−4 × 0.80) = 0.016' impossible to reproduce (the printed numbers give 0.015). 1/K is now printed to 3 sig figs. Intermediate x in the dimer and perfect-square solutions is also printed to 3 sig figs, so 2x and c0 − 2x match the key (before: x = 0.0028 but 2x = 0.0055).",
+  "u7-common-ion: concentrations of 0.25–0.50 M Ba(OH)2 and 0.40–0.50 M Ba(NO3)2 cannot be prepared at 25°C (these salts saturate near 0.27 M and 0.39 M). Concentrations are now capped at 0.20 M for Ba(OH)2 and 0.30 M for Ba(NO3)2."
+ ],
+ "concerns": [
+  "The writer's seven added Ksp values (PbSO4 2.5e-8, SrSO4 3.4e-7, BaCrO4 1.2e-10, SrF2 4.3e-9, BaF2 1.8e-7, Ag2CO3 8.5e-12, Ag2SO4 1.2e-5) match standard tables. They do not conflict with AUTHOR_GUIDE section 10, the u7 bank or the notes, and every Ksp is stated in its stem.",
+  "u7-ksp-solubility 'ksp' and 'gl' modes set the 'measured' solubility within ±10% of the table value. The Ksp a student calculates can therefore differ by up to about 35% from the Ksp printed for the same salt 'at 25°C' in another question (for example SrF2 5.5e-9 versus 4.3e-9). This is not wrong, but it is inconsistent across questions. Left as is.",
+  "The answer position is skewed for u7-small-x (59/117/82/42) and u7-ksp-solubility (93/96/84/27), but both stay under the 55% limit.",
+  "In the u7-small-x reverse mode, the 'did not invert K' distractor can give an x larger than the initial concentration (for example 51 M). The mistake is real but easy to eliminate.",
+  "u7-k-from-ice prints x to 3 sig figs (0.2425 shown as 0.243) and computes the changes with the exact x. The effect is negligible, and the key is guarded against rounding of the equilibrium values.",
+  "u7-k-manip single-reaction mode never asks for a plain reverse (n = −1), as the writer chose; reversal is still tested in the other modes.",
+  "The Le Chatelier ΔH° values agree with the ΔH°f data (CH3OH(g) and I2(g)/HI(g) values come from standard tables, not AUTHOR_GUIDE). They are given in the stem.",
+  "The script tag for gen-u7.js still has to be added to site/index.html (outside this task)."
+ ]
+}

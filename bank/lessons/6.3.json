@@ -17,7 +17,7 @@
   "sections": [
     {
       "heading": "Temperature measures average kinetic energy",
-      "body": "<p>The particles of every substance are always moving. In a gas or liquid they fly or tumble from place to place; in a solid they vibrate around fixed positions. Each particle has <b>kinetic energy</b>, KE = ½mv², which depends on its mass and its speed.</p><p>Not all particles in a sample move at the same speed. At any moment a few are nearly still, most move at moderate speeds and a few are very fast: the Maxwell–Boltzmann distribution you met in topic 3.5. <b>Temperature</b> is a measure of the <i>average</i> kinetic energy of the particles. So:</p><ul><li>The particles in a <b>warmer body</b> have a <b>greater average kinetic energy</b> than those in a cooler body.</li><li>On the Kelvin scale, the average kinetic energy is directly proportional to the temperature: doubling the Kelvin temperature doubles the average kinetic energy. (This only works in kelvins; 20°C is not “twice as hot” as 10°C.)</li></ul><p>The graph shows the same substance at two temperatures. In the warmer sample the curve is shifted to higher speeds and spread out: more particles are moving fast and the average speed is greater. Both curves enclose the same area, because both represent the same number of particles.</p><p>Notice that “warmer” describes the average. Some particles in the cooler body are moving faster than some particles in the warmer body. This will matter when we look at individual collisions.</p>",
+      "body": "<p>The particles of every substance are always moving. In a gas or liquid they fly or tumble from place to place; in a solid they vibrate around fixed positions. Each particle has <b>kinetic energy</b>, KE = ½mv², which depends on its mass and its speed.</p><p>Not all particles in a sample move at the same speed. At any moment a few are nearly still, most move at moderate speeds and a few are very fast: the Maxwell–Boltzmann distribution you met in topic 3.5. <b>Temperature</b> is a measure of the <i>average</i> kinetic energy of the particles. So:</p><ul><li>Of two bodies, the one at the <b>higher temperature</b> is the one whose particles are moving more energetically on average: <b>warmer means greater average kinetic energy</b>.</li><li>On the Kelvin scale, the average kinetic energy is directly proportional to the temperature: doubling the Kelvin temperature doubles the average kinetic energy. (This only works in kelvins; 20°C is not “twice as hot” as 10°C. The exact proportion is derived for gases, as the equations below show; for liquids and solids the rule “higher temperature, greater average kinetic energy” still holds.)</li></ul><p>The graph shows the same substance at two temperatures. In the warmer sample the curve is shifted to higher speeds and spread out: more particles are moving fast and the average speed is greater. Both curves enclose the same area, because both represent the same number of particles.</p><p>Notice that “warmer” describes the average. Some particles in the cooler body are moving faster than some particles in the warmer body. This will matter when we look at individual collisions.</p>",
       "figures": [
         {
           "type": "mb",
@@ -126,7 +126,7 @@
     },
     {
       "heading": "Thermal equilibrium",
-      "body": "<p>The transfer cannot go on forever. As the warm body cools and the cool body warms, their average kinetic energies get closer, and the imbalance in the collisions shrinks. Eventually the particles of both bodies have the <b>same average kinetic energy</b>. Then the bodies have the <b>same temperature</b>, and there is no further net transfer of energy. This state is <b>thermal equilibrium</b>.</p><p>Thermal equilibrium is dynamic, like chemical equilibrium. The particles do not stop moving or stop colliding. Energy still passes between them in individual collisions, but as much passes one way as the other, so the temperatures stay constant.</p><p>The graph shows 50.0 g of copper at 100.0°C dropped into 100.0 g of water at 20.0°C in an insulated cup. The two curves approach each other quickly at first, when the temperature difference is large, and then more and more slowly, until both level off at the same final temperature, 23.5°C. Notice how far the copper falls (76.5°C) compared with how little the water rises (3.5°C). The next section explains why.</p><p>Thermal equilibrium is also how a thermometer works: it exchanges energy with the sample until both are at the same temperature, and then it reads its own temperature, which is now the sample's.</p>",
+      "body": "<p>The transfer cannot go on forever. As the warm body cools and the cool body warms, their average kinetic energies get closer, and the imbalance in the collisions shrinks. Eventually the particles of both bodies have the <b>same average kinetic energy</b>. Then the bodies have the <b>same temperature</b>, and there is no further net transfer of energy. This state is <b>thermal equilibrium</b>.</p><p>Thermal equilibrium is dynamic, like chemical equilibrium. The particles do not stop moving or stop colliding. Energy still passes between them in individual collisions, but as much passes one way as the other, so the temperatures stay constant.</p><p>The graph shows 50.0 g of copper at 100.0°C dropped into 100.0 g of water at 20.0°C in an insulated cup. The two curves approach each other quickly at first, when the temperature difference is large, and then more and more slowly, until both level off at the same final temperature, 23.5°C. Notice how far the copper falls (76.5°C) compared with how little the water rises (3.5°C). The next section explains why.</p><p>The distribution graph shows the same idea at the particle level for two equal samples of argon gas separated by a thin metal wall, one at 200 K and one at 600 K. Before contact their speed distributions are very different. Collisions through the wall pass energy from the fast side to the slow side until both samples share one distribution, at 400 K (equal amounts of the same substance end at the simple average). From then on the two samples are indistinguishable in temperature, although individual atoms on each side still have a whole range of speeds.</p><p>Thermal equilibrium is also how a thermometer works: it exchanges energy with the sample until both are at the same temperature, and then it reads its own temperature, which is now the sample's.</p>",
       "figures": [
         {
           "type": "xy",
@@ -276,6 +276,26 @@
             }
           ],
           "grid": true
+        },
+        {
+          "type": "mb",
+          "alt": "Maxwell–Boltzmann speed distributions for two equal samples of argon. Before contact, the cool sample at 200 K has a tall narrow curve peaking at low speed and the warm sample at 600 K has a low broad curve peaking at high speed. At thermal equilibrium both samples have the same curve, at 400 K, which lies between the two starting curves.",
+          "xLabel": "Molecular speed",
+          "yLabel": "Number of atoms",
+          "curves": [
+            {
+              "label": "Cool sample at start (200 K)",
+              "peak": 1.0
+            },
+            {
+              "label": "Both at equilibrium (400 K)",
+              "peak": 1.414
+            },
+            {
+              "label": "Warm sample at start (600 K)",
+              "peak": 1.732
+            }
+          ]
         }
       ],
       "callout": {
@@ -442,7 +462,7 @@
         "<p>Iron cup: (22.45)(T<sub>f</sub> − 100.0) + (418.0)(T<sub>f</sub> − 20.0) = 0, so T<sub>f</sub> = (2245 + 8360)/440.45 = 24.1°C.</p>",
         "<p>The aluminum cup is warmer, as predicted. Both blocks started at the same temperature, so temperature alone does not decide how much energy a body can give up; the mass and specific heat capacity matter too.</p>"
       ],
-      "answer": "The aluminum cup (27.8°C versus 24.1°C), because aluminum's larger specific heat capacity means it releases more energy as it cools."
+      "answer": "The aluminum cup (27.8°C versus 24.1°C): with the same mass, aluminum's larger specific heat capacity means it releases about twice as much energy for each degree it cools."
     }
   ],
   "mistakes": [
@@ -502,7 +522,8 @@
     "Two bodies at the same temperature have the same average kinetic energy per particle but can have very different total thermal energies.",
     "The final temperature is an average of the starting temperatures weighted by m × c; for two samples of the same substance it is weighted by mass alone.",
     "Water's density is about 1.00 g/mL near room temperature, so a volume of water in mL gives its mass in grams (75.0 mL → 75.0 g).",
-    "Convert kilograms to grams (1 kg = 1000 g) when c is in J/(g·°C), and joules to kilojoules (1000 J = 1 kJ) only at the end."
+    "Convert kilograms to grams (1 kg = 1000 g) when c is in J/(g·°C), and joules to kilojoules (1000 J = 1 kJ) only at the end.",
+    "Bodies at the same temperature have the same average kinetic energy per particle even if their particles differ in mass: at 25°C, helium atoms and argon atoms have equal average kinetic energies, so the lighter helium atoms move faster on average."
   ],
   "exam": "<p>Multiple-choice questions describe a hot metal placed in water (or two water samples mixed) and ask what is equal at the end, which body has the larger temperature change, what the final temperature could be, or which particle-level description is correct. The traps are equal temperature changes, the simple average, “equal energy” at equilibrium and “collisions stop”.</p><p>Free-response questions ask you to <i>explain</i> heat transfer at the particle level. To earn the point, compare the average kinetic energies of the particles in the two bodies, state that energy is transferred by collisions from the particles with greater average kinetic energy to those with less, and conclude that the transfer continues until the average kinetic energies, and therefore the temperatures, are equal. Calculations (topic 6.4) start from q<sub>lost</sub> = −q<sub>gained</sub>; use the “between, and nearer the larger m × c” rule to check that your answer makes sense.</p>",
   "checks": [
@@ -620,7 +641,7 @@
     }
   ],
   "summary": [
-    "Temperature measures the average kinetic energy of particles; the particles of a warmer body have the greater average kinetic energy.",
+    "Temperature measures the average kinetic energy of particles; the hotter of two bodies is the one whose particles move more energetically on average.",
     "Thermal energy is the total kinetic energy of the particles' random motion, and heat is energy transferred because of a temperature difference.",
     "When bodies are in thermal contact, collisions transfer energy, on average, from the particles with more kinetic energy to those with less.",
     "The net transfer continues until the average kinetic energies, and so the temperatures, are equal: thermal equilibrium, at which collisions continue with no net transfer.",
@@ -634,7 +655,7 @@
       "name": "Temperature and average kinetic energy",
       "eq": "KE<sub>avg</sub> ∝ T (T in kelvins)",
       "meaning": "KE<sub>avg</sub> = average kinetic energy of the particles (J per particle, or relative units); T = absolute temperature (K); ∝ means directly proportional",
-      "why": "<p>Temperature is our measure of how vigorously particles move on average. Cool a gas and its particles slow down; keep cooling and you reach the temperature at which their motion would be at its minimum. That temperature is the natural zero, 0 K, and the Kelvin scale starts there. Because the Kelvin zero is the zero of motion, the kinetic molecular theory (topic 3.5) gives a direct proportion: double the Kelvin temperature and the average kinetic energy doubles; halve it and the average halves. The graph is a straight line through the origin.</p><p>The Celsius zero is just the freezing point of water, chosen for convenience. At 0°C (273 K) particles are still moving fast, so ratios of Celsius temperatures mean nothing: 20°C is not twice as hot as 10°C (293 K versus 283 K is only about 3.5% more average kinetic energy). That is the reason every proportional statement about temperature uses kelvins.</p>",
+      "why": "<p>Why should temperature and average kinetic energy be tied together so simply? Follow a gas, where the argument is cleanest. It takes three steps.</p><p><b>1. What experiments show.</b> Seal a gas in a rigid container and measure its pressure at several temperatures. Pressure plotted against Celsius temperature is a straight line, and extended backward it reaches zero pressure at −273.15°C, for every gas. The Kelvin scale simply puts its zero at that point, so pressure is directly proportional to the Kelvin temperature: P ∝ T.</p><p><b>2. What causes pressure.</b> Pressure is the push of particles hitting the walls. With the number of particles and the volume fixed, a faster particle hits the wall harder <i>and</i> hits it more often, and working this out (topic 3.5) shows that the pressure is proportional to the particles' average kinetic energy: P ∝ KE<sub>avg</sub>.</p><p><b>3. Put them together.</b> Two quantities that are each proportional to the same P are proportional to each other: KE<sub>avg</sub> ∝ T in kelvins. Double the Kelvin temperature and the average kinetic energy doubles; halve it and the average halves. The graph is a straight line through the origin, because 0 K is where the motion would be at its minimum.</p><p>The Celsius zero is just the freezing point of water, chosen for convenience. At 0°C (273 K) particles are still moving fast, so ratios of Celsius temperatures mean nothing: 20°C is not twice as hot as 10°C (293 K versus 283 K is only about 3.5% more average kinetic energy). That is the reason every proportional statement about temperature uses kelvins.</p>",
       "figures": [
         {
           "type": "xy",

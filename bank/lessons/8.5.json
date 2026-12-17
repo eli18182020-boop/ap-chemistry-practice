@@ -1,0 +1,2095 @@
+{
+  "kind": "lesson",
+  "topic": "8.5",
+  "minutes": 45,
+  "hook": "Someone hands you a white powder: an unknown acid. With nothing but a buret of NaOH, a balance and a pH meter, you can find how many moles of acid you have, its molar mass, its K<sub>a</sub>, and even how many acidic protons each molecule carries. All of it is written in one graph, the titration curve.",
+  "goals": [
+    "Explain the shape of titration curves for strong acid–strong base, weak acid–strong base and weak base–strong acid titrations",
+    "Calculate the concentration or molar mass of an analyte from the equivalence volume",
+    "Determine K<sub>a</sub> (or K<sub>b</sub>) from the pH at the half-equivalence point",
+    "Calculate the pH at any point of a monoprotic titration by first identifying the major species",
+    "Justify whether the equivalence-point pH is equal to, above or below 7",
+    "Identify the number of acidic protons and the dominant species in each region of a polyprotic titration curve"
+  ],
+  "builds": [
+    "4.6",
+    "8.3",
+    "8.4",
+    "8.9"
+  ],
+  "sections": [
+    {
+      "heading": "What a titration does",
+      "body": "<p>A <b>titration</b> is a controlled acid–base reaction used to measure an unknown amount. A measured volume of the solution being studied, the <b>analyte</b>, sits in a flask. A solution of exactly known concentration, the <b>titrant</b>, is added from a buret, a long graduated tube read to ±0.01 mL. For acid–base titrations the titrant is almost always a strong base (NaOH) or a strong acid (HCl), because a strong titrant reacts completely with whatever it meets (topic 8.4): every drop does a known amount of chemistry.</p><p>As titrant is added, a pH meter records the pH. A plot of pH (vertical axis) against the volume of titrant added (horizontal axis) is a <b>titration curve</b>. It is the single most information-rich graph in this unit, because its shape reports:</p><ul><li>how much analyte there was (the volume at which the curve jumps),</li><li>whether the analyte is strong or weak (the starting pH and the shape before the jump),</li><li>the K<sub>a</sub> of a weak acid (the pH halfway to the jump),</li><li>how many acidic protons the analyte has (the number of jumps).</li></ul><p>Two words to keep apart. The <b>equivalence point</b> is the moment when the moles of titrant added exactly match the moles of analyte, a fact about stoichiometry. The <b>end point</b> is the moment an <b>indicator</b> changes color, an observation. A well-chosen indicator makes the end point fall at (very nearly) the equivalence point.</p>",
+      "callout": {
+        "kind": "tip",
+        "text": "On any titration curve, find four landmarks first: the starting point, the half-equivalence point, the equivalence point and a point past equivalence. Almost every question is about one of them."
+      },
+      "covers": [
+        "8.5.A.1"
+      ]
+    },
+    {
+      "heading": "The equivalence point: counting moles",
+      "body": "<p>Think of the titration as counting. Each OH<sup>−</sup> from the buret removes exactly one acidic proton from the flask. For a <b>monoprotic</b> acid (one acidic proton per molecule) and NaOH, the equivalence point is reached when</p><p>moles of OH<sup>−</sup> added = moles of acid originally in the flask, so M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub></p><p>Because three of these four quantities are known (the analyte volume, the titrant molarity and the equivalence volume read from the buret), the fourth, the analyte concentration, follows. This works for strong and weak analytes alike.</p><p>Three facts follow from \"counting\", and the exam tests all three:</p><ul><li><b>Strength does not matter.</b> A weak acid gives up every proton to OH<sup>−</sup> (K ≈ 10<sup>9</sup>), so 25.0 mL of 0.100 M acetic acid needs exactly as much NaOH as 25.0 mL of 0.100 M HCl. Only the shape of the curve differs.</li><li><b>Added water does not matter.</b> Rinsing the flask or adding water to dissolve the sample changes the volume, not the moles of acid, so the equivalence volume is unchanged.</li><li><b>Stoichiometry does matter.</b> Ba(OH)<sub>2</sub> supplies two OH<sup>−</sup> per formula unit, and a diprotic acid needs two OH<sup>−</sup> per molecule to reach its second equivalence point.</li></ul>",
+      "callout": {
+        "kind": "key",
+        "text": "At the equivalence point, moles of titrant added = moles of analyte originally present (for 1 : 1 reactions); the pH there need not be 7."
+      },
+      "covers": [
+        "8.5.A.2"
+      ]
+    },
+    {
+      "heading": "Strong acid–strong base: why the curve has a cliff",
+      "body": "<p>The first graph shows 25.0 mL of 0.100 M HCl titrated with 0.100 M NaOH. It starts at pH 1.00, rises slowly, shoots almost straight up near 25.0 mL, then levels off near pH 12–12.5.</p><p>Why so slow and then so sudden? Because pH is a <b>logarithm</b>. To raise the pH by one unit you must remove 90% of the H<sub>3</sub>O<sup>+</sup> that is left. Removing the first 90% takes a lot of base (about 20 mL here). Removing 90% of the remaining 10% takes ten times less. The next 90% takes ten times less again. Near equivalence, a single drop removes most of what remains, and one drop past it supplies excess OH<sup>−</sup>. The table shows the numbers: the pH changes by 1.7 units over the first 24.0 mL, but by 6.6 units between 24.9 mL and 25.1 mL, about four drops.</p><p>At exactly 25.0 mL the flask holds only Na<sup>+</sup>, Cl<sup>−</sup> and water. Neither ion reacts with water, so the solution is neutral: <b>pH = 7.00 at 25 °C</b>. Past equivalence, the pH is set by the excess OH<sup>−</sup> in the growing total volume (see the equations).</p><p>This steep region is what makes titrations precise: the equivalence volume is pinned down to a fraction of a drop, and an indicator that changes color anywhere between about pH 4 and 10 marks it.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Titration curve of 25.0 mL of 0.100 M HCl with 0.100 M NaOH. The pH starts at 1.00, rises slowly to 1.95 at 20.0 mL and 2.69 at 24.0 mL, then jumps nearly vertically through pH 7.00 at 25.0 mL (point E) to about 10.3 at 25.1 mL, and levels off to 11.96 at 30.0 mL and 12.52 at 50.0 mL.",
+          "xLabel": "Volume of 0.100 M NaOH added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 50,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  1.0
+                ],
+                [
+                  2.5,
+                  1.09
+                ],
+                [
+                  5,
+                  1.18
+                ],
+                [
+                  7.5,
+                  1.27
+                ],
+                [
+                  10,
+                  1.37
+                ],
+                [
+                  12.5,
+                  1.48
+                ],
+                [
+                  15,
+                  1.6
+                ],
+                [
+                  17.5,
+                  1.75
+                ],
+                [
+                  20,
+                  1.95
+                ],
+                [
+                  22,
+                  2.19
+                ],
+                [
+                  23,
+                  2.38
+                ],
+                [
+                  24,
+                  2.69
+                ],
+                [
+                  24.5,
+                  3.0
+                ],
+                [
+                  24.9,
+                  3.7
+                ],
+                [
+                  25,
+                  7.0
+                ],
+                [
+                  25.1,
+                  10.3
+                ],
+                [
+                  25.5,
+                  11.0
+                ],
+                [
+                  26,
+                  11.29
+                ],
+                [
+                  27,
+                  11.59
+                ],
+                [
+                  28,
+                  11.75
+                ],
+                [
+                  30,
+                  11.96
+                ],
+                [
+                  35,
+                  12.22
+                ],
+                [
+                  40,
+                  12.36
+                ],
+                [
+                  45,
+                  12.46
+                ],
+                [
+                  50,
+                  12.52
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 25,
+              "y": 7.0,
+              "text": "E"
+            }
+          ],
+          "grid": true
+        },
+        {
+          "type": "table",
+          "alt": "Values along the strong acid–strong base titration. 0 mL: 2.50 mmol H3O+ left in 25.0 mL, pH 1.00. 10.0 mL: 1.50 mmol in 35.0 mL, pH 1.37. 20.0 mL: 0.50 mmol in 45.0 mL, pH 1.95. 24.0 mL: 0.10 mmol in 49.0 mL, pH 2.69. 24.9 mL: 0.01 mmol in 49.9 mL, pH 3.70. 25.0 mL: none, 50.0 mL, pH 7.00. 25.1 mL: 0.01 mmol OH− in 50.1 mL, pH 10.30. 26.0 mL: 0.10 mmol OH− in 51.0 mL, pH 11.29. 35.0 mL: 1.00 mmol OH− in 60.0 mL, pH 12.22.",
+          "headers": [
+            "NaOH added (mL)",
+            "Excess ion left (mmol)",
+            "Total volume (mL)",
+            "pH"
+          ],
+          "rows": [
+            [
+              "0",
+              "2.50 H<sub>3</sub>O<sup>+</sup>",
+              "25.0",
+              "1.00"
+            ],
+            [
+              "10.0",
+              "1.50 H<sub>3</sub>O<sup>+</sup>",
+              "35.0",
+              "1.37"
+            ],
+            [
+              "20.0",
+              "0.50 H<sub>3</sub>O<sup>+</sup>",
+              "45.0",
+              "1.95"
+            ],
+            [
+              "24.0",
+              "0.10 H<sub>3</sub>O<sup>+</sup>",
+              "49.0",
+              "2.69"
+            ],
+            [
+              "24.9",
+              "0.01 H<sub>3</sub>O<sup>+</sup>",
+              "49.9",
+              "3.70"
+            ],
+            [
+              "25.0",
+              "none",
+              "50.0",
+              "7.00"
+            ],
+            [
+              "25.1",
+              "0.01 OH<sup>−</sup>",
+              "50.1",
+              "10.30"
+            ],
+            [
+              "26.0",
+              "0.10 OH<sup>−</sup>",
+              "51.0",
+              "11.29"
+            ],
+            [
+              "35.0",
+              "1.00 OH<sup>−</sup>",
+              "60.0",
+              "12.22"
+            ]
+          ],
+          "caption": "25.0 mL of 0.100 M HCl titrated with 0.100 M NaOH at 25 °C."
+        }
+      ],
+      "covers": [
+        "8.5.A.1",
+        "8.5.A.4"
+      ]
+    },
+    {
+      "heading": "Weak acid–strong base: a different shape",
+      "body": "<p>Now titrate 25.0 mL of 0.100 M acetic acid instead (solid curve) and compare it with the HCl curve (dashed). Five differences, each with a particle-level reason:</p><ol><li><b>Higher starting pH</b> (2.87 instead of 1.00). Only about 1% of the acetic acid molecules are ionized, so [H<sub>3</sub>O<sup>+</sup>] is far below 0.100 M (topic 8.3).</li><li><b>A quick rise at the very start.</b> The first drops of NaOH turn some CH<sub>3</sub>COOH into CH<sub>3</sub>COO<sup>−</sup>. When almost no CH<sub>3</sub>COO<sup>−</sup> is present, even a little more changes the ratio [CH<sub>3</sub>COO<sup>−</sup>]/[CH<sub>3</sub>COOH] by a large factor, so the pH moves noticeably.</li><li><b>A long, flat buffer region.</b> From about 10% to 90% of the way to equivalence, the flask holds substantial amounts of both CH<sub>3</sub>COOH and CH<sub>3</sub>COO<sup>−</sup>: a buffer. Each added OH<sup>−</sup> is absorbed by CH<sub>3</sub>COOH, so the pH climbs only slowly. In the middle sits the <b>half-equivalence point</b> H, where pH = pK<sub>a</sub> = 4.74.</li><li><b>A smaller jump, and an equivalence point above 7.</b> At 25.0 mL all the acid has become CH<sub>3</sub>COO<sup>−</sup>, a weak base, so the pH at equivalence (point E) is 8.72, not 7. The steep part starts higher, so the jump is shorter.</li><li><b>The same curve after equivalence.</b> Past 25.0 mL, the pH is set by excess OH<sup>−</sup> in both flasks. The weak acid's curve merges with the strong acid's.</li></ol><p>Notice what does <i>not</i> change: the equivalence point is at 25.0 mL in both titrations, because both flasks held 0.00250 mol of acid.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Two titration curves, 25.0 mL of 0.100 M acid with 0.100 M NaOH. Solid curve, acetic acid: starts at pH 2.88, rises quickly, then a flat buffer region through point H at 12.5 mL and pH 4.74, then a jump through point E at 25.0 mL and pH 8.72. Dashed curve, HCl: starts at pH 1.00, stays low, jumps through pH 7.00 at 25.0 mL. After 25.0 mL the two curves coincide, reaching about 12.5 at 50 mL.",
+          "xLabel": "Volume of 0.100 M NaOH added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 50,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "name": "acetic acid (weak)",
+              "pts": [
+                [
+                  0,
+                  2.88
+                ],
+                [
+                  1,
+                  3.41
+                ],
+                [
+                  2.5,
+                  3.8
+                ],
+                [
+                  5,
+                  4.14
+                ],
+                [
+                  7.5,
+                  4.38
+                ],
+                [
+                  10,
+                  4.57
+                ],
+                [
+                  12.5,
+                  4.75
+                ],
+                [
+                  15,
+                  4.92
+                ],
+                [
+                  17.5,
+                  5.11
+                ],
+                [
+                  20,
+                  5.35
+                ],
+                [
+                  22,
+                  5.61
+                ],
+                [
+                  23,
+                  5.81
+                ],
+                [
+                  24,
+                  6.13
+                ],
+                [
+                  24.5,
+                  6.44
+                ],
+                [
+                  24.9,
+                  7.14
+                ],
+                [
+                  25,
+                  8.72
+                ],
+                [
+                  25.1,
+                  10.3
+                ],
+                [
+                  25.5,
+                  11.0
+                ],
+                [
+                  26,
+                  11.29
+                ],
+                [
+                  27,
+                  11.59
+                ],
+                [
+                  28,
+                  11.75
+                ],
+                [
+                  30,
+                  11.96
+                ],
+                [
+                  35,
+                  12.22
+                ],
+                [
+                  40,
+                  12.36
+                ],
+                [
+                  45,
+                  12.46
+                ],
+                [
+                  50,
+                  12.52
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "HCl (strong)",
+              "pts": [
+                [
+                  0,
+                  1.0
+                ],
+                [
+                  2.5,
+                  1.09
+                ],
+                [
+                  5,
+                  1.18
+                ],
+                [
+                  7.5,
+                  1.27
+                ],
+                [
+                  10,
+                  1.37
+                ],
+                [
+                  12.5,
+                  1.48
+                ],
+                [
+                  15,
+                  1.6
+                ],
+                [
+                  17.5,
+                  1.75
+                ],
+                [
+                  20,
+                  1.95
+                ],
+                [
+                  22,
+                  2.19
+                ],
+                [
+                  23,
+                  2.38
+                ],
+                [
+                  24,
+                  2.69
+                ],
+                [
+                  24.5,
+                  3.0
+                ],
+                [
+                  24.9,
+                  3.7
+                ],
+                [
+                  25,
+                  7.0
+                ],
+                [
+                  25.1,
+                  10.3
+                ],
+                [
+                  25.5,
+                  11.0
+                ],
+                [
+                  26,
+                  11.29
+                ],
+                [
+                  27,
+                  11.59
+                ],
+                [
+                  28,
+                  11.75
+                ],
+                [
+                  30,
+                  11.96
+                ],
+                [
+                  35,
+                  12.22
+                ],
+                [
+                  40,
+                  12.36
+                ],
+                [
+                  45,
+                  12.46
+                ],
+                [
+                  50,
+                  12.52
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 12.5,
+              "y": 4.74,
+              "text": "H"
+            },
+            {
+              "x": 25,
+              "y": 8.72,
+              "text": "E"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "A weak acid does not need less base than a strong acid at the same concentration and volume. Same moles, same equivalence volume; only the shape differs."
+      },
+      "covers": [
+        "8.5.A.1",
+        "8.5.A.4"
+      ]
+    },
+    {
+      "heading": "The half-equivalence point: pK<sub>a</sub> straight off the curve",
+      "body": "<p>Count particles again. The flask starts with 2.50 mmol of CH<sub>3</sub>COOH. Every 1.00 mL of 0.100 M NaOH converts 0.100 mmol of CH<sub>3</sub>COOH into CH<sub>3</sub>COO<sup>−</sup>. The graph tracks both amounts: the CH<sub>3</sub>COOH line falls, the CH<sub>3</sub>COO<sup>−</sup> line rises, and they cross at 12.5 mL, exactly half of the equivalence volume. There, half the acid has been converted, so <b>[HA] = [A<sup>−</sup>]</b>.</p><p>Put equal concentrations into K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]: the two cancel and K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>]. Taking −log of each side gives <b>pH = pK<sub>a</sub></b>. So to measure the K<sub>a</sub> of an unknown weak acid, titrate it, find the equivalence volume from the jump, halve that volume, and read the pH there: that pH is the pK<sub>a</sub>, and K<sub>a</sub> = 10<sup>−pK<sub>a</sub></sup>.</p><p>The half-equivalence point is also where the buffer is at its best: it is the flattest point of the buffer region, because the buffer holds equal amounts of acid to absorb OH<sup>−</sup> and of base to absorb H<sub>3</sub>O<sup>+</sup>. For a weak base titrated with a strong acid the same argument gives [B] = [HB<sup>+</sup>] at half-equivalence, so the pH there is the pK<sub>a</sub> of the conjugate acid HB<sup>+</sup>, and pK<sub>b</sub> = 14.00 − pH at 25 °C.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Amounts of acetic acid and acetate in millimoles versus volume of 0.100 M NaOH added to 25.0 mL of 0.100 M acetic acid. The acetic acid line falls straight from 2.50 mmol at 0 mL to 0 at 25.0 mL. The acetate line rises straight from 0 at 0 mL to 2.50 mmol at 25.0 mL and stays at 2.50 afterward. The lines cross at point H, 12.5 mL and 1.25 mmol, the half-equivalence point.",
+          "xLabel": "Volume of 0.100 M NaOH added (mL)",
+          "yLabel": "Amount in flask (mmol)",
+          "x": {
+            "min": 0,
+            "max": 35,
+            "ticks": [
+              0,
+              5,
+              10,
+              15,
+              20,
+              25,
+              30,
+              35
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 3,
+            "ticks": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5,
+              3
+            ]
+          },
+          "series": [
+            {
+              "name": "CH<sub>3</sub>COOH",
+              "pts": [
+                [
+                  0,
+                  2.5
+                ],
+                [
+                  25,
+                  0
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "CH<sub>3</sub>COO<sup>−</sup>",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  25,
+                  2.5
+                ],
+                [
+                  35,
+                  2.5
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 12.5,
+              "y": 1.25,
+              "text": "H"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "\"Use the titration curve to determine K<sub>a</sub>.\" Earn the point by locating the equivalence volume, halving it, stating that [HA] = [A<sup>−</sup>] there so pH = pK<sub>a</sub>, and converting: K<sub>a</sub> = 10<sup>−pH</sup>."
+      },
+      "covers": [
+        "8.5.A.3"
+      ]
+    },
+    {
+      "heading": "Why the equivalence-point pH is 7, above 7 or below 7",
+      "body": "<p>At the equivalence point the analyte has been converted completely into its conjugate. The pH is then set by the <b>major species</b> left in the flask and whether any of them reacts with water.</p><ul><li><b>Strong acid + strong base.</b> Left: Na<sup>+</sup>, Cl<sup>−</sup> and water. Neither ion is an acid or a base in water, so [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] and the pH is 7.00 at 25 °C.</li><li><b>Weak acid + strong base.</b> Left: Na<sup>+</sup> and A<sup>−</sup>. A<sup>−</sup> is the conjugate base of a weak acid, so it takes protons from water: A<sup>−</sup> + H<sub>2</sub>O ⇌ HA + OH<sup>−</sup>. The extra OH<sup>−</sup> makes the solution basic: pH above 7.</li><li><b>Weak base + strong acid.</b> Left: HB<sup>+</sup> and Cl<sup>−</sup>. HB<sup>+</sup> is the conjugate acid of a weak base, so it gives protons to water: HB<sup>+</sup> + H<sub>2</sub>O ⇌ B + H<sub>3</sub>O<sup>+</sup>. The solution is acidic: pH below 7.</li></ul><p>How far from 7? The weaker the original acid, the stronger its conjugate base and the higher the equivalence pH: titrating 0.100 M HCN instead of acetic acid gives about 10.95 instead of 8.72. The calculation uses the concentration of the conjugate in the <i>total</i> volume (analyte plus titrant), as shown in the equations below.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Equivalence points at 25 °C. Strong acid with strong base, for example HCl with NaOH: major species Na+, Cl−, water; no reaction with water; pH 7.00. Weak acid with strong base, for example CH3COOH with NaOH: major species Na+ and CH3COO−; CH3COO− + H2O ⇌ CH3COOH + OH−; pH above 7. Weak base with strong acid, for example NH3 with HCl: major species NH4+ and Cl−; NH4+ + H2O ⇌ NH3 + H3O+; pH below 7.",
+          "headers": [
+            "Titration",
+            "Major species at equivalence",
+            "Reaction with water",
+            "pH at equivalence (25 °C)"
+          ],
+          "rows": [
+            [
+              "HCl + NaOH (strong–strong)",
+              "Na<sup>+</sup>, Cl<sup>−</sup>, H<sub>2</sub>O",
+              "none",
+              "7.00"
+            ],
+            [
+              "CH<sub>3</sub>COOH + NaOH (weak acid)",
+              "Na<sup>+</sup>, CH<sub>3</sub>COO<sup>−</sup>, H<sub>2</sub>O",
+              "CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O ⇌ CH<sub>3</sub>COOH + OH<sup>−</sup>",
+              "above 7 (8.72 for 0.0500 M acetate)"
+            ],
+            [
+              "NH<sub>3</sub> + HCl (weak base)",
+              "NH<sub>4</sub><sup>+</sup>, Cl<sup>−</sup>, H<sub>2</sub>O",
+              "NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O ⇌ NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup>",
+              "below 7 (5.28 for 0.0500 M NH<sub>4</sub><sup>+</sup>)"
+            ]
+          ]
+        }
+      ],
+      "covers": [
+        "8.5.A.4"
+      ]
+    },
+    {
+      "heading": "Weak base–strong acid: the curve upside down",
+      "body": "<p>Titrating 25.0 mL of 0.100 M NH<sub>3</sub> with 0.100 M HCl gives the mirror image of the acetic acid curve. Read it from left to right:</p><ul><li><b>Start:</b> pH 11.13, basic but well below the 13.00 of 0.100 M NaOH, because NH<sub>3</sub> is a weak base (about 1% reacts with water).</li><li><b>Buffer region:</b> each H<sub>3</sub>O<sup>+</sup> added converts NH<sub>3</sub> into NH<sub>4</sub><sup>+</sup>, so the flask holds both members of the pair and the pH falls slowly.</li><li><b>Half-equivalence point H (12.5 mL):</b> [NH<sub>3</sub>] = [NH<sub>4</sub><sup>+</sup>], so pH = pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup> = 9.26. That gives pK<sub>b</sub> of NH<sub>3</sub> = 14.00 − 9.26 = 4.74 at 25 °C.</li><li><b>Equivalence point E (25.0 mL):</b> only NH<sub>4</sub><sup>+</sup> and Cl<sup>−</sup> remain; NH<sub>4</sub><sup>+</sup> is a weak acid, so pH = 5.28, below 7.</li><li><b>Past equivalence:</b> excess H<sub>3</sub>O<sup>+</sup> from the HCl sets the pH, which falls toward about 1.5.</li></ul>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Titration curve of 25.0 mL of 0.100 M NH3 with 0.100 M HCl. The pH starts at 11.12, falls quickly, then slowly through a buffer region, passing point H at 12.5 mL and pH 9.26. It drops steeply near 25.0 mL through point E at pH 5.28, then levels off to 2.04 at 30 mL and 1.48 at 50 mL.",
+          "xLabel": "Volume of 0.100 M HCl added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 50,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  11.12
+                ],
+                [
+                  1,
+                  10.59
+                ],
+                [
+                  2.5,
+                  10.2
+                ],
+                [
+                  5,
+                  9.86
+                ],
+                [
+                  7.5,
+                  9.62
+                ],
+                [
+                  10,
+                  9.43
+                ],
+                [
+                  12.5,
+                  9.25
+                ],
+                [
+                  15,
+                  9.08
+                ],
+                [
+                  17.5,
+                  8.89
+                ],
+                [
+                  20,
+                  8.65
+                ],
+                [
+                  22,
+                  8.39
+                ],
+                [
+                  23,
+                  8.19
+                ],
+                [
+                  24,
+                  7.87
+                ],
+                [
+                  24.5,
+                  7.56
+                ],
+                [
+                  24.9,
+                  6.86
+                ],
+                [
+                  25,
+                  5.28
+                ],
+                [
+                  25.1,
+                  3.7
+                ],
+                [
+                  25.5,
+                  3.0
+                ],
+                [
+                  26,
+                  2.71
+                ],
+                [
+                  27,
+                  2.41
+                ],
+                [
+                  28,
+                  2.25
+                ],
+                [
+                  30,
+                  2.04
+                ],
+                [
+                  35,
+                  1.78
+                ],
+                [
+                  40,
+                  1.64
+                ],
+                [
+                  45,
+                  1.54
+                ],
+                [
+                  50,
+                  1.48
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 12.5,
+              "y": 9.26,
+              "text": "H"
+            },
+            {
+              "x": 25,
+              "y": 5.28,
+              "text": "E"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "In a weak-base titration the pH at half-equivalence is the pK<sub>a</sub> of HB<sup>+</sup>, not the pK<sub>b</sub> of B. Subtract from 14.00 (at 25 °C) to get pK<sub>b</sub>."
+      },
+      "covers": [
+        "8.5.A.1",
+        "8.5.A.3",
+        "8.5.A.4"
+      ]
+    },
+    {
+      "heading": "Major species at every point of a monoprotic titration",
+      "body": "<p>Every calculation on a titration curve starts by asking what is in the flask. For a weak acid HA titrated with NaOH (Na<sup>+</sup> is always present as a spectator):</p><ul><li><b>Before any base:</b> HA (mostly un-ionized). pH from K<sub>a</sub> and the small-x approximation.</li><li><b>Between start and equivalence:</b> HA and A<sup>−</sup>, a buffer. pH = pK<sub>a</sub> + log(n<sub>A<sup>−</sup></sub>/n<sub>HA</sub>).</li><li><b>Half-equivalence:</b> equal amounts of HA and A<sup>−</sup>. pH = pK<sub>a</sub>.</li><li><b>Equivalence:</b> A<sup>−</sup> only. pH from K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub>, above 7.</li><li><b>Past equivalence:</b> A<sup>−</sup> and excess OH<sup>−</sup>. pH from the excess OH<sup>−</sup>.</li></ul><p>For a weak base B titrated with HCl (Cl<sup>−</sup> is the spectator), the list is: B; then B and HB<sup>+</sup>; equal B and HB<sup>+</sup> at half-equivalence (pH = pK<sub>a</sub> of HB<sup>+</sup>); HB<sup>+</sup> only at equivalence (below 7); then HB<sup>+</sup> and excess H<sub>3</sub>O<sup>+</sup>.</p><p>For a strong acid titrated with a strong base only two cases exist: excess H<sub>3</sub>O<sup>+</sup> before equivalence, excess OH<sup>−</sup> after, and neutral water at equivalence. There is no buffer region and no half-equivalence meaning, because there is no weak conjugate pair.</p>",
+      "covers": [
+        "8.5.A.1",
+        "8.5.A.4"
+      ]
+    },
+    {
+      "heading": "Polyprotic acids: one jump per proton",
+      "body": "<p>A <b>polyprotic acid</b> has more than one acidic proton, for example H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>, H<sub>2</sub>SO<sub>3</sub> or H<sub>3</sub>PO<sub>4</sub>. The protons come off one at a time, and the first is always the easiest to remove (K<sub>a1</sub> &gt; K<sub>a2</sub>), because pulling H<sup>+</sup> away from a negative ion is harder than from a neutral molecule. So NaOH first removes the first proton from every H<sub>2</sub>A, and only then starts on the second.</p><p>The graph shows 25.0 mL of 0.100 M H<sub>2</sub>A (pK<sub>a</sub><sub>1</sub> = 3.00, pK<sub>a</sub><sub>2</sub> = 8.00) titrated with 0.100 M NaOH. Read it as two monoprotic titrations in a row:</p><ul><li><b>0 to 25.0 mL:</b> H<sub>2</sub>A + OH<sup>−</sup> → HA<sup>−</sup> + H<sub>2</sub>O. Buffer of H<sub>2</sub>A and HA<sup>−</sup>; at W (12.5 mL) [H<sub>2</sub>A] = [HA<sup>−</sup>] and pH = pK<sub>a</sub><sub>1</sub>.</li><li><b>First equivalence point X (25.0 mL):</b> mostly HA<sup>−</sup>, an amphoteric species that can lose or gain a proton. Its pH lies roughly midway between pK<sub>a</sub><sub>1</sub> and pK<sub>a</sub><sub>2</sub> (5.5 here).</li><li><b>25.0 to 50.0 mL:</b> HA<sup>−</sup> + OH<sup>−</sup> → A<sup>2−</sup> + H<sub>2</sub>O. Buffer of HA<sup>−</sup> and A<sup>2−</sup>; at Y (37.5 mL) pH = pK<sub>a</sub><sub>2</sub>.</li><li><b>Second equivalence point Z (50.0 mL):</b> mostly A<sup>2−</sup>, a weak base, so pH is well above 7 (10.26).</li><li><b>Past 50.0 mL:</b> A<sup>2−</sup> and excess OH<sup>−</sup>.</li></ul><p>Three rules come out of this. The number of jumps equals the number of acidic protons titrated. The equivalence volumes are equally spaced (V, 2V, 3V): each proton needs the same moles of OH<sup>−</sup>. And the major species in each region are the two forms on either side of the proton being removed. You will reason about which species are present in large or small amounts, but you will not be asked to calculate every species' concentration along a polyprotic curve.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Titration curve of 25.0 mL of 0.100 M diprotic acid H2A (pKa1 3.00, pKa2 8.00) with 0.100 M NaOH. The pH starts at 2.02, passes W at 12.5 mL and pH 3.0, jumps at the first equivalence point X at 25.0 mL and pH 5.5, rises through a second buffer region passing Y at 37.5 mL and pH 8.0, jumps at the second equivalence point Z at 50.0 mL and pH 10.26, and levels off near 12.1 at 60 mL.",
+          "xLabel": "Volume of 0.100 M NaOH added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 60,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  2.02
+                ],
+                [
+                  2.5,
+                  2.27
+                ],
+                [
+                  5,
+                  2.5
+                ],
+                [
+                  7.5,
+                  2.69
+                ],
+                [
+                  10,
+                  2.86
+                ],
+                [
+                  12.5,
+                  3.02
+                ],
+                [
+                  15,
+                  3.19
+                ],
+                [
+                  17.5,
+                  3.38
+                ],
+                [
+                  20,
+                  3.61
+                ],
+                [
+                  22,
+                  3.88
+                ],
+                [
+                  23,
+                  4.07
+                ],
+                [
+                  24,
+                  4.39
+                ],
+                [
+                  24.5,
+                  4.69
+                ],
+                [
+                  25,
+                  5.5
+                ],
+                [
+                  25.5,
+                  6.32
+                ],
+                [
+                  26,
+                  6.62
+                ],
+                [
+                  27,
+                  6.94
+                ],
+                [
+                  28,
+                  7.13
+                ],
+                [
+                  30,
+                  7.4
+                ],
+                [
+                  32.5,
+                  7.63
+                ],
+                [
+                  35,
+                  7.82
+                ],
+                [
+                  37.5,
+                  8.0
+                ],
+                [
+                  40,
+                  8.18
+                ],
+                [
+                  42.5,
+                  8.37
+                ],
+                [
+                  45,
+                  8.6
+                ],
+                [
+                  47,
+                  8.86
+                ],
+                [
+                  48,
+                  9.06
+                ],
+                [
+                  49,
+                  9.37
+                ],
+                [
+                  49.5,
+                  9.66
+                ],
+                [
+                  50,
+                  10.26
+                ],
+                [
+                  50.5,
+                  10.85
+                ],
+                [
+                  51,
+                  11.13
+                ],
+                [
+                  52,
+                  11.42
+                ],
+                [
+                  53,
+                  11.59
+                ],
+                [
+                  55,
+                  11.8
+                ],
+                [
+                  57.5,
+                  11.96
+                ],
+                [
+                  60,
+                  12.07
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 12.5,
+              "y": 3.02,
+              "text": "W"
+            },
+            {
+              "x": 25,
+              "y": 5.5,
+              "text": "X"
+            },
+            {
+              "x": 37.5,
+              "y": 8.0,
+              "text": "Y"
+            },
+            {
+              "x": 50,
+              "y": 10.26,
+              "text": "Z"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Diprotic acid: pH = pK<sub>a1</sub> at ½V<sub>1</sub>, mostly HA<sup>−</sup> at V<sub>1</sub>, pH = pK<sub>a2</sub> at 1½V<sub>1</sub>, mostly A<sup>2−</sup> at 2V<sub>1</sub>."
+      },
+      "covers": [
+        "8.5.A.5"
+      ]
+    },
+    {
+      "heading": "End point and indicators",
+      "body": "<p>Without a pH meter, the equivalence point is found with an <b>indicator</b>: a weak acid, HIn, whose acid form and base form In<sup>−</sup> have different colors. Like any weak acid it follows the rule of topic 8.7: below its pK<sub>a</sub> the HIn color shows, above its pK<sub>a</sub> the In<sup>−</sup> color shows, and it changes over roughly pK<sub>a</sub> ± 1. Only a few drops are used, so the indicator itself does not use up a noticeable amount of titrant.</p><p>Choose an indicator whose pK<sub>a</sub> (the middle of its color change) is <b>close to the pH at the equivalence point</b>, so that the color change happens within the steep part of the curve. Then the end point and the equivalence point agree to within a drop.</p><ul><li>Weak acid + strong base (equivalence above 7): phenolphthalein, colorless to pink between about pH 8.2 and 10.0.</li><li>Strong acid + strong base (equivalence 7.00, very long jump): almost any indicator changing between about 4 and 10 works; bromothymol blue (about 6.0 to 7.6) or phenolphthalein are common.</li><li>Weak base + strong acid (equivalence below 7): methyl red, which changes between about pH 4.4 and 6.2.</li></ul><p>The wrong choice gives a wrong answer: methyl red in an acetic acid titration would change color around pH 5, deep in the buffer region, long before equivalence. The calculated concentration would be far too low. On the exam, indicator ranges are always given in the question.</p>",
+      "covers": [
+        "8.5.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Equivalence-point stoichiometry",
+      "eq": "n<sub>titrant</sub> = n<sub>analyte</sub> (monoprotic), so M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub>",
+      "meaning": "M<sub>a</sub>, V<sub>a</sub>: molarity (M) and volume of the acid; M<sub>b</sub>, V<sub>b</sub>: molarity and volume of the base at the equivalence point. Both volumes may be in mL because the unit cancels; to get moles use liters. For other mole ratios include them: for Ba(OH)<sub>2</sub>, n<sub>OH<sup>−</sup></sub> = 2 × n<sub>Ba(OH)<sub>2</sub></sub>; at the second equivalence point of H<sub>2</sub>A, n<sub>OH<sup>−</sup></sub> = 2 × n<sub>H<sub>2</sub>A</sub>",
+      "why": "<p>A titration counts particles. Every OH<sup>−</sup> added from the buret removes exactly one acidic proton, completely, because the titrant is strong. So OH<sup>−</sup> keeps being consumed until the acid runs out, and the equivalence point is by definition the moment when the moles of OH<sup>−</sup> added equal the moles of acid that were in the flask at the start. Writing each amount as molarity × volume gives M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub>.</p><p>The graph demonstrates what the equation predicts. Two flasks each hold 25.0 mL of acetic acid, one at 0.100 M (2.50 mmol) and one at 0.0500 M (1.25 mmol). With 0.100 M NaOH, the jump for the first comes at 25.0 mL and for the second at exactly half that, 12.5 mL: the equivalence volume tracks the <b>moles</b> of analyte. The equation contains no K<sub>a</sub>, so it does not depend on acid strength: HCl at 0.100 M would also reach equivalence at 25.0 mL. And it contains no water volume, so diluting the analyte in the flask changes nothing.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Two titration curves of 25.0 mL of acetic acid with 0.100 M NaOH. Solid curve, 0.100 M acid: equivalence jump at 25.0 mL (point E1, pH 8.72). Dashed curve, 0.0500 M acid: starts at pH 3.03, half-equivalence at 6.25 mL, equivalence jump at 12.5 mL (point E2, pH 8.63). Halving the moles of acid halves the equivalence volume.",
+          "xLabel": "Volume of 0.100 M NaOH added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 50,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "name": "0.100 M acid (2.50 mmol)",
+              "pts": [
+                [
+                  0,
+                  2.88
+                ],
+                [
+                  1,
+                  3.41
+                ],
+                [
+                  2.5,
+                  3.8
+                ],
+                [
+                  5,
+                  4.14
+                ],
+                [
+                  7.5,
+                  4.38
+                ],
+                [
+                  10,
+                  4.57
+                ],
+                [
+                  12.5,
+                  4.75
+                ],
+                [
+                  15,
+                  4.92
+                ],
+                [
+                  17.5,
+                  5.11
+                ],
+                [
+                  20,
+                  5.35
+                ],
+                [
+                  22,
+                  5.61
+                ],
+                [
+                  23,
+                  5.81
+                ],
+                [
+                  24,
+                  6.13
+                ],
+                [
+                  24.5,
+                  6.44
+                ],
+                [
+                  24.9,
+                  7.14
+                ],
+                [
+                  25,
+                  8.72
+                ],
+                [
+                  25.1,
+                  10.3
+                ],
+                [
+                  25.5,
+                  11.0
+                ],
+                [
+                  26,
+                  11.29
+                ],
+                [
+                  27,
+                  11.59
+                ],
+                [
+                  28,
+                  11.75
+                ],
+                [
+                  30,
+                  11.96
+                ],
+                [
+                  35,
+                  12.22
+                ],
+                [
+                  40,
+                  12.36
+                ],
+                [
+                  45,
+                  12.46
+                ],
+                [
+                  50,
+                  12.52
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "0.0500 M acid (1.25 mmol)",
+              "pts": [
+                [
+                  0,
+                  3.03
+                ],
+                [
+                  1,
+                  3.71
+                ],
+                [
+                  2.5,
+                  4.15
+                ],
+                [
+                  5,
+                  4.57
+                ],
+                [
+                  6.25,
+                  4.75
+                ],
+                [
+                  7.5,
+                  4.92
+                ],
+                [
+                  10,
+                  5.35
+                ],
+                [
+                  11,
+                  5.61
+                ],
+                [
+                  12,
+                  6.13
+                ],
+                [
+                  12.4,
+                  6.84
+                ],
+                [
+                  12.5,
+                  8.63
+                ],
+                [
+                  12.6,
+                  10.42
+                ],
+                [
+                  13,
+                  11.12
+                ],
+                [
+                  14,
+                  11.59
+                ],
+                [
+                  15,
+                  11.8
+                ],
+                [
+                  17.5,
+                  12.07
+                ],
+                [
+                  20,
+                  12.22
+                ],
+                [
+                  25,
+                  12.4
+                ],
+                [
+                  30,
+                  12.5
+                ],
+                [
+                  35,
+                  12.57
+                ],
+                [
+                  40,
+                  12.63
+                ],
+                [
+                  45,
+                  12.67
+                ],
+                [
+                  50,
+                  12.7
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 25,
+              "y": 8.72,
+              "text": "E1"
+            },
+            {
+              "x": 12.5,
+              "y": 8.63,
+              "text": "E2"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Applies at the equivalence point of any titration with a strong titrant, whether the analyte is strong or weak. Use the reaction's mole ratio: 1 : 1 for a monoprotic acid with NaOH, 2 OH<sup>−</sup> per Ba(OH)<sub>2</sub>, 2 OH<sup>−</sup> per H<sub>2</sub>A at the second equivalence point. Locate equivalence by moles, not by assuming pH 7.",
+      "forms": [
+        "M<sub>a</sub> = M<sub>b</sub>V<sub>b</sub>/V<sub>a</sub>",
+        "V<sub>b</sub> = M<sub>a</sub>V<sub>a</sub>/M<sub>b</sub>",
+        "molar mass of a solid acid = mass ÷ (M<sub>b</sub> × V<sub>b</sub>)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>25.00 mL of HCl of unknown concentration needs 31.25 mL of 0.1000 M NaOH to reach equivalence. Find [HCl].</p>",
+          "setup": "M<sub>a</sub> = (0.1000 M)(31.25 mL)/(25.00 mL)",
+          "result": "M<sub>a</sub> = 0.1250 M"
+        },
+        {
+          "situation": "<p>Predict the equivalence volume: 20.0 mL of 0.150 M CH<sub>3</sub>COOH titrated with 0.120 M NaOH.</p>",
+          "setup": "V<sub>b</sub> = (0.150 M)(20.0 mL)/(0.120 M)",
+          "result": "V<sub>b</sub> = 25.0 mL"
+        },
+        {
+          "situation": "<p>Standardizing a base: 0.510 g of potassium hydrogen phthalate, KHP (204.22 g/mol, one acidic proton), is dissolved in water and needs 24.60 mL of NaOH to reach equivalence. Find [NaOH].</p>",
+          "setup": "n<sub>KHP</sub> = 0.510 g ÷ 204.22 g/mol = 2.497 × 10<sup>−3</sup> mol = n<sub>OH<sup>−</sup></sub>; M<sub>b</sub> = 2.497 × 10<sup>−3</sup> mol ÷ 0.02460 L",
+          "result": "[NaOH] = 0.102 M"
+        },
+        {
+          "situation": "<p>A group 2 titrant: 20.0 mL of HCl needs 15.0 mL of 0.0500 M Ba(OH)<sub>2</sub>. Find [HCl].</p>",
+          "setup": "n<sub>OH<sup>−</sup></sub> = 2 × (0.0150 L)(0.0500 M) = 1.50 × 10<sup>−3</sup> mol = n<sub>HCl</sub>; M = 1.50 × 10<sup>−3</sup> mol ÷ 0.0200 L",
+          "result": "[HCl] = 0.0750 M"
+        },
+        {
+          "situation": "<p>A diprotic acid: 25.0 mL of 0.0800 M oxalic acid, H<sub>2</sub>C<sub>2</sub>O<sub>4</sub>, is titrated with 0.100 M NaOH. Find both equivalence volumes.</p>",
+          "setup": "n = (0.0250 L)(0.0800 M) = 2.00 × 10<sup>−3</sup> mol; V<sub>1</sub> = 2.00 × 10<sup>−3</sup> mol ÷ 0.100 M; V<sub>2</sub> = 2 × 2.00 × 10<sup>−3</sup> mol ÷ 0.100 M",
+          "result": "V<sub>1</sub> = 20.0 mL and V<sub>2</sub> = 40.0 mL"
+        }
+      ]
+    },
+    {
+      "name": "Half-equivalence point: pH = pK<sub>a</sub>",
+      "eq": "At V = ½V<sub>eq</sub>: [HA] = [A<sup>−</sup>], so [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> and pH = pK<sub>a</sub>",
+      "meaning": "V<sub>eq</sub> = volume of titrant at the equivalence point (mL); K<sub>a</sub> and pK<sub>a</sub> belong to the weak acid being titrated (for a weak base titrated with strong acid, to its conjugate acid HB<sup>+</sup>)",
+      "why": "<p>Count the particles. The flask starts with n mol of HA, and each OH<sup>−</sup> converts one HA into one A<sup>−</sup>. When half of the equivalence volume has been added, half the HA has been converted: n/2 mol HA remain and n/2 mol A<sup>−</sup> have formed. Equal moles in the same flask means equal concentrations, [HA] = [A<sup>−</sup>].</p><p>Now use the expression you already trust, K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]. The two equal concentrations cancel, leaving K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>]. Take −log of both sides: pK<sub>a</sub> = pH. Nothing was assumed about the concentration of the acid, which is why reading the half-equivalence pH is the standard way to measure K<sub>a</sub>. The same counting for a weak base B titrated with H<sub>3</sub>O<sup>+</sup> gives [B] = [HB<sup>+</sup>] at half-equivalence, so the pH there is the pK<sub>a</sub> of HB<sup>+</sup>. For a diprotic acid it happens twice: at ½V<sub>1</sub> ([H<sub>2</sub>A] = [HA<sup>−</sup>], pH = pK<sub>a</sub><sub>1</sub>) and at 1½V<sub>1</sub> ([HA<sup>−</sup>] = [A<sup>2−</sup>], pH = pK<sub>a</sub><sub>2</sub>).</p>",
+      "when": "Applies to a weak acid or weak base titrated with a strong titrant. It does not apply to a strong acid (HCl has no conjugate pair in significant amounts; the pH at 12.5 mL in the HCl titration, 1.48, means nothing). It is accurate for typical AP acids; for a fairly strong weak acid (pK<sub>a</sub> below about 3) the measured value is slightly off because the acid's own ionization shifts the 1 : 1 ratio.",
+      "forms": [
+        "K<sub>a</sub> = 10<sup>−(pH at ½V<sub>eq</sub>)</sup>",
+        "pK<sub>b</sub>(B) = 14.00 − (pH at ½V<sub>eq</sub>) for a weak base titrated with strong acid at 25 °C"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A weak acid reaches equivalence at 32.0 mL of NaOH. The pH after 16.0 mL is 3.85. Find K<sub>a</sub>.</p>",
+          "setup": "16.0 mL = ½ × 32.0 mL, so pK<sub>a</sub> = 3.85; K<sub>a</sub> = 10<sup>−3.85</sup>",
+          "result": "K<sub>a</sub> = 1.4 × 10<sup>−4</sup>"
+        },
+        {
+          "situation": "<p>A weak base B is titrated with HCl. Equivalence is at 18.0 mL, and the pH at 9.0 mL is 9.80. Find K<sub>b</sub> of B.</p>",
+          "setup": "pK<sub>a</sub>(HB<sup>+</sup>) = 9.80; pK<sub>b</sub> = 14.00 − 9.80 = 4.20; K<sub>b</sub> = 10<sup>−4.20</sup>",
+          "result": "K<sub>b</sub> = 6.3 × 10<sup>−5</sup>"
+        },
+        {
+          "situation": "<p>A diprotic acid H<sub>2</sub>A reaches its first equivalence point at 18.0 mL. The pH is 2.90 at 9.0 mL and 7.10 at 27.0 mL. Find K<sub>a1</sub> and K<sub>a2</sub>.</p>",
+          "setup": "9.0 mL = ½V<sub>1</sub> → pK<sub>a1</sub> = 2.90; 27.0 mL = 1½V<sub>1</sub> → pK<sub>a2</sub> = 7.10",
+          "result": "K<sub>a1</sub> = 1.3 × 10<sup>−3</sup>, K<sub>a2</sub> = 7.9 × 10<sup>−8</sup>"
+        },
+        {
+          "situation": "<p>Working forward: 40.0 mL of 0.0500 M CH<sub>3</sub>COOH (pK<sub>a</sub> 4.74) is titrated with 0.100 M NaOH. At what volume is the pH 4.74?</p>",
+          "setup": "V<sub>eq</sub> = (0.0500 M)(40.0 mL)/(0.100 M) = 20.0 mL; pH = pK<sub>a</sub> at ½V<sub>eq</sub>",
+          "result": "10.0 mL"
+        }
+      ]
+    },
+    {
+      "name": "pH in the buffer region",
+      "eq": "pH = pK<sub>a</sub> + log(V/(V<sub>eq</sub> − V)), for 0 &lt; V &lt; V<sub>eq</sub>",
+      "meaning": "V = volume of strong base added (mL); V<sub>eq</sub> = equivalence volume (mL); pK<sub>a</sub> of the weak acid. For a weak base titrated with a strong acid: pH = pK<sub>a</sub>(HB<sup>+</sup>) + log((V<sub>eq</sub> − V)/V)",
+      "why": "<p>Between the start and the equivalence point, the flask is a buffer made by partial neutralization (topic 8.4), so pH = pK<sub>a</sub> + log(n<sub>A<sup>−</sup></sub>/n<sub>HA</sub>). Now express both amounts through the buret reading. The moles of A<sup>−</sup> formed equal the moles of OH<sup>−</sup> added: M<sub>b</sub>V. The moles of HA at the start equal M<sub>b</sub>V<sub>eq</sub>, because that is what the equivalence volume means, so the moles of HA left are M<sub>b</sub>V<sub>eq</sub> − M<sub>b</sub>V = M<sub>b</sub>(V<sub>eq</sub> − V). In the ratio M<sub>b</sub> cancels: pH = pK<sub>a</sub> + log(V/(V<sub>eq</sub> − V)).</p><p>This explains the shape of the buffer region. At V = ½V<sub>eq</sub> the ratio is 1 and pH = pK<sub>a</sub>. At one tenth of the way the ratio is 1/9 and pH = pK<sub>a</sub> − 0.95; at nine tenths it is 9 and pH = pK<sub>a</sub> + 0.95. Across the middle 80% of the titration the pH changes by only about 2 units: that is the flat buffer region. The graph places the equation's predictions (points) on the exact acetic acid curve; they agree to within 0.01 pH unit.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Buffer region of the titration of 25.0 mL of 0.100 M acetic acid with 0.100 M NaOH. The exact curve rises from pH 2.88 at 0 mL to 6.44 at 24.5 mL. Points calculated from pH = 4.74 + log(V/(25.0 − V)) at 2.5, 5, 7.5, 10, 12.5, 15, 17.5, 20 and 22.5 mL (pH 3.79, 4.14, 4.37, 4.56, 4.74, 4.92, 5.11, 5.34, 5.69) lie on the curve.",
+          "xLabel": "Volume of 0.100 M NaOH added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 25,
+            "ticks": [
+              0,
+              5,
+              10,
+              15,
+              20,
+              25
+            ]
+          },
+          "y": {
+            "min": 2,
+            "max": 7,
+            "ticks": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ]
+          },
+          "series": [
+            {
+              "name": "exact curve",
+              "pts": [
+                [
+                  0,
+                  2.88
+                ],
+                [
+                  1,
+                  3.41
+                ],
+                [
+                  2.5,
+                  3.8
+                ],
+                [
+                  5,
+                  4.14
+                ],
+                [
+                  7.5,
+                  4.38
+                ],
+                [
+                  10,
+                  4.57
+                ],
+                [
+                  12.5,
+                  4.75
+                ],
+                [
+                  15,
+                  4.92
+                ],
+                [
+                  17.5,
+                  5.11
+                ],
+                [
+                  20,
+                  5.35
+                ],
+                [
+                  22,
+                  5.61
+                ],
+                [
+                  23,
+                  5.81
+                ],
+                [
+                  24,
+                  6.13
+                ],
+                [
+                  24.5,
+                  6.44
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "pK<sub>a</sub> + log(V/(V<sub>eq</sub> − V))",
+              "pts": [
+                [
+                  2.5,
+                  3.79
+                ],
+                [
+                  5,
+                  4.14
+                ],
+                [
+                  7.5,
+                  4.37
+                ],
+                [
+                  10,
+                  4.56
+                ],
+                [
+                  12.5,
+                  4.74
+                ],
+                [
+                  15,
+                  4.92
+                ],
+                [
+                  17.5,
+                  5.11
+                ],
+                [
+                  20,
+                  5.34
+                ],
+                [
+                  22.5,
+                  5.69
+                ]
+              ],
+              "mode": "points"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it only inside the buffer region, roughly 5% to 95% of V<sub>eq</sub>, with a strong titrant. It fails at V = 0 (no A<sup>−</sup> yet: use K<sub>a</sub> alone, topic 8.3), at V = V<sub>eq</sub> (no HA left: use K<sub>b</sub> of A<sup>−</sup>) and after V<sub>eq</sub> (excess OH<sup>−</sup>).",
+      "forms": [
+        "V/(V<sub>eq</sub> − V) = 10<sup>(pH − pK<sub>a</sub>)</sup>",
+        "V = V<sub>eq</sub> × r/(1 + r), where r = 10<sup>(pH − pK<sub>a</sub>)</sup>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>25.0 mL of 0.100 M CH<sub>3</sub>COOH (pK<sub>a</sub> 4.74) is titrated with 0.100 M NaOH (V<sub>eq</sub> = 25.0 mL). Find the pH after 5.00 mL.</p>",
+          "setup": "pH = 4.74 + log(5.00/(25.0 − 5.00)) = 4.74 + log(0.250)",
+          "result": "pH = 4.14"
+        },
+        {
+          "situation": "<p>Same titration, after 20.0 mL.</p>",
+          "setup": "pH = 4.74 + log(20.0/5.0)",
+          "result": "pH = 5.34 (the exact curve gives 5.35)"
+        },
+        {
+          "situation": "<p>Same titration: at what volume is the pH one unit above pK<sub>a</sub>, 5.74?</p>",
+          "setup": "V/(25.0 − V) = 10<sup>1.00</sup> = 10 → V = 10(25.0 − V) → 11V = 250",
+          "result": "V = 22.7 mL"
+        },
+        {
+          "situation": "<p>A weak base: 25.0 mL of 0.100 M NH<sub>3</sub> titrated with 0.100 M HCl (pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup> 9.26, V<sub>eq</sub> = 25.0 mL). Find the pH after 20.0 mL.</p>",
+          "setup": "pH = 9.26 + log((25.0 − 20.0)/20.0) = 9.26 + log(0.250)",
+          "result": "pH = 8.66"
+        }
+      ]
+    },
+    {
+      "name": "pH at the equivalence point",
+      "eq": "C = n<sub>analyte</sub>/(V<sub>a</sub> + V<sub>eq</sub>); weak acid titrated: K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub> and [OH<sup>−</sup>] ≈ √(K<sub>b</sub>C); weak base titrated: K<sub>a</sub> = K<sub>w</sub>/K<sub>b</sub> and [H<sub>3</sub>O<sup>+</sup>] ≈ √(K<sub>a</sub>C); strong–strong: pH = 7.00 at 25 °C",
+      "meaning": "n<sub>analyte</sub> = moles of acid or base originally in the flask (mol); V<sub>a</sub> + V<sub>eq</sub> = total volume at equivalence (L); C = concentration of the conjugate (M); K<sub>w</sub> = 1.0 × 10<sup>−14</sup> at 25 °C",
+      "why": "<p>At equivalence the analyte has been converted, one for one, into its conjugate, so the moles of conjugate equal the moles of analyte you started with. They are now dissolved in the analyte volume <i>plus</i> the titrant volume, so C = n/(V<sub>a</sub> + V<sub>eq</sub>). For a weak acid the conjugate A<sup>−</sup> is a weak base: A<sup>−</sup> + H<sub>2</sub>O ⇌ HA + OH<sup>−</sup>, with K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub> (because adding the K<sub>a</sub> and K<sub>b</sub> reactions gives water's autoionization). An ICE table with the small-x approximation gives [OH<sup>−</sup>] ≈ √(K<sub>b</sub>C), and the solution is basic. For a weak base the conjugate HB<sup>+</sup> is a weak acid and the solution is acidic. For strong + strong, nothing left reacts with water, so the solution is neutral.</p><p>The equation also explains the trend shown in topic 8.4: since [OH<sup>−</sup>] grows with √K<sub>b</sub> and K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub>, a weaker acid (smaller K<sub>a</sub>) gives a larger K<sub>b</sub> and a higher equivalence-point pH.</p>",
+      "when": "Use it only exactly at the equivalence point. Always dilute: the conjugate is in V<sub>a</sub> + V<sub>eq</sub>, not in V<sub>a</sub>. Comparisons with 7 assume 25 °C. The square-root shortcut holds because K<sub>b</sub> (or K<sub>a</sub>) of the conjugate is tiny.",
+      "forms": [
+        "pH = 14.00 + log √(K<sub>b</sub>C) when a weak acid is titrated",
+        "pH = −log √(K<sub>a</sub>C) when a weak base is titrated"
+      ],
+      "setups": [
+        {
+          "situation": "<p>25.0 mL of 0.100 M CH<sub>3</sub>COOH (K<sub>a</sub> 1.8 × 10<sup>−5</sup>) is titrated to equivalence with 0.100 M NaOH. Find the pH.</p>",
+          "setup": "C = 0.00250 mol ÷ 0.0500 L = 0.0500 M; K<sub>b</sub> = (1.0 × 10<sup>−14</sup>)/(1.8 × 10<sup>−5</sup>) = 5.6 × 10<sup>−10</sup>; [OH<sup>−</sup>] = √((5.6 × 10<sup>−10</sup>)(0.0500)) = 5.3 × 10<sup>−6</sup> M; pOH = 5.28",
+          "result": "pH = 8.72"
+        },
+        {
+          "situation": "<p>25.0 mL of 0.100 M NH<sub>3</sub> (K<sub>b</sub> 1.8 × 10<sup>−5</sup>) is titrated to equivalence with 0.100 M HCl. Find the pH.</p>",
+          "setup": "C(NH<sub>4</sub><sup>+</sup>) = 0.00250 mol ÷ 0.0500 L = 0.0500 M; K<sub>a</sub> = 5.6 × 10<sup>−10</sup>; [H<sub>3</sub>O<sup>+</sup>] = √((5.6 × 10<sup>−10</sup>)(0.0500)) = 5.3 × 10<sup>−6</sup> M",
+          "result": "pH = 5.28"
+        },
+        {
+          "situation": "<p>A much weaker acid: 25.0 mL of 0.100 M HCN (K<sub>a</sub> 6.2 × 10<sup>−10</sup>) is titrated to equivalence with 0.100 M NaOH. Find the pH.</p>",
+          "setup": "C(CN<sup>−</sup>) = 0.0500 M; K<sub>b</sub> = (1.0 × 10<sup>−14</sup>)/(6.2 × 10<sup>−10</sup>) = 1.6 × 10<sup>−5</sup>; [OH<sup>−</sup>] = √((1.6 × 10<sup>−5</sup>)(0.0500)) = 9.0 × 10<sup>−4</sup> M; pOH = 3.05",
+          "result": "pH = 10.95"
+        },
+        {
+          "situation": "<p>25.0 mL of 0.100 M HNO<sub>3</sub> is titrated to equivalence with 0.100 M KOH at 25 °C. Find the pH.</p>",
+          "setup": "Major species: K<sup>+</sup>, NO<sub>3</sub><sup>−</sup>, H<sub>2</sub>O; neither ion reacts with water, so [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] = 1.0 × 10<sup>−7</sup> M",
+          "result": "pH = 7.00"
+        }
+      ]
+    },
+    {
+      "name": "pH after the equivalence point",
+      "eq": "[OH<sup>−</sup>] = (n<sub>OH<sup>−</sup> added</sub> − n<sub>acid, start</sub>)/(V<sub>a</sub> + V<sub>b</sub>)",
+      "meaning": "n<sub>OH<sup>−</sup> added</sub> = M<sub>b</sub>V<sub>b</sub> (mol); n<sub>acid, start</sub> = moles of monoprotic acid originally in the flask (mol); V<sub>a</sub> + V<sub>b</sub> = total volume (L). For a base titrated with strong acid: [H<sub>3</sub>O<sup>+</sup>] = (n<sub>H<sub>3</sub>O<sup>+</sup> added</sub> − n<sub>base, start</sub>)/(V<sub>a</sub> + V<sub>b</sub>)",
+      "why": "<p>Past the equivalence point every proton of the analyte is gone, so the OH<sup>−</sup> from the buret has nothing left to react with and simply accumulates. The excess is the moles added minus the moles that were needed to reach equivalence, spread through the total volume. The A<sup>−</sup> in the flask also makes a little OH<sup>−</sup>, but about 10<sup>−6</sup> M is negligible next to an excess of 10<sup>−3</sup> to 10<sup>−2</sup> M, and the excess OH<sup>−</sup> pushes A<sup>−</sup> + H<sub>2</sub>O ⇌ HA + OH<sup>−</sup> back to the left anyway.</p><p>That is why the weak-acid and strong-acid curves lie on top of each other after equivalence: in both flasks the pH is set by the same excess of NaOH. Far past equivalence the pH creeps toward the pH of the titrant itself (13.00 for 0.100 M NaOH) but never quite reaches it, because the titrant keeps being diluted by the liquid already in the flask.</p>",
+      "when": "Use it once V<sub>b</sub> &gt; V<sub>eq</sub>, for a strong titrant, with a weak or strong analyte. Do not use it at or before equivalence.",
+      "forms": [
+        "pH = 14.00 + log[(n<sub>OH<sup>−</sup> added</sub> − n<sub>acid</sub>)/(V<sub>a</sub> + V<sub>b</sub>)] at 25 °C"
+      ],
+      "setups": [
+        {
+          "situation": "<p>25.0 mL of 0.100 M CH<sub>3</sub>COOH after 30.0 mL of 0.100 M NaOH has been added. Find the pH.</p>",
+          "setup": "excess OH<sup>−</sup> = (0.0300 L)(0.100 M) − 0.00250 mol = 0.00050 mol; [OH<sup>−</sup>] = 0.00050 mol ÷ 0.0550 L = 0.0091 M; pOH = 2.04",
+          "result": "pH = 11.96 (identical to the HCl titration at 30.0 mL)"
+        },
+        {
+          "situation": "<p>25.0 mL of 0.100 M NH<sub>3</sub> after 35.0 mL of 0.100 M HCl has been added. Find the pH.</p>",
+          "setup": "excess H<sub>3</sub>O<sup>+</sup> = (0.0350 L)(0.100 M) − 0.00250 mol = 0.00100 mol; [H<sub>3</sub>O<sup>+</sup>] = 0.00100 mol ÷ 0.0600 L = 0.0167 M",
+          "result": "pH = 1.78"
+        },
+        {
+          "situation": "<p>Formic acid, 30.0 mL of 0.100 M, after 25.0 mL of 0.150 M NaOH (equivalence was at 20.0 mL).</p>",
+          "setup": "excess OH<sup>−</sup> = (0.150 M)(0.0250 L − 0.0200 L) = 7.5 × 10<sup>−4</sup> mol; [OH<sup>−</sup>] = 7.5 × 10<sup>−4</sup> mol ÷ 0.0550 L = 0.0136 M; pOH = 1.87",
+          "result": "pH = 12.13"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "titration",
+      "def": "A procedure in which a solution of known concentration is added in measured amounts to react completely with an analyte, to determine the analyte's amount."
+    },
+    {
+      "term": "titrant",
+      "def": "The solution of known concentration added from the buret, usually a strong base or strong acid."
+    },
+    {
+      "term": "analyte",
+      "def": "The solution in the flask whose amount or concentration is being determined."
+    },
+    {
+      "term": "titration curve",
+      "def": "A graph of pH (vertical axis) against volume of titrant added (horizontal axis)."
+    },
+    {
+      "term": "equivalence point",
+      "def": "The point at which the moles of titrant added are stoichiometrically equal to the moles of analyte originally present."
+    },
+    {
+      "term": "end point",
+      "def": "The point at which the indicator changes color; ideally very close to the equivalence point."
+    },
+    {
+      "term": "half-equivalence point",
+      "def": "The point at which half the equivalence volume has been added; for a weak acid [HA] = [A<sup>−</sup>] and pH = pK<sub>a</sub>."
+    },
+    {
+      "term": "buffer region",
+      "def": "The flat part of a weak acid or weak base titration curve before the equivalence point, where both members of the conjugate pair are present in substantial amounts."
+    },
+    {
+      "term": "acid–base indicator",
+      "def": "A weak acid, HIn, whose acid form and conjugate base form In<sup>−</sup> have different colors; it changes color over about pK<sub>a</sub> ± 1."
+    },
+    {
+      "term": "monoprotic acid",
+      "def": "An acid with one acidic proton per molecule, such as HCl or CH<sub>3</sub>COOH."
+    },
+    {
+      "term": "polyprotic acid",
+      "def": "An acid with two or more acidic protons per molecule, such as H<sub>2</sub>C<sub>2</sub>O<sub>4</sub> or H<sub>3</sub>PO<sub>4</sub>; it loses them one at a time, with K<sub>a1</sub> &gt; K<sub>a2</sub> &gt; …"
+    },
+    {
+      "term": "amphoteric species",
+      "def": "A species that can act as an acid or a base, such as HA<sup>−</sup> at the first equivalence point of a diprotic acid."
+    }
+  ],
+  "examples": [
+    {
+      "title": "A whole weak-acid titration, point by point",
+      "problem": "<p>30.0 mL of 0.100 M formic acid, HCOOH (K<sub>a</sub> = 1.8 × 10<sup>−4</sup>), is titrated with 0.150 M NaOH at 25 °C. Find the equivalence volume and the pH (a) before any base is added, (b) at the half-equivalence point, (c) at the equivalence point and (d) after 25.0 mL of NaOH.</p>",
+      "steps": [
+        "<p><b>Equivalence volume first</b>, because every other point is located relative to it. n<sub>HCOOH</sub> = 0.0300 L × 0.100 M = 3.00 × 10<sup>−3</sup> mol. V<sub>eq</sub> = 3.00 × 10<sup>−3</sup> mol ÷ 0.150 M = 0.0200 L = 20.0 mL.</p>",
+        "<p><b>(a) Only HCOOH in the flask</b>: a weak acid problem. HCOOH + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + HCOO<sup>−</sup>; K<sub>a</sub> = x<sup>2</sup>/(0.100 − x) ≈ x<sup>2</sup>/0.100, so x = √((1.8 × 10<sup>−4</sup>)(0.100)) = 4.2 × 10<sup>−3</sup> M. Check: 4.2% of 0.100 M, under 5%, so the approximation holds. pH = 2.37.</p>",
+        "<p><b>(b) Half-equivalence, 10.0 mL:</b> half of the HCOOH has become HCOO<sup>−</sup>, so [HCOOH] = [HCOO<sup>−</sup>] and pH = pK<sub>a</sub> = −log(1.8 × 10<sup>−4</sup>) = 3.74.</p>",
+        "<p><b>(c) Equivalence, 20.0 mL:</b> only HCOO<sup>−</sup> (and Na<sup>+</sup>) remain. [HCOO<sup>−</sup>] = 3.00 × 10<sup>−3</sup> mol ÷ (0.0300 + 0.0200) L = 0.0600 M.</p>",
+        "<p>HCOO<sup>−</sup> is a weak base: K<sub>b</sub> = (1.0 × 10<sup>−14</sup>)/(1.8 × 10<sup>−4</sup>) = 5.6 × 10<sup>−11</sup>. [OH<sup>−</sup>] = √((5.6 × 10<sup>−11</sup>)(0.0600)) = 1.8 × 10<sup>−6</sup> M, pOH = 5.74, pH = 8.26. Above 7, as it must be for a weak acid.</p>",
+        "<p><b>(d) 25.0 mL, past equivalence:</b> excess OH<sup>−</sup> = 0.150 M × (0.0250 − 0.0200) L = 7.5 × 10<sup>−4</sup> mol in 0.0550 L, so [OH<sup>−</sup>] = 0.0136 M, pOH = 1.87, pH = 12.13.</p>"
+      ],
+      "answer": "V<sub>eq</sub> = 20.0 mL; pH (a) 2.37, (b) 3.74, (c) 8.26, (d) 12.13"
+    },
+    {
+      "title": "Identifying an unknown acid from its titration",
+      "problem": "<p>0.305 g of an unknown solid monoprotic acid is dissolved in 50.0 mL of water and titrated with 0.100 M NaOH. The equivalence point is at 25.0 mL, and the pH after 12.5 mL is 4.20. Find (a) the molar mass, (b) K<sub>a</sub> and (c) the pH at the equivalence point.</p>",
+      "steps": [
+        "<p><b>What links the data?</b> The equivalence volume gives moles (stoichiometry); the half-equivalence pH gives pK<sub>a</sub>; the two together predict the equivalence pH.</p>",
+        "<p><b>(a)</b> At equivalence n<sub>acid</sub> = n<sub>OH<sup>−</sup></sub> = 0.0250 L × 0.100 M = 2.50 × 10<sup>−3</sup> mol. Molar mass = 0.305 g ÷ 2.50 × 10<sup>−3</sup> mol = 122 g/mol. (The 50.0 mL of water does not enter: it changes no moles.)</p>",
+        "<p><b>(b)</b> 12.5 mL is half of 25.0 mL, so [HA] = [A<sup>−</sup>] there and pK<sub>a</sub> = 4.20. K<sub>a</sub> = 10<sup>−4.20</sup> = 6.3 × 10<sup>−5</sup>.</p>",
+        "<p><b>(c)</b> At equivalence, 2.50 × 10<sup>−3</sup> mol A<sup>−</sup> is in 50.0 + 25.0 = 75.0 mL, so [A<sup>−</sup>] = 0.0333 M. K<sub>b</sub> = (1.0 × 10<sup>−14</sup>)/(6.3 × 10<sup>−5</sup>) = 1.6 × 10<sup>−10</sup>.</p>",
+        "<p>[OH<sup>−</sup>] = √((1.6 × 10<sup>−10</sup>)(0.0333)) = 2.3 × 10<sup>−6</sup> M; pOH = 5.64; pH = 8.36.</p>"
+      ],
+      "answer": "(a) 122 g/mol; (b) K<sub>a</sub> = 6.3 × 10<sup>−5</sup>; (c) pH = 8.36 at equivalence"
+    },
+    {
+      "title": "Same volume, different pH (free-response style)",
+      "problem": "<p>A student titrates 25.0 mL of 0.10 M HCl and, separately, 25.0 mL of 0.10 M CH<sub>3</sub>COOH with 0.10 M NaOH. (a) Explain why both titrations need the same volume of NaOH to reach the equivalence point. (b) Explain why the pH at the equivalence point is 7.00 for HCl but above 7 for CH<sub>3</sub>COOH (25 °C).</p>",
+      "steps": [
+        "<p><b>(a) Claim:</b> both need 25 mL of NaOH. <b>Evidence:</b> both flasks contain (0.025 L)(0.10 M) = 0.0025 mol of acid. <b>Reasoning:</b> OH<sup>−</sup> reacts completely, one for one, with either acid, including the weak acid (CH<sub>3</sub>COOH + OH<sup>−</sup> → CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O has K ≈ 10<sup>9</sup>). The equivalence point depends on the moles of acid, not on how much of it is ionized beforehand.</p>",
+        "<p><b>(b) HCl:</b> at equivalence the flask holds only Na<sup>+</sup>, Cl<sup>−</sup> and H<sub>2</sub>O. Cl<sup>−</sup> is the conjugate base of a strong acid and does not accept protons from water, and Na<sup>+</sup> does not react either, so [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] and pH = 7.00.</p>",
+        "<p><b>CH<sub>3</sub>COOH:</b> at equivalence the flask holds Na<sup>+</sup> and CH<sub>3</sub>COO<sup>−</sup>. Acetate is the conjugate base of a weak acid, so it accepts protons from water: CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>COOH(aq) + OH<sup>−</sup>(aq). The OH<sup>−</sup> produced makes [OH<sup>−</sup>] &gt; [H<sub>3</sub>O<sup>+</sup>], so pH &gt; 7.</p>",
+        "<p><b>What earns the points:</b> naming the major species at equivalence, writing the reaction of the conjugate base with water, and saying that it produces OH<sup>−</sup>. \"Because acetic acid is weak\" on its own is not enough.</p>"
+      ],
+      "answer": "Equal moles of acid need equal moles of OH<sup>−</sup>; at equivalence Cl<sup>−</sup> is neutral but CH<sub>3</sub>COO<sup>−</sup> reacts with water to make OH<sup>−</sup>, so that solution is basic"
+    },
+    {
+      "title": "Reading a diprotic titration curve",
+      "problem": "<p>20.0 mL of a solution of the diprotic acid H<sub>2</sub>X is titrated with 0.100 M NaOH. The curve is shown. (a) How many acidic protons does H<sub>2</sub>X have, and what is its concentration? (b) Estimate pK<sub>a1</sub> and pK<sub>a2</sub>. (c) Identify the major X-containing species at points P, Q, R, S, T and U.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Titration curve of 20.0 mL of H2X with 0.100 M NaOH. P at 0 mL, pH 2.26. Q at 8.0 mL, pH 3.41. A first steep rise around 16.0 mL, point R at pH 5.60. S at 24.0 mL, pH 7.80. A second steep rise around 32.0 mL, point T at pH 10.14. U at 36.0 mL, pH 11.85.",
+          "xLabel": "Volume of 0.100 M NaOH added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 40,
+            "ticks": [
+              0,
+              8,
+              16,
+              24,
+              32,
+              40
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  2.26
+                ],
+                [
+                  1,
+                  2.48
+                ],
+                [
+                  2,
+                  2.66
+                ],
+                [
+                  4,
+                  2.96
+                ],
+                [
+                  6,
+                  3.2
+                ],
+                [
+                  8,
+                  3.41
+                ],
+                [
+                  10,
+                  3.63
+                ],
+                [
+                  12,
+                  3.88
+                ],
+                [
+                  14,
+                  4.25
+                ],
+                [
+                  15,
+                  4.58
+                ],
+                [
+                  15.5,
+                  4.88
+                ],
+                [
+                  16,
+                  5.6
+                ],
+                [
+                  16.5,
+                  6.33
+                ],
+                [
+                  17,
+                  6.63
+                ],
+                [
+                  18,
+                  6.96
+                ],
+                [
+                  20,
+                  7.32
+                ],
+                [
+                  22,
+                  7.58
+                ],
+                [
+                  24,
+                  7.8
+                ],
+                [
+                  26,
+                  8.02
+                ],
+                [
+                  28,
+                  8.28
+                ],
+                [
+                  30,
+                  8.64
+                ],
+                [
+                  31,
+                  8.97
+                ],
+                [
+                  31.5,
+                  9.28
+                ],
+                [
+                  32,
+                  10.14
+                ],
+                [
+                  32.5,
+                  10.99
+                ],
+                [
+                  33,
+                  11.28
+                ],
+                [
+                  34,
+                  11.57
+                ],
+                [
+                  36,
+                  11.85
+                ],
+                [
+                  38,
+                  12.01
+                ],
+                [
+                  40,
+                  12.12
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 0,
+              "y": 2.26,
+              "text": "P"
+            },
+            {
+              "x": 8,
+              "y": 3.41,
+              "text": "Q"
+            },
+            {
+              "x": 16,
+              "y": 5.6,
+              "text": "R"
+            },
+            {
+              "x": 24,
+              "y": 7.8,
+              "text": "S"
+            },
+            {
+              "x": 32,
+              "y": 10.14,
+              "text": "T"
+            },
+            {
+              "x": 36,
+              "y": 11.85,
+              "text": "U"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "steps": [
+        "<p><b>(a) Count the jumps:</b> two steep rises, at 16.0 mL and 32.0 mL, so two acidic protons are titrated. The second equivalence volume is exactly twice the first, as it must be.</p>",
+        "<p><b>Concentration from the first equivalence point</b> (one OH<sup>−</sup> per H<sub>2</sub>X): n = 0.0160 L × 0.100 M = 1.60 × 10<sup>−3</sup> mol; [H<sub>2</sub>X] = 1.60 × 10<sup>−3</sup> mol ÷ 0.0200 L = 0.0800 M. (Using the second: 0.0320 L × 0.100 M ÷ 2 gives the same moles.)</p>",
+        "<p><b>(b)</b> Half of the first equivalence volume is 8.0 mL (point Q): pH ≈ 3.4, so pK<sub>a1</sub> ≈ 3.4. Halfway between the two equivalence points is 24.0 mL (point S): pH ≈ 7.8, so pK<sub>a2</sub> ≈ 7.8.</p>",
+        "<p><b>(c) Species, region by region:</b> P, nothing added: H<sub>2</sub>X. Q: equal amounts of H<sub>2</sub>X and HX<sup>−</sup> (first buffer). R, first equivalence: HX<sup>−</sup>. S: equal amounts of HX<sup>−</sup> and X<sup>2−</sup> (second buffer). T, second equivalence: X<sup>2−</sup>. U, past the second equivalence: X<sup>2−</sup>, with excess OH<sup>−</sup>.</p>",
+        "<p><b>Sense check:</b> at R the major species HX<sup>−</sup> can act as an acid or a base, and the pH (5.6) lies between pK<sub>a1</sub> and pK<sub>a2</sub>; at T the only major species is the base X<sup>2−</sup>, so the pH is well above 7.</p>"
+      ],
+      "answer": "Two protons, 0.0800 M; pK<sub>a1</sub> ≈ 3.4, pK<sub>a2</sub> ≈ 7.8; P H<sub>2</sub>X, Q H<sub>2</sub>X = HX<sup>−</sup>, R HX<sup>−</sup>, S HX<sup>−</sup> = X<sup>2−</sup>, T X<sup>2−</sup>, U X<sup>2−</sup> + OH<sup>−</sup>"
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "The pH at the equivalence point is always 7.",
+      "right": "It is 7.00 (at 25 °C) only for strong acid–strong base. A weak acid gives a basic equivalence point (A<sup>−</sup> left); a weak base gives an acidic one (HB<sup>+</sup> left)."
+    },
+    {
+      "wrong": "Reading pK<sub>a</sub> as the pH at the equivalence point.",
+      "right": "Find the equivalence volume, halve it, and read the pH at that volume: pH = pK<sub>a</sub> at the half-equivalence point."
+    },
+    {
+      "wrong": "Reporting the half-equivalence pH of a weak-base titration as pK<sub>b</sub>.",
+      "right": "That pH is pK<sub>a</sub> of HB<sup>+</sup>; pK<sub>b</sub> = 14.00 − pH at 25 °C."
+    },
+    {
+      "wrong": "A weak acid needs less base to reach equivalence than a strong acid of the same concentration and volume.",
+      "right": "Same moles of acid, same moles of OH<sup>−</sup>, same equivalence volume; strength changes only the shape of the curve."
+    },
+    {
+      "wrong": "Using only the analyte volume to find the conjugate's concentration at equivalence.",
+      "right": "The conjugate is dissolved in the analyte plus the titrant: C = n/(V<sub>a</sub> + V<sub>eq</sub>)."
+    },
+    {
+      "wrong": "Using the Henderson–Hasselbalch equation at the start of a weak-acid titration or at the equivalence point.",
+      "right": "At the start there is no A<sup>−</sup> (use K<sub>a</sub>); at equivalence there is no HA (use K<sub>b</sub> of A<sup>−</sup>); H–H works only in the buffer region between."
+    },
+    {
+      "wrong": "For a diprotic acid, the second equivalence point is at 1.5 times the first equivalence volume.",
+      "right": "Each proton needs the same moles of OH<sup>−</sup>, so the second equivalence point is at twice the first volume; 1.5 times is where pH = pK<sub>a2</sub>."
+    },
+    {
+      "wrong": "The end point and the equivalence point are the same thing.",
+      "right": "The equivalence point is stoichiometric (equal moles); the end point is where the indicator changes color. A well-chosen indicator makes them nearly coincide."
+    }
+  ],
+  "details": [
+    "The titrant (known concentration) is in the buret; the analyte (known volume, unknown amount) is in the flask. A buret is read to ±0.01 mL.",
+    "Adding water to the analyte before titrating does not change the equivalence volume. For a weak acid it raises the starting pH slightly, but the pH at half-equivalence is still pK<sub>a</sub>.",
+    "The equivalence point is the steepest point of the curve; the half-equivalence point is the flattest point of the buffer region.",
+    "The weaker the acid, the higher its starting pH, the higher its half-equivalence pH, the smaller its jump and the higher its equivalence-point pH.",
+    "More concentrated analyte and titrant give a taller vertical jump; the equivalence volume depends only on the moles.",
+    "After the equivalence point, curves for a weak and a strong acid of equal amount coincide, because excess OH<sup>−</sup> sets the pH in both.",
+    "Far past equivalence the pH approaches, but never reaches, the pH of the titrant itself (13.00 for 0.100 M NaOH).",
+    "A strong acid–strong base titration has no buffer region, and the pH at its half-way volume is not a pK<sub>a</sub>.",
+    "pH = pK<sub>a</sub> at half-equivalence, not \"half of the equivalence-point pH\".",
+    "For a polyprotic acid, K<sub>a1</sub> &gt; K<sub>a2</sub> &gt; K<sub>a3</sub>: each proton is harder to remove than the one before, because it leaves a more negative ion.",
+    "Equivalence volumes of a polyprotic acid are equally spaced (V, 2V, 3V); half-equivalence points sit at ½V, 1½V, 2½V and give pK<sub>a1</sub>, pK<sub>a2</sub>, pK<sub>a3</sub>.",
+    "At the first equivalence point of a diprotic acid the major species HA<sup>−</sup> is amphoteric, and the pH is roughly midway between pK<sub>a1</sub> and pK<sub>a2</sub>.",
+    "A very weak last proton may give no visible jump: the third proton of H<sub>3</sub>PO<sub>4</sub> (pK<sub>a3</sub> about 12.4) does not show a clear third equivalence point when titrated with 0.1 M NaOH.",
+    "Calculating every species' concentration along a polyprotic curve is not assessed; identifying which species are present in large or small amounts is.",
+    "Indicator color-change ranges are given in exam questions; an indicator changes color over about pK<sub>a</sub> ± 1 of the indicator."
+  ],
+  "exam": "<p>Titration curves appear on almost every AP exam. Multiple-choice questions show a curve and ask you to identify the equivalence point, read pK<sub>a</sub> at half-equivalence, decide whether the analyte is a strong or weak acid or base, name the major species at a marked point, or pick the curve that matches a description (for example, the same acid at a different concentration, or a weaker acid). Free-response questions typically give titration data and ask you to <b>calculate</b> the analyte's concentration or molar mass from the equivalence volume (show n = M × V and the mole ratio), <b>determine</b> K<sub>a</sub> from the half-equivalence pH (state that [HA] = [A<sup>−</sup>] there), <b>calculate</b> the pH at a point (identify the region first), and <b>explain</b> why the equivalence-point pH is above or below 7 (name the conjugate species and write its reaction with water). For polyprotic acids, expect to count acidic protons from the number of jumps, find the second equivalence volume, and identify the dominant species in each region.</p>",
+  "checks": [
+    {
+      "q": "<p>A solution of the weak base methylamine, CH<sub>3</sub>NH<sub>2</sub>, is titrated with HCl. At 25 °C, the pH at the equivalence point is</p>",
+      "choices": [
+        "below 7",
+        "exactly 7",
+        "above 7"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. At equivalence the major species is CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>, the conjugate acid of a weak base, which donates protons to water and makes the solution acidic.",
+        "pH 7 at equivalence happens only when both the acid and the base are strong, so that only spectator ions remain.",
+        "The base has been completely converted to its conjugate acid by the HCl; no excess base remains at the equivalence point."
+      ]
+    },
+    {
+      "q": "<p>In the titration of a weak acid HA with NaOH, the equivalence point is at 30.0 mL and pH 8.90, and the pH after 15.0 mL is 5.20. What is K<sub>a</sub> of HA?</p>",
+      "choices": [
+        "1.3 × 10<sup>−9</sup>",
+        "1.6 × 10<sup>−9</sup>",
+        "6.3 × 10<sup>−6</sup>"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This uses the equivalence-point pH (10<sup>−8.90</sup>). At equivalence there is no HA left, so the pH there is not pK<sub>a</sub>.",
+        "This treats 5.20 as pOH or pK<sub>b</sub> (10<sup>−(14.00 − 5.20)</sup>). At half-equivalence, pH itself equals pK<sub>a</sub> of the acid.",
+        "Correct. 15.0 mL is half of 30.0 mL, so [HA] = [A<sup>−</sup>] and pH = pK<sub>a</sub> = 5.20; K<sub>a</sub> = 10<sup>−5.20</sup> = 6.3 × 10<sup>−6</sup>."
+      ]
+    },
+    {
+      "q": "<p>25.0 mL of 0.10 M HCl and 25.0 mL of 0.10 M HF are each titrated with 0.10 M NaOH. How do the volumes of NaOH needed to reach the equivalence points compare?</p>",
+      "choices": [
+        "HCl needs more, because it is a strong acid",
+        "Both need the same volume",
+        "HF needs more, because its protons are held more tightly"
+      ],
+      "answer": 1,
+      "rationales": [
+        "Strength affects how much the acid ionizes in water, not how many protons OH<sup>−</sup> can remove: OH<sup>−</sup> removes every proton of both.",
+        "Correct. Both flasks contain 0.0025 mol of monoprotic acid, and OH<sup>−</sup> reacts completely with each, so both need 0.0025 mol (25 mL) of NaOH.",
+        "OH<sup>−</sup> removes the protons of HF completely (K ≈ 10<sup>10</sup>); a tightly held proton changes the curve's shape, not the moles of base required."
+      ]
+    },
+    {
+      "q": "<p>A diprotic acid H<sub>2</sub>A reaches its first equivalence point after 20.0 mL of NaOH. At what total volume of NaOH is pH = pK<sub>a2</sub>?</p>",
+      "choices": [
+        "10.0 mL",
+        "20.0 mL",
+        "30.0 mL",
+        "40.0 mL"
+      ],
+      "answer": 2,
+      "rationales": [
+        "At 10.0 mL, [H<sub>2</sub>A] = [HA<sup>−</sup>], so pH = pK<sub>a1</sub>, not pK<sub>a2</sub>.",
+        "At 20.0 mL (first equivalence) the major species is HA<sup>−</sup>; the pH lies between pK<sub>a1</sub> and pK<sub>a2</sub>.",
+        "Correct. Halfway between the first (20.0 mL) and second (40.0 mL) equivalence points, half the HA<sup>−</sup> has become A<sup>2−</sup>, so [HA<sup>−</sup>] = [A<sup>2−</sup>] and pH = pK<sub>a2</sub>.",
+        "40.0 mL is the second equivalence point, where A<sup>2−</sup> is the major species; no HA<sup>−</sup> buffer partner remains."
+      ]
+    },
+    {
+      "q": "<p>At the first equivalence point in the titration of a diprotic acid H<sub>2</sub>A with NaOH, which A-containing species is present in the greatest amount?</p>",
+      "choices": [
+        "H<sub>2</sub>A",
+        "A<sup>2−</sup>",
+        "equal amounts of H<sub>2</sub>A and HA<sup>−</sup>",
+        "HA<sup>−</sup>"
+      ],
+      "answer": 3,
+      "rationales": [
+        "All the H<sub>2</sub>A has lost its first proton by the first equivalence point; only a small amount remains.",
+        "A<sup>2−</sup> becomes the major species only at the second equivalence point, after a second equal volume of NaOH.",
+        "Equal amounts of H<sub>2</sub>A and HA<sup>−</sup> exist at half of the first equivalence volume, where pH = pK<sub>a1</sub>.",
+        "Correct. One OH<sup>−</sup> per H<sub>2</sub>A has been added, converting essentially all H<sub>2</sub>A into HA<sup>−</sup>."
+      ]
+    },
+    {
+      "q": "<p>Before titrating 25.0 mL of 0.10 M acetic acid with NaOH, a student adds 50 mL of distilled water to the flask. Compared with titrating without the water, how are the equivalence volume and the pH at half-equivalence affected?</p>",
+      "choices": [
+        "Both stay the same",
+        "The equivalence volume increases; the half-equivalence pH stays the same",
+        "The equivalence volume stays the same; the half-equivalence pH increases",
+        "Both increase"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Water adds no acid, so the moles (and the equivalence volume) are unchanged; at half-equivalence [HA] = [A<sup>−</sup>] still, so pH = pK<sub>a</sub> still.",
+        "The equivalence volume depends on the moles of acid, which the water does not change.",
+        "Dilution changes both [HA] and [A<sup>−</sup>] by the same factor, so their ratio stays 1 and pH = pK<sub>a</sub> at half-equivalence.",
+        "Neither the moles of acid nor the 1 : 1 ratio at half-equivalence depends on the added water."
+      ]
+    }
+  ],
+  "summary": [
+    "A titration curve plots pH against volume of titrant; its jump marks the equivalence point.",
+    "At the equivalence point of a monoprotic titration, moles of titrant added = moles of analyte originally present (M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub>), whether the analyte is strong or weak.",
+    "At the half-equivalence point of a weak acid titration [HA] = [A<sup>−</sup>], so pH = pK<sub>a</sub> (for a weak base, pH = pK<sub>a</sub> of HB<sup>+</sup>).",
+    "Equivalence-point pH is 7.00 for strong–strong (25 °C), above 7 for a weak acid (A<sup>−</sup> is a weak base) and below 7 for a weak base (HB<sup>+</sup> is a weak acid).",
+    "Between the start and equivalence a weak-acid titration is a buffer; past equivalence excess titrant sets the pH.",
+    "A polyprotic acid shows one jump per acidic proton at equally spaced volumes, with pH = pK<sub>a1</sub>, pK<sub>a2</sub>, … halfway to each, and the two forms around the proton being removed dominate each region.",
+    "An indicator works when its pK<sub>a</sub> is close to the equivalence-point pH, so its color changes in the steep part of the curve."
+  ]
+}

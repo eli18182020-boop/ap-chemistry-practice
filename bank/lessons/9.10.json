@@ -1,0 +1,509 @@
+{
+  "kind": "lesson",
+  "topic": "9.10",
+  "minutes": 35,
+  "hook": "A fresh flashlight battery and one that has been running all night contain the same metals and the same chemical reaction, yet one pushes current and the other cannot. Nothing has run out of electrons, so why does a battery die, and why does its voltage stay almost constant for most of its life before it suddenly drops?",
+  "goals": [
+    "Explain why the standard cell potential E° is the potential of a cell at Q = 1, and write Q for a cell reaction",
+    "Predict whether a cell's potential is greater or less than E° from the concentrations, by comparing Q with 1",
+    "Explain why the potential of a working galvanic cell falls to zero as Q increases toward K",
+    "Use the Nernst equation qualitatively (and estimate with it) to justify the direction and approximate size of a change in E",
+    "Identify the anode, the cathode, the direction of electron flow and the ion flow in a concentration cell",
+    "Justify a change in cell potential with Q and K rather than with Le Châtelier's principle"
+  ],
+  "builds": ["7.3", "9.5", "9.8", "9.9"],
+  "sections": [
+    {
+      "heading": "Standard is a special case, not the normal case",
+      "body": "<p>In topic 9.9 you calculated standard cell potentials from a table: E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>. The degree sign promises <b>standard conditions</b>: every dissolved species at 1 M and every gas at 1 atm (the tables are for 25 °C). The standard Zn/Cu cell, for example, reads 1.10 V.</p><p>Now write the <b>reaction quotient</b> Q for the cell reaction. Q has the same form as K (topic 7.3): product concentrations over reactant concentrations, each raised to its coefficient, with solids and pure liquids left out. For the Zn/Cu cell</p><p>Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s) &nbsp;&nbsp; Q = [Zn<sup>2+</sup>] / [Cu<sup>2+</sup>]</p><p>Under standard conditions every concentration is 1 M, so every factor in Q is 1 and <b>Q = 1</b>. That is all E° is: the potential of the cell at the one particular composition where Q = 1.</p><p>Real cells are almost never at that composition. A battery is made with whatever concentrations work best, and its composition changes every second it runs, because reactants are used up and products pile up. The potential under actual conditions is written <b>E</b> (or E<sub>cell</sub>), without the degree sign. This topic answers two questions: how does E differ from E°, and why?</p><p>Notice that the zinc and copper metals do not appear in Q. Using a bigger zinc strip gives the cell more zinc to use up (a longer life) but does not change its voltage.</p>",
+      "figures": [
+        {
+          "type": "cell",
+          "alt": "A standard zinc–copper galvanic cell. The left beaker holds a zinc electrode in 1.0 M zinc nitrate and is labeled anode; the right beaker holds a copper electrode in 1.0 M copper(II) nitrate and is labeled cathode. A potassium nitrate salt bridge joins them, the voltmeter reads 1.10 V, electrons move through the wire from left to right, and in the salt bridge anions move left and cations move right.",
+          "mode": "galvanic",
+          "left": { "electrode": "Zn", "solution": "1.0 M Zn(NO<sub>3</sub>)<sub>2</sub>", "label": "Anode" },
+          "right": { "electrode": "Cu", "solution": "1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>", "label": "Cathode" },
+          "bridge": "KNO<sub>3</sub>(aq)",
+          "device": "voltmeter",
+          "reading": "1.10 V",
+          "electrons": "left-to-right",
+          "ions": { "anions": "left", "cations": "right" }
+        }
+      ],
+      "callout": { "kind": "key", "text": "E° is the cell potential when Q = 1 (all solutes 1 M, all gases 1 atm). Any other composition gives a different E." },
+      "covers": ["9.10.A.3"]
+    },
+    {
+      "heading": "The cell potential is a push toward equilibrium",
+      "body": "<p>What does a voltmeter actually measure? It measures how hard the cell reaction pushes electrons through the wire. In 9.9 you met the link between this push and free energy, ΔG° = −nFE°. The same link holds at any composition, not only the standard one: <b>ΔG = −nFE</b>, where ΔG (no degree sign) is the free-energy change for the reaction starting from the mixture that is actually in the cell.</p><p>From Unit 7 you know where a reaction mixture is headed:</p><ul><li>Q &lt; K: the mixture has too much reactant, so the forward reaction is favored (ΔG &lt; 0). The farther Q is below K, the stronger the push.</li><li>Q = K: the mixture is at equilibrium. There is no push at all: ΔG = 0, so <b>E = 0</b>.</li><li>Q &gt; K: the reverse reaction is favored (ΔG &gt; 0, E &lt; 0). The cell would run backward, and the electrodes would swap roles.</li></ul><p>So a cell potential is a measure of <b>distance from equilibrium</b>. A picture that helps: two water tanks joined by a pipe at the bottom. If one level is much higher, water rushes through the pipe. As water flows, the levels approach each other and the push weakens, until the levels are equal and the flow stops. The water level difference is the cell potential, the flow is the current, and equal levels are equilibrium.</p><p>The graph shows this for the Zn/Cu cell, whose K is about 1.6 × 10<sup>37</sup> at 25 °C (from ln K = nFE°/RT, topic 9.9). E is plotted against log Q. At Q = 1 (log Q = 0) the line passes through E° = 1.10 V. As Q rises toward K, E falls steadily and reaches 0 exactly at Q = K (log Q ≈ 37.2). Beyond K, E is negative. Read the graph from right to left, too: the farther Q is below K, the larger E.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of cell potential E in volts against log Q for the zinc–copper cell at 25 °C. The points lie on a straight falling line: E is 1.25 V at log Q = −5, 1.10 V at log Q = 0 (marked E° at Q = 1), 0.80 V at log Q = 10, 0.51 V at log Q = 20, 0.21 V at log Q = 30, 0 V at log Q = 37.2 (marked Q = K) and −0.08 V at log Q = 40.",
+          "xLabel": "log Q",
+          "yLabel": "Cell potential E (V)",
+          "x": { "min": -5, "max": 40, "ticks": [-5, 0, 10, 20, 30, 40] },
+          "y": { "min": -0.2, "max": 1.4, "ticks": [-0.2, 0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2, 1.4] },
+          "series": [
+            { "name": "Zn/Cu cell, n = 2", "pts": [[-5, 1.248], [0, 1.10], [10, 0.804], [20, 0.509], [30, 0.213], [37.2, 0], [40, -0.083]], "mode": "line" }
+          ],
+          "marks": [
+            { "x": 0, "y": 1.10, "text": "E° at Q = 1" },
+            { "x": 37.2, "y": 0, "text": "Q = K" }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": { "kind": "key", "text": "The farther the cell is from equilibrium, the larger the magnitude of E. At equilibrium (Q = K), E = 0." },
+      "covers": ["9.10.A.1", "9.10.A.3"]
+    },
+    {
+      "heading": "Farther from equilibrium or closer: comparing Q with 1",
+      "body": "<p>For a galvanic cell E° &gt; 0, so K &gt; 1. The standard mixture (Q = 1) therefore sits on the reactant side of equilibrium: Q has to grow from 1 up to K. Any change in concentration moves Q one way or the other along that road.</p><ul><li><b>Q &lt; 1</b> (more reactant ion or less product ion than standard): Q is even farther below K than in the standard cell. The cell is farther from equilibrium, so <b>E &gt; E°</b>.</li><li><b>Q &gt; 1</b> (less reactant ion or more product ion): Q is closer to K. The cell is closer to equilibrium, so <b>E &lt; E°</b>.</li><li><b>Q = 1</b>: E = E°, even if the concentrations are not 1 M (for example 0.10 M Zn<sup>2+</sup> with 0.10 M Cu<sup>2+</sup>).</li></ul><p>The table applies this to the Zn/Cu cell. Notice the last row of each kind: adding a solid changes nothing, and diluting both solutions equally changes Q only when the coefficients of the two ions differ. For 2 Ag<sup>+</sup>(aq) + Cu(s) → 2 Ag(s) + Cu<sup>2+</sup>(aq), Q = [Cu<sup>2+</sup>]/[Ag<sup>+</sup>]<sup>2</sup>; diluting both from 1.0 M to 0.10 M gives Q = 0.10/(0.10)<sup>2</sup> = 10, so E drops slightly below E°.</p><p>The second figure is a Zn/Cu cell built with 0.10 M Zn<sup>2+</sup> and 1.0 M Cu<sup>2+</sup>: Q = 0.10, less than 1, and the voltmeter reads 1.13 V, a little above 1.10 V.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Effect of changes on the zinc–copper cell, whose Q equals zinc ion concentration over copper(II) ion concentration. Raising copper(II) ion lowers Q and raises E. Lowering zinc ion lowers Q and raises E. Raising zinc ion raises Q and lowers E. Lowering copper(II) ion raises Q and lowers E. Adding zinc or copper metal leaves Q and E unchanged. Diluting both solutions tenfold leaves Q equal to 1 and E unchanged.",
+          "headers": ["Change made", "Effect on Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>]", "Distance from equilibrium", "E compared with E° = 1.10 V"],
+          "rows": [
+            ["Raise [Cu<sup>2+</sup>] (reactant)", "Q decreases (&lt; 1)", "Farther", "E &gt; E°"],
+            ["Lower [Zn<sup>2+</sup>] (product)", "Q decreases (&lt; 1)", "Farther", "E &gt; E°"],
+            ["Raise [Zn<sup>2+</sup>] (product)", "Q increases (&gt; 1)", "Closer", "E &lt; E°"],
+            ["Lower [Cu<sup>2+</sup>] (reactant)", "Q increases (&gt; 1)", "Closer", "E &lt; E°"],
+            ["Add more Zn(s) or Cu(s)", "No change (solids are not in Q)", "Same", "E = E°"],
+            ["Dilute both solutions tenfold", "No change (Q = 0.10/0.10 = 1)", "Same", "E = E°"]
+          ]
+        },
+        {
+          "type": "cell",
+          "alt": "A zinc–copper galvanic cell with 0.10 M zinc nitrate around the zinc anode on the left and 1.0 M copper(II) nitrate around the copper cathode on the right, joined by a potassium nitrate salt bridge. The voltmeter reads 1.13 V and electrons move through the wire from left to right.",
+          "mode": "galvanic",
+          "left": { "electrode": "Zn", "solution": "0.10 M Zn(NO<sub>3</sub>)<sub>2</sub>", "label": "Anode" },
+          "right": { "electrode": "Cu", "solution": "1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>", "label": "Cathode" },
+          "bridge": "KNO<sub>3</sub>(aq)",
+          "device": "voltmeter",
+          "reading": "1.13 V",
+          "electrons": "left-to-right"
+        }
+      ],
+      "callout": { "kind": "tip", "text": "Three moves answer almost every question: write Q, decide whether it is less than, equal to or greater than 1, and say whether that puts the cell farther from or closer to equilibrium than the standard cell." },
+      "covers": ["9.10.A.3"]
+    },
+    {
+      "heading": "Demonstration: watching a battery die",
+      "body": "<p>Run the standard Zn/Cu cell through a light bulb and follow it. Both beakers hold the same volume. Every Cu<sup>2+</sup> ion reduced at the cathode is matched by one Zn<sup>2+</sup> ion produced at the anode (both are 2-electron changes), so [Cu<sup>2+</sup>] falls by exactly as much as [Zn<sup>2+</sup>] rises. Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>] therefore climbs: its top grows and its bottom shrinks.</p><p>The table and graph show what the Nernst equation (next sections) predicts at 25 °C. Two things stand out:</p><ul><li><b>The voltage barely moves for most of the battery's life.</b> Even after 99% of the Cu<sup>2+</sup> is gone, E is still 1.03 V. Because E depends on the <i>logarithm</i> of Q, Q has to change by a factor of ten just to lower E by 0.03 V in this cell.</li><li><b>Then it collapses.</b> As the last Cu<sup>2+</sup> is used up, [Cu<sup>2+</sup>] drops by many powers of ten in a tiny fraction of the battery's life, and Q races toward K. E reaches 0 when Q = K, about 1.6 × 10<sup>37</sup>, when [Cu<sup>2+</sup>] is only about 10<sup>−37</sup> M.</li></ul><p>This is what a <b>dead battery</b> is: a cell that has reached equilibrium. ΔG = 0 and E = 0, so there is no longer a push to move electrons, even though the zinc strip still holds trillions of trillions of electrons. Along the way the zinc anode has lost mass (Zn → Zn<sup>2+</sup>) and the copper cathode has gained mass (Cu<sup>2+</sup> → Cu). E° itself never changed: it is a constant of the reaction, the potential the cell would have if it were put back at Q = 1.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "A standard zinc–copper cell running down at 25 °C, equal volumes. At 0% of copper ion used: copper ion 1.00 M, zinc ion 1.00 M, Q = 1, E = 1.100 V. At 50%: 0.50 M, 1.50 M, Q = 3.0, E = 1.086 V. At 90%: 0.10 M, 1.90 M, Q = 19, E = 1.062 V. At 99%: 0.010 M, 1.99 M, Q = 199, E = 1.032 V. At 99.99%: 1.0 × 10 to the −4 M, 2.00 M, Q = 2.0 × 10 to the 4, E = 0.973 V. At equilibrium: about 1.2 × 10 to the −37 M, 2.00 M, Q = K = 1.6 × 10 to the 37, E = 0.",
+          "headers": ["Cu<sup>2+</sup> used", "[Cu<sup>2+</sup>] (M)", "[Zn<sup>2+</sup>] (M)", "Q", "E (V)"],
+          "rows": [
+            ["0% (standard)", "1.00", "1.00", "1", "1.100"],
+            ["50%", "0.50", "1.50", "3.0", "1.086"],
+            ["90%", "0.10", "1.90", "19", "1.062"],
+            ["99%", "0.010", "1.99", "199", "1.032"],
+            ["99.99%", "1.0 × 10<sup>−4</sup>", "2.00", "2.0 × 10<sup>4</sup>", "0.973"],
+            ["Equilibrium (dead)", "≈ 1.2 × 10<sup>−37</sup>", "2.00", "K ≈ 1.6 × 10<sup>37</sup>", "0"]
+          ],
+          "caption": "Values from E = E° − (RT/nF) ln Q with E° = 1.10 V, n = 2, T = 298 K."
+        },
+        {
+          "type": "xy",
+          "alt": "Graph of cell potential against the percent of copper(II) ion used up in a zinc–copper cell. The potential stays nearly flat, falling only from 1.10 V at 0% to 1.09 V at 50%, 1.06 V at 90% and 1.03 V at 99%, then drops almost vertically to 0 V at 100%, marked dead battery, Q = K.",
+          "xLabel": "Cu<sup>2+</sup> used up (%)",
+          "yLabel": "Cell potential E (V)",
+          "x": { "min": 0, "max": 100, "ticks": [0, 20, 40, 60, 80, 100] },
+          "y": { "min": 0, "max": 1.2, "ticks": [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2] },
+          "series": [
+            { "name": "Zn/Cu cell", "pts": [[0, 1.10], [25, 1.093], [50, 1.086], [75, 1.075], [90, 1.062], [99, 1.032], [99.99, 0.973], [100, 0]], "mode": "line" }
+          ],
+          "marks": [
+            { "x": 100, "y": 0, "text": "dead: Q = K" }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": { "kind": "warning", "text": "A dead battery has not run out of electrons and its E° has not changed. It has reached equilibrium: Q = K, ΔG = 0 and E = 0." },
+      "covers": ["9.10.A.1", "9.10.A.3"]
+    },
+    {
+      "heading": "The Nernst equation, read like a sentence",
+      "body": "<p>The equation that turns all of this into numbers is on your formula sheet:</p><p><b>E = E° − (RT/nF) ln Q</b></p><p>The AP exam cares less about plugging in than about <i>reading</i> it. Take it one piece at a time.</p><ul><li><b>The sign of ln Q sets the direction.</b> If Q &lt; 1, ln Q is negative, so you subtract a negative number and E &gt; E°. If Q &gt; 1, ln Q is positive and E &lt; E°. If Q = 1, ln Q = 0 and E = E°.</li><li><b>RT/nF sets the size, and it is small.</b> At 298 K, RT/F = (8.314 × 298)/96,485 = 0.0257 V. Divide by n. Because ln 10 = 2.303, every tenfold change in Q shifts E by only 0.0592/n volts. That is why ordinary concentration changes nudge a cell's potential by hundredths of a volt and why the battery graph is so flat.</li><li><b>More electrons, smaller effect.</b> A larger n makes the correction smaller.</li><li><b>At equilibrium E = 0 and Q = K.</b> Then 0 = E° − (RT/nF) ln K, which rearranges to ln K = nFE°/RT, the same relationship you used in 9.9.</li></ul><p>The table shows how small the effect is for the Zn/Cu cell (n = 2): changing Q a thousandfold in either direction moves E by less than 0.09 V.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Cell potential of the zinc–copper cell at 25 °C for different Q values. Q = 0.001: ln Q = −6.91, E = 1.189 V. Q = 0.01: −4.61, 1.159 V. Q = 0.1: −2.30, 1.130 V. Q = 1: 0, 1.100 V. Q = 10: 2.30, 1.070 V. Q = 100: 4.61, 1.041 V. Q = 1000: 6.91, 1.011 V.",
+          "headers": ["Q", "ln Q", "E = 1.10 V − (0.0128 V) ln Q", "Compared with E°"],
+          "rows": [
+            ["0.001", "−6.91", "1.189 V", "greater"],
+            ["0.01", "−4.61", "1.159 V", "greater"],
+            ["0.1", "−2.30", "1.130 V", "greater"],
+            ["1", "0", "1.100 V", "equal"],
+            ["10", "2.30", "1.070 V", "less"],
+            ["100", "4.61", "1.041 V", "less"],
+            ["1000", "6.91", "1.011 V", "less"]
+          ],
+          "caption": "RT/nF = 0.0257 V ÷ 2 = 0.0128 V for n = 2 at 298 K."
+        }
+      ],
+      "callout": { "kind": "exam", "text": "A bare Nernst calculation is not enough for full credit on an explanation. Say why: \"Q &lt; 1, so ln Q &lt; 0 and E is greater than E°.\"" },
+      "covers": ["9.10.A.4"]
+    },
+    {
+      "heading": "Why Le Châtelier's principle is the wrong tool here",
+      "body": "<p>When you add Cu<sup>2+</sup> to the cathode beaker, it is tempting to say \"the equilibrium shifts to the right, so the voltage goes up.\" The prediction happens to point the right way, but the reasoning is wrong, and on the AP exam it does not earn credit.</p><p>Le Châtelier's principle describes how a system that is <b>at equilibrium</b> responds when it is disturbed. A working galvanic cell is <b>not</b> at equilibrium. If it were, E would be 0 and it would deliver no current at all. The standard Zn/Cu cell has Q = 1 while K ≈ 10<sup>37</sup>: it is about 37 powers of ten away from equilibrium. There is no equilibrium position to shift.</p><p>The correct reasoning uses the cell's distance from equilibrium, measured by Q:</p><ul><li>\"Adding Cu<sup>2+</sup> decreases Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>] below 1. The cell is farther from equilibrium (Q is farther below K), so the magnitude of E increases.\"</li><li>Or with the Nernst equation: \"Q &lt; 1, so ln Q &lt; 0, and E = E° − (RT/nF) ln Q is greater than E°.\"</li></ul>",
+      "callout": { "kind": "warning", "text": "Never justify a change in cell potential with \"the equilibrium shifts\". A running cell is not at equilibrium; argue with Q compared with 1 and with K." },
+      "covers": ["9.10.A.2"]
+    },
+    {
+      "heading": "Concentration cells: same reaction, different concentrations",
+      "body": "<p>Build both half-cells from the same metal in solutions of its own ion, but at different concentrations: copper in 0.010 M Cu<sup>2+</sup> on one side, copper in 1.0 M Cu<sup>2+</sup> on the other. Both half-reactions are Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu, so E° = E°<sub>cathode</sub> − E°<sub>anode</sub> = 0.34 V − 0.34 V = 0. Yet a voltmeter reads about 0.059 V. How?</p><p><b>Find the direction from equilibrium.</b> The overall change simply moves Cu<sup>2+</sup> from one beaker to the other. With E° = 0, K = 1, so equilibrium is reached when the two concentrations are <i>equal</i>. To get there, the dilute side must become more concentrated and the concentrated side more dilute:</p><ul><li>In the <b>dilute</b> beaker, Cu(s) → Cu<sup>2+</sup> + 2e<sup>−</sup> adds ions. Oxidation: this is the <b>anode</b>, and it loses mass.</li><li>In the <b>concentrated</b> beaker, Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu(s) removes ions. Reduction: this is the <b>cathode</b>, and it gains mass.</li><li>Electrons flow through the wire from the dilute side to the concentrated side. In the salt bridge, anions move toward the dilute (anode) beaker and cations toward the concentrated (cathode) beaker.</li></ul><p><b>Find the size from Nernst.</b> The cell reaction is Cu<sup>2+</sup>(1.0 M) → Cu<sup>2+</sup>(0.010 M), so Q = [dilute]/[concentrated] = 0.010. Then E = 0 − (0.0257 V/2) ln(0.010) = +0.059 V. The current continues until the two concentrations are equal; then Q = 1 = K and E = 0.</p><p>At the particle level this is the same drive you met in 9.1: ions spreading out evenly (more dispersal, more entropy) is favored, and the cell harvests that tendency as electrical work.</p>",
+      "figures": [
+        {
+          "type": "cell",
+          "alt": "A copper concentration cell. The left beaker holds a copper electrode in 0.010 M copper(II) nitrate and is labeled anode (dilute); the right beaker holds a copper electrode in 1.0 M copper(II) nitrate and is labeled cathode (concentrated). A potassium nitrate salt bridge joins them, the voltmeter reads 0.059 V, electrons flow through the wire from left to right, and in the salt bridge anions move left and cations move right.",
+          "mode": "galvanic",
+          "left": { "electrode": "Cu", "solution": "0.010 M Cu(NO<sub>3</sub>)<sub>2</sub>", "label": "Anode (dilute)" },
+          "right": { "electrode": "Cu", "solution": "1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>", "label": "Cathode (conc.)" },
+          "bridge": "KNO<sub>3</sub>(aq)",
+          "device": "voltmeter",
+          "reading": "0.059 V",
+          "electrons": "left-to-right",
+          "ions": { "anions": "left", "cations": "right" }
+        }
+      ],
+      "callout": { "kind": "key", "text": "In a concentration cell E° = 0. The dilute side is the anode, the concentrated side is the cathode, and current flows until the concentrations are equal." },
+      "covers": ["9.10.A.1", "9.10.A.3"]
+    },
+    {
+      "heading": "Writing the explanation the exam rewards",
+      "body": "<p>Free-response questions on this topic usually say \"explain\" or \"justify\". A complete answer has three parts:</p><ol><li><b>Q:</b> write or describe Q for the cell reaction and say how the change affects it (\"increasing [Ag<sup>+</sup>] decreases Q, because Ag<sup>+</sup> is a reactant and appears in the denominator\").</li><li><b>Compare:</b> compare Q with 1 (for a comparison with E°) or with K (for \"will the cell keep running?\").</li><li><b>Conclude with the reason:</b> \"Q &lt; 1, so ln Q &lt; 0 and E &gt; E°\", or \"the cell is farther from equilibrium, so the magnitude of the cell potential is greater.\"</li></ol><p>For \"what happens to the voltage as the cell operates?\": reactants are consumed and products form, so Q increases toward K and E decreases, reaching 0 when Q = K. For a concentration cell: identify the dilute side as the anode because oxidation there raises its ion concentration toward the other side's.</p><p>And if a question gives numbers, estimate before you calculate: a tenfold change in Q moves E by 0.059/n V, so a change of more than a few tenths of a volt from ordinary concentration changes means you made an error.</p>",
+      "callout": { "kind": "tip", "text": "Avoid \"shifts right\", \"more reactant pushes it forward\" and \"the battery runs out of electrons\". Use Q, K, ln Q and \"distance from equilibrium\"." },
+      "covers": ["9.10.A.4", "9.10.A.2"]
+    }
+  ],
+  "equations": [
+    {
+      "name": "The Nernst equation",
+      "eq": "E = E° − (RT/nF) ln Q",
+      "meaning": "E = cell potential under the actual conditions (V); E° = standard cell potential (V); R = 8.314 J/(mol·K); T = temperature (K); n = moles of electrons transferred in the balanced cell reaction; F = 96,485 C/mol e<sup>−</sup>; Q = reaction quotient of the cell reaction (solids and pure liquids omitted)",
+      "why": "<p><b>Step 1: free energy at any composition.</b> ΔG° is the free-energy change for the special mixture with Q = 1. For any other mixture, a correction term is added: ΔG = ΔG° + RT ln Q. You can check that this form must be right: at equilibrium there is no push, so ΔG = 0 when Q = K, which gives 0 = ΔG° + RT ln K, or ΔG° = −RT ln K, exactly the relationship of topic 9.5. When Q = 1, ln Q = 0 and ΔG = ΔG°, as it should.</p><p><b>Step 2: turn free energy into volts.</b> The electrical work a cell can do is the charge it moves times the voltage: nF coulombs per mole of reaction times E volts, and 1 C·V = 1 J. Because a favored reaction (ΔG &lt; 0) gives a positive potential, ΔG = −nFE, and in the standard state ΔG° = −nFE°.</p><p><b>Step 3: substitute and divide.</b> −nFE = −nFE° + RT ln Q. Divide every term by −nF: E = E° − (RT/nF) ln Q.</p><p>The graph shows what the equation means: E − E° is a straight line in log Q that passes through zero at Q = 1, slopes downward, and is half as steep when n = 2 as when n = 1. The scale is small: a hundredfold change in Q moves E by only 0.118 V when n = 1.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of E minus E° in volts against log Q at 25 °C for n = 1 and n = 2. Both are straight lines through zero at log Q = 0. For n = 1 the line runs from +0.177 V at log Q = −3 to −0.177 V at log Q = 3; for n = 2 it runs from +0.089 V to −0.089 V. Left of zero (Q less than 1) E is above E°; right of zero (Q greater than 1) E is below E°.",
+          "xLabel": "log Q",
+          "yLabel": "E − E° (V)",
+          "x": { "min": -3, "max": 3, "ticks": [-3, -2, -1, 0, 1, 2, 3] },
+          "y": { "min": -0.2, "max": 0.2, "ticks": [-0.2, -0.1, 0, 0.1, 0.2] },
+          "series": [
+            { "name": "n = 1", "pts": [[-3, 0.177], [-2, 0.118], [-1, 0.059], [0, 0], [1, -0.059], [2, -0.118], [3, -0.177]], "mode": "line+points" },
+            { "name": "n = 2", "pts": [[-3, 0.089], [-2, 0.059], [-1, 0.030], [0, 0], [1, -0.030], [2, -0.059], [3, -0.089]], "mode": "line+points", "dash": true }
+          ],
+          "marks": [
+            { "x": 0, "y": 0, "text": "Q = 1: E = E°" }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Any electrochemical cell, galvanic or electrolytic, at any composition, as long as Q is written for the cell reaction exactly as E° and n refer to it. Use T in kelvin. On the AP exam it is used mainly to reason about the direction and rough size of a change; you will not be asked for purely algorithmic Nernst calculations. It does not tell you how much current flows or how fast.",
+      "forms": [
+        "ln Q = nF(E° − E)/(RT)",
+        "E° = E + (RT/nF) ln Q",
+        "At 25 °C: E = E° − (0.0257 V/n) ln Q",
+        "At equilibrium (E = 0, Q = K): ln K = nFE°/(RT)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A Zn/Cu cell (E° = 1.10 V, n = 2) is built with 0.10 M Zn<sup>2+</sup> and 1.0 M Cu<sup>2+</sup> at 25 °C. Predict first, then find E.</p>",
+          "setup": "Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>] = 0.10/1.0 = 0.10 &lt; 1, so E &gt; E°. E = 1.10 V − [(8.314)(298)/((2)(96,485))] ln(0.10) = 1.10 V − (0.01284 V)(−2.303)",
+          "result": "E = 1.13 V, slightly greater than E°, as predicted"
+        },
+        {
+          "situation": "<p>A squared term: 2 Ag<sup>+</sup>(aq) + Cu(s) → 2 Ag(s) + Cu<sup>2+</sup>(aq), E° = 0.80 V − 0.34 V = 0.46 V, n = 2. Find E with [Ag<sup>+</sup>] = 0.010 M and [Cu<sup>2+</sup>] = 1.0 M at 25 °C.</p>",
+          "setup": "Q = [Cu<sup>2+</sup>]/[Ag<sup>+</sup>]<sup>2</sup> = 1.0/(0.010)<sup>2</sup> = 1.0 × 10<sup>4</sup>; E = 0.46 V − (0.01284 V) ln(1.0 × 10<sup>4</sup>) = 0.46 V − (0.01284 V)(9.21)",
+          "result": "E = 0.34 V: the low [Ag<sup>+</sup>] counts twice, and Q &gt; 1 lowers E"
+        },
+        {
+          "situation": "<p>A gas and the pH: Zn(s) + 2 H<sup>+</sup>(aq) → Zn<sup>2+</sup>(aq) + H<sub>2</sub>(g), E° = 0.00 V − (−0.76 V) = 0.76 V, n = 2. Find E at pH 3.00 with [Zn<sup>2+</sup>] = 1.0 M and P<sub>H<sub>2</sub></sub> = 1.0 atm.</p>",
+          "setup": "[H<sup>+</sup>] = 10<sup>−3.00</sup> = 1.0 × 10<sup>−3</sup> M; Q = [Zn<sup>2+</sup>]P<sub>H<sub>2</sub></sub>/[H<sup>+</sup>]<sup>2</sup> = (1.0)(1.0)/(1.0 × 10<sup>−3</sup>)<sup>2</sup> = 1.0 × 10<sup>6</sup>; E = 0.76 V − (0.01284 V)(13.8)",
+          "result": "E = 0.58 V: less acid means less reactant, so Q &gt; 1 and E &lt; E°"
+        },
+        {
+          "situation": "<p>Unknown Q: at what value of Q does the Zn/Cu cell read 1.00 V at 25 °C?</p>",
+          "setup": "ln Q = nF(E° − E)/(RT) = (2)(96,485)(1.10 − 1.00)/[(8.314)(298)] = 7.79; Q = e<sup>7.79</sup>",
+          "result": "Q ≈ 2.4 × 10<sup>3</sup>: [Zn<sup>2+</sup>] must be about 2400 times [Cu<sup>2+</sup>] to lower E by just 0.10 V"
+        },
+        {
+          "situation": "<p>Unknown K: the cell is dead when E = 0. Find K for the Zn/Cu reaction at 25 °C.</p>",
+          "setup": "0 = E° − (RT/nF) ln K, so ln K = nFE°/(RT) = (2)(96,485)(1.10)/[(8.314)(298)] = 85.7; K = e<sup>85.7</sup>",
+          "result": "K ≈ 1.6 × 10<sup>37</sup>"
+        }
+      ]
+    },
+    {
+      "name": "Cell potential as distance from equilibrium",
+      "eq": "E = (RT/nF) ln(K/Q) &nbsp; and &nbsp; ΔG = −nFE",
+      "meaning": "E = cell potential (V); K = equilibrium constant of the cell reaction; Q = reaction quotient now; ΔG = free-energy change for the reaction from the present mixture (J per mole of reaction); R, T, n, F as in the Nernst equation",
+      "why": "<p>Start from the Nernst equation and replace E° using its equilibrium meaning. When the cell is dead, E = 0 and Q = K, so E° = (RT/nF) ln K. Substitute: E = (RT/nF) ln K − (RT/nF) ln Q. Since ln K − ln Q = ln(K/Q), this becomes E = (RT/nF) ln(K/Q).</p><p>This form says in symbols what the whole topic says in words. The sign of E depends only on whether Q is below K (K/Q &gt; 1, ln positive, E &gt; 0, forward reaction favored), equal to K (ln 1 = 0, E = 0, dead), or above K (E &lt; 0, the reverse reaction is favored). The size of E grows with the logarithm of how far Q is from K. E° is just the special case Q = 1, which is why E° is large when K is huge. Multiply by −nF and you get the free-energy version, ΔG = −nFE: the cell potential and the free-energy change are the same measure of the push toward equilibrium, in different units.</p>",
+      "when": "Any cell reaction for which K is known or can be found from E°; it is the Nernst equation rewritten, so it has the same conditions. Use it to reason about whether a cell still runs, which way it runs, and how far from equilibrium it is.",
+      "forms": [
+        "Q = K × e<sup>−nFE/(RT)</sup>",
+        "ΔG = RT ln(Q/K)",
+        "E° = (RT/nF) ln K (the case Q = 1)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A Zn/Cu cell (K ≈ 1.6 × 10<sup>37</sup>, n = 2) has run so long that Q is 1000 times smaller than K. What does it read at 25 °C?</p>",
+          "setup": "E = (0.0257 V/2) ln(K/Q) = (0.01284 V) ln(1000) = (0.01284 V)(6.91)",
+          "result": "E = 0.089 V: nearly dead, even though Q is still a thousandfold from K"
+        },
+        {
+          "situation": "<p>Overshoot: an electrolysis has pushed a Zn/Cu mixture to Q = 10K. What is E, and what does its sign mean?</p>",
+          "setup": "E = (0.01284 V) ln(1/10) = (0.01284 V)(−2.303)",
+          "result": "E = −0.030 V: negative, so the reverse reaction (Cu + Zn<sup>2+</sup> → Cu<sup>2+</sup> + Zn) is now the favored direction"
+        },
+        {
+          "situation": "<p>ΔG for a real cell: a Ni/Ag cell, Ni(s) + 2 Ag<sup>+</sup>(aq) → Ni<sup>2+</sup>(aq) + 2 Ag(s), reads E = 0.982 V. Find ΔG per mole of reaction.</p>",
+          "setup": "ΔG = −nFE = −(2 mol e<sup>−</sup>)(96,485 C/mol e<sup>−</sup>)(0.982 V) = −1.895 × 10<sup>5</sup> C·V = −1.895 × 10<sup>5</sup> J",
+          "result": "ΔG = −189 kJ/mol of reaction: still strongly favored"
+        },
+        {
+          "situation": "<p>A concentration cell: Cu | Cu<sup>2+</sup>(0.010 M) || Cu<sup>2+</sup>(1.0 M) | Cu. Here E° = 0, so K = 1. Find E at 25 °C.</p>",
+          "setup": "Q = [dilute]/[concentrated] = 0.010/1.0 = 0.010; E = (0.01284 V) ln(K/Q) = (0.01284 V) ln(1/0.010) = (0.01284 V)(4.61)",
+          "result": "E = +0.059 V; it falls to 0 when the concentrations become equal (Q = 1 = K)"
+        }
+      ]
+    },
+    {
+      "name": "Rule of thumb: the tenfold change",
+      "eq": "Each tenfold increase in Q lowers E by 0.0592 V/n (at 25 °C)",
+      "meaning": "Q = reaction quotient; n = moles of electrons transferred in the balanced cell reaction; 0.0592 V = (RT/F) × ln 10 at 298 K",
+      "why": "<p>Multiply Q by 10. Logarithms turn multiplication into addition: ln(10Q) = ln Q + ln 10 = ln Q + 2.303. In the Nernst equation this extra 2.303 is multiplied by RT/nF, so E drops by 2.303 × (0.0257 V)/n = 0.0592 V/n. Dividing Q by 10 raises E by the same amount.</p><p>This is the fastest way to estimate, and to check an answer. Every power of ten in Q is one \"step\" of 0.0592/n volt: Q = 100 is two steps down from E°, Q = 0.001 is three steps up. It also explains the shape of the dying-battery graph: going from 50% to 99% used changes Q from 3 to 199, less than two powers of ten, so E barely moves.</p>",
+      "when": "At 25 °C (298 K) only; at other temperatures the step is (2.303RT/F)/n. It is an estimate tool, equivalent to the Nernst equation written with log Q.",
+      "forms": [
+        "E = E° − (0.0592 V/n) log Q (at 25 °C)",
+        "log Q = n(E° − E)/(0.0592 V)",
+        "log K = nE°/(0.0592 V)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>The Zn/Cu cell (n = 2) with [Zn<sup>2+</sup>] = 1.0 M and [Cu<sup>2+</sup>] = 0.010 M. Estimate E.</p>",
+          "setup": "Q = 1.0/0.010 = 100 = 10<sup>2</sup>: two steps of 0.0592/2 = 0.0296 V down. E ≈ 1.10 V − 2(0.0296 V)",
+          "result": "E ≈ 1.04 V"
+        },
+        {
+          "situation": "<p>A silver concentration cell (n = 1): Ag | Ag<sup>+</sup>(0.0010 M) || Ag<sup>+</sup>(0.10 M) | Ag. Estimate E.</p>",
+          "setup": "Q = 0.0010/0.10 = 10<sup>−2</sup>: two steps of 0.0592 V up from E° = 0. E ≈ 0 + 2(0.0592 V)",
+          "result": "E ≈ 0.118 V"
+        },
+        {
+          "situation": "<p>How many powers of ten must Q rise for the Zn/Cu cell to fall from 1.10 V to 0?</p>",
+          "setup": "Number of steps = 1.10 V ÷ (0.0592 V/2) = 1.10 ÷ 0.0296",
+          "result": "About 37.2 steps, so K ≈ 10<sup>37.2</sup> ≈ 1.6 × 10<sup>37</sup>, matching the Nernst calculation"
+        },
+        {
+          "situation": "<p>A six-electron cell: 2 Al(s) + 3 Ni<sup>2+</sup>(aq) → 2 Al<sup>3+</sup>(aq) + 3 Ni(s), E° = −0.25 V − (−1.66 V) = 1.41 V. By how much does a tenfold increase in Q change E?</p>",
+          "setup": "n = 6 (2 Al each lose 3 e<sup>−</sup>); step = 0.0592 V ÷ 6",
+          "result": "E falls by only 0.0099 V per tenfold increase in Q"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    { "term": "standard conditions (cells)", "def": "All dissolved species at 1 M and all gases at 1 atm, so that Q = 1; tabulated E° values are for 25 °C." },
+    { "term": "cell potential, E", "def": "The voltage of a cell under its actual conditions; it measures the push of the cell reaction toward equilibrium and equals −ΔG/nF." },
+    { "term": "standard cell potential, E°", "def": "The cell potential when Q = 1; a constant of the reaction at a given temperature that does not change as the cell runs." },
+    { "term": "reaction quotient, Q", "def": "Products over reactants, each concentration (M) or pressure (atm) raised to its coefficient, for the mixture present now; solids and pure liquids are omitted." },
+    { "term": "Nernst equation", "def": "E = E° − (RT/nF) ln Q: the relationship between the cell potential and the composition of the cell." },
+    { "term": "dead battery", "def": "A cell that has reached equilibrium: Q = K, ΔG = 0 and E = 0, so it can no longer drive a current." },
+    { "term": "concentration cell", "def": "A galvanic cell with the same half-reaction in both compartments at different concentrations; E° = 0 but E ≠ 0 until the concentrations are equal." },
+    { "term": "nonstandard conditions", "def": "Any composition with Q ≠ 1, for example concentrations other than 1 M or gas pressures other than 1 atm." }
+  ],
+  "examples": [
+    {
+      "title": "Predict, then estimate: a nickel–silver cell",
+      "problem": "<p>A galvanic cell runs the reaction Ni(s) + 2 Ag<sup>+</sup>(aq) → Ni<sup>2+</sup>(aq) + 2 Ag(s) at 25 °C. The standard reduction potentials are Ag<sup>+</sup>/Ag +0.80 V and Ni<sup>2+</sup>/Ni −0.25 V. The cell is built with [Ni<sup>2+</sup>] = 0.50 M and [Ag<sup>+</sup>] = 0.050 M. (a) Is E greater than, less than or equal to E°? (b) Find E.</p>",
+      "steps": [
+        "<p><b>What do I need first?</b> E°, because E is measured from it. Silver is reduced (cathode) and nickel is oxidized (anode): E° = E°<sub>cathode</sub> − E°<sub>anode</sub> = 0.80 V − (−0.25 V) = 1.05 V. The 2 in front of Ag<sup>+</sup> does not multiply its potential.</p>",
+        "<p><b>Write Q</b> from the balanced equation, leaving out the two solids: Q = [Ni<sup>2+</sup>]/[Ag<sup>+</sup>]<sup>2</sup>. The square comes from the coefficient 2.</p>",
+        "<p><b>Evaluate Q:</b> Q = 0.50/(0.050)<sup>2</sup> = 0.50/0.0025 = 200.</p>",
+        "<p><b>Answer (a) by comparing Q with 1.</b> Q = 200 &gt; 1, so ln Q &gt; 0, and E = E° − (RT/nF) ln Q is less than E°. The cell is closer to equilibrium than a standard cell.</p>",
+        "<p><b>Find n:</b> each Ni atom loses 2 electrons and 2 Ag<sup>+</sup> gain 1 each, so n = 2.</p>",
+        "<p><b>Estimate with the tenfold rule:</b> Q = 200 is about 2.3 powers of ten, each worth 0.0592/2 = 0.0296 V, so E should be about 1.05 − 0.07 = 0.98 V.</p>",
+        "<p><b>Calculate:</b> E = 1.05 V − [(8.314)(298)/((2)(96,485))] ln 200 = 1.05 V − (0.01284 V)(5.30) = 1.05 V − 0.068 V = 0.98 V, matching the estimate.</p>"
+      ],
+      "answer": "(a) E &lt; E° because Q = 200 &gt; 1; (b) E ≈ 0.98 V (E° = 1.05 V)."
+    },
+    {
+      "title": "Free-response style: adding ions to the cathode beaker",
+      "problem": "<p>A student builds a standard Zn/Cu galvanic cell (E° = 1.10 V). She then dissolves more Cu(NO<sub>3</sub>)<sub>2</sub> in the copper half-cell, raising [Cu<sup>2+</sup>] to 2.0 M. Predict whether the measured cell potential becomes greater than, less than or equal to 1.10 V, and justify your prediction.</p>",
+      "steps": [
+        "<p><b>Claim.</b> The cell potential becomes greater than 1.10 V.</p>",
+        "<p><b>Evidence: write Q.</b> For Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s), Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>] = 1.0/2.0 = 0.50.</p>",
+        "<p><b>Reasoning with the Nernst equation.</b> Q &lt; 1, so ln Q is negative, and E = E° − (RT/nF) ln Q is larger than E°.</p>",
+        "<p><b>Reasoning in words (either route earns the point).</b> Cu<sup>2+</sup> is a reactant; increasing it lowers Q, which puts the cell farther from equilibrium (Q farther below K), so the driving force, and therefore the magnitude of E, increases.</p>",
+        "<p><b>Sense check on size.</b> Q changed by a factor of 2, less than one power of ten, so E rises by less than 0.03 V: E = 1.10 − (0.01284)(ln 0.50) = 1.109 V. The change is real but small.</p>"
+      ],
+      "answer": "Greater than 1.10 V (about 1.11 V): adding Cu<sup>2+</sup> makes Q = 0.50 &lt; 1, so ln Q &lt; 0 and E &gt; E°; the cell is farther from equilibrium."
+    },
+    {
+      "title": "Reading a concentration cell",
+      "problem": "<p>Two silver electrodes dip into AgNO<sub>3</sub> solutions joined by a KNO<sub>3</sub> salt bridge: beaker X holds 0.0010 M Ag<sup>+</sup> and beaker Y holds 0.10 M Ag<sup>+</sup>. (a) Which electrode is the anode? (b) Which way do electrons flow in the wire, and which way do NO<sub>3</sub><sup>−</sup> ions move in the salt bridge? (c) Estimate E at 25 °C. (d) What happens to E as the cell runs?</p>",
+      "figures": [
+        {
+          "type": "cell",
+          "alt": "A silver concentration cell. Beaker X on the left holds a silver electrode in 0.0010 M silver nitrate; beaker Y on the right holds a silver electrode in 0.10 M silver nitrate. A potassium nitrate salt bridge joins them and a voltmeter is on the wire, with no reading shown.",
+          "mode": "galvanic",
+          "left": { "electrode": "Ag", "solution": "0.0010 M AgNO<sub>3</sub>", "label": "Beaker X" },
+          "right": { "electrode": "Ag", "solution": "0.10 M AgNO<sub>3</sub>", "label": "Beaker Y" },
+          "bridge": "KNO<sub>3</sub>(aq)",
+          "device": "voltmeter"
+        }
+      ],
+      "steps": [
+        "<p><b>Start from equilibrium.</b> Both half-reactions are Ag<sup>+</sup> + e<sup>−</sup> → Ag, so E° = 0 and K = 1: the cell stops when the two [Ag<sup>+</sup>] are equal. X must gain Ag<sup>+</sup> and Y must lose Ag<sup>+</sup>.</p>",
+        "<p><b>(a)</b> In X, Ag(s) → Ag<sup>+</sup>(aq) + e<sup>−</sup> adds ions. That is oxidation, so the electrode in dilute beaker X is the anode (and it loses mass). In Y, Ag<sup>+</sup> + e<sup>−</sup> → Ag(s) removes ions: the cathode, which gains mass.</p>",
+        "<p><b>(b)</b> Electrons flow through the wire from the anode (X) to the cathode (Y). In the salt bridge, anions such as NO<sub>3</sub><sup>−</sup> move toward the anode beaker X, where Ag<sup>+</sup> is being produced, and K<sup>+</sup> moves toward Y, where Ag<sup>+</sup> is being removed. This keeps both beakers electrically neutral.</p>",
+        "<p><b>(c)</b> The cell reaction is Ag<sup>+</sup>(0.10 M) → Ag<sup>+</sup>(0.0010 M), so Q = 0.0010/0.10 = 0.010 and n = 1. E = 0 − (0.0257 V)(ln 0.010) = −(0.0257 V)(−4.61) = +0.118 V. (Tenfold rule: two steps of 0.0592 V.)</p>",
+        "<p><b>(d)</b> As the cell runs, [Ag<sup>+</sup>] rises in X and falls in Y, so Q rises toward 1 (= K) and E falls toward 0. It stops when both beakers have the same concentration.</p>"
+      ],
+      "answer": "(a) The electrode in dilute beaker X; (b) electrons X → Y, NO<sub>3</sub><sup>−</sup> toward X; (c) E ≈ 0.12 V; (d) E decreases to 0 as the concentrations become equal."
+    },
+    {
+      "title": "Why the battery voltage drops to zero",
+      "problem": "<p>A Zn/Cu galvanic cell starts at standard conditions and powers a small motor. Its voltage stays near 1.1 V for hours and then falls to 0. Explain in terms of Q and K why the potential decreases, and explain what is true about the cell when E = 0.</p>",
+      "steps": [
+        "<p><b>Particle picture.</b> At the anode, Zn atoms become Zn<sup>2+</sup> ions; at the cathode, Cu<sup>2+</sup> ions become Cu atoms. So [Zn<sup>2+</sup>] rises and [Cu<sup>2+</sup>] falls.</p>",
+        "<p><b>Effect on Q.</b> Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>]: the numerator grows and the denominator shrinks, so Q increases from 1 toward K.</p>",
+        "<p><b>Effect on E.</b> As Q approaches K the cell gets closer to equilibrium, so the driving force decreases: in E = E° − (RT/nF) ln Q, ln Q grows and E falls.</p>",
+        "<p><b>Why it stays near 1.1 V so long.</b> E depends on ln Q, and RT/nF is only 0.0128 V for n = 2, so E falls by about 0.03 V per tenfold rise in Q. Q stays below 200 until about 99% of the Cu<sup>2+</sup> is used.</p>",
+        "<p><b>When E = 0.</b> Q = K: the cell is at equilibrium, ΔG = −nFE = 0, and there is no net reaction to push electrons. The cell has not run out of electrons, and E° is still 1.10 V.</p>"
+      ],
+      "answer": "Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>] increases toward K as the cell runs, so E decreases; at E = 0, Q = K, ΔG = 0 and the cell is at equilibrium."
+    }
+  ],
+  "mistakes": [
+    { "wrong": "Writing Q upside down, as [Cu<sup>2+</sup>]/[Zn<sup>2+</sup>] for the Zn/Cu cell, or including Zn(s) and Cu(s).", "right": "Q is products over reactants for the cell reaction as written, with solids left out: Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>]. An inverted Q reverses every prediction." },
+    { "wrong": "Under nonstandard conditions E° changes.", "right": "E° is a constant of the reaction (at a given temperature). The quantity that changes with concentration is E, the actual cell potential." },
+    { "wrong": "A dead battery has run out of electrons, or a dead battery has E = E°.", "right": "A dead battery is at equilibrium: Q = K, ΔG = 0 and E = 0. The electrodes still contain plenty of electrons; there is just no push left." },
+    { "wrong": "Adding Cu<sup>2+</sup> raises the voltage because the equilibrium shifts to the right (Le Châtelier).", "right": "The cell is not at equilibrium, so Le Châtelier's principle does not apply. Adding Cu<sup>2+</sup> lowers Q, so ln Q &lt; 0 and E &gt; E°; the cell is farther from equilibrium." },
+    { "wrong": "Doubling [Cu<sup>2+</sup>] doubles the cell potential.", "right": "E depends on the logarithm of Q and RT/nF is small: doubling [Cu<sup>2+</sup>] raises E of the Zn/Cu cell by only about 0.009 V." },
+    { "wrong": "A concentration cell has E° = 0, so it produces no voltage.", "right": "E° = 0 only means the voltage is zero when Q = 1. With unequal concentrations Q ≠ 1 and E ≠ 0 until the concentrations become equal." },
+    { "wrong": "In a concentration cell the concentrated side is the anode because it has more ions to give.", "right": "The dilute side is the anode: oxidation there produces ions and raises its concentration toward the other side's. The concentrated side is the cathode, where reduction removes ions." },
+    { "wrong": "Using a larger metal electrode increases the voltage.", "right": "Solids are not in Q, so the electrode size does not change E. A larger electrode only lets the cell run longer." }
+  ],
+  "details": [
+    "E (no degree sign) is the potential under actual conditions; E° is the potential at Q = 1. Both are in volts.",
+    "Standard state for cells: solutes 1 M, gases 1 atm. Tables of E° are for 25 °C (298 K).",
+    "Solids (electrode metals) and pure liquids (the water solvent) never appear in Q, so they cannot change E.",
+    "Coefficients become exponents in Q: for 2 Ag<sup>+</sup> + Cu → 2 Ag + Cu<sup>2+</sup>, Q = [Cu<sup>2+</sup>]/[Ag<sup>+</sup>]<sup>2</sup>. Coefficients never multiply E°.",
+    "If the cell reaction includes H<sup>+</sup> or OH<sup>−</sup>, the pH changes Q and therefore E; if it includes a gas, the gas's partial pressure in atm goes into Q.",
+    "At 25 °C, RT/F = 0.0257 V, and a tenfold change in Q changes E by 0.0592/n V.",
+    "A galvanic cell has E° &gt; 0 and K &gt; 1, so Q = 1 is on the reactant side of equilibrium; as the cell runs Q rises toward K and E falls toward 0.",
+    "When Q = K: E = 0, ΔG = 0, no current. When Q &gt; K: E &lt; 0, and the reverse reaction is favored.",
+    "Equal dilution of both solutions leaves E unchanged only when the two ions have equal coefficients; otherwise Q changes.",
+    "In a concentration cell, E° = 0 and K = 1; electrons flow through the wire from the dilute side to the concentrated side.",
+    "In a concentration cell the anode (dilute side) loses mass and the cathode (concentrated side) gains mass; the salt bridge's anions move toward the dilute side.",
+    "ΔG = −nFE holds at any composition, just as ΔG° = −nFE° holds at standard conditions.",
+    "E is independent of how much material the cell contains; the amount determines how long the cell can deliver current (its capacity), not its voltage."
+  ],
+  "exam": "<p>Multiple-choice questions give a cell (often as a diagram with concentrations) and ask whether the measured potential is greater than, less than or equal to E°, which change would increase the potential, what happens to the potential as the cell operates, or which electrode is the anode in a concentration cell. Distractors use an inverted Q, include solid electrodes in Q, claim that E° changes, or assume a large voltage change from a small concentration change. Free-response questions ask you to \"explain\" or \"justify\" a change in potential: earn the point by writing Q (or describing how the change affects it), comparing Q with 1 (or with K), and connecting that to E through the sign of ln Q in the Nernst equation or through the distance from equilibrium. A response that uses Le Châtelier's principle (\"the equilibrium shifts\") does not earn the point, and a bare number from the Nernst equation without reasoning is not enough. Expect to say that E = 0 when Q = K (a dead battery), and to identify electron flow and salt-bridge ion flow in a concentration cell.</p>",
+  "checks": [
+    {
+      "q": "<p>A Zn/Cu galvanic cell (E° = 1.10 V) is built with [Zn<sup>2+</sup>] = 0.010 M and [Cu<sup>2+</sup>] = 1.0 M at 25 °C. How does its measured potential compare with 1.10 V?</p>",
+      "choices": ["Greater than 1.10 V", "Less than 1.10 V", "Equal to 1.10 V"],
+      "answer": 0,
+      "rationales": [
+        "Correct. Q = [Zn<sup>2+</sup>]/[Cu<sup>2+</sup>] = 0.010 &lt; 1, so ln Q &lt; 0 and E &gt; E° (about 1.16 V): the cell is farther from equilibrium than a standard cell.",
+        "This comes from writing Q upside down, as [Cu<sup>2+</sup>]/[Zn<sup>2+</sup>] = 100. Q is products over reactants, and Zn<sup>2+</sup> is the product.",
+        "E equals E° only when Q = 1; here Q = 0.010, so the conditions are not standard."
+      ]
+    },
+    {
+      "q": "<p>A galvanic cell that starts at standard conditions delivers current for a long time. Which statement best describes what happens?</p>",
+      "choices": [
+        "E stays equal to E° until the anode metal is completely used up.",
+        "E decreases because Q increases toward K; E reaches 0 when Q = K.",
+        "E decreases because E° decreases as the reactant ions are used up.",
+        "E increases because more product ions are available to carry current."
+      ],
+      "answer": 1,
+      "rationales": [
+        "E depends on Q, which changes as soon as the cell runs; a dead cell usually still has plenty of anode metal, and solids are not in Q anyway.",
+        "Correct. Reactants are consumed and products form, so Q rises toward K, the cell approaches equilibrium, and E falls to 0 at Q = K.",
+        "E° is a constant of the reaction; it does not change as the cell runs. What changes is Q, and with it E.",
+        "Product ions increase Q, which brings the cell closer to equilibrium and lowers E rather than raising it."
+      ]
+    },
+    {
+      "q": "<p>A concentration cell is built from two Ni electrodes, one in 0.050 M Ni<sup>2+</sup> and one in 1.0 M Ni<sup>2+</sup>, joined by a salt bridge. Which statement is correct?</p>",
+      "choices": [
+        "No current flows, because E° = 0 for a concentration cell.",
+        "Electrons flow through the wire from the electrode in 1.0 M Ni<sup>2+</sup> to the electrode in 0.050 M Ni<sup>2+</sup>.",
+        "The electrode in 0.050 M Ni<sup>2+</sup> loses mass, and electrons flow from it to the other electrode."
+      ],
+      "answer": 2,
+      "rationales": [
+        "E° = 0 means E = 0 only at Q = 1. With unequal concentrations, Q = 0.050 ≠ 1, so E &gt; 0 and current flows until the concentrations are equal.",
+        "This makes the concentrated side the anode. Oxidation must occur in the dilute beaker, where it raises [Ni<sup>2+</sup>] toward the other side's, so electrons leave the dilute side.",
+        "Correct. Oxidation, Ni → Ni<sup>2+</sup> + 2e<sup>−</sup>, occurs in the dilute beaker (the anode), dissolving that electrode, and electrons flow through the wire to the cathode in the concentrated beaker."
+      ]
+    },
+    {
+      "q": "<p>A student writes: \"Adding Cu<sup>2+</sup> to the cathode compartment of a running Zn/Cu cell increases the voltage because the equilibrium shifts to the right.\" What is the best correction?</p>",
+      "choices": [
+        "The voltage actually decreases, because Cu<sup>2+</sup> ions block the cathode surface.",
+        "The voltage does not change, because adding ions does not change E°.",
+        "The prediction is right but the reasoning is not: the cell is not at equilibrium; adding Cu<sup>2+</sup> lowers Q, so ln Q decreases and E increases.",
+        "The reasoning is right: Le Châtelier's principle applies to every reversible reaction, including running cells."
+      ],
+      "answer": 2,
+      "rationales": [
+        "Cu<sup>2+</sup> is the reactant reduced at the cathode; more of it lowers Q and raises E, not lowers it.",
+        "It is true that E° does not change, but the measured potential E does, because Q changes.",
+        "Correct. Le Châtelier's principle describes systems at equilibrium, and a running cell is not at equilibrium. The valid argument uses Q: lower Q means farther from equilibrium and a larger E.",
+        "Le Châtelier's principle describes how a system at equilibrium responds to a disturbance; a cell delivering current is far from equilibrium (Q ≪ K)."
+      ]
+    },
+    {
+      "q": "<p>Starting from a standard Zn/Cu cell, which single change produces the largest increase in the measured cell potential?</p>",
+      "choices": [
+        "Raising [Cu<sup>2+</sup>] from 1.0 M to 2.0 M",
+        "Replacing the zinc strip with one twice as large",
+        "Raising [Zn<sup>2+</sup>] from 1.0 M to 2.0 M",
+        "Lowering [Zn<sup>2+</sup>] from 1.0 M to 0.010 M"
+      ],
+      "answer": 3,
+      "rationales": [
+        "This does raise E (Q = 0.50), but only by about 0.009 V; a hundredfold drop in Q gives a larger increase.",
+        "Zn(s) is a solid and does not appear in Q, so a bigger electrode does not change the potential.",
+        "Raising the product ion increases Q to 2.0, which lowers E rather than raising it.",
+        "Correct. Q falls from 1 to 0.010, two powers of ten, so E rises by about 2 × 0.0296 V = 0.059 V, the largest increase of these choices."
+      ]
+    },
+    {
+      "q": "<p>A galvanic cell's measured potential has fallen to exactly 0 V. Which statement must be true?</p>",
+      "choices": [
+        "Q = K and ΔG = 0",
+        "E° = 0 and K = 1",
+        "All of the reactants have been consumed"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. E = 0 means there is no driving force left: the reaction mixture is at equilibrium, so Q = K and ΔG = −nFE = 0.",
+        "E° is a fixed constant of the reaction and did not change; E = 0 tells you Q = K, not that E° = 0.",
+        "At equilibrium both reactants and products are present; for a very large K, a tiny but nonzero amount of reactant remains."
+      ]
+    }
+  ],
+  "summary": [
+    "E° is the cell potential at Q = 1 (solutes 1 M, gases 1 atm); E is the potential under actual conditions.",
+    "The cell potential measures the push toward equilibrium: ΔG = −nFE, and the farther Q is from K, the larger the magnitude of E.",
+    "Q &lt; 1 puts a galvanic cell farther from equilibrium than standard, so E &gt; E°; Q &gt; 1 puts it closer, so E &lt; E°.",
+    "As a galvanic cell runs, Q increases toward K and E decreases; at Q = K, E = 0 and ΔG = 0: the battery is dead.",
+    "The Nernst equation E = E° − (RT/nF) ln Q explains the direction (sign of ln Q) and the small size (0.0592/n V per tenfold change in Q at 25 °C) of the change.",
+    "Le Châtelier's principle does not apply to a working cell because it is not at equilibrium; reason with Q compared with 1 and with K.",
+    "A concentration cell has E° = 0 but a nonzero E; the dilute side is the anode, electrons flow from dilute to concentrated, and the cell runs until the concentrations are equal."
+  ]
+}
