@@ -594,9 +594,9 @@
     }
     loadExtract().then(function (lx) {
       if (!page.isConnected) return
-      if (lx) { B.units.forEach(function (u) { addUnitLessons(u.unit, lx) }); return }
+      if (lx) { B.units.forEach(function (u) { addUnitLessons(u.unit, lx) }); reJump(); return }
       // fallback: read a unit's lesson file when the unit comes near the screen (all at once where that cannot be watched)
-      var want = function (unit) { loadUnitExtract(unit).then(function (m) { if (page.isConnected) addUnitLessons(unit, m) }) }
+      var want = function (unit) { loadUnitExtract(unit).then(function (m) { if (page.isConnected) { addUnitLessons(unit, m); reJump() } }) }
       if (typeof g.IntersectionObserver !== 'function') { B.units.forEach(function (u) { want(u.unit) }); return }
       var io = new g.IntersectionObserver(function (list) {
         list.forEach(function (x) { if (x.isIntersecting) { io.unobserve(x.target); want(+x.target.getAttribute('data-unit')) } })
@@ -677,8 +677,12 @@
     var waits = []
     if (App.Learn && typeof App.Learn.load === 'function') waits.push(App.Learn.load())
     if (App.Track && typeof App.Track.load === 'function') waits.push(App.Track.load())
-    if (waits.length) Promise.all(waits).then(function () { if (live) live() }, function () { if (live) live() })
+    if (waits.length) Promise.all(waits).then(function () { if (live) live(); reJump() }, function () { if (live) live(); reJump() })
 
+    var jumpAgain = null, USER_MOVES = ['wheel', 'touchstart', 'keydown', 'mousedown']
+    function stopJump() { jumpAgain = null; USER_MOVES.forEach(function (t) { g.removeEventListener(t, stopJump, true) }) }
+    function reJump() { if (jumpAgain && page.isConnected) jumpAgain(); else if (jumpAgain) stopJump() }
+    S.cleanup = chain(S.cleanup, stopJump)
     /** Scrolls to a unit (or one topic in it) and moves keyboard focus to its heading. */
     function goTo(unit, topic) {
       var target = topic ? document.getElementById('gd-' + sid(topic)) : document.getElementById('gd-u' + unit)
@@ -693,7 +697,11 @@
       var unit = arg.unit, topic = arg.topic
       setTimeout(function () {
         if (!page.isConnected) return // the student already moved on: leave the next view's scroll alone
-        if (!goTo(unit, topic)) { App.focusHead(hero.h1); g.scrollTo(0, 0) }
+        if (!goTo(unit, topic)) { App.focusHead(hero.h1); g.scrollTo(0, 0); return }
+        // The lessons' extract and the progress arrive a moment later and add lines above the target (opening #guide-u8 directly
+        // would otherwise land in Unit 6): jump to it again each time, until the student scrolls, clicks or types.
+        jumpAgain = function () { var t = document.getElementById(topic ? 'gd-' + sid(topic) : 'gd-u' + unit); if (t) t.scrollIntoView({ block: 'start' }) }
+        USER_MOVES.forEach(function (t) { g.addEventListener(t, stopJump, true) })
       }, 0)
     } else App.focusHead(hero.h1)
   }

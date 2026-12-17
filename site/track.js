@@ -288,7 +288,7 @@
     return [
       'Lessons finished: ' + u.lessonsDone + ' of ' + u.topics,
       'Unit quizzes: ' + (q.taken ? q.taken + ' taken · best ' + q.best + '% · last ' + q.last + '%' : 'none yet'),
-      'Practice tests: ' + (u.testAccuracy === null ? 'no questions yet' : pctText(u.testAccuracy) + ' of ' + plural(u.testAnswered, 'question') + ' right')
+      'Practice tests: ' + (u.testAccuracy === null ? 'none answered yet' : pctText(u.testAccuracy) + ' of ' + plural(u.testAnswered, 'question') + ' right')
     ]
   }
   function topicRow(t) {

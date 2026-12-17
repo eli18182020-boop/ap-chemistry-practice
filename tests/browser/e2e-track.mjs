@@ -112,7 +112,7 @@ await step('course tracker view', async () => {
   await t21.locator('.rv-mem:not([hidden])').waitFor({ timeout: 5000 })
   ok(/Daily review|Review:|In review/.test(await t21.locator('.rv-mem').innerText()), 'the row says where the topic stands in the Daily review (' + await t21.locator('.rv-mem').innerText() + ')')
   const facts = await page.locator('.trk-unit[data-unit="2"] .trk-facts').innerText()
-  ok(/Lessons finished: 0 of/.test(facts) && /Unit quizzes: none yet/.test(facts) && /Practice tests: no questions yet/.test(facts), 'unit facts: lessons, quizzes, practice tests')
+  ok(/Lessons finished: 0 of/.test(facts) && /Unit quizzes: none yet/.test(facts) && /Practice tests: none answered yet/.test(facts), 'unit facts: lessons, quizzes, practice tests')
   if (await page.locator('.trk-topic[data-topic="2.1"] button').count()) {
     await t21.locator('button').click()
     await page.waitForSelector('.layer, [role="dialog"]', { timeout: 4000 })
