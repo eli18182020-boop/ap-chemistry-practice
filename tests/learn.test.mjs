@@ -115,6 +115,17 @@ ok(J(L.neighbours(topics, idx, '9.99')) === J({ prev: null, next: null }), 'an u
   ok(L.symbolList('M molarity, the moles of solute per liter of solution (mol/L)') === null, 'a list whose piece starts with an ordinary word is shown as written')
   ok(L.symbolList('the same sample before (1) and after (2) a change') === null && L.symbolList('') === null, 'plain prose is shown as written')
   ok(L.symbolList('1,000 J per kJ, 4.184 J per cal') === null || L.symbolList('1,000 J per kJ, 4.184 J per cal').length === 2, 'numbers with thousands commas are not split')
+  // the "symbol = meaning; …" form the lesson writers mostly use, with note rows and constants
+  const d = L.symbolList('M = molar mass (g/mol); N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>; q<sub>1</sub>, q<sub>2</sub> = charges (e.g. +1, −2); the result is in grams')
+  ok(d && d.length === 4 && d[0].sym === 'M' && d[0].text === 'molar mass (g/mol)' && d[1].text.indexOf('= 6.022') === 0 && d[2].sym === 'q<sub>1</sub>, q<sub>2</sub>' && d[3].sym === '' && d[3].text === 'the result is in grams',
+    '"symbol = meaning" rows split at semicolons; a constant keeps its "="; a sentence becomes a note row: ' + J(d))
+  const e = L.symbolList('M is the molarity (mol/L); M<sub>1</sub> and V<sub>1</sub> are the starting values; [ion] is the ion concentration')
+  ok(e && e[0].sym === 'M' && e[0].text === 'the molarity (mol/L)' && e[1].sym === 'M<sub>1</sub> and V<sub>1</sub>' && e[1].text === 'the starting values' && e[2].sym === '[ion]', '"X is …" and "X and Y are …" rows: ' + J(e))
+  const f = L.symbolList('q heat (J); n moles (mol); ΔH<sub>phase change</sub> molar enthalpy of the change (kJ/mol)')
+  ok(f && f[2].sym === '' && f[0].sym === 'q', 'a symbol cut inside a tag is never used (that row is shown as a note)')
+  const g2 = L.symbolList('d density (g/L); P pressure (atm, with R = 0.08206 L·atm/(mol·K)); for one substance, KE = ½mv<sup>2</sup>')
+  ok(g2 && g2[1].sym === 'P' && /with R = 0\.08206/.test(g2[1].text) && g2[2].sym === '', 'an "=" inside brackets or after an ordinary word is not a term: ' + J(g2))
+  ok(L.symbolList('mass of component (g); mass of the whole sample (g); the percents add up to 100%') === null, 'a meaning without symbols is shown as written')
 }
 
 console.log(fails ? fails + ' of ' + checks + ' learn checks FAILED' : 'All ' + checks + ' learn checks passed.')

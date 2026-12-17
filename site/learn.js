@@ -162,7 +162,19 @@
   function visible(x) { return String(x).replace(/<[^>]*>/g, '') }
   /** A short symbol such as P, ΔH°, K<sub>a</sub> or [A]<sub>0</sub>, or a few of them joined by commas, "and" or " + ": each at most
       8 characters without its subscripts and superscripts, and not an ordinary word ("the", "mass", "number"). */
+  function balanced(x) {
+    var v = visible(x), d = 0
+    for (var i = 0; i < v.length; i++) { var c = v.charAt(i); if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') { if (!d) return false; d-- } }
+    return !d && ['sub', 'sup', 'i', 'b'].every(function (t) { return (x.match(new RegExp('<' + t + '>', 'g')) || []).length === (x.match(new RegExp('</' + t + '>', 'g')) || []).length })
+  }
+  /** The left side of "term = meaning": at most 28 visible characters, whole brackets and tags, no sentence punctuation, and not
+      starting with an ordinary little word ("for one substance, KE = …" is prose, not a term). */
+  function termish(x) {
+    var v = visible(x)
+    return v.length <= 28 && balanced(x) && !/[.;:]/.test(v) && !SYM_WORDS[v.split(/\s+/)[0].toLowerCase()]
+  }
   function symbolish(x) {
+    if (!balanced(x)) return false
     var base = String(x).replace(/<(sub|sup)>[\s\S]*?<\/\1>/g, '').replace(/<[^>]*>/g, '')
     return base.split(/\s*,\s*|\s+and\s+|\s+\+\s+/).every(function (b) { return !!b && b.length <= 8 && !/\s/.test(b) && !SYM_WORDS[b.toLowerCase()] && !/^[a-z]{3,}:?$/.test(b) })
   }
@@ -195,10 +207,10 @@
     var syms = 0
     var out = parts.map(function (p) {
       var eq = /^(.+?)\s=\s(\S[\s\S]*)$/.exec(p)
-      if (eq && visible(eq[1]).length <= 28 && !/[.;:]/.test(visible(eq[1]))) { syms++; return { sym: eq[1], text: /^[−\-\d.]/.test(visible(eq[2])) ? '= ' + eq[2] : eq[2] } }
+      if (eq && termish(eq[1])) { syms++; return { sym: eq[1], text: /^[−\-\d.]/.test(visible(eq[2])) ? '= ' + eq[2] : eq[2] } }
       // "P pressure (atm)", "M is the molarity", "a, b coefficients", "M<sub>1</sub> and V<sub>1</sub> are the starting …"
       var m = /^((?:[^\s,]+(?:,\s*|\s+and\s+|\s+\+\s+))*[^\s,]+)\s+(\S[\s\S]*)$/.exec(p)
-      if (m && symbolish(m[1])) { syms++; return { sym: m[1], text: m[2].replace(/^(?:is|are)\s+/, '') } }
+      if (m && symbolish(m[1].replace(/:$/, ''))) { syms++; return { sym: m[1].replace(/:$/, ''), text: m[2].replace(/^(?:is|are)\s+/, '') } }
       return { sym: '', text: p }
     })
     return syms >= 2 && syms * 2 >= out.length ? out : null

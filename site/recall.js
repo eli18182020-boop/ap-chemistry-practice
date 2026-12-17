@@ -843,7 +843,7 @@
   }
   /** A 14-day bar chart of due counts (thin bars on a labelled axis), with the numbers as a table for screen readers and on request. */
   function forecastSection(f, d) {
-    var max = Math.max.apply(null, f.concat([1])), top = Math.max(4, Math.ceil(max / 4) * 4), total = f.reduce(function (a, x) { return a + x }, 0)
+    var max = Math.max.apply(null, f), top = Math.max(4, Math.ceil(max / 4) * 4), total = f.reduce(function (a, x) { return a + x }, 0)
     var W = 560, H = 150, L = 34, Bm = 26, T = 10, bw = (W - L - 8) / 14
     var ns = 'http://www.w3.org/2000/svg'
     function el(name, attrs, parent) { var e = document.createElementNS(ns, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e }
@@ -866,7 +866,7 @@
       h('thead', null, h('tr', null, h('th', { scope: 'col', text: 'Day' }), h('th', { scope: 'col', text: 'Reviews due' }))),
       h('tbody', null, f.map(function (n, i) { return h('tr', null, h('th', { scope: 'row', text: i === 0 ? 'Today (with overdue)' : dayText(d + i, d) }), h('td', { class: 'num', text: String(n) })) })))
     return h('section', { class: 'section rv-sec', 'aria-labelledby': 'rv-fc-h' },
-      h('div', { class: 'section-head' }, h('h2', { id: 'rv-fc-h', text: 'The next 14 days' }), h('p', { id: 'rv-fc-cap', text: plural(total, 'review') + ' due in the next two weeks, most on ' + (max ? dayText(d + f.indexOf(max), d) + ' (' + max + ')' : 'no day') + '. New items are not counted.' })),
+      h('div', { class: 'section-head' }, h('h2', { id: 'rv-fc-h', text: 'The next 14 days' }), h('p', { id: 'rv-fc-cap', text: total ? plural(total, 'review') + ' due in the next two weeks; the busiest day is ' + dayText(d + f.indexOf(max), d) + ' with ' + max + '. New items are not counted.' : 'Nothing is due in the next two weeks yet: the items you start today appear here. New items are not counted.' })),
       h('div', { class: 'card rv-fc' }, h('div', { class: 'rv-chart-wrap' }, svg), h('p', { class: 'fine rv-axis-label', text: 'Reviews due per day, today and the next 13 days' }),
         h('details', { class: 'disclose rv-fc-more' }, h('summary', { text: 'Show the numbers as a table' }), h('div', { class: 'disclose-body' }, table))))
   }

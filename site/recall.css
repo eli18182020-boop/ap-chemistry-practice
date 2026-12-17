@@ -3,7 +3,10 @@
    Fading); the colour of its chip only repeats it. The print block at the end prints a recap cleanly in light colours.
    Class prefix rv-; never the class "topic" (the Topics view's tests count .topic elements). */
 
+.review .rv-body, .recap .rv-body { margin-top: 22px; }
 .review .rv-body > * + *, .recap .rv-body > * + * { margin-top: 18px; }
+/* Headings get focus when a screen or a step is drawn, so screen readers start there; they are not controls, so no ring. */
+.review h1[tabindex="-1"]:focus-visible, .recap h1[tabindex="-1"]:focus-visible, .rv-q:focus-visible, .rv-block-h:focus-visible, .rv-end h1:focus-visible, .rv-steps li:focus-visible, .rv-sess-body .q-num:focus-visible { box-shadow: none; }
 .review .rv-body > .section, .review .rv-body > .rv-sec { margin-top: 32px; }
 .rv-loading { display: grid; place-items: center; gap: 8px; padding: 48px 0; text-align: center; }
 .rv-failed h2 { margin-bottom: 6px; }
@@ -52,13 +55,15 @@
 
 /* memory by unit */
 .rv-units { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
-.rv-unit { display: grid; gap: 12px; align-content: start; scroll-margin-top: 80px; }
+.rv-unit { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; scroll-margin-top: 80px; min-width: 0; }
+.rv-unit > * { min-width: 0; }
 .rv-unit.is-target { box-shadow: 0 0 0 2px var(--accent); }
 .rv-unit-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .rv-unit-head .unit-sym { width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-weight: 600; flex: none; }
 .rv-unit-title { flex: 1 1 160px; min-width: 0; }
 .rv-unit-title h3 { font-size: 1rem; }
-.rv-tchips { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.rv-tchips { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.rv-tchips li { min-width: 0; }
 .rv-tchip { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; min-width: 0; }
 .rv-tchip:hover { border-color: var(--ink-2); }
 .rv-tchip .rv-tname { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .9rem; }
