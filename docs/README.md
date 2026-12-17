@@ -5,7 +5,7 @@ should be built to these files, so that it looks and behaves the same way.
 
 | File | What it fixes |
 |---|---|
-| `TOPICS.md`, `topics.json` | The 57 topics of Units 1–6, what is assessed in each, what is out of scope, and which topics depend on which (used to "branch out" from a weak topic). |
+| `TOPICS.md`, `topics.json` | The 91 topics of Units 1–9, what is assessed in each, what is out of scope, and which topics depend on which (used to "branch out" from a weak topic). |
 | `AUTHOR_GUIDE.md` | How a question is written: AP style, four choices, one named mistake behind every wrong choice, a worked solution, a one-line takeaway, figures, free-response parts with point-by-point scoring guidelines, review cards. |
 | `GEN_GUIDE.md` | How "fresh numbers" questions are written: a generator makes a new version of a calculation question every time. |
 | `CLASS_STYLE.md` | The student's teacher's format (from a class test and worksheets): question forms, packet mix, the class-style test in the app, and the rule not to target the supplied questions. |
@@ -23,7 +23,7 @@ project's `tools/capabilities.json`; `INTAKE.md` has the full data model, who ca
   when the owner asks in a chat, Claude applies the approved ones by following `INTAKE.md` (format notes in
   `CLASS_STYLE.md`, then new questions through the normal checks).
 - **Ask Claude** (`#ask`, `site/ask.js`). A friend types or photographs a question they are stuck on. Claude, running as
-  that friend, explains it step by step; the app finds its topics among the 57 in `topics.json` and targets that friend's
+  that friend, explains it step by step; the app finds its topics among the 91 in `topics.json` and targets that friend's
   practice on them (Adaptive "Topics I asked about", review cards, the study guide). Saved questions are seen by the
   asker and the owner only. These answers are not checked like the bank's questions and never go into `bank/`.
 

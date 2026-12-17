@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Validates a question-bank file (kind: mcq | frq | notes | plan) against the format in docs/AUTHOR_GUIDE.md.
+// Validates a question-bank file (kind: mcq | frq | notes | plan) against the format in docs/AUTHOR_GUIDE.md,
+// or a lesson file (kind: lesson | lesson-unit, in bank/lessons/) against docs/LESSON_GUIDE.md.
 // Usage: node tools/validate.mjs <file.json> [--summary]
 // On success for mcq/frq files it also writes a "blind" copy (no answers or explanations) to bank/blind/.
 import fs from 'node:fs'
@@ -287,9 +288,9 @@ const FIG_NAMES = [...Object.keys(FIG), 'none']
 // ---------- MCQ ----------
 function checkMcq(d) {
   keys(d, ['kind', 'packet', 'unit', 'style', 'sets', 'questions'], 'file')
-  if (!isInt(d.unit) || d.unit < 1 || d.unit > 6) E('file.unit', 'must be 1–6')
+  if (!isInt(d.unit) || d.unit < 1 || d.unit > 9) E('file.unit', 'must be 1–9')
   if (d.style !== undefined && d.style !== 'class') E('file.style', 'must be "class" when present (class-test style packets, see docs/CLASS_STYLE.md)')
-  if (typeof d.packet !== 'string' || !(GEN ? /^[\w.-]+$/ : /^u[1-6][a-z]$/).test(d.packet)) E('file.packet', 'must look like "u3b"')
+  if (typeof d.packet !== 'string' || !(GEN ? /^[\w.-]+$/ : /^u[1-9][a-z]$/).test(d.packet)) E('file.packet', 'must look like "u3b"')
   const sets = d.sets ?? {}
   if (!isObj(sets)) E('file.sets', 'must be an object')
   else for (const [k, s] of Object.entries(sets)) {
@@ -364,7 +365,7 @@ function checkMcq(d) {
     if (!order.every(x => x === order[0]) || !qs.every(q => q.ordered === true)) E(`sets.${k}`, 'a shared-answer-list set must give the same choices in the same order in every question, each with "ordered": true')
     if (!GEN && /z$/.test(d.packet || '') && qs.length !== 3) E(`sets.${k}`, `the shared-answer-list set of a final-review packet has 3 questions, not ${qs.length}`)
   }
-  if (!GEN && /^u[1-6]z$/.test(d.packet || '')) { // a final-review packet
+  if (!GEN && /^u[1-9]z$/.test(d.packet || '')) { // a final-review packet
     if (d.style !== 'class') E('file.style', 'a final-review packet (u<unit>z) must have "style": "class"')
     if (n !== 15) E('file.questions', `a final-review packet (u<unit>z) has 15 questions, not ${n}`)
     if (sharedSets !== 1) E('file.sets', `a final-review packet needs exactly 1 shared-answer-list set of 3 questions (found ${sharedSets})`)
@@ -384,7 +385,7 @@ function checkMcq(d) {
 function checkFrq(d) {
   keys(d, ['kind', 'packet', 'unit', 'style', 'frqs'], 'file')
   if (d.style !== undefined && d.style !== 'class') E('file.style', 'must be "class" when present')
-  if (!isInt(d.unit) || d.unit < 1 || d.unit > 6) E('file.unit', 'must be 1–6')
+  if (!isInt(d.unit) || d.unit < 1 || d.unit > 9) E('file.unit', 'must be 1–9')
   if (!arr(d.frqs, 'file.frqs', 1, 4)) return
   const ids = new Set()
   d.frqs.forEach((f, i) => {
@@ -427,7 +428,7 @@ function checkFrq(d) {
 // ---------- notes ----------
 function checkNotes(d) {
   keys(d, ['kind', 'unit', 'notes'], 'file')
-  if (!isInt(d.unit) || d.unit < 1 || d.unit > 6) return E('file.unit', 'must be 1–6')
+  if (!isInt(d.unit) || d.unit < 1 || d.unit > 9) return E('file.unit', 'must be 1–9')
   const need = TOP.topics.filter(t => t.unit === d.unit).map(t => t.id)
   if (!Array.isArray(d.notes)) return E('file.notes', 'must be an array')
   const seen = new Set()
@@ -449,7 +450,7 @@ function checkNotes(d) {
 // ---------- plan ----------
 function checkPlan(d) {
   keys(d, ['kind', 'unit', 'packets', 'frqs'], 'file')
-  if (!isInt(d.unit) || d.unit < 1 || d.unit > 6) return E('file.unit', 'must be 1–6')
+  if (!isInt(d.unit) || d.unit < 1 || d.unit > 9) return E('file.unit', 'must be 1–9')
   const perTopic = {}
   let total = 0
   if (arr(d.packets, 'file.packets', 1, 8)) d.packets.forEach((p, i) => {
@@ -475,14 +476,14 @@ function checkPlan(d) {
     for (const [k, c] of Object.entries(setCount)) if (c < 2 || c > 3) E(`${w}`, `set ${k} has ${c} item(s); a set needs 2–3 consecutive items`)
   })
   for (const t of TOP.topics.filter(t => t.unit === d.unit)) if ((perTopic[t.id] || 0) < 3) E('file.packets', `topic ${t.id} ${t.name} has only ${perTopic[t.id] || 0} planned question(s); every topic needs at least 3`)
-  if (arr(d.frqs, 'file.frqs', 3, 3)) {
+  if (arr(d.frqs, 'file.frqs', 3, 5)) {
     const kinds = d.frqs.map(f => f?.kind).sort().join(',')
-    if (kinds !== 'long,short,short') E('file.frqs', 'plan exactly one long and two short free-response questions')
+    if (!['long,short,short', 'long,long,short,short'].includes(kinds)) E('file.frqs', 'plan one long and two short free-response questions (Units 7–9: two long and two short)')
     d.frqs.forEach((f, i) => {
       const w = f?.id || `frqs[${i}]`
       if (!isObj(f)) return E(w, 'must be an object')
       keys(f, ['id', 'kind', 'title', 'scenario', 'topics', 'parts'], w)
-      if (typeof f.id !== 'string' || !new RegExp(`^u${d.unit}-frq[1-3]$`).test(f.id)) E(w, `id must look like "u${d.unit}-frq1"`)
+      if (typeof f.id !== 'string' || !new RegExp(`^u${d.unit}-frq[1-5]$`).test(f.id)) E(w, `id must look like "u${d.unit}-frq1"`)
       if (typeof f.title !== 'string' || !f.title.trim()) E(`${w}.title`, 'is missing')
       if (typeof f.scenario !== 'string' || wc(f.scenario) < 20) E(`${w}.scenario`, 'describe the scenario and data in at least 20 words')
       if (arr(f.topics, `${w}.topics`, 1, 8)) f.topics.forEach(t => topicOk(t, 0, `${w}.topics`))
@@ -490,6 +491,92 @@ function checkPlan(d) {
     })
   }
   return total
+}
+
+// ---------- lessons (docs/LESSON_GUIDE.md) ----------
+const CED = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/ced-codes.json'), 'utf8'))
+const LETTER_REF = /\b(choice|option|answer)\s+\(?[A-D]\)?(?![a-z])|\b(first|second|third|fourth|last) (choice|option)\b/i
+function checkLesson(d, file) {
+  keys(d, ['kind', 'topic', 'minutes', 'hook', 'goals', 'builds', 'sections', 'terms', 'examples', 'mistakes', 'details', 'exam', 'checks', 'summary'], 'file')
+  if (!TOPICS.has(d.topic)) return E('file.topic', `unknown topic code "${d.topic}"`)
+  if (path.basename(file) !== `${d.topic}.json`) E('file', `a lesson file must be named bank/lessons/${d.topic}.json`)
+  if (!(isInt(d.minutes) && d.minutes >= 5 && d.minutes <= 60)) E('file.minutes', 'estimated reading time in minutes, 5–60')
+  text(d.hook, 'hook', { mode: 'inline', min: 12 })
+  if (arr(d.goals, 'goals', 3, 7)) d.goals.forEach((g, i) => text(g, `goals[${i}]`, { mode: 'inline', min: 5 }))
+  if (d.builds !== undefined && arr(d.builds, 'builds', 0, 5)) d.builds.forEach((t, i) => { if (topicOk(t, 0, `builds[${i}]`) && t === d.topic) E(`builds[${i}]`, 'a lesson cannot build on itself') })
+  let words = 0
+  const covered = new Set(), need = CED[d.topic] || []
+  if (arr(d.sections, 'sections', 3, 12)) d.sections.forEach((sec, i) => {
+    const w = `sections[${i}]`
+    if (!isObj(sec)) return E(w, 'must be an object')
+    keys(sec, ['heading', 'body', 'figures', 'callout', 'covers'], w)
+    text(sec.heading, `${w}.heading`, { mode: 'label' })
+    const n = text(sec.body, `${w}.body`, { mode: 'block', min: 40 })
+    if (n > 520) W(`${w}.body`, `${n} words: split a section this long in two`)
+    words += n
+    figures(sec.figures, `${w}.figures`, 3)
+    if (sec.callout !== undefined) {
+      if (!isObj(sec.callout)) E(`${w}.callout`, 'must be {kind, text}')
+      else { keys(sec.callout, ['kind', 'text'], `${w}.callout`); if (!['key', 'tip', 'warning', 'exam'].includes(sec.callout.kind)) E(`${w}.callout.kind`, 'must be key | tip | warning | exam'); text(sec.callout.text, `${w}.callout.text`, { mode: 'inline', min: 6 }) }
+    }
+    if (arr(sec.covers, `${w}.covers`, 0, 12)) sec.covers.forEach((c, j) => { if (!need.includes(c)) E(`${w}.covers[${j}]`, `"${c}" is not a code of topic ${d.topic} (codes: ${need.join(', ')})`); else covered.add(c) })
+  })
+  for (const c of need) if (!covered.has(c)) E('sections', `no section lists ${c} in "covers": every CED Essential Knowledge code of topic ${d.topic} must be taught in some section`)
+  if (arr(d.terms, 'terms', 3, 20)) {
+    const seen = new Set()
+    d.terms.forEach((t, i) => { const w = `terms[${i}]`; if (!isObj(t)) return E(w, 'must be {term, def}'); keys(t, ['term', 'def'], w); text(t.term, `${w}.term`, { mode: 'label' }); text(t.def, `${w}.def`, { mode: 'inline', min: 5 }); const k = norm(t.term || ''); if (seen.has(k)) E(w, 'duplicate term'); seen.add(k) })
+  }
+  if (arr(d.examples, 'examples', 1, 6)) d.examples.forEach((x, i) => {
+    const w = `examples[${i}]`
+    if (!isObj(x)) return E(w, 'must be an object')
+    keys(x, ['title', 'problem', 'figures', 'steps', 'answer'], w)
+    text(x.title, `${w}.title`, { mode: 'label' })
+    words += text(x.problem, `${w}.problem`, { mode: 'block', min: 8 })
+    figures(x.figures, `${w}.figures`, 2)
+    if (arr(x.steps, `${w}.steps`, 2, 10)) x.steps.forEach((st, j) => { words += text(st, `${w}.steps[${j}]`, { mode: 'block', min: 4 }) })
+    text(x.answer, `${w}.answer`, { mode: 'inline', min: 2 })
+  })
+  if (arr(d.mistakes, 'mistakes', 3, 10)) d.mistakes.forEach((m, i) => { const w = `mistakes[${i}]`; if (!isObj(m)) return E(w, 'must be {wrong, right}'); keys(m, ['wrong', 'right'], w); text(m.wrong, `${w}.wrong`, { mode: 'inline', min: 4 }); text(m.right, `${w}.right`, { mode: 'inline', min: 4 }) })
+  if (arr(d.details, 'details', 4, 20)) d.details.forEach((t, i) => text(t, `details[${i}]`, { mode: 'inline', min: 5 }))
+  text(d.exam, 'exam', { mode: 'block', min: 30 })
+  if (arr(d.checks, 'checks', 3, 8)) {
+    const pos = {}
+    d.checks.forEach((c, i) => {
+      const w = `checks[${i}]`
+      if (!isObj(c)) return E(w, 'must be an object')
+      keys(c, ['q', 'figures', 'choices', 'answer', 'rationales'], w)
+      text(c.q, `${w}.q`, { mode: 'block', min: 5 })
+      figures(c.figures, `${w}.figures`, 2)
+      if (!arr(c.choices, `${w}.choices`, 2, 4)) return
+      c.choices.forEach((ch, j) => text(ch, `${w}.choices[${j}]`, { mode: 'inline' }))
+      if (new Set(c.choices.map(norm)).size < c.choices.length) E(`${w}.choices`, 'two choices are identical')
+      if (!(isInt(c.answer) && c.answer >= 0 && c.answer < c.choices.length)) E(`${w}.answer`, `must be the 0-based index of the correct choice (0–${c.choices.length - 1})`)
+      else pos[c.answer] = (pos[c.answer] || 0) + 1
+      if (arr(c.rationales, `${w}.rationales`, c.choices.length, c.choices.length)) c.rationales.forEach((r, j) => {
+        text(r, `${w}.rationales[${j}]`, { mode: 'inline', min: j === c.answer ? 4 : 8 })
+        const correct = typeof r === 'string' && strip(r).trim().startsWith('Correct.')
+        if (j === c.answer && !correct) E(`${w}.rationales[${j}]`, 'the rationale of the correct choice must start with "Correct."')
+        if (j !== c.answer && correct) E(`${w}.rationales[${j}]`, 'only the correct choice\'s rationale starts with "Correct."')
+      })
+      if (LETTER_REF.test(strip((c.q || '') + ' ' + (c.rationales || []).join(' ')))) E(w, 'refers to a choice by letter or position; choices are shown in a fixed order but describe them by content')
+    })
+    const top = Math.max(0, ...Object.values(pos))
+    if (d.checks.length >= 4 && top > Math.ceil(d.checks.length * 0.6)) W('checks', 'most quick checks have the correct answer in the same position: vary it')
+  }
+  if (arr(d.summary, 'summary', 3, 10)) d.summary.forEach((t, i) => text(t, `summary[${i}]`, { mode: 'inline', min: 5 }))
+  if (words < 700) E('file', `the lesson teaches with only ${words} words in its sections and examples; a full lesson needs at least 700 (aim for 1,000–2,500)`)
+  if (words > 4500) W('file', `${words} words in sections and examples: consider tightening`)
+  return words
+}
+
+function checkLessonUnit(d, file) {
+  keys(d, ['kind', 'unit', 'overview', 'bigIdeas', 'path'], 'file')
+  if (!TOP.units.some(u => u.unit === d.unit)) return E('file.unit', 'unknown unit')
+  if (path.basename(file) !== `u${d.unit}.json`) E('file', `a unit overview must be named bank/lessons/u${d.unit}.json`)
+  const n = text(d.overview, 'overview', { mode: 'block', min: 60 })
+  if (arr(d.bigIdeas, 'bigIdeas', 3, 7)) d.bigIdeas.forEach((t, i) => text(t, `bigIdeas[${i}]`, { mode: 'inline', min: 6 }))
+  text(d.path, 'path', { mode: 'block', min: 20 })
+  return n
 }
 
 // ---------- blind copies ----------
@@ -510,7 +597,9 @@ else if (data.kind === 'mcq') count = checkMcq(data)
 else if (data.kind === 'frq') count = checkFrq(data)
 else if (data.kind === 'notes') count = checkNotes(data)
 else if (data.kind === 'plan') count = checkPlan(data)
-else E('file.kind', 'must be mcq | frq | notes | plan')
+else if (data.kind === 'lesson') count = checkLesson(data, file)
+else if (data.kind === 'lesson-unit') count = checkLessonUnit(data, file)
+else E('file.kind', 'must be mcq | frq | notes | plan | lesson | lesson-unit')
 
 for (const w of warns) console.log(`warning  ${w}`)
 for (const e of errs) console.log(`ERROR    ${e}`)
@@ -525,4 +614,4 @@ if (process.argv.includes('--summary') && data.kind === 'mcq' && Array.isArray(d
 if (errs.length) { console.log(`FAIL: ${errs.length} error(s), ${warns.length} warning(s) in ${file}`); process.exit(1) }
 const b = blind(data)
 if (b) { const out = path.join(ROOT, 'bank/blind', path.basename(file)); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(b, null, 1)) }
-console.log(`PASS: ${file} (${count} ${data.kind === 'mcq' ? 'questions' : data.kind === 'frq' ? 'free-response questions' : data.kind === 'notes' ? 'notes' : 'planned questions'}, ${warns.length} warning(s))`)
+console.log(`PASS: ${file} (${count} ${data.kind === 'mcq' ? 'questions' : data.kind === 'frq' ? 'free-response questions' : data.kind === 'notes' ? 'notes' : data.kind === 'lesson' ? 'teaching words' : data.kind === 'lesson-unit' ? 'overview words' : 'planned questions'}, ${warns.length} warning(s))`)

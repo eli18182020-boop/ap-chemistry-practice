@@ -1,7 +1,7 @@
-# AP Chemistry Units 1–6: topics, what is assessed, and what is NOT assessed
+# AP Chemistry Units 1–9: topics, what is assessed, and what is NOT assessed
 
 This is a working summary of the AP Chemistry Course and Exam Description (current framework, effective Fall 2024)
-for Units 1–6. Every question must test something in the "Assessed" lines and must not require anything in the
+for Units 1–9. Every question must test something in the "Assessed" lines and must not require anything in the
 "Not assessed" lines. Topic codes (e.g. `3.4`) are the ones used in the question bank.
 
 Science practices to spread questions across: (1) Models and Representations, (2) Question and Method (lab design),
@@ -251,6 +251,188 @@ multiplies ΔH; adding reactions adds their ΔH values.
 
 ---
 
+## Unit 7 — Equilibrium
+
+**7.1 Introduction to Equilibrium.** Assessed: many physical and chemical processes are reversible (evaporation and condensation in
+a closed container, dissolving and crystallizing, a gas-phase reaction in a sealed flask); at equilibrium nothing observable changes,
+reactants and products are both present and their concentrations or partial pressures stay constant (constant, not equal); the
+equilibrium is dynamic: forward and reverse reactions continue at equal rates; reading graphs of concentration, pressure or rate
+versus time to tell when equilibrium is reached.
+
+**7.2 Direction of Reversible Reactions.** Assessed: when the forward rate is greater than the reverse rate there is a net
+conversion of reactants to products (and the opposite); at equilibrium the two rates are equal, so there is no net change.
+
+**7.3 Reaction Quotient and Equilibrium Constant.** Assessed: writing Q<sub>c</sub> and Q<sub>p</sub> (products over reactants, each
+raised to its coefficient) and K<sub>c</sub> = Q<sub>c</sub> or K<sub>p</sub> = Q<sub>p</sub> at equilibrium; solids and pure liquids
+are left out of Q and K; K<sub>p</sub> uses partial pressures of gases, K<sub>c</sub> uses molar concentrations; K has no units in AP
+usage. Not assessed: converting between K<sub>c</sub> and K<sub>p</sub> (students must still notice which one a question uses and
+know that they differ); equilibrium calculations for a dissolved species in equilibrium with the same species as a gas.
+
+**7.4 Calculating the Equilibrium Constant.** Assessed: calculating K<sub>c</sub> or K<sub>p</sub> from equilibrium concentrations or
+pressures, including from initial amounts plus one measured equilibrium amount (ICE / RICE table); the value of K depends only on
+temperature for a given reaction as written.
+
+**7.5 Magnitude of the Equilibrium Constant.** Assessed: K ≫ 1 means products are strongly favored at equilibrium (essentially goes
+to completion); K ≪ 1 means very little product forms; K near 1 means appreciable amounts of both; relating the size of K to
+particulate pictures and to the relative amounts present.
+
+**7.6 Properties of the Equilibrium Constant.** Assessed: reversing a reaction inverts K (K′ = 1/K); multiplying the coefficients by
+n raises K to the nth power (K′ = K<sup>n</sup>, including n = ½); adding reactions multiplies their K values; the same rules apply
+to Q.
+
+**7.7 Calculating Equilibrium Concentrations.** Assessed: using an ICE table with the balanced equation, initial amounts and K to find
+equilibrium concentrations or pressures; the small-x approximation when K is small (checking that x is small compared with the
+initial amount); comparing Q with K to decide which way the system shifts first. Writers' note: set questions up so the
+small-x approximation or a perfect square works; do not require the quadratic formula.
+
+**7.8 Representations of Equilibrium.** Assessed: particulate diagrams showing reactant and product particles before and at
+equilibrium; using particle counts (with a stated volume) to calculate Q or K, to decide whether a mixture is at equilibrium, and
+to compare the sizes of K for different reactions.
+
+**7.9 Introduction to Le Châtelier's Principle.** Assessed: predicting the shift caused by adding or removing a reactant or product,
+changing the volume (pressure) of a gas mixture (toward fewer moles of gas when compressed), changing temperature (treat heat as a
+reactant for an endothermic reaction and as a product for an exothermic one), adding an inert gas at constant volume (no shift),
+adding a catalyst (no shift; equilibrium is reached faster), adding a solid or pure liquid (no shift); predicting observable
+results such as color, pH, temperature or precipitate formation.
+
+**7.10 Reaction Quotient and Le Châtelier's Principle.** Assessed: a stress makes Q ≠ K and the system shifts until Q = K again;
+concentration and volume changes change Q only, while a temperature change changes K (K increases with temperature for an
+endothermic reaction and decreases for an exothermic one); explaining a Le Châtelier prediction with Q and K.
+
+**7.11 Introduction to Solubility Equilibria.** Assessed: writing K<sub>sp</sub> expressions for slightly soluble salts (the solid is
+left out); calculating molar solubility from K<sub>sp</sub> for salts of the types AB, AB<sub>2</sub>/A<sub>2</sub>B (and similar),
+and K<sub>sp</sub> from a measured solubility; comparing solubilities with K<sub>sp</sub> values only for salts with the same ion
+ratio; very soluble salts have K<sub>sp</sub> &gt; 1; predicting whether a precipitate forms by comparing Q with K<sub>sp</sub>.
+
+**7.12 Common-Ion Effect.** Assessed: a salt is less soluble in a solution that already contains one of its ions (Le Châtelier);
+calculating the reduced molar solubility when the common-ion concentration is known (the small-x approximation); K<sub>sp</sub> itself
+does not change.
+
+---
+
+## Unit 8 — Acids and Bases
+
+**8.1 Introduction to Acids and Bases.** Assessed: Brønsted–Lowry acids donate H<sup>+</sup> and bases accept H<sup>+</sup>; conjugate
+acid–base pairs; water is amphoteric and autoionizes, K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 1.0 × 10<sup>−14</sup>
+at 25 °C; pH = −log[H<sub>3</sub>O<sup>+</sup>], pOH = −log[OH<sup>−</sup>], pH + pOH = 14.00 at 25 °C; neutral means
+[H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>] (pH 7.00 only at 25 °C); K<sub>w</sub> increases with temperature (autoionization is
+endothermic), so neutral pH is below 7 at higher temperatures; a change of one pH unit is a tenfold change in [H<sub>3</sub>O<sup>+</sup>].
+
+**8.2 pH and pOH of Strong Acids and Bases.** Assessed: the strong acids HCl, HBr, HI, HClO<sub>4</sub>, HNO<sub>3</sub> and
+H<sub>2</sub>SO<sub>4</sub> (first proton) ionize completely; group 1 and group 2 hydroxides dissociate completely (a group 2 hydroxide
+gives two OH<sup>−</sup> per formula unit); pH and pOH of strong acid or base solutions, including after dilution.
+
+**8.3 Weak Acid and Base Equilibria.** Assessed: weak acids and bases ionize only slightly, so [H<sub>3</sub>O<sup>+</sup>] (or
+[OH<sup>−</sup>]) is much less than the initial concentration; writing K<sub>a</sub> and K<sub>b</sub> expressions; calculating pH
+from K<sub>a</sub> or K<sub>b</sub> and the initial concentration, and K<sub>a</sub> or K<sub>b</sub> from a measured pH (ICE table
+with the small-x approximation); percent ionization and how it changes with concentration (it increases on dilution);
+K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub> and pK<sub>a</sub> + pK<sub>b</sub> = 14.00 for a conjugate pair; pK<sub>a</sub> = −log K<sub>a</sub>.
+
+**8.4 Acid-Base Reactions and Buffers.** Assessed: strong acid + strong base react completely (H<sup>+</sup> + OH<sup>−</sup> →
+H<sub>2</sub>O); weak acid + strong base and weak base + strong acid react essentially completely; finding the major species and the pH
+after mixing (excess strong acid or base; a buffer when the weak species is in excess; only the conjugate when the amounts are
+equal); weak acid + weak base reach an equilibrium; net ionic equations for these reactions.
+
+**8.5 Acid-Base Titrations.** Assessed: titration curves for strong–strong, weak acid–strong base and weak base–strong acid; at the
+equivalence point moles of titrant added = moles of analyte originally present (for monoprotic species), used to find the analyte
+concentration; the half-equivalence point has [HA] = [A<sup>−</sup>], so pH = pK<sub>a</sub> there; equivalence-point pH is 7 for
+strong–strong, above 7 for weak acid–strong base and below 7 for weak base–strong acid; the buffer region; polyprotic acids show one
+equivalence point per acidic proton, and the major species at points on the curve can be identified; volume of titrant needed for
+each equivalence point. Not assessed: calculating the concentration of every species along the titration curve of a polyprotic acid
+(qualitative reasoning about which species are present in large or small amounts is assessed; full calculations are assessed for
+monoprotic titrations).
+
+**8.6 Molecular Structure of Acids and Bases.** Assessed: which protons are acidic, and relative acid strength, from structure:
+weaker H–X bond (larger X down a group) gives a stronger binary acid; greater electronegativity of atoms near the O–H (and more
+oxygen atoms attached to the central atom in oxyacids) pulls electron density away and stabilizes the conjugate base, making the
+acid stronger; resonance delocalization of the negative charge in the conjugate base (as in carboxylic acids) increases acidity;
+carboxylic acids (–COOH) are weak acids and amines (–NH<sub>2</sub>, with a lone pair on N) are weak bases.
+
+**8.7 pH and pKa.** Assessed: when pH &lt; pK<sub>a</sub> the acid form HA predominates, when pH &gt; pK<sub>a</sub> the base form
+A<sup>−</sup> predominates, and at pH = pK<sub>a</sub> they are equal; indicators are weak acids whose HIn and In<sup>−</sup> forms
+have different colors; choosing an indicator whose pK<sub>a</sub> is close to the equivalence-point pH (its color change falls in the
+steep part of the curve).
+
+**8.8 Properties of Buffers.** Assessed: a buffer contains large amounts of both members of a conjugate acid–base pair; added
+H<sub>3</sub>O<sup>+</sup> reacts with the base member and added OH<sup>−</sup> reacts with the acid member, so the pH changes only
+slightly; net ionic equations for these buffering reactions; making a buffer by partly neutralizing a weak acid with a strong base
+(or a weak base with a strong acid). Not assessed: calculating the pH change caused by adding acid or base to a buffer.
+
+**8.9 Henderson-Hasselbalch Equation.** Assessed: pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA]); calculating the pH of a buffer
+from the amounts or concentrations of the pair (mole ratio works because both are in the same volume); choosing the ratio or
+the weak acid (pK<sub>a</sub> near the target pH) to make a buffer of a given pH. Not assessed: deriving the equation.
+
+**8.10 Buffer Capacity.** Assessed: buffer capacity is the amount of acid or base a buffer can absorb before its pH changes
+significantly; higher concentrations of both components (same ratio) give greater capacity without changing the pH; a buffer with
+more acid than base has more capacity against added base, and one with more base than acid has more capacity against added acid.
+
+**8.11 pH and Solubility.** Assessed: the solubility of a salt depends on pH when its anion is the conjugate base of a weak acid
+(e.g. F<sup>−</sup>, CO<sub>3</sub><sup>2−</sup>, PO<sub>4</sub><sup>3−</sup>, CH<sub>3</sub>COO<sup>−</sup>) or is OH<sup>−</sup>:
+adding acid removes the anion and increases solubility (Le Châtelier); salts of strong-acid anions (Cl<sup>−</sup>, Br<sup>−</sup>,
+I<sup>−</sup>, NO<sub>3</sub><sup>−</sup>) are not affected. Not assessed: calculating solubility as a function of pH.
+
+---
+
+## Unit 9 — Applications of Thermodynamics
+
+**9.1 Introduction to Entropy.** Assessed: entropy increases when matter is more dispersed (solid → liquid → gas, dissolving,
+mixing, more moles of gas, larger volume for a gas) and when energy is more dispersed (higher temperature broadens the distribution of
+particle kinetic energies); predicting the sign of ΔS for physical and chemical processes; comparing entropies (gas &gt; liquid &gt;
+solid; more atoms or a more complex molecule has higher S at the same phase).
+
+**9.2 Absolute Entropy and Entropy Change.** Assessed: ΔS°<sub>rxn</sub> = ΣS°(products) − ΣS°(reactants), with coefficients;
+standard molar entropies are in J/(mol·K) and are not zero for elements (unlike ΔH°<sub>f</sub>).
+
+**9.3 Gibbs Free Energy and Thermodynamic Favorability.** Assessed: ΔG° &lt; 0 means thermodynamically favored ("spontaneous" is
+the older term); ΔG° = ΔH° − TΔS° (convert ΔS° from J to kJ and use kelvin); ΔG°<sub>rxn</sub> = ΣΔG°<sub>f</sub>(products) −
+ΣΔG°<sub>f</sub>(reactants); the four sign combinations of ΔH° and ΔS° and when each is favored (always, never, only at low T, only at
+high T); the crossover temperature T = ΔH°/ΔS°; the enthalpy and entropy reasoning behind a favorability claim.
+
+**9.4 Thermodynamic and Kinetic Control.** Assessed: a thermodynamically favored process may not occur at a measurable rate because
+of a high activation energy (kinetic control), e.g. diamond → graphite or combustion of a fuel without a spark; a catalyst or a
+higher temperature can make it observable; thermodynamic favorability says nothing about rate.
+
+**9.5 Free Energy and Equilibrium.** Assessed: ΔG° = −RT ln K; ΔG° &lt; 0 ↔ K &gt; 1 and ΔG° &gt; 0 ↔ K &lt; 1, ΔG° = 0 ↔ K = 1;
+estimating the size of K from ΔG° (a few kJ/mol either way gives K near 1; tens of kJ/mol gives K far from 1); a process with
+ΔG° &gt; 0 still forms some product (K &gt; 0); units (R = 8.314 J/(mol·K), so ΔG° in J).
+
+**9.6 Free Energy of Dissolution.** Assessed: ΔG° of dissolving reflects breaking solute–solute and solvent–solvent attractions
+(endothermic), forming solute–solvent attractions (exothermic), and the entropy change (usually positive for mixing, but ordering of
+water around small, highly charged ions can make it smaller or negative); a salt can dissolve even though dissolving is endothermic
+because the entropy increase makes ΔG° negative.
+
+**9.7 Coupled Reactions.** Assessed: an external energy source (electric current in electrolysis, light in photosynthesis) can drive
+a thermodynamically unfavored process; coupling an unfavored reaction to a favored one that shares an intermediate (e.g. ATP → ADP
+in cells, or smelting a metal oxide coupled with carbon oxidation) gives an overall ΔG° &lt; 0 (add the reactions and their ΔG°
+values); the overall K is the product of the individual K values.
+
+**9.8 Galvanic (Voltaic) and Electrolytic Cells.** Assessed: the parts of a cell (electrodes, solutions, salt bridge, wire,
+voltmeter or power supply) and what each does; oxidation at the anode, reduction at the cathode (both cell types); electrons flow
+through the wire from anode to cathode; in the salt bridge anions migrate toward the anode compartment and cations toward the cathode
+compartment; galvanic cells run a thermodynamically favored reaction, electrolytic cells use an external source to drive an unfavored
+one; reading cell diagrams to identify the anode, cathode, the direction of electron flow and ion flow, and the electrode that gains
+or loses mass. Not assessed: labeling an electrode as positive or negative.
+
+**9.9 Cell Potential and Free Energy.** Assessed: E°<sub>cell</sub> = E°(cathode) − E°(anode) using standard reduction potentials
+(potentials are not multiplied by coefficients); E°<sub>cell</sub> &gt; 0 means the cell reaction is thermodynamically favored
+(galvanic); ΔG° = −nFE° (n = moles of electrons transferred in the balanced equation, F = 96,485 C/mol e<sup>−</sup>; 1 J = 1 C·V);
+connecting E°, ΔG° and K (E° &gt; 0 ↔ ΔG° &lt; 0 ↔ K &gt; 1).
+
+**9.10 Cell Potential Under Nonstandard Conditions.** Assessed: standard conditions mean Q = 1 (1 M solutions, 1 atm gases); when
+Q &lt; 1 the cell potential is greater than E°, when Q &gt; 1 it is less than E°; as a galvanic cell runs, Q increases toward K and
+the cell potential falls until it reaches 0 at equilibrium (a "dead" battery); concentration cells (same half-reaction at different
+concentrations) have E° = 0 but a nonzero E; using the Nernst equation E = E° − (RT/nF) ln Q to explain the direction and approximate
+size of the change. Not assessed: purely algorithmic Nernst calculations without reasoning (qualitative understanding is the focus).
+Le Châtelier's principle is not the reasoning tool here because a running cell is not at equilibrium; reason with Q relative to 1 and
+to K instead.
+
+**9.11 Electrolysis and Faraday's Law.** Assessed: charge q = It (coulombs = amperes × seconds); moles of electrons = q/F; the
+stoichiometry of the half-reaction links moles of electrons to moles (and mass) of substance produced or consumed at an electrode;
+calculating mass deposited, current needed or time needed; predicting the products of electrolysis of a molten salt or a solution
+from reduction potentials (water can be oxidized or reduced instead of the ions).
+
+---
+
 ## Values students have on the exam (use these; anything else a question needs must be given in the question)
 
 - Periodic table with atomic masses to two decimals (H 1.008, C 12.01, N 14.01, O 16.00, Na 22.99, Mg 24.30, Al 26.98, S 32.06,
@@ -260,6 +442,12 @@ multiplies ΔH; adding reactions adds their ΔH values.
 - N_A = 6.022 × 10²³ mol⁻¹; h = 6.626 × 10⁻³⁴ J·s; c = 2.998 × 10⁸ m/s.
 - Equations: n = m/M; PV = nRT; P_A = P_total × X_A; D = m/V; M = mol/L; A = εbc; E = hν; c = λν; q = mcΔT;
   ΔH° = ΣΔH°_f(products) − ΣΔH°_f(reactants); [A]_t − [A]_0 = −kt; ln[A]_t − ln[A]_0 = −kt; 1/[A]_t − 1/[A]_0 = kt; t½ = 0.693/k.
-- NOT on the sheet (so state them in the question when needed): specific heat capacities (water: 4.18 J/(g·°C)), densities, heats
+- Equilibrium and acid–base (on the sheet): K_c = [C]^c[D]^d/([A]^a[B]^b); K_p = (P_C)^c(P_D)^d/((P_A)^a(P_B)^b); K_a = [H₃O⁺][A⁻]/[HA];
+  K_b = [OH⁻][HB⁺]/[B]; K_w = [H₃O⁺][OH⁻] = 1.0 × 10⁻¹⁴ at 25 °C; pH = −log[H₃O⁺]; pOH = −log[OH⁻]; 14 = pH + pOH at 25 °C;
+  pK_a = −log K_a; pK_b = −log K_b; K_w = K_a × K_b; pK_w = pK_a + pK_b; pH = pK_a + log([A⁻]/[HA]).
+- Thermodynamics and electrochemistry (on the sheet): ΔS° = ΣS°(products) − ΣS°(reactants); ΔG° = ΣΔG°_f(products) − ΣΔG°_f(reactants);
+  ΔG° = ΔH° − TΔS° = −RT ln K = −nFE°; I = q/t; E_cell = E°_cell − (RT/nF) ln Q; F = 96,485 C/mol e⁻; 1 V = 1 J/C; 1 A = 1 C/s.
+- NOT on the sheet (so state them in the question when needed): K values (K, K_a, K_b, K_sp), standard entropies, ΔG°_f values,
+  standard reduction potentials, indicator pK_a values and color ranges, specific heat capacities (water: 4.18 J/(g·°C)), densities, heats
   of fusion/vaporization, bond enthalpies, enthalpies of formation, molar absorptivities, solubility facts beyond Na⁺/K⁺/NH₄⁺/NO₃⁻,
   1 cal = 4.184 J.

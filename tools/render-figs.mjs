@@ -2,6 +2,8 @@
 // Renders every figure of a bank file to PNG so that authors and reviewers can look at what students will see.
 // Usage: node tools/render-figs.mjs <bank-file.json> [--dark]
 // Output: bank/figs/<question-or-frq-id>.png (one image per question that has figures) and a list of the files written.
+// Lesson files (bank/lessons/<topic>.json) give one image per section, worked example or quick check with figures,
+// named L<unit>_<topic>-s<n>.png, -ex<n>.png and -check<n>.png (e.g. bank/figs/L2_7-s3.png).
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -28,6 +30,12 @@ if (Array.isArray(data.questions)) for (const q of data.questions) {
 }
 if (Array.isArray(data.frqs)) for (const f of data.frqs) {
   add(f.id, [{ title: 'intro figure(s)', figures: f.figures }, ...f.parts.flatMap(p => [{ title: `part ${p.label} figure(s)`, figures: p.figures }, { title: `part ${p.label} MODEL ANSWER figure(s)`, figures: p.modelFigures }])])
+}
+if (data.kind === 'lesson') {
+  const T = 'L' + data.topic.replace('.', '_')
+  ;(data.sections || []).forEach((s, i) => add(`${T}-s${i + 1}`, [{ title: `section ${i + 1}: ${String(s.heading || '').replace(/<[^>]+>/g, '')}`, figures: s.figures }]))
+  ;(data.examples || []).forEach((x, i) => add(`${T}-ex${i + 1}`, [{ title: `worked example ${i + 1}`, figures: x.figures }]))
+  ;(data.checks || []).forEach((c, i) => add(`${T}-check${i + 1}`, [{ title: `quick check ${i + 1}`, figures: c.figures }]))
 }
 if (data.figures) add(data.id || 'gallery', data.figures.map((f, i) => ({ title: `${i + 1}. ${f.type}`, figures: [f], compact: f.__compact })))
 if (!cards.length) { console.log('No figures in this file.'); process.exit(0) }

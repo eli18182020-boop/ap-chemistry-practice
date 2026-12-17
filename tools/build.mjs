@@ -5,6 +5,8 @@
 //   bank/u<unit>-frq-*.json     free-response questions      -> site/data/frq.json
 //   bank/u<unit>-notes.json     topic review cards           -> site/data/notes.json
 //   docs/topics.json            units and topics             -> site/data/topics.json
+//   bank/lessons/<topic>.json   Learn-tab lessons            -> site/data/lessons-u<unit>.json (one file per unit)
+//   bank/lessons/u<unit>.json   unit overviews               -> site/data/lessons.json (index: overviews + lesson outlines)
 // Every bank file must pass tools/validate.mjs first. Data files hold one record per line.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -25,6 +27,14 @@ const problems = []
 for (const f of files) {
   const res = spawnSync('node', [path.join(ROOT, 'tools/validate.mjs'), path.join(BANK, f)], { encoding: 'utf8' })
   if (res.status !== 0) problems.push(`${f} does not pass the validator`)
+}
+
+// ---- lessons (bank/lessons) ----
+const LES = path.join(BANK, 'lessons')
+const lessonFiles = fs.existsSync(LES) ? fs.readdirSync(LES).filter(f => f.endsWith('.json')).sort() : []
+for (const f of lessonFiles) {
+  const res = spawnSync('node', [path.join(ROOT, 'tools/validate.mjs'), path.join(LES, f)], { encoding: 'utf8' })
+  if (res.status !== 0) problems.push(`lessons/${f} does not pass the validator`)
 }
 
 const topics = read(path.join(ROOT, 'docs/topics.json'))
@@ -72,6 +82,20 @@ for (const t of topics.topics) if (!noted.has(t.id)) problems.push(`topic ${t.id
 const conv = mcq.filter(q => q.conv)
 if (conv.filter(q => q.topic === '6.4').length < 4) problems.push(`only ${conv.filter(q => q.topic === '6.4').length} topic 6.4 questions are flagged as unit-conversion questions`)
 
+const lessons = [], overviews = []
+for (const f of lessonFiles) {
+  let d
+  try { d = read(path.join(LES, f)) } catch (e) { continue }
+  if (d.kind === 'lesson') lessons.push({ ...d, unit: +d.topic.split('.')[0] })
+  else if (d.kind === 'lesson-unit') overviews.push(d)
+}
+const order = new Map(topics.topics.map((t, i) => [t.id, i]))
+lessons.sort((a, b) => order.get(a.topic) - order.get(b.topic))
+const haveLesson = new Set(lessons.map(l => l.topic))
+const missingLessons = topics.topics.filter(t => !haveLesson.has(t.id)).map(t => t.id)
+if (missingLessons.length) problems.push(`${missingLessons.length} topic(s) have no lesson: ${missingLessons.join(' ')}`)
+for (const u of topics.units) if (!overviews.some(o => o.unit === u.unit)) problems.push(`unit ${u.unit} has no lesson overview (bank/lessons/u${u.unit}.json)`)
+
 if (problems.length) {
   console.log('PROBLEMS:\n  ' + problems.join('\n  '))
   if (!partial) { console.log('Build stopped (use --allow-partial to build anyway).'); process.exit(1) }
@@ -84,7 +108,19 @@ fs.writeFileSync(path.join(OUT, 'sets.json'), lines(sets))
 fs.writeFileSync(path.join(OUT, 'frq.json'), lines(frq))
 fs.writeFileSync(path.join(OUT, 'notes.json'), lines(notes))
 fs.writeFileSync(path.join(OUT, 'topics.json'), JSON.stringify(topics))
+// Learn tab: a small index for the course map, then one file per unit loaded when a lesson is opened
+for (const f of fs.readdirSync(OUT).filter(f => /^lessons(-u\d)?\.json$/.test(f))) fs.unlinkSync(path.join(OUT, f))
+const plainWords = s => (String(s || '').replace(/<[^>]+>/g, ' ').match(/\S+/g) || []).length
+fs.writeFileSync(path.join(OUT, 'lessons.json'), JSON.stringify({
+  units: overviews.sort((a, b) => a.unit - b.unit).map(o => ({ unit: o.unit, overview: o.overview, bigIdeas: o.bigIdeas, path: o.path })),
+  lessons: lessons.map(l => ({ topic: l.topic, unit: l.unit, minutes: l.minutes, hook: l.hook, goals: l.goals, sections: l.sections.map(x => x.heading), checks: l.checks.length, words: l.sections.reduce((t, x) => t + plainWords(x.body), 0) })),
+}))
+for (const u of topics.units) {
+  const ls = lessons.filter(l => l.unit === u.unit)
+  if (ls.length) fs.writeFileSync(path.join(OUT, `lessons-u${u.unit}.json`), lines(ls.map(({ kind, ...l }) => l)))
+}
 const kb = f => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB'
 console.log(`Built site/data: ${mcq.length} multiple-choice (${sets.length} sets, ${conv.length} unit-conversion, ${mcq.filter(q => q.style === 'class').length} class-style), ${frq.length} free-response, ${notes.length} review cards`)
 console.log(`  mcq.json ${kb('mcq.json')}, frq.json ${kb('frq.json')}, notes.json ${kb('notes.json')}, sets.json ${kb('sets.json')}`)
 console.log('  per unit: ' + topics.units.map(u => `U${u.unit} ${mcq.filter(q => q.unit === u.unit).length}`).join(', '))
+console.log(`  lessons: ${lessons.length} of ${topics.topics.length} topics, ${overviews.length} unit overviews` + (lessons.length ? `, lessons.json ${kb('lessons.json')}` : ''))

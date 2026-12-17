@@ -1,6 +1,6 @@
 # AP Chemistry practice bank — author guide
 
-You are writing content for an interactive AP Chemistry practice exam (Units 1–6) used by a high-school student preparing for
+You are writing content for an interactive AP Chemistry practice exam (Units 1–9) used by a high-school student preparing for
 a cumulative final and for the AP exam. The student answers a question, then reads why the right answer is right and why the
 choice they picked is wrong. Explanations are the product: every one must teach.
 
@@ -95,7 +95,7 @@ One file per packet: `bank/<packet>.json`. A complete, validated example is `doc
     {
       "id": "u3b-01",              // packet id + two-digit position, in order
       "topic": "3.4",              // primary topic code (must belong to this unit)
-      "also": ["1.1"],             // optional: up to 3 other topic codes the question also exercises (any unit 1–6)
+      "also": ["1.1"],             // optional: up to 3 other topic codes the question also exercises (any unit 1–9)
       "skill": "calc",             // calc | concept | data | model | lab | justify
       "difficulty": 2,             // 1 | 2 | 3
       "set": "s1",                 // optional: key of a shared stimulus in "sets" (members must be consecutive)
@@ -350,6 +350,8 @@ topic shows up as a weakness.
              "topics": ["3.4", "3.5"], "parts": ["(a) Calculate …", "(b) Explain …"] }] }
 ```
 `figure` is `none` or one of the figure types above. `set` is `null` or a key such as `"s1"` shared by 2–3 consecutive items.
+Units 1–6 plan one long and two short free-response questions; Units 7–9 plan two long (`u<unit>-frq1`, `-frq2`) and two
+short (`-frq3`, `-frq4`).
 
 ## 10. Reference data you may use (state in the question whatever the student needs)
 
@@ -367,6 +369,29 @@ topic shows up as a weakness.
 - Specific heat capacities, J/(g·°C): water 4.18, ice 2.03, steam 2.01, ethanol 2.44, Al 0.897, Fe 0.449, Cu 0.385, Ag 0.235,
   Au 0.129, Pb 0.128. Water: ΔH<sub>fus</sub> = 6.01 kJ/mol, ΔH<sub>vap</sub> = 40.7 kJ/mol. 1 cal = 4.184 J.
 - Atomic masses: use the two-decimal values of the AP periodic table.
+- Units 7–9 (state these in the question; they are not on the exam sheet). K<sub>a</sub> at 25 °C: HF 6.8 × 10<sup>−4</sup>,
+  HNO<sub>2</sub> 4.5 × 10<sup>−4</sup>, HCOOH 1.8 × 10<sup>−4</sup>, C<sub>6</sub>H<sub>5</sub>COOH 6.3 × 10<sup>−5</sup>,
+  CH<sub>3</sub>COOH 1.8 × 10<sup>−5</sup>, HOCl 3.0 × 10<sup>−8</sup>, HCN 6.2 × 10<sup>−10</sup>, NH<sub>4</sub><sup>+</sup> 5.6 × 10<sup>−10</sup>,
+  H<sub>2</sub>CO<sub>3</sub> 4.3 × 10<sup>−7</sup> and 4.8 × 10<sup>−11</sup>, H<sub>3</sub>PO<sub>4</sub> 7.5 × 10<sup>−3</sup>, 6.2 × 10<sup>−8</sup>,
+  4.2 × 10<sup>−13</sup>. K<sub>b</sub>: NH<sub>3</sub> 1.8 × 10<sup>−5</sup>, CH<sub>3</sub>NH<sub>2</sub> 4.4 × 10<sup>−4</sup>,
+  C<sub>5</sub>H<sub>5</sub>N 1.7 × 10<sup>−9</sup>. K<sub>sp</sub> at 25 °C: AgCl 1.8 × 10<sup>−10</sup>, AgBr 5.0 × 10<sup>−13</sup>,
+  AgI 8.3 × 10<sup>−17</sup>, Ag<sub>2</sub>CrO<sub>4</sub> 1.1 × 10<sup>−12</sup>, BaSO<sub>4</sub> 1.1 × 10<sup>−10</sup>,
+  CaCO<sub>3</sub> 3.4 × 10<sup>−9</sup>, CaF<sub>2</sub> 3.9 × 10<sup>−11</sup>, PbCl<sub>2</sub> 1.7 × 10<sup>−5</sup>,
+  PbI<sub>2</sub> 9.8 × 10<sup>−9</sup>, Mg(OH)<sub>2</sub> 5.6 × 10<sup>−12</sup>, Ca(OH)<sub>2</sub> 5.0 × 10<sup>−6</sup>.
+  S° (J/(mol·K)): H<sub>2</sub>(g) 130.7, O<sub>2</sub>(g) 205.2, N<sub>2</sub>(g) 191.6, H<sub>2</sub>O(l) 70.0, H<sub>2</sub>O(g) 188.8,
+  CO<sub>2</sub>(g) 213.8, CO(g) 197.7, CH<sub>4</sub>(g) 186.3, NH<sub>3</sub>(g) 192.8, NO(g) 210.8, NO<sub>2</sub>(g) 240.1,
+  N<sub>2</sub>O<sub>4</sub>(g) 304.4, C(graphite) 5.7, CaCO<sub>3</sub>(s) 91.7, CaO(s) 38.1, NaCl(s) 72.1, SO<sub>2</sub>(g) 248.2,
+  SO<sub>3</sub>(g) 256.8, C<sub>2</sub>H<sub>5</sub>OH(l) 160.7, Fe(s) 27.3, Fe<sub>2</sub>O<sub>3</sub>(s) 87.4.
+  ΔG°<sub>f</sub> (kJ/mol): H<sub>2</sub>O(l) −237.1, H<sub>2</sub>O(g) −228.6, CO<sub>2</sub>(g) −394.4, CO(g) −137.2, CH<sub>4</sub>(g) −50.5,
+  NH<sub>3</sub>(g) −16.4, NO(g) +86.6, NO<sub>2</sub>(g) +51.3, N<sub>2</sub>O<sub>4</sub>(g) +99.8, CaCO<sub>3</sub>(s) −1128.8, CaO(s) −603.3.
+  Standard reduction potentials (V): F<sub>2</sub>/F<sup>−</sup> +2.87, Au<sup>3+</sup>/Au +1.50, Cl<sub>2</sub>/Cl<sup>−</sup> +1.36,
+  O<sub>2</sub> + 4 H<sup>+</sup>/H<sub>2</sub>O +1.23, Br<sub>2</sub>/Br<sup>−</sup> +1.07, Ag<sup>+</sup>/Ag +0.80, Fe<sup>3+</sup>/Fe<sup>2+</sup> +0.77,
+  I<sub>2</sub>/I<sup>−</sup> +0.54, Cu<sup>2+</sup>/Cu +0.34, 2 H<sup>+</sup>/H<sub>2</sub> 0.00, Pb<sup>2+</sup>/Pb −0.13, Sn<sup>2+</sup>/Sn −0.14,
+  Ni<sup>2+</sup>/Ni −0.25, Co<sup>2+</sup>/Co −0.28, Cd<sup>2+</sup>/Cd −0.40, Fe<sup>2+</sup>/Fe −0.44, Cr<sup>3+</sup>/Cr −0.74,
+  Zn<sup>2+</sup>/Zn −0.76, 2 H<sub>2</sub>O/H<sub>2</sub> + 2 OH<sup>−</sup> −0.83, Al<sup>3+</sup>/Al −1.66, Mg<sup>2+</sup>/Mg −2.37,
+  Na<sup>+</sup>/Na −2.71, Li<sup>+</sup>/Li −3.05. Indicators (pK<sub>a</sub>, color change): methyl orange 3.7 (red → yellow, pH 3.1–4.4),
+  bromothymol blue 7.1 (yellow → blue, pH 6.0–7.6), phenolphthalein 9.4 (colorless → pink, pH 8.2–10.0).
+  The exam sheet gives K<sub>w</sub>, F = 96,485 C/mol e<sup>−</sup>, R and the equations listed at the end of docs/TOPICS.md.
 
 ## 11. Working method
 

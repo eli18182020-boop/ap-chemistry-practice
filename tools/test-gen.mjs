@@ -43,7 +43,7 @@ const defs = Gen.list().filter(d => d.id.includes(filter))
 if (!defs.length) { console.log('No generator matches "' + filter + '".'); process.exit(1) }
 for (const def of defs) {
   const problems = [], stems = new Set(), pos = [0, 0, 0, 0], samples = []
-  if (!/^u[1-6]-[a-z0-9-]+$/.test(def.id)) problems.push('id must look like "u6-heat-kj" (unit prefix, lowercase, hyphens)')
+  if (!/^u[1-9]-[a-z0-9-]+$/.test(def.id)) problems.push('id must look like "u6-heat-kj" (unit prefix, lowercase, hyphens)')
   if (!TOPICS.has(def.topic)) problems.push('unknown topic ' + def.topic)
   else if (def.topic.split('.')[0] !== def.id.charAt(1)) problems.push('topic ' + def.topic + ' is not in the unit named by the id')
   if (!['calc', 'concept', 'data', 'model', 'lab', 'justify'].includes(def.skill)) problems.push('bad skill')
