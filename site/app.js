@@ -8,7 +8,7 @@
   var S = App.S = { state: null, session: null, last: null, ready: false, sample: null, view: null, cleanup: null, B: null }
   var root = null
 
-  var UNIT_SYM = { 1: 'At', 2: 'Bd', 3: 'Im', 4: 'Rx', 5: 'Kn', 6: 'Th' }
+  var UNIT_SYM = { 1: 'At', 2: 'Bd', 3: 'Im', 4: 'Rx', 5: 'Kn', 6: 'Th', 7: 'Eq', 8: 'Ab', 9: 'Td' }
   var LEVEL = { 'new': { label: 'Not tried yet', cls: '' }, weak: { label: 'Needs work', cls: 'chip-bad' }, shaky: { label: 'Getting there', cls: 'chip-warn' }, strong: { label: 'Strong', cls: 'chip-good' } }
   var MODES = {
     exam: { label: 'Exam mode', blurb: 'Timed like the real exam. You see the answers and explanations after you submit.' },
@@ -214,14 +214,27 @@
     return { el: h('header', { class: 'hero' }, eyebrow ? h('p', { class: 'eyebrow', text: eyebrow }) : null, h1, lede ? h('p', { class: 'lede', text: lede }) : null), h1: h1 }
   }
 
+  // ---------- units and the course scope ----------
+  /** True when the bank has this unit (before the bank loads: any unit 1–9). */
+  function unitOk(n) { return S.B && S.B.units ? S.B.units.some(function (u) { return u.unit === n }) : n >= 1 && n <= 9 }
+  App.unitOk = unitOk
+  /** "Unit 3", "Units 1–6" or "Units 1, 3 and 5". */
+  App.unitsText = function (units) { return Engine.unitsText(units) }
+  /** The course scope chosen in Practice: 'semester' (Units 1–6, the default) or 'full' (every unit). It sets the units of the
+      Quick check, the Half-length exam, Build your own's defaults and Adaptive's "all topics" choice (Engine.courseUnits). */
+  App.courseScope = function () { return Engine.courseScope(S.state) }
+  App.courseUnits = function () { return Engine.courseUnits(S.state) }
+  /** Multiple-choice questions a unit has (bank and generated); 0 while its questions are still being written. */
+  App.unitCount = function (unit, style) { return Engine.unitCount(unit, style) }
+
   // ---------- routing ----------
   /** Turns a hash (without '#') into { name, arg }. Sub-routes: unit-<n> → topics {unit}; frq-<id> → frq {id};
       adaptive-<topic> → adaptive {topic}; adaptive-u<n> → adaptive {unit}; guide-u<n> → guide {unit}; guide-<topic> → guide {topic};
       ask-<item> → ask {id} or {uid, id}; teacher-<item> → teacher {id} or {uid, id} (see App.Cloud.parseItem for the item forms).
       An id the bank does not have gives arg.unknown = the text after the dash (the view shows its main page and may say so). */
   function parseHash(hash) {
-    var name = hash || 'home', arg = {}, m = /^unit-([1-6])$/.exec(name), B = S.B || { frq: {}, topic: {} }
-    if (m) return { name: 'topics', arg: { unit: +m[1] } }
+    var name = hash || 'home', arg = {}, m = /^unit-(\d{1,2})$/.exec(name), B = S.B || { frq: {}, topic: {} }
+    if (m && unitOk(+m[1])) return { name: 'topics', arg: { unit: +m[1] } }
     m = /^(ask|teacher)-(.+)$/.exec(name)
     if (m) {
       var it = App.Cloud ? App.Cloud.parseItem(m[2]) : null
@@ -230,10 +243,10 @@
     }
     m = /^(frq|adaptive|guide)-(.+)$/.exec(name)
     if (m) {
-      var v = m[1], rest = m[2], u = /^u([1-6])$/.exec(rest)
+      var v = m[1], rest = m[2], u = /^u(\d{1,2})$/.exec(rest)
       name = v
       if (v === 'frq' && B.frq[rest]) arg.id = rest
-      else if (v !== 'frq' && u) arg.unit = +u[1]
+      else if (v !== 'frq' && u && unitOk(+u[1])) arg.unit = +u[1]
       else if (v !== 'frq' && B.topic[rest]) { arg.topic = rest; if (v === 'guide') arg.unit = B.topic[rest].unit }
       else arg.unknown = rest
     }
@@ -280,7 +293,7 @@
   function sessionProgress(s) { return !!s && (Object.keys(s.answers || {}).length > 0 || Object.keys(s.frqText || {}).length > 0) }
   App.newSession = function (exam, config) {
     return { v: 1, id: 'a' + Date.now().toString(36) + Math.floor(Math.random() * 46656).toString(36), kind: exam.kind, title: exam.title, mode: exam.mode, timed: exam.timed, order: exam.order, config: config,
-      items: exam.items, frqs: exam.frqs, seq: exam.seq, minutes: exam.minutes, branch: exam.branch,
+      items: exam.items, frqs: exam.frqs, seq: exam.seq, minutes: exam.minutes, branch: exam.branch, fill: exam.fill || null,
       answers: {}, times: {}, flags: {}, elim: {}, checked: {}, frqText: {}, frqNum: {}, frqScore: {},
       stage: 'intro', pos: 0, fpos: 0, el: { mcq: 0, frq: 0 }, started: Date.now(), updated: Date.now() }
   }
@@ -309,15 +322,19 @@
   }
   var AVOID_CAP = 150 // "Different questions" on a class-style MCQ final remembers the bank questions of the last three papers
   /** The configuration of a Practice home card. opts (classfrq only): { avoid: [free-response ids to draw only when nothing else fits] }.
-      'classmcq' needs nothing more here: the Engine gives that kind its unit mix, class style and shared-answer-list sets (Engine.CLASS_FINAL_MIX). */
+      'classmcq' needs nothing more here: the Engine gives that kind its unit mix, class style and shared-answer-list sets (Engine.CLASS_FINAL_MIX).
+      Units: the Quick check and the Half-length exam follow the course scope; the Full practice final and the class-style finals
+      are the semester's Units 1–6; the Full AP exam takes every unit (the Engine gives it the AP unit weights, Engine.apUnitMix). */
   App.presetConfig = function (key, mode, opts) {
-    var p = Engine.PRESETS[key]
-    var cfg = { kind: key, title: p.title, nMcq: p.nMcq, long: p.long, short: p.short, units: [1, 2, 3, 4, 5, 6], difficulty: 'standard', order: 'mixed', mode: mode, timed: mode === 'exam' }
+    var p = Engine.PRESETS[key], semester = Engine.scopeUnits('semester')
+    var units = key === 'half' || key === 'quick' ? App.courseUnits() : key === 'ap' ? Engine.allUnits() : semester
+    var cfg = { kind: key, title: p.title, nMcq: p.nMcq, long: p.long, short: p.short, units: units, difficulty: 'standard', order: 'mixed', mode: mode, timed: mode === 'exam' }
     if (key === 'class') {
       var cu = App.pref('classUnit') || 0
+      if (cu && !unitOk(cu)) cu = 0
       cfg.style = 'class'; cfg.genShare = 0.08
-      if (cu) { cfg.classUnit = cu; cfg.units = [1, 2, 3, 4, 5, 6].filter(function (u) { return u <= cu }); cfg.title = 'Unit ' + cu + ' class-style test' }
-      else cfg.title = 'Class-style test, Units 1–6'
+      if (cu) { cfg.classUnit = cu; cfg.units = Engine.allUnits().filter(function (u) { return u <= cu }); cfg.title = 'Unit ' + cu + ' class-style test' }
+      else cfg.title = 'Class-style test, ' + App.unitsText(semester)
     }
     if (key === 'classfrq') { // free response only: 8 questions chosen now (class style first, every unit, least practised first, units mixed)
       var seed = (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0
@@ -402,7 +419,7 @@
     var page = h('div', { class: 'page fade-in' })
     var h1 = h('h1', { text: 'AP Chemistry final practice' })
     page.appendChild(h('header', { class: 'hero' },
-      h('p', { class: 'eyebrow', text: 'Units 1–6 · ' + B.topics.length + ' topics · ' + B.mcqCount + ' multiple-choice and ' + Object.keys(B.frq).length + ' free-response questions' }),
+      h('p', { class: 'eyebrow', text: App.unitsText(Engine.allUnits()) + ' · ' + B.topics.length + ' topics · ' + B.mcqCount + ' multiple-choice and ' + Object.keys(B.frq).length + ' free-response questions' }),
       h1,
       h('p', { class: 'lede', text: 'Timed tests built like the real exam, an explanation for every answer choice, and follow-up quizzes aimed at whatever you miss.' })))
 
@@ -425,12 +442,23 @@
     var seg = h('div', { class: 'seg', role: 'radiogroup', 'aria-label': 'How to take the test' }, Object.keys(MODES).map(function (k) {
       return h('button', { type: 'button', class: 'seg-b', role: 'radio', 'aria-checked': k === mode ? 'true' : 'false', text: MODES[k].label, onclick: function () { App.pref('mode', k); App.rerender(true) } })
     }))
-    var cards = h('div', { class: 'grid grid-cards cards-4' })
-    ;['full', 'half', 'quick'].forEach(function (key) {
+    // Course scope: the semester final (Units 1–6, the default) or the whole course. It sets the units of the Quick check, the
+    // Half-length exam, Build your own's defaults and Adaptive practice; the finals keep their own units (said on each card).
+    var scope = App.courseScope()
+    var scopeSeg = h('div', { class: 'seg', role: 'radiogroup', 'aria-labelledby': 'scope-label', id: 'course-scope' }, ['semester', 'full'].map(function (k) {
+      return h('button', { type: 'button', class: 'seg-b', role: 'radio', 'data-scope': k, 'aria-checked': k === scope ? 'true' : 'false', text: Engine.scopeLabel(k), onclick: function () { App.pref('courseScope', k); App.rerender(true) } })
+    }))
+    var missing = Engine.allUnits().filter(function (u) { return !App.unitCount(u) })
+    var scopeBlurb = h('p', { text: 'Sets the units of the Quick check, the Half-length exam, Build your own and Adaptive practice. Unit quizzes, Topics, Results and the review cards always have every unit.' +
+      (scope === 'full' && missing.length ? ' ' + App.unitsText(missing) + (missing.length === 1 ? ' has' : ' have') + ' no questions yet, so tests draw from the other units for now.' : '') })
+    var cards = h('div', { class: 'grid grid-cards cards-5' })
+    ;['full', 'ap', 'half', 'quick'].forEach(function (key) {
       var p = Engine.PRESETS[key], mins = App.minutes(p.nMcq, p.long, p.short)
-      cards.appendChild(h('article', { class: 'card preset' + (key === 'full' ? ' preset-main' : '') },
+      var units = key === 'full' ? Engine.scopeUnits('semester') : key === 'ap' ? Engine.allUnits() : App.courseUnits()
+      cards.appendChild(h('article', { class: 'card preset' + (key === 'full' ? ' preset-main' : ''), 'data-preset': key },
         h('h3', { text: p.title }),
-        h('div', { class: 'meta' }, h('span', { class: 'chip', text: p.nMcq + ' multiple-choice' }), p.long + p.short ? h('span', { class: 'chip', text: (p.long + p.short) + ' free-response' }) : null, h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(mins) : 'untimed' })),
+        h('div', { class: 'meta' }, h('span', { class: 'chip', text: p.nMcq + ' multiple-choice' }), p.long + p.short ? h('span', { class: 'chip', text: (p.long + p.short) + ' free-response' }) : null,
+          h('span', { class: 'chip chip-units', text: App.unitsText(units) }), h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(mins) : 'untimed' })),
         h('p', { text: p.blurb }),
         UI.btn('Start', { kind: key === 'full' ? 'primary' : 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig(key, mode)) } })))
     })
@@ -443,13 +471,18 @@
     // a unit test, the semester MCQ final and the semester FRQ final.
     var tcards = h('div', { class: 'grid grid-cards cards-3', role: 'group', 'aria-labelledby': 'h-teacher' })
     var cp = Engine.PRESETS['class'], cu = App.pref('classUnit') || 0
-    var unitSeg = h('div', { class: 'seg seg-tight', role: 'radiogroup', 'aria-label': 'Unit for the class-style test' }, [0, 1, 2, 3, 4, 5, 6].map(function (u) {
-      return h('button', { type: 'button', class: 'seg-b', role: 'radio', 'aria-checked': u === cu ? 'true' : 'false', text: u ? String(u) : 'All', title: u ? 'Unit ' + u + ' with review from earlier units' : 'Units 1–6', onclick: function () { App.pref('classUnit', u); App.rerender(true) } })
+    if (cu && !unitOk(cu)) cu = 0
+    var semText = App.unitsText(Engine.scopeUnits('semester'))
+    // a focus unit can be any unit; "All" is the semester's units, like the class-style finals
+    var unitSeg = h('div', { class: 'seg seg-tight', role: 'radiogroup', 'aria-label': 'Unit for the class-style test' }, [0].concat(Engine.allUnits()).map(function (u) {
+      return h('button', { type: 'button', class: 'seg-b', role: 'radio', 'aria-checked': u === cu ? 'true' : 'false', text: u ? String(u) : 'All', title: u ? 'Unit ' + u + ' with review from earlier units' + (App.unitCount(u) ? '' : ' (Unit ' + u + ' has no questions yet)') : semText, onclick: function () { App.pref('classUnit', u); App.rerender(true) } })
     }))
+    var cuEmpty = cu && !App.unitCount(cu)
     tcards.appendChild(h('article', { class: 'card preset' },
       h('h3', { text: cp.title }),
       h('div', { class: 'meta' }, h('span', { class: 'chip', text: cp.nMcq + ' multiple-choice' }), h('span', { class: 'chip', text: '1 point each' }), h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(App.minutes(cp.nMcq, 0, 0)) : 'untimed' })),
-      h('p', { text: cu ? 'Unit ' + cu + ' questions in your teacher\'s format, about two thirds of the test, plus review from ' + (cu === 1 ? 'nothing earlier: all on Unit 1.' : (cu === 2 ? 'Unit 1.' : 'Units 1–' + (cu - 1) + '.')) : 'Questions in your teacher\'s format from all six units: false-statement, "how many", linked tables and quick calculations.' }),
+      h('p', { text: cuEmpty ? 'Unit ' + cu + ' has no questions yet, so this test would be review from ' + App.unitsText(Engine.allUnits().filter(function (u) { return u < cu })) + ' only. Choose another unit for a test on the unit you are on.'
+        : cu ? 'Unit ' + cu + ' questions in your teacher\'s format, about two thirds of the test, plus review from ' + (cu === 1 ? 'nothing earlier: all on Unit 1.' : App.unitsText(Engine.allUnits().filter(function (u) { return u < cu })) + '.') : 'Questions in your teacher\'s format from ' + semText + ': false-statement, "how many", linked tables and quick calculations.' }),
       h('div', { class: 'field' }, h('span', { class: 'label', text: 'Unit' }), unitSeg),
       UI.btn('Start', { kind: 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig('class', mode)) } })))
     // the semester finals in the teacher's format: fifty multiple-choice questions, and the free-response review
@@ -457,13 +490,14 @@
       var p = Engine.PRESETS[key]
       tcards.appendChild(h('article', { class: 'card preset' },
         h('h3', { text: p.title }),
-        h('div', { class: 'meta' }, h('span', { class: 'chip', text: p.nMcq ? p.nMcq + ' multiple-choice' : (p.long + p.short) + ' free-response' }), h('span', { class: 'chip', text: 'Units 1–6' }), h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(App.minutes(p.nMcq, p.long, p.short)) : 'untimed' })),
+        h('div', { class: 'meta' }, h('span', { class: 'chip', text: p.nMcq ? p.nMcq + ' multiple-choice' : (p.long + p.short) + ' free-response' }), h('span', { class: 'chip chip-units', text: semText }), h('span', { class: 'chip', text: mode === 'exam' ? UI.fmtMins(App.minutes(p.nMcq, p.long, p.short)) : 'untimed' })),
         h('p', { text: p.blurb }),
         UI.btn('Start', { kind: 'plain', iconEnd: 'right', onclick: function () { App.start(App.presetConfig(key, mode)) } })))
     })
     page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-start' },
       h('div', { class: 'section-head' }, h('h2', { id: 'h-start', text: 'Start a test' })),
-      h('div', { class: 'mode-row' }, seg, modeBlurb), cards,
+      h('div', { class: 'mode-row' }, seg, modeBlurb),
+      h('div', { class: 'mode-row scope-row' }, h('span', { class: 'label', id: 'scope-label', text: 'Course scope' }), scopeSeg, scopeBlurb), cards,
       h('div', { class: 'sub-head' }, h('p', { class: 'sub-title', id: 'h-teacher', text: 'In your teacher\'s format' }),
         h('p', { class: 'sub-note', text: 'Written the way your teacher writes them: a unit test and the two semester finals.' })),
       tcards))
@@ -478,13 +512,13 @@
 
     // units
     var tiles = h('div', { class: 'tiles' }, an.units.map(function (u) {
-      var m = u.mastery
-      return h('a', { class: 'tile', href: '#unit-' + u.unit, 'aria-label': 'Unit ' + u.unit + ', ' + u.name + (m === null ? ', not tried yet' : ', mastery ' + Math.round(m * 100) + ' percent') },
+      var m = u.mastery, none = !App.unitCount(u.unit)
+      return h('a', { class: 'tile' + (none ? ' tile-empty' : ''), href: '#unit-' + u.unit, 'aria-label': 'Unit ' + u.unit + ', ' + u.name + (none ? ', no questions yet' : m === null ? ', not tried yet' : ', mastery ' + Math.round(m * 100) + ' percent') },
         h('span', { class: 'tile-top' }, h('span', { text: 'Unit ' + u.unit }), h('span', { text: m === null ? '—' : Math.round(m * 100) + '%' })),
         h('span', { class: 'tile-sym', text: UNIT_SYM[u.unit] }),
         h('span', { class: 'tile-name', text: u.name }),
         App.meter(m, 'Mastery'),
-        h('span', { class: 'fine', text: u.covered + ' of ' + u.topics + ' topics practiced' }))
+        h('span', { class: 'fine', text: none ? 'No questions yet' : u.covered + ' of ' + u.topics + ' topics practiced' }))
     }))
     page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-units' },
       h('div', { class: 'section-head' }, h('h2', { id: 'h-units', text: 'Units' }), h('p', { text: 'Open a unit for its review cards and topic practice.' })), tiles))
@@ -535,7 +569,9 @@
   // ---------- build your own ----------
   App.views.build = function (el) {
     var B = S.B, saved = App.pref('build') || {}
-    var cfg = { nMcq: saved.nMcq || 20, units: (saved.units || [1, 2, 3, 4, 5, 6]).slice(), off: Object.assign({}, saved.off || {}), long: saved.long || 0, short: saved.short === undefined ? 1 : saved.short,
+    // units: the last ones chosen (units the bank still has), else the course scope's (Units 1–6 unless the full course is chosen)
+    var savedUnits = (saved.units || []).filter(function (u) { return unitOk(u) })
+    var cfg = { nMcq: saved.nMcq || 20, units: savedUnits.length ? savedUnits : App.courseUnits().slice(), off: Object.assign({}, saved.off || {}), long: saved.long || 0, short: saved.short === undefined ? 1 : saved.short,
       difficulty: saved.difficulty || 'standard', order: saved.order || 'mixed', mode: saved.mode || App.pref('mode') || 'exam', timed: saved.timed === undefined ? true : saved.timed, fresh: saved.fresh || 'some', style: saved.style || 'mixed' }
     var page = h('div', { class: 'page page-narrow fade-in' })
     var h1 = h('h1', { text: 'Build your own test' })
@@ -575,9 +611,9 @@
       B.units.forEach(function (u) {
         var on = cfg.units.indexOf(u.unit) >= 0
         unitBox.appendChild(h('button', { type: 'button', class: 'btn btn-sm' + (on ? ' btn-on' : ''), 'aria-pressed': on ? 'true' : 'false', title: u.name, onclick: function () {
-          if (on) cfg.units = cfg.units.filter(function (x) { return x !== u.unit }); else { cfg.units.push(u.unit); cfg.units.sort() }
+          if (on) cfg.units = cfg.units.filter(function (x) { return x !== u.unit }); else { cfg.units.push(u.unit); cfg.units.sort(function (a, b) { return a - b }) }
           drawUnits(); drawTopics(); refresh()
-        } }, h('span', { text: 'Unit ' + u.unit }), h('span', { class: 'fine', text: UNIT_SYM[u.unit] })))
+        } }, h('span', { text: 'Unit ' + u.unit }), h('span', { class: 'fine', text: App.unitCount(u.unit) ? UNIT_SYM[u.unit] : 'no questions yet' })))
       })
     }
     function drawTopics() {
@@ -619,8 +655,10 @@
       timedRow.hidden = cfg.mode !== 'exam'
       var tp = topicsOn(), mins = App.minutes(cfg.nMcq, cfg.long, cfg.short), ok = cfg.units.length > 0 && tp.length > 0 && (cfg.nMcq > 0 || cfg.long + cfg.short > 0)
       go.disabled = !ok
+      var empty = cfg.units.filter(function (u) { return !App.unitCount(u) })
       summary.textContent = !cfg.units.length ? 'Choose at least one unit.' : !tp.length ? 'Choose at least one topic.' : !(cfg.nMcq || cfg.long + cfg.short) ? 'Add some questions.'
-        : App.describe(cfg.nMcq, cfg.long, cfg.short) + ' questions on ' + tp.length + ' topic' + (tp.length === 1 ? '' : 's') + ' · about ' + UI.fmtMins(mins) + (cfg.mode === 'exam' && cfg.timed ? ' on the clock' : ' at exam pace')
+        : App.describe(cfg.nMcq, cfg.long, cfg.short) + ' questions on ' + tp.length + ' topic' + (tp.length === 1 ? '' : 's') + ' · about ' + UI.fmtMins(mins) + (cfg.mode === 'exam' && cfg.timed ? ' on the clock' : ' at exam pace') +
+          (empty.length ? '. ' + App.unitsText(empty) + (empty.length === 1 ? ' has' : ' have') + ' no questions yet, so ' + (empty.length === cfg.units.length ? 'there is nothing to ask there for now.' : 'the test draws from the other units.') : '')
     }
     function start() {
       var tp = topicsOn()
@@ -641,14 +679,16 @@
     an.topics.forEach(function (t) { stats[t.id] = t })
     var page = h('div', { class: 'page fade-in' })
     page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Review' }), h('h1', { text: 'Topics and review cards' }),
-      h('p', { class: 'lede', text: 'Every topic from Units 1–6. Open one for what you must know, the formulas, and the mistakes that cost points, then practice it.' })))
+      h('p', { class: 'lede', text: 'Every topic from ' + App.unitsText(Engine.allUnits()) + '. Open one for what you must know, the formulas, and the mistakes that cost points, then practice it.' })))
     an.units.forEach(function (u) {
       var sec = h('section', { class: 'section', id: 'unit-sec-' + u.unit, 'aria-labelledby': 'h-unit-' + u.unit })
+      // a unit whose questions are still being written: its topics and cards are listed, and the quiz waits for questions
+      var none = !App.unitCount(u.unit) && !(B.frqByUnit[u.unit] || []).length
       sec.appendChild(h('div', { class: 'unit-head' },
         h('span', { class: 'unit-sym', text: UNIT_SYM[u.unit], 'aria-hidden': 'true' }),
         h('div', { style: { flex: '1 1 220px' } }, h('h2', { id: 'h-unit-' + u.unit, text: 'Unit ' + u.unit + ' · ' + u.name }),
-          h('p', { class: 'fine', text: (u.a ? u.c + ' of ' + u.a + ' multiple-choice questions right so far' : 'Not practiced yet') + ' · ' + u.topics + ' topics' })),
-        UI.btn('Unit ' + u.unit + ' quiz', { cls: 'btn-sm', icon: 'play', onclick: function () { App.start(App.unitConfig(u.unit)) } })))
+          h('p', { class: 'fine', text: (none ? 'No questions yet' : u.a ? u.c + ' of ' + u.a + ' multiple-choice questions right so far' : 'Not practiced yet') + ' · ' + u.topics + ' topics' })),
+        UI.btn('Unit ' + u.unit + ' quiz', { cls: 'btn-sm', icon: 'play', disabled: none, title: none ? 'Unit ' + u.unit + ' has no questions yet' : null, onclick: function () { App.start(App.unitConfig(u.unit)) } })))
       B.topics.filter(function (t) { return t.unit === u.unit }).forEach(function (t) {
         var st = stats[t.id], body = h('div'), filled = false
         var d = h('details', { class: 'topic', id: 'topic-' + t.id.replace('.', '-'), ontoggle: function () { if (d.open && !filled) { filled = true; body.appendChild(App.noteCard(t.id)) } } },

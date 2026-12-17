@@ -292,14 +292,14 @@ const FIG = {
       if (!isObj(io)) E(iw, 'must be {anions?: "left" | "right", cations?: "left" | "right", anionLabel?, cationLabel?}')
       else {
         keys(io, ['anions', 'cations', 'anionLabel', 'cationLabel'], iw)
-        if (!hasBridge || f.single === true) E(iw, 'ion arrows are drawn in the salt bridge: add "bridge"')
+        if (!hasBridge || f.single === true) E(iw, 'ion arrows are drawn in a salt bridge between two containers: add "bridge" (and do not use "single")')
         if (io.anions === undefined && io.cations === undefined) E(iw, 'give "anions" and/or "cations"')
         for (const k of ['anions', 'cations']) if (io[k] !== undefined && !['left', 'right'].includes(io[k])) E(`${iw}.${k}`, 'must be left | right (the beaker the ions move toward)')
         for (const k of ['anionLabel', 'cationLabel']) { text(io[k], `${iw}.${k}`, { mode: 'label', required: false }); short(io[k], `${iw}.${k}`, 12) }
         if (io.anions && io.anions === io.cations) W(iw, 'anions and cations move in opposite directions through a salt bridge — intended?')
         const anode = f.electrons === 'left-to-right' ? 'left' : f.electrons === 'right-to-left' ? 'right' : null
-        if (anode && io.anions && io.anions !== anode) W(`${iw}.anions`, `electrons leave the ${anode} electrode (the anode), so anions should move ${anode} — intended?`)
-        if (anode && io.cations && io.cations === anode) W(`${iw}.cations`, `electrons leave the ${anode} electrode (the anode), so cations should move away from it — intended?`)
+        if (anode && ['left', 'right'].includes(io.anions) && io.anions !== anode) W(`${iw}.anions`, `electrons leave the ${anode} electrode (the anode), so anions should move ${anode} — intended?`)
+        if (anode && ['left', 'right'].includes(io.cations) && io.cations === anode) W(`${iw}.cations`, `electrons leave the ${anode} electrode (the anode), so cations should move away from it — intended?`)
       }
     }
   } },
@@ -536,9 +536,11 @@ function checkPlan(d) {
 
 // ---------- lessons (docs/LESSON_GUIDE.md) ----------
 const CED = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/ced-codes.json'), 'utf8'))
+// Topics built on equations or quantitative relationships: their lessons must explain each one in "equations" (LESSON_GUIDE section 2)
+const QUANT = new Set(['1.1', '1.2', '1.3', '1.4', '1.5', '2.3', '2.6', '3.4', '3.5', '3.7', '3.12', '3.13', '4.5', '4.6', '5.1', '5.2', '5.3', '6.4', '6.5', '6.6', '6.7', '6.8', '6.9', '7.3', '7.4', '7.6', '7.7', '7.11', '7.12', '8.1', '8.2', '8.3', '8.4', '8.5', '8.9', '9.2', '9.3', '9.5', '9.7', '9.9', '9.10', '9.11'])
 const LETTER_REF = /\b(choice|option|answer)\s+\(?[A-D]\)?(?![a-z])|\b(first|second|third|fourth|last) (choice|option)\b/i
 function checkLesson(d, file) {
-  keys(d, ['kind', 'topic', 'minutes', 'hook', 'goals', 'builds', 'sections', 'terms', 'examples', 'mistakes', 'details', 'exam', 'checks', 'summary'], 'file')
+  keys(d, ['kind', 'topic', 'minutes', 'hook', 'goals', 'builds', 'sections', 'equations', 'terms', 'examples', 'mistakes', 'details', 'exam', 'checks', 'summary'], 'file')
   if (!TOPICS.has(d.topic)) return E('file.topic', `unknown topic code "${d.topic}"`)
   if (path.basename(file) !== `${d.topic}.json`) E('file', `a lesson file must be named bank/lessons/${d.topic}.json`)
   if (!(isInt(d.minutes) && d.minutes >= 5 && d.minutes <= 60)) E('file.minutes', 'estimated reading time in minutes, 5–60')
@@ -563,6 +565,27 @@ function checkLesson(d, file) {
     if (arr(sec.covers, `${w}.covers`, 0, 12)) sec.covers.forEach((c, j) => { if (!need.includes(c)) E(`${w}.covers[${j}]`, `"${c}" is not a code of topic ${d.topic} (codes: ${need.join(', ')})`); else covered.add(c) })
   })
   for (const c of need) if (!covered.has(c)) E('sections', `no section lists ${c} in "covers": every CED Essential Knowledge code of topic ${d.topic} must be taught in some section`)
+  if (d.equations !== undefined && arr(d.equations, 'equations', 0, 10)) d.equations.forEach((q, i) => {
+    const w = `equations[${i}]`
+    if (!isObj(q)) return E(w, 'must be an object')
+    keys(q, ['name', 'eq', 'meaning', 'why', 'figures', 'when', 'forms', 'setups'], w)
+    text(q.name, `${w}.name`, { mode: 'label' })
+    text(q.eq, `${w}.eq`, { mode: 'inline' })
+    text(q.meaning, `${w}.meaning`, { mode: 'inline', min: 8 })
+    words += text(q.why, `${w}.why`, { mode: 'block', min: 50 })
+    figures(q.figures, `${w}.figures`, 3)
+    text(q.when, `${w}.when`, { mode: 'inline', min: 8 })
+    if (q.forms !== undefined && arr(q.forms, `${w}.forms`, 1, 6)) q.forms.forEach((f, j) => text(f, `${w}.forms[${j}]`, { mode: 'inline' }))
+    if (arr(q.setups, `${w}.setups`, 2, 8)) q.setups.forEach((x, j) => {
+      const xw = `${w}.setups[${j}]`
+      if (!isObj(x)) return E(xw, 'must be {situation, setup, result}')
+      keys(x, ['situation', 'setup', 'result'], xw)
+      words += text(x.situation, `${xw}.situation`, { mode: 'block', min: 6 })
+      text(x.setup, `${xw}.setup`, { mode: 'block', min: 3 })
+      text(x.result, `${xw}.result`, { mode: 'inline', min: 1 })
+    })
+  })
+  if (QUANT.has(d.topic) && !(Array.isArray(d.equations) && d.equations.length)) E('equations', `topic ${d.topic} uses equations or quantitative relationships: explain each one in "equations" (why it works, when to use it, forms, setups; LESSON_GUIDE sections 2 and 4)`)
   if (arr(d.terms, 'terms', 3, 20)) {
     const seen = new Set()
     d.terms.forEach((t, i) => { const w = `terms[${i}]`; if (!isObj(t)) return E(w, 'must be {term, def}'); keys(t, ['term', 'def'], w); text(t.term, `${w}.term`, { mode: 'label' }); text(t.def, `${w}.def`, { mode: 'inline', min: 5 }); const k = norm(t.term || ''); if (seen.has(k)) E(w, 'duplicate term'); seen.add(k) })

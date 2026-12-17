@@ -279,6 +279,30 @@ Distances are measured from the origin line; a centimeter ruler is drawn at the 
 Each box holds `""` (empty), `"u"` (one up arrow), `"d"` (one down arrow), `"ud"` (a pair), or `"uu"` / `"dd"` (two parallel
 arrows — an invalid pairing, for Pauli-exclusion questions). s has 1 box, p 3, d 5.
 
+### cell — electrochemical cell
+```
+{ "type": "cell", "alt": "…", "mode": "galvanic",
+  "left": { "electrode": "Zn", "solution": "1.0 M Zn(NO<sub>3</sub>)<sub>2</sub>", "label": "Anode" },
+  "right": { "electrode": "Cu", "solution": "1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>", "label": "Cathode" },
+  "bridge": "KNO<sub>3</sub>(aq)", "device": "voltmeter", "reading": "1.10 V", "electrons": "left-to-right",
+  "ions": { "anions": "left", "cations": "right" } }
+```
+Use it for any Topic 9.8–9.11 question that shows a galvanic (voltaic) or electrolytic cell: identifying the anode,
+electron or ion flow, what the voltmeter reads, or what forms at each electrode. Two beakers are drawn with an electrode
+dipping into each; `electrode` is printed beside the electrode (omit it for an unidentified metal and give `label`
+instead, e.g. `"label": "Electrode X"`), `solution` is printed in the liquid (long text wraps; keep it under 60
+characters), and `label` (optional, e.g. "Anode") is printed under the beaker. `bridge` draws a U-shaped salt bridge with
+that label (`true` for an unlabelled bridge; omit it to show two beakers with no bridge). `single: true` draws one
+container holding both electrodes (molten-salt electrolysis or one solution): give the liquid as `left.solution` only and
+no `bridge`. `device` sits on the wire between the electrodes: `voltmeter` (the default for `galvanic`), `bulb`, `none`,
+or `power` (a battery symbol; required for `electrolytic`). `reading` (optional) is shown in the voltmeter or above the
+bulb or battery, e.g. "1.10 V" or "6.0 V". `electrons` (`left-to-right`, `right-to-left`, `none`) draws e⁻ arrows
+above the wire; with `power`, the battery's long plate faces the electrode the electrons leave (the anode). `ions`
+(needs a bridge) draws arrows in the salt bridge showing the beaker each kind of ion moves toward; `anionLabel` and
+`cationLabel` (e.g. `"NO<sub>3</sub><sup>−</sup>"`, `"K<sup>+</sup>"`) replace the words "anions" and "cations". The validator
+warns when the ion arrows disagree with the electron arrows. Signs (+ / −) are never drawn on the electrodes; to ask which
+electrode is the anode, leave out `label` and `electrons`.
+
 Anything that is not one of these types (apparatus, glassware) is described in words.
 
 ## 7. Free-response file format

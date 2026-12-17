@@ -267,8 +267,16 @@ details > summary { cursor: pointer; }
 .preset p { color: var(--ink-2); font-size: .92rem; flex: 1; }
 .preset .btn { align-self: flex-start; margin-top: 4px; }
 .preset-main { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), var(--shadow); }
-/* The test cards come in two rows: four in the AP format (4 across, then 2 × 2, then stacked) and three in the teacher's format
-   under a small heading (3 across, then stacked), so neither row ends with a card on its own. */
+/* The test cards come in two rows: five in the AP format (the two full-length exams side by side over three shorter cards, then
+   2 × 2 with Build your own across, then stacked) and three in the teacher's format under a small heading (3 across, then
+   stacked), so neither row ends with a card on its own. */
+.cards-5 { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.cards-5 > * { grid-column: span 2; }
+.cards-5 > :nth-child(-n+2) { grid-column: span 3; }
+@media (max-width: 1020px) { .cards-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards-5 > *, .cards-5 > :nth-child(-n+2) { grid-column: auto; } .cards-5 > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 540px) { .cards-5 { grid-template-columns: minmax(0, 1fr); } .cards-5 > :last-child:nth-child(odd) { grid-column: auto; } }
+.scope-row .label { font-weight: 600; font-size: .92rem; }
+.tile-empty { opacity: .78; }
 .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 @media (max-width: 1020px) { .cards-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

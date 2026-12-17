@@ -1,0 +1,468 @@
+{
+  "kind": "lesson",
+  "topic": "8.3",
+  "minutes": 35,
+  "hook": "Vinegar is about 0.8 M acetic acid, yet you can splash it on a salad; hydrochloric acid at that concentration would burn your mouth. The difference is not how much acid is in the bottle but how many of its molecules actually give up their protons, which for acetic acid is fewer than one in two hundred. How do we predict that fraction, and the pH it produces?",
+  "goals": [
+    "Explain, at the particle level, why a weak acid or weak base solution contains mostly un-ionized molecules",
+    "Write K<sub>a</sub> and K<sub>b</sub> expressions and use pK<sub>a</sub> or pK<sub>b</sub> to compare strengths",
+    "Calculate the pH and the concentrations of all species in a weak acid or weak base solution using an ICE table and the small-x approximation",
+    "Calculate K<sub>a</sub> or K<sub>b</sub> from a measured pH, and calculate percent ionization",
+    "Explain why percent ionization increases when a weak acid is diluted",
+    "Use K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub> and pK<sub>a</sub> + pK<sub>b</sub> = 14.00 for a conjugate pair"
+  ],
+  "builds": [
+    "8.1",
+    "8.2",
+    "7.6",
+    "7.7"
+  ],
+  "sections": [
+    {
+      "heading": "Weak acids: most molecules stay intact",
+      "body": "<p>A <b>weak acid</b> is an acid that ionizes only <b>partially</b> in water. For hydrofluoric acid,</p><p>HF(aq) + H<sub>2</sub>O(l) ⇌ H<sub>3</sub>O<sup>+</sup>(aq) + F<sup>−</sup>(aq)</p><p>The double arrow is the whole story. Proton transfer happens in both directions, and the system reaches equilibrium (Unit 7) while most of the acid is still in the form of HF molecules. In 0.10 M HF only about 8% of the molecules are ionized at any moment; in 0.10 M acetic acid, only about 1%. Which molecules are ionized keeps changing, because protons are constantly moving on and off, but the fraction stays constant.</p><p>Compare the particle pictures below. At the same concentration, the strong acid HCl exists entirely as ions, while the weak acid HF is mostly intact molecules with only a few H<sub>3</sub>O<sup>+</sup> and F<sup>−</sup> ions. Three consequences follow:</p><ul><li>[H<sub>3</sub>O<sup>+</sup>] in a weak acid solution is <b>much less</b> than the initial acid concentration, so the pH is higher than that of a strong acid at the same concentration.</li><li>The major species in the solution is the un-ionized acid, HA. Writing \"H<sup>+</sup> + A<sup>−</sup>\" as the main contents of a weak acid solution is wrong.</li><li>Because the solution is at equilibrium, an equilibrium constant tells you exactly how far ionization goes.</li></ul>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Two boxes of solution at the same concentration, water molecules not drawn. Left, a strong acid, HCl: 10 hydronium ions and 10 chloride ions and no HCl molecules. Right, a weak acid, HF: 9 intact HF molecules, 1 hydronium ion and 1 fluoride ion.",
+          "atoms": {
+            "H": { "label": "H", "size": 0.6, "tone": 5 },
+            "F": { "label": "F", "size": 0.9, "tone": 4 },
+            "Fm": { "label": "F<sup>−</sup>", "size": 0.9, "tone": 6 },
+            "H3O": { "label": "H<sub>3</sub>O<sup>+</sup>", "size": 0.9, "tone": 1 },
+            "Cl": { "label": "Cl<sup>−</sup>", "size": 1.0, "tone": 2 }
+          },
+          "boxes": [
+            { "title": "Strong acid: HCl(aq)", "layout": "solution", "items": [{ "mol": ["H3O"], "n": 10 }, { "mol": ["Cl"], "n": 10 }] },
+            { "title": "Weak acid: HF(aq)", "layout": "solution", "items": [{ "mol": ["F", "H"], "n": 9 }, { "mol": ["H3O"], "n": 1 }, { "mol": ["Fm"], "n": 1 }] }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "In a weak acid solution the un-ionized acid HA is the major species; [H<sub>3</sub>O<sup>+</sup>] = [A<sup>−</sup>] is much smaller than the starting concentration."
+      },
+      "covers": [
+        "8.3.A.1"
+      ]
+    },
+    {
+      "heading": "The acid ionization constant, K<sub>a</sub>",
+      "body": "<p>For any weak acid HA, the ionization equilibrium HA(aq) + H<sub>2</sub>O(l) ⇌ H<sub>3</sub>O<sup>+</sup>(aq) + A<sup>−</sup>(aq) has the equilibrium constant</p><p><b>K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>] / [HA]</b></p><p>called the <b>acid ionization constant</b>. Water is the solvent, a pure liquid, so it does not appear. Like every K, K<sub>a</sub> is constant at a given temperature and uses equilibrium concentrations.</p><p>Weak acids have K<sub>a</sub> &lt; 1, usually much less, which means reactants are favored. A larger K<sub>a</sub> means more ionization at equilibrium, so a <b>stronger</b> acid. Because these numbers are small and awkward, they are often reported as</p><p><b>pK<sub>a</sub> = −log K<sub>a</sub></b></p><p>The minus sign flips the order: <b>the smaller the pK<sub>a</sub>, the stronger the acid</b>. Each pK<sub>a</sub> unit is a factor of 10 in K<sub>a</sub>. In the table, HF (pK<sub>a</sub> 3.17) is about 38 times stronger than acetic acid (pK<sub>a</sub> 4.74).</p><p>Acids with more than one acidic proton (polyprotic acids such as H<sub>3</sub>PO<sub>4</sub> or H<sub>2</sub>CO<sub>3</sub>) have a separate K<sub>a</sub> for each proton, and K<sub>a1</sub> &gt; K<sub>a2</sub> &gt; K<sub>a3</sub>: pulling a positive proton off an ion that is already negative is harder each time.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Ka and pKa of some weak acids at 25 °C, strongest first. Hydrofluoric acid HF: Ka 6.8 × 10^−4, pKa 3.17. Nitrous acid HNO2: 4.5 × 10^−4, 3.35. Acetic acid HC2H3O2: 1.8 × 10^−5, 4.74. Hypochlorous acid HOCl: 3.0 × 10^−8, 7.52. Hydrocyanic acid HCN: 6.2 × 10^−10, 9.21. Ammonium ion NH4+: 5.6 × 10^−10, 9.25.",
+          "headers": [
+            "Acid",
+            "Formula",
+            "K<sub>a</sub>",
+            "pK<sub>a</sub>"
+          ],
+          "rows": [
+            ["hydrofluoric acid", "HF", "6.8 × 10<sup>−4</sup>", "3.17"],
+            ["nitrous acid", "HNO<sub>2</sub>", "4.5 × 10<sup>−4</sup>", "3.35"],
+            ["acetic acid", "HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>", "1.8 × 10<sup>−5</sup>", "4.74"],
+            ["hypochlorous acid", "HOCl", "3.0 × 10<sup>−8</sup>", "7.52"],
+            ["hydrocyanic acid", "HCN", "6.2 × 10<sup>−10</sup>", "9.21"],
+            ["ammonium ion", "NH<sub>4</sub><sup>+</sup>", "5.6 × 10<sup>−10</sup>", "9.25"]
+          ],
+          "caption": "Values at 25 °C, strongest acid at the top. On the AP exam K<sub>a</sub> values are always given in the question."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Larger K<sub>a</sub> = smaller pK<sub>a</sub> = stronger acid. Say it both ways until it is automatic."
+      },
+      "covers": [
+        "8.3.A.2"
+      ]
+    },
+    {
+      "heading": "Calculating the pH of a weak acid",
+      "body": "<p>To find the pH you need [H<sub>3</sub>O<sup>+</sup>] at equilibrium, and K<sub>a</sub> links it to the initial concentration through an <b>ICE table</b> (Initial, Change, Equilibrium), exactly as in topic 7.7.</p><ol><li><b>I</b>: [HA] = C<sub>0</sub> (the concentration on the label); [H<sub>3</sub>O<sup>+</sup>] ≈ 0 and [A<sup>−</sup>] = 0. (Water's 10<sup>−7</sup> M of H<sub>3</sub>O<sup>+</sup> is negligible next to what the acid produces.)</li><li><b>C</b>: some amount x of HA ionizes: −x for HA, +x for H<sub>3</sub>O<sup>+</sup> and +x for A<sup>−</sup> (1 : 1 : 1 stoichiometry).</li><li><b>E</b>: [HA] = C<sub>0</sub> − x, [H<sub>3</sub>O<sup>+</sup>] = [A<sup>−</sup>] = x.</li><li>Substitute: K<sub>a</sub> = x<sup>2</sup>/(C<sub>0</sub> − x).</li></ol><p>Now the key simplification. Because the acid is weak, x is tiny compared with C<sub>0</sub>, so C<sub>0</sub> − x ≈ C<sub>0</sub>. This is the <b>small-x approximation</b>, and it turns the equation into</p><p>K<sub>a</sub> ≈ x<sup>2</sup>/C<sub>0</sub>, so <b>x = [H<sub>3</sub>O<sup>+</sup>] ≈ √(K<sub>a</sub> × C<sub>0</sub>)</b></p><p>Then pH = −log x. Always check the approximation afterward: if x is less than about 5% of C<sub>0</sub>, it was fine. (If it is not, solve the quadratic; AP questions are almost always written so that the approximation works.)</p><p>Once you have x you know every species: [HA] ≈ C<sub>0</sub>, [H<sub>3</sub>O<sup>+</sup>] = [A<sup>−</sup>] = x, and [OH<sup>−</sup>] = K<sub>w</sub>/x. In 0.10 M acetic acid, for example, [HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>] ≈ 0.099 M, [H<sub>3</sub>O<sup>+</sup>] = [C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup>] = 1.3 × 10<sup>−3</sup> M, [OH<sup>−</sup>] = 7.5 × 10<sup>−12</sup> M, and pH = 2.87.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "The small-x approximation simplifies only the denominator (C<sub>0</sub> − x ≈ C<sub>0</sub>). Never drop the x in the numerator: x<sup>2</sup> is the quantity you are solving for."
+      },
+      "covers": [
+        "8.3.A.2",
+        "8.3.A.1"
+      ]
+    },
+    {
+      "heading": "Working backward: K<sub>a</sub> from a measured pH",
+      "body": "<p>In the lab the usual question runs the other way: you prepare a solution of known concentration, measure its pH with a meter, and determine K<sub>a</sub>. The pH hands you x directly:</p><ol><li>[H<sub>3</sub>O<sup>+</sup>] = 10<sup>−pH</sup> = x.</li><li>By the 1 : 1 stoichiometry, [A<sup>−</sup>] = x as well, and [HA] = C<sub>0</sub> − x.</li><li>K<sub>a</sub> = x<sup>2</sup>/(C<sub>0</sub> − x). Since you know x, you can subtract it exactly; no approximation is needed (though it changes little).</li></ol><p>The same x gives the <b>percent ionization</b>, the percentage of the original acid molecules that have ionized at equilibrium:</p><p><b>percent ionization = ([H<sub>3</sub>O<sup>+</sup>]<sub>eq</sub> / [HA]<sub>0</sub>) × 100%</b></p><p>Because [A<sup>−</sup>]<sub>eq</sub> = [H<sub>3</sub>O<sup>+</sup>]<sub>eq</sub>, you can use either one in the numerator; and if you are told [HA] at equilibrium instead, the amount ionized is [HA]<sub>0</sub> − [HA]<sub>eq</sub>. In other words, the equilibrium concentration of any one species in the K<sub>a</sub> expression, together with the starting concentration, is enough to find the percent ionization. Starting from K<sub>a</sub> (or pK<sub>a</sub>) instead, you first find x with the ICE table and then divide by C<sub>0</sub>.</p><p>Percent ionization and K<sub>a</sub> are not the same thing. K<sub>a</sub> is a constant for the acid at a given temperature; percent ionization depends on the concentration too, as the next sections show.</p>",
+      "covers": [
+        "8.3.A.2",
+        "8.3.A.5"
+      ]
+    },
+    {
+      "heading": "Weak bases and K<sub>b</sub>",
+      "body": "<p>A <b>weak base</b> accepts protons from water only partially. Most weak bases are one of two kinds:</p><ul><li><b>Ammonia and amines</b>: NH<sub>3</sub> and molecules in which one or more H atoms of NH<sub>3</sub> are replaced by carbon groups, such as methylamine, CH<sub>3</sub>NH<sub>2</sub>. The lone pair on nitrogen accepts the proton.</li><li><b>Anions of weak acids</b>: F<sup>−</sup>, C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup>, OCl<sup>−</sup>, CN<sup>−</sup>. Since HF does not give up its proton completely, F<sup>−</sup> has a real tendency to take one back.</li></ul><p>For a weak base B, the equilibrium with water is</p><p>B(aq) + H<sub>2</sub>O(l) ⇌ HB<sup>+</sup>(aq) + OH<sup>−</sup>(aq)</p><p>for example NH<sub>3</sub> + H<sub>2</sub>O ⇌ NH<sub>4</sub><sup>+</sup> + OH<sup>−</sup>, or F<sup>−</sup> + H<sub>2</sub>O ⇌ HF + OH<sup>−</sup>. Its constant is the <b>base ionization constant</b>:</p><p><b>K<sub>b</sub> = [HB<sup>+</sup>][OH<sup>−</sup>] / [B]</b> and <b>pK<sub>b</sub> = −log K<sub>b</sub></b></p><p>Again water is left out. Larger K<sub>b</sub> (smaller pK<sub>b</sub>) means a stronger base. Just as with weak acids, only a small fraction of the base molecules react: in 0.25 M NH<sub>3</sub> fewer than 1% have become NH<sub>4</sub><sup>+</sup>, so [OH<sup>−</sup>] is much less than the base concentration and NH<sub>3</sub> remains the major species.</p><p>This explains why some salts change pH. A solution of NaOCl is basic: Na<sup>+</sup> is a spectator, but OCl<sup>−</sup> is a weak base. A solution of NH<sub>4</sub>Cl is acidic: Cl<sup>−</sup> is a spectator, but NH<sub>4</sub><sup>+</sup> is a weak acid.</p>",
+      "figures": [
+        {
+          "type": "lewis",
+          "alt": "Lewis diagrams. Ammonia: nitrogen with three single bonds to hydrogen and one lone pair. Methylamine: a carbon bonded to three hydrogens and to a nitrogen; the nitrogen has two hydrogens and one lone pair. Ammonium ion: nitrogen with four single bonds to hydrogen and no lone pair, formal charge +1, in brackets with charge +, formed when the lone pair of ammonia bonds to a proton.",
+          "resonance": false,
+          "structures": [
+            {
+              "label": "Ammonia, NH<sub>3</sub>",
+              "atoms": [
+                { "el": "N", "x": 0, "y": 0, "lp": 1 },
+                { "el": "H", "x": -0.9, "y": -0.5 },
+                { "el": "H", "x": 0.9, "y": -0.5 },
+                { "el": "H", "x": 0, "y": -1 }
+              ],
+              "bonds": [[0, 1, 1], [0, 2, 1], [0, 3, 1]]
+            },
+            {
+              "label": "Methylamine, CH<sub>3</sub>NH<sub>2</sub>",
+              "atoms": [
+                { "el": "C", "x": 0, "y": 0 },
+                { "el": "H", "x": 0, "y": 1 },
+                { "el": "H", "x": 0, "y": -1 },
+                { "el": "H", "x": -1, "y": 0 },
+                { "el": "N", "x": 1.1, "y": 0, "lp": 1 },
+                { "el": "H", "x": 1.7, "y": 0.8 },
+                { "el": "H", "x": 1.7, "y": -0.8 }
+              ],
+              "bonds": [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1], [4, 5, 1], [4, 6, 1]]
+            },
+            {
+              "label": "Ammonium, NH<sub>4</sub><sup>+</sup>",
+              "atoms": [
+                { "el": "N", "x": 0, "y": 0, "charge": "+" },
+                { "el": "H", "x": 0, "y": 1 },
+                { "el": "H", "x": 0, "y": -1 },
+                { "el": "H", "x": -1, "y": 0 },
+                { "el": "H", "x": 1, "y": 0 }
+              ],
+              "bonds": [[0, 1, 1], [0, 2, 1], [0, 3, 1], [0, 4, 1]],
+              "bracket": "+"
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Weak bases are amines (a lone pair on N) and anions of weak acids; K<sub>b</sub> = [HB<sup>+</sup>][OH<sup>−</sup>]/[B]."
+      },
+      "covers": [
+        "8.3.A.3",
+        "8.3.A.4"
+      ]
+    },
+    {
+      "heading": "pH of a weak base solution",
+      "body": "<p>The method mirrors the weak acid method, with one extra step at the end because the ICE table gives you [OH<sup>−</sup>], not [H<sub>3</sub>O<sup>+</sup>].</p><ol><li>ICE: [B] = C<sub>0</sub> − x, [HB<sup>+</sup>] = [OH<sup>−</sup>] = x.</li><li>K<sub>b</sub> = x<sup>2</sup>/(C<sub>0</sub> − x) ≈ x<sup>2</sup>/C<sub>0</sub>, so x = [OH<sup>−</sup>] ≈ √(K<sub>b</sub> × C<sub>0</sub>). Check that x is under 5% of C<sub>0</sub>.</li><li>pOH = −log x.</li><li>pH = 14.00 − pOH (at 25 °C).</li></ol><p>For 0.25 M NH<sub>3</sub> (K<sub>b</sub> = 1.8 × 10<sup>−5</sup>): x = √(1.8 × 10<sup>−5</sup> × 0.25) = 2.1 × 10<sup>−3</sup> M = [OH<sup>−</sup>], which is 0.85% of 0.25 M, so the approximation holds. pOH = 2.67 and pH = 11.33. A strong base at the same concentration (0.25 M NaOH) would have pH 13.40.</p><p>If a problem gives you a salt such as sodium acetate, identify the ion that acts as a base (the acetate), find its K<sub>b</sub> (often from the K<sub>a</sub> of its conjugate acid, as shown below), and proceed exactly as for NH<sub>3</sub>. The concentration of acetate equals the concentration of the salt.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "For a base, √(K<sub>b</sub> × C<sub>0</sub>) is [OH<sup>−</sup>]. Taking −log of it gives the pOH; subtract from 14.00 before reporting the pH."
+      },
+      "covers": [
+        "8.3.A.4"
+      ]
+    },
+    {
+      "heading": "Percent ionization and dilution",
+      "body": "<p>Here is a result that surprises many students: <b>diluting a weak acid increases its percent ionization</b>. The graph shows acetic acid. At 0.20 M about 0.94% of the molecules are ionized; at 0.0010 M, about 13%.</p><p>Why? Use the reaction quotient (topic 7.10). Start with an equilibrium mixture and dilute it to twice its volume, so that every concentration is halved at that instant:</p><p>Q = (½[H<sub>3</sub>O<sup>+</sup>])(½[A<sup>−</sup>]) / (½[HA]) = ½ K<sub>a</sub></p><p>Two concentrations are halved on top and only one on the bottom, so Q &lt; K<sub>a</sub>, and the system shifts toward the ions until Q = K<sub>a</sub> again. More of the acid ionizes. In Le Châtelier language, dilution favors the side with more dissolved particles, here the two ions. The small-x formula shows the size of the effect: percent ionization ≈ √(K<sub>a</sub>/C<sub>0</sub>) × 100%, so diluting 100-fold makes the percent ionization 10 times larger.</p><p>Do not confuse a larger <i>fraction</i> with a larger <i>concentration</i>. Diluting still lowers [H<sub>3</sub>O<sup>+</sup>] and raises the pH; the H<sub>3</sub>O<sup>+</sup> concentration just falls less than tenfold for a tenfold dilution. Diluting 0.200 M acetic acid to 0.0200 M raises the pH from 2.72 to 3.23 (only about half a unit, compared with a full unit for a strong acid), while the percent ionization rises from 0.95% to 3.0%. The same reasoning applies to weak bases.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of percent ionization of acetic acid versus initial concentration from 0 to 0.20 M. The curve falls steeply at low concentration and levels off: 12.6% at 0.0010 M, 9.0% at 0.0020 M, 5.8% at 0.0050 M, 4.2% at 0.010 M, 3.0% at 0.020 M, 1.9% at 0.050 M, 1.3% at 0.10 M, 1.1% at 0.15 M and 0.94% at 0.20 M.",
+          "xLabel": "Initial [HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>] (M)",
+          "yLabel": "Percent ionization (%)",
+          "x": { "min": 0, "max": 0.2, "ticks": [0, 0.05, 0.1, 0.15, 0.2] },
+          "y": { "min": 0, "max": 14, "ticks": [0, 2, 4, 6, 8, 10, 12, 14] },
+          "series": [
+            {
+              "name": "Acetic acid, K<sub>a</sub> = 1.8 × 10<sup>−5</sup>",
+              "pts": [[0.001, 12.55], [0.002, 9.05], [0.005, 5.82], [0.01, 4.15], [0.02, 2.96], [0.05, 1.88], [0.1, 1.33], [0.15, 1.09], [0.2, 0.94]],
+              "mode": "curve+points"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Dilution raises the percent ionization of a weak acid (Q drops below K<sub>a</sub>, so more acid ionizes), but [H<sub>3</sub>O<sup>+</sup>] still decreases and the pH still rises."
+      },
+      "covers": [
+        "8.3.A.5"
+      ]
+    },
+    {
+      "heading": "K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub> for a conjugate pair",
+      "body": "<p>An acid and its conjugate base are linked. Write the K<sub>a</sub> reaction of HA and the K<sub>b</sub> reaction of its conjugate base A<sup>−</sup>, then add them:</p><ul><li>HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup> (K<sub>a</sub>)</li><li>A<sup>−</sup> + H<sub>2</sub>O ⇌ HA + OH<sup>−</sup> (K<sub>b</sub>)</li><li>Sum: 2 H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> (K<sub>w</sub>)</li></ul><p>When reactions are added, their equilibrium constants multiply (topic 7.6), so</p><p><b>K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub> = 1.0 × 10<sup>−14</sup></b> and <b>pK<sub>a</sub> + pK<sub>b</sub> = pK<sub>w</sub> = 14.00</b> (at 25 °C)</p><p>This works only for the two members of <b>one conjugate pair</b> (the K<sub>a</sub> of NH<sub>4</sub><sup>+</sup> with the K<sub>b</sub> of NH<sub>3</sub>, not with the K<sub>b</sub> of some other base). Its consequences:</p><ul><li>The stronger the acid, the weaker its conjugate base, and vice versa: K<sub>a</sub> and K<sub>b</sub> are inversely proportional.</li><li>The conjugate base of a weak acid is a weak base (F<sup>−</sup>, K<sub>b</sub> = 1.5 × 10<sup>−11</sup>; OCl<sup>−</sup>, K<sub>b</sub> = 3.3 × 10<sup>−7</sup>), and the conjugate acid of a weak base is a weak acid (NH<sub>4</sub><sup>+</sup>).</li><li>The conjugate base of a strong acid (Cl<sup>−</sup>, NO<sub>3</sub><sup>−</sup>) is so weak that it has no measurable effect on pH.</li><li>Tables usually list only K<sub>a</sub> values; you get the K<sub>b</sub> of the conjugate base by dividing K<sub>w</sub> by K<sub>a</sub>.</li></ul>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Conjugate pairs at 25 °C. HF Ka 6.8 × 10^−4, pKa 3.17; F− Kb 1.5 × 10^−11, pKb 10.83. HC2H3O2 Ka 1.8 × 10^−5, pKa 4.74; C2H3O2− Kb 5.6 × 10^−10, pKb 9.26. HOCl Ka 3.0 × 10^−8, pKa 7.52; OCl− Kb 3.3 × 10^−7, pKb 6.48. NH4+ Ka 5.6 × 10^−10, pKa 9.25; NH3 Kb 1.8 × 10^−5, pKb 4.75. In each row Ka × Kb = 1.0 × 10^−14 and pKa + pKb = 14.00.",
+          "headers": [
+            "Acid",
+            "K<sub>a</sub>",
+            "pK<sub>a</sub>",
+            "Conjugate base",
+            "K<sub>b</sub>",
+            "pK<sub>b</sub>"
+          ],
+          "rows": [
+            ["HF", "6.8 × 10<sup>−4</sup>", "3.17", "F<sup>−</sup>", "1.5 × 10<sup>−11</sup>", "10.83"],
+            ["HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>", "1.8 × 10<sup>−5</sup>", "4.74", "C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup>", "5.6 × 10<sup>−10</sup>", "9.26"],
+            ["HOCl", "3.0 × 10<sup>−8</sup>", "7.52", "OCl<sup>−</sup>", "3.3 × 10<sup>−7</sup>", "6.48"],
+            ["NH<sub>4</sub><sup>+</sup>", "5.6 × 10<sup>−10</sup>", "9.25", "NH<sub>3</sub>", "1.8 × 10<sup>−5</sup>", "4.75"]
+          ],
+          "caption": "Stronger acid (top) means weaker conjugate base. In every row K<sub>a</sub> × K<sub>b</sub> = 1.0 × 10<sup>−14</sup> and pK<sub>a</sub> + pK<sub>b</sub> = 14.00 at 25 °C."
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "K<sub>w</sub> = K<sub>a</sub> × K<sub>b</sub> and pK<sub>w</sub> = pK<sub>a</sub> + pK<sub>b</sub> are on the equation sheet; you must remember that they apply only to a conjugate pair."
+      },
+      "covers": [
+        "8.3.A.6"
+      ]
+    },
+    {
+      "heading": "Strong versus weak at the same concentration",
+      "body": "<p>Putting topics 8.2 and 8.3 side by side gives the comparison the exam asks about most. Take 0.10 M solutions of HCl and acetic acid:</p><ul><li><b>HCl</b>: 100% ionized, [H<sub>3</sub>O<sup>+</sup>] = 0.10 M, pH = 1.00. Major species: H<sub>3</sub>O<sup>+</sup> and Cl<sup>−</sup>.</li><li><b>HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub></b>: about 1.3% ionized, [H<sub>3</sub>O<sup>+</sup>] = 1.3 × 10<sup>−3</sup> M, pH = 2.87. Major species: HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub> molecules.</li></ul><p>The weak acid solution has a higher pH, conducts electricity less well (fewer ions) and reacts more slowly with a metal such as magnesium (lower [H<sub>3</sub>O<sup>+</sup>]).</p><p>But one thing is the <b>same</b>: the amount of base needed to neutralize each. Both contain 0.10 mol of acid per liter. As a strong base removes H<sub>3</sub>O<sup>+</sup> from the acetic acid solution, the equilibrium keeps shifting to replace it, until every acetic acid molecule has given up its proton. Strength controls the pH, not the total amount of acid available to react. Titrations (topic 8.5) build on this.</p><p>To rank the species in any weak acid solution, remember the pattern: [HA] (largest) &gt; [H<sub>3</sub>O<sup>+</sup>] ≈ [A<sup>−</sup>] &gt; [OH<sup>−</sup>] (tiny). For a weak base: [B] &gt; [OH<sup>−</sup>] ≈ [HB<sup>+</sup>] &gt; [H<sub>3</sub>O<sup>+</sup>].</p>",
+      "callout": {
+        "kind": "tip",
+        "text": "Same concentration, different strength: different pH, but the same moles of base needed to neutralize."
+      },
+      "covers": [
+        "8.3.A.1",
+        "8.3.A.3"
+      ]
+    }
+  ],
+  "terms": [
+    { "term": "weak acid", "def": "An acid that ionizes only partially in water, establishing an equilibrium in which most of the acid remains as un-ionized HA." },
+    { "term": "weak base", "def": "A base that accepts protons from water only partially, so most of it remains un-ionized; ammonia, amines and anions of weak acids." },
+    { "term": "acid ionization constant (K<sub>a</sub>)", "def": "K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA] for HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup>; larger K<sub>a</sub> means a stronger acid." },
+    { "term": "base ionization constant (K<sub>b</sub>)", "def": "K<sub>b</sub> = [HB<sup>+</sup>][OH<sup>−</sup>]/[B] for B + H<sub>2</sub>O ⇌ HB<sup>+</sup> + OH<sup>−</sup>; larger K<sub>b</sub> means a stronger base." },
+    { "term": "pK<sub>a</sub>", "def": "−log K<sub>a</sub>; the smaller the pK<sub>a</sub>, the stronger the acid." },
+    { "term": "pK<sub>b</sub>", "def": "−log K<sub>b</sub>; the smaller the pK<sub>b</sub>, the stronger the base." },
+    { "term": "ICE table", "def": "A table of Initial concentrations, Changes and Equilibrium concentrations used to solve for equilibrium amounts from K." },
+    { "term": "small-x approximation", "def": "Replacing C<sub>0</sub> − x with C<sub>0</sub> when x is small (under about 5% of C<sub>0</sub>), which gives x ≈ √(K × C<sub>0</sub>)." },
+    { "term": "percent ionization", "def": "([H<sub>3</sub>O<sup>+</sup>]<sub>eq</sub>/[HA]<sub>0</sub>) × 100%, the percentage of the original weak acid that is ionized at equilibrium (for a base, [OH<sup>−</sup>]<sub>eq</sub>/[B]<sub>0</sub> × 100%)." },
+    { "term": "amine", "def": "An organic derivative of ammonia, such as CH<sub>3</sub>NH<sub>2</sub>, in which a nitrogen with a lone pair acts as a weak base." },
+    { "term": "polyprotic acid", "def": "An acid with more than one ionizable proton, such as H<sub>3</sub>PO<sub>4</sub>; each proton has its own K<sub>a</sub>, with K<sub>a1</sub> &gt; K<sub>a2</sub> &gt; K<sub>a3</sub>." },
+    { "term": "major species", "def": "The particles present in largest amounts in a solution; in a weak acid solution, water and the un-ionized acid HA." }
+  ],
+  "examples": [
+    {
+      "title": "pH of a weak acid solution",
+      "problem": "<p>Calculate the pH and the percent ionization of 0.200 M acetic acid, HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub> (K<sub>a</sub> = 1.8 × 10<sup>−5</sup>), at 25 °C.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "ICE table for 0.200 M acetic acid. Initial: HC2H3O2 0.200 M, H3O+ about 0, C2H3O2− 0. Change: −x, +x, +x. Equilibrium: 0.200 − x (approximately 0.200), x, x.",
+          "headers": [
+            "",
+            "[HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>] (M)",
+            "[H<sub>3</sub>O<sup>+</sup>] (M)",
+            "[C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup>] (M)"
+          ],
+          "rows": [
+            ["Initial", "0.200", "≈ 0", "0"],
+            ["Change", "−x", "+x", "+x"],
+            ["Equilibrium", "0.200 − x ≈ 0.200", "x", "x"]
+          ]
+        }
+      ],
+      "steps": [
+        "<p>Write the equilibrium and the K<sub>a</sub> expression: HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub> + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup>, K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup>]/[HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>].</p>",
+        "<p>Fill in the ICE table (shown above) and substitute the equilibrium row: 1.8 × 10<sup>−5</sup> = x<sup>2</sup>/(0.200 − x).</p>",
+        "<p>Apply the small-x approximation, since acetic acid is weak: 1.8 × 10<sup>−5</sup> ≈ x<sup>2</sup>/0.200, so x = √(1.8 × 10<sup>−5</sup> × 0.200) = 1.9 × 10<sup>−3</sup> M = [H<sub>3</sub>O<sup>+</sup>].</p>",
+        "<p>Check the approximation: percent ionization = (1.9 × 10<sup>−3</sup>/0.200) × 100% = <b>0.95%</b>, well under 5%, so dropping x from the denominator was justified.</p>",
+        "<p>Calculate the pH: pH = −log(1.9 × 10<sup>−3</sup>) = <b>2.72</b>. (Solving the quadratic exactly also gives 2.72.)</p>"
+      ],
+      "answer": "pH = 2.72; percent ionization = 0.95%."
+    },
+    {
+      "title": "K<sub>a</sub> from a measured pH",
+      "problem": "<p>A 0.050 M solution of an unknown monoprotic weak acid, HA, has a measured pH of 3.12 at 25 °C. Calculate K<sub>a</sub>, pK<sub>a</sub> and the percent ionization.</p>",
+      "steps": [
+        "<p>Convert pH to concentration: [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−3.12</sup> = 7.6 × 10<sup>−4</sup> M. This is x.</p>",
+        "<p>Use the stoichiometry of HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup>: [A<sup>−</sup>] = 7.6 × 10<sup>−4</sup> M and [HA] = 0.050 − 0.00076 = 0.049 M.</p>",
+        "<p>Substitute into the K<sub>a</sub> expression: K<sub>a</sub> = (7.6 × 10<sup>−4</sup>)<sup>2</sup>/0.049 = <b>1.2 × 10<sup>−5</sup></b> (two significant figures, matching the two decimal places of the pH).</p>",
+        "<p>pK<sub>a</sub> = −log(1.2 × 10<sup>−5</sup>) = <b>4.93</b>.</p>",
+        "<p>Percent ionization = (7.6 × 10<sup>−4</sup>/0.050) × 100% = <b>1.5%</b>.</p>"
+      ],
+      "answer": "K<sub>a</sub> = 1.2 × 10<sup>−5</sup>, pK<sub>a</sub> = 4.93, 1.5% ionized."
+    },
+    {
+      "title": "pH of a salt whose anion is a weak base",
+      "problem": "<p>Household bleach contains sodium hypochlorite, NaOCl. Calculate the pH of 0.10 M NaOCl at 25 °C. For HOCl, K<sub>a</sub> = 3.0 × 10<sup>−8</sup>.</p>",
+      "steps": [
+        "<p>Identify the species that affects pH. Na<sup>+</sup> is a spectator ion. OCl<sup>−</sup> is the conjugate base of the weak acid HOCl, so it is a weak base: OCl<sup>−</sup>(aq) + H<sub>2</sub>O(l) ⇌ HOCl(aq) + OH<sup>−</sup>(aq).</p>",
+        "<p>Find K<sub>b</sub> from the conjugate pair relationship: K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub> = (1.0 × 10<sup>−14</sup>)/(3.0 × 10<sup>−8</sup>) = 3.3 × 10<sup>−7</sup>.</p>",
+        "<p>Set up the equilibrium: [OCl<sup>−</sup>] = 0.10 − x ≈ 0.10, [HOCl] = [OH<sup>−</sup>] = x, so K<sub>b</sub> = x<sup>2</sup>/0.10.</p>",
+        "<p>Solve: x = √(3.3 × 10<sup>−7</sup> × 0.10) = 1.8 × 10<sup>−4</sup> M = [OH<sup>−</sup>] (0.18% of 0.10 M, so the approximation holds).</p>",
+        "<p>Convert: pOH = −log(1.8 × 10<sup>−4</sup>) = 3.74, so pH = 14.00 − 3.74 = <b>10.26</b>. The salt solution is basic, as expected for the anion of a weak acid.</p>"
+      ],
+      "answer": "pH = 10.26 (K<sub>b</sub> = 3.3 × 10<sup>−7</sup>, [OH<sup>−</sup>] = 1.8 × 10<sup>−4</sup> M)."
+    },
+    {
+      "title": "Why dilution increases percent ionization (free-response style)",
+      "problem": "<p>A student measures the pH of 0.200 M acetic acid (2.72) and of a sample diluted to 0.0200 M (3.23). (a) Calculate the percent ionization in each solution. (b) The student expected the more dilute solution to be less ionized. Explain why it is actually more ionized.</p>",
+      "steps": [
+        "<p>(a) 0.200 M: [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−2.72</sup> = 1.9 × 10<sup>−3</sup> M, so percent ionization = (1.9 × 10<sup>−3</sup>/0.200) × 100% = <b>0.95%</b>.</p>",
+        "<p>0.0200 M: [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−3.23</sup> = 5.9 × 10<sup>−4</sup> M, so percent ionization = (5.9 × 10<sup>−4</sup>/0.0200) × 100% = <b>3.0%</b>.</p>",
+        "<p>(b) <b>Claim:</b> diluting shifts the equilibrium HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub> + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup> toward the ions.</p>",
+        "<p><b>Reasoning:</b> immediately after dilution all three concentrations drop by the same factor. In Q = [H<sub>3</sub>O<sup>+</sup>][C<sub>2</sub>H<sub>3</sub>O<sub>2</sub><sup>−</sup>]/[HC<sub>2</sub>H<sub>3</sub>O<sub>2</sub>] two concentrations are in the numerator and one in the denominator, so Q falls below K<sub>a</sub>.</p>",
+        "<p><b>Conclusion:</b> with Q &lt; K<sub>a</sub>, the net reaction proceeds forward until Q = K<sub>a</sub> again, so a larger fraction of the acid molecules ionize. The [H<sub>3</sub>O<sup>+</sup>] is still lower (higher pH) because the total amount of acid per liter is ten times smaller.</p>"
+      ],
+      "answer": "0.95% at 0.200 M and 3.0% at 0.0200 M; dilution makes Q &lt; K<sub>a</sub>, so more acid ionizes."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "For 0.10 M acetic acid, setting [H<sub>3</sub>O<sup>+</sup>] = 0.10 M as for HCl.",
+      "right": "Only a small fraction of a weak acid ionizes; find [H<sub>3</sub>O<sup>+</sup>] with K<sub>a</sub> and an ICE table (it is 1.3 × 10<sup>−3</sup> M)."
+    },
+    {
+      "wrong": "Writing [H<sub>2</sub>O] in a K<sub>a</sub> or K<sub>b</sub> expression.",
+      "right": "Water is the solvent, a pure liquid, and is omitted: K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]."
+    },
+    {
+      "wrong": "A larger pK<sub>a</sub> means a stronger acid.",
+      "right": "pK<sub>a</sub> = −log K<sub>a</sub>, so a smaller pK<sub>a</sub> means a larger K<sub>a</sub> and a stronger acid."
+    },
+    {
+      "wrong": "Using the small-x approximation to drop x from the numerator, or skipping the 5% check.",
+      "right": "Only the denominator C<sub>0</sub> − x becomes C<sub>0</sub>; afterward confirm that x is under 5% of C<sub>0</sub>."
+    },
+    {
+      "wrong": "For a weak base, reporting −log√(K<sub>b</sub>C<sub>0</sub>) as the pH.",
+      "right": "√(K<sub>b</sub>C<sub>0</sub>) is [OH<sup>−</sup>]; its −log is the pOH, and pH = 14.00 − pOH at 25 °C."
+    },
+    {
+      "wrong": "Diluting a weak acid lowers its percent ionization.",
+      "right": "Dilution makes Q &lt; K<sub>a</sub>, so the percent ionization increases (even though [H<sub>3</sub>O<sup>+</sup>] decreases)."
+    },
+    {
+      "wrong": "Using K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub> with an acid and a base that are not a conjugate pair.",
+      "right": "The relationship holds only for the two members of one pair, such as HOCl and OCl<sup>−</sup>."
+    },
+    {
+      "wrong": "A weak acid needs less base to neutralize than a strong acid of the same concentration and volume.",
+      "right": "Both need the same moles of base; strength affects pH, not the total amount of acid that can react."
+    },
+    {
+      "wrong": "A salt such as NaF or NaOCl always gives a neutral solution.",
+      "right": "If the anion is the conjugate base of a weak acid, it is a weak base and the solution is basic; NH<sub>4</sub><sup>+</sup> salts of strong acids are acidic."
+    }
+  ],
+  "details": [
+    "Weak acid and weak base ionizations are written with ⇌; strong ones with →.",
+    "Weak acids have K<sub>a</sub> &lt; 1, so at equilibrium the reactants (un-ionized acid and water) are favored.",
+    "Each unit of pK<sub>a</sub> is a factor of 10 in K<sub>a</sub>; two acids with pK<sub>a</sub> 4 and 6 differ by a factor of 100 in K<sub>a</sub>.",
+    "For a weak acid with no other source of H<sub>3</sub>O<sup>+</sup> or A<sup>−</sup>, [H<sub>3</sub>O<sup>+</sup>] = [A<sup>−</sup>] at equilibrium (1 : 1 stoichiometry).",
+    "The pH of a weak acid gives K<sub>a</sub> to as many significant figures as the pH has decimal places.",
+    "Percent ionization ≈ √(K<sub>a</sub>/C<sub>0</sub>) × 100%: it grows as K<sub>a</sub> grows and as C<sub>0</sub> shrinks.",
+    "A tenfold dilution raises the pH of a weak acid by only about 0.5 unit, compared with 1 unit for a strong acid.",
+    "At 25 °C, K<sub>a</sub> × K<sub>b</sub> = 1.0 × 10<sup>−14</sup> and pK<sub>a</sub> + pK<sub>b</sub> = 14.00 for any conjugate pair; at other temperatures the right-hand sides are K<sub>w</sub> and pK<sub>w</sub>.",
+    "The conjugate base of a weak acid is a weak base, and the conjugate acid of a weak base is a weak acid; the conjugate of a strong acid is a negligible base.",
+    "Amines are weak bases because of the lone pair on nitrogen; protonating it gives an ammonium-type ion (CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>).",
+    "In a polyprotic acid K<sub>a1</sub> &gt; K<sub>a2</sub> &gt; K<sub>a3</sub>; the first ionization supplies almost all of the H<sub>3</sub>O<sup>+</sup>.",
+    "A proton-transfer equilibrium favors the side with the weaker acid and weaker base: the proton ends up mostly on the stronger base.",
+    "Equal concentrations of a strong and a weak acid need equal moles of base for neutralization, even though their pH values differ."
+  ],
+  "exam": "<p>This topic is tested every year, in both sections. Multiple-choice questions ask you to compare the pH, percent ionization or conductivity of strong and weak acid solutions; to rank acids by K<sub>a</sub> or pK<sub>a</sub>; to pick the correct K<sub>a</sub> or K<sub>b</sub> expression; to choose the particulate diagram that represents a weak acid (mostly intact HA); to estimate a pH from K<sub>a</sub> and concentration; or to predict what happens to percent ionization on dilution. Many of these are designed to be answered without a calculator by reasoning (for example, √(10<sup>−5</sup> × 10<sup>−1</sup>) = 10<sup>−3</sup>, so pH 3).</p><p>Free-response questions commonly ask you to write the K<sub>a</sub> expression, calculate the pH of a weak acid or base solution, determine K<sub>a</sub> from a measured initial pH (often the first point of a titration curve), calculate percent ionization, or find K<sub>b</sub> from K<sub>a</sub>. To earn the points, write the equilibrium expression with the correct species, show the substitution with x, state or justify the approximation, and report the pH with appropriate precision. When asked to explain a comparison, the point goes to the particle-level reason: the weak acid ionizes only partially, so [H<sub>3</sub>O<sup>+</sup>] is lower.</p>",
+  "checks": [
+    {
+      "q": "<p>Four 0.10 M acid solutions are prepared at 25 °C. Which one has the highest pH?</p>",
+      "choices": [
+        "HNO<sub>2</sub> (K<sub>a</sub> = 4.5 × 10<sup>−4</sup>)",
+        "HNO<sub>3</sub> (strong acid)",
+        "HCN (K<sub>a</sub> = 6.2 × 10<sup>−10</sup>)",
+        "HF (K<sub>a</sub> = 6.8 × 10<sup>−4</sup>)"
+      ],
+      "answer": 2,
+      "rationales": [
+        "HNO<sub>2</sub> has a fairly large K<sub>a</sub>, so it ionizes more than HCN and gives a lower pH.",
+        "A strong acid ionizes completely, giving the lowest pH (1.00) of the four, not the highest.",
+        "Correct. At equal concentration the acid with the smallest K<sub>a</sub> ionizes least, giving the lowest [H<sub>3</sub>O<sup>+</sup>] and the highest pH.",
+        "HF has the largest K<sub>a</sub> of the weak acids here, so it gives the lowest pH among them; the highest pH comes from the weakest acid."
+      ]
+    },
+    {
+      "q": "<p>In a 0.10 M solution of the weak acid HA (K<sub>a</sub> = 1.0 × 10<sup>−5</sup>), which ranking of concentrations is correct?</p>",
+      "choices": [
+        "[H<sub>3</sub>O<sup>+</sup>] = [A<sup>−</sup>] &gt; [HA] &gt; [OH<sup>−</sup>]",
+        "[HA] &gt; [H<sub>3</sub>O<sup>+</sup>] = [A<sup>−</sup>] &gt; [OH<sup>−</sup>]",
+        "[HA] = [H<sub>3</sub>O<sup>+</sup>] = [A<sup>−</sup>] &gt; [OH<sup>−</sup>]",
+        "[HA] &gt; [OH<sup>−</sup>] &gt; [H<sub>3</sub>O<sup>+</sup>] = [A<sup>−</sup>]"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This describes a strong acid; a weak acid with K<sub>a</sub> = 1.0 × 10<sup>−5</sup> is only about 1% ionized, so HA remains the major species.",
+        "Correct. [HA] ≈ 0.099 M, [H<sub>3</sub>O<sup>+</sup>] = [A<sup>−</sup>] ≈ 1.0 × 10<sup>−3</sup> M, and [OH<sup>−</sup>] ≈ 1.0 × 10<sup>−11</sup> M.",
+        "Equilibrium does not mean equal concentrations; K<sub>a</sub> is far below 1, so far less A<sup>−</sup> forms than HA remains.",
+        "The solution is acidic, so [OH<sup>−</sup>] must be smaller than [H<sub>3</sub>O<sup>+</sup>]."
+      ]
+    },
+    {
+      "q": "<p>A solution of a weak acid is diluted from 0.10 M to 0.010 M at constant temperature. Which statement is correct?</p>",
+      "choices": [
+        "The percent ionization increases and the pH increases.",
+        "The percent ionization increases and the pH decreases.",
+        "The percent ionization decreases and the pH increases.",
+        "K<sub>a</sub> increases, so more acid ionizes."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Dilution makes Q &lt; K<sub>a</sub>, so a larger fraction ionizes, but [H<sub>3</sub>O<sup>+</sup>] is still lower overall, so the pH rises.",
+        "The fraction ionized does rise, but [H<sub>3</sub>O<sup>+</sup>] falls with less acid per liter, so the pH goes up, not down.",
+        "The pH does rise, but the percent ionization increases on dilution, because Q drops below K<sub>a</sub> and the equilibrium shifts toward the ions.",
+        "K<sub>a</sub> depends only on temperature; dilution changes Q, not K<sub>a</sub>."
+      ]
+    },
+    {
+      "q": "<p>The pK<sub>a</sub> of benzoic acid is 4.20 at 25 °C. What is the pK<sub>b</sub> of the benzoate ion, its conjugate base?</p>",
+      "choices": [
+        "4.20",
+        "−4.20",
+        "9.80",
+        "18.20"
+      ],
+      "answer": 2,
+      "rationales": [
+        "An acid and its conjugate base do not share the same p value; their p values add up to 14.00 at 25 °C.",
+        "pK values of weak acids and bases are positive; the relationship is pK<sub>a</sub> + pK<sub>b</sub> = 14.00, not pK<sub>b</sub> = −pK<sub>a</sub>.",
+        "Correct. pK<sub>b</sub> = 14.00 − pK<sub>a</sub> = 14.00 − 4.20 = 9.80, so benzoate is a weak base.",
+        "This adds 14.00 instead of subtracting; pK<sub>a</sub> + pK<sub>b</sub> = 14.00."
+      ]
+    },
+    {
+      "q": "<p>The pH of 0.20 M NH<sub>3</sub> at 25 °C is closest to which value? (K<sub>b</sub> = 1.8 × 10<sup>−5</sup>)</p>",
+      "choices": [
+        "2.72",
+        "11.28",
+        "13.30",
+        "8.98"
+      ],
+      "answer": 1,
+      "rationales": [
+        "2.72 is the pOH: −log of [OH<sup>−</sup>] = √(1.8 × 10<sup>−5</sup> × 0.20) = 1.9 × 10<sup>−3</sup> M. A basic solution needs pH = 14.00 − pOH.",
+        "Correct. [OH<sup>−</sup>] = √(1.8 × 10<sup>−5</sup> × 0.20) = 1.9 × 10<sup>−3</sup> M, pOH = 2.72, pH = 14.00 − 2.72 = 11.28.",
+        "This treats NH<sub>3</sub> as a strong base with [OH<sup>−</sup>] = 0.20 M; NH<sub>3</sub> reacts with water only partially.",
+        "This uses K<sub>b</sub> directly as [OH<sup>−</sup>] without the ICE setup; [OH<sup>−</sup>] = √(K<sub>b</sub>C<sub>0</sub>), not K<sub>b</sub>."
+      ]
+    }
+  ],
+  "summary": [
+    "A weak acid or base ionizes only partially and reaches an equilibrium in which the un-ionized form is the major species.",
+    "K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA] and K<sub>b</sub> = [HB<sup>+</sup>][OH<sup>−</sup>]/[B]; water never appears, and a smaller pK means a stronger acid or base.",
+    "For a weak acid, [H<sub>3</sub>O<sup>+</sup>] ≈ √(K<sub>a</sub>C<sub>0</sub>) when x is under 5% of C<sub>0</sub>; for a weak base the same formula with K<sub>b</sub> gives [OH<sup>−</sup>].",
+    "A measured pH gives x directly, so K<sub>a</sub> = x<sup>2</sup>/(C<sub>0</sub> − x) and percent ionization = x/C<sub>0</sub> × 100%.",
+    "Diluting a weak acid increases its percent ionization (Q &lt; K<sub>a</sub>) while its [H<sub>3</sub>O<sup>+</sup>] still falls.",
+    "For a conjugate pair, K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub> and pK<sub>a</sub> + pK<sub>b</sub> = 14.00 at 25 °C; the conjugate of a weak acid is a weak base.",
+    "At equal concentrations a strong acid has a lower pH than a weak acid, but both need the same amount of base to be neutralized."
+  ]
+}

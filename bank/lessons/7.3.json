@@ -1,0 +1,487 @@
+{
+ "kind": "lesson",
+ "topic": "7.3",
+ "minutes": 25,
+ "hook": "Two flasks of the same gases look alike, but one is still reacting and the other has finished. Is there a single number you can calculate from the concentrations that tells you which flask is at equilibrium, and which way the other one will go?",
+ "goals": [
+  "Represent the reaction quotient Q<sub>c</sub> or Q<sub>p</sub> for any balanced equation using the law of mass action",
+  "Explain the difference between Q and K and why Q changes until it equals K",
+  "Identify which species are left out of Q and K (pure solids and pure liquids) and justify why",
+  "Distinguish K<sub>c</sub> (molar concentrations) from K<sub>p</sub> (partial pressures) and recognize which one a question uses",
+  "Calculate a value of Q from given concentrations or pressures and compare it with K"
+ ],
+ "builds": [
+  "4.2",
+  "7.1",
+  "7.2"
+ ],
+ "sections": [
+  {
+   "heading": "A number that describes any mixture",
+   "body": "<p>In topic 7.1 you saw that a reacting mixture keeps changing until it reaches equilibrium, then stays put. Chemists summarize the composition of a mixture with one number, the <b>reaction quotient, Q</b>. It is a ratio built from the concentrations of the products on top and the reactants on the bottom.</p><p>The idea is simple. When a mixture is mostly reactants, the ratio is small. As the forward reaction makes products and uses up reactants, the top of the ratio grows and the bottom shrinks, so Q gets bigger. If the reverse reaction is the faster one, Q gets smaller. Q is a running score of how far the mixture has moved from reactants toward products.</p><p>Q can be calculated for <b>any</b> mixture at any moment: at the start, halfway through, or at equilibrium. When the mixture is at equilibrium, Q has a special value called the <b>equilibrium constant, K</b>. For a given reaction at a given temperature, K is always the same number, no matter what amounts you started with.</p>",
+   "callout": {
+    "kind": "key",
+    "text": "Q describes the mixture right now; K is the value Q has when the mixture is at equilibrium."
+   },
+   "covers": [
+    "7.3.A.1"
+   ]
+  },
+  {
+   "heading": "Writing Q from the balanced equation",
+   "body": "<p>The expression comes straight from the balanced equation, a rule called the <b>law of mass action</b>. For the general reaction</p><p>a A + b B ⇌ c C + d D</p><p>the reaction quotient in terms of molar concentrations is</p><p>Q<sub>c</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>)</p><p>Follow these steps every time:</p><ol><li>Make sure the equation is balanced. The coefficients become exponents, so a wrong coefficient gives a wrong expression.</li><li>Put the products in the numerator and the reactants in the denominator.</li><li>Raise each concentration to the power of its coefficient in the balanced equation (a coefficient of 1 means a power of 1).</li><li><b>Multiply</b> the terms together. Never add them.</li><li>Leave out any pure solid or pure liquid (explained below).</li></ol><p>For example, for 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g):</p><p>Q<sub>c</sub> = [SO<sub>3</sub>]<sup>2</sup> / ([SO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>])</p><p>The exponent 2 on [SO<sub>3</sub>] does not mean \"two of the same thing added\"; it reflects that two molecules of SO<sub>3</sub> are involved in each reaction event, so the concentration enters twice as a factor. The expression is written for the reaction <i>as written</i>: if you reverse the equation or change its coefficients, the expression (and the value of K) changes too (topic 7.6).</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Five balanced equations and their K expressions. Nitrogen plus three hydrogen to two ammonia: Kc equals ammonia squared over nitrogen times hydrogen cubed. Hydrogen plus iodine to two HI: HI squared over hydrogen times iodine. Dinitrogen tetroxide to two nitrogen dioxide: NO2 squared over N2O4. Calcium carbonate solid to calcium oxide solid plus carbon dioxide: Kp equals the pressure of carbon dioxide. Silver chloride solid dissolving: Kc equals silver ion times chloride ion.",
+     "headers": [
+      "Balanced equation",
+      "Equilibrium expression"
+     ],
+     "rows": [
+      [
+       "N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g)",
+       "K<sub>c</sub> = [NH<sub>3</sub>]<sup>2</sup> / ([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>)"
+      ],
+      [
+       "H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g)",
+       "K<sub>c</sub> = [HI]<sup>2</sup> / ([H<sub>2</sub>][I<sub>2</sub>])"
+      ],
+      [
+       "N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g)",
+       "K<sub>p</sub> = (P<sub>NO<sub>2</sub></sub>)<sup>2</sup> / P<sub>N<sub>2</sub>O<sub>4</sub></sub>"
+      ],
+      [
+       "CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g)",
+       "K<sub>p</sub> = P<sub>CO<sub>2</sub></sub>"
+      ],
+      [
+       "AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)",
+       "K<sub>c</sub> = [Ag<sup>+</sup>][Cl<sup>−</sup>]"
+      ]
+     ],
+     "caption": "Products over reactants, each raised to its coefficient; solids are left out."
+    }
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "Read the expression back as an equation: every species on top should be a product, every species on the bottom a reactant, and every exponent a coefficient."
+   },
+   "covers": [
+    "7.3.A.1"
+   ]
+  },
+  {
+   "heading": "Concentrations or pressures: Q<sub>c</sub>, Q<sub>p</sub>, K<sub>c</sub> and K<sub>p</sub>",
+   "body": "<p>Square brackets always mean <b>molar concentration</b> (mol/L). A quotient written with concentrations is Q<sub>c</sub>, and its equilibrium value is K<sub>c</sub>.</p><p>For gases it is often easier to measure pressures than concentrations, so the same expression can be written with <b>partial pressures</b> (usually in atm). That gives Q<sub>p</sub> and, at equilibrium, K<sub>p</sub>. For N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g):</p><p>K<sub>p</sub> = (P<sub>NH<sub>3</sub></sub>)<sup>2</sup> / ((P<sub>N<sub>2</sub></sub>)(P<sub>H<sub>2</sub></sub>)<sup>3</sup>)</p><p>The structure is identical; only the kind of quantity changes. Points to keep straight:</p><ul><li>K<sub>p</sub> can only be written for reactions in which gases appear; aqueous species have concentrations, not partial pressures, so a reaction in solution uses K<sub>c</sub>.</li><li>Do not mix the two in one expression: either every term is a concentration or every term is a partial pressure.</li><li>K<sub>c</sub> and K<sub>p</sub> for the same reaction are generally <b>different numbers</b>; they are equal only when the moles of gas are the same on both sides. You will not be asked to convert one into the other, but you must notice which one a question gives and use matching data (molarities for K<sub>c</sub>, pressures for K<sub>p</sub>).</li><li>In AP usage, Q and K are written <b>without units</b>, even though concentrations carry M and pressures atm.</li></ul>",
+   "covers": [
+    "7.3.A.1"
+   ]
+  },
+  {
+   "heading": "Q changes until it equals K",
+   "body": "<p>Because Q depends on the current concentrations, it changes as the reaction proceeds, and it always moves toward K. The graph follows Q<sub>c</sub> = [NO<sub>2</sub>]<sup>2</sup>/[N<sub>2</sub>O<sub>4</sub>] for two flasks at the same temperature (K<sub>c</sub> = 0.107 at this temperature, matching the flasks in topic 7.1).</p><ul><li>Flask 1 starts with only N<sub>2</sub>O<sub>4</sub>, so Q = 0 at first. The forward reaction is faster, NO<sub>2</sub> builds up, and Q rises until it reaches K.</li><li>Flask 2 starts with a mixture that has too much NO<sub>2</sub> (Q = 0.36, larger than K). The reverse reaction is faster, NO<sub>2</sub> is converted to N<sub>2</sub>O<sub>4</sub>, and Q falls until it reaches K.</li><li>Once Q = K, nothing changes any more: the forward and reverse rates are equal.</li></ul><p>That gives a powerful test, developed fully in topics 7.7 and 7.10:</p><ul><li>Q &lt; K: too few products for equilibrium; net reaction to the right (toward products).</li><li>Q &gt; K: too many products; net reaction to the left (toward reactants).</li><li>Q = K: the mixture is at equilibrium.</li></ul><p>At equilibrium we write K<sub>c</sub> = Q<sub>c</sub> and K<sub>p</sub> = Q<sub>p</sub>. The value of K for a reaction as written changes only when the temperature changes.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Reaction quotient Qc versus time in minutes for N2O4 forming 2 NO2. Flask 1 starts at Q equal to 0 and rises; flask 2 starts at Q equal to 0.36 and falls. Both curves level off at about 6 minutes at the dashed line K equal to 0.107.",
+     "xLabel": "Time (min)",
+     "yLabel": "Q<sub>c</sub>",
+     "x": {
+      "min": 0,
+      "max": 10,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 0.4,
+      "ticks": [
+       0,
+       0.1,
+       0.2,
+       0.3,
+       0.4
+      ]
+     },
+     "series": [
+      {
+       "name": "Flask 1 (only N<sub>2</sub>O<sub>4</sub> at start)",
+       "pts": [
+        [
+         0,
+         0.0
+        ],
+        [
+         0.5,
+         0.008
+        ],
+        [
+         1,
+         0.0249
+        ],
+        [
+         1.5,
+         0.0434
+        ],
+        [
+         2,
+         0.0599
+        ],
+        [
+         3,
+         0.0832
+        ],
+        [
+         4,
+         0.0956
+        ],
+        [
+         5,
+         0.1016
+        ],
+        [
+         6,
+         0.1067
+        ],
+        [
+         8,
+         0.1067
+        ],
+        [
+         10,
+         0.1067
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "Flask 2 (excess NO<sub>2</sub> at start)",
+       "pts": [
+        [
+         0,
+         0.36
+        ],
+        [
+         0.5,
+         0.2449
+        ],
+        [
+         1,
+         0.1882
+        ],
+        [
+         1.5,
+         0.157
+        ],
+        [
+         2,
+         0.1386
+        ],
+        [
+         3,
+         0.1202
+        ],
+        [
+         4,
+         0.1126
+        ],
+        [
+         5,
+         0.1093
+        ],
+        [
+         6,
+         0.1067
+        ],
+        [
+         8,
+         0.1067
+        ],
+        [
+         10,
+         0.1067
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "K<sub>c</sub> = 0.107",
+       "pts": [
+        [
+         0,
+         0.1067
+        ],
+        [
+         10,
+         0.1067
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "Q &lt; K means net reaction toward products; Q &gt; K means net reaction toward reactants; Q = K means equilibrium."
+   },
+   "covers": [
+    "7.3.A.1"
+   ]
+  },
+  {
+   "heading": "Why pure solids and pure liquids are left out",
+   "body": "<p>Q and K only include substances whose concentration (or partial pressure) can change as the reaction goes. <b>Pure solids and pure liquids are left out</b>, because their concentration is fixed.</p><p>Why fixed? The \"concentration\" of a pure substance is the number of moles packed into each liter of it, which is set by its density and molar mass. Liquid water at 25 °C holds about 55.5 mol in every liter, whether you have a drop or a swimming pool. A lump of CaCO<sub>3</sub> twice as large has twice the moles and twice the volume, so its moles per liter is the same. Adding or removing some of a pure solid or liquid changes how much there is, not how concentrated it is. Since that number never changes, it is simply absorbed into the value of K.</p><p>What gets included and what does not:</p><ul><li>Included: gases (g) and dissolved species (aq).</li><li>Left out: pure solids (s) and pure liquids (l), including liquid water when it is the solvent or a reactant or product in its liquid form.</li><li>Careful: water vapor, H<sub>2</sub>O(g), is a gas and <i>is</i> included.</li></ul><p>For example, in a sealed container CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g) has K<sub>p</sub> = P<sub>CO<sub>2</sub></sub>. At a given temperature the equilibrium pressure of CO<sub>2</sub> is the same whether the container holds 5 g or 50 g of CaCO<sub>3</sub>, as long as some of each solid is present. The solids still matter for the equilibrium to exist (both must be there), but they do not appear in the expression.</p>",
+   "callout": {
+    "kind": "warning",
+    "text": "Check the state symbol of every species before writing the expression: (s) and (l) are left out, (g) and (aq) go in."
+   },
+   "covers": [
+    "7.3.A.2"
+   ]
+  },
+  {
+   "heading": "Expressions for reactions in water and with solids",
+   "body": "<p>Many of the equilibria in Units 7 and 8 involve solids or liquid water. Apply the same rules:</p><ul><li><b>A weak acid in water.</b> HF(aq) + H<sub>2</sub>O(l) ⇌ H<sub>3</sub>O<sup>+</sup>(aq) + F<sup>−</sup>(aq): K = [H<sub>3</sub>O<sup>+</sup>][F<sup>−</sup>] / [HF]. Water is the solvent, a pure liquid, so it is left out. (This is the acid ionization constant K<sub>a</sub> of Unit 8.)</li><li><b>A weak base in water.</b> NH<sub>3</sub>(aq) + H<sub>2</sub>O(l) ⇌ NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq): K = [NH<sub>4</sub><sup>+</sup>][OH<sup>−</sup>] / [NH<sub>3</sub>].</li><li><b>A slightly soluble salt dissolving.</b> PbCl<sub>2</sub>(s) ⇌ Pb<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq): K = [Pb<sup>2+</sup>][Cl<sup>−</sup>]<sup>2</sup>. The solid is left out, so the expression has no denominator. (This is K<sub>sp</sub>, topic 7.11.)</li><li><b>A precipitation written the other way.</b> Pb<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq) ⇌ PbCl<sub>2</sub>(s): K = 1 / ([Pb<sup>2+</sup>][Cl<sup>−</sup>]<sup>2</sup>). The product is a solid, so the numerator is just 1.</li><li><b>A gas reacting with a solid.</b> C(s) + CO<sub>2</sub>(g) ⇌ 2 CO(g): K<sub>p</sub> = (P<sub>CO</sub>)<sup>2</sup> / P<sub>CO<sub>2</sub></sub>.</li></ul><p>Spectator ions never appear, because they are not part of the net ionic equation (topic 4.2); always write Q and K from the net ionic equation. Equilibria between a gas and the same substance dissolved in a liquid (such as CO<sub>2</sub>(g) ⇌ CO<sub>2</sub>(aq)) can be described qualitatively, but you will not be asked to do calculations with them.</p>",
+   "covers": [
+    "7.3.A.2",
+    "7.3.A.1"
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "reaction quotient (Q)",
+   "def": "The ratio of product concentrations (or partial pressures) to reactant concentrations (or partial pressures), each raised to the power of its coefficient, for a mixture at any moment."
+  },
+  {
+   "term": "equilibrium constant (K)",
+   "def": "The value of the reaction quotient when the system is at equilibrium; constant for a given reaction as written at a given temperature."
+  },
+  {
+   "term": "law of mass action",
+   "def": "The rule that the equilibrium expression is products over reactants, each concentration or pressure raised to its coefficient in the balanced equation."
+  },
+  {
+   "term": "K<sub>c</sub> and Q<sub>c</sub>",
+   "def": "The equilibrium constant and reaction quotient written with molar concentrations, shown in square brackets."
+  },
+  {
+   "term": "K<sub>p</sub> and Q<sub>p</sub>",
+   "def": "The equilibrium constant and reaction quotient written with partial pressures of gases (usually in atm)."
+  },
+  {
+   "term": "equilibrium expression",
+   "def": "The mathematical formula for K (or Q) written from a balanced equation."
+  },
+  {
+   "term": "heterogeneous equilibrium",
+   "def": "An equilibrium involving more than one phase, such as a solid and a gas; the pure solids and liquids are left out of K."
+  },
+  {
+   "term": "homogeneous equilibrium",
+   "def": "An equilibrium in which all species are in the same phase, such as all gases or all dissolved in the same solution."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Writing K<sub>c</sub> and K<sub>p</sub> for a gas reaction",
+   "problem": "<p>Write the K<sub>c</sub> and K<sub>p</sub> expressions for 4 NH<sub>3</sub>(g) + 5 O<sub>2</sub>(g) ⇌ 4 NO(g) + 6 H<sub>2</sub>O(g).</p>",
+   "steps": [
+    "<p>Check the equation is balanced: N 4 = 4; H 12 = 12; O 10 = 4 + 6. Yes.</p>",
+    "<p>Check the states: every species is a gas, including water (g), so all four appear.</p>",
+    "<p>Products over reactants, each raised to its coefficient, multiplied: K<sub>c</sub> = [NO]<sup>4</sup>[H<sub>2</sub>O]<sup>6</sup> / ([NH<sub>3</sub>]<sup>4</sup>[O<sub>2</sub>]<sup>5</sup>).</p>",
+    "<p>Same structure with partial pressures: K<sub>p</sub> = (P<sub>NO</sub>)<sup>4</sup>(P<sub>H<sub>2</sub>O</sub>)<sup>6</sup> / ((P<sub>NH<sub>3</sub></sub>)<sup>4</sup>(P<sub>O<sub>2</sub></sub>)<sup>5</sup>).</p>"
+   ],
+   "answer": "K<sub>c</sub> = [NO]<sup>4</sup>[H<sub>2</sub>O]<sup>6</sup>/([NH<sub>3</sub>]<sup>4</sup>[O<sub>2</sub>]<sup>5</sup>); K<sub>p</sub> = (P<sub>NO</sub>)<sup>4</sup>(P<sub>H<sub>2</sub>O</sub>)<sup>6</sup>/((P<sub>NH<sub>3</sub></sub>)<sup>4</sup>(P<sub>O<sub>2</sub></sub>)<sup>5</sup>)"
+  },
+  {
+   "title": "Expressions with solids and liquid water",
+   "problem": "<p>Write the equilibrium expression for each reaction. (a) 3 Fe(s) + 4 H<sub>2</sub>O(g) ⇌ Fe<sub>3</sub>O<sub>4</sub>(s) + 4 H<sub>2</sub>(g), as K<sub>p</sub>. (b) CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq), as K<sub>c</sub>.</p>",
+   "steps": [
+    "<p>(a) Fe and Fe<sub>3</sub>O<sub>4</sub> are solids: leave them out. Water is a gas here, so it stays. K<sub>p</sub> = (P<sub>H<sub>2</sub></sub>)<sup>4</sup> / (P<sub>H<sub>2</sub>O</sub>)<sup>4</sup>.</p>",
+    "<p>(b) Water is a pure liquid (the solvent): leave it out. The three dissolved species stay, each with exponent 1. K<sub>c</sub> = [CH<sub>3</sub>COO<sup>−</sup>][H<sub>3</sub>O<sup>+</sup>] / [CH<sub>3</sub>COOH].</p>",
+    "<p>Check: in (a) the same substance, water, is included because of its state symbol (g); in (b) it is excluded because it is (l). The state symbol, not the formula, decides.</p>"
+   ],
+   "answer": "(a) K<sub>p</sub> = (P<sub>H<sub>2</sub></sub>)<sup>4</sup>/(P<sub>H<sub>2</sub>O</sub>)<sup>4</sup>; (b) K<sub>c</sub> = [CH<sub>3</sub>COO<sup>−</sup>][H<sub>3</sub>O<sup>+</sup>]/[CH<sub>3</sub>COOH]"
+  },
+  {
+   "title": "Calculating Q and predicting the direction",
+   "problem": "<p>For N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g), K<sub>c</sub> = 0.50 at a certain temperature. A mixture at that temperature contains [N<sub>2</sub>] = 0.50 M, [H<sub>2</sub>] = 0.20 M and [NH<sub>3</sub>] = 0.10 M. Is the mixture at equilibrium? If not, in which direction will net reaction occur?</p>",
+   "steps": [
+    "<p>Write Q<sub>c</sub> from the balanced equation: Q<sub>c</sub> = [NH<sub>3</sub>]<sup>2</sup> / ([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>).</p>",
+    "<p>Substitute the concentrations, raising each to its power: Q<sub>c</sub> = (0.10)<sup>2</sup> / ((0.50)(0.20)<sup>3</sup>) = 0.010 / ((0.50)(0.0080)) = 0.010 / 0.0040 = 2.5.</p>",
+    "<p>Compare with K: Q<sub>c</sub> = 2.5 is greater than K<sub>c</sub> = 0.50, so the mixture is not at equilibrium. It has more product, relative to reactants, than an equilibrium mixture would.</p>",
+    "<p>Conclude: Q must fall to reach K, so NH<sub>3</sub> must be converted into N<sub>2</sub> and H<sub>2</sub>. Net reaction proceeds to the left (the reverse rate is greater than the forward rate) until Q = K.</p>"
+   ],
+   "answer": "Q<sub>c</sub> = 2.5 &gt; K<sub>c</sub> = 0.50, so the mixture is not at equilibrium; net reaction goes to the left, toward N<sub>2</sub> and H<sub>2</sub>."
+  },
+  {
+   "title": "Justifying why adding a solid changes nothing (free-response style)",
+   "problem": "<p>A sealed, rigid container holds CaCO<sub>3</sub>(s), CaO(s) and CO<sub>2</sub>(g) at equilibrium at 800 °C: CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g). A student adds 10 g more CaCO<sub>3</sub>(s) at the same temperature and predicts that the pressure of CO<sub>2</sub> will increase. Do you agree? Justify your answer.</p>",
+   "steps": [
+    "<p>Claim: disagree; the pressure of CO<sub>2</sub> will not change.</p>",
+    "<p>Evidence: the equilibrium expression is K<sub>p</sub> = P<sub>CO<sub>2</sub></sub>. CaCO<sub>3</sub> and CaO are pure solids and do not appear in it.</p>",
+    "<p>Reasoning: the concentration of a pure solid is fixed by its density, so adding more CaCO<sub>3</sub> does not change any term in Q. After the addition Q<sub>p</sub> = P<sub>CO<sub>2</sub></sub> still equals K<sub>p</sub>, and K<sub>p</sub> is unchanged because the temperature is unchanged. With Q = K there is no net reaction.</p>"
+   ],
+   "answer": "Disagree: K<sub>p</sub> = P<sub>CO<sub>2</sub></sub> does not include the solid, so Q still equals K and P<sub>CO<sub>2</sub></sub> stays the same."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Writing reactants over products: K = [N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup> / [NH<sub>3</sub>]<sup>2</sup>.",
+   "right": "Products always go on top: K = [NH<sub>3</sub>]<sup>2</sup> / ([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>)."
+  },
+  {
+   "wrong": "Using coefficients as multipliers: K = 2[NH<sub>3</sub>] / ([N<sub>2</sub>] · 3[H<sub>2</sub>]).",
+   "right": "Coefficients become exponents: [NH<sub>3</sub>]<sup>2</sup> and [H<sub>2</sub>]<sup>3</sup>."
+  },
+  {
+   "wrong": "Adding terms: K = ([C] + [D]) / ([A] + [B]).",
+   "right": "Terms are multiplied: K = [C][D] / ([A][B])."
+  },
+  {
+   "wrong": "Including solids or liquid water, e.g. K = [CaO][CO<sub>2</sub>] / [CaCO<sub>3</sub>].",
+   "right": "Leave out (s) and (l): for this reaction K<sub>c</sub> = [CO<sub>2</sub>] or K<sub>p</sub> = P<sub>CO<sub>2</sub></sub>."
+  },
+  {
+   "wrong": "Leaving out H<sub>2</sub>O(g) because \"water is always left out\".",
+   "right": "Only liquid water is left out. Water vapor is a gas and is included."
+  },
+  {
+   "wrong": "Writing a K<sub>p</sub> expression with aqueous ions, or mixing brackets and pressures in one expression.",
+   "right": "K<sub>p</sub> uses partial pressures of gases only; aqueous species belong in K<sub>c</sub>. Every term must be the same kind of quantity."
+  },
+  {
+   "wrong": "Thinking Q and K are the same thing.",
+   "right": "Q can be calculated for any mixture and changes as the reaction proceeds; K is the one value Q has at equilibrium at that temperature."
+  },
+  {
+   "wrong": "Plugging in moles instead of molar concentrations for K<sub>c</sub>.",
+   "right": "Divide moles by the volume in liters first; brackets mean mol/L."
+  }
+ ],
+ "details": [
+  "Square brackets [ ] always mean molar concentration, mol/L.",
+  "A coefficient of 1 gives an exponent of 1, which is not written.",
+  "K and Q are written without units in AP Chemistry.",
+  "K<sub>c</sub> and K<sub>p</sub> for the same reaction generally have different values; they are equal only when the moles of gas are equal on both sides. Converting between them is not tested, but you must use the one the question names.",
+  "Pure solids and pure liquids are left out because their concentrations are constant; they must still be present for the equilibrium to exist.",
+  "Liquid water as the solvent is left out; H<sub>2</sub>O(g) is included.",
+  "If every product is a solid or liquid, the numerator is 1; if every reactant is a solid or liquid, there is no denominator.",
+  "Write Q and K from the net ionic equation; spectator ions never appear.",
+  "The expression and the value of K belong to the equation as written: reversing it or changing its coefficients changes K (topic 7.6).",
+  "K for a given reaction changes only with temperature; adding reactants, products, solids, a catalyst or an inert gas does not change K.",
+  "Q can be zero (no products present yet) and grows as products form; it cannot be calculated as a finite number if a reactant in the denominator is absent.",
+  "At equilibrium Q<sub>c</sub> = K<sub>c</sub> and Q<sub>p</sub> = K<sub>p</sub>; Q &lt; K means net forward reaction and Q &gt; K means net reverse reaction.",
+  "Calculations for a gas in equilibrium with the same substance dissolved in a liquid are not assessed."
+ ],
+ "exam": "<p>Almost every equilibrium free-response question begins with \"Write the expression for the equilibrium constant, K<sub>c</sub> (or K<sub>p</sub>), for the reaction\". The point is earned only by a completely correct expression: products over reactants, correct exponents, no solids or liquids, and the right kind of quantity (brackets for K<sub>c</sub>, partial pressures for K<sub>p</sub>). Read every state symbol before you write.</p><p>Multiple-choice questions show four expressions and ask which is correct for a heterogeneous reaction (the traps include the solid, or water, or use coefficients as multipliers), or give concentrations and a value of K and ask whether the mixture is at equilibrium or which way it will shift. To earn points on a calculation, show the expression, the substituted numbers, the value of Q and the comparison with K, and then state the direction in words.</p>",
+ "checks": [
+  {
+   "q": "<p>Which is the correct K<sub>c</sub> expression for 2 NO(g) + Br<sub>2</sub>(g) ⇌ 2 NOBr(g)?</p>",
+   "choices": [
+    "[NOBr]<sup>2</sup> / ([NO]<sup>2</sup>[Br<sub>2</sub>])",
+    "2[NOBr] / (2[NO][Br<sub>2</sub>])",
+    "[NO]<sup>2</sup>[Br<sub>2</sub>] / [NOBr]<sup>2</sup>",
+    "[NOBr]<sup>2</sup> / ([NO]<sup>2</sup> + [Br<sub>2</sub>])"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Products over reactants, each raised to its coefficient, and the reactant terms multiplied.",
+    "Coefficients become exponents, not multipliers in front of the concentrations.",
+    "This is reactants over products, the expression for the reverse reaction.",
+    "The terms in the denominator must be multiplied, not added."
+   ]
+  },
+  {
+   "q": "<p>Which is the correct K<sub>p</sub> expression for C(s) + CO<sub>2</sub>(g) ⇌ 2 CO(g)?</p>",
+   "choices": [
+    "(P<sub>CO</sub>)<sup>2</sup> / ((P<sub>C</sub>)(P<sub>CO<sub>2</sub></sub>))",
+    "(P<sub>CO</sub>)<sup>2</sup> / P<sub>CO<sub>2</sub></sub>",
+    "2P<sub>CO</sub> / P<sub>CO<sub>2</sub></sub>",
+    "P<sub>CO<sub>2</sub></sub> / (P<sub>CO</sub>)<sup>2</sup>"
+   ],
+   "answer": 1,
+   "rationales": [
+    "Carbon is a pure solid; it has no partial pressure and is left out of the expression.",
+    "Correct. The solid is left out, CO is raised to its coefficient 2, and products are over reactants.",
+    "The coefficient 2 must be an exponent, not a multiplier.",
+    "This places the reactant on top; products go in the numerator."
+   ]
+  },
+  {
+   "q": "<p>For H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g), K<sub>c</sub> = 50 at a certain temperature. A mixture at that temperature has [H<sub>2</sub>] = 0.10 M, [I<sub>2</sub>] = 0.20 M and [HI] = 1.0 M. What happens?</p>",
+   "choices": [
+    "Net reaction to the right, because there is more HI than H<sub>2</sub> or I<sub>2</sub>",
+    "Net reaction to the left, because Q is greater than K",
+    "No net reaction, because Q equals K"
+   ],
+   "answer": 2,
+   "rationales": [
+    "The direction depends on Q compared with K, not on which concentration is largest. Here Q = 50, which equals K.",
+    "Q = (1.0)<sup>2</sup> / ((0.10)(0.20)) = 50, which is equal to K, not greater.",
+    "Correct. Q = (1.0)<sup>2</sup> / ((0.10)(0.20)) = 1.0 / 0.020 = 50 = K, so the mixture is already at equilibrium."
+   ]
+  },
+  {
+   "q": "<p>Which equilibrium expression is correct for NH<sub>3</sub>(aq) + H<sub>2</sub>O(l) ⇌ NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq)?</p>",
+   "choices": [
+    "[NH<sub>4</sub><sup>+</sup>][OH<sup>−</sup>] / ([NH<sub>3</sub>][H<sub>2</sub>O])",
+    "[NH<sub>3</sub>] / ([NH<sub>4</sub><sup>+</sup>][OH<sup>−</sup>])",
+    "[NH<sub>4</sub><sup>+</sup>][OH<sup>−</sup>] / [NH<sub>3</sub>]"
+   ],
+   "answer": 2,
+   "rationales": [
+    "Water here is the liquid solvent, whose concentration is constant, so it is left out.",
+    "This is reactants over products; products go on top.",
+    "Correct. Liquid water is left out and the dissolved species appear products over reactants."
+   ]
+  },
+  {
+   "q": "<p>For which reaction can a K<sub>p</sub> expression be written?</p>",
+   "choices": [
+    "AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)",
+    "NH<sub>4</sub>Cl(s) ⇌ NH<sub>3</sub>(g) + HCl(g)",
+    "HF(aq) + H<sub>2</sub>O(l) ⇌ H<sub>3</sub>O<sup>+</sup>(aq) + F<sup>−</sup>(aq)"
+   ],
+   "answer": 1,
+   "rationales": [
+    "The only species in the expression are aqueous ions, which have concentrations, not partial pressures, so only K<sub>c</sub> applies.",
+    "Correct. NH<sub>3</sub> and HCl are gases, so K<sub>p</sub> = (P<sub>NH<sub>3</sub></sub>)(P<sub>HCl</sub>); the solid is left out.",
+    "This is a reaction in aqueous solution with no gases, so it is described by K<sub>c</sub> (here K<sub>a</sub>)."
+   ]
+  },
+  {
+   "q": "<p>A reaction mixture has Q = 0.020 and the equilibrium constant at that temperature is K = 4.0. Which statement is true?</p>",
+   "choices": [
+    "The forward rate is greater than the reverse rate, and Q will increase.",
+    "The reverse rate is greater than the forward rate, and Q will decrease.",
+    "K will decrease until it equals Q."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Q &lt; K means there are too few products for equilibrium, so net reaction goes forward and Q rises toward K.",
+    "This would be true for Q &gt; K. Here Q is smaller than K, so products must form.",
+    "K is fixed at a given temperature; it is Q that changes until it reaches K."
+   ]
+  }
+ ],
+ "summary": [
+  "The reaction quotient Q is products over reactants, each concentration or partial pressure raised to its coefficient in the balanced equation, multiplied together.",
+  "Q can be calculated at any moment; K is the value Q has at equilibrium, and it is constant for a reaction as written at a given temperature.",
+  "Q<sub>c</sub> and K<sub>c</sub> use molar concentrations; Q<sub>p</sub> and K<sub>p</sub> use partial pressures of gases; the two K values generally differ.",
+  "Pure solids and pure liquids (including liquid water as solvent) are left out because their concentrations do not change; gases and aqueous species are included.",
+  "Q moves toward K as the reaction proceeds: Q &lt; K gives net forward reaction, Q &gt; K gives net reverse reaction, Q = K is equilibrium.",
+  "In AP usage K has no units."
+ ]
+}

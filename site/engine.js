@@ -4,12 +4,17 @@
   'use strict'
   var B = null
   var DAY = 86400000
-  var HIGH_YIELD = ['1.3', '1.5', '1.7', '2.5', '2.7', '3.1', '3.4', '3.7', '4.2', '4.5', '4.6', '5.2', '5.3', '5.8', '6.4', '6.6', '6.8']
+  var HIGH_YIELD = ['1.3', '1.5', '1.7', '2.5', '2.7', '3.1', '3.4', '3.7', '4.2', '4.5', '4.6', '5.2', '5.3', '5.8', '6.4', '6.6', '6.8',
+    '7.4', '7.7', '7.9', '7.11', '8.3', '8.5', '8.9', '9.3', '9.5', '9.9', '9.11']
   var SKILLS = { calc: 'Calculation', concept: 'Concepts', data: 'Data and graphs', model: 'Models and diagrams', lab: 'Lab reasoning', justify: 'Justifying a claim' }
   var PRESETS = {
-    full: { title: 'Full practice final', nMcq: 60, long: 3, short: 3, blurb: 'Every topic in Units 1–6 at least once, plus six free-response questions (one per unit).' },
-    half: { title: 'Half-length exam', nMcq: 30, long: 1, short: 2, blurb: 'Thirty questions weighted toward your weaker topics, plus three free-response questions.' },
-    quick: { title: 'Quick check', nMcq: 15, long: 0, short: 0, blurb: 'Fifteen mixed questions when you only have twenty minutes.' },
+    // the semester final: always Units 1–6 (SEMESTER_UNITS), whatever the course scope
+    full: { title: 'Full practice final', nMcq: 60, long: 3, short: 3, blurb: 'Every topic in Units 1–6 at least once, plus six free-response questions (one per unit), for the semester final.' },
+    // the real exam's shape over every unit: the number from each unit follows the AP unit weights (apUnitMix), AP style only
+    ap: { title: 'Full AP exam', nMcq: 60, long: 3, short: 4, blurb: 'The real exam over all nine units: Section I has 60 multiple-choice questions in 90 minutes, as many from each unit as the AP exam weights give it; Section II has 7 free-response questions (3 long, 4 short) in 105 minutes. AP-style questions only.' },
+    // half and quick draw from the course scope (courseUnits): Units 1–6 by default, or the full course
+    half: { title: 'Half-length exam', nMcq: 30, long: 1, short: 2, blurb: 'Thirty questions weighted toward your weaker topics in your course scope, plus three free-response questions.' },
+    quick: { title: 'Quick check', nMcq: 15, long: 0, short: 0, blurb: 'Fifteen mixed questions from your course scope when you only have twenty minutes.' },
     'class': { title: 'Class-style test', nMcq: 23, long: 0, short: 0, blurb: 'Twenty-three questions, one point each, written the way your teacher writes tests: about two thirds on one unit and one third review.' },
     // multiple choice only; the number from each unit is CLASS_FINAL_MIX (see fillUnits)
     classmcq: { title: 'Class-style MCQ final', nMcq: 50, long: 0, short: 0, blurb: 'Fifty questions from Units 1–6, written the way your teacher writes the semester MCQ review: short stems, quick calculations, EXCEPT and NOT questions, and questions that share one list of choices.' },
@@ -21,11 +26,33 @@
   // most (about 10/10/8/2/4/16), softened so that every unit is practised. CLASS_FINAL_SHARED: shared-answer-list sets per paper.
   var CLASS_FINAL_MIX = { 1: 9, 2: 9, 3: 8, 4: 4, 5: 6, 6: 14 }
   var CLASS_FINAL_SHARED = 2
+  // The student's semester final covers Units 1–6: the default course scope, the Full practice final and the class-style finals.
+  var SEMESTER_UNITS = [1, 2, 3, 4, 5, 6]
+  // Course scope (state.prefs.courseScope): which units the Quick check, the Half-length exam, Build your own's defaults and
+  // Adaptive's "all topics" choice draw from. 'semester' (the default) is Units 1–6; 'full' is every unit in the bank.
+  var SCOPES = { semester: 'Semester', full: 'Full course' }
 
   function rng(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 } }
   function shuffle(arr, r) { var c = arr.slice(); for (var i = c.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)), t = c[i]; c[i] = c[j]; c[j] = t } return c }
   function weighted(list, w, r) { var tot = 0, i; for (i = 0; i < list.length; i++) tot += w(list[i]); var x = r() * tot; for (i = 0; i < list.length; i++) { x -= w(list[i]); if (x <= 0) return list[i] } return list[list.length - 1] }
   function unitOf(topic) { return +String(topic).split('.')[0] }
+  /** Every unit number in the bank, in course order. */
+  function allUnits() { return B ? B.units.map(function (u) { return u.unit }) : SEMESTER_UNITS.slice() }
+  /** The units of a course scope ('semester' or 'full'): the semester's units the bank has, or every unit. */
+  function scopeUnits(scope) { var all = allUnits(); return scope === 'full' ? all : all.filter(function (u) { return SEMESTER_UNITS.indexOf(u) >= 0 }) }
+  /** The student's course scope: 'full' when chosen in Practice, otherwise 'semester' (also for old saves and unknown values). */
+  function courseScope(state) { return state && state.prefs && state.prefs.courseScope === 'full' ? 'full' : 'semester' }
+  function courseUnits(state) { return scopeUnits(courseScope(state)) }
+  /** "Unit 3", "Units 1–6" (a run), "Units 1, 3 and 5" (gaps) or "" for none. */
+  function unitsText(units) {
+    var u = (units || []).map(Number).filter(function (x, i, a) { return x > 0 && a.indexOf(x) === i }).sort(function (a, b) { return a - b })
+    if (!u.length) return ''
+    if (u.length === 1) return 'Unit ' + u[0]
+    if (u[u.length - 1] - u[0] === u.length - 1) return 'Units ' + u[0] + '–' + u[u.length - 1]
+    return 'Units ' + u.slice(0, -1).join(', ') + ' and ' + u[u.length - 1]
+  }
+  /** The label of a course scope, e.g. "Semester · Units 1–6". */
+  function scopeLabel(scope) { scope = scope === 'full' ? 'full' : 'semester'; return SCOPES[scope] + ' · ' + unitsText(scopeUnits(scope)) }
 
   /** data: { topics: {units, topics}, mcq, sets, frq, notes } */
   function init(data) {
@@ -44,6 +71,42 @@
     return B
   }
   function gens(topic) { return g.Gen ? g.Gen.forTopic(topic) : [] }
+  /** True when a topic has something a test can ask: a bank question (style 'ap' leaves out class-style ones), a generator, or a
+      standalone question from another topic that also tests it. Units 7–9 can be empty or partial while their questions are written. */
+  function hasContent(topic, style) {
+    var ok = function (q) { return style !== 'ap' || q.style !== 'class' }
+    return (B.byTopic[topic] || []).some(ok) || gens(topic).length > 0 || (B.also[topic] || []).some(function (q) { return !q.set && ok(q) })
+  }
+  /** How many questions a unit has: bank questions plus generators (style 'ap' leaves out class-style ones). 0 = nothing to ask yet. */
+  function unitCount(unit, style) {
+    var n = 0
+    B.topics.forEach(function (t) { if (t.unit === unit) n += (B.byTopic[t.id] || []).filter(function (q) { return style !== 'ap' || q.style !== 'class' }).length + gens(t.id).length })
+    return n
+  }
+  /** The AP exam's weight of each unit as a fraction: the midpoint of the range in topics.json ("18–22%" → 20), normalised.
+      A unit without a readable weight counts as the average of the others. Returns { unit: fraction }. */
+  function apWeights() {
+    var mid = {}, tot = 0, known = 0
+    B.units.forEach(function (u) {
+      var m = /([\d.]+)\s*[–-]\s*([\d.]+)/.exec(String(u.weight || '')), v = m ? (+m[1] + +m[2]) / 2 : +String(u.weight || '').replace('%', '')
+      if (v > 0) { mid[u.unit] = v; tot += v; known++ }
+    })
+    var avg = known ? tot / known : 1, out = {}, sum = 0
+    B.units.forEach(function (u) { if (!mid[u.unit]) mid[u.unit] = avg; sum += mid[u.unit] })
+    B.units.forEach(function (u) { out[u.unit] = mid[u.unit] / sum })
+    return out
+  }
+  /** Multiple-choice questions per unit for a Full AP exam of n questions (default 60): each unit's share of n by the AP weights
+      (apWeights), rounded by largest remainders, so every unit gets at least the whole part of its share and the counts add up
+      to n. Ties go to the heavier unit, then the earlier one. Returns { unit: count }. */
+  function apUnitMix(n) {
+    n = n > 0 ? Math.floor(n) : 60
+    var w = apWeights(), mix = {}, given = 0
+    var rest = B.units.map(function (u) { var x = n * w[u.unit]; mix[u.unit] = Math.floor(x); given += mix[u.unit]; return { unit: u.unit, r: x - Math.floor(x), w: w[u.unit] } })
+    rest.sort(function (a, b) { return b.r - a.r || b.w - a.w || a.unit - b.unit })
+    for (var i = 0; given < n; i++, given++) mix[rest[i % rest.length].unit]++
+    return mix
+  }
   /** True when a set is a shared answer list (the teacher's "one list of choices, several phrases" form): two or more questions
       that all offer the same four choices (text, not figures) in the same order, each with "ordered": true so the list is never shuffled. */
   function sharedList(setId) {
@@ -196,6 +259,9 @@
   /** How many questions each topic gets. Returns { topic: count }. */
   function quotas(config, state, r) {
     var allowed = B.topics.filter(function (t) { return config.units.indexOf(t.unit) >= 0 && (!config.topics || config.topics.indexOf(t.id) >= 0) })
+    // Topics with nothing to ask (a unit whose questions are still being written) get no places, so their share goes to the others.
+    var withQ = allowed.filter(function (t) { return hasContent(t.id, config.style) })
+    if (withQ.length) allowed = withQ
     var stats = {}, q = {}, n = config.nMcq
     topicStats(state).forEach(function (s) { stats[s.id] = s })
     if (!allowed.length || !(n > 0)) return q // no multiple choice asked for (free response only)
@@ -272,9 +338,12 @@
       'classmcq' (the class-style MCQ final) defaults to CLASS_FINAL_MIX, class style with class-style questions before AP-style
       ones (classFirst), few generated questions and CLASS_FINAL_SHARED shared-answer-list sets. nMcq and units follow the mix. */
   function mixConfig(config) {
-    var src = config.unitMix || CLASS_FINAL_MIX, mix = {}, n = 0
+    var src = config.unitMix || (config.kind === 'ap' ? apUnitMix(config.nMcq || PRESETS.ap.nMcq) : CLASS_FINAL_MIX), mix = {}, n = 0
     B.units.forEach(function (u) { var k = Math.floor(+src[u.unit]); if (k > 0) { mix[u.unit] = k; n += k } })
-    var base = config.kind === 'classmcq' ? { style: 'class', genShare: 0.08, classFirst: true, sharedSets: CLASS_FINAL_SHARED } : {}
+    // The Full AP exam: AP-style questions only, no shared-answer-list sets (sharedSets 0), and a unit that runs short of
+    // questions passes its places to the other units (fillShort) instead of leaving the paper short.
+    var base = config.kind === 'classmcq' ? { style: 'class', genShare: 0.08, classFirst: true, sharedSets: CLASS_FINAL_SHARED }
+      : config.kind === 'ap' ? { style: 'ap', sharedSets: 0, fillShort: true, frqUnits: allUnits() } : {}
     return Object.assign(base, config, { unitMix: mix, nMcq: n, units: Object.keys(mix).map(Number) })
   }
   /** The shared-answer-list sets of a paper (see sharedList): up to config.sharedSets, at most one per unit and only where the
@@ -309,7 +378,7 @@
       place of the topic with the most places (then the least need). Topic 6.4 always keeps one place, for the generated
       unit-conversion question that fillTopics guarantees, and gives a place up only when no other topic can. */
   function fillUnits(ctx, config, state, r) {
-    var mix = config.unitMix, all = [], total = 0, stats = {}, shared = planShared(ctx, config)
+    var mix = config.unitMix, all = [], total = 0, stats = {}, shared = planShared(ctx, config), short = []
     topicStats(state).forEach(function (s) { stats[s.id] = s })
     ctx.noShared = config.sharedSets !== undefined
     config.units.forEach(function (u) {
@@ -327,9 +396,35 @@
         addBlock(ctx, shared[u])
       }
       fillTopics(ctx, quota, config)
+      if (ctx.count < mix[u]) short.push({ unit: u, want: mix[u], got: ctx.count })
       all = all.concat(ctx.blocks); total += ctx.count
     })
     ctx.blocks = all; ctx.count = total; ctx.n = config.nMcq; ctx.units = config.units
+    if (config.fillShort && short.length) {
+      var before = ctx.count
+      fillShort(ctx, config, state)
+      ctx.fill = { short: short, filled: ctx.count - before }
+    }
+  }
+  /** Tops up a test filled unit by unit (fillUnits) when some units had fewer questions than their number: the remaining places
+      go one block at a time to the unit furthest below its share of the paper (by unitMix) that still has a question to give,
+      each time to its topic with the fewest questions so far (then the greatest need). */
+  function fillShort(ctx, config, state) {
+    var mix = config.unitMix, per = {}, dead = {}, stats = {}, guard = 0
+    topicStats(state).forEach(function (s) { stats[s.id] = s })
+    config.units.forEach(function (u) { per[u] = 0 })
+    ctx.blocks.forEach(function (b) { b.items.forEach(function (it) { per[it.unit] = (per[it.unit] || 0) + 1 }) })
+    while (ctx.count < ctx.n && guard++ < 400) {
+      var units = config.units.filter(function (u) { return !dead[u] }).sort(function (a, b) { return per[a] / mix[a] - per[b] / mix[b] || mix[b] - mix[a] })
+      if (!units.length) break
+      var u = units[0], blk = null
+      var tps = shuffle(B.topics.filter(function (t) { return t.unit === u }).map(function (t) { return t.id }), ctx.r)
+        .sort(function (x, y) { return (ctx.perTopic[x] || 0) - (ctx.perTopic[y] || 0) || need(stats[y]) - need(stats[x]) })
+      for (var i = 0; i < tps.length && !blk; i++) { var b = pickBlock(ctx, tps[i]); if (b && b.items.length <= ctx.n - ctx.count) blk = b }
+      if (!blk) { dead[u] = 1; continue }
+      addBlock(ctx, blk)
+      blk.items.forEach(function (it) { per[it.unit] = (per[it.unit] || 0) + 1 })
+    }
   }
 
   function frqTries(state, id) { var s = state.frqSeen[id]; return s ? s.n || 0 : 0 }
@@ -349,7 +444,7 @@
     function fresh(f) { return frqTries(state, f.id) }
     // AP-format finals and "AP exam style only" use AP-style free response; a class-style choice uses the teacher's style
     // (the Class-style FRQ final picks its own questions with pickClassFrqs and passes frqIds).
-    var fstyle = config.frqStyle || (config.style === 'ap' || config.kind === 'full' || config.kind === 'half' ? 'ap' : config.style === 'class' ? 'class' : null)
+    var fstyle = config.frqStyle || (config.style === 'ap' || config.kind === 'full' || config.kind === 'half' || config.kind === 'ap' ? 'ap' : config.style === 'class' ? 'class' : null)
     function styleOk(f) { return fstyle === 'ap' ? f.style !== 'class' : fstyle === 'class' ? f.style === 'class' : true }
     var wantTopics = config.frqTopics || null
     function rank(list) {
@@ -389,14 +484,15 @@
       Within each choice the least attempted question comes first, then the one attempted longest ago (rankFrqs), and an id
       in opts.avoid only when nothing else fits. Finally a seeded shuffle mixes the units (see mixUnits), since the teacher's
       packet is not grouped by unit. opts: { n (8), long (2), maxLong (3), units ([1–6]), avoid: [ids, e.g. the questions just
-      drawn], pool: [free-response records to choose from instead of the bank's] }. Needs no DOM; deterministic for a given
+      drawn], pool: [free-response records to choose from instead of the bank's] } (units defaults to SEMESTER_UNITS: the teacher's
+      semester final). Needs no DOM; deterministic for a given
       state, seed and options. Returns question ids in the order to ask them (fewer than n only when nothing else fits within maxLong). */
   function pickClassFrqs(state, seed, opts) {
     opts = opts || {}
     var r = rng(seed === undefined ? Date.now() : seed), n = opts.n > 0 ? opts.n : CLASS_FRQ.n
     var target = opts.long >= 0 ? opts.long : CLASS_FRQ.long, cap = opts.maxLong >= 0 ? opts.maxLong : CLASS_FRQ.maxLong
     var pool = opts.pool || Object.keys(B.frq).map(function (id) { return B.frq[id] })
-    var units = opts.units || [1, 2, 3, 4, 5, 6], byUnit = {}, unitOfId = {}, avoid = {}
+    var units = opts.units || SEMESTER_UNITS, byUnit = {}, unitOfId = {}, avoid = {}
     pool.forEach(function (f) { if (units.indexOf(f.unit) >= 0) { (byUnit[f.unit] = byUnit[f.unit] || []).push(f); unitOfId[f.id] = f.unit } })
     ;(opts.avoid || []).forEach(function (id) { avoid[id] = 1 })
     var out = [], nLong = 0, perUnit = {}
@@ -442,15 +538,18 @@
   }
 
   /** Builds an exam. config: { kind, title, units, topics?, nMcq, long, short, difficulty, order, mode, timed, focus?, ids?, convDrill?, frqIds?, unitMix?, avoid? }
+      units defaults to the course scope (courseUnits). Kind 'ap' (the Full AP exam) takes apUnitMix(nMcq) questions from each unit,
+      AP style only, with no shared-answer-list sets; a unit that is short gives its places to the others (exam.fill says so).
       nMcq 0 (or missing) gives no multiple choice; frqIds picks exactly those free-response questions.
       unitMix { unit: count } takes exactly that many questions from each unit (see mixConfig; kind 'classmcq' has it by default).
       avoid: [bank ids drawn for the paper before]: one of them that has not been answered is drawn only after the other new questions. */
   function buildExam(config, state, seed) {
-    if ((config.kind === 'classmcq' || config.unitMix) && !config.ids) config = mixConfig(config)
+    if ((config.kind === 'classmcq' || config.kind === 'ap' || config.unitMix) && !config.ids) config = mixConfig(config)
     var r = rng(seed === undefined ? Date.now() : seed), ctx = makeCtx(state, config, r), quota
-    config = Object.assign({ units: [1, 2, 3, 4, 5, 6], difficulty: 'standard', order: 'mixed', mode: 'exam', timed: true, long: 0, short: 0 }, config)
+    // without units: the student's course scope (Units 1–6 unless the full course is chosen)
+    config = Object.assign({ units: courseUnits(state), difficulty: 'standard', order: 'mixed', mode: 'exam', timed: true, long: 0, short: 0 }, config)
     // The AP-format finals leave out the teacher's shared-answer-list sets, a form the AP exam does not use.
-    if (config.kind === 'full' || config.kind === 'half') ctx.noShared = true
+    if (config.kind === 'full' || config.kind === 'half' || config.kind === 'ap') ctx.noShared = true
     if (config.ids) { // retry: these exact questions, with choices re-shuffled (a question from a set keeps its stimulus)
       config.ids.forEach(function (id) {
         var q = B.q[id]
@@ -474,7 +573,7 @@
       fillUnits(ctx, config, state, r)
     } else if (config.classUnit) {
       // Like a test from class: about two thirds on one unit, the rest review from the units before it.
-      var cu = config.classUnit, before = [1, 2, 3, 4, 5, 6].filter(function (u) { return u < cu }), n1 = before.length ? Math.round(config.nMcq * 2 / 3) : config.nMcq
+      var cu = config.classUnit, before = allUnits().filter(function (u) { return u < cu }), n1 = before.length ? Math.round(config.nMcq * 2 / 3) : config.nMcq
       quota = quotas(Object.assign({}, config, { units: [cu], topics: null, nMcq: n1 }), state, r)
       if (config.nMcq - n1 > 0) { var q2 = quotas(Object.assign({}, config, { units: before, topics: null, nMcq: config.nMcq - n1 }), state, r); Object.keys(q2).forEach(function (t) { quota[t] = (quota[t] || 0) + q2[t] }) }
       ctx.units = before.concat([cu])
@@ -494,7 +593,9 @@
       kind: config.kind || 'custom', title: config.title || 'Practice exam', mode: config.mode, timed: !!config.timed, order: config.order,
       items: items, frqs: frqs, seq: ctx.seq,
       minutes: { mcq: Math.ceil(items.length * 1.5), frq: nLong * 23 + nShort * 9 },
-      branch: config.branch || null
+      branch: config.branch || null,
+      // a Full AP exam whose units did not all have enough questions: { short: [{ unit, want, got }], filled (places given to other units) }
+      fill: ctx.fill || null
     }
   }
 
@@ -701,8 +802,10 @@
     var missedIds = Object.keys(state.seen).filter(function (id) { return state.seen[id].lastOk === false && (B.q[id] || /^g\./.test(id)) })
     if (missedIds.length >= 3) out.push({ key: 'retry', title: 'Second chance', detail: missedIds.length + ' questions you missed', why: 'The questions you got wrong, with the choices in a new order (and new numbers where the question is generated). Getting them right now is what makes the fix stick.',
       config: { kind: 'retry', title: 'Second chance', ids: shuffle(missedIds, rng(missedIds.length * 31 + (state.seq || 1))).slice(0, 20), mode: 'study', timed: false } })
-    if (an.untried.length && an.untried.length < B.topics.length) {
-      var un = an.untried.slice(0, 12), fq = {}
+    // untried topics in the course scope that have something to ask (Units 7–9 may still be empty)
+    var cu = courseUnits(state), gaps = an.untried.filter(function (s) { return cu.indexOf(s.unit) >= 0 && hasContent(s.id) })
+    if (gaps.length && an.untried.length < B.topics.length) {
+      var un = gaps.slice(0, 12), fq = {}
       un.forEach(function (s) { fq[s.id] = 1 })
       out.push({ key: 'gaps', title: 'Topics you have not seen yet', detail: names(un, 3), why: 'One question on each topic that has not come up in your practice so far.', config: { kind: 'followup', title: 'Untested topics', focus: fq, mode: 'study', timed: false } })
     }
@@ -789,8 +892,10 @@
     opts = opts || {}
     var r = rng(opts.seed !== undefined ? opts.seed : (Math.random() * 4294967296) >>> 0)
     var topic = opts.topic
-    if (!topic || !B.topic[topic]) { // the topic that needs it most, with a little randomness
-      topic = topicStats(state).map(function (s) { return { id: s.id, k: need(s) + r() * 0.3 } }).sort(function (a, b) { return b.k - a.k })[0].id
+    if (!topic || !B.topic[topic]) { // the topic that needs it most among those with questions, with a little randomness
+      var ranked0 = topicStats(state).filter(function (s) { return hasContent(s.id, opts.style) }).map(function (s) { return { id: s.id, k: need(s) + r() * 0.3 } }).sort(function (a, b) { return b.k - a.k })
+      if (!ranked0.length) return null
+      topic = ranked0[0].id
     }
     var level = opts.level >= 1 && opts.level <= 3 ? opts.level : 2, preferUnseen = opts.preferUnseen !== false
     var ex = {}, exGen = {}
@@ -877,20 +982,23 @@
   function adaptOwed(state, t) { return adaptState(state).miss.some(function (e) { return e.topic === t && !isRightNow(state, e.id) }) }
   function capMiss(A) { while (A.miss.length > ADAPT.missCap) { var i = A.miss.findIndex(function (e) { return e.src === 't' }); A.miss.splice(i < 0 ? 0 : i, 1) } }
   function exists(id) { if (B.q[id]) return true; var m = /^g\.([^.]+)/.exec(String(id)); return !!(m && g.Gen && g.Gen.get(m[1])) }
-  /** The topics in a scope: 'all', 'u<unit>', 'weak' (topics with a question whose latest answer is wrong; a topic stays until it is
-      mastered) or one topic id. Returns { list, note } where note is '' | 'no-weak' (nothing is wrong right now) | 'no-results'
-      (nothing answered yet); both notes fall back to every topic. Updates state.adaptive.wk for the weak scope. */
+  /** The topics in a scope: 'all' (every topic in the course scope, see courseUnits), 'u<unit>' (any unit), 'weak' (topics with a
+      question whose latest answer is wrong, in any unit; a topic stays until it is mastered) or one topic id. Returns { list, note }
+      where note is '' | 'no-weak' (nothing is wrong right now) | 'no-results' (nothing answered yet); both notes fall back to the
+      course scope's topics. Updates state.adaptive.wk for the weak scope. */
   function adaptList(state, scope) {
     var A = adaptState(state), all = B.topics.map(function (t) { return t.id }), m = /^u(\d+)$/.exec(scope || '')
-    if (m) { var u = all.filter(function (t) { return B.topic[t].unit === +m[1] }); return { list: u.length ? u : all, note: '' } }
+    var cu = courseUnits(state), course = all.filter(function (t) { return cu.indexOf(B.topic[t].unit) >= 0 })
+    if (!course.length) course = all
+    if (m) { var u = all.filter(function (t) { return B.topic[t].unit === +m[1] }); return { list: u.length ? u : course, note: '' } }
     if (scope === 'weak') {
       var lat = latestByTopic(state), old = Array.isArray(A.wk) ? A.wk : []
       A.wk = all.filter(function (t) { return (lat[t] && lat[t].miss.length) || (old.indexOf(t) >= 0 && !(A.tp[t] && A.tp[t].mastered)) })
-      if (!A.wk.length) return { list: all, note: Object.keys(state.seen).length ? 'no-weak' : 'no-results' }
+      if (!A.wk.length) return { list: course, note: Object.keys(state.seen).length ? 'no-weak' : 'no-results' }
       return { list: A.wk.slice(), note: '' }
     }
     if (scope && B.topic[scope]) return { list: [scope], note: '' }
-    return { list: all, note: '' }
+    return { list: course, note: '' }
   }
   /** Brings misses from tests and other tabs into the queue: a question whose latest answer is wrong comes back (one right answer
       clears it, staggered 2 apart) and reopens its topic; queued test misses that have since been answered right drop off. Run it
@@ -995,6 +1103,9 @@
   }
 
   g.Engine = { init: init, bank: function () { return B }, PRESETS: PRESETS, SKILLS: SKILLS, emptyState: emptyState, buildExam: buildExam, pickClassFrqs: pickClassFrqs, CLASS_FRQ: CLASS_FRQ, question: question, keyPos: keyPos, score: score, record: record, foldFrq: foldFrq,
+    // units and the course scope (Units 1–6 for the semester final, or the full course), the Full AP exam's unit weights
+    HIGH_YIELD: HIGH_YIELD, SEMESTER_UNITS: SEMESTER_UNITS, SCOPES: SCOPES, allUnits: allUnits, scopeUnits: scopeUnits, courseScope: courseScope, courseUnits: courseUnits,
+    scopeLabel: scopeLabel, unitsText: unitsText, hasContent: hasContent, unitCount: unitCount, apWeights: apWeights, apUnitMix: apUnitMix,
     CLASS_FINAL_MIX: CLASS_FINAL_MIX, CLASS_FINAL_SHARED: CLASS_FINAL_SHARED, sharedList: sharedList,
     analyze: analyze, recommend: recommend, topicStats: topicStats, mastery: mastery, apBand: apBand, rng: rng, shuffle: shuffle,
     // practice outside a test (the Adaptive, FRQ, Study guide and Results tabs)
