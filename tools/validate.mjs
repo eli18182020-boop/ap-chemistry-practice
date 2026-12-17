@@ -262,6 +262,47 @@ const FIG = {
       })
     })
   } },
+  cell: { keys: ['type', 'alt', 'mode', 'left', 'right', 'bridge', 'single', 'device', 'reading', 'electrons', 'ions'], check(f, w) {
+    const short = (v, where, max) => { if (typeof v === 'string' && strip(v).length > max) E(where, `must be at most ${max} visible characters`) }
+    if (!['galvanic', 'electrolytic'].includes(f.mode)) E(`${w}.mode`, 'must be galvanic | electrolytic')
+    bool(f.single, `${w}.single`)
+    for (const k of ['left', 'right']) {
+      const s = f[k], sw = `${w}.${k}`
+      if (!isObj(s)) { E(sw, 'needs {electrode?, solution, label?}'); continue }
+      keys(s, ['electrode', 'solution', 'label'], sw)
+      text(s.electrode, `${sw}.electrode`, { mode: 'label', required: false }); short(s.electrode, `${sw}.electrode`, 14)
+      text(s.label, `${sw}.label`, { mode: 'label', required: false }); short(s.label, `${sw}.label`, 18)
+      if (!s.electrode && !s.label) E(sw, 'give the electrode (e.g. "Zn") or a label under it (e.g. "Electrode X")')
+      if (f.single === true && k === 'right') { if (s.solution !== undefined) E(`${sw}.solution`, 'a single container holds one liquid: give it as left.solution only') }
+      else { text(s.solution, `${sw}.solution`, { mode: 'label' }); short(s.solution, `${sw}.solution`, 60) }
+    }
+    const hasBridge = f.bridge !== undefined && f.bridge !== null
+    if (hasBridge) {
+      if (f.single === true) E(`${w}.bridge`, 'a single container has no salt bridge: omit "bridge"')
+      else if (f.bridge !== true) { text(f.bridge, `${w}.bridge`, { mode: 'label' }); short(f.bridge, `${w}.bridge`, 40) }
+    }
+    if (f.device !== undefined && !['voltmeter', 'power', 'bulb', 'none'].includes(f.device)) E(`${w}.device`, 'must be voltmeter | power | bulb | none')
+    const dev = f.device ?? (f.mode === 'electrolytic' ? 'power' : 'voltmeter')
+    if (f.mode === 'electrolytic' && dev !== 'power') E(`${w}.device`, 'an electrolytic cell is driven by an external source: use "power"')
+    if (f.mode === 'galvanic' && dev === 'power') E(`${w}.device`, 'a galvanic cell produces its own current: use voltmeter | bulb | none')
+    if (f.reading !== undefined) { text(f.reading, `${w}.reading`, { mode: 'label' }); short(f.reading, `${w}.reading`, 16); if (dev === 'none') E(`${w}.reading`, 'a reading needs a device (voltmeter, power or bulb)') }
+    if (f.electrons !== undefined && !['left-to-right', 'right-to-left', 'none'].includes(f.electrons)) E(`${w}.electrons`, 'must be left-to-right | right-to-left | none')
+    if (f.ions !== undefined) {
+      const io = f.ions, iw = `${w}.ions`
+      if (!isObj(io)) E(iw, 'must be {anions?: "left" | "right", cations?: "left" | "right", anionLabel?, cationLabel?}')
+      else {
+        keys(io, ['anions', 'cations', 'anionLabel', 'cationLabel'], iw)
+        if (!hasBridge || f.single === true) E(iw, 'ion arrows are drawn in the salt bridge: add "bridge"')
+        if (io.anions === undefined && io.cations === undefined) E(iw, 'give "anions" and/or "cations"')
+        for (const k of ['anions', 'cations']) if (io[k] !== undefined && !['left', 'right'].includes(io[k])) E(`${iw}.${k}`, 'must be left | right (the beaker the ions move toward)')
+        for (const k of ['anionLabel', 'cationLabel']) { text(io[k], `${iw}.${k}`, { mode: 'label', required: false }); short(io[k], `${iw}.${k}`, 12) }
+        if (io.anions && io.anions === io.cations) W(iw, 'anions and cations move in opposite directions through a salt bridge — intended?')
+        const anode = f.electrons === 'left-to-right' ? 'left' : f.electrons === 'right-to-left' ? 'right' : null
+        if (anode && io.anions && io.anions !== anode) W(`${iw}.anions`, `electrons leave the ${anode} electrode (the anode), so anions should move ${anode} — intended?`)
+        if (anode && io.cations && io.cations === anode) W(`${iw}.cations`, `electrons leave the ${anode} electrode (the anode), so cations should move away from it — intended?`)
+      }
+    }
+  } },
 }
 function figure(f, where) {
   if (!isObj(f)) return E(where, 'figure must be an object')

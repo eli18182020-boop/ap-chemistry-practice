@@ -1,0 +1,256 @@
+{
+  "kind": "lesson",
+  "topic": "1.2",
+  "minutes": 20,
+  "hook": "The periodic table lists chlorine's atomic mass as 35.45 amu, yet not a single chlorine atom has that mass: every chlorine atom has a mass close to either 35 or 37 amu. Where does 35.45 come from, and how do chemists know which atoms are present?",
+  "goals": [
+    "Describe isotopes in terms of protons, neutrons and mass number",
+    "Interpret a mass spectrum of an element: identify the isotopes from the peak positions and their relative abundances from the peak heights",
+    "Calculate the average atomic mass of an element from isotopic masses and abundances",
+    "Estimate an average atomic mass from a spectrum and use it to identify an element",
+    "Calculate isotopic abundances from an average atomic mass for an element with two isotopes"
+  ],
+  "builds": ["1.1"],
+  "sections": [
+    {
+      "heading": "Isotopes: same element, different masses",
+      "body": "<p>Every atom has a tiny, dense nucleus made of <b>protons</b> (charge +1, mass about 1 amu) and <b>neutrons</b> (no charge, mass about 1 amu), surrounded by <b>electrons</b> (charge −1, mass only about 0.0005 amu). The number of protons, the <b>atomic number</b> Z, decides which element an atom is: every atom with 17 protons is chlorine.</p><p>The number of neutrons, however, can vary. Atoms of the same element with different numbers of neutrons are called <b>isotopes</b>. Isotopes are identified by their <b>mass number</b> A, the total count of protons plus neutrons:</p><p>A = (number of protons) + (number of neutrons)</p><p>Chlorine-35 (written <sup>35</sup>Cl or Cl-35) has 17 protons and 35 − 17 = 18 neutrons; chlorine-37 has 17 protons and 20 neutrons. The table shows the three isotopes of carbon.</p><p>Because protons and neutrons each have a mass close to 1 amu and electrons add almost nothing, <b>the mass of an isotope in amu is close to its mass number</b>, though usually not exactly equal (chlorine-35 has a mass of 34.97 amu). Isotopes of an element have the same number of protons and electrons, so they behave the same way in chemical reactions; they differ in mass.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "The isotopes of carbon. Carbon-12: 6 protons, 6 neutrons, mass number 12, about 98.9 percent of natural carbon. Carbon-13: 6 protons, 7 neutrons, mass number 13, about 1.1 percent. Carbon-14: 6 protons, 8 neutrons, mass number 14, only a trace.",
+          "headers": ["Isotope", "Protons", "Neutrons", "Mass number", "Natural abundance"],
+          "rows": [
+            ["carbon-12 (<sup>12</sup>C)", "6", "6", "12", "about 98.9%"],
+            ["carbon-13 (<sup>13</sup>C)", "6", "7", "13", "about 1.1%"],
+            ["carbon-14 (<sup>14</sup>C)", "6", "8", "14", "trace"]
+          ],
+          "caption": "Same number of protons (same element), different numbers of neutrons."
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Protons decide the element; neutrons decide the isotope. An isotope's mass in amu is close to its mass number."
+      },
+      "covers": []
+    },
+    {
+      "heading": "How a mass spectrometer sorts atoms by mass",
+      "body": "<p>A <b>mass spectrometer</b> separates the atoms of a sample according to their mass and counts how many have each mass. For a pure element, the process works like this:</p><ol><li>The sample is vaporized so the atoms are separate.</li><li>Each atom is <b>ionized</b>: one electron is knocked off, making a 1+ ion. Only charged particles can be steered by electric and magnetic fields.</li><li>The ions are accelerated and sent through a magnetic field, which bends their paths. <b>Lighter ions are bent more</b> than heavier ones, so ions of different isotopes follow different paths.</li><li>A detector counts the ions arriving at each mass. The more ions of a given mass, the larger the signal.</li></ol><p>The result is a graph called a <b>mass spectrum</b>. Strictly, the instrument sorts ions by their mass-to-charge ratio (m/z), but for the 1+ ions used on the AP exam the charge is 1, so m/z is simply the mass of the isotope in amu.</p><p>Because each isotope has its own mass, each isotope produces its own peak, and the height of the peak tells you how many atoms of that isotope were in the sample.</p>",
+      "callout": {
+        "kind": "tip",
+        "text": "You do not need to know how the instrument is built; you do need to know that peak position means mass and peak height means abundance."
+      },
+      "covers": ["1.2.A.1"]
+    },
+    {
+      "heading": "Reading a mass spectrum",
+      "body": "<p>A mass spectrum of an element has two axes:</p><ul><li><b>x-axis: mass</b> (in amu, or m/z). Each peak's position is the mass of one isotope. The number of peaks is the number of isotopes in the sample.</li><li><b>y-axis: relative abundance</b>. Each peak's height is proportional to the number of atoms of that isotope, so it tells you what fraction of all the atoms have that mass.</li></ul><p>The spectrum of chlorine below has two peaks: one at 35 amu with a height of 75.8% and one at 37 amu with a height of 24.2%. So natural chlorine is a mixture of two isotopes, and about three out of every four chlorine atoms are chlorine-35. On the particle level, a sample of 1000 chlorine atoms would contain about 758 atoms of chlorine-35 and 242 atoms of chlorine-37.</p><p>Watch the y-axis label. Sometimes the heights are percentages that add up to 100%. Sometimes they are <b>relative intensities</b> in which the tallest peak is set to 100 and the others are scaled to it; chlorine would then show peaks of 100 and 31.9. In that case, find each isotope's fraction by dividing its height by the <b>sum of all the heights</b>: 100/131.9 = 0.758 and 31.9/131.9 = 0.242.</p>",
+      "figures": [
+        {
+          "type": "massspec",
+          "alt": "Mass spectrum of chlorine. Two peaks: one at mass 35 amu with relative abundance 75.8 percent and one at mass 37 amu with relative abundance 24.2 percent.",
+          "peaks": [{ "mz": 35, "pct": 75.8 }, { "mz": 37, "pct": 24.2 }],
+          "showPct": true,
+          "decimals": 1,
+          "yLabel": "Relative abundance (%)"
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "The x-axis is mass, not atomic number. A peak at 28 amu does not mean element 28."
+      },
+      "covers": ["1.2.A.1"]
+    },
+    {
+      "heading": "Average atomic mass is a weighted average",
+      "body": "<p>The atomic mass on the periodic table is the <b>average atomic mass</b>: the average mass of all the atoms in a natural sample of the element. Because the isotopes are not equally common, it is a <b>weighted average</b>, in which each isotope's mass counts in proportion to its abundance:</p><p>average atomic mass = Σ (mass of isotope × fractional abundance)</p><p>The fractional abundance is the percent divided by 100, so the fractions add up to 1. For chlorine, using the isotope masses 34.97 amu and 36.97 amu:</p><p>(0.758)(34.97 amu) + (0.242)(36.97 amu) = 26.507 + 8.947 = 35.45 amu</p><p>This matches the periodic table. Think of it as adding up the mass of 1000 atoms (758 of one kind and 242 of the other) and dividing by 1000.</p><p>When a spectrum gives only whole-number positions, use them as the isotope masses to <b>estimate</b> the average: (0.758)(35) + (0.242)(37) = 35.48 amu, close enough to identify chlorine. The small difference comes from the isotopes' masses not being exact whole numbers.</p><p>Notice that the simple average of 35 and 37 would be 36, which is wrong because it treats the isotopes as equally common. The weighted average is pulled toward the more abundant isotope.</p>",
+      "callout": {
+        "kind": "key",
+        "text": "Average atomic mass = Σ(isotope mass × fractional abundance); it lies between the lightest and heaviest isotopes and closest to the most abundant ones."
+      },
+      "covers": ["1.2.A.2"]
+    },
+    {
+      "heading": "Estimating, and working backward",
+      "body": "<p>Many questions can be answered without a full calculation:</p><ul><li>The average must lie <b>between the lightest and the heaviest isotope</b>.</li><li>With two isotopes, the average is <b>closer to the more abundant one</b>. Its exact position divides the gap in proportion to the abundances: chlorine's average sits about one quarter of the way from 35 to 37, because about one quarter of the atoms are chlorine-37.</li><li>If the two peaks are about equally tall, the average is near the midpoint. Bromine's peaks at 79 and 81 amu are nearly equal in height, and its atomic mass is 79.90 amu.</li></ul><p>You can also run the calculation in reverse. If an element has two isotopes and you know the average atomic mass, let x be the fractional abundance of one isotope; the other is then 1 − x, because the fractions must add up to 1. Then solve:</p><p>m<sub>1</sub>x + m<sub>2</sub>(1 − x) = average atomic mass</p><p>Always define x in words before you start (\"x = fraction of the lighter isotope\") and check at the end that the more abundant isotope is the one whose mass is closer to the average.</p>",
+      "covers": ["1.2.A.2"]
+    },
+    {
+      "heading": "Identifying an element and what a spectrum shows",
+      "body": "<p>To identify an unknown element from its mass spectrum, calculate (or estimate) the weighted average and find the element on the periodic table with that atomic mass. Do not use the mass of the tallest peak alone, and never read a peak position as an atomic number.</p><p>Some elements, such as fluorine, sodium, aluminum and phosphorus, have only one stable isotope. Their spectra show a single peak, at a mass very close to their atomic mass (fluorine: one peak at 19 amu; atomic mass 19.00 amu).</p><p>The relative abundances of an element's isotopes are nearly the same in natural samples from anywhere on Earth, which is why one atomic mass works for every sample you meet in the lab. A sample that has been processed to change its abundances (for example, uranium enriched in uranium-235 for nuclear fuel) shows peaks at the <b>same masses</b> but with <b>different heights</b>, so its average atomic mass is different: it shifts toward the isotope that became more abundant.</p><p>On the AP exam, mass spectra are limited to samples of a single element whose atoms appear as singly charged ions; spectra of compounds, mixtures of elements or fragments will not be assessed.</p>",
+      "callout": {
+        "kind": "exam",
+        "text": "To identify an element, show the weighted average (with fractional abundances), then match it to the periodic table."
+      },
+      "covers": ["1.2.A.1", "1.2.A.2"]
+    }
+  ],
+  "terms": [
+    { "term": "atomic number (Z)", "def": "The number of protons in the nucleus of an atom; it identifies the element." },
+    { "term": "mass number (A)", "def": "The total number of protons and neutrons in the nucleus of an atom; always a whole number." },
+    { "term": "isotopes", "def": "Atoms of the same element (same number of protons) with different numbers of neutrons, and therefore different masses." },
+    { "term": "mass spectrometer", "def": "An instrument that ionizes the atoms of a sample, separates the ions by mass (mass-to-charge ratio) and counts how many have each mass." },
+    { "term": "mass spectrum", "def": "A graph of relative abundance (y-axis) versus mass or m/z (x-axis); for an element, each peak is one isotope." },
+    { "term": "relative abundance", "def": "The proportion of an element's atoms that are a particular isotope, shown by peak height; as a percent or scaled so the tallest peak is 100." },
+    { "term": "fractional abundance", "def": "The relative abundance of an isotope written as a decimal fraction (percent ÷ 100); the fractions of all isotopes add up to 1." },
+    { "term": "average atomic mass", "def": "The abundance-weighted average of the masses of an element's isotopes, in amu; the value printed on the periodic table." },
+    { "term": "weighted average", "def": "An average in which each value counts in proportion to how often it occurs: Σ(value × fraction)." },
+    { "term": "mass-to-charge ratio (m/z)", "def": "The quantity by which a mass spectrometer sorts ions; for a 1+ ion it equals the ion's mass in amu." }
+  ],
+  "examples": [
+    {
+      "title": "Average atomic mass from a spectrum",
+      "problem": "<p>The mass spectrum of magnesium is shown. The isotope masses are 23.99 amu, 24.99 amu and 25.98 amu. Calculate the average atomic mass of magnesium.</p>",
+      "figures": [
+        {
+          "type": "massspec",
+          "alt": "Mass spectrum of magnesium. Three peaks: mass 24 amu at 79.0 percent, mass 25 amu at 10.0 percent, mass 26 amu at 11.0 percent.",
+          "peaks": [{ "mz": 24, "pct": 79.0 }, { "mz": 25, "pct": 10.0 }, { "mz": 26, "pct": 11.0 }],
+          "showPct": true,
+          "decimals": 1,
+          "yLabel": "Relative abundance (%)"
+        }
+      ],
+      "steps": [
+        "<p>Read the spectrum: three peaks mean three isotopes, with abundances 79.0%, 10.0% and 11.0% (these add up to 100.0%).</p>",
+        "<p>Convert each percent to a fraction by dividing by 100: 0.790, 0.100 and 0.110.</p>",
+        "<p>Multiply each isotope mass by its fraction: (0.790)(23.99) = 18.95; (0.100)(24.99) = 2.50; (0.110)(25.98) = 2.86.</p>",
+        "<p>Add the contributions: 18.95 + 2.50 + 2.86 = 24.31 amu.</p>",
+        "<p>Check: the answer lies between 24 and 26 and is very close to 24, the most abundant isotope. It agrees with the 24.30 amu on the periodic table to within the rounding of the data.</p>"
+      ],
+      "answer": "24.31 amu"
+    },
+    {
+      "title": "Identifying an element from its spectrum",
+      "problem": "<p>A pure element gives a mass spectrum with peaks at 28 amu (92.2%), 29 amu (4.7%) and 30 amu (3.1%). A student says the element is nickel because nickel is element number 28. Identify the element correctly.</p>",
+      "figures": [
+        {
+          "type": "massspec",
+          "alt": "Mass spectrum of an unknown element. Three peaks: mass 28 amu at 92.2 percent, mass 29 amu at 4.7 percent, mass 30 amu at 3.1 percent.",
+          "peaks": [{ "mz": 28, "pct": 92.2 }, { "mz": 29, "pct": 4.7 }, { "mz": 30, "pct": 3.1 }],
+          "showPct": true,
+          "decimals": 1,
+          "yLabel": "Relative abundance (%)"
+        }
+      ],
+      "steps": [
+        "<p>Recognize the error: the x-axis is mass, not atomic number. Nickel's atomic mass is 58.69 amu, nowhere near 28.</p>",
+        "<p>Estimate the weighted average using the peak positions as masses: (0.922)(28) + (0.047)(29) + (0.031)(30) = 25.82 + 1.36 + 0.93 = 28.11 amu.</p>",
+        "<p>Find the element with an atomic mass near 28.1 amu on the periodic table: silicon, 28.09 amu.</p>"
+      ],
+      "answer": "Silicon (average atomic mass about 28.1 amu)"
+    },
+    {
+      "title": "Working backward to an abundance",
+      "problem": "<p>Copper has two stable isotopes, copper-63 (62.93 amu) and copper-65 (64.93 amu). Its average atomic mass is 63.55 amu. What is the percent abundance of copper-63?</p>",
+      "steps": [
+        "<p>Define the unknown: let x = fractional abundance of copper-63. Then the fraction of copper-65 is 1 − x, because the two fractions add up to 1.</p>",
+        "<p>Write the weighted average: 62.93x + 64.93(1 − x) = 63.55.</p>",
+        "<p>Expand and collect the x terms: 62.93x + 64.93 − 64.93x = 63.55, so −2.00x = 63.55 − 64.93 = −1.38.</p>",
+        "<p>Solve: x = 1.38 ÷ 2.00 = 0.690, so copper-63 is 69.0% and copper-65 is 31.0%.</p>",
+        "<p>Check: the average (63.55) is closer to 63 than to 65, so copper-63 should be the more abundant isotope. It is.</p>"
+      ],
+      "answer": "69.0% copper-63"
+    },
+    {
+      "title": "Explaining a weighted average",
+      "problem": "<p>An element has two isotopes, with peaks in its mass spectrum at 10 amu (19.9%) and 11 amu (80.1%). A student claims that the average atomic mass must be 10.5 amu. Explain why the claim is incorrect, estimate the correct value, and identify the element.</p>",
+      "steps": [
+        "<p>Claim: 10.5 amu is incorrect; the average atomic mass is closer to 11 amu.</p>",
+        "<p>Evidence: the peak at 11 amu is about four times as tall as the peak at 10 amu, so about 80% of the atoms have a mass of about 11 amu.</p>",
+        "<p>Reasoning: the average atomic mass is a weighted average, in which each isotope's mass counts in proportion to its abundance. 10.5 amu would be correct only if the two isotopes were equally abundant.</p>",
+        "<p>Estimate: (0.199)(10) + (0.801)(11) = 1.99 + 8.81 = 10.80 amu, which matches boron (10.81 amu) on the periodic table.</p>"
+      ],
+      "answer": "About 10.8 amu, not 10.5 amu, because the heavier isotope is far more abundant; the element is boron."
+    }
+  ],
+  "mistakes": [
+    { "wrong": "Averaging the isotope masses without weighting them (36 amu for chlorine).", "right": "Multiply each mass by its fractional abundance and add; the result is pulled toward the more abundant isotope." },
+    { "wrong": "Reading a peak at 28 amu as element number 28.", "right": "The x-axis is mass. Calculate the weighted average and find the element with that atomic mass." },
+    { "wrong": "Giving the mass of the tallest peak as the atomic mass.", "right": "The other isotopes count too; the average is near the tallest peak but not equal to it unless the element has only one isotope." },
+    { "wrong": "Using percents in the sum, for example 75.8 × 35 + 24.2 × 37, and getting 3548.", "right": "Use fractions (0.758 and 0.242), or divide the final sum by 100." },
+    { "wrong": "Using relative intensities of 100 and 31.9 directly as fractions of 1.00 and 0.319.", "right": "Divide each height by the sum of all the heights (131.9) so the fractions add up to 1." },
+    { "wrong": "Solving a two-isotope problem and reporting the abundance of the wrong isotope.", "right": "Define x in words first, and check that the isotope closer in mass to the average is the more abundant one." },
+    { "wrong": "Thinking isotopes of an element have different chemical properties because they have different masses.", "right": "Isotopes have the same numbers of protons and electrons, so they react in the same way; they differ in mass." }
+  ],
+  "details": [
+    "Mass number = protons + neutrons. Chlorine-37 has 17 protons and 37 − 17 = 20 neutrons.",
+    "Isotope notation: <sup>37</sup>Cl, chlorine-37 and Cl-37 all mean the isotope with mass number 37.",
+    "An isotope's mass in amu is close to, but usually not exactly, its mass number (chlorine-35 is 34.97 amu); carbon-12 is exactly 12 amu by definition.",
+    "Atomic number (protons), mass number (protons + neutrons, a whole number) and average atomic mass (a weighted average in amu) are three different quantities.",
+    "Percent abundances of all the isotopes add up to 100%, and fractional abundances add up to 1.",
+    "A mass spectrometer detects ions, so atoms are ionized first; for 1+ ions the m/z value equals the mass in amu.",
+    "The number of peaks in the spectrum of a pure element equals the number of isotopes present in the sample.",
+    "The average atomic mass always lies between the masses of the lightest and the heaviest isotope.",
+    "Elements with one stable isotope (for example F, Na, Al, P) give a single peak, and their atomic masses are very close to whole numbers.",
+    "No individual atom needs to have the average atomic mass: no chlorine atom has a mass of 35.45 amu.",
+    "Changing the isotope abundances of a sample changes the peak heights and the average atomic mass, but not the peak positions.",
+    "Exam spectra show only one element, as singly charged monatomic ions; no molecules, fragments or multi-element samples."
+  ],
+  "exam": "<p>Mass spectra appear mostly in multiple-choice questions and occasionally as a short free-response part. Typical tasks: calculate the average atomic mass from a spectrum (often with a calculator, sometimes estimated from whole-number masses); identify the element whose spectrum is shown; decide which spectrum matches a given atomic mass; find the abundance of one isotope from the average atomic mass; or predict how the spectrum or average would change for an enriched sample. Trap answers include the simple average of the masses, the mass of the tallest peak and the element whose atomic number equals a peak position. In free response, show the weighted-average setup with fractional abundances, give the result with the unit amu, and when asked to identify the element, state the calculated average and the element whose periodic-table mass matches it.</p>",
+  "checks": [
+    {
+      "q": "<p>The mass spectrum of chlorine is drawn with the tallest peak scaled to 100: the peak at 35 amu has a relative intensity of 100 and the peak at 37 amu a relative intensity of 31.9. What percent of chlorine atoms are chlorine-37?</p>",
+      "choices": ["31.9%", "68.1%", "24.2%", "75.8%"],
+      "answer": 2,
+      "rationales": [
+        "31.9 is the height relative to the tallest peak, not a percent of all the atoms; the heights must be divided by their sum.",
+        "This is 100 − 31.9, which assumes the heights already add up to 100; here the tallest peak alone is 100.",
+        "Correct. Divide by the sum of the heights: 31.9 ÷ (100 + 31.9) = 0.242, or 24.2%.",
+        "This is the percent of chlorine-35 (100 ÷ 131.9), not chlorine-37."
+      ]
+    },
+    {
+      "q": "<p>The mass spectrum of a pure element shows two peaks: 63 amu (69%) and 65 amu (31%). What can you conclude about its average atomic mass?</p>",
+      "choices": ["It is between 63 and 64 amu.", "It is exactly 64 amu.", "It is between 64 and 65 amu."],
+      "answer": 0,
+      "rationales": [
+        "Correct. The weighted average lies closer to the more abundant isotope, 63 amu; the estimate is (0.69)(63) + (0.31)(65) = 63.6 amu.",
+        "64 amu is the simple average, which would be correct only if the two isotopes were equally abundant.",
+        "This puts the average closer to the less abundant isotope; the weighting pulls it toward the taller peak at 63 amu."
+      ]
+    },
+    {
+      "q": "<p>In the mass spectrum of an element, what does the position of a peak along the x-axis tell you?</p>",
+      "choices": ["The atomic number of the element", "The mass of one isotope", "The relative abundance of one isotope", "The average atomic mass of the element"],
+      "answer": 1,
+      "rationales": [
+        "The x-axis is mass (m/z), not atomic number; the atomic number is the number of protons and is the same for every isotope.",
+        "Correct. Each peak is one isotope, and its position is that isotope's mass in amu (for 1+ ions, m/z equals mass).",
+        "Abundance is read from the peak height on the y-axis, not from the position on the x-axis.",
+        "The average atomic mass must be calculated from all the peaks together; no single peak position gives it unless the element has only one isotope."
+      ]
+    },
+    {
+      "q": "<p>Chlorine has atomic number 17. How many neutrons are in an atom of the isotope responsible for the peak at 37 amu?</p>",
+      "choices": ["17", "37", "54", "20"],
+      "answer": 3,
+      "rationales": [
+        "17 is the number of protons (and electrons in the neutral atom), not neutrons.",
+        "37 is the mass number, which counts protons and neutrons together.",
+        "This adds the atomic number to the mass number instead of subtracting it.",
+        "Correct. Neutrons = mass number − protons = 37 − 17 = 20."
+      ]
+    },
+    {
+      "q": "<p>Natural boron is about 20% boron-10 and 80% boron-11. A sample is processed so that it becomes 50% boron-10. Compared with natural boron, how do the sample's mass spectrum and average atomic mass change?</p>",
+      "choices": ["The peaks move to new masses and the average atomic mass stays the same.", "The peak at 10 amu becomes taller and the average atomic mass decreases.", "The peak at 10 amu becomes taller and the average atomic mass increases."],
+      "answer": 1,
+      "rationales": [
+        "Peak positions are the masses of the isotopes, which do not change; it is the abundances (heights) that change, and so does the average.",
+        "Correct. More boron-10 means a taller peak at 10 amu, and the weighted average shifts toward the lighter isotope (to about 10.5 amu).",
+        "Adding more of the lighter isotope pulls the weighted average down, not up."
+      ]
+    }
+  ],
+  "summary": [
+    "Isotopes are atoms of the same element (same number of protons) with different numbers of neutrons, so they have different masses.",
+    "A mass spectrometer ionizes atoms, separates the ions by mass and counts them.",
+    "In the mass spectrum of an element, each peak is one isotope: its position is the isotope's mass and its height is the isotope's relative abundance.",
+    "Average atomic mass = Σ(isotope mass × fractional abundance); it is the value on the periodic table.",
+    "The average lies between the lightest and heaviest isotopes and is pulled toward the more abundant ones.",
+    "To identify an element, calculate the weighted average and match it to the periodic table; a peak position is never an atomic number.",
+    "For two isotopes, set m<sub>1</sub>x + m<sub>2</sub>(1 − x) equal to the average atomic mass and solve for x."
+  ]
+}

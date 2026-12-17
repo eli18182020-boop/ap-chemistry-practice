@@ -1,0 +1,887 @@
+{
+ "kind": "lesson",
+ "topic": "7.1",
+ "minutes": 25,
+ "hook": "Open a bottle of soda and it fizzes; leave it capped and it can sit on the shelf for a year without changing at all. Inside the capped bottle, carbon dioxide is still leaving the liquid and returning to it every second. How can something look perfectly still while so much is happening?",
+ "goals": [
+  "Identify reversible physical and chemical processes, including phase changes, dissolving, proton transfer and electron transfer",
+  "Explain which experimental observations show that a system has reached equilibrium",
+  "Explain at the particle level why equilibrium is dynamic: both processes continue at equal rates",
+  "Interpret graphs of concentration, partial pressure or rate versus time to determine when equilibrium is reached",
+  "Justify why equilibrium concentrations are constant but generally not equal"
+ ],
+ "builds": [
+  "3.3",
+  "3.10",
+  "4.8",
+  "4.9",
+  "5.1"
+ ],
+ "sections": [
+  {
+   "heading": "Reactions that can run backward",
+   "body": "<p>In Unit 4 you wrote most reactions with a single arrow, as if reactants simply turned into products and the story ended. Many processes do not work that way. The products can also react with each other to re-form the reactants. A process that can go in both directions is called <b>reversible</b>, and we write it with a double arrow, ⇌:</p><p>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g)</p><p>Read left to right, colorless dinitrogen tetroxide splits into two molecules of brown nitrogen dioxide (the <b>forward reaction</b>). Read right to left, two NO<sub>2</sub> molecules collide and join into N<sub>2</sub>O<sub>4</sub> (the <b>reverse reaction</b>).</p><p>Why should reactions be reversible at all? Any bond or attraction that can form can also be broken, if a collision delivers enough energy. When two NO<sub>2</sub> molecules bond, the N<sub>2</sub>O<sub>4</sub> they make is constantly being hit by its neighbors; now and then a collision is energetic enough to break the N–N bond again. Whether a reversible process <i>looks</i> like it goes one way depends on how fast each direction runs, which is the subject of this unit.</p><p>The substances written on the left are called reactants and those on the right products, but that is only a convention: for a reversible process both sides are present together once any reaction has occurred.</p>",
+   "covers": [
+    "7.1.A.1"
+   ]
+  },
+  {
+   "heading": "Reversible processes are everywhere",
+   "body": "<p>Reversibility is not a special property of a few gas reactions. Physical changes and the main reaction types of Unit 4 are all reversible:</p><ul><li><b>Evaporation and condensation.</b> In a closed bottle of water, H<sub>2</sub>O(l) ⇌ H<sub>2</sub>O(g): molecules escape from the surface and vapor molecules return to the liquid.</li><li><b>A gas dissolving and leaving a liquid.</b> In a capped soda, CO<sub>2</sub>(g) ⇌ CO<sub>2</sub>(aq): gas molecules are absorbed into the liquid and dissolved molecules escape back into the gas space. (A gas can also stick to and leave a solid surface the same way.)</li><li><b>Dissolving and crystallizing a salt.</b> With undissolved solid at the bottom of a beaker, AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq): ions leave the crystal and ions in solution rejoin it.</li><li><b>Proton transfer (acid–base).</b> CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq): acetic acid gives H<sup>+</sup> to water, and hydronium gives it back to acetate.</li><li><b>Electron transfer (redox).</b> Fe<sup>3+</sup>(aq) + Ag(s) ⇌ Fe<sup>2+</sup>(aq) + Ag<sup>+</sup>(aq): silver atoms give electrons to iron(III) ions, and silver ions take electrons back from iron(II) ions.</li></ul><p>Units 8 and 9 build directly on the last two: weak acids and bases are proton-transfer equilibria, and a battery that has run down is a redox reaction that has reached equilibrium.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Table of five reversible processes and what moves in each direction: evaporation and condensation of water, carbon dioxide dissolving and escaping in a capped soda, silver chloride dissolving and precipitating, acetic acid transferring a proton to water, and iron(III) ions taking electrons from silver.",
+     "headers": [
+      "Process",
+      "Forward direction",
+      "Reverse direction"
+     ],
+     "rows": [
+      [
+       "H<sub>2</sub>O(l) ⇌ H<sub>2</sub>O(g)",
+       "evaporation",
+       "condensation"
+      ],
+      [
+       "CO<sub>2</sub>(g) ⇌ CO<sub>2</sub>(aq)",
+       "gas dissolves (absorption)",
+       "gas escapes (desorption)"
+      ],
+      [
+       "AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)",
+       "dissolution",
+       "precipitation"
+      ],
+      [
+       "CH<sub>3</sub>COOH + H<sub>2</sub>O ⇌ CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup>",
+       "acid gives H<sup>+</sup> to water",
+       "H<sub>3</sub>O<sup>+</sup> gives H<sup>+</sup> back"
+      ],
+      [
+       "Fe<sup>3+</sup> + Ag ⇌ Fe<sup>2+</sup> + Ag<sup>+</sup>",
+       "Ag gives an electron to Fe<sup>3+</sup>",
+       "Fe<sup>2+</sup> gives an electron to Ag<sup>+</sup>"
+      ]
+     ],
+     "caption": "Physical changes, acid–base reactions and redox reactions can all run in both directions."
+    }
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "If a process can be described as \"particles go from here to there\", ask whether they can also go from there back to here. Usually they can, and that is what makes an equilibrium possible."
+   },
+   "covers": [
+    "7.1.A.1"
+   ]
+  },
+  {
+   "heading": "What equilibrium looks like from the outside",
+   "body": "<p>Seal some colorless N<sub>2</sub>O<sub>4</sub> in a flask at constant temperature. The gas turns brown as NO<sub>2</sub> forms, the color deepens for a while, and then it stops changing. The flask has reached <b>chemical equilibrium</b>: the state in which the amounts of all substances stay constant.</p><p>At equilibrium:</p><ul><li><b>No observable property changes</b> any more: color, pressure, temperature, pH, mass of undissolved solid, electrical conductivity all hold steady (as long as nothing is done to the system).</li><li><b>Reactants and products are both present.</b> A reversible reaction does not run out of reactant. The flask always contains some N<sub>2</sub>O<sub>4</sub> and some NO<sub>2</sub>.</li><li><b>The concentrations (or partial pressures) of all species are constant.</b> Constant is not the same as equal. In the flask below the equilibrium mixture holds 0.060 M N<sub>2</sub>O<sub>4</sub> and 0.080 M NO<sub>2</sub>; neither number is changing, and they are not equal to each other. Some reactions reach equilibrium with almost all product, others with almost all reactant (topic 7.5).</li></ul><p>Equilibrium needs a <b>closed system</b>: nothing can enter or leave. Water in an open glass evaporates completely because the vapor drifts away and cannot condense back; the same water in a sealed bottle reaches a constant vapor pressure. Equilibrium is also defined at a fixed temperature: change the temperature and the system moves to a new equilibrium.</p>",
+   "callout": {
+    "kind": "warning",
+    "text": "\"Constant\" and \"equal\" are different claims. At equilibrium the concentrations stop changing; they are almost never equal to each other."
+   },
+   "covers": [
+    "7.1.A.2"
+   ]
+  },
+  {
+   "heading": "What is happening inside: a dynamic state",
+   "body": "<p>From the outside, an equilibrium looks as if everything has stopped. At the particle level, nothing has stopped. N<sub>2</sub>O<sub>4</sub> molecules are still breaking apart and NO<sub>2</sub> molecules are still combining, millions of times per second. The amounts stay constant because <b>the forward and reverse reactions occur at equal rates</b>: every second, the number of NO<sub>2</sub> molecules made by the forward reaction equals the number used up by the reverse reaction. This is why chemists call it a <b>dynamic equilibrium</b>.</p><p>The particulate diagram shows this for H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g) in a sealed container. At the start there are only H<sub>2</sub> and I<sub>2</sub>. Later the container holds a mixture, and a picture taken later still shows exactly the same numbers of each kind of molecule. They are not the <i>same molecules</i>, though: during that time many HI molecules broke apart and just as many new ones formed.</p><p>Chemists have proved this with tracer experiments. If a few crystals of a salt made with a radioactive isotope are dropped into an already saturated solution of the same salt, the concentration of the solution does not change, yet radioactivity soon appears in the solution. Radioactive ions must be leaving the crystal while an equal number of ordinary ions crystallize out of solution.</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Three boxes for hydrogen plus iodine forming hydrogen iodide. Start: 6 H2 and 6 I2 molecules. Later, at equilibrium: 2 H2, 2 I2 and 8 HI. Even later, still at equilibrium: again 2 H2, 2 I2 and 8 HI. Each box contains 24 atoms.",
+     "atoms": {
+      "H": {
+       "label": "H",
+       "size": 0.55,
+       "tone": 1
+      },
+      "I": {
+       "label": "I",
+       "size": 1.1,
+       "tone": 5
+      }
+     },
+     "boxes": [
+      {
+       "title": "Start",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "H",
+          "H"
+         ],
+         "n": 6
+        },
+        {
+         "mol": [
+          "I",
+          "I"
+         ],
+         "n": 6
+        }
+       ]
+      },
+      {
+       "title": "Equilibrium, 10 min",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "H",
+          "H"
+         ],
+         "n": 2
+        },
+        {
+         "mol": [
+          "I",
+          "I"
+         ],
+         "n": 2
+        },
+        {
+         "mol": [
+          "H",
+          "I"
+         ],
+         "n": 8
+        }
+       ]
+      },
+      {
+       "title": "Equilibrium, 20 min",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "H",
+          "H"
+         ],
+         "n": 2
+        },
+        {
+         "mol": [
+          "I",
+          "I"
+         ],
+         "n": 2
+        },
+        {
+         "mol": [
+          "H",
+          "I"
+         ],
+         "n": 8
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "Equilibrium is dynamic: the forward and reverse processes continue at equal rates, so there is no net change in the amounts."
+   },
+   "covers": [
+    "7.1.A.3",
+    "7.1.A.2"
+   ]
+  },
+  {
+   "heading": "Watching equilibrium arrive: concentration–time graphs",
+   "body": "<p>A graph of concentration against time shows the approach to equilibrium. The left graph follows a flask that starts with 0.100 M N<sub>2</sub>O<sub>4</sub> and no NO<sub>2</sub>:</p><ul><li>[N<sub>2</sub>O<sub>4</sub>] falls quickly at first, then more and more slowly.</li><li>[NO<sub>2</sub>] rises, and it rises <b>twice as fast</b> as [N<sub>2</sub>O<sub>4</sub>] falls, because each N<sub>2</sub>O<sub>4</sub> that reacts makes 2 NO<sub>2</sub> (the coefficients). By the end, [N<sub>2</sub>O<sub>4</sub>] has dropped by 0.040 M and [NO<sub>2</sub>] has risen by 0.080 M.</li><li>From about 6 minutes on, <b>both curves are flat</b>. That is when equilibrium is reached. All curves flatten at the same moment, because a net change in one species means a net change in the others.</li><li>The two curves cross at about 2 minutes. That only means the two concentrations happen to be equal for an instant; both are still changing, so it is <i>not</i> equilibrium.</li></ul><p>The right graph starts from the other side, with 0.200 M NO<sub>2</sub> and no N<sub>2</sub>O<sub>4</sub>. That is the same total amount of N and O atoms (0.200 M NO<sub>2</sub> could make exactly 0.100 M N<sub>2</sub>O<sub>4</sub>). Now [NO<sub>2</sub>] falls and [N<sub>2</sub>O<sub>4</sub>] rises, and the flask ends at the <b>same equilibrium mixture</b>, 0.060 M N<sub>2</sub>O<sub>4</sub> and 0.080 M NO<sub>2</sub>. Equilibrium can be approached from either direction; at the same temperature, with the same atoms to work with, the system arrives at the same place.</p><p>A graph of <b>partial pressure</b> versus time looks the same and is read the same way: flat lines mean equilibrium.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Concentration versus time in minutes, starting with 0.100 molar N2O4 and no NO2. N2O4 falls and NO2 rises, NO2 rising twice as fast; both curves become flat at about 6 minutes, with N2O4 at 0.060 molar and NO2 at 0.080 molar.",
+     "xLabel": "Time (min)",
+     "yLabel": "Concentration (M)",
+     "x": {
+      "min": 0,
+      "max": 10,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 0.2,
+      "ticks": [
+       0,
+       0.04,
+       0.08,
+       0.12,
+       0.16,
+       0.2
+      ]
+     },
+     "series": [
+      {
+       "name": "[N<sub>2</sub>O<sub>4</sub>]",
+       "pts": [
+        [
+         0,
+         0.1
+        ],
+        [
+         0.5,
+         0.0868
+        ],
+        [
+         1,
+         0.078
+        ],
+        [
+         1.5,
+         0.072
+        ],
+        [
+         2,
+         0.0681
+        ],
+        [
+         3,
+         0.0636
+        ],
+        [
+         4,
+         0.0616
+        ],
+        [
+         5,
+         0.0607
+        ],
+        [
+         6,
+         0.06
+        ],
+        [
+         8,
+         0.06
+        ],
+        [
+         10,
+         0.06
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "[NO<sub>2</sub>]",
+       "pts": [
+        [
+         0,
+         0.0
+        ],
+        [
+         0.5,
+         0.0264
+        ],
+        [
+         1,
+         0.0441
+        ],
+        [
+         1.5,
+         0.0559
+        ],
+        [
+         2,
+         0.0638
+        ],
+        [
+         3,
+         0.0727
+        ],
+        [
+         4,
+         0.0767
+        ],
+        [
+         5,
+         0.0785
+        ],
+        [
+         6,
+         0.08
+        ],
+        [
+         8,
+         0.08
+        ],
+        [
+         10,
+         0.08
+        ]
+       ],
+       "mode": "curve",
+       "dash": true
+      }
+     ],
+     "marks": [
+      {
+       "x": 6,
+       "y": 0.08,
+       "text": "equilibrium"
+      }
+     ],
+     "grid": true
+    },
+    {
+     "type": "xy",
+     "alt": "Concentration versus time in minutes, starting with 0.200 molar NO2 and no N2O4. NO2 falls and N2O4 rises; both curves become flat at about 6 minutes at the same values as before, 0.060 molar N2O4 and 0.080 molar NO2.",
+     "xLabel": "Time (min)",
+     "yLabel": "Concentration (M)",
+     "x": {
+      "min": 0,
+      "max": 10,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 0.2,
+      "ticks": [
+       0,
+       0.04,
+       0.08,
+       0.12,
+       0.16,
+       0.2
+      ]
+     },
+     "series": [
+      {
+       "name": "[N<sub>2</sub>O<sub>4</sub>]",
+       "pts": [
+        [
+         0,
+         0.0
+        ],
+        [
+         0.5,
+         0.0198
+        ],
+        [
+         1,
+         0.033
+        ],
+        [
+         1.5,
+         0.0419
+        ],
+        [
+         2,
+         0.0479
+        ],
+        [
+         3,
+         0.0546
+        ],
+        [
+         4,
+         0.0576
+        ],
+        [
+         5,
+         0.0589
+        ],
+        [
+         6,
+         0.06
+        ],
+        [
+         8,
+         0.06
+        ],
+        [
+         10,
+         0.06
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "[NO<sub>2</sub>]",
+       "pts": [
+        [
+         0,
+         0.2
+        ],
+        [
+         0.5,
+         0.1604
+        ],
+        [
+         1,
+         0.1339
+        ],
+        [
+         1.5,
+         0.1161
+        ],
+        [
+         2,
+         0.1042
+        ],
+        [
+         3,
+         0.0909
+        ],
+        [
+         4,
+         0.0849
+        ],
+        [
+         5,
+         0.0822
+        ],
+        [
+         6,
+         0.08
+        ],
+        [
+         8,
+         0.08
+        ],
+        [
+         10,
+         0.08
+        ]
+       ],
+       "mode": "curve",
+       "dash": true
+      }
+     ],
+     "marks": [
+      {
+       "x": 6,
+       "y": 0.08,
+       "text": "equilibrium"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "covers": [
+    "7.1.A.4",
+    "7.1.A.2"
+   ]
+  },
+  {
+   "heading": "Rate–time graphs: why the curves flatten",
+   "body": "<p>A graph of <b>rate</b> against time explains the concentration graphs. Start again with only N<sub>2</sub>O<sub>4</sub>:</p><ul><li>At time zero the forward rate is at its largest (the most N<sub>2</sub>O<sub>4</sub> is present) and the reverse rate is zero (there is no NO<sub>2</sub> to react).</li><li>As N<sub>2</sub>O<sub>4</sub> is used up, the forward rate falls. As NO<sub>2</sub> builds up, the reverse rate rises.</li><li>The two rate curves meet. From then on they are <b>equal and constant</b>, and the concentrations stop changing.</li></ul><p>Notice that at equilibrium the rate graph shows two lines on top of each other <i>above zero</i>. If both rates were zero, the reactions would have stopped; they have not. On the AP exam, a graph in which both rates drop to zero is the picture of a reaction that has gone to completion or stopped, not of an equilibrium.</p><p>Topic 7.2 uses the same graph to explain the direction of change: while the forward rate is the larger one, there is a net conversion of reactants to products.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Rate versus time for a flask that starts with only N2O4. The forward rate starts high and decreases; the reverse rate starts at zero and increases. The curves meet at about 6 minutes and then stay equal and constant, above zero.",
+     "xLabel": "Time (min)",
+     "yLabel": "Rate",
+     "x": {
+      "min": 0,
+      "max": 10,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 10,
+      "ticks": "none"
+     },
+     "series": [
+      {
+       "name": "Forward rate",
+       "pts": [
+        [
+         0,
+         9
+        ],
+        [
+         1,
+         6.9
+        ],
+        [
+         2,
+         5.6
+        ],
+        [
+         3,
+         4.8
+        ],
+        [
+         4,
+         4.3
+        ],
+        [
+         5,
+         4.05
+        ],
+        [
+         6,
+         4.0
+        ],
+        [
+         8,
+         4.0
+        ],
+        [
+         10,
+         4.0
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "Reverse rate",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         1.9
+        ],
+        [
+         2,
+         2.9
+        ],
+        [
+         3,
+         3.45
+        ],
+        [
+         4,
+         3.75
+        ],
+        [
+         5,
+         3.93
+        ],
+        [
+         6,
+         4.0
+        ],
+        [
+         8,
+         4.0
+        ],
+        [
+         10,
+         4.0
+        ]
+       ],
+       "mode": "curve",
+       "dash": true
+      }
+     ],
+     "marks": [
+      {
+       "x": 6,
+       "y": 4.0,
+       "text": "rates equal"
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "exam",
+    "text": "To show from a graph that equilibrium has been reached, point to where the concentration (or pressure) curves become flat, or where the forward and reverse rate curves meet and stay together."
+   },
+   "covers": [
+    "7.1.A.4",
+    "7.1.A.3"
+   ]
+  },
+  {
+   "heading": "Telling equilibrium apart from things that only look like it",
+   "body": "<p>Two situations can fool you.</p><ul><li><b>A reaction that has gone to completion.</b> If one reactant is completely used up, the concentrations also stop changing. The difference is that at equilibrium every species, reactants included, is still present, and both reactions are still running. When a question says that a reactant is no longer detectable, the reaction went to completion; it did not reach equilibrium (as far as we can measure).</li><li><b>A reaction that is just very slow.</b> A mixture of H<sub>2</sub> and O<sub>2</sub> at room temperature shows no change for years, but it is nowhere near equilibrium; a spark makes it react explosively. Constant properties over a short observation can mean slow kinetics rather than equilibrium.</li></ul><p>A good test of true equilibrium is the one in the previous section: the same final mixture is reached whether you start from the reactant side or from the product side.</p><p>A <b>catalyst</b> speeds up both the forward and the reverse reactions, so equilibrium arrives sooner. It does not change the equilibrium concentrations. On a concentration–time graph the catalyzed curves flatten earlier but at the same final values.</p>",
+   "covers": [
+    "7.1.A.2"
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "reversible process",
+   "def": "A physical or chemical change that can proceed in both directions; it is written with the double arrow ⇌."
+  },
+  {
+   "term": "forward reaction",
+   "def": "The reaction read from left to right in the equation: reactants forming products."
+  },
+  {
+   "term": "reverse reaction",
+   "def": "The reaction read from right to left: products re-forming reactants."
+  },
+  {
+   "term": "chemical equilibrium",
+   "def": "The state of a closed system in which the concentrations or partial pressures of all reactants and products remain constant over time."
+  },
+  {
+   "term": "dynamic equilibrium",
+   "def": "An equilibrium in which the forward and reverse processes continue at equal rates, so there is no net change even though particles keep reacting."
+  },
+  {
+   "term": "closed system",
+   "def": "A system that no matter can enter or leave, such as a sealed flask; needed for an equilibrium to be established."
+  },
+  {
+   "term": "partial pressure",
+   "def": "The pressure that one gas in a mixture would exert on its own in the same volume and at the same temperature; for gases it is used like a concentration."
+  },
+  {
+   "term": "net change",
+   "def": "The overall, observable change in the amount of a substance: the amount made by one direction minus the amount used by the other."
+  },
+  {
+   "term": "absorption and desorption",
+   "def": "A gas entering a liquid (or attaching to a surface) and the reverse process of leaving it."
+  },
+  {
+   "term": "proton transfer",
+   "def": "An acid–base reaction: an H<sup>+</sup> ion moves from an acid to a base; it can also move back."
+  },
+  {
+   "term": "electron transfer",
+   "def": "A redox reaction: electrons move from the substance oxidized to the substance reduced; the reverse transfer can also occur."
+  }
+ ],
+ "examples": [
+  {
+   "title": "When does the reaction reach equilibrium?",
+   "problem": "<p>Sulfur dioxide and oxygen are sealed in a rigid container at constant temperature and react: 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g). The partial pressures are measured over time (table). (a) When is equilibrium reached? (b) Show that the changes agree with the coefficients. (c) Did the reaction go to completion?</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Partial pressures in atmospheres at 0, 10, 20, 30, 40 and 50 minutes. SO2: 1.00, 0.60, 0.40, 0.32, 0.30, 0.30. O2: 0.50, 0.30, 0.20, 0.16, 0.15, 0.15. SO3: 0, 0.40, 0.60, 0.68, 0.70, 0.70. Total: 1.50, 1.30, 1.20, 1.16, 1.15, 1.15.",
+     "headers": [
+      "Time (min)",
+      "SO<sub>2</sub> (atm)",
+      "O<sub>2</sub> (atm)",
+      "SO<sub>3</sub> (atm)",
+      "Total (atm)"
+     ],
+     "rows": [
+      [
+       "0",
+       "1.00",
+       "0.50",
+       "0",
+       "1.50"
+      ],
+      [
+       "10",
+       "0.60",
+       "0.30",
+       "0.40",
+       "1.30"
+      ],
+      [
+       "20",
+       "0.40",
+       "0.20",
+       "0.60",
+       "1.20"
+      ],
+      [
+       "30",
+       "0.32",
+       "0.16",
+       "0.68",
+       "1.16"
+      ],
+      [
+       "40",
+       "0.30",
+       "0.15",
+       "0.70",
+       "1.15"
+      ],
+      [
+       "50",
+       "0.30",
+       "0.15",
+       "0.70",
+       "1.15"
+      ]
+     ],
+     "caption": "Partial pressures of each gas and the total pressure, in atm."
+    }
+   ],
+   "steps": [
+    "<p>Look for the time after which nothing changes. Every partial pressure is the same at 40 min and at 50 min, and they were still changing between 30 and 40 min. So equilibrium is reached by 40 min (some time between 30 and 40 min).</p>",
+    "<p>Check the stoichiometry using the total change from 0 to 40 min: SO<sub>2</sub> falls by 1.00 − 0.30 = 0.70 atm, O<sub>2</sub> falls by 0.50 − 0.15 = 0.35 atm, and SO<sub>3</sub> rises by 0.70 atm. The ratio 0.70 : 0.35 : 0.70 is 2 : 1 : 2, matching the coefficients. (At constant temperature and volume, partial pressure is proportional to moles, so pressure changes follow the coefficients.)</p>",
+    "<p>Notice the total pressure. Three moles of gas become two, so the total pressure falls as the reaction proceeds, and it becomes constant (1.15 atm) at the same time as the individual pressures. A constant total pressure is an observable sign of equilibrium for this reaction.</p>",
+    "<p>Completion would mean a reactant runs out. At equilibrium both SO<sub>2</sub> (0.30 atm) and O<sub>2</sub> (0.15 atm) are still present along with SO<sub>3</sub>, so the reaction did not go to completion: it reached equilibrium with all three gases present.</p>"
+   ],
+   "answer": "Equilibrium is reached by 40 min; the changes 0.70 : 0.35 : 0.70 atm are in the 2 : 1 : 2 ratio; it did not go to completion, because SO<sub>2</sub> and O<sub>2</sub> remain."
+  },
+  {
+   "title": "Explaining a tracer experiment (free-response style)",
+   "problem": "<p>Solid lead(II) iodide is stirred with water until no more dissolves, and excess PbI<sub>2</sub>(s) remains at the bottom. A small amount of solid PbI<sub>2</sub> made with radioactive iodine is then added. After an hour, the concentration of I<sup>−</sup> in the solution is unchanged, but the solution is radioactive. Explain these two observations in terms of the processes occurring at the particle level.</p>",
+   "steps": [
+    "<p>Identify the equilibrium: PbI<sub>2</sub>(s) ⇌ Pb<sup>2+</sup>(aq) + 2 I<sup>−</sup>(aq). A saturated solution in contact with excess solid is at equilibrium.</p>",
+    "<p>Explain the constant concentration (claim + reasoning): at equilibrium, ions dissolve from the solid at the same rate as ions in solution crystallize onto the solid, so there is no net change in [I<sup>−</sup>].</p>",
+    "<p>Explain the radioactivity: because the equilibrium is dynamic, dissolving continues even though the solution is saturated. Radioactive I<sup>−</sup> ions leave the added crystals and enter the solution, while an equal number of ordinary ions from the solution crystallize.</p>",
+    "<p>Connect the two observations: the exchange changes <i>which</i> ions are in solution but not <i>how many</i>, which is exactly what equal forward and reverse rates predict.</p>"
+   ],
+   "answer": "Dissolving and crystallizing continue at equal rates, so [I<sup>−</sup>] stays constant while radioactive ions trade places with ordinary ones."
+  },
+  {
+   "title": "Reading a concentration graph",
+   "problem": "<p>Look at the left concentration–time graph in this lesson (0.100 M N<sub>2</sub>O<sub>4</sub> at the start). (a) Which curve is NO<sub>2</sub>, and how can you tell without the legend? (b) Is the forward rate greater than, less than or equal to the reverse rate at 2 min? At 8 min? (c) A student says that at equilibrium [N<sub>2</sub>O<sub>4</sub>] = [NO<sub>2</sub>]. Evaluate the claim.</p>",
+   "steps": [
+    "<p>(a) In N<sub>2</sub>O<sub>4</sub> ⇌ 2 NO<sub>2</sub>, the product starts at zero and its concentration must change twice as much as that of the reactant. The curve that starts at 0 and rises by 0.080 M (while the other falls by 0.040 M) is NO<sub>2</sub>.</p>",
+    "<p>(b) At 2 min the curves are still changing: N<sub>2</sub>O<sub>4</sub> is decreasing and NO<sub>2</sub> increasing, so there is a net forward change and the forward rate is greater than the reverse rate. At 8 min both curves are flat, so the system is at equilibrium and the two rates are equal (and not zero).</p>",
+    "<p>(c) The claim is incorrect. At equilibrium [N<sub>2</sub>O<sub>4</sub>] = 0.060 M and [NO<sub>2</sub>] = 0.080 M. They are constant, not equal.</p>"
+   ],
+   "answer": "The NO<sub>2</sub> curve rises by twice as much as N<sub>2</sub>O<sub>4</sub> falls; forward rate &gt; reverse rate at 2 min, equal at 8 min; equilibrium concentrations are constant but not equal (0.060 M vs 0.080 M)."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "At equilibrium, the forward and reverse reactions stop.",
+   "right": "Both reactions continue at equal rates; only the net change stops. On a rate graph the two rates are equal and above zero."
+  },
+  {
+   "wrong": "At equilibrium, the concentrations of reactants and products are equal.",
+   "right": "They are constant, not equal. The equilibrium mixture may be mostly products, mostly reactants or anything in between."
+  },
+  {
+   "wrong": "A reaction at equilibrium has used up all of its limiting reactant.",
+   "right": "At equilibrium reactants and products are present together; a reaction that consumed a reactant completely went to completion instead."
+  },
+  {
+   "wrong": "Water evaporating from an open beaker reaches equilibrium when the beaker is empty.",
+   "right": "Equilibrium needs a closed system. In an open beaker the vapor escapes, condensation cannot keep up and the liquid evaporates completely."
+  },
+  {
+   "wrong": "Equilibrium is reached when the concentration curves cross on a graph.",
+   "right": "Crossing only means the two concentrations are momentarily equal. Equilibrium is reached where the curves become flat."
+  },
+  {
+   "wrong": "Any mixture whose properties are not changing must be at equilibrium.",
+   "right": "A very slow reaction can also look unchanging. True equilibrium is reached from either direction and has both reactions running at equal rates."
+  }
+ ],
+ "details": [
+  "The double arrow ⇌ signals a reversible process; a single arrow → is used when the reaction goes essentially to completion.",
+  "Equilibrium is established only in a closed system at constant temperature.",
+  "On a concentration–time graph, the curves of all species become flat at the same time.",
+  "The sizes of the concentration changes before equilibrium follow the coefficients of the balanced equation (here [NO<sub>2</sub>] rises 2 M for every 1 M drop in [N<sub>2</sub>O<sub>4</sub>]); the equilibrium concentrations themselves do not.",
+  "At constant volume and temperature, partial pressure is proportional to moles, so partial-pressure changes also follow the coefficients.",
+  "For a gas reaction in which the number of moles of gas changes, a constant total pressure (at constant volume and temperature) shows that equilibrium has been reached.",
+  "Starting from the reactant side or the product side with the same atoms, at the same temperature and volume, leads to the same equilibrium mixture.",
+  "A catalyst makes the system reach equilibrium faster but does not change the equilibrium concentrations.",
+  "A saturated solution in contact with undissolved solid is an equilibrium between dissolving and crystallizing; liquid and vapor in a sealed container are an equilibrium between evaporation and condensation.",
+  "Equal rates does not mean equal rate constants or equal amounts; it means the number of particles converted each way per second is the same."
+ ],
+ "exam": "<p>Multiple-choice questions on this topic describe an experiment (a sealed flask, a saturated solution, a closed bottle) or show a graph of concentration, partial pressure or rate versus time, and ask when equilibrium is reached or what is true at equilibrium. The trap choices are always the same: \"the reactions have stopped\", \"the concentrations are equal\", and \"the reactant has been used up\". Another favorite asks which curve belongs to which species: use the coefficients (the species with the larger coefficient changes more) and the starting values.</p><p>In free-response questions you may be asked to explain why a property such as color, pressure or the mass of a solid stays constant. A full answer names the two opposing processes, states that they occur at equal rates, and concludes that there is therefore no net change in concentration. Writing only \"because it is at equilibrium\" does not earn the point; the reasoning about equal rates does.</p>",
+ "checks": [
+  {
+   "q": "<p>A sealed flask contains a brown mixture of NO<sub>2</sub>(g) and N<sub>2</sub>O<sub>4</sub>(g) at constant temperature. Which observation is the best evidence that the system has reached equilibrium?</p>",
+   "choices": [
+    "The intensity of the brown color no longer changes.",
+    "The concentrations of NO<sub>2</sub> and N<sub>2</sub>O<sub>4</sub> are equal.",
+    "No N<sub>2</sub>O<sub>4</sub> molecules are decomposing any more.",
+    "The NO<sub>2</sub> has been completely consumed."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. A constant color means [NO<sub>2</sub>] is constant, which is the observable sign of equilibrium.",
+    "Equilibrium concentrations are constant, not equal; equal concentrations would be a coincidence and do not show equilibrium.",
+    "Equilibrium is dynamic; N<sub>2</sub>O<sub>4</sub> keeps decomposing, matched by NO<sub>2</sub> combining at the same rate.",
+    "At equilibrium both substances are present; if NO<sub>2</sub> were gone the flask would be colorless and the reaction would have gone to completion."
+   ]
+  },
+  {
+   "q": "<p>For A(g) ⇌ 2 B(g) started with only A, which graph feature marks the moment equilibrium is reached?</p>",
+   "choices": [
+    "The point where the [A] and [B] curves cross",
+    "The point where the [A] and [B] curves both become flat",
+    "The point where [B] reaches twice the starting [A]"
+   ],
+   "answer": 1,
+   "rationales": [
+    "Crossing curves only mean the concentrations are equal at that instant; they may still be changing afterward.",
+    "Correct. Equilibrium is where the concentrations stop changing, which is where all curves flatten.",
+    "That would mean all of A was converted into B, which is completion, not equilibrium; at equilibrium some A remains."
+   ]
+  },
+  {
+   "q": "<p>Excess solid NaCl sits at the bottom of a beaker of saturated NaCl solution at constant temperature. Which statement describes what is happening?</p>",
+   "choices": [
+    "Nothing: the solution is saturated, so dissolving has stopped.",
+    "NaCl keeps dissolving, so [Na<sup>+</sup>] slowly increases.",
+    "Dissolving and crystallizing continue at equal rates, so [Na<sup>+</sup>] is constant.",
+    "Crystallizing is faster than dissolving, so the mass of solid increases."
+   ],
+   "answer": 2,
+   "rationales": [
+    "This treats equilibrium as static. Ions keep leaving and rejoining the crystal; only the net change is zero.",
+    "If dissolving outpaced crystallizing the solution would not be saturated; in a saturated solution the concentration no longer rises.",
+    "Correct. A saturated solution with excess solid is a dynamic equilibrium: the two processes balance, so the concentration is constant.",
+    "Unequal rates would mean the system is not at equilibrium; at equilibrium the mass of solid stays constant."
+   ]
+  },
+  {
+   "q": "<p>Flask 1 starts with 0.20 M HI(g) only. Flask 2, at the same temperature and volume, starts with 0.10 M H<sub>2</sub>(g) and 0.10 M I<sub>2</sub>(g) only. The reaction is H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g). How do the equilibrium mixtures compare?</p>",
+   "choices": [
+    "Flask 1 ends with more HI, because it started with HI.",
+    "They end with the same concentrations, because they contain the same atoms at the same temperature.",
+    "Flask 2 ends with more HI, because only the forward reaction occurs in flask 2."
+   ],
+   "answer": 1,
+   "rationales": [
+    "The starting side does not matter: 0.20 M HI contains the same H and I atoms as 0.10 M H<sub>2</sub> + 0.10 M I<sub>2</sub>, so both reach the same mixture.",
+    "Correct. Equilibrium can be approached from either direction; with the same atoms, volume and temperature, the same equilibrium mixture results.",
+    "Once HI forms in flask 2 the reverse reaction also occurs; both flasks end with the forward and reverse rates equal at the same concentrations."
+   ]
+  },
+  {
+   "q": "<p>A student places water in an open dish and finds that after two days the dish is dry. A second sample of water in a sealed jar still has liquid after two months. Which explanation is correct?</p>",
+   "choices": [
+    "The sealed jar is a closed system, so condensation can match evaporation and a constant vapor pressure is reached.",
+    "Evaporation stops in the sealed jar because the jar is full of vapor.",
+    "The water in the jar cannot evaporate because the lid raises its boiling point."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. In the closed jar vapor accumulates until molecules condense as fast as they evaporate; in the open dish the vapor escapes, so condensation never catches up.",
+    "Evaporation continues in the jar; it is balanced by condensation at an equal rate. Saying it stops describes a static, not a dynamic, state.",
+    "The lid does not stop evaporation; the difference is that the jar is a closed system in which the reverse process (condensation) can keep pace."
+   ]
+  }
+ ],
+ "summary": [
+  "Many physical and chemical processes are reversible: phase changes, gases dissolving, salts dissolving, proton transfer and electron transfer.",
+  "In a closed system at constant temperature, a reversible process reaches equilibrium, where no observable property changes.",
+  "At equilibrium reactants and products are both present, and their concentrations or partial pressures are constant, not equal.",
+  "Equilibrium is dynamic: the forward and reverse processes continue at equal rates, so there is no net change.",
+  "On a concentration or pressure graph, equilibrium starts where all curves become flat; on a rate graph, where the two rates become equal (and stay above zero).",
+  "The same equilibrium is reached from the reactant side or the product side, and a catalyst only makes it arrive sooner."
+ ]
+}

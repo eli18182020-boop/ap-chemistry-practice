@@ -1,0 +1,674 @@
+{
+  "kind": "lesson",
+  "topic": "5.1",
+  "minutes": 25,
+  "hook": "A steel nail takes months to rust, steel wool glowing in pure oxygen burns in seconds, and milk spoils in days on the counter but weeks in the refrigerator. Chemists call the study of how fast reactions go <b>kinetics</b>: what does \"how fast\" mean in numbers, and what controls it?",
+  "goals": [
+    "Calculate the average rate of a reaction from concentration–time data, and estimate an instantaneous rate from the slope of a tangent on a concentration–time graph",
+    "Calculate the rate of appearance or disappearance of any species from the rate of another, using the coefficients of the balanced equation",
+    "Explain, at the particle level, how reactant concentration, temperature, surface area and a catalyst change the rate of a reaction",
+    "Distinguish how fast a reaction goes from how much product it makes",
+    "Identify experimental measurements that can be used to follow a reaction over time"
+  ],
+  "builds": [
+    "4.5",
+    "3.5",
+    "3.13"
+  ],
+  "sections": [
+    {
+      "heading": "What a reaction rate is",
+      "body": "<p>Every reaction turns reactants into products, but some do it in a microsecond (an explosion) and some take centuries (the slow fading of a painting). <b>Kinetics</b> is the part of chemistry that measures and explains how fast that conversion happens. Thermodynamics (Units 6 and 9) tells you whether a reaction <i>can</i> happen; kinetics tells you how quickly it <i>does</i>.</p><p>The <b>rate</b> of a reaction is the amount of a reactant used up, or the amount of a product made, per unit of time. Because most reactions we study happen in a solution or a closed container of gas, we express the amount as a molar concentration, so a rate has units of molarity per time: <b>M/s</b>, which is the same as mol/(L·s). Slow reactions may be reported in M/min or M/h.</p><p>For a reactant A, the concentration goes down, so the change Δ[A] is negative. To keep rates positive, the rate of disappearance carries a minus sign:</p><ul><li>rate of disappearance of A = −Δ[A]/Δt</li><li>rate of appearance of a product C = +Δ[C]/Δt</li></ul><p>Both expressions give a positive number. A rate is like the speed of a car: it is always reported as a positive number, and the word <i>disappearance</i> or <i>appearance</i> tells you which way the concentration is moving.</p><p>At the particle level, a rate counts events. A rate of 2.0 × 10<sup>−3</sup> M/s means that in every liter, 2.0 × 10<sup>−3</sup> mol of reactant particles (about 1.2 × 10<sup>21</sup> particles) are converted to product every second, one successful collision at a time.</p>",
+      "callout": {
+        "kind": "key",
+        "text": "Rate = change in concentration ÷ change in time, reported as a positive number in M/s; reactant concentrations fall and product concentrations rise."
+      },
+      "covers": [
+        "5.1.A.1"
+      ]
+    },
+    {
+      "heading": "Reading rates from a concentration–time graph",
+      "body": "<p>If you measure the concentration of a reactant at many times and plot it, you get a <b>concentration–time graph</b>. For most reactions the reactant curve falls steeply at first and then flattens, and a product curve rises steeply at first and then levels off. The flattening tells you the rate is <b>decreasing</b>: as reactant particles are used up, fewer of them are left to collide and react each second.</p><p>Three kinds of rate can be read from such data:</p><ul><li><b>Average rate</b> over an interval: the change in concentration between two times divided by the time between them, Δ[A]/Δt (with a minus sign for a reactant). Graphically it is the slope of the straight line (the secant) joining the two points. Its value depends on which interval you choose.</li><li><b>Instantaneous rate</b> at a particular time: the slope of the <b>tangent</b> to the curve at that time, the straight line that just touches the curve there. Report its magnitude: a reactant's tangent slopes downward, but its rate of disappearance is positive.</li><li><b>Initial rate</b>: the instantaneous rate at t = 0. For a typical reaction this is the fastest rate of the whole run, because reactant concentrations are highest at the start.</li></ul><p>The graph below shows a reactant being consumed; the dashed line is the tangent at t = 1000 s. Steeper tangent means faster rate; a flat curve (slope zero) means the concentrations are no longer changing, either because a reactant has run out or because the system has reached equilibrium (Unit 7).</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Concentration of hydrogen peroxide versus time. The curve starts at 1.00 M at 0 s and falls ever more gently: 0.50 M at 1000 s, 0.25 M at 2000 s, 0.125 M at 3000 s and about 0.06 M at 4000 s. A dashed straight tangent line touches the curve at 1000 s and 0.50 M; it crosses the vertical axis at about 0.85 M and the time axis at about 2440 s.",
+          "xLabel": "Time (s)",
+          "yLabel": "[H<sub>2</sub>O<sub>2</sub>] (M)",
+          "x": {
+            "min": 0,
+            "max": 4000,
+            "ticks": [
+              0,
+              500,
+              1000,
+              1500,
+              2000,
+              2500,
+              3000,
+              3500,
+              4000
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0,
+            "ticks": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1.0
+            ]
+          },
+          "series": [
+            {
+              "name": "[H<sub>2</sub>O<sub>2</sub>]",
+              "pts": [
+                [
+                  0,
+                  1.0
+                ],
+                [
+                  250,
+                  0.8409
+                ],
+                [
+                  500,
+                  0.7071
+                ],
+                [
+                  750,
+                  0.5946
+                ],
+                [
+                  1000,
+                  0.5
+                ],
+                [
+                  1250,
+                  0.4204
+                ],
+                [
+                  1500,
+                  0.3536
+                ],
+                [
+                  1750,
+                  0.2973
+                ],
+                [
+                  2000,
+                  0.25
+                ],
+                [
+                  2250,
+                  0.2102
+                ],
+                [
+                  2500,
+                  0.1768
+                ],
+                [
+                  2750,
+                  0.1487
+                ],
+                [
+                  3000,
+                  0.125
+                ],
+                [
+                  3250,
+                  0.1051
+                ],
+                [
+                  3500,
+                  0.0884
+                ],
+                [
+                  3750,
+                  0.0743
+                ],
+                [
+                  4000,
+                  0.0625
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Tangent at 1000 s",
+              "pts": [
+                [
+                  0,
+                  0.8466
+                ],
+                [
+                  2443,
+                  0
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 1000,
+              "y": 0.5,
+              "text": "P"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "To read an instantaneous rate, pick two points far apart on the tangent line (not on the curve), find rise ÷ run, and report the magnitude with units."
+      },
+      "covers": [
+        "5.1.A.1"
+      ]
+    },
+    {
+      "heading": "How rates are measured in the lab",
+      "body": "<p>You cannot count molecules directly, so chemists follow a reaction by measuring a property that changes as reactants become products, at known times. Common choices:</p><ul><li><b>Color.</b> If one species absorbs visible light, a spectrophotometer measures its absorbance, which is proportional to its concentration (Beer's law, A = εbc, topic 3.13). The fading of a purple dye can be followed second by second.</li><li><b>Gas volume or pressure.</b> If a gas is produced, collect it in a syringe or measure the pressure rise in a closed flask. At constant volume and temperature, the partial pressure of a gas is proportional to its concentration (P = (n/V)RT).</li><li><b>Mass.</b> An open flask loses mass as a gas such as CO<sub>2</sub> escapes; weigh it on a balance over time.</li><li><b>pH or conductivity.</b> If H<sup>+</sup> or ions are made or used, a pH meter or conductivity probe follows them.</li><li><b>Sampling and titration.</b> Remove small samples at intervals, stop the reaction (for example by cooling or diluting), and titrate.</li></ul><p>Whatever is measured is converted into concentration of one species versus time. Once you know how one species changes, the balanced equation tells you how all the others change, as the next section shows.</p>",
+      "covers": [
+        "5.1.A.1"
+      ]
+    },
+    {
+      "heading": "Relating the rates of different species",
+      "body": "<p>The coefficients of the balanced equation fix the mole ratios in which species react and form (Unit 4), and those same ratios hold for every second of the reaction. Take</p><p>N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g)</p><p>Every time one N<sub>2</sub> molecule reacts, three H<sub>2</sub> molecules react and two NH<sub>3</sub> molecules form. So in any time interval, H<sub>2</sub> disappears three times as fast as N<sub>2</sub>, and NH<sub>3</sub> appears twice as fast as N<sub>2</sub> disappears. If N<sub>2</sub> is consumed at 0.010 M/s, then H<sub>2</sub> is consumed at 0.030 M/s and NH<sub>3</sub> forms at 0.020 M/s.</p><p>To convert, multiply by the coefficient ratio, exactly as in a stoichiometry problem:</p><p>rate for species wanted = rate for species given × (coefficient of species wanted ÷ coefficient of species given)</p><p>Because each species has its own rate, a statement such as \"the rate is 0.010 M/s\" is ambiguous unless it names the species. Chemists remove the ambiguity by defining a single <b>rate of reaction</b>: divide each species' rate by its coefficient. For a general reaction aA + bB → cC + dD,</p><p>rate of reaction = −(1/a)Δ[A]/Δt = −(1/b)Δ[B]/Δt = (1/c)Δ[C]/Δt = (1/d)Δ[D]/Δt</p><p>For the ammonia reaction above, the rate of reaction is 0.010 M/s whichever species you measure: 0.030/3 = 0.020/2 = 0.010/1. Read questions carefully: \"rate of disappearance of H<sub>2</sub>\" and \"rate of the reaction\" are different numbers whenever the coefficient of H<sub>2</sub> is not 1.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "Do not flip the ratio. A species with a larger coefficient changes faster: multiply by (coefficient wanted ÷ coefficient given), and check that the bigger coefficient gets the bigger rate."
+      },
+      "covers": [
+        "5.1.A.2"
+      ]
+    },
+    {
+      "heading": "Concentration and surface area: more collisions per second",
+      "body": "<p>Particles can react only when they collide (the full collision model comes in topic 5.5). Anything that makes reactant particles meet more often speeds the reaction up.</p><p><b>Concentration.</b> Put more reactant particles in the same volume and each particle has more neighbors to hit, so the number of collisions per second rises. In the diagram below, the right-hand box has twice as many A particles and twice as many B particles as the left-hand box; each A has twice as many B particles to collide with and there are twice as many A particles doing the colliding, so A–B collisions happen about four times as often. For a gas, raising the <b>partial pressure</b> (for example by compressing the gas into a smaller volume) raises its concentration in the same way.</p><p><b>Surface area.</b> When one reactant is a solid, only the particles on its surface can be reached by the other reactant. Grinding a lump into a powder exposes far more surface particles, so more collisions happen each second. That is why powdered zinc fizzes faster in acid than a zinc pellet of the same mass, why fine flour dust or coal dust can explode while a sack of flour or a lump of coal burns slowly, and why chewing food speeds digestion. Stirring helps a reaction at a surface for a related reason: it carries fresh reactant to the surface.</p><p>The exception you will meet in topic 5.2: if a reaction is <i>zeroth order</i> in some reactant, changing that reactant's concentration has no effect on the rate.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Two boxes of gas particles of equal size. The left box, labeled Lower concentration, holds 4 A particles and 4 B particles. The right box, labeled Higher concentration, holds 8 A particles and 8 B particles.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 0.9,
+              "tone": 1
+            },
+            "B": {
+              "label": "B",
+              "size": 0.9,
+              "tone": 3
+            }
+          },
+          "boxes": [
+            {
+              "title": "Lower concentration",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "A"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "Higher concentration",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "A"
+                  ],
+                  "n": 8
+                },
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 8
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Concentration and surface area change how often particles collide, not how much energy each collision has. Do not explain them with energy."
+      },
+      "covers": [
+        "5.1.A.3"
+      ]
+    },
+    {
+      "heading": "Temperature and catalysts: more collisions that succeed",
+      "body": "<p>Not every collision produces products. A collision succeeds only if the particles hit with at least a minimum energy, the <b>activation energy</b> (E<sub>a</sub>), and in a suitable orientation (topics 5.5 and 5.6).</p><p><b>Temperature.</b> Temperature measures the average kinetic energy of the particles (topic 3.5). In any sample the particles have a spread of energies, shown by a Maxwell–Boltzmann distribution. Heating the sample shifts that spread toward higher energies, so a much larger <b>fraction</b> of collisions have energy equal to or greater than E<sub>a</sub>: the shaded area beyond E<sub>a</sub> in the figure is larger for the hotter sample T<sub>2</sub>. Hot particles also move faster and collide a little more often, but the larger fraction of energetic collisions is the main reason. For many reactions near room temperature, a 10 °C rise roughly doubles the rate; treat that only as a rough rule. Refrigerating food slows the reactions of spoilage; cooking speeds the reactions that turn raw food into cooked food.</p><p><b>Catalysts.</b> A <b>catalyst</b> is a substance that increases the rate of a reaction without being used up overall. It provides a different pathway (mechanism) with a lower activation energy, so at the same temperature a larger fraction of collisions can succeed. Enzymes are the catalysts of living cells; the catalytic converter in a car uses metals such as platinum. You will study how catalysts work in topic 5.11.</p><p><b>Other factors.</b> The identity of the reactants matters (ions of opposite charge in solution often react almost instantly, while reactions that break strong covalent bonds are often slow), and so can the solvent and, for some reactions, light. These are the \"other environmental factors\" that a question may describe.</p>",
+      "figures": [
+        {
+          "type": "mb",
+          "alt": "Maxwell–Boltzmann distributions of kinetic energy for the same gas at a lower temperature T1 and a higher temperature T2. The T2 curve peaks at a higher energy and is lower and broader. A dashed vertical line marks the activation energy Ea, well to the right of both peaks; the area under each curve to the right of Ea is shaded, and the shaded area is clearly larger for T2.",
+          "xLabel": "Kinetic energy",
+          "yLabel": "Number of molecules",
+          "curves": [
+            {
+              "label": "T<sub>1</sub>",
+              "peak": 1.0
+            },
+            {
+              "label": "T<sub>2</sub> (higher)",
+              "peak": 1.5
+            }
+          ],
+          "ea": {
+            "at": 2.4,
+            "label": "E<sub>a</sub>",
+            "shade": true
+          }
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Concentration and surface area increase the frequency of collisions; temperature increases the fraction of collisions with energy ≥ E<sub>a</sub>; a catalyst lowers E<sub>a</sub> by providing a new pathway."
+      },
+      "covers": [
+        "5.1.A.3"
+      ]
+    },
+    {
+      "heading": "Faster does not mean more",
+      "body": "<p>A rate tells you how quickly the products appear, not how much product you end up with. The final amount of product is set by the amount of the <b>limiting reactant</b> (Unit 4), or by the equilibrium position for a reversible reaction (Unit 7). Speeding a reaction up with a powder, a higher temperature or a catalyst makes its product curve steeper at the start, so the curve reaches its final level sooner, but the final level itself does not change when the amounts of reactants are the same.</p><p>The converse matters too: a large concentration change does not mean a fast reaction. On a concentration–time graph, look at the <i>steepness</i> (slope) of the curve to judge the rate, and at the <i>final height</i> of a product curve to judge how much product formed.</p><p>Finally, remember the link between rates and the balanced equation when you read graphs. In 2 H<sub>2</sub>O<sub>2</sub>(aq) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g), the O<sub>2</sub> concentration (or amount) rises half as fast as H<sub>2</sub>O<sub>2</sub> falls, so an O<sub>2</sub> curve is never steeper than the H<sub>2</sub>O<sub>2</sub> curve drawn on the same molar scale.</p>",
+      "covers": [
+        "5.1.A.3",
+        "5.1.A.2"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "kinetics",
+      "def": "The study of how fast reactions occur and of the factors and particle-level events that determine their rates."
+    },
+    {
+      "term": "rate of reaction",
+      "def": "The change in concentration of a reactant or product per unit time, reported as a positive value (usually in M/s); the single rate of reaction divides each species' rate by its coefficient."
+    },
+    {
+      "term": "rate of disappearance",
+      "def": "For a reactant A, −Δ[A]/Δt: how fast its concentration decreases, written as a positive number."
+    },
+    {
+      "term": "rate of appearance",
+      "def": "For a product C, Δ[C]/Δt: how fast its concentration increases."
+    },
+    {
+      "term": "average rate",
+      "def": "The change in concentration between two times divided by the time interval; the slope of the straight line joining two points on a concentration–time graph."
+    },
+    {
+      "term": "instantaneous rate",
+      "def": "The rate at one moment: the magnitude of the slope of the tangent to the concentration–time curve at that time."
+    },
+    {
+      "term": "initial rate",
+      "def": "The instantaneous rate at t = 0, when only the starting concentrations are present; usually the fastest rate of the run."
+    },
+    {
+      "term": "tangent line",
+      "def": "A straight line that touches a curve at one point and has the same slope as the curve at that point."
+    },
+    {
+      "term": "activation energy (E<sub>a</sub>)",
+      "def": "The minimum collision energy needed for reactant particles to react."
+    },
+    {
+      "term": "catalyst",
+      "def": "A substance that increases the rate of a reaction by providing a pathway with a lower activation energy; it is not consumed in the overall reaction."
+    },
+    {
+      "term": "surface area",
+      "def": "For a solid reactant, the area exposed to the other reactants; only particles at the surface can collide with them, so a larger surface area gives more collisions per second."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Average rates from a data table",
+      "problem": "<p>Dinitrogen pentoxide decomposes at a constant temperature in a closed container:</p><p>2 N<sub>2</sub>O<sub>5</sub>(g) → 4 NO<sub>2</sub>(g) + O<sub>2</sub>(g)</p><p>Use the data in the table to find (a) the average rate of disappearance of N<sub>2</sub>O<sub>5</sub> from 0 s to 300 s, (b) the average rates of appearance of NO<sub>2</sub> and of O<sub>2</sub> over the same interval, (c) the rate of reaction over that interval, and (d) the average rate of disappearance of N<sub>2</sub>O<sub>5</sub> from 300 s to 600 s. What does the comparison of (a) and (d) show?</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Concentration of N2O5 versus time: 0.0200 M at 0 s, 0.0120 M at 300 s, 0.0072 M at 600 s, and 0.0043 M at 900 s.",
+          "headers": [
+            "Time (s)",
+            "[N<sub>2</sub>O<sub>5</sub>] (M)"
+          ],
+          "rows": [
+            [
+              "0",
+              "0.0200"
+            ],
+            [
+              "300",
+              "0.0120"
+            ],
+            [
+              "600",
+              "0.0072"
+            ],
+            [
+              "900",
+              "0.0043"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "<p>(a) Find the change in concentration: Δ[N<sub>2</sub>O<sub>5</sub>] = 0.0120 M − 0.0200 M = −0.0080 M. The rate of disappearance carries a minus sign, so rate = −(−0.0080 M)/(300 s) = 2.7 × 10<sup>−5</sup> M/s.</p>",
+        "<p>(b) Use the coefficients. NO<sub>2</sub> has coefficient 4 and N<sub>2</sub>O<sub>5</sub> has 2, so NO<sub>2</sub> appears 4/2 = 2 times as fast: (2.67 × 10<sup>−5</sup> M/s)(4/2) = 5.3 × 10<sup>−5</sup> M/s. O<sub>2</sub> has coefficient 1, so it appears 1/2 as fast: (2.67 × 10<sup>−5</sup> M/s)(1/2) = 1.3 × 10<sup>−5</sup> M/s.</p>",
+        "<p>(c) The rate of reaction is any species' rate divided by its coefficient: (2.67 × 10<sup>−5</sup> M/s)/2 = 1.3 × 10<sup>−5</sup> M/s. Check with NO<sub>2</sub>: (5.33 × 10<sup>−5</sup>)/4 = 1.3 × 10<sup>−5</sup> M/s, the same value.</p>",
+        "<p>(d) From 300 s to 600 s: Δ[N<sub>2</sub>O<sub>5</sub>] = 0.0072 M − 0.0120 M = −0.0048 M, so the rate of disappearance = 0.0048 M/300 s = 1.6 × 10<sup>−5</sup> M/s.</p>",
+        "<p>Compare: the rate fell from 2.7 × 10<sup>−5</sup> M/s to 1.6 × 10<sup>−5</sup> M/s. As N<sub>2</sub>O<sub>5</sub> is used up, its concentration is lower, so fewer molecules decompose per second and the reaction slows.</p>"
+      ],
+      "answer": "(a) 2.7 × 10<sup>−5</sup> M/s; (b) NO<sub>2</sub> 5.3 × 10<sup>−5</sup> M/s, O<sub>2</sub> 1.3 × 10<sup>−5</sup> M/s; (c) 1.3 × 10<sup>−5</sup> M/s; (d) 1.6 × 10<sup>−5</sup> M/s: the rate decreases as N<sub>2</sub>O<sub>5</sub> is consumed."
+    },
+    {
+      "title": "Converting between species' rates",
+      "problem": "<p>In the industrial oxidation of ammonia,</p><p>4 NH<sub>3</sub>(g) + 5 O<sub>2</sub>(g) → 4 NO(g) + 6 H<sub>2</sub>O(g)</p><p>NO is being formed at 0.024 M/s at a certain moment. At that moment, find the rate of disappearance of O<sub>2</sub>, the rate of disappearance of NH<sub>3</sub>, the rate of appearance of H<sub>2</sub>O, and the rate of reaction.</p>",
+      "steps": [
+        "<p>Write each conversion as (coefficient wanted ÷ coefficient given), with NO (coefficient 4) as the species given.</p>",
+        "<p>O<sub>2</sub>: 0.024 M/s × (5/4) = 0.030 M/s. The coefficient of O<sub>2</sub> is larger than that of NO, so its rate is larger, as expected.</p>",
+        "<p>NH<sub>3</sub>: 0.024 M/s × (4/4) = 0.024 M/s, the same as NO because the coefficients are equal.</p>",
+        "<p>H<sub>2</sub>O: 0.024 M/s × (6/4) = 0.036 M/s.</p>",
+        "<p>Rate of reaction: divide any species' rate by its coefficient, 0.024 M/s ÷ 4 = 0.0060 M/s (check: 0.030 ÷ 5 = 0.0060 and 0.036 ÷ 6 = 0.0060).</p>"
+      ],
+      "answer": "O<sub>2</sub> 0.030 M/s; NH<sub>3</sub> 0.024 M/s; H<sub>2</sub>O 0.036 M/s; rate of reaction 0.0060 M/s."
+    },
+    {
+      "title": "An instantaneous rate from a tangent",
+      "problem": "<p>The graph in the section <i>Reading rates from a concentration–time graph</i> shows [H<sub>2</sub>O<sub>2</sub>] during the reaction 2 H<sub>2</sub>O<sub>2</sub>(aq) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g). The dashed tangent at point P (1000 s) passes through about (0 s, 0.85 M) and (2440 s, 0 M). Estimate (a) the rate of disappearance of H<sub>2</sub>O<sub>2</sub> at 1000 s, (b) the rate of appearance of O<sub>2</sub> at 1000 s, and (c) compare (a) with the average rate from 0 s to 2000 s.</p>",
+      "steps": [
+        "<p>(a) The instantaneous rate is the slope of the tangent. Use two points on the tangent line: slope = (0 M − 0.85 M)/(2440 s − 0 s) = −3.5 × 10<sup>−4</sup> M/s. Report the magnitude: H<sub>2</sub>O<sub>2</sub> disappears at about 3.5 × 10<sup>−4</sup> M/s.</p>",
+        "<p>(b) O<sub>2</sub> has coefficient 1 and H<sub>2</sub>O<sub>2</sub> has coefficient 2, so O<sub>2</sub> forms half as fast: (3.5 × 10<sup>−4</sup> M/s)(1/2) = 1.7 × 10<sup>−4</sup> M/s.</p>",
+        "<p>(c) Read the curve: [H<sub>2</sub>O<sub>2</sub>] = 1.00 M at 0 s and 0.25 M at 2000 s. Average rate = (1.00 M − 0.25 M)/(2000 s) = 3.8 × 10<sup>−4</sup> M/s.</p>",
+        "<p>The two values differ because the average rate includes the fast early part of the run and the slower later part; only the tangent gives the rate at one instant.</p>"
+      ],
+      "answer": "(a) about 3.5 × 10<sup>−4</sup> M/s; (b) about 1.7 × 10<sup>−4</sup> M/s; (c) the average rate from 0 to 2000 s is 3.8 × 10<sup>−4</sup> M/s, a different number because it averages over a changing rate."
+    },
+    {
+      "title": "Explaining a rate difference the way the exam wants it",
+      "problem": "<p>Two flasks each contain 50.0 mL of 1.0 M HCl(aq), an excess. A 1.00 g lump of CaCO<sub>3</sub>(s) is added to flask 1 and 1.00 g of powdered CaCO<sub>3</sub>(s) to flask 2, at the same temperature. The volume of CO<sub>2</sub>(g) collected is shown in the graph. (a) Explain why the curve for flask 2 is steeper at the start. (b) Explain why both curves level off at the same volume.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Volume of CO2 collected versus time for two flasks. The powder curve rises steeply and levels off early; the lump curve rises more slowly and levels off later. Both curves level off at the same final volume.",
+          "xLabel": "Time",
+          "yLabel": "Volume of CO<sub>2</sub>",
+          "x": {
+            "min": 0,
+            "max": 14,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "Flask 2 (powder)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.5,
+                  4.0
+                ],
+                [
+                  1,
+                  6.4
+                ],
+                [
+                  1.5,
+                  7.8
+                ],
+                [
+                  2,
+                  8.6
+                ],
+                [
+                  3,
+                  9.3
+                ],
+                [
+                  4,
+                  9.5
+                ],
+                [
+                  6,
+                  9.5
+                ],
+                [
+                  14,
+                  9.5
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Flask 1 (lump)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  2.2
+                ],
+                [
+                  2,
+                  4.0
+                ],
+                [
+                  3,
+                  5.5
+                ],
+                [
+                  4,
+                  6.7
+                ],
+                [
+                  5,
+                  7.6
+                ],
+                [
+                  6,
+                  8.3
+                ],
+                [
+                  7,
+                  8.8
+                ],
+                [
+                  8,
+                  9.15
+                ],
+                [
+                  9,
+                  9.4
+                ],
+                [
+                  10,
+                  9.5
+                ],
+                [
+                  12,
+                  9.5
+                ],
+                [
+                  14,
+                  9.5
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "<p>(a) Claim: the reaction in flask 2 is faster at the start because the powder has a greater surface area.</p>",
+        "<p>Reasoning at the particle level: H<sup>+</sup> ions can react only with CaCO<sub>3</sub> at the surface of the solid. The powder exposes many more surface particles than one lump of the same mass, so more collisions between H<sup>+</sup> and the solid occur per second, and CO<sub>2</sub> is produced faster.</p>",
+        "<p>Link to the evidence: a faster rate of CO<sub>2</sub> formation is a steeper slope on the volume–time graph, which is what flask 2 shows.</p>",
+        "<p>(b) Both flasks contain the same mass of CaCO<sub>3</sub>, and CaCO<sub>3</sub> is the limiting reactant (HCl is in excess). The amount of CO<sub>2</sub> that can form is fixed by the moles of CaCO<sub>3</sub>, so both flasks finish with the same volume of CO<sub>2</sub>; the powder only gets there sooner.</p>"
+      ],
+      "answer": "The powder has more surface area, so H<sup>+</sup> collides with CaCO<sub>3</sub> more often per second (faster rate, steeper curve); the same moles of limiting CaCO<sub>3</sub> give the same final volume of CO<sub>2</sub>."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "For N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub>, if H<sub>2</sub> is used at 0.030 M/s, NH<sub>3</sub> forms at 0.030 × 3/2 = 0.045 M/s.",
+      "right": "Multiply by (coefficient wanted ÷ coefficient given): 0.030 × 2/3 = 0.020 M/s. NH<sub>3</sub> has the smaller coefficient, so it must change more slowly than H<sub>2</sub>."
+    },
+    {
+      "wrong": "The rate of disappearance of a reactant is negative, for example −0.040 M/s.",
+      "right": "Rates are positive; the minus sign in −Δ[A]/Δt cancels the negative Δ[A]. Write \"disappears at 0.040 M/s\"."
+    },
+    {
+      "wrong": "The rate at 20 s is Δ[A]/Δt from 0 s to 20 s.",
+      "right": "That is the average rate over the interval. The rate <i>at</i> 20 s is the slope of the tangent at 20 s."
+    },
+    {
+      "wrong": "Higher concentration makes the particles collide with more energy.",
+      "right": "Higher concentration (or surface area) increases the number of collisions per second; only temperature changes the energy of the collisions."
+    },
+    {
+      "wrong": "Raising the temperature speeds a reaction mainly because the particles collide more often.",
+      "right": "The main reason is that a larger fraction of collisions have energy ≥ E<sub>a</sub>; the small increase in collision frequency is secondary."
+    },
+    {
+      "wrong": "Using powdered solid or adding a catalyst produces more product.",
+      "right": "With the same amounts of reactants, the same amount of product forms; it simply forms sooner. The limiting reactant fixes the final amount."
+    },
+    {
+      "wrong": "The reaction whose reactant concentration drops by more is the faster reaction.",
+      "right": "Judge rate by change per unit time (the slope), not by the total change; a slow reaction can eventually change a lot."
+    }
+  ],
+  "details": [
+    "Units of rate: M/s = mol/(L·s) = mol·L<sup>−1</sup>·s<sup>−1</sup>. Convert M/min to M/s by dividing by 60.",
+    "\"Rate of disappearance of A\", \"rate of appearance of C\" and \"rate of reaction\" are three different quantities whenever coefficients differ; the rate of reaction divides by the coefficient.",
+    "On a concentration–time graph, reactant curves fall and product curves rise; both flatten as the reaction slows, and a horizontal curve means no net change.",
+    "The initial rate is usually the largest rate of a run because reactant concentrations are highest at t = 0.",
+    "Pure solids and pure liquids (such as a solid metal or liquid water as the solvent) have constant concentrations, so a rate is expressed with a dissolved or gaseous species; a solid still affects the rate through its surface area.",
+    "For a gas at constant temperature and volume, partial pressure is proportional to concentration, so a rate can be followed in atm/s or torr/s.",
+    "Compressing a gaseous reaction mixture into a smaller volume raises the reactant concentrations and so the rate; adding an unreactive gas at constant volume leaves the reactant concentrations, and the rate, unchanged.",
+    "Stirring speeds reactions at a solid surface or between layers because it brings fresh reactant particles to the boundary.",
+    "A catalyst is regenerated, so it does not appear in the balanced overall equation; it may be written over the arrow.",
+    "Absorbance is proportional to concentration (A = εbc), so a spectrophotometer reading versus time is a direct way to follow a colored species.",
+    "How fast a reaction goes says nothing about whether it is thermodynamically favored: diamond turning into graphite is favored at room conditions but immeasurably slow.",
+    "Lowering the temperature slows all reactions; that is why food is refrigerated and why samples are cooled (quenched) to stop a reaction before analysis."
+  ],
+  "exam": "<p>Multiple-choice questions give a balanced equation and the rate of one species and ask for the rate of another (watch for the inverted ratio and for \"rate of reaction\" versus \"rate of disappearance\"), or show a concentration–time graph and ask where the rate is greatest, how the rate changes over time, or which curve corresponds to a hotter, more concentrated, powdered or catalyzed run. Free-response questions ask you to calculate an average rate from a table with units, to estimate a rate from a graph, or to <i>explain</i> a difference in rate. An explanation earns the point only if it names the factor and gives the particle-level reason: more collisions per second (concentration, surface area), a greater fraction of collisions with energy ≥ E<sub>a</sub> (temperature), or a lower-E<sub>a</sub> pathway (catalyst). Saying \"the particles move faster\" or \"there is more energy\" without connecting it to collisions does not earn the point.</p>",
+  "checks": [
+    {
+      "q": "<p>For 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 SO<sub>3</sub>(g), SO<sub>3</sub> is forming at 0.060 M/s. At what rate is O<sub>2</sub> being consumed?</p>",
+      "choices": [
+        "0.030 M/s",
+        "0.060 M/s",
+        "0.12 M/s"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. O<sub>2</sub> has coefficient 1 and SO<sub>3</sub> has coefficient 2, so O<sub>2</sub> changes half as fast: 0.060 × 1/2 = 0.030 M/s.",
+        "This treats every species as changing at the same rate, ignoring the coefficients; one O<sub>2</sub> reacts for every two SO<sub>3</sub> formed.",
+        "This inverts the ratio (0.060 × 2/1). The species with the smaller coefficient must change more slowly, not faster."
+      ]
+    },
+    {
+      "q": "<p>A reactant's concentration is plotted against time and the curve falls steeply at first and then flattens. Which statement best explains why the curve flattens?</p>",
+      "choices": [
+        "The rate constant decreases as the reaction proceeds.",
+        "The products block the reactant particles from moving.",
+        "The reactant concentration decreases, so fewer reactant collisions occur each second."
+      ],
+      "answer": 2,
+      "rationales": [
+        "The rate constant is fixed at a given temperature (topic 5.2); what changes is the concentration of reactant.",
+        "Products do not physically block reactants in a gas or solution; this is not the particle-level reason for slowing.",
+        "Correct. As reactant is used up, there are fewer reactant particles per liter, so fewer collisions per second lead to reaction and the slope becomes less steep."
+      ]
+    },
+    {
+      "q": "<p>Two identical samples of magnesium react with excess HCl(aq). Sample 2 is at a higher temperature. Compared with sample 1, sample 2 produces H<sub>2</sub>(g)</p>",
+      "choices": [
+        "faster, and a greater total amount",
+        "faster, and the same total amount",
+        "at the same rate, and a greater total amount"
+      ],
+      "answer": 1,
+      "rationales": [
+        "Temperature changes the rate, not the final amount: the same mass of limiting Mg can make only the same moles of H<sub>2</sub>.",
+        "Correct. More collisions have energy ≥ E<sub>a</sub> at the higher temperature, so H<sub>2</sub> forms faster, but the limiting Mg fixes the total amount.",
+        "Higher temperature does increase the rate; and the total amount is fixed by the limiting reactant, so it cannot increase."
+      ]
+    },
+    {
+      "q": "<p>Which statement gives the main reason that raising the temperature increases the rate of a reaction?</p>",
+      "choices": [
+        "It lowers the activation energy of the reaction.",
+        "It increases the fraction of collisions that have energy equal to or greater than the activation energy.",
+        "It increases the concentration of the reactants.",
+        "It increases the number of reactant particles."
+      ],
+      "answer": 1,
+      "rationales": [
+        "Lowering E<sub>a</sub> is what a catalyst does; heating leaves E<sub>a</sub> unchanged and gives more particles enough energy to exceed it.",
+        "Correct. Heating shifts the energy distribution to higher energies, so a larger fraction of collisions reach E<sub>a</sub>; this effect outweighs the small rise in collision frequency.",
+        "Heating a solution or a rigid container does not change the moles per liter of reactant; concentration is a separate factor.",
+        "The number of particles is fixed by the amounts mixed; heating changes their energies, not their number."
+      ]
+    },
+    {
+      "q": "<p>A gas-phase reaction A(g) + B(g) → C(g) runs in a rigid container. Which change will NOT increase the initial rate?</p>",
+      "choices": [
+        "Adding more A(g) to the container",
+        "Adding argon gas, which does not react, to the container",
+        "Raising the temperature"
+      ],
+      "answer": 1,
+      "rationales": [
+        "More A in the same volume raises [A], so A and B collide more often and the rate increases (unless the reaction is zeroth order in A).",
+        "Correct. In a rigid container, argon raises the total pressure but leaves the moles per liter (and partial pressures) of A and B unchanged, so A–B collisions are no more frequent.",
+        "A higher temperature increases the fraction of collisions with energy ≥ E<sub>a</sub>, so the rate increases."
+      ]
+    }
+  ],
+  "summary": [
+    "Rate is the change in concentration of a reactant or product per unit time, reported as a positive value in M/s; a reactant's rate of disappearance is −Δ[A]/Δt.",
+    "The rates of different species are in the ratio of their coefficients; convert with (coefficient wanted ÷ coefficient given), and the rate of reaction divides each species' rate by its coefficient.",
+    "An average rate is Δ[ ]/Δt between two times; an instantaneous rate is the slope of the tangent at one time; the initial rate is the slope at t = 0.",
+    "Most reactions slow down as they proceed because the reactant concentrations fall.",
+    "Higher concentration (or partial pressure) and greater surface area increase the rate by increasing the frequency of collisions.",
+    "Higher temperature increases the rate mainly by increasing the fraction of collisions with energy ≥ E<sub>a</sub>; a catalyst increases the rate by providing a pathway with a lower E<sub>a</sub>.",
+    "A faster reaction does not make more product: the limiting reactant fixes the final amount."
+  ]
+}

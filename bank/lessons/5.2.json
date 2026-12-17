@@ -1,0 +1,540 @@
+{
+  "kind": "lesson",
+  "topic": "5.2",
+  "minutes": 30,
+  "hook": "Double the amount of one reactant and a reaction might go twice as fast, four times as fast, or not one bit faster. Which one happens cannot be read from the balanced equation; it has to be measured. How do chemists turn a table of measurements into an equation that predicts the rate?",
+  "goals": [
+    "Represent the dependence of rate on concentration with a rate law, rate = k[A]<sup>m</sup>[B]<sup>n</sup>",
+    "Determine the order with respect to each reactant from initial-rate data, including data in which two concentrations change at once",
+    "Calculate the overall order, the value of k and its units, and the rate at new concentrations",
+    "Explain why reaction orders must come from experiment and not from the coefficients of the balanced equation",
+    "Explain how temperature affects the rate constant and how concentration does not"
+  ],
+  "builds": [
+    "5.1",
+    "3.13"
+  ],
+  "sections": [
+    {
+      "heading": "From measurements to a rate equation",
+      "body": "<p>Topic 5.1 showed that a rate is the change in concentration per unit time and that it depends on concentration. To describe that dependence exactly, chemists run experiments. They mix known starting concentrations, follow the amount of a reactant or product over time (by absorbance with a spectrophotometer, by gas pressure or volume, by pH, or by titrating samples), and calculate the rate from those measurements.</p><p>The most useful number from each run is the <b>initial rate</b>, the rate in the first moments after mixing. Two reasons make it the best choice:</p><ul><li>At t = 0 the concentrations are exactly the ones the chemist mixed, so each rate is paired with known concentrations.</li><li>Almost no product has formed yet, so a reverse reaction or a side reaction involving the products cannot distort the measurement.</li></ul><p>A series of such runs, each changing the starting concentrations in a planned way, produces a table of initial concentrations and initial rates. In the AP lab on the fading of crystal violet, for example, absorbance readings taken every few seconds are converted to dye concentrations with Beer's law, and the rate is how fast that concentration falls. The rest of this lesson shows how to turn such a table into a rate law.</p>",
+      "covers": [
+        "5.2.A.1"
+      ]
+    },
+    {
+      "heading": "The form of a rate law",
+      "body": "<p>For a reaction with reactants A and B, experiments almost always show that the rate is proportional to each reactant concentration raised to some power. The equation that says this is the <b>rate law</b> (or rate equation):</p><p><b>rate = k[A]<sup>m</sup>[B]<sup>n</sup></b></p><ul><li>[A] and [B] are the molar concentrations of the reactants.</li><li>The exponents m and n are the <b>orders</b> of the reaction with respect to A and B. They are found by experiment and are usually small whole numbers: 0, 1 or 2 on the AP exam.</li><li>k is the <b>rate constant</b>, a proportionality constant that is fixed for a given reaction at a given temperature.</li></ul><p>A rate law describes the <i>forward</i> reaction at the moment the concentrations have those values, so it is most directly tested with initial rates. Products normally do not appear in it. A catalyst can appear in a rate law even though it is not consumed (topic 5.11), because the rate depends on how much of it is present.</p><p>At the particle level, the order tells you how strongly the collisions that control the rate depend on that species. If the rate-controlling event needs one A particle, doubling [A] doubles the chance of that event each second; if it needs two A particles, doubling [A] quadruples it. You will see in topics 5.4 and 5.8 how a rate law reflects the sequence of molecular steps (the mechanism) by which the reaction happens, and why that sequence is not visible in the overall balanced equation.</p>",
+      "callout": {
+        "kind": "key",
+        "text": "rate = k[A]<sup>m</sup>[B]<sup>n</sup>: the orders m and n come only from experimental data, never from the coefficients of the overall equation."
+      },
+      "covers": [
+        "5.2.A.2"
+      ]
+    },
+    {
+      "heading": "Reaction orders: what the exponents mean",
+      "body": "<p>The <b>order with respect to a reactant</b> is its exponent in the rate law. It tells you how the rate responds when that reactant's concentration changes while everything else is held constant:</p><ul><li><b>Zeroth order</b> (exponent 0): [A]<sup>0</sup> = 1, so changing [A] does not change the rate at all. A is still needed for the reaction to happen and is still used up, but it is left out of the rate law.</li><li><b>First order</b> (exponent 1): the rate is directly proportional to [A]. Double [A] and the rate doubles.</li><li><b>Second order</b> (exponent 2): the rate is proportional to [A]<sup>2</sup>. Double [A] and the rate is multiplied by 2<sup>2</sup> = 4; triple it and the rate is multiplied by 3<sup>2</sup> = 9.</li></ul><p>The <b>overall order</b> is the sum of the exponents. For rate = k[NO]<sup>2</sup>[H<sub>2</sub>], the reaction is second order in NO, first order in H<sub>2</sub> and third order overall.</p><p>The orders frequently differ from the coefficients. For NO<sub>2</sub>(g) + CO(g) → NO(g) + CO<sub>2</sub>(g) at low temperature, the measured rate law is rate = k[NO<sub>2</sub>]<sup>2</sup>: second order in NO<sub>2</sub> although its coefficient is 1, and zeroth order in CO although CO is a reactant. For H<sub>2</sub>(g) + 2 ICl(g) → I<sub>2</sub>(g) + 2 HCl(g), the rate law is rate = k[H<sub>2</sub>][ICl]: first order in ICl although its coefficient is 2. The balanced equation shows only the overall bookkeeping of atoms; the rate depends on the individual molecular steps.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Factor by which the rate changes when one reactant's concentration is changed. Zeroth order: doubled gives times 1, tripled times 1, halved times 1. First order: doubled times 2, tripled times 3, halved times one half. Second order: doubled times 4, tripled times 9, halved times one quarter.",
+          "headers": [
+            "Order in A",
+            "[A] doubled",
+            "[A] tripled",
+            "[A] halved"
+          ],
+          "rows": [
+            [
+              "0",
+              "rate × 1 (no change)",
+              "rate × 1",
+              "rate × 1"
+            ],
+            [
+              "1",
+              "rate × 2",
+              "rate × 3",
+              "rate × ½"
+            ],
+            [
+              "2",
+              "rate × 4",
+              "rate × 9",
+              "rate × ¼"
+            ]
+          ],
+          "caption": "Rate factor = (concentration factor)<sup>order</sup>"
+        },
+        {
+          "type": "xy",
+          "alt": "Sketch of initial rate versus [A] for three orders. Zeroth order is a horizontal line: the rate does not depend on [A]. First order is a straight line through the origin. Second order is an upward-curving parabola through the origin.",
+          "xLabel": "[A]",
+          "yLabel": "Initial rate",
+          "x": {
+            "min": 0,
+            "max": 1,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 1,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "Zeroth order",
+              "pts": [
+                [
+                  0,
+                  0.4
+                ],
+                [
+                  1,
+                  0.4
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            },
+            {
+              "name": "First order",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0.9
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Second order",
+              "pts": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.1,
+                  0.01
+                ],
+                [
+                  0.2,
+                  0.04
+                ],
+                [
+                  0.3,
+                  0.09
+                ],
+                [
+                  0.4,
+                  0.16
+                ],
+                [
+                  0.5,
+                  0.25
+                ],
+                [
+                  0.6,
+                  0.36
+                ],
+                [
+                  0.7,
+                  0.49
+                ],
+                [
+                  0.8,
+                  0.64
+                ],
+                [
+                  0.9,
+                  0.81
+                ],
+                [
+                  1.0,
+                  1.0
+                ]
+              ],
+              "mode": "curve"
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "The rate factor is not the order. If doubling [A] multiplies the rate by 4, the order is 2, because 2<sup>2</sup> = 4."
+      },
+      "covers": [
+        "5.2.A.3"
+      ]
+    },
+    {
+      "heading": "The rate constant k and its units",
+      "body": "<p>The <b>rate constant</b> k is the rate the reaction would have if every concentration in the rate law were 1 M. A larger k means a faster reaction at the same concentrations. Two facts about k are tested constantly:</p><ul><li><b>k does not change when concentrations change.</b> Adding more reactant raises the rate by raising [A], not by changing k. That is why k can be calculated from any trial in a data table and comes out the same.</li><li><b>k depends on temperature</b> (and on the pathway). Raising the temperature increases k for essentially all reactions, because a larger fraction of collisions have at least the activation energy (topics 5.5 and 5.6). A catalyst also gives a larger k, because it provides a pathway with a lower activation energy. A value of k is therefore quoted together with its temperature.</li></ul><p>The units of k are whatever makes the rate come out in M/s. Solve the rate law for k: k = rate/([A]<sup>m</sup>[B]<sup>n</sup>), so the units of k are M/s divided by M raised to the overall order. The table summarizes the result. The pattern is M<sup>1 − (overall order)</sup>·s<sup>−1</sup>, and it works in reverse too: a k given in M<sup>−1</sup>·s<sup>−1</sup> tells you the reaction is second order overall. If time is in minutes, replace s with min.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Units of the rate constant by overall order, with rate in M/s. Zeroth order, rate = k: units M/s. First order, rate = k[A]: units s^−1. Second order, rate = k[A]^2 or k[A][B]: units M^−1·s^−1. Third order, rate = k[A]^2[B]: units M^−2·s^−1.",
+          "headers": [
+            "Overall order",
+            "Example rate law",
+            "Units of k"
+          ],
+          "rows": [
+            [
+              "0",
+              "rate = k",
+              "M/s (M·s<sup>−1</sup>)"
+            ],
+            [
+              "1",
+              "rate = k[A]",
+              "s<sup>−1</sup>"
+            ],
+            [
+              "2",
+              "rate = k[A]<sup>2</sup> or k[A][B]",
+              "M<sup>−1</sup>·s<sup>−1</sup>"
+            ],
+            [
+              "3",
+              "rate = k[A]<sup>2</sup>[B]",
+              "M<sup>−2</sup>·s<sup>−1</sup>"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Derive units instead of memorizing them: write k = (M/s)/M<sup>overall order</sup> and cancel."
+      },
+      "covers": [
+        "5.2.A.4"
+      ]
+    },
+    {
+      "heading": "The method of initial rates",
+      "body": "<p>The standard way to find orders is to compare initial rates from trials that differ in only one starting concentration. Because everything else is the same, any change in rate must be caused by that one concentration. The procedure:</p><ol><li>Find two trials in which the concentration of A changes and the concentrations of all other reactants are identical.</li><li>Find the factor by which [A] changes (the larger value divided by the smaller) and the factor by which the rate changes, using the same two trials in the same order.</li><li>Solve (rate factor) = ([A] factor)<sup>m</sup> for m. With doubling, a rate factor of 1, 2 or 4 means m = 0, 1 or 2; with tripling, 1, 3 or 9.</li><li>Repeat for each other reactant, using a different pair of trials.</li><li>Write the rate law with the orders you found, then substitute the concentrations and rate of any one trial to calculate k, with units.</li></ol><p>Written as an equation for two trials 1 and 2 in which only [A] differs:</p><p>rate<sub>2</sub>/rate<sub>1</sub> = ([A]<sub>2</sub>/[A]<sub>1</sub>)<sup>m</sup></p><p>All other factors (k and [B]<sup>n</sup>) cancel in the ratio, which is exactly why the trials must share every other concentration and the same temperature. If the factors are not neat (for example the concentration changes by 1.5 and the rate by 2.25), the same equation still works: 1.5<sup>m</sup> = 2.25 gives m = 2.</p>",
+      "callout": {
+        "kind": "exam",
+        "text": "Show the comparison in words or as a ratio: \"from trial 1 to trial 2, [A] doubles while [B] is constant, and the rate quadruples; 2<sup>m</sup> = 4, so m = 2.\" The point is for this reasoning, not for the final exponent alone."
+      },
+      "covers": [
+        "5.2.A.5"
+      ]
+    },
+    {
+      "heading": "When two concentrations change at once",
+      "body": "<p>Sometimes no pair of trials isolates a reactant: every pair you can find changes both [A] and [B]. The fix is to use the order you <i>can</i> find first, then account for it. The full ratio of two trials is</p><p>rate<sub>2</sub>/rate<sub>1</sub> = ([A]<sub>2</sub>/[A]<sub>1</sub>)<sup>m</sup> × ([B]<sub>2</sub>/[B]<sub>1</sub>)<sup>n</sup></p><p>Substitute the order already known, divide its effect out of the rate factor, and what is left is the effect of the other reactant. For example, suppose you know the reaction is second order in A, and between two trials [A] doubles and [B] triples while the rate rises by a factor of 12. Doubling [A] alone accounts for a factor of 2<sup>2</sup> = 4, so tripling [B] accounts for 12/4 = 3, and 3<sup>n</sup> = 3 gives n = 1.</p><p>A second approach works when you already have a complete candidate rate law: calculate k from each trial. If the rate law is right, every trial gives the same k (within experimental error). A trial that gives a different k shows that an assumed order is wrong.</p>",
+      "covers": [
+        "5.2.A.5",
+        "5.2.A.3"
+      ]
+    },
+    {
+      "heading": "Using a rate law to predict",
+      "body": "<p>Once you have the rate law and k, you can predict the initial rate for any starting concentrations at that temperature by substituting into the rate law. You can also reason with factors alone, without k: for rate = k[A][B]<sup>2</sup>, halving [A] and doubling [B] multiplies the rate by ½ × 2<sup>2</sup> = 2.</p><p>Changing the volume of a gas mixture changes all the concentrations together. If the volume of a container is halved at constant temperature, every gas concentration doubles, so a reaction that is third order overall speeds up by a factor of 2<sup>3</sup> = 8, while k is unchanged.</p><p>Rate laws also let you compare the influence of reactants: a reactant with a higher order affects the rate more strongly, and a zeroth-order reactant can be added in any amount without speeding the reaction. That is a useful practical fact: if a reaction is zeroth order in an expensive reactant, using more of it is a waste.</p>",
+      "callout": {
+        "kind": "key",
+        "text": "Rate factor = product of (concentration factor)<sup>order</sup> for every reactant in the rate law; k changes only with temperature or pathway, never with concentration."
+      },
+      "covers": [
+        "5.2.A.2",
+        "5.2.A.4"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "rate law",
+      "def": "An equation, rate = k[A]<sup>m</sup>[B]<sup>n</sup>, that gives the rate of a reaction in terms of reactant concentrations; it is determined experimentally."
+    },
+    {
+      "term": "rate constant (k)",
+      "def": "The proportionality constant in a rate law; constant at a given temperature, larger at higher temperature or with a catalyst, with units that depend on the overall order."
+    },
+    {
+      "term": "order with respect to a reactant",
+      "def": "The exponent of that reactant's concentration in the rate law; it shows how the rate changes when that concentration changes."
+    },
+    {
+      "term": "overall order",
+      "def": "The sum of the exponents of all concentrations in the rate law."
+    },
+    {
+      "term": "zeroth order",
+      "def": "An order of 0: changing that reactant's concentration does not change the rate, and the reactant does not appear in the rate law."
+    },
+    {
+      "term": "first order",
+      "def": "An order of 1: the rate is directly proportional to that concentration."
+    },
+    {
+      "term": "second order",
+      "def": "An order of 2: the rate is proportional to the square of that concentration."
+    },
+    {
+      "term": "initial rate",
+      "def": "The rate measured immediately after the reactants are mixed, when the concentrations are the known starting values and products have not yet built up."
+    },
+    {
+      "term": "method of initial rates",
+      "def": "Finding orders by comparing initial rates of trials in which one reactant's starting concentration changes while all others stay the same."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Writing a rate law from initial-rate data",
+      "problem": "<p>For the reaction H<sub>2</sub>(g) + 2 ICl(g) → I<sub>2</sub>(g) + 2 HCl(g) at a fixed temperature, the initial rates in the table were measured. (a) Determine the order with respect to each reactant. (b) Write the rate law and give the overall order. (c) Calculate k with units. (d) Predict the initial rate when [H<sub>2</sub>] = 0.050 M and [ICl] = 0.40 M.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Initial-rate data for H2 + 2 ICl at constant temperature. Trial 1: [H2] 0.10 M, [ICl] 0.10 M, initial rate 1.5 × 10^−3 M/s. Trial 2: [H2] 0.20 M, [ICl] 0.10 M, rate 3.0 × 10^−3 M/s. Trial 3: [H2] 0.10 M, [ICl] 0.30 M, rate 4.5 × 10^−3 M/s.",
+          "headers": [
+            "Trial",
+            "Initial [H<sub>2</sub>] (M)",
+            "Initial [ICl] (M)",
+            "Initial rate (M/s)"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.10",
+              "0.10",
+              "1.5 × 10<sup>−3</sup>"
+            ],
+            [
+              "2",
+              "0.20",
+              "0.10",
+              "3.0 × 10<sup>−3</sup>"
+            ],
+            [
+              "3",
+              "0.10",
+              "0.30",
+              "4.5 × 10<sup>−3</sup>"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "<p>(a) H<sub>2</sub>: compare trials 1 and 2, where [ICl] is the same (0.10 M). [H<sub>2</sub>] doubles (0.20/0.10 = 2) and the rate doubles (3.0 × 10<sup>−3</sup> / 1.5 × 10<sup>−3</sup> = 2). 2<sup>m</sup> = 2, so the reaction is first order in H<sub>2</sub>.</p>",
+        "<p>ICl: compare trials 1 and 3, where [H<sub>2</sub>] is the same (0.10 M). [ICl] triples (0.30/0.10 = 3) and the rate triples (4.5 × 10<sup>−3</sup> / 1.5 × 10<sup>−3</sup> = 3). 3<sup>n</sup> = 3, so the reaction is first order in ICl, even though its coefficient is 2.</p>",
+        "<p>(b) rate = k[H<sub>2</sub>][ICl]. The overall order is 1 + 1 = 2.</p>",
+        "<p>(c) Rearrange and substitute trial 1: k = rate/([H<sub>2</sub>][ICl]) = (1.5 × 10<sup>−3</sup> M/s)/((0.10 M)(0.10 M)) = 0.15 M<sup>−1</sup>·s<sup>−1</sup>. The units M<sup>−1</sup>·s<sup>−1</sup> fit a second-order reaction. (Trials 2 and 3 give the same value.)</p>",
+        "<p>(d) Substitute: rate = (0.15 M<sup>−1</sup>·s<sup>−1</sup>)(0.050 M)(0.40 M) = 3.0 × 10<sup>−3</sup> M/s.</p>"
+      ],
+      "answer": "rate = k[H<sub>2</sub>][ICl], second order overall; k = 0.15 M<sup>−1</sup>·s<sup>−1</sup>; predicted rate 3.0 × 10<sup>−3</sup> M/s."
+    },
+    {
+      "title": "Two concentrations change at once",
+      "problem": "<p>For 2 NO(g) + 2 H<sub>2</sub>(g) → N<sub>2</sub>(g) + 2 H<sub>2</sub>O(g) at 1100 K, a student collected the data below. Determine the rate law and the value of k with units.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Initial-rate data for 2 NO + 2 H2. Trial 1: [NO] 0.0050 M, [H2] 0.0020 M, rate 1.2 × 10^−5 M/s. Trial 2: [NO] 0.0100 M, [H2] 0.0020 M, rate 4.8 × 10^−5 M/s. Trial 3: [NO] 0.0150 M, [H2] 0.0060 M, rate 3.24 × 10^−4 M/s.",
+          "headers": [
+            "Trial",
+            "Initial [NO] (M)",
+            "Initial [H<sub>2</sub>] (M)",
+            "Initial rate (M/s)"
+          ],
+          "rows": [
+            [
+              "1",
+              "0.0050",
+              "0.0020",
+              "1.2 × 10<sup>−5</sup>"
+            ],
+            [
+              "2",
+              "0.0100",
+              "0.0020",
+              "4.8 × 10<sup>−5</sup>"
+            ],
+            [
+              "3",
+              "0.0150",
+              "0.0060",
+              "3.24 × 10<sup>−4</sup>"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "<p>NO: trials 1 and 2 have the same [H<sub>2</sub>]. [NO] doubles and the rate changes by 4.8 × 10<sup>−5</sup> / 1.2 × 10<sup>−5</sup> = 4. 2<sup>m</sup> = 4, so m = 2: second order in NO.</p>",
+        "<p>H<sub>2</sub>: no two trials share the same [NO], so compare trials 1 and 3 and divide out the NO effect. [NO] triples (0.0150/0.0050 = 3) and [H<sub>2</sub>] triples (0.0060/0.0020 = 3); the rate changes by 3.24 × 10<sup>−4</sup> / 1.2 × 10<sup>−5</sup> = 27.</p>",
+        "<p>Tripling [NO] alone, at second order, multiplies the rate by 3<sup>2</sup> = 9. The rest of the factor, 27/9 = 3, must come from tripling [H<sub>2</sub>]: 3<sup>n</sup> = 3, so n = 1.</p>",
+        "<p>Rate law: rate = k[NO]<sup>2</sup>[H<sub>2</sub>], third order overall. The coefficient of H<sub>2</sub> is 2, but its order is 1.</p>",
+        "<p>k from trial 1: k = (1.2 × 10<sup>−5</sup> M/s)/((0.0050 M)<sup>2</sup>(0.0020 M)) = 2.4 × 10<sup>2</sup> M<sup>−2</sup>·s<sup>−1</sup>. Check with trial 3: (3.24 × 10<sup>−4</sup>)/((0.0150)<sup>2</sup>(0.0060)) = 2.4 × 10<sup>2</sup>, the same, so the rate law is consistent with all the data.</p>"
+      ],
+      "answer": "rate = k[NO]<sup>2</sup>[H<sub>2</sub>]; k = 2.4 × 10<sup>2</sup> M<sup>−2</sup>·s<sup>−1</sup> at 1100 K."
+    },
+    {
+      "title": "Justifying a rate law the way the exam wants it",
+      "problem": "<p>Using the H<sub>2</sub>/ICl data of the first example, a student claims that the rate law is rate = k[H<sub>2</sub>][ICl]<sup>2</sup> \"because ICl has a coefficient of 2 in the balanced equation.\" (a) Use the data to show that the claim is wrong. (b) The experiment is repeated at a higher temperature with the concentrations of trial 1. Will the value of k be greater than, less than or equal to 0.15 M<sup>−1</sup>·s<sup>−1</sup>? Justify your answer.</p>",
+      "steps": [
+        "<p>(a) State the principle: orders are determined by experiment, and the coefficients of an overall equation do not set them.</p>",
+        "<p>Give the evidence: in trials 1 and 3, [H<sub>2</sub>] is constant at 0.10 M while [ICl] triples from 0.10 M to 0.30 M, and the rate triples from 1.5 × 10<sup>−3</sup> to 4.5 × 10<sup>−3</sup> M/s.</p>",
+        "<p>Reason: if the reaction were second order in ICl, tripling [ICl] would multiply the rate by 3<sup>2</sup> = 9, giving 1.35 × 10<sup>−2</sup> M/s. The observed factor of 3 means the reaction is first order in ICl, so the claimed rate law is inconsistent with the data.</p>",
+        "<p>(b) Claim: k will be greater. Reasoning: at a higher temperature a larger fraction of molecular collisions have energy equal to or greater than the activation energy, so at the same concentrations more collisions succeed per second. The rate is larger with identical concentrations, which can only happen if k is larger.</p>"
+      ],
+      "answer": "Tripling [ICl] at constant [H<sub>2</sub>] tripled the rate (second order would give ×9), so the reaction is first order in ICl; at a higher temperature k is greater than 0.15 M<sup>−1</sup>·s<sup>−1</sup>."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "For 2 NO + 2 H<sub>2</sub> → N<sub>2</sub> + 2 H<sub>2</sub>O, the rate law is rate = k[NO]<sup>2</sup>[H<sub>2</sub>]<sup>2</sup> because both coefficients are 2.",
+      "right": "Take every order from the data; experiment gives rate = k[NO]<sup>2</sup>[H<sub>2</sub>]. Coefficients of an overall equation do not determine orders."
+    },
+    {
+      "wrong": "Comparing two trials in which both [A] and [B] change and assigning the whole rate change to A.",
+      "right": "Use trials where only A changes, or divide out the known effect of B first."
+    },
+    {
+      "wrong": "[A] doubled and the rate quadrupled, so the order in A is 4.",
+      "right": "Solve 2<sup>m</sup> = 4: the order is 2. The order is the exponent, not the rate factor."
+    },
+    {
+      "wrong": "k = rate/[A] for rate = k[A]<sup>2</sup>, giving k = (8.0 × 10<sup>−3</sup>)/(0.20) = 0.040.",
+      "right": "Keep the exponent: k = (8.0 × 10<sup>−3</sup> M/s)/(0.20 M)<sup>2</sup> = 0.20 M<sup>−1</sup>·s<sup>−1</sup>."
+    },
+    {
+      "wrong": "Increasing the concentration of a reactant increases k.",
+      "right": "Concentration changes the rate, not k; k changes with temperature or with a catalyst (a new pathway)."
+    },
+    {
+      "wrong": "A zeroth-order reactant is not needed for the reaction.",
+      "right": "It is consumed and must be present; its concentration just does not affect the rate over the range studied."
+    },
+    {
+      "wrong": "Writing the units of k as M/s for every reaction.",
+      "right": "Units of k depend on the overall order: M/s, s<sup>−1</sup>, M<sup>−1</sup>·s<sup>−1</sup>, M<sup>−2</sup>·s<sup>−1</sup> for orders 0, 1, 2, 3."
+    },
+    {
+      "wrong": "Including products in the rate law, as in rate = k[NO<sub>2</sub>]<sup>2</sup>[NO].",
+      "right": "A rate law found from initial rates uses reactant concentrations (and sometimes a catalyst); products are normally absent."
+    }
+  ],
+  "details": [
+    "On the AP exam, orders are 0, 1 or 2 for each reactant; overall orders up to 3 appear.",
+    "A reactant with order 0 is omitted from the rate law because [A]<sup>0</sup> = 1.",
+    "The same rate law and k apply only at one temperature; a data table for determining orders must come from trials at the same temperature.",
+    "Units of k = M<sup>1 − n</sup>·s<sup>−1</sup>, where n is the overall order; a first-order k (s<sup>−1</sup>) has no concentration unit at all.",
+    "Given only the units of k, you can state the overall order (for example, M<sup>−2</sup>·s<sup>−1</sup> means third order overall), but not the individual orders.",
+    "If all gas concentrations are changed by the same factor f (for example by compressing the container), the rate changes by f<sup>overall order</sup>.",
+    "A reaction can be zeroth order in a reactant that is a reactant in the balanced equation, and a catalyst that is not in the balanced equation can appear in the rate law.",
+    "When one reactant is in large excess (as OH<sup>−</sup> is in the crystal violet lab), its concentration barely changes during a run, so the measured rate depends only on the other reactant's concentration.",
+    "Calculating k from each trial is a check: a correct rate law gives the same k for every trial at the same temperature.",
+    "Classic zeroth-order example: decomposition of NH<sub>3</sub> gas on a hot tungsten surface, whose rate does not depend on [NH<sub>3</sub>] once the surface is fully covered.",
+    "The order of a reaction with respect to a reactant is not related to whether the reaction is fast or slow; k and the concentrations set the actual rate."
+  ],
+  "exam": "<p>The rate-law question is one of the most predictable on the exam. A table of initial concentrations and initial rates is given, and you must determine the order in each reactant (with a written justification naming the trials compared), write the rate law, calculate k with correct units, and predict a rate or a concentration for a new trial. Multiple-choice questions ask what happens to the rate when concentrations change by given factors, which units belong to k, which trial pair isolates a reactant, or why a student's rate law based on coefficients is wrong. To earn justification points, state which concentration changed, by what factor, with the others constant, and how the rate responded. To earn the k point, show the substitution and include units. Expect \"Explain why k increases when temperature increases\" to require the particle-level answer about the fraction of collisions with energy ≥ E<sub>a</sub>.</p>",
+  "checks": [
+    {
+      "q": "<p>Between two trials at the same temperature, [A] is doubled while [B] is kept constant, and the initial rate becomes 4 times as large. What is the order with respect to A?</p>",
+      "choices": [
+        "1",
+        "2",
+        "4"
+      ],
+      "answer": 1,
+      "rationales": [
+        "First order would make the rate double, not quadruple, when [A] doubles.",
+        "Correct. Rate factor = (concentration factor)<sup>m</sup>: 2<sup>m</sup> = 4, so m = 2.",
+        "This confuses the rate factor (4) with the exponent; 2<sup>4</sup> = 16, not 4."
+      ]
+    },
+    {
+      "q": "<p>A reaction has the rate law rate = k[A][B]<sup>2</sup>. If [A] is halved and [B] is doubled at constant temperature, the rate</p>",
+      "choices": [
+        "stays the same",
+        "doubles",
+        "quadruples",
+        "increases by a factor of 8"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This treats both changes as having equal and opposite effects, ignoring that B is second order.",
+        "Correct. The rate factor is (½)<sup>1</sup> × (2)<sup>2</sup> = ½ × 4 = 2.",
+        "This accounts for doubling [B] (×4) but forgets that halving [A] cuts the rate in half.",
+        "This multiplies by 2 for A instead of by ½ (2 × 4 = 8); halving [A] halves the rate, so the factors are ½ and 4."
+      ]
+    },
+    {
+      "q": "<p>The rate law for 2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g) is rate = k[NO]<sup>2</sup>[O<sub>2</sub>], with rate in M/s. What are the units of k?</p>",
+      "choices": [
+        "M/s",
+        "s<sup>−1</sup>",
+        "M<sup>−1</sup>·s<sup>−1</sup>",
+        "M<sup>−2</sup>·s<sup>−1</sup>"
+      ],
+      "answer": 3,
+      "rationales": [
+        "M/s are the units of the rate itself and of a zeroth-order k; this reaction is third order overall.",
+        "s<sup>−1</sup> belongs to a first-order reaction; this one has overall order 2 + 1 = 3.",
+        "M<sup>−1</sup>·s<sup>−1</sup> belongs to a second-order reaction; the overall order here is 3.",
+        "Correct. k = (M/s)/(M<sup>2</sup> × M) = M<sup>−2</sup>·s<sup>−1</sup> for a third-order rate law."
+      ]
+    },
+    {
+      "q": "<p>Which change will change the value of the rate constant k for a reaction?</p>",
+      "choices": [
+        "Raising the temperature",
+        "Doubling the concentration of a first-order reactant",
+        "Doubling the concentration of a zeroth-order reactant"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. k depends on temperature: at a higher temperature a larger fraction of collisions have enough energy to react, so k increases.",
+        "This doubles the rate by doubling [A]; k stays the same.",
+        "This changes neither the rate nor k; a zeroth-order reactant does not affect the rate."
+      ]
+    },
+    {
+      "q": "<p>For the reaction 2 X + Y → Z, a student writes rate = k[X]<sup>2</sup>[Y] without doing any experiments. Which statement best evaluates the student's rate law?</p>",
+      "choices": [
+        "It is correct, because orders always equal the coefficients of the balanced equation.",
+        "It is incorrect, because the orders must be the reverse of the coefficients.",
+        "It cannot be accepted without data, because orders must be determined experimentally."
+      ],
+      "answer": 2,
+      "rationales": [
+        "Orders often differ from coefficients (H<sub>2</sub> + 2 ICl is first order in ICl), so coefficients cannot be trusted.",
+        "There is no rule that relates orders to coefficients in reverse; the orders are whatever experiment shows.",
+        "Correct. The overall equation does not reveal the orders; only rate measurements (such as initial rates) can establish them."
+      ]
+    },
+    {
+      "q": "<p>Initial-rate data show that changing [B] from 0.10 M to 0.30 M, with [A] constant, leaves the rate unchanged. Which statement is true?</p>",
+      "choices": [
+        "B is a catalyst and is not consumed.",
+        "The reaction is zeroth order in B, so [B] does not appear in the rate law.",
+        "The reaction is first order in B, but the effect is too small to measure.",
+        "B does not react."
+      ],
+      "answer": 1,
+      "rationales": [
+        "Rate data alone cannot show that B is regenerated; a reactant that is consumed can still have zero order.",
+        "Correct. 3<sup>n</sup> = 1 gives n = 0; B is left out of the rate law, though it is still consumed if it is a reactant.",
+        "First order would triple the rate when [B] triples, a large and easily measured change.",
+        "Zeroth order means the rate does not depend on [B], not that B is absent from the reaction."
+      ]
+    }
+  ],
+  "summary": [
+    "A rate law has the form rate = k[A]<sup>m</sup>[B]<sup>n</sup>; the orders m and n are found from experimental data, not from the balanced equation.",
+    "The order with respect to a reactant is its exponent: order 0, 1 or 2 means doubling that concentration multiplies the rate by 1, 2 or 4.",
+    "The overall order is the sum of the exponents.",
+    "In the method of initial rates, compare two trials in which only one concentration changes: rate factor = (concentration factor)<sup>order</sup>; if two concentrations change, divide out the known order first.",
+    "k is found by substituting one trial's data; it is the same for every trial at a given temperature and increases with temperature or with a catalyst.",
+    "The units of k make the rate come out in M/s: M/s, s<sup>−1</sup>, M<sup>−1</sup>·s<sup>−1</sup> and M<sup>−2</sup>·s<sup>−1</sup> for overall orders 0, 1, 2 and 3."
+  ]
+}

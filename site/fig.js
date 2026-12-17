@@ -600,6 +600,140 @@
     return wrap(s, svg, W)
   }
 
+  // ---- electrochemical cells ----
+  function escText(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }
+  /** Splits label markup into lines no wider than maxW (estimated), keeping sub/sup/i/b on each piece. */
+  function wrapLabel(src, maxW, size) {
+    var words = [[]], lines = [], line = ''
+    Rich.tokens(src).forEach(function (k) {
+      k.t.split(/(\s+)/).forEach(function (part) {
+        if (!part) return
+        if (/^\s+$/.test(part)) { if (words[words.length - 1].length) words.push([]); return }
+        var m = escText(part)
+        if (k.sub) m = '<sub>' + m + '</sub>'
+        if (k.sup) m = '<sup>' + m + '</sup>'
+        if (k.i) m = '<i>' + m + '</i>'
+        if (k.b) m = '<b>' + m + '</b>'
+        words[words.length - 1].push(m)
+      })
+    })
+    words.forEach(function (wd) {
+      if (!wd.length) return
+      var w = wd.join(''), cand = line ? line + ' ' + w : w
+      if (line && tw(cand, size) > maxW) { lines.push(line); line = w } else line = cand
+    })
+    if (line) lines.push(line)
+    return lines
+  }
+  R.cell = function (s, o) {
+    var C = !!o.compact, fs = C ? 11.5 : 12.5, lh = fs * 1.25, single = !!s.single
+    var L = s.left || {}, Rr = s.right || {}
+    var dev = s.device || (s.mode === 'electrolytic' ? 'power' : 'voltmeter'), dir = s.electrons || 'none'
+    var bridge = !single && s.bridge !== undefined && s.bridge !== null && s.bridge !== false, ions = bridge && s.ions ? s.ions : null
+    var BW = single ? (C ? 240 : 320) : (C ? 112 : 150), BH = C ? 104 : 124, G = C ? 66 : 104, armIn = C ? 19 : 24, tube = C ? 14 : 17
+    var ew = C ? 10 : 12, devR = 16
+    // device size and the text drawn above it
+    var reading = s.reading || '', devHalf = 0, above = ''
+    if (dev === 'voltmeter') devHalf = reading ? Math.max(22, tw(reading, fs) / 2 + 9) : 17
+    else if (dev === 'bulb') { devHalf = 15; above = reading }
+    else if (dev === 'power') { devHalf = 6; above = reading }
+    // horizontal layout: margins wide enough for the electrode names written outside the electrodes
+    var nameL = L.electrode ? tw(L.electrode, fs + 0.5) : 0, nameR = Rr.electrode ? tw(Rr.electrode, fs + 0.5) : 0
+    var fL = single ? (C ? 0.17 : 0.2) : 0.38, fR = 1 - fL
+    var ML = Math.max(10, nameL + ew / 2 + 8 + 4 - BW * fL), MR = Math.max(10, nameR + ew / 2 + 8 + 4 - BW * (1 - fR))
+    var bxL = ML, bxR = single ? ML : ML + BW + G, W = bxR + BW + MR
+    var exL = bxL + BW * fL, exR = bxR + BW * fR, xc = (exL + exR) / 2
+    var aL = bxL + BW - armIn, aR = bxR + armIn, inner = aR - aL - tube - 6
+    // vertical layout
+    var hasE = dir === 'left-to-right' || dir === 'right-to-left'
+    var yw = 8 + Math.max(hasE ? 24 : 0, above ? devR + 6 + fs : 0, devR + 2)
+    var bLines = bridge && typeof s.bridge === 'string' ? wrapLabel(s.bridge, inner, fs) : []
+    var ionRows = []
+    if (ions) {
+      if (ions.anions) ionRows.push({ d: ions.anions, t: ions.anionLabel || 'anions' })
+      if (ions.cations) ionRows.push({ d: ions.cations, t: ions.cationLabel || 'cations' })
+    }
+    var yb = yw + devR + 6 + tube / 2, yr
+    if (bridge) yr = yb + tube / 2 + 6 + bLines.length * lh + ionRows.length * (lh + 3) + (bLines.length || ionRows.length ? 6 : 14)
+    else yr = yw + devR + 34
+    yr = Math.max(yr, yw + devR + 34)
+    var yE = yr - 30, yl = yr + BH * 0.18, yB = yr + BH
+    var labs = [L.label, Rr.label].some(function (x) { return x })
+    var H = yB + (labs ? fs + 12 : 6), svg = svgRoot(W, H)
+    function beakerPath(x, top, w) { var r = 9; return 'M' + r1(x - 5) + ' ' + r1(top - 3) + 'Q' + r1(x) + ' ' + r1(top - 2) + ' ' + r1(x) + ' ' + r1(top + 4) + 'V' + r1(yB - r) + 'Q' + r1(x) + ' ' + r1(yB) + ' ' + r1(x + r) + ' ' + r1(yB) + 'H' + r1(x + w - r) + 'Q' + r1(x + w) + ' ' + r1(yB) + ' ' + r1(x + w) + ' ' + r1(yB - r) + 'V' + r1(top + 4) + 'Q' + r1(x + w) + ' ' + r1(top - 2) + ' ' + r1(x + w + 5) + ' ' + r1(top - 3) }
+    function liquidPath(x, w) { var r = 9; return 'M' + r1(x) + ' ' + r1(yl) + 'H' + r1(x + w) + 'V' + r1(yB - r) + 'Q' + r1(x + w) + ' ' + r1(yB) + ' ' + r1(x + w - r) + ' ' + r1(yB) + 'H' + r1(x + r) + 'Q' + r1(x) + ' ' + r1(yB) + ' ' + r1(x) + ' ' + r1(yB - r) + 'Z' }
+    var beakers = single ? [{ x: bxL, sol: L.solution, cx: bxL + BW / 2 }] : [{ x: bxL, sol: L.solution, cx: bxL + BW / 2 }, { x: bxR, sol: Rr.solution, cx: bxR + BW / 2 }]
+    // solution text sits at the bottom of the liquid; the electrodes stop above it
+    var eBot = yl + BH * 0.42
+    beakers.forEach(function (b) {
+      b.lines = b.sol ? wrapLabel(b.sol, BW - 16, fs) : []
+      var last = yB - 8
+      b.first = last - (b.lines.length - 1) * lh
+      if (b.lines.length) eBot = Math.min(eBot, b.first - fs - 5)
+    })
+    eBot = Math.max(eBot, yl + 14)
+    beakers.forEach(function (b) { el('path', { d: liquidPath(b.x, BW), class: 'fg-soln' }, svg) })
+    if (bridge) {
+      var aBot = Math.min(yl + BH * 0.3, eBot), rr = 12
+      var bd = 'M' + r1(aL) + ' ' + r1(aBot) + 'V' + r1(yb + rr) + 'Q' + r1(aL) + ' ' + r1(yb) + ' ' + r1(aL + rr) + ' ' + r1(yb) + 'H' + r1(aR - rr) + 'Q' + r1(aR) + ' ' + r1(yb) + ' ' + r1(aR) + ' ' + r1(yb + rr) + 'V' + r1(aBot)
+      el('path', { d: bd, class: 'fg-tube-o', 'stroke-width': tube }, svg)
+      el('path', { d: bd, class: 'fg-tube-i', 'stroke-width': tube - 3 }, svg)
+      el('path', { d: bd, class: 'fg-tube-f', 'stroke-width': tube - 3 }, svg)
+    }
+    ;[exL, exR].forEach(function (x) { el('rect', { x: r1(x - ew / 2), y: r1(yE), width: ew, height: r1(eBot - yE), rx: 1.5, class: 'fg-elec' }, svg) })
+    beakers.forEach(function (b) { el('path', { d: beakerPath(b.x, yr, BW), class: 'fg-glass' }, svg) })
+    // wire and device
+    var xa = xc - devHalf, xb = xc + devHalf
+    el('path', { d: 'M' + r1(exL) + ' ' + r1(yE) + 'V' + r1(yw) + 'H' + r1(xa) + 'M' + r1(xb) + ' ' + r1(yw) + 'H' + r1(exR) + 'V' + r1(yE), class: 'fg-wire' }, svg)
+    if (dev === 'voltmeter') {
+      if (reading) {
+        el('rect', { x: r1(xa), y: r1(yw - 15), width: r1(2 * devHalf), height: 30, rx: 5, class: 'fg-device' }, svg)
+        stext(svg, reading, xc, yw + fs * 0.36, { anchor: 'middle', size: fs, cls: 'fg-tp fg-num', weight: 600 })
+      } else {
+        el('circle', { cx: r1(xc), cy: r1(yw), r: devHalf, class: 'fg-device' }, svg)
+        stext(svg, 'V', xc, yw + 5, { anchor: 'middle', size: 14, cls: 'fg-tp', weight: 600 })
+      }
+    } else if (dev === 'bulb') {
+      var q = devHalf * 0.7071
+      el('circle', { cx: r1(xc), cy: r1(yw), r: devHalf, class: 'fg-device' }, svg)
+      el('path', { d: 'M' + r1(xc - q) + ' ' + r1(yw - q) + 'L' + r1(xc + q) + ' ' + r1(yw + q) + 'M' + r1(xc - q) + ' ' + r1(yw + q) + 'L' + r1(xc + q) + ' ' + r1(yw - q), class: 'fg-wire' }, svg)
+    } else if (dev === 'power') {
+      // the long plate (positive terminal) faces the electrode that electrons leave, i.e. the anode
+      var longX = dir === 'right-to-left' ? xb : xa, shortX = dir === 'right-to-left' ? xa : xb
+      el('line', { x1: r1(longX), y1: r1(yw - 16), x2: r1(longX), y2: r1(yw + 16), class: 'fg-plate-l' }, svg)
+      el('line', { x1: r1(shortX), y1: r1(yw - 8), x2: r1(shortX), y2: r1(yw + 8), class: 'fg-plate-s' }, svg)
+    }
+    if (above) stext(svg, above, xc, yw - devR - 6, { anchor: 'middle', size: fs, cls: 'fg-tp fg-num' })
+    // electron-flow arrows above the wire, one on each side of the device
+    if (hasE) {
+      var sgn = dir === 'left-to-right' ? 1 : -1
+      ;[[exL, xa], [xb, exR]].forEach(function (seg) {
+        var mid = (seg[0] + seg[1]) / 2, len = Math.min(38, seg[1] - seg[0] - 14) / 2, ya = yw - 8, t = mid + sgn * len
+        if (len < 6) return
+        el('path', { d: 'M' + r1(mid - sgn * len) + ' ' + ya + 'H' + r1(t) + 'M' + r1(t - sgn * 6) + ' ' + (ya - 3.8) + 'L' + r1(t) + ' ' + ya + 'L' + r1(t - sgn * 6) + ' ' + (ya + 3.8), class: 'fg-inkline' }, svg)
+        stext(svg, 'e<sup>−</sup>', mid, ya - 6, { anchor: 'middle', size: fs, cls: 'fg-tp', weight: 600 })
+      })
+    }
+    // salt-bridge label and ion-flow arrows inside the U
+    var y = yb + tube / 2 + 4 + fs
+    bLines.forEach(function (ln) { stext(svg, ln, xc, y, { anchor: 'middle', size: fs, cls: 'fg-tp' }); y += lh })
+    ionRows.forEach(function (row) {
+      var al = C ? 22 : 28, tws = tw(row.t, fs), tot = al + 5 + tws, x0 = xc - tot / 2, ya = y - fs * 0.32
+      var left = row.d === 'left', tail = left ? x0 + al : x0 + tws + 5, tip = left ? x0 : tail + al, sg = left ? -1 : 1
+      el('path', { d: 'M' + r1(tail) + ' ' + r1(ya) + 'H' + r1(tip) + 'M' + r1(tip - sg * 6) + ' ' + r1(ya - 3.8) + 'L' + r1(tip) + ' ' + r1(ya) + 'L' + r1(tip - sg * 6) + ' ' + r1(ya + 3.8), class: 'fg-inkline' }, svg)
+      stext(svg, row.t, left ? x0 + al + 5 : x0, y, { size: fs, cls: 'fg-tp' })
+      y += lh + 3
+    })
+    // electrode names (outside each electrode, just above the rim), solutions, labels under the beakers
+    if (L.electrode) stext(svg, L.electrode, exL - ew / 2 - 7, yr - 9, { anchor: 'end', size: fs + 0.5, cls: 'fg-tp', weight: 600 })
+    if (Rr.electrode) stext(svg, Rr.electrode, exR + ew / 2 + 7, yr - 9, { anchor: 'start', size: fs + 0.5, cls: 'fg-tp', weight: 600 })
+    beakers.forEach(function (b) { b.lines.forEach(function (ln, i) { stext(svg, ln, b.cx, b.first + i * lh, { anchor: 'middle', size: fs, cls: 'fg-tp' }) }) })
+    var ly = yB + fs + 7
+    if (L.label) stext(svg, L.label, single ? exL : bxL + BW / 2, ly, { anchor: 'middle', size: fs, cls: 'fg-tp', weight: 600 })
+    if (Rr.label) stext(svg, Rr.label, single ? exR : bxR + BW / 2, ly, { anchor: 'middle', size: fs, cls: 'fg-tp', weight: 600 })
+    return wrap(s, svg, W)
+  }
+
   function render(spec, opts) {
     try {
       if (!spec || !R[spec.type]) throw new Error('unknown figure type')
