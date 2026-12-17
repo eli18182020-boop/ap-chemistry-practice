@@ -1,23 +1,164 @@
 {
   "kind": "lesson",
   "topic": "9.2",
-  "minutes": 18,
-  "hook": "You can predict that making ammonia from nitrogen and hydrogen lowers the entropy, because four molecules of gas become two. But by how much? A table of absolute entropies turns that prediction into a number you can use to decide whether the reaction will run.",
+  "minutes": 25,
+  "hook": "You can predict that making ammonia from nitrogen and hydrogen lowers the entropy, because four molecules of gas become two. But by how much? A table of absolute entropies turns that prediction into a number, the number you will need in topic 9.3 to decide whether the reaction runs.",
   "goals": [
-    "Explain what a standard molar entropy (S°) is and why it is never zero for a substance at 298 K",
+    "Explain what a standard molar entropy (S°) is, where its value comes from, and why it is never zero for a substance at 298 K",
     "Calculate ΔS° for a reaction or phase change from standard molar entropies, using the coefficients",
     "Calculate an unknown S° from a known ΔS° and the other entropies",
-    "Check a calculated ΔS° against a prediction from moles of gas and phases",
-    "Report ΔS° with correct units and convert it to kJ when it will be combined with ΔH°"
+    "Adjust ΔS° when an equation is reversed, multiplied or added to another, and scale it to a given mass",
+    "Check a calculated ΔS° against a prediction from moles of gas and phases, and report it in J/K or kJ/K as needed"
   ],
   "builds": [
     "9.1",
-    "6.8"
+    "6.8",
+    "6.9"
   ],
   "sections": [
     {
       "heading": "Absolute entropy: a value for every substance",
-      "body": "<p>In topic 9.1 you predicted the <i>sign</i> of ΔS. To get a number, chemists use tables of <b>standard molar entropies</b>, written S°. The S° of a substance is the entropy of 1 mol of it in its standard state (pure solid or liquid, gas at 1 atm, or solute at 1 M), usually listed at 298 K. Its unit is <b>J/(mol·K)</b>: joules, not kilojoules.</p><p>Entropy is different from enthalpy in one important way. For enthalpy we can only measure changes, so we invent a reference: the enthalpy of formation of an element in its standard state is defined as zero (topic 6.8). Entropy needs no invented zero, because it has a natural one. A perfect crystal at absolute zero (0 K) has its particles locked in a single arrangement with no thermal energy to share: there is only one way to arrange it, and its entropy is zero. Starting from that point, the entropy a substance gains as it is warmed to 298 K (including any melting or boiling on the way) can be measured. That is why S° values are called <b>absolute entropies</b>.</p><p>Since every substance gains entropy as it warms from 0 K, <b>every substance, including every element, has a positive S° at 298 K</b>. O<sub>2</sub>(g) has S° = 205.1 J/(mol·K), not zero. Do not confuse the S° column of a table with the ΔH°<sub>f</sub> column.</p>",
+      "body": "<p>In topic 9.1 you predicted the <i>sign</i> of ΔS. To get a number, chemists use tables of <b>standard molar entropies</b>, written S°. The S° of a substance is the entropy of 1 mol of it in its <b>standard state</b> (pure solid or liquid, gas at 1 atm, or solute at 1 M), usually listed at 298 K. Its unit is <b>J/(mol·K)</b>: joules, not kilojoules.</p><p>Entropy differs from enthalpy in one important way. For enthalpy we can only measure changes, so we invent a reference: the enthalpy of formation of an element in its standard state is defined as zero (topic 6.8). Entropy needs no invented zero, because it has a natural one. A <b>perfect crystal at absolute zero</b> (0 K) has its particles locked in a single arrangement with no thermal energy to share. There is exactly one way to arrange it, so by the counting picture of topic 9.1 its entropy is zero. This is the <b>third law of thermodynamics</b>.</p><p>Starting from that zero, follow a substance as it is warmed to 298 K, as in the graph. Its entropy rises gradually within each phase (more energy dispersal) and jumps at each melting or boiling point (more matter dispersal). Scientists measure the heat absorbed at every stage and add up the entropy gained, and the height of the curve at 298 K is the tabulated S°. Because it is measured from the true zero, S° is called an <b>absolute entropy</b>.</p><p>Since every substance gains entropy as it warms from 0 K, <b>every substance, including every element, has a positive S° at 298 K</b>. O<sub>2</sub>(g) has S° = 205.1 J/(mol·K), not zero. Do not confuse the S° column of a data table with the ΔH°<sub>f</sub> column.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Qualitative graph of the entropy of one mole of a substance that is a liquid at room temperature, plotted against temperature from 0 K. The entropy starts at zero at 0 K for a perfect crystal, rises gradually through the solid, jumps up at the melting point, rises through the liquid, and the point at 298 K on the liquid segment is labeled S°. A much larger jump occurs at the boiling point, above 298 K.",
+          "xLabel": "Temperature (K)",
+          "yLabel": "Entropy of 1 mol, S",
+          "x": {
+            "min": 0,
+            "max": 100,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 50,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "1 mol of a substance that is liquid at 298 K",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  0.6
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  15,
+                  3.6
+                ],
+                [
+                  20,
+                  5
+                ],
+                [
+                  25,
+                  6.3
+                ],
+                [
+                  30,
+                  7.5
+                ],
+                [
+                  35,
+                  8.6
+                ],
+                [
+                  40,
+                  9.6
+                ],
+                [
+                  45,
+                  10.5
+                ],
+                [
+                  50,
+                  11.3
+                ],
+                [
+                  50,
+                  16.5
+                ],
+                [
+                  55,
+                  17.3
+                ],
+                [
+                  60,
+                  18
+                ],
+                [
+                  65,
+                  18.7
+                ],
+                [
+                  70,
+                  19.3
+                ],
+                [
+                  75,
+                  19.9
+                ],
+                [
+                  80,
+                  20.5
+                ],
+                [
+                  80,
+                  42
+                ],
+                [
+                  85,
+                  42.6
+                ],
+                [
+                  90,
+                  43.2
+                ],
+                [
+                  95,
+                  43.7
+                ],
+                [
+                  100,
+                  44.2
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "marks": [
+            {
+              "x": 0,
+              "y": 0,
+              "text": "0 K: S = 0"
+            },
+            {
+              "x": 60,
+              "y": 18,
+              "text": "298 K: S°"
+            },
+            {
+              "x": 50,
+              "y": 14,
+              "text": "melting"
+            },
+            {
+              "x": 80,
+              "y": 31,
+              "text": "boiling"
+            }
+          ]
+        }
+      ],
       "callout": {
         "kind": "warning",
         "text": "ΔH°<sub>f</sub> and ΔG°<sub>f</sub> of an element in its standard state are zero; S° of an element is NOT zero. Always look up S° for O<sub>2</sub>, H<sub>2</sub>, N<sub>2</sub>, C(graphite) and the rest."
@@ -28,11 +169,11 @@
     },
     {
       "heading": "Reading a table of standard molar entropies",
-      "body": "<p>Here are the values used in this lesson. Notice that they follow the patterns of topic 9.1: the gases (about 130 to 260 J/(mol·K)) sit far above the liquids and solids, liquid water (69.9) is far below water vapor (188.8), and the rigid solids C(graphite) (5.7) and CaO (39.8) have small values.</p><p>On the AP exam, S° values are not on the formula sheet. Any value you need will be given in the question, usually in a table like this one. The equation for ΔS° <i>is</i> on the formula sheet.</p>",
+      "body": "<p>Here are the values used in this lesson. Notice that they follow the patterns of topic 9.1: the gases (about 130 to 260 J/(mol·K)) sit far above the liquids and solids, liquid water (69.9) is far below water vapor (188.8), and the rigid solids C(graphite) (5.7) and CaO (39.8) have small values.</p><p>On the AP exam, S° values are not on the formula sheet. Any value you need will be given in the question, usually in a table like this one, often in a column next to ΔH°<sub>f</sub> values. The equation for ΔS° <i>is</i> on the formula sheet. Before using a column, read its units: J/(mol·K) means entropy; kJ/mol means an enthalpy or free energy of formation.</p><p>One oddity you may notice in larger tables: a few aqueous ions, such as Mg<sup>2+</sup>(aq), are listed with negative S° values. Ion entropies are measured relative to H<sup>+</sup>(aq), which is assigned 0, so a negative value only means \"less than H<sup>+</sup>(aq)\". It never happens for a pure substance.</p>",
       "figures": [
         {
           "type": "table",
-          "alt": "Standard molar entropies at 298 K in J/(mol·K): H2(g) 130.7, CO(g) 197.7, N2(g) 191.6, O2(g) 205.1, NH3(g) 192.5, NO(g) 210.8, H2O(l) 69.9, H2O(g) 188.8, CO2(g) 213.7, C(graphite) 5.7, CaCO3(s) 92.9, CaO(s) 39.8.",
+          "alt": "Standard molar entropies at 298 K in J/(mol·K): H2(g) 130.7, N2(g) 191.6, O2(g) 205.1, NH3(g) 192.5, NO(g) 210.8, CO(g) 197.7, CH4(g) 186.3, H2O(l) 69.9, H2O(g) 188.8, CO2(g) 213.7, C(graphite) 5.7, CaCO3(s) 92.9, CaO(s) 39.8, AgCl(s) 96.3.",
           "headers": [
             "Substance",
             "S° (J/(mol·K))",
@@ -75,6 +216,12 @@
               "197.7",
               "CaO(s)",
               "39.8"
+            ],
+            [
+              "CH<sub>4</sub>(g)",
+              "186.3",
+              "AgCl(s)",
+              "96.3"
             ]
           ],
           "caption": "Standard molar entropies at 298 K. Elements have nonzero values."
@@ -84,10 +231,106 @@
     },
     {
       "heading": "The calculation: products minus reactants",
-      "body": "<p>Because entropy is a state function, the entropy change of a reaction is simply the entropy of everything at the end minus the entropy of everything at the start:</p><p><b>ΔS°<sub>rxn</sub> = ΣS°(products) − ΣS°(reactants)</b></p><p>The Σ (sigma) means \"sum of\". Each S° is for one mole, so <b>multiply each S° by its coefficient</b> in the balanced equation before adding. The steps:</p><ol><li>Write the balanced equation with state symbols. H<sub>2</sub>O(l) and H<sub>2</sub>O(g) have very different S° values, so the phase matters.</li><li>For each product, multiply its coefficient by its S°, and add these.</li><li>Do the same for the reactants, including the elements.</li><li>Subtract: products minus reactants.</li><li>Check the sign against a prediction from moles of gas (next section).</li></ol><p>The answer is the entropy change for the reaction <i>as written</i>, with the coefficients read as moles: for example, 1 mol N<sub>2</sub> reacting with 3 mol H<sub>2</sub> to give 2 mol NH<sub>3</sub>. Its unit is written J/K, or J/(mol·K) where \"mol\" means one mole of the reaction as written. Two consequences follow:</p><ul><li>Doubling every coefficient doubles ΔS°.</li><li>Reversing the reaction changes the sign of ΔS° but not its size.</li></ul><p>And because ΔS° is a state function, if you add two equations, you add their ΔS° values, just as with ΔH° in Hess's law.</p>",
+      "body": "<p>Because every substance has an absolute entropy and entropy is a state function, the entropy change of a reaction is simply the total entropy of everything at the end minus the total entropy of everything at the start:</p><p><b>ΔS°<sub>rxn</sub> = ΣS°(products) − ΣS°(reactants)</b></p><p>The Σ (sigma) means \"sum of\". Each S° is for one mole, so <b>multiply each S° by its coefficient</b> in the balanced equation before adding. The steps:</p><ol><li>Write the balanced equation with state symbols. H<sub>2</sub>O(l) and H<sub>2</sub>O(g) have very different S° values, so the phase matters.</li><li>Predict the sign from Δn<sub>gas</sub> (topic 9.1).</li><li>For each product, multiply its coefficient by its S°, and add these.</li><li>Do the same for the reactants, including the elements.</li><li>Subtract: products minus reactants. Compare with your prediction.</li></ol><p>The graph pictures this for N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g) as an \"entropy ladder\": the reactants together hold 583.7 J/K, the products 385.0 J/K, and ΔS° is the drop between the two levels, −198.7 J/K.</p><p>The answer is the entropy change for the reaction <i>as written</i>, with the coefficients read as moles: 1 mol N<sub>2</sub> reacting with 3 mol H<sub>2</sub> to give 2 mol NH<sub>3</sub>. Its unit is written J/K, or J/(mol·K) where \"mol\" means one mole of the reaction as written.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Entropy ladder for the synthesis of ammonia. A horizontal level on the left at 583.7 J/K is labeled reactants, 1 mol N2 plus 3 mol H2. A lower horizontal level on the right at 385.0 J/K is labeled products, 2 mol NH3. The drop between them is ΔS° = −198.7 J/K.",
+          "xLabel": "Reaction progress",
+          "yLabel": "Total entropy (J/K)",
+          "x": {
+            "min": 0,
+            "max": 5,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 700,
+            "ticks": [
+              0,
+              100,
+              200,
+              300,
+              400,
+              500,
+              600,
+              700
+            ]
+          },
+          "series": [
+            {
+              "name": "Reactants: N<sub>2</sub> + 3 H<sub>2</sub>",
+              "pts": [
+                [
+                  0.5,
+                  583.7
+                ],
+                [
+                  2,
+                  583.7
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Products: 2 NH<sub>3</sub>",
+              "pts": [
+                [
+                  3,
+                  385.0
+                ],
+                [
+                  4.5,
+                  385.0
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "ΔS° = −198.7 J/K",
+              "pts": [
+                [
+                  2.5,
+                  583.7
+                ],
+                [
+                  2.5,
+                  385.0
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 1.25,
+              "y": 583.7,
+              "text": "583.7"
+            },
+            {
+              "x": 3.75,
+              "y": 385.0,
+              "text": "385.0"
+            }
+          ],
+          "grid": true
+        }
+      ],
       "callout": {
         "kind": "key",
         "text": "ΔS° = Σ(n × S° of products) − Σ(n × S° of reactants), with every element included and the answer in J/K."
+      },
+      "covers": [
+        "9.2.A.1"
+      ]
+    },
+    {
+      "heading": "Reversing, scaling and adding reactions",
+      "body": "<p>Because entropy is a state function and is proportional to the amount of substance, ΔS° obeys the same rules you used for ΔH° in Hess's law (topic 6.9):</p><ul><li><b>Reverse the reaction:</b> change the sign. 2 NH<sub>3</sub>(g) → N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) has ΔS° = +198.7 J/K.</li><li><b>Multiply the coefficients by a factor:</b> multiply ΔS° by the same factor. Making 1 mol of NH<sub>3</sub> (½ N<sub>2</sub> + 3/2 H<sub>2</sub> → NH<sub>3</sub>) has ΔS° = ½(−198.7) ≈ −99.4 J/K.</li><li><b>Add reactions:</b> add their ΔS° values. The intermediate cancels in the equations, and its entropy cancels in the sum.</li></ul><p>The same proportional idea lets you find the entropy change for any amount. ΔS° per mole of reaction times the moles of reaction that actually occur gives the entropy change of the sample. If only 0.25 mol of N<sub>2</sub> reacts, a quarter of the reaction as written has happened, so ΔS = 0.25 × (−198.7 J/K) = −49.7 J/K.</p>",
+      "callout": {
+        "kind": "tip",
+        "text": "Treat ΔS° exactly like ΔH° when manipulating equations: flip the sign when you reverse, multiply when you scale, add when you add."
       },
       "covers": [
         "9.2.A.1"
@@ -106,13 +349,143 @@
     },
     {
       "heading": "Phase changes and the units trap",
-      "body": "<p>The same formula works for a physical change. For the vaporization of water at 298 K, H<sub>2</sub>O(l) → H<sub>2</sub>O(g):</p><p>ΔS° = S°[H<sub>2</sub>O(g)] − S°[H<sub>2</sub>O(l)] = 188.8 − 69.9 = <b>+118.9 J/(mol·K)</b></p><p>Positive and large, as expected when a liquid becomes a gas.</p><p>Now the units trap. Entropies are tabulated in <b>joules</b> per kelvin, while enthalpies are tabulated in <b>kilojoules</b>. In topic 9.3 you will combine them in ΔG° = ΔH° − TΔS°, and the most common error on the whole unit is to mix the two. Divide ΔS° by 1000 to convert to kJ/K before combining: +118.9 J/K = +0.1189 kJ/K.</p><p>One more fact you will use in 9.3: ΔS° and ΔH° for a reaction change only slightly with temperature, so the AP exam treats values calculated at 298 K as usable at other temperatures. (Individual S° values do rise with temperature, but those of products and reactants rise together.)</p>",
+      "body": "<p>The same formula works for a physical change. For the vaporization of water at 298 K, H<sub>2</sub>O(l) → H<sub>2</sub>O(g):</p><p>ΔS° = S°[H<sub>2</sub>O(g)] − S°[H<sub>2</sub>O(l)] = 188.8 − 69.9 = <b>+118.9 J/(mol·K)</b></p><p>Positive and large, as expected when a liquid becomes a gas.</p><p>Now the units trap. Entropies are tabulated in <b>joules</b> per kelvin, while enthalpies are tabulated in <b>kilojoules</b>. In topic 9.3 you will combine them in ΔG° = ΔH° − TΔS°, and the most common error in the whole unit is to mix the two. Divide ΔS° by 1000 to convert to kJ/K before combining: +118.9 J/K = +0.1189 kJ/K.</p><p>One more fact you will use in 9.3: ΔS° and ΔH° for a reaction change only slightly with temperature, so the AP exam treats values calculated at 298 K as usable at other temperatures. (Individual S° values do rise with temperature, but those of the products and reactants rise together, so their difference changes little.)</p>",
       "callout": {
         "kind": "warning",
         "text": "S° and ΔS° are in J; ΔH° is in kJ. Convert ΔS° to kJ/K (divide by 1000) before putting it in the same equation as ΔH°."
       },
       "covers": [
         "9.2.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Standard entropy change from absolute entropies",
+      "eq": "ΔS°<sub>rxn</sub> = ΣnS°(products) − ΣnS°(reactants)",
+      "meaning": "ΔS°<sub>rxn</sub> = standard entropy change for the reaction as written (J/K, also written J/(mol<sub>rxn</sub>·K)); n = coefficient in the balanced equation (mol); S° = standard molar entropy of each species (J/(mol·K)); Σ = sum over all products or all reactants",
+      "why": "<p>Start from what S° means: the entropy of one mole of a substance, measured from the true zero at 0 K. Entropy is extensive, which means it is proportional to the amount of substance: two moles of NH<sub>3</sub>(g) have twice the entropy of one mole. So the total entropy of a collection of substances is found by multiplying each S° by its number of moles and adding: S<sub>total</sub> = ΣnS°.</p><p>Now apply ΔS = S<sub>final</sub> − S<sub>initial</sub> from topic 9.1. At the start of the reaction the system is the reactants, with total entropy ΣnS°(reactants); at the end it is the products, with ΣnS°(products). Subtract, and you have the equation. Nothing about the path matters, because entropy is a state function.</p><p>Compare this with ΔH°<sub>rxn</sub> from ΔH°<sub>f</sub> values (topic 6.8). That equation looks identical, but it needs formation reactions as a detour because absolute enthalpies cannot be measured. Entropy has an absolute scale, so we can use the entropies of the substances themselves, and that is why the elements must be included with their real, nonzero S° values.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Bookkeeping table for the ammonia synthesis. Reactants: N2(g), 1 mol times 191.6 J/(mol·K) equals 191.6 J/K; H2(g), 3 mol times 130.7 equals 392.1 J/K; reactant total 583.7 J/K. Products: NH3(g), 2 mol times 192.5 equals 385.0 J/K; product total 385.0 J/K. ΔS° equals 385.0 minus 583.7, which is −198.7 J/K.",
+          "headers": [
+            "Species",
+            "n (mol)",
+            "S° (J/(mol·K))",
+            "n × S° (J/K)"
+          ],
+          "rows": [
+            [
+              "N<sub>2</sub>(g) (reactant)",
+              "1",
+              "191.6",
+              "191.6"
+            ],
+            [
+              "H<sub>2</sub>(g) (reactant)",
+              "3",
+              "130.7",
+              "392.1"
+            ],
+            [
+              "<b>Reactant total</b>",
+              "—",
+              "—",
+              "<b>583.7</b>"
+            ],
+            [
+              "NH<sub>3</sub>(g) (product)",
+              "2",
+              "192.5",
+              "385.0"
+            ],
+            [
+              "<b>Product total</b>",
+              "—",
+              "—",
+              "<b>385.0</b>"
+            ],
+            [
+              "<b>ΔS° = products − reactants</b>",
+              "—",
+              "—",
+              "<b>−198.7</b>"
+            ]
+          ],
+          "caption": "A bookkeeping table keeps coefficients and elements from being lost."
+        }
+      ],
+      "when": "Any reaction or physical change for which the S° of every species (in the phase shown in the equation) is known. It gives ΔS° at the temperature of the table (usually 298 K), and the AP exam treats that value as roughly constant at other temperatures.",
+      "forms": [
+        "S°(one product) = [ΔS°<sub>rxn</sub> + ΣnS°(reactants) − ΣnS°(other products)] ÷ n of that product",
+        "S°(one reactant) = [ΣnS°(products) − ΔS°<sub>rxn</sub> − ΣnS°(other reactants)] ÷ n of that reactant"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Find ΔS° for 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l). S° (J/(mol·K)): H<sub>2</sub> 130.7, O<sub>2</sub> 205.1, H<sub>2</sub>O(l) 69.9.</p>",
+          "setup": "ΔS° = 2(69.9) − [2(130.7) + 1(205.1)] = 139.8 − 466.5",
+          "result": "ΔS° = −326.7 J/K (Δn<sub>gas</sub> = −3, so a large negative value makes sense)"
+        },
+        {
+          "situation": "<p>Dissolving silver chloride: AgCl(s) → Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq). S° (J/(mol·K)): AgCl(s) 96.3, Ag<sup>+</sup>(aq) 72.7, Cl<sup>−</sup>(aq) 56.5.</p>",
+          "setup": "ΔS° = (72.7 + 56.5) − 96.3",
+          "result": "ΔS° = +32.9 J/K (a solid becoming dissolved ions: modest and positive)"
+        },
+        {
+          "situation": "<p>Unknown S°: for 2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g), ΔS° = −146.5 J/K. Given S° of NO(g) 210.8 and O<sub>2</sub>(g) 205.1 J/(mol·K), find S° of NO<sub>2</sub>(g).</p>",
+          "setup": "−146.5 = 2S°(NO<sub>2</sub>) − [2(210.8) + 205.1], so 2S°(NO<sub>2</sub>) = −146.5 + 626.7 = 480.2",
+          "result": "S°(NO<sub>2</sub>) = 240.1 J/(mol·K)"
+        },
+        {
+          "situation": "<p>A mass instead of moles: what is the entropy change when 36.0 g of liquid water vaporizes at 298 K? (ΔS°<sub>vap</sub> = +118.9 J/(mol·K); M = 18.02 g/mol)</p>",
+          "setup": "n = 36.0 g ÷ 18.02 g/mol = 1.9978 mol; ΔS = (1.9978 mol)(+118.9 J/(mol·K))",
+          "result": "ΔS = +237.5 J/K"
+        },
+        {
+          "situation": "<p>Units for the next topic: express ΔS° for 2 CO(g) + O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g) in kJ/K. S° (J/(mol·K)): CO 197.7, O<sub>2</sub> 205.1, CO<sub>2</sub> 213.7.</p>",
+          "setup": "ΔS° = 2(213.7) − [2(197.7) + 205.1] = 427.4 − 600.5 = −173.1 J/K; ÷ 1000",
+          "result": "ΔS° = −0.1731 kJ/K"
+        },
+        {
+          "situation": "<p>A phase written in the equation changes the answer: CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(g). S° of CH<sub>4</sub>(g) 186.3, H<sub>2</sub>O(g) 188.8 J/(mol·K); others from the table.</p>",
+          "setup": "ΔS° = [213.7 + 2(188.8)] − [186.3 + 2(205.1)] = 591.3 − 596.5",
+          "result": "ΔS° = −5.2 J/K (Δn<sub>gas</sub> = 0: tiny; with liquid water it is −243.0 J/K)"
+        }
+      ]
+    },
+    {
+      "name": "Manipulating ΔS°: reverse, scale, add",
+      "eq": "ΔS°(reverse) = −ΔS°;  ΔS°(c × reaction) = c × ΔS°;  ΔS°(reaction 1 + reaction 2) = ΔS°<sub>1</sub> + ΔS°<sub>2</sub>",
+      "meaning": "c = the factor every coefficient is multiplied by (no units); ΔS°<sub>1</sub>, ΔS°<sub>2</sub> = entropy changes of the reactions being added (J/K)",
+      "why": "<p>Each rule follows from the products-minus-reactants equation. <b>Reversing</b> a reaction swaps the products and the reactants, so ΣnS°(products) − ΣnS°(reactants) becomes the same two numbers subtracted the other way: same size, opposite sign. <b>Scaling</b> multiplies every n by c, so both sums, and therefore their difference, are multiplied by c. <b>Adding</b> two reactions puts all their species together; any intermediate that is a product of one and a reactant of the other appears on both sides, so its n × S° is added once and subtracted once and cancels, leaving exactly ΔS°<sub>1</sub> + ΔS°<sub>2</sub>.</p><p>These are the same three rules as Hess's law for enthalpy, and for the same deep reason: S is a state function, and it is proportional to the amount of substance.</p>",
+      "when": "Whenever you are given ΔS° for one equation and need it for a related one: reversed, with different coefficients, or built from steps. Also for converting ΔS° per mole of reaction to the entropy change of an actual sample.",
+      "setups": [
+        {
+          "situation": "<p>Given N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g), ΔS° = −198.7 J/K. Find ΔS° for the decomposition 2 NH<sub>3</sub>(g) → N<sub>2</sub>(g) + 3 H<sub>2</sub>(g).</p>",
+          "setup": "ΔS°(reverse) = −(−198.7 J/K)",
+          "result": "+198.7 J/K"
+        },
+        {
+          "situation": "<p>Same data: find ΔS° for forming one mole of ammonia, ½ N<sub>2</sub>(g) + 3/2 H<sub>2</sub>(g) → NH<sub>3</sub>(g).</p>",
+          "setup": "ΔS° = ½ × (−198.7 J/K)",
+          "result": "−99.35 ≈ −99.4 J/K"
+        },
+        {
+          "situation": "<p>Adding steps: 2 C(s) + O<sub>2</sub>(g) → 2 CO(g), ΔS° = +178.9 J/K; 2 CO(g) + O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g), ΔS° = −173.1 J/K. Find ΔS° for 2 C(s) + 2 O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g).</p>",
+          "setup": "ΔS° = (+178.9) + (−173.1) J/K (2 CO cancels)",
+          "result": "+5.8 J/K, which is 2 × (+2.9 J/K) for C + O<sub>2</sub> → CO<sub>2</sub>"
+        },
+        {
+          "situation": "<p>Reverse and scale together: 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 SO<sub>3</sub>(g) has ΔS° = −188.0 J/K. Find ΔS° for SO<sub>3</sub>(g) → SO<sub>2</sub>(g) + ½ O<sub>2</sub>(g).</p>",
+          "setup": "ΔS° = −½ × (−188.0 J/K)",
+          "result": "+94.0 J/K"
+        },
+        {
+          "situation": "<p>An actual amount: 0.250 mol of N<sub>2</sub> reacts completely with H<sub>2</sub> to form NH<sub>3</sub>. What is ΔS for the sample?</p>",
+          "setup": "moles of reaction = 0.250 (1 mol N<sub>2</sub> per reaction as written); ΔS = 0.250 × (−198.7 J/K)",
+          "result": "−49.7 J/K"
+        }
       ]
     }
   ],
@@ -126,6 +499,10 @@
       "def": "An entropy measured from the true zero of entropy (a perfect crystal at 0 K), rather than relative to an assigned reference."
     },
     {
+      "term": "third law of thermodynamics",
+      "def": "The entropy of a perfect crystal at 0 K is zero; it provides the starting point for absolute entropies."
+    },
+    {
       "term": "standard state",
       "def": "Pure solid or pure liquid, a gas at 1 atm, or a solute at 1 M; values marked with ° refer to substances in these states."
     },
@@ -134,12 +511,12 @@
       "def": "ΣS°(products) − ΣS°(reactants), each multiplied by its coefficient; the entropy change for the reaction as written, in J/K."
     },
     {
-      "term": "third law of thermodynamics",
-      "def": "The entropy of a perfect crystal at 0 K is zero; it provides the starting point for absolute entropies."
+      "term": "extensive property",
+      "def": "A property proportional to the amount of substance, such as entropy or enthalpy; doubling the amount doubles it."
     },
     {
       "term": "Σ (sigma notation)",
-      "def": "\"The sum of\"; ΣS°(products) means add the coefficient-weighted S° of every product."
+      "def": "\"The sum of\"; ΣnS°(products) means add the coefficient-weighted S° of every product."
     }
   ],
   "examples": [
@@ -147,11 +524,12 @@
       "title": "ΔS° for the synthesis of ammonia",
       "problem": "<p>Calculate ΔS° for N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g), using S° values (J/(mol·K)): N<sub>2</sub>(g) 191.6, H<sub>2</sub>(g) 130.7, NH<sub>3</sub>(g) 192.5.</p>",
       "steps": [
+        "<p>What do I know? The S° of every species. What do I need? ΔS° for the equation as written. Which relationship connects them? ΔS° = ΣnS°(products) − ΣnS°(reactants).</p>",
         "<p>Predict first: 4 mol of gas form 2 mol of gas, Δn<sub>gas</sub> = −2, so ΔS° should be negative, on the order of a couple of hundred J/K.</p>",
         "<p>Products: 2 mol NH<sub>3</sub> × 192.5 J/(mol·K) = 385.0 J/K.</p>",
         "<p>Reactants: (1 × 191.6) + (3 × 130.7) = 191.6 + 392.1 = 583.7 J/K. The elements N<sub>2</sub> and H<sub>2</sub> are included with their real S° values.</p>",
         "<p>Subtract products minus reactants: ΔS° = 385.0 − 583.7 = −198.7 J/K.</p>",
-        "<p>Check: negative, as predicted from the loss of 2 mol of gas. The value is per mole of reaction as written (1 mol N<sub>2</sub>, 3 mol H<sub>2</sub>, 2 mol NH<sub>3</sub>). Making only 1 mol of NH<sub>3</sub> would give half: −99.4 J/K.</p>"
+        "<p>Check: negative, as predicted from the loss of 2 mol of gas. The value is per mole of reaction as written (1 mol N<sub>2</sub>, 3 mol H<sub>2</sub>, 2 mol NH<sub>3</sub>).</p>"
       ],
       "answer": "ΔS° = −198.7 J/K (per mole of reaction as written)."
     },
@@ -165,6 +543,19 @@
         "<p>Check that it is sensible: a positive value, small like other rigid ionic solids, and well below CaCO<sub>3</sub> (92.9), which has more atoms per formula unit.</p>"
       ],
       "answer": "S°[CaO(s)] = 39.8 J/(mol·K)."
+    },
+    {
+      "title": "From a balanced equation to the entropy change of a sample",
+      "problem": "<p>Methane burns: CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l). (a) Calculate ΔS°, using S° values (J/(mol·K)): CH<sub>4</sub>(g) 186.3, O<sub>2</sub>(g) 205.1, CO<sub>2</sub>(g) 213.7, H<sub>2</sub>O(l) 69.9. (b) Calculate the entropy change when 4.00 g of CH<sub>4</sub> burns this way.</p>",
+      "steps": [
+        "<p>Predict: gas goes from 1 + 2 = 3 mol to 1 mol (the water is liquid), Δn<sub>gas</sub> = −2, so ΔS° should be clearly negative.</p>",
+        "<p>(a) Products: (1)(213.7) + (2)(69.9) = 213.7 + 139.8 = 353.5 J/K.</p>",
+        "<p>Reactants: (1)(186.3) + (2)(205.1) = 186.3 + 410.2 = 596.5 J/K.</p>",
+        "<p>ΔS° = 353.5 − 596.5 = −243.0 J/K per mole of reaction, that is, per mole of CH<sub>4</sub> burned. Negative, as predicted.</p>",
+        "<p>(b) Convert the mass to moles: n(CH<sub>4</sub>) = 4.00 g ÷ 16.04 g/mol = 0.2494 mol (keep an extra digit until the end). One mole of reaction burns one mole of CH<sub>4</sub>, so 0.2494 mol of reaction occurs.</p>",
+        "<p>Scale: ΔS = (0.2494 mol)(−243.0 J/(mol·K)) = −60.6 J/K.</p>"
+      ],
+      "answer": "(a) ΔS° = −243.0 J/K per mole of reaction; (b) ΔS = −60.6 J/K for 4.00 g of CH<sub>4</sub>."
     },
     {
       "title": "Explaining the size of ΔS° (free-response style)",
@@ -202,21 +593,27 @@
     {
       "wrong": "Reading the ΔH°<sub>f</sub> column of a data table when the problem needs S°.",
       "right": "Check the units: S° is in J/(mol·K); ΔH°<sub>f</sub> and ΔG°<sub>f</sub> are in kJ/mol."
+    },
+    {
+      "wrong": "Reversing an equation but keeping the sign of ΔS°, or halving the coefficients but keeping the full ΔS°.",
+      "right": "Reverse → change the sign; multiply the coefficients by c → multiply ΔS° by c."
     }
   ],
   "details": [
     "S° values are in J/(mol·K); ΔH°<sub>f</sub> and ΔG°<sub>f</sub> values are in kJ/mol.",
     "Every pure substance has S° &gt; 0 at 298 K, because entropy is zero only for a perfect crystal at 0 K.",
-    "Some aqueous ions are listed with negative S° values because ion entropies are measured relative to H<sup>+</sup>(aq), which is assigned 0; this does not apply to pure substances.",
+    "Some aqueous ions are listed with negative S° values because ion entropies are measured relative to H<sup>+</sup>(aq), which is assigned 0; this never applies to pure substances.",
     "The formula ΔS° = ΣS°(products) − ΣS°(reactants) is on the AP formula sheet, but S° values are not: they are given in the question.",
     "ΔS°<sub>rxn</sub> is for the reaction as written; doubling the coefficients doubles it, and reversing the reaction changes its sign.",
     "ΔS° values for reactions that are added together also add (entropy is a state function).",
     "ΔS° for a phase change is S°(new phase) − S°(old phase) of the same substance, e.g. +118.9 J/(mol·K) for vaporizing water at 298 K.",
     "ΔS° and ΔH° change little with temperature, so the AP exam uses 298 K values at other temperatures.",
     "The ° symbol means standard state: pure solids and liquids, gases at 1 atm, solutes at 1 M.",
-    "A reaction with Δn<sub>gas</sub> = 0 typically has |ΔS°| of only a few J/K to a few tens of J/K."
+    "A reaction with Δn<sub>gas</sub> = 0 typically has |ΔS°| of only a few J/K to a few tens of J/K.",
+    "To get ΔS for an actual sample, convert the given mass to moles and multiply by ΔS° per mole of reaction, minding the coefficient of that substance.",
+    "Report ΔS° with a sign and units (J/K or J/(mol<sub>rxn</sub>·K)); a calculated value with no units or no sign usually loses the point."
   ],
-  "exam": "<p>ΔS° calculations appear most often as one part of a longer free-response question: you are given a table of S° values (often next to ΔH°<sub>f</sub> values) and asked to calculate ΔS°, and then to use it in ΔG° = ΔH° − TΔS° (topic 9.3). Show the setup with coefficients, give the answer with units (J/K or J/(mol<sub>rxn</sub>·K)), and expect a follow-up asking you to explain the sign in terms of moles of gas or phases. Multiple-choice questions test the traps: an element given a zero S°, a missing coefficient, reversed subtraction, or a J/kJ mix-up. A common item gives ΔS° and all but one S° and asks for the missing one.</p>",
+  "exam": "<p>ΔS° calculations appear most often as one part of a longer free-response question: you are given a table of S° values (often next to ΔH°<sub>f</sub> values) and asked to calculate ΔS°, and then to use it in ΔG° = ΔH° − TΔS° (topic 9.3). Show the setup with coefficients, give the answer with sign and units (J/K or J/(mol<sub>rxn</sub>·K)), and expect a follow-up asking you to explain the sign in terms of moles of gas or phases. Multiple-choice questions test the traps: an element given a zero S°, a missing coefficient, reversed subtraction, the wrong phase of water, or a J/kJ mix-up. A common item gives ΔS° and all but one S° and asks for the missing one; another gives ΔS° for one equation and asks for it for the reversed or halved equation.</p>",
   "checks": [
     {
       "q": "<p>Using S° values (J/(mol·K)) N<sub>2</sub>(g) 191.6, O<sub>2</sub>(g) 205.1 and NO(g) 210.8, what is ΔS° for N<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 NO(g)?</p>",
@@ -265,7 +662,7 @@
       ]
     },
     {
-      "q": "<p>A student calculates ΔS° = +173 J/K for 2 CO(g) + O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g). What does a quick check suggest?</p>",
+      "q": "<p>A student calculates ΔS° = +173.1 J/K for 2 CO(g) + O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g). What does a quick check suggest?</p>",
       "choices": [
         "The answer is reasonable because CO<sub>2</sub> molecules have more atoms than CO.",
         "The answer is probably wrong: 3 mol of gas form 2 mol of gas, so ΔS° should be negative.",
@@ -274,8 +671,24 @@
       "answer": 1,
       "rationales": [
         "More atoms per molecule raises S° somewhat, but the loss of 1 mol of gas outweighs that; a positive value signals an error such as reversed subtraction.",
-        "Correct. Δn<sub>gas</sub> = 2 − 3 = −1, so ΔS° should be negative (in fact about −173 J/K); the right size with the wrong sign suggests the student subtracted reactants minus products.",
+        "Correct. Δn<sub>gas</sub> = 2 − 3 = −1, so ΔS° should be negative (in fact −173.1 J/K); the right size with the wrong sign suggests the student subtracted reactants minus products.",
         "Count again: 2 + 1 = 3 mol of gas on the left and 2 mol on the right, so Δn<sub>gas</sub> = −1, not 0."
+      ]
+    },
+    {
+      "q": "<p>Which expression correctly gives ΔS° for 2 H<sub>2</sub>S(g) + 3 O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l) + 2 SO<sub>2</sub>(g)?</p>",
+      "choices": [
+        "[2S°(H<sub>2</sub>O, l) + 2S°(SO<sub>2</sub>)] − [2S°(H<sub>2</sub>S)]",
+        "[2S°(H<sub>2</sub>O, l) + 2S°(SO<sub>2</sub>)] − [2S°(H<sub>2</sub>S) + 3S°(O<sub>2</sub>)]",
+        "[S°(H<sub>2</sub>O, l) + S°(SO<sub>2</sub>)] − [S°(H<sub>2</sub>S) + S°(O<sub>2</sub>)]",
+        "[2S°(H<sub>2</sub>O, g) + 2S°(SO<sub>2</sub>)] − [2S°(H<sub>2</sub>S) + 3S°(O<sub>2</sub>)]"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This leaves out O<sub>2</sub>, treating an element as if its S° were zero; elements have positive S° values and must be included.",
+        "Correct. Every species appears, each S° is multiplied by its coefficient, the phase of water matches the equation, and products come first.",
+        "This drops the coefficients; S° is per mole, so each must be multiplied by the moles in the balanced equation.",
+        "The equation shows liquid water, but this uses S° of water vapor, which is almost three times larger."
       ]
     },
     {
@@ -294,10 +707,11 @@
     }
   ],
   "summary": [
-    "S° is the absolute entropy of 1 mol of a substance in its standard state, in J/(mol·K).",
+    "S° is the absolute entropy of 1 mol of a substance in its standard state, in J/(mol·K), measured from S = 0 for a perfect crystal at 0 K.",
     "Every substance, element or compound, has a positive S° at 298 K; only ΔH°<sub>f</sub> and ΔG°<sub>f</sub> of elements are zero.",
-    "ΔS°<sub>rxn</sub> = ΣS°(products) − ΣS°(reactants), with each S° multiplied by its coefficient.",
-    "ΔS° is for the reaction as written: doubling the equation doubles it, reversing it changes the sign.",
+    "ΔS°<sub>rxn</sub> = ΣS°(products) − ΣS°(reactants), with each S° multiplied by its coefficient and the phase matching the equation.",
+    "ΔS° is for the reaction as written: reversing changes its sign, scaling multiplies it, and adding reactions adds their ΔS° values.",
+    "To find ΔS for a sample, convert to moles of reaction and multiply by ΔS°.",
     "A calculated ΔS° should match the sign predicted from moles of gas; Δn<sub>gas</sub> = 0 gives a small value.",
     "ΔS° comes out in J/K; convert to kJ/K before combining with ΔH°."
   ]

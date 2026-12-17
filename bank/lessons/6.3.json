@@ -1,7 +1,7 @@
 {
   "kind": "lesson",
   "topic": "6.3",
-  "minutes": 20,
+  "minutes": 32,
   "hook": "Drop a hot iron nail into a glass of cool water: the nail cools, the water warms, and after a minute neither changes any more. Nothing visible passes between them. What actually moves from the nail to the water, how does it get there, and why does it stop exactly when it does?",
   "goals": [
     "Explain temperature in terms of the average kinetic energy of particles",
@@ -10,7 +10,10 @@
     "Justify why the heat lost by one body equals the heat gained by the other while their temperature changes differ",
     "Predict whether a final temperature is reasonable from the starting temperatures and the masses and specific heat capacities"
   ],
-  "builds": ["3.5", "6.1"],
+  "builds": [
+    "3.5",
+    "6.1"
+  ],
   "sections": [
     {
       "heading": "Temperature measures average kinetic energy",
@@ -22,25 +25,104 @@
           "xLabel": "Molecular speed",
           "yLabel": "Number of molecules",
           "curves": [
-            { "label": "T<sub>1</sub> (cooler)", "peak": 1.0 },
-            { "label": "T<sub>2</sub> (warmer)", "peak": 1.6 }
+            {
+              "label": "T<sub>1</sub> (cooler)",
+              "peak": 1.0
+            },
+            {
+              "label": "T<sub>2</sub> (warmer)",
+              "peak": 1.6
+            }
           ]
         }
       ],
-      "callout": { "kind": "key", "text": "Higher temperature means greater average kinetic energy of the particles, not that every particle moves faster." },
-      "covers": ["6.3.A.1"]
+      "callout": {
+        "kind": "key",
+        "text": "Higher temperature means greater average kinetic energy of the particles, not that every particle moves faster."
+      },
+      "covers": [
+        "6.3.A.1"
+      ]
     },
     {
       "heading": "Temperature, thermal energy and heat are different things",
       "body": "<p>Three words are easy to mix up, and the exam expects you to keep them apart.</p><ul><li><b>Temperature</b> is the <i>average</i> kinetic energy of the particles. It does not depend on how much material there is: a spoonful and a bathtub of water at 40°C have the same temperature.</li><li><b>Thermal energy</b> is the <i>total</i> kinetic energy of the particles' random motion. It does depend on the amount: the bathtub at 40°C has far more thermal energy than the spoonful at 40°C, because it has far more particles.</li><li><b>Heat</b> (q) is energy <i>in transit</i>: energy transferred from one body to another because their temperatures differ. A body contains thermal energy; it does not contain heat. Chemists also call this process “heat transfer”, “heat exchange” or “transfer of energy as heat”.</li></ul><p>Here is why the distinction matters. Pour a cup of coffee at 80°C into a bathtub of water at 40°C. The bathtub has much more thermal energy than the coffee, yet energy flows <i>from the coffee to the bath</i>. The direction of heat transfer is decided by temperature (average kinetic energy), not by the total amount of energy each body holds.</p>",
-      "callout": { "kind": "warning", "text": "Energy flows from higher temperature to lower temperature, not from the body with more energy to the body with less." },
-      "covers": ["6.3.A.1", "6.3.A.2"]
+      "callout": {
+        "kind": "warning",
+        "text": "Energy flows from higher temperature to lower temperature, not from the body with more energy to the body with less."
+      },
+      "covers": [
+        "6.3.A.1",
+        "6.3.A.2"
+      ]
     },
     {
       "heading": "How collisions transfer energy",
-      "body": "<p>When two bodies at different temperatures touch (they are in <b>thermal contact</b>), their particles collide at the boundary. Think of the hot nail in cool water:</p><ul><li>An iron atom at the surface of the nail is vibrating vigorously. A water molecule next to it is moving more slowly on average.</li><li>When they collide, energy is shared. On average the faster particle loses some kinetic energy and the slower particle gains some, just as a fast billiard ball slows down and a slow one speeds up when they hit.</li><li>The water molecule that gained energy collides with other water molecules and passes energy on, so the energy spreads through the water. Inside the nail, iron atoms deeper in pass their vibrational energy to the surface atoms that have slowed down.</li></ul><p>Any single collision can go either way: a fast water molecule might hit a slow-moving iron atom and give <i>it</i> energy. But because the iron atoms are faster <i>on average</i>, collisions in which the iron side gives energy outnumber those in which it receives energy. The <b>net</b> transfer is always from the warmer body to the cooler body.</p><p>This is the particle-level meaning of heat transfer. It requires thermal contact, so that particles of the two bodies can collide, and it continues as long as one side has the greater average kinetic energy. As it goes on, the particles of the warmer body slow down on average (its temperature falls) and those of the cooler body speed up (its temperature rises).</p>",
-      "callout": { "kind": "tip", "text": "Particle-level explanations follow three moves: compare the average kinetic energies, state that collisions transfer energy from the faster particles to the slower ones, end with what happens to each temperature." },
-      "covers": ["6.3.A.2"]
+      "body": "<p>When two bodies at different temperatures touch (they are in <b>thermal contact</b>), their particles collide at the boundary. Think of the hot nail in cool water:</p><ul><li>An iron atom at the surface of the nail is vibrating vigorously. A water molecule next to it is moving more slowly on average.</li><li>When they collide, energy is shared. On average the faster particle loses some kinetic energy and the slower particle gains some, just as a fast billiard ball slows down and a slow one speeds up when they hit.</li><li>The water molecule that gained energy collides with other water molecules and passes energy on, so the energy spreads through the water. Inside the nail, iron atoms deeper in pass their vibrational energy to the surface atoms that have slowed down.</li></ul><p>Any single collision can go either way: a fast water molecule might hit a slow-moving iron atom and give <i>it</i> energy. But because the iron atoms are faster <i>on average</i>, collisions in which the iron side gives energy outnumber those in which it receives energy. The <b>net</b> transfer is always from the warmer body to the cooler body.</p><p>This is the particle-level meaning of heat transfer. It requires thermal contact, so that particles of the two bodies can collide, and it continues as long as one side has the greater average kinetic energy. As it goes on, the particles of the warmer body slow down on average (its temperature falls) and those of the cooler body speed up (its temperature rises).</p><p>A simple counting model shows the whole story. Imagine a hot block and a cold block, each made of 10 identical particles, with energy counted in units. The hot particles start with 9 units each on average, the cold ones with 1. Suppose each round of collisions passes energy from hot to cold in proportion to the difference in the averages. The table follows the rounds: the averages move toward each other, less energy passes each round as the difference shrinks, and the total (10 × hot average + 10 × cold average = 100 units) never changes. The averages close in on 5 units each: thermal equilibrium.</p>",
+      "callout": {
+        "kind": "tip",
+        "text": "Particle-level explanations follow three moves: compare the average kinetic energies, state that collisions transfer energy from the faster particles to the slower ones, end with what happens to each temperature."
+      },
+      "covers": [
+        "6.3.A.2"
+      ],
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Counting model of heat transfer between two blocks of 10 identical particles. Round 0: hot average 9.0 units, cold average 1.0, difference 8.0, energy passed in the next round 20 units. Round 1: 7.0 and 3.0, difference 4.0, 10 units passed next. Round 2: 6.0 and 4.0, difference 2.0, 5 units. Round 3: 5.5 and 4.5, difference 1.0, 2.5 units. Round 4: 5.25 and 4.75, difference 0.5, 1.25 units. Total energy stays 100 units throughout.",
+          "headers": [
+            "Round",
+            "Hot block: average energy per particle",
+            "Cold block: average energy per particle",
+            "Difference",
+            "Energy passed in the next round",
+            "Total energy"
+          ],
+          "rows": [
+            [
+              "0",
+              "9.0",
+              "1.0",
+              "8.0",
+              "20",
+              "100"
+            ],
+            [
+              "1",
+              "7.0",
+              "3.0",
+              "4.0",
+              "10",
+              "100"
+            ],
+            [
+              "2",
+              "6.0",
+              "4.0",
+              "2.0",
+              "5",
+              "100"
+            ],
+            [
+              "3",
+              "5.5",
+              "4.5",
+              "1.0",
+              "2.5",
+              "100"
+            ],
+            [
+              "4",
+              "5.25",
+              "4.75",
+              "0.5",
+              "1.25",
+              "100"
+            ]
+          ],
+          "caption": "An idealized model (units of energy, identical particles): the transfer slows as the averages approach each other, and the total is conserved."
+        }
+      ]
     },
     {
       "heading": "Thermal equilibrium",
@@ -51,52 +133,280 @@
           "alt": "Temperature versus time for 50.0 g of copper starting at 100.0°C and 100.0 g of water starting at 20.0°C in an insulated cup. The copper curve falls steeply at first and then levels off; the water curve rises slightly. Both reach the same final temperature of 23.5°C after about 40 to 80 seconds.",
           "xLabel": "Time (s)",
           "yLabel": "Temperature (°C)",
-          "x": { "min": 0, "max": 80, "ticks": [0, 10, 20, 30, 40, 50, 60, 70, 80] },
-          "y": { "min": 0, "max": 100, "ticks": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100] },
+          "x": {
+            "min": 0,
+            "max": 80,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60,
+              70,
+              80,
+              90,
+              100
+            ]
+          },
           "series": [
-            { "name": "Copper", "pts": [[0, 100.0], [4, 69.9], [8, 51.7], [12, 40.6], [16, 33.9], [20, 29.8], [30, 25.3], [40, 24.0], [50, 23.7], [60, 23.6], [80, 23.5]], "mode": "curve" },
-            { "name": "Water", "pts": [[0, 20.0], [4, 21.4], [8, 22.2], [12, 22.7], [16, 23.0], [20, 23.2], [30, 23.4], [40, 23.5], [50, 23.5], [60, 23.5], [80, 23.5]], "mode": "curve", "dash": true }
+            {
+              "name": "Copper",
+              "pts": [
+                [
+                  0,
+                  100.0
+                ],
+                [
+                  4,
+                  69.9
+                ],
+                [
+                  8,
+                  51.7
+                ],
+                [
+                  12,
+                  40.6
+                ],
+                [
+                  16,
+                  33.9
+                ],
+                [
+                  20,
+                  29.8
+                ],
+                [
+                  30,
+                  25.3
+                ],
+                [
+                  40,
+                  24.0
+                ],
+                [
+                  50,
+                  23.7
+                ],
+                [
+                  60,
+                  23.6
+                ],
+                [
+                  80,
+                  23.5
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Water",
+              "pts": [
+                [
+                  0,
+                  20.0
+                ],
+                [
+                  4,
+                  21.4
+                ],
+                [
+                  8,
+                  22.2
+                ],
+                [
+                  12,
+                  22.7
+                ],
+                [
+                  16,
+                  23.0
+                ],
+                [
+                  20,
+                  23.2
+                ],
+                [
+                  30,
+                  23.4
+                ],
+                [
+                  40,
+                  23.5
+                ],
+                [
+                  50,
+                  23.5
+                ],
+                [
+                  60,
+                  23.5
+                ],
+                [
+                  80,
+                  23.5
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
           ],
-          "marks": [{ "x": 80, "y": 23.5, "text": "23.5°C" }],
+          "marks": [
+            {
+              "x": 80,
+              "y": 23.5,
+              "text": "23.5°C"
+            }
+          ],
           "grid": true
         }
       ],
-      "callout": { "kind": "key", "text": "At thermal equilibrium the temperatures (average kinetic energies) are equal and the net transfer of energy is zero; collisions continue." },
-      "covers": ["6.3.A.3"]
+      "callout": {
+        "kind": "key",
+        "text": "At thermal equilibrium the temperatures (average kinetic energies) are equal and the net transfer of energy is zero; collisions continue."
+      },
+      "covers": [
+        "6.3.A.3"
+      ]
     },
     {
       "heading": "Heat lost equals heat gained; temperature changes do not",
-      "body": "<p>If the two bodies are insulated from everything else, energy has nowhere to go except from one to the other. By conservation of energy, the heat lost by the warmer body equals the heat gained by the cooler body:</p><p>q<sub>lost</sub> = −q<sub>gained</sub> (equal size, opposite sign)</p><p>But equal heat does <b>not</b> mean equal temperature changes. How much a body's temperature changes for a given amount of heat depends on its mass m and its <b>specific heat capacity</b> c, the energy needed to raise 1 g of the substance by 1°C (topic 6.4 builds on this with q = mcΔT). Rearranged, ΔT = q/(mc): the larger the product m × c, the smaller the temperature change for the same heat.</p><p>In the copper–water run, water has a much larger specific heat capacity (4.18 J/(g·°C)) than copper (0.385 J/(g·°C)), and there is twice as much of it:</p><ul><li>copper: m × c = 50.0 g × 0.385 J/(g·°C) = 19.25 J/°C</li><li>water: m × c = 100.0 g × 4.18 J/(g·°C) = 418.0 J/°C</li></ul><p>The water's m × c is about 22 times larger, so for the same 1.47 × 10<sup>3</sup> J, the copper's temperature changes about 22 times more: 76.5°C down versus 3.5°C up.</p><p>Two quick rules let you check any answer:</p><ol><li>The final temperature always lies <b>between</b> the two starting temperatures.</li><li>It lies <b>closer to the starting temperature of the body with the larger m × c</b>. Only when m × c is the same for both (for example, equal masses of the same substance) is the final temperature the simple average.</li></ol>",
+      "body": "<p>If the two bodies are insulated from everything else, energy has nowhere to go except from one to the other. By conservation of energy, the heat lost by the warmer body equals the heat gained by the cooler body:</p><p>q<sub>lost</sub> = −q<sub>gained</sub> (equal size, opposite sign)</p><p>But equal heat does <b>not</b> mean equal temperature changes. How much a body's temperature changes for a given amount of heat depends on its mass m and its <b>specific heat capacity</b> c, the energy needed to raise 1 g of the substance by 1°C (topic 6.4 builds on this with q = mcΔT). Rearranged, ΔT = q/(mc): the larger the product m × c, the smaller the temperature change for the same heat.</p><p>In the copper–water run, water has a much larger specific heat capacity (4.18 J/(g·°C)) than copper (0.385 J/(g·°C)), and there is twice as much of it:</p><ul><li>copper: m × c = 50.0 g × 0.385 J/(g·°C) = 19.25 J/°C</li><li>water: m × c = 100.0 g × 4.18 J/(g·°C) = 418.0 J/°C</li></ul><p>The water's m × c is about 22 times larger, so for the same 1.47 × 10<sup>3</sup> J, the copper's temperature changes about 22 times more: 76.5°C down versus 3.5°C up.</p><p>The counting model shows why, with no formula at all. Make the hot block small: 5 particles at 9 units each (45 units) touching 20 particles at 1 unit each (20 units). At equilibrium the 65 units are shared evenly by 25 particles: 2.6 units each. The small block's average drops by 6.4 units, the big block's rises by only 1.6, yet 5 × 6.4 = 32 units lost and 20 × 1.6 = 32 units gained (second table). In real substances, m × c plays the role of the particle count.</p><p>Two quick rules let you check any answer:</p><ol><li>The final temperature always lies <b>between</b> the two starting temperatures.</li><li>It lies <b>closer to the starting temperature of the body with the larger m × c</b>. Only when m × c is the same for both (for example, equal masses of the same substance) is the final temperature the simple average.</li></ol>",
       "figures": [
         {
           "type": "table",
           "alt": "Copper and water reaching thermal equilibrium. Copper: mass 50.0 g, specific heat 0.385 J/(g·°C), m times c 19.25 J/°C, starts at 100.0°C, ends at 23.5°C, temperature change −76.5°C, heat −1.47 × 10^3 J. Water: mass 100.0 g, specific heat 4.18 J/(g·°C), m times c 418.0 J/°C, starts at 20.0°C, ends at 23.5°C, temperature change +3.5°C, heat +1.47 × 10^3 J.",
-          "headers": ["Body", "m × c (J/°C)", "T<sub>initial</sub> (°C)", "T<sub>final</sub> (°C)", "ΔT (°C)", "q (J)"],
+          "headers": [
+            "Body",
+            "m × c (J/°C)",
+            "T<sub>initial</sub> (°C)",
+            "T<sub>final</sub> (°C)",
+            "ΔT (°C)",
+            "q (J)"
+          ],
           "rows": [
-            ["50.0 g copper", "19.25", "100.0", "23.5", "−76.5", "−1.47 × 10<sup>3</sup>"],
-            ["100.0 g water", "418.0", "20.0", "23.5", "+3.5", "+1.47 × 10<sup>3</sup>"]
+            [
+              "50.0 g copper",
+              "19.25",
+              "100.0",
+              "23.5",
+              "−76.5",
+              "−1.47 × 10<sup>3</sup>"
+            ],
+            [
+              "100.0 g water",
+              "418.0",
+              "20.0",
+              "23.5",
+              "+3.5",
+              "+1.47 × 10<sup>3</sup>"
+            ]
           ],
           "caption": "Equal and opposite heats; very different temperature changes."
+        },
+        {
+          "type": "table",
+          "alt": "Counting model with unequal blocks. Small hot block: 5 particles, starting average 9 units, final average 2.6 units, change −6.4 units per particle, total energy change −32 units. Large cold block: 20 particles, starting average 1 unit, final average 2.6 units, change +1.6 units per particle, total energy change +32 units.",
+          "headers": [
+            "Block",
+            "Particles",
+            "Start (units each)",
+            "Final (units each)",
+            "Change per particle",
+            "Total energy change"
+          ],
+          "rows": [
+            [
+              "Small, hot",
+              "5",
+              "9.0",
+              "2.6",
+              "−6.4",
+              "−32"
+            ],
+            [
+              "Large, cold",
+              "20",
+              "1.0",
+              "2.6",
+              "+1.6",
+              "+32"
+            ]
+          ],
+          "caption": "Same energy lost and gained (32 units); very different changes per particle, i.e. different temperature changes."
         }
       ],
-      "covers": ["6.3.A.2", "6.3.A.3"]
+      "covers": [
+        "6.3.A.2",
+        "6.3.A.3"
+      ]
     },
     {
       "heading": "Temperature scales and temperature changes",
       "body": "<p>Two unit facts appear constantly in Unit 6.</p><ul><li><b>Converting a temperature:</b> K = °C + 273.15 (the exam sheet rounds this to 273). A kelvin and a Celsius degree are the same size; only the zero point is different. 0 K, absolute zero, is the temperature at which particle motion would be at its minimum.</li><li><b>Converting a temperature change:</b> because the degrees are the same size, a change of 15°C is a change of exactly 15 K. Never add 273 to a ΔT. In q = mcΔT you can use ΔT in °C or K and get the same answer, as long as c is per °C or per K accordingly (J/(g·°C) and J/(g·K) are numerically equal).</li></ul><p>Use kelvins whenever a temperature itself (not a change) enters a proportionality, such as average kinetic energy or the gas laws. Use either scale for a change.</p>",
-      "callout": { "kind": "warning", "text": "ΔT = 15°C is ΔT = 15 K, not 288 K. Add 273 only to a temperature, never to a temperature change." },
-      "covers": ["6.3.A.1"]
+      "callout": {
+        "kind": "warning",
+        "text": "ΔT = 15°C is ΔT = 15 K, not 288 K. Add 273 only to a temperature, never to a temperature change."
+      },
+      "covers": [
+        "6.3.A.1"
+      ]
     }
   ],
   "terms": [
-    { "term": "kinetic energy", "def": "Energy of motion, ½mv²; the particles of every substance have kinetic energy from their random motion." },
-    { "term": "temperature", "def": "A measure of the average kinetic energy of the particles in a sample; on the Kelvin scale it is directly proportional to that average." },
-    { "term": "thermal energy", "def": "The total kinetic energy of the random motion of all the particles in a body; it depends on both the temperature and the amount of material." },
-    { "term": "heat (q)", "def": "Energy transferred from a warmer body to a cooler one because of their temperature difference; also called heat transfer, heat exchange or transfer of energy as heat." },
-    { "term": "thermal contact", "def": "A situation in which the particles of two bodies can collide with each other, so energy can be transferred between them." },
-    { "term": "thermal equilibrium", "def": "The state reached when two bodies in thermal contact have the same temperature (same average kinetic energy), so there is no net transfer of energy between them." },
-    { "term": "specific heat capacity (c)", "def": "The energy needed to raise the temperature of 1 g of a substance by 1°C, in J/(g·°C); water's is 4.18 J/(g·°C)." },
-    { "term": "Kelvin scale", "def": "The absolute temperature scale, K = °C + 273.15; a kelvin is the same size as a Celsius degree." }
+    {
+      "term": "kinetic energy",
+      "def": "Energy of motion, ½mv²; the particles of every substance have kinetic energy from their random motion."
+    },
+    {
+      "term": "temperature",
+      "def": "A measure of the average kinetic energy of the particles in a sample; on the Kelvin scale it is directly proportional to that average."
+    },
+    {
+      "term": "thermal energy",
+      "def": "The total kinetic energy of the random motion of all the particles in a body; it depends on both the temperature and the amount of material."
+    },
+    {
+      "term": "heat (q)",
+      "def": "Energy transferred from a warmer body to a cooler one because of their temperature difference; also called heat transfer, heat exchange or transfer of energy as heat."
+    },
+    {
+      "term": "thermal contact",
+      "def": "A situation in which the particles of two bodies can collide with each other, so energy can be transferred between them."
+    },
+    {
+      "term": "thermal equilibrium",
+      "def": "The state reached when two bodies in thermal contact have the same temperature (same average kinetic energy), so there is no net transfer of energy between them."
+    },
+    {
+      "term": "specific heat capacity (c)",
+      "def": "The energy needed to raise the temperature of 1 g of a substance by 1°C, in J/(g·°C); water's is 4.18 J/(g·°C)."
+    },
+    {
+      "term": "Kelvin scale",
+      "def": "The absolute temperature scale, K = °C + 273.15; a kelvin is the same size as a Celsius degree."
+    },
+    {
+      "term": "heat capacity of a body (m × c)",
+      "def": "The energy needed to raise the temperature of a whole object by 1°C, equal to its mass times its specific heat capacity (J/°C); the larger it is, the smaller the temperature change for a given heat."
+    }
   ],
   "examples": [
     {
@@ -136,14 +446,46 @@
     }
   ],
   "mistakes": [
-    { "wrong": "The hot object cools by as many degrees as the cold object warms.", "right": "The heat lost equals the heat gained; the temperature changes are equal only when m × c is the same for both bodies." },
-    { "wrong": "The final temperature is the average of the two starting temperatures.", "right": "That is true only for equal m × c (for example equal masses of the same substance); otherwise the final temperature is closer to the body with the larger m × c." },
-    { "wrong": "Energy flows until both objects contain the same amount of energy.", "right": "Energy flows until the temperatures (average kinetic energies) are equal; a large body can hold much more thermal energy than a small one at the same temperature." },
-    { "wrong": "At thermal equilibrium the particles stop moving or stop colliding.", "right": "Particles keep moving and colliding; energy is exchanged equally in both directions, so the net transfer is zero." },
-    { "wrong": "The cold water transfers cold to the hot metal.", "right": "Only energy is transferred, and the net transfer is from the warmer body to the cooler one." },
-    { "wrong": "Every particle in the warmer object is moving faster than every particle in the cooler one.", "right": "Temperature reflects the average; the speed distributions overlap, and the net flow comes from the difference in averages." },
-    { "wrong": "Converting ΔT = 15°C to kelvins gives 288 K.", "right": "A temperature change is the same in °C and K: ΔT = 15 K. Add 273 only to an actual temperature." },
-    { "wrong": "Heat and temperature are the same thing; a hot object contains a lot of heat.", "right": "Temperature is average kinetic energy; heat is energy transferred because of a temperature difference. Objects contain thermal energy, not heat." }
+    {
+      "wrong": "The hot object cools by as many degrees as the cold object warms.",
+      "right": "The heat lost equals the heat gained; the temperature changes are equal only when m × c is the same for both bodies."
+    },
+    {
+      "wrong": "The final temperature is the average of the two starting temperatures.",
+      "right": "That is true only for equal m × c (for example equal masses of the same substance); otherwise the final temperature is closer to the body with the larger m × c."
+    },
+    {
+      "wrong": "Energy flows until both objects contain the same amount of energy.",
+      "right": "Energy flows until the temperatures (average kinetic energies) are equal; a large body can hold much more thermal energy than a small one at the same temperature."
+    },
+    {
+      "wrong": "At thermal equilibrium the particles stop moving or stop colliding.",
+      "right": "Particles keep moving and colliding; energy is exchanged equally in both directions, so the net transfer is zero."
+    },
+    {
+      "wrong": "The cold water transfers cold to the hot metal.",
+      "right": "Only energy is transferred, and the net transfer is from the warmer body to the cooler one."
+    },
+    {
+      "wrong": "Every particle in the warmer object is moving faster than every particle in the cooler one.",
+      "right": "Temperature reflects the average; the speed distributions overlap, and the net flow comes from the difference in averages."
+    },
+    {
+      "wrong": "Converting ΔT = 15°C to kelvins gives 288 K.",
+      "right": "A temperature change is the same in °C and K: ΔT = 15 K. Add 273 only to an actual temperature."
+    },
+    {
+      "wrong": "Heat and temperature are the same thing; a hot object contains a lot of heat.",
+      "right": "Temperature is average kinetic energy; heat is energy transferred because of a temperature difference. Objects contain thermal energy, not heat."
+    },
+    {
+      "wrong": "Writing m<sub>1</sub>c<sub>1</sub>ΔT<sub>1</sub> = m<sub>2</sub>c<sub>2</sub>ΔT<sub>2</sub> with both ΔT taken as final − initial, so a negative number is set equal to a positive one.",
+      "right": "Keep the minus sign (m<sub>1</sub>c<sub>1</sub>ΔT<sub>1</sub> = −m<sub>2</sub>c<sub>2</sub>ΔT<sub>2</sub>), or use sizes on both sides: m<sub>hot</sub>c<sub>hot</sub>(T<sub>hot</sub> − T<sub>f</sub>) = m<sub>cold</sub>c<sub>cold</sub>(T<sub>f</sub> − T<sub>cold</sub>)."
+    },
+    {
+      "wrong": "Using a different final temperature for each body, or the cold body's starting temperature as the hot body's final temperature.",
+      "right": "At thermal equilibrium both bodies share one final temperature T<sub>f</sub>; it appears in both ΔT terms."
+    }
   ],
   "details": [
     "Temperature is proportional to average kinetic energy only on the Kelvin scale.",
@@ -157,7 +499,10 @@
     "Water's specific heat capacity, 4.18 J/(g·°C), is unusually large, which is why water changes temperature slowly and is used in calorimeters and cooling systems.",
     "The rate of heat transfer is fastest when the temperature difference is largest, which is why temperature–time curves level off as equilibrium approaches.",
     "A thermometer reads the temperature of a sample because it reaches thermal equilibrium with it.",
-    "Two bodies at the same temperature have the same average kinetic energy per particle but can have very different total thermal energies."
+    "Two bodies at the same temperature have the same average kinetic energy per particle but can have very different total thermal energies.",
+    "The final temperature is an average of the starting temperatures weighted by m × c; for two samples of the same substance it is weighted by mass alone.",
+    "Water's density is about 1.00 g/mL near room temperature, so a volume of water in mL gives its mass in grams (75.0 mL → 75.0 g).",
+    "Convert kilograms to grams (1 kg = 1000 g) when c is in J/(g·°C), and joules to kilojoules (1000 J = 1 kJ) only at the end."
   ],
   "exam": "<p>Multiple-choice questions describe a hot metal placed in water (or two water samples mixed) and ask what is equal at the end, which body has the larger temperature change, what the final temperature could be, or which particle-level description is correct. The traps are equal temperature changes, the simple average, “equal energy” at equilibrium and “collisions stop”.</p><p>Free-response questions ask you to <i>explain</i> heat transfer at the particle level. To earn the point, compare the average kinetic energies of the particles in the two bodies, state that energy is transferred by collisions from the particles with greater average kinetic energy to those with less, and conclude that the transfer continues until the average kinetic energies, and therefore the temperatures, are equal. Calculations (topic 6.4) start from q<sub>lost</sub> = −q<sub>gained</sub>; use the “between, and nearer the larger m × c” rule to check that your answer makes sense.</p>",
   "checks": [
@@ -256,6 +601,22 @@
         "Size affects how much the bath's temperature changes (very little), not whether energy flows; any temperature difference drives a net transfer.",
         "Being the same substance does not matter; equal exchange in both directions happens only once the temperatures are equal."
       ]
+    },
+    {
+      "q": "<p>A 20.0 g piece of metal at 90.0°C is dropped into 50.0 g of water at 20.0°C in an insulated cup, and both end at 25.0°C. Which expression gives the specific heat capacity of the metal, in J/(g·°C)?</p>",
+      "choices": [
+        "(20.0)(65.0) / [(50.0)(4.18)(5.0)]",
+        "(50.0)(4.18)(5.0) / [(20.0)(25.0)]",
+        "(50.0)(4.18)(5.0) / [(20.0)(65.0)]",
+        "(50.0)(4.18)(70.0) / [(20.0)(65.0)]"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This is the reciprocal of the correct expression; solving m<sub>metal</sub>c(ΔT<sub>metal</sub>) = −q<sub>water</sub> for c puts the water's heat in the numerator.",
+        "This uses the final temperature (25.0°C) in place of the metal's temperature change; the metal cooled by 90.0 − 25.0 = 65.0°C.",
+        "Correct. The water gains (50.0)(4.18)(5.0) J, the metal loses the same, and dividing by the metal's mass and its 65.0°C drop gives c (about 0.80 J/(g·°C)).",
+        "This uses the 70.0°C difference between the two starting temperatures as the water's ΔT; the water warmed only from 20.0°C to 25.0°C, a change of 5.0°C."
+      ]
     }
   ],
   "summary": [
@@ -265,6 +626,458 @@
     "The net transfer continues until the average kinetic energies, and so the temperatures, are equal: thermal equilibrium, at which collisions continue with no net transfer.",
     "In an insulated system the heat lost by the warmer body equals the heat gained by the cooler body: q<sub>lost</sub> = −q<sub>gained</sub>.",
     "Temperature changes are generally unequal: the body with the larger mass × specific heat capacity changes temperature less, and the final temperature lies nearer its starting temperature.",
+    "The final temperature is an average of the starting temperatures weighted by m × c, so it always lies between them and nearer the body with the larger m × c.",
     "A temperature change has the same value in °C and K; add 273 only to temperatures, never to changes."
+  ],
+  "equations": [
+    {
+      "name": "Temperature and average kinetic energy",
+      "eq": "KE<sub>avg</sub> ∝ T (T in kelvins)",
+      "meaning": "KE<sub>avg</sub> = average kinetic energy of the particles (J per particle, or relative units); T = absolute temperature (K); ∝ means directly proportional",
+      "why": "<p>Temperature is our measure of how vigorously particles move on average. Cool a gas and its particles slow down; keep cooling and you reach the temperature at which their motion would be at its minimum. That temperature is the natural zero, 0 K, and the Kelvin scale starts there. Because the Kelvin zero is the zero of motion, the kinetic molecular theory (topic 3.5) gives a direct proportion: double the Kelvin temperature and the average kinetic energy doubles; halve it and the average halves. The graph is a straight line through the origin.</p><p>The Celsius zero is just the freezing point of water, chosen for convenience. At 0°C (273 K) particles are still moving fast, so ratios of Celsius temperatures mean nothing: 20°C is not twice as hot as 10°C (293 K versus 283 K is only about 3.5% more average kinetic energy). That is the reason every proportional statement about temperature uses kelvins.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Average kinetic energy (relative units) versus temperature in kelvins: a straight line through the origin. At 300 K the average kinetic energy is 1.0 and at 600 K it is 2.0, double. The point 273 K, which is 0°C, is marked and lies well above zero energy, showing that 0°C is not zero motion.",
+          "xLabel": "Temperature (K)",
+          "yLabel": "Average kinetic energy (relative)",
+          "x": {
+            "min": 0,
+            "max": 600,
+            "ticks": [
+              0,
+              100,
+              200,
+              300,
+              400,
+              500,
+              600
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 2.2,
+            "ticks": [
+              0,
+              0.5,
+              1.0,
+              1.5,
+              2.0
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  600,
+                  2.0
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "marks": [
+            {
+              "x": 273,
+              "y": 0.91,
+              "text": "0°C"
+            },
+            {
+              "x": 300,
+              "y": 1.0,
+              "text": "300 K"
+            },
+            {
+              "x": 600,
+              "y": 2.0,
+              "text": "600 K"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it to compare average kinetic energies at different temperatures, always in kelvins. The exact proportion is derived for gases; for liquids and solids it is still true that a higher temperature means a greater average kinetic energy, and that bodies at the same temperature have the same average kinetic energy. It does not give the total energy of a body, which also depends on how many particles it has.",
+      "forms": [
+        "KE<sub>avg,2</sub> / KE<sub>avg,1</sub> = T<sub>2</sub> / T<sub>1</sub> (kelvins)",
+        "T<sub>2</sub> = T<sub>1</sub> × (KE<sub>avg,2</sub> / KE<sub>avg,1</sub>)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A gas is heated from 300 K to 600 K. By what factor does the average kinetic energy of its particles change?</p>",
+          "setup": "<p>KE<sub>2</sub>/KE<sub>1</sub> = T<sub>2</sub>/T<sub>1</sub> = 600 K / 300 K</p>",
+          "result": "2.00: the average kinetic energy doubles"
+        },
+        {
+          "situation": "<p>A sample goes from 27°C to 327°C. A student says the average kinetic energy increases about 12-fold (327/27). Find the real factor.</p>",
+          "setup": "<p>Convert first: 27°C = 300.15 K and 327°C = 600.15 K; KE<sub>2</sub>/KE<sub>1</sub> = 600.15/300.15</p>",
+          "result": "2.00, not 12: ratios need kelvins"
+        },
+        {
+          "situation": "<p>At what Celsius temperature is the average kinetic energy 1.50 times its value at 25.0°C?</p>",
+          "setup": "<p>T<sub>1</sub> = 25.0 + 273.15 = 298.15 K; T<sub>2</sub> = 1.50 × 298.15 K = 447.2 K; T<sub>2</sub> = 447.2 − 273.15</p>",
+          "result": "T<sub>2</sub> = 174.1°C (447.2 K)"
+        },
+        {
+          "situation": "<p>Water is heated from 0°C to 100°C. By what factor does the average kinetic energy of the molecules increase?</p>",
+          "setup": "<p>KE<sub>2</sub>/KE<sub>1</sub> = 373.15 K / 273.15 K</p>",
+          "result": "1.37 (a 37% increase)"
+        },
+        {
+          "situation": "<p>Helium and argon are both at 25°C. Compare the average kinetic energies of their atoms.</p>",
+          "setup": "<p>Same T (298 K) → same KE<sub>avg</sub>; KE<sub>He</sub>/KE<sub>Ar</sub> = 298 K / 298 K</p>",
+          "result": "Ratio 1: equal average kinetic energies (the lighter He atoms move faster on average)"
+        }
+      ]
+    },
+    {
+      "name": "Converting temperatures and temperature changes",
+      "eq": "T(K) = T(°C) + 273.15  and  ΔT(K) = ΔT(°C)",
+      "meaning": "T(K) = temperature in kelvins; T(°C) = temperature in degrees Celsius; ΔT = a temperature change, T<sub>final</sub> − T<sub>initial</sub> (the AP equation sheet rounds 273.15 to 273)",
+      "why": "<p>The Kelvin and Celsius scales use degrees of exactly the same size; they differ only in where zero is. Kelvin's zero is 273.15 degrees below Celsius's zero, so to convert a temperature you shift it by 273.15.</p><p>A change is a difference between two temperatures, and the shift cancels in the subtraction:</p><p>ΔT(K) = [T<sub>f</sub>(°C) + 273.15] − [T<sub>i</sub>(°C) + 273.15] = T<sub>f</sub>(°C) − T<sub>i</sub>(°C) = ΔT(°C)</p><p>Think of two rulers whose markings are the same size but whose zero marks are in different places: the distance between two points is the same on both rulers. The table shows it: room temperature to boiling is 75 on both scales. That is why a specific heat capacity in J/(g·°C) has the same value in J/(g·K), and why you never add 273 to a ΔT.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Celsius and Kelvin values side by side. Water freezes at 0°C, 273.15 K; room temperature 25°C, 298.15 K; water boils at 100°C, 373.15 K. The change from 25°C to 100°C is 75°C, and the change from 298.15 K to 373.15 K is 75 K: the same number.",
+          "headers": [
+            "Point",
+            "Celsius",
+            "Kelvin"
+          ],
+          "rows": [
+            [
+              "Water freezes",
+              "0°C",
+              "273.15 K"
+            ],
+            [
+              "Room temperature",
+              "25°C",
+              "298.15 K"
+            ],
+            [
+              "Water boils",
+              "100°C",
+              "373.15 K"
+            ],
+            [
+              "Change from room temperature to boiling",
+              "75°C",
+              "75 K"
+            ]
+          ]
+        }
+      ],
+      "when": "Convert temperatures to kelvins whenever a temperature itself enters a proportion (average kinetic energy, gas laws). For temperature changes either scale gives the same number, so q = mcΔT works with ΔT in °C or K. Never add 273 to a change.",
+      "forms": [
+        "T(°C) = T(K) − 273.15"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A room is at 25.0°C. Express this temperature in kelvins.</p>",
+          "setup": "<p>T = 25.0 + 273.15</p>",
+          "result": "298.2 K"
+        },
+        {
+          "situation": "<p>A solution warms from 21.0°C to 36.0°C. What is ΔT in kelvins?</p>",
+          "setup": "<p>ΔT = 36.0°C − 21.0°C = 15.0°C, and 1°C of change = 1 K of change</p>",
+          "result": "ΔT = 15.0 K (not 288 K)"
+        },
+        {
+          "situation": "<p>A probe reads 295.0 K before and 310.0 K after a reaction. Find ΔT in °C and the final temperature in °C.</p>",
+          "setup": "<p>ΔT = 310.0 − 295.0 = 15.0 K = 15.0°C; T<sub>final</sub> = 310.0 − 273.15</p>",
+          "result": "ΔT = 15.0°C; T<sub>final</sub> = 36.9°C"
+        },
+        {
+          "situation": "<p>Combine with the heat equation: 50.0 g of water (c = 4.18 J/(g·K)) warms by 15.0 K. Find q, and show that using °C gives the same answer.</p>",
+          "setup": "<p>q = (50.0 g)(4.18 J/(g·K))(15.0 K) = (50.0 g)(4.18 J/(g·°C))(15.0°C)</p>",
+          "result": "q = 3.14 × 10<sup>3</sup> J either way"
+        }
+      ]
+    },
+    {
+      "name": "Heat lost equals heat gained",
+      "eq": "q<sub>hot</sub> + q<sub>cold</sub> = 0, so m<sub>1</sub>c<sub>1</sub>ΔT<sub>1</sub> = −m<sub>2</sub>c<sub>2</sub>ΔT<sub>2</sub>",
+      "meaning": "q = heat gained by each body (J; negative for the body that cools); m = mass (g); c = specific heat capacity (J/(g·°C)); ΔT = T<sub>final</sub> − T<sub>initial</sub> for each body (°C), with the same T<sub>final</sub> for both",
+      "why": "<p>Two facts build this equation.</p><p><b>1. Energy is conserved.</b> In an insulated container the two bodies can exchange energy only with each other, so whatever one loses the other gains: q<sub>hot</sub> + q<sub>cold</sub> = 0.</p><p><b>2. How much energy a temperature change takes.</b> Warming a body means raising the average kinetic energy of its particles. For the same substance, twice the mass means twice as many particles to speed up, so twice the energy; twice the temperature change also needs twice the energy. So q is proportional to m and to ΔT, and the constant of proportionality is the substance's specific heat capacity c: q = mcΔT (studied fully in topic 6.4).</p><p>Put the two together: m<sub>1</sub>c<sub>1</sub>ΔT<sub>1</sub> + m<sub>2</sub>c<sub>2</sub>ΔT<sub>2</sub> = 0. Divide to compare the temperature changes: ΔT<sub>1</sub>/ΔT<sub>2</sub> = −m<sub>2</sub>c<sub>2</sub>/(m<sub>1</sub>c<sub>1</sub>). The heats are equal in size, but the temperature changes are in the <i>inverse</i> ratio of the m × c values. The graph shows this for a fixed 1472 J: the copper (m × c = 19.25 J/°C) changes by 76.5°C, the water (418 J/°C) by 3.5°C.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Temperature change versus mass times specific heat capacity, for a fixed 1472 J of heat. The curve falls steeply: a body with m times c of 19.25 J/°C (50.0 g of copper) changes by 76.5°C, while a body with m times c of 418 J/°C (100.0 g of water) changes by only 3.5°C.",
+          "xLabel": "m × c of the body (J/°C)",
+          "yLabel": "Size of ΔT for 1472 J (°C)",
+          "x": {
+            "min": 0,
+            "max": 450,
+            "ticks": [
+              0,
+              50,
+              100,
+              150,
+              200,
+              250,
+              300,
+              350,
+              400,
+              450
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  15,
+                  98.13
+                ],
+                [
+                  20,
+                  73.6
+                ],
+                [
+                  25,
+                  58.88
+                ],
+                [
+                  30,
+                  49.07
+                ],
+                [
+                  40,
+                  36.8
+                ],
+                [
+                  50,
+                  29.44
+                ],
+                [
+                  75,
+                  19.63
+                ],
+                [
+                  100,
+                  14.72
+                ],
+                [
+                  150,
+                  9.81
+                ],
+                [
+                  200,
+                  7.36
+                ],
+                [
+                  300,
+                  4.91
+                ],
+                [
+                  450,
+                  3.27
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 19.25,
+              "y": 76.5,
+              "text": "copper"
+            },
+            {
+              "x": 418,
+              "y": 3.5,
+              "text": "water"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Applies when two bodies exchange energy only with each other (insulated container, no energy to the cup or air) and neither changes phase or reacts. Both bodies end at the same final temperature. If the cup absorbs energy or heat escapes, the measured gain of the cold body is smaller than the loss of the hot body.",
+      "forms": [
+        "c<sub>1</sub> = −m<sub>2</sub>c<sub>2</sub>ΔT<sub>2</sub> / (m<sub>1</sub>ΔT<sub>1</sub>)",
+        "m<sub>2</sub> = −m<sub>1</sub>c<sub>1</sub>ΔT<sub>1</sub> / (c<sub>2</sub>ΔT<sub>2</sub>)",
+        "ΔT<sub>1</sub> / ΔT<sub>2</sub> = −m<sub>2</sub>c<sub>2</sub> / (m<sub>1</sub>c<sub>1</sub>)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>50.0 g of copper (c = 0.385 J/(g·°C)) and 100.0 g of water (c = 4.18 J/(g·°C)) exchange heat. How many times larger is the copper's temperature change?</p>",
+          "setup": "<p>|ΔT<sub>Cu</sub>| / |ΔT<sub>water</sub>| = (100.0 × 4.18) / (50.0 × 0.385) = 418.0 / 19.25</p>",
+          "result": "About 21.7 times larger"
+        },
+        {
+          "situation": "<p>Find a specific heat capacity: 60.0 g of an unknown metal at 99.0°C is dropped into 50.0 g of water at 21.0°C, and both end at 29.4°C.</p>",
+          "setup": "<p>(60.0 g) c (29.4 − 99.0)°C = −(50.0 g)(4.18 J/(g·°C))(29.4 − 21.0)°C</p><p>c = (50.0)(4.18)(8.4) / [(60.0)(69.6)]</p>",
+          "result": "c = 0.42 J/(g·°C)"
+        },
+        {
+          "situation": "<p>Find a mass: how much water at 18.0°C is needed to cool 120.0 g of aluminum (c = 0.897 J/(g·°C)) from 150.0°C so that both end at 30.0°C?</p>",
+          "setup": "<p>m<sub>water</sub>(4.18)(30.0 − 18.0) = −(120.0)(0.897)(30.0 − 150.0)</p><p>m<sub>water</sub> = (120.0)(0.897)(120.0) / [(4.18)(12.0)]</p>",
+          "result": "m<sub>water</sub> = 258 g"
+        },
+        {
+          "situation": "<p>Find a starting temperature: 25.0 g of a metal (c = 0.900 J/(g·°C)) is dropped into 100.0 g of water at 20.0°C, and both end at 24.0°C. How hot was the metal?</p>",
+          "setup": "<p>q<sub>water</sub> = (100.0)(4.18)(24.0 − 20.0) = +1672 J, so q<sub>metal</sub> = −1672 J</p><p>(25.0)(0.900)(24.0 − T<sub>i</sub>) = −1672 → T<sub>i</sub> = 24.0 + 1672/22.5</p>",
+          "result": "T<sub>i</sub> = 98.3°C"
+        },
+        {
+          "situation": "<p>AP-style with a volume: 30.0 g of aluminum (c = 0.897 J/(g·°C)) at 98.5°C is placed in 75.0 mL of water at 22.5°C and they reach 28.5°C. Show that the heat lost equals the heat gained (water density 1.00 g/mL).</p>",
+          "setup": "<p>m<sub>water</sub> = 75.0 mL × 1.00 g/mL = 75.0 g</p><p>q<sub>Al</sub> = (30.0)(0.897)(28.5 − 98.5) = −1.88 × 10<sup>3</sup> J; q<sub>water</sub> = (75.0)(4.18)(28.5 − 22.5) = +1.88 × 10<sup>3</sup> J</p>",
+          "result": "−1.88 kJ lost by the aluminum, +1.88 kJ gained by the water"
+        }
+      ]
+    },
+    {
+      "name": "Final temperature as a weighted average",
+      "eq": "T<sub>f</sub> = (m<sub>1</sub>c<sub>1</sub>T<sub>1</sub> + m<sub>2</sub>c<sub>2</sub>T<sub>2</sub>) / (m<sub>1</sub>c<sub>1</sub> + m<sub>2</sub>c<sub>2</sub>)",
+      "meaning": "T<sub>f</sub> = common final temperature (°C); T<sub>1</sub>, T<sub>2</sub> = starting temperatures of the two bodies (°C); m<sub>1</sub>c<sub>1</sub>, m<sub>2</sub>c<sub>2</sub> = mass × specific heat capacity of each body (J/°C)",
+      "why": "<p>Start from heat lost equals heat gained, writing each ΔT as T<sub>f</sub> − T<sub>initial</sub> with the same T<sub>f</sub> for both bodies:</p><p>m<sub>1</sub>c<sub>1</sub>(T<sub>f</sub> − T<sub>1</sub>) + m<sub>2</sub>c<sub>2</sub>(T<sub>f</sub> − T<sub>2</sub>) = 0</p><p>Multiply out and collect the T<sub>f</sub> terms: T<sub>f</sub>(m<sub>1</sub>c<sub>1</sub> + m<sub>2</sub>c<sub>2</sub>) = m<sub>1</sub>c<sub>1</sub>T<sub>1</sub> + m<sub>2</sub>c<sub>2</sub>T<sub>2</sub>. Divide, and you have the equation.</p><p>Look at its shape: it is an <b>average of the two starting temperatures, weighted by m × c</b>, just as a course grade is an average weighted by how much each test counts. That explains both checking rules at once: an average must lie between the values being averaged, and it lies nearer the value with the bigger weight. With equal weights (equal masses of the same substance) it becomes the simple average. The graph is a demonstration: the same hot copper dropped into more and more water gives final temperatures that crowd toward the water's 20.0°C.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Final temperature when 50.0 g of copper at 100.0°C is placed in different masses of water at 20.0°C. With 10 g of water the final temperature is 45.2°C; with 50 g, 26.8°C; with 100 g, 23.5°C; with 200 g, 21.8°C; with 500 g, 20.7°C. The curve approaches the dashed line at 20.0°C, the water's starting temperature, as the mass of water grows.",
+          "xLabel": "Mass of water (g)",
+          "yLabel": "Final temperature (°C)",
+          "x": {
+            "min": 0,
+            "max": 500,
+            "ticks": [
+              0,
+              100,
+              200,
+              300,
+              400,
+              500
+            ]
+          },
+          "y": {
+            "min": 15,
+            "max": 50,
+            "ticks": [
+              15,
+              20,
+              25,
+              30,
+              35,
+              40,
+              45,
+              50
+            ]
+          },
+          "series": [
+            {
+              "name": "Final temperature",
+              "pts": [
+                [
+                  10,
+                  45.23
+                ],
+                [
+                  25,
+                  32.44
+                ],
+                [
+                  50,
+                  26.75
+                ],
+                [
+                  100,
+                  23.52
+                ],
+                [
+                  150,
+                  22.38
+                ],
+                [
+                  200,
+                  21.8
+                ],
+                [
+                  300,
+                  21.21
+                ],
+                [
+                  400,
+                  20.91
+                ],
+                [
+                  500,
+                  20.73
+                ]
+              ],
+              "mode": "curve+points"
+            },
+            {
+              "name": "Water's starting temperature",
+              "pts": [
+                [
+                  0,
+                  20
+                ],
+                [
+                  500,
+                  20
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 100,
+              "y": 23.52,
+              "text": "23.5°C"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Two bodies in an insulated container, no phase change and no reaction, with c values that are constant over the temperature range. For mixing two samples of the same substance, c cancels: T<sub>f</sub> = (m<sub>1</sub>T<sub>1</sub> + m<sub>2</sub>T<sub>2</sub>)/(m<sub>1</sub> + m<sub>2</sub>). If ice melts or a reaction occurs, use the full energy balance instead (topics 6.4–6.6).",
+      "forms": [
+        "Same substance: T<sub>f</sub> = (m<sub>1</sub>T<sub>1</sub> + m<sub>2</sub>T<sub>2</sub>) / (m<sub>1</sub> + m<sub>2</sub>)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>75.0 g of iron (c = 0.449 J/(g·°C)) at 95.0°C is placed in 150.0 g of water at 22.0°C. Find T<sub>f</sub>.</p>",
+          "setup": "<p>T<sub>f</sub> = [(75.0)(0.449)(95.0) + (150.0)(4.18)(22.0)] / [(75.0)(0.449) + (150.0)(4.18)]</p>",
+          "result": "T<sub>f</sub> = 25.7°C (between 22.0 and 95.0, near the water)"
+        },
+        {
+          "situation": "<p>200.0 g of water at 70.0°C is mixed with 300.0 g of water at 10.0°C. Find T<sub>f</sub>.</p>",
+          "setup": "<p>Same substance, so c cancels: T<sub>f</sub> = [(200.0)(70.0) + (300.0)(10.0)] / (200.0 + 300.0)</p>",
+          "result": "T<sub>f</sub> = 34.0°C"
+        },
+        {
+          "situation": "<p>A 500.0 g iron pan (c = 0.449 J/(g·°C)) at 200.0°C is plunged into 0.250 kg of water at 20.0°C. Assuming no boiling and no losses, find T<sub>f</sub>.</p>",
+          "setup": "<p>0.250 kg × 1000 g/kg = 250. g; T<sub>f</sub> = [(500.0)(0.449)(200.0) + (250.)(4.18)(20.0)] / [(500.0)(0.449) + (250.)(4.18)]</p>",
+          "result": "T<sub>f</sub> = 51.8°C"
+        },
+        {
+          "situation": "<p>30.0 g of aluminum (c = 0.897 J/(g·°C)) at 98.5°C is added to 75.0 mL of water at 22.5°C. Find T<sub>f</sub>.</p>",
+          "setup": "<p>75.0 mL × 1.00 g/mL = 75.0 g; T<sub>f</sub> = [(30.0)(0.897)(98.5) + (75.0)(4.18)(22.5)] / [(30.0)(0.897) + (75.0)(4.18)]</p>",
+          "result": "T<sub>f</sub> = 28.5°C"
+        },
+        {
+          "situation": "<p>Equal masses of the same substance: 50.0 g of water at 60.0°C and 50.0 g of water at 20.0°C. Find T<sub>f</sub>.</p>",
+          "setup": "<p>T<sub>f</sub> = [(50.0)(60.0) + (50.0)(20.0)] / (50.0 + 50.0)</p>",
+          "result": "T<sub>f</sub> = 40.0°C, the simple average (equal weights)"
+        }
+      ]
+    }
   ]
 }

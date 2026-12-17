@@ -31,7 +31,7 @@
   function typeOf(f) { return f.style === 'class' ? 'class' : f.kind === 'long' ? 'long' : 'short' }
   function getFilter() {
     var p = App.pref('frqFilter') || {}, unit = +p.unit || 0, type = p.type
-    if (!(unit >= 0 && unit <= 6)) unit = 0
+    if (unit && !S().B.units.some(function (u) { return u.unit === unit })) unit = 0
     if (!TYPES.some(function (t) { return t[0] === type })) type = 'all'
     return { unit: unit, type: type }
   }
@@ -129,7 +129,10 @@
       UI.clear(groups)
       var list = filtered(flt)
       count.textContent = 'Showing ' + list.length + ' of ' + every.length
-      if (!list.length) { groups.appendChild(h('p', { class: 'card muted', text: 'No question matches these filters. Choose another unit or type.' })); return }
+      if (!list.length) {
+        var noneYet = flt.unit && !(B.frqByUnit[flt.unit] || []).length
+        groups.appendChild(h('p', { class: 'card muted', text: noneYet ? 'Unit ' + flt.unit + ' has no free-response questions yet. They are being written; choose another unit for now.' : 'No question matches these filters. Choose another unit or type.' })); return
+      }
       B.units.forEach(function (u) {
         var mine = list.filter(function (f) { return f.unit === u.unit })
         if (!mine.length) return
@@ -150,7 +153,8 @@
         h('div', { class: 'frq-card-status' }, statusChips(rc),
           rc.log.length > 1 ? h('span', { class: 'fine', text: rc.log.length + ' saved attempts' }) : null))
     }
-    var unitSeg = radioSeg('Unit', [[0, 'All', 'Units 1–6']].concat([1, 2, 3, 4, 5, 6].map(function (u) { return [u, String(u), 'Unit ' + u] })), flt.unit,
+    // every unit of the course; a unit whose free-response questions are still being written says so when chosen
+    var unitSeg = radioSeg('Unit', [[0, 'All', Engine.unitsText(Engine.allUnits())]].concat(B.units.map(function (u) { return [u.unit, String(u.unit), 'Unit ' + u.unit + ((B.frqByUnit[u.unit] || []).length ? '' : ' (no free-response questions yet)')] })), flt.unit,
       function (v) { flt.unit = v; App.pref('frqFilter', { unit: flt.unit, type: flt.type }); drawList() }, true)
     var typeSeg = radioSeg('Type', TYPES, flt.type, function (v) { flt.type = v; App.pref('frqFilter', { unit: flt.unit, type: flt.type }); drawList() })
     page.appendChild(h('section', { class: 'section', 'aria-labelledby': 'frq-h-list' },

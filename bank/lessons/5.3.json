@@ -1,7 +1,7 @@
 {
   "kind": "lesson",
   "topic": "5.3",
-  "minutes": 35,
+  "minutes": 40,
   "hook": "A hospital orders a dose of radioactive iodine-131 for a thyroid treatment, knowing that only half of it will be left after eight days, a quarter after sixteen, an eighth after twenty-four. How can anyone predict so exactly how much of a substance remains at any time, and what does a graph of the data reveal about the reaction?",
   "goals": [
     "Identify the order of a reaction from which plot of concentration data ([A], ln[A] or 1/[A] versus time) is linear",
@@ -17,7 +17,7 @@
   "sections": [
     {
       "heading": "Following one reactant over time",
-      "body": "<p>Topic 5.2 linked the rate to the concentrations at one moment. This topic asks the next question: if you start with a known concentration, how much is left after 10 seconds, 10 minutes or 10 days? The equations that answer it are the <b>integrated rate laws</b>. They are derived from the rate laws with calculus, which you do not need: the AP equation sheet gives all three, and your job is to know which one fits which order and how to use it.</p><p>The three orders produce differently shaped concentration–time curves. In the graph below, three reactions start at the same concentration and with the same initial rate, yet behave very differently:</p><ul><li><b>Zeroth order:</b> the rate never changes (rate = k), so [A] falls in a straight line until A runs out.</li><li><b>First order:</b> the rate is proportional to [A], so as [A] falls, the rate falls with it, and the curve bends.</li><li><b>Second order:</b> the rate is proportional to [A]<sup>2</sup>, so it drops even faster as A is used up; the curve bends more and has a long, slow tail.</li></ul><p>At the particle level, the bending is the 5.1 story again: fewer reactant particles mean fewer successful collisions per second. For a zeroth-order reaction something other than the concentration of A limits the rate, such as a fully covered catalyst surface or a saturated enzyme, so the rate stays constant.</p><p>A curved [A]-versus-time graph tells you only that the reaction is <i>not</i> zeroth order. First-order and second-order curves look alike by eye, so you need the special plots in the next sections to tell them apart.</p>",
+      "body": "<p>Topic 5.2 linked the rate to the concentrations at one moment. This topic asks the next question: if you start with a known concentration, how much is left after 10 seconds, 10 minutes or 10 days? The equations that answer it are the <b>integrated rate laws</b>. The AP equation sheet gives all three. College courses derive them with calculus, but you can see where each one comes from with simple step-by-step logic, shown with each equation below. On the exam, your job is to know which one fits which order and how to use it.</p><p>The three orders produce differently shaped concentration–time curves. In the graph below, three reactions start at the same concentration and with the same initial rate, yet behave very differently:</p><ul><li><b>Zeroth order:</b> the rate never changes (rate = k), so [A] falls in a straight line until A runs out.</li><li><b>First order:</b> the rate is proportional to [A], so as [A] falls, the rate falls with it, and the curve bends.</li><li><b>Second order:</b> the rate is proportional to [A]<sup>2</sup>, so it drops even faster as A is used up; the curve bends more and has a long, slow tail.</li></ul><p>At the particle level, the bending is the 5.1 story again: fewer reactant particles mean fewer successful collisions per second. For a zeroth-order reaction something other than the concentration of A limits the rate, such as a fully covered catalyst surface or a saturated enzyme, so the rate stays constant.</p><p>A curved [A]-versus-time graph tells you only that the reaction is <i>not</i> zeroth order. First-order and second-order curves look alike by eye, so you need the special plots in the next sections to tell them apart.</p>",
       "figures": [
         {
           "type": "xy",
@@ -257,7 +257,7 @@
     },
     {
       "heading": "Zeroth order: a straight line of [A] against time",
-      "body": "<p>For rate = k, the integrated rate law is</p><p><b>[A]<sub>t</sub> − [A]<sub>0</sub> = −kt</b></p><p>where [A]<sub>0</sub> is the starting concentration and [A]<sub>t</sub> the concentration at time t. Rearranged, [A]<sub>t</sub> = −kt + [A]<sub>0</sub>, which has the form y = mx + b. So a plot of [A] against t is a <b>straight line</b> with slope −k and y-intercept [A]<sub>0</sub>. Every equal time interval removes the same amount of A.</p><p>The rate constant is the negative of the slope: if the line falls by 0.30 M in 150 s, the slope is −2.0 × 10<sup>−3</sup> M/s and k = 2.0 × 10<sup>−3</sup> M/s. Units of a zeroth-order k are M/s, the same as a rate, which makes sense because for this order the rate <i>is</i> k.</p><p>Zeroth order holds only while A lasts. When A runs out, the rate drops to zero and the line stops at [A] = 0. It also usually holds only over a range of conditions: a reaction on a metal surface is zeroth order while the surface is completely covered with A, and becomes first order if [A] falls so low that the surface is no longer saturated.</p>",
+      "body": "<p>For rate = k, the integrated rate law is</p><p><b>[A]<sub>t</sub> − [A]<sub>0</sub> = −kt</b></p><p>where [A]<sub>0</sub> is the starting concentration and [A]<sub>t</sub> the concentration at time t. Rearranged, [A]<sub>t</sub> = −kt + [A]<sub>0</sub>, which has the form y = mx + b. So a plot of [A] against t is a <b>straight line</b> with slope −k and y-intercept [A]<sub>0</sub>. Every equal time interval removes the same amount of A.</p><p>The rate constant is the negative of the slope: if the line falls by 0.30 M in 150 s, the slope is −2.0 × 10<sup>−3</sup> M/s and k = 2.0 × 10<sup>−3</sup> M/s. Units of a zeroth-order k are M/s, the same as a rate, which makes sense because for this order the rate <i>is</i> k.</p><p>Zeroth order holds only while A lasts. When A runs out, the rate drops to zero and the line stops at [A] = 0. It also usually holds only over a range of conditions: a reaction on a metal surface is zeroth order while the surface is completely covered with A, and becomes first order if [A] falls so low that the surface is no longer saturated.</p><p>Why would a rate not depend on [A] at all? The graph shows the rate of a reaction that happens on a metal surface, such as NH<sub>3</sub> decomposing on hot tungsten. At low [A] (left part of the graph), doubling [A] doubles the number of molecules landing on the surface each second, and the rate rises in proportion: first order. Once every surface site is occupied (flat part), adding more A cannot speed things up, because the surface is already working at full capacity, like a store with every checkout register busy. In that region the reaction is zeroth order.</p>",
       "callout": {
         "kind": "key",
         "text": "Zeroth order: [A] vs t is linear, slope = −k, k in M/s."
@@ -265,6 +265,116 @@
       "covers": [
         "5.3.A.1",
         "5.3.A.4"
+      ],
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Rate of a surface-catalyzed reaction versus the concentration of reactant A. At low concentration the rate rises almost in a straight line through the origin; at higher concentration the curve bends and levels off to a flat plateau where adding more A no longer changes the rate.",
+          "xLabel": "[A]",
+          "yLabel": "Rate",
+          "x": {
+            "min": 0,
+            "max": 1,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 1.2,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "Rate on a metal surface",
+              "pts": [
+                [
+                  0.0,
+                  -0.0093
+                ],
+                [
+                  0.05,
+                  0.1144
+                ],
+                [
+                  0.1,
+                  0.2377
+                ],
+                [
+                  0.15,
+                  0.3603
+                ],
+                [
+                  0.2,
+                  0.4819
+                ],
+                [
+                  0.25,
+                  0.6015
+                ],
+                [
+                  0.3,
+                  0.7169
+                ],
+                [
+                  0.35,
+                  0.8223
+                ],
+                [
+                  0.4,
+                  0.9032
+                ],
+                [
+                  0.45,
+                  0.9473
+                ],
+                [
+                  0.5,
+                  0.9669
+                ],
+                [
+                  0.55,
+                  0.9765
+                ],
+                [
+                  0.6,
+                  0.9819
+                ],
+                [
+                  0.65,
+                  0.9853
+                ],
+                [
+                  0.7,
+                  0.9877
+                ],
+                [
+                  0.75,
+                  0.9894
+                ],
+                [
+                  0.8,
+                  0.9907
+                ],
+                [
+                  0.85,
+                  0.9917
+                ],
+                [
+                  0.9,
+                  0.9925
+                ],
+                [
+                  0.95,
+                  0.9932
+                ],
+                [
+                  1.0,
+                  0.9938
+                ]
+              ],
+              "mode": "curve"
+            }
+          ]
+        }
       ]
     },
     {
@@ -611,10 +721,635 @@
     },
     {
       "heading": "Radioactive decay is first order",
-      "body": "<p>Unstable nuclei, such as carbon-14 or iodine-131, decay by emitting radiation. Each nucleus decays on its own, at random, with a fixed probability per unit time that does not depend on its neighbors. Decay is therefore a textbook first-order process: the number of decays per second (the <b>activity</b>) is proportional to the number of undecayed nuclei, N.</p><p>Everything from the first-order sections applies, with the amount of the isotope in place of concentration. You may use the number of nuclei, the mass of the isotope, the moles, or the activity, because each is proportional to N:</p><ul><li>ln(N<sub>t</sub>/N<sub>0</sub>) = −kt</li><li>t<sub>½</sub> = 0.693/k, and the fraction remaining after n half-lives is (½)<sup>n</sup></li></ul><p>Half-lives of isotopes are constant and well known: about 5730 years for carbon-14 (used to date once-living material), 8.02 days for iodine-131 (thyroid treatment) and about 6 hours for technetium-99m (medical imaging). Unlike the rate constants of chemical reactions, the rate of nuclear decay is essentially unaffected by temperature, pressure or the chemical compound the atom is in, because it depends on the nucleus, not on collisions between particles.</p><p>The first-order pattern explains why some medicines are taken every few hours and others once a day: the body removes many drugs by first-order processes, and a drug with a short half-life drops to half its level quickly, so it must be replaced more often.</p>",
+      "body": "<p>Unstable nuclei, such as carbon-14 or iodine-131, decay by emitting radiation. Each nucleus decays on its own, at random, with a fixed probability per unit time that does not depend on its neighbors. Decay is therefore a textbook first-order process: the number of decays per second (the <b>activity</b>) is proportional to the number of undecayed nuclei, N.</p><p>The diagram shows the pattern with 16 carbon-14 nuclei: after one half-life 8 remain, after two half-lives 4 remain, each decayed nucleus having become nitrogen-14. Which particular nuclei decay is random; with only 16 the counts would scatter a little, but a real sample contains trillions of nuclei, and then the fraction that decays in each half-life is half to within any measurable error.</p><p>Everything from the first-order sections applies, with the amount of the isotope in place of concentration. You may use the number of nuclei, the mass of the isotope, the moles, or the activity, because each is proportional to N:</p><ul><li>ln(N<sub>t</sub>/N<sub>0</sub>) = −kt</li><li>t<sub>½</sub> = 0.693/k, and the fraction remaining after n half-lives is (½)<sup>n</sup></li></ul><p>Half-lives of isotopes are constant and well known: about 5730 years for carbon-14 (used to date once-living material), 8.02 days for iodine-131 (thyroid treatment) and about 6 hours for technetium-99m (medical imaging). Unlike the rate constants of chemical reactions, the rate of nuclear decay is essentially unaffected by temperature, pressure or the chemical compound the atom is in, because it depends on the nucleus, not on collisions between particles.</p><p>The first-order pattern explains why some medicines are taken every few hours and others once a day: the body removes many drugs by first-order processes, and a drug with a short half-life drops to half its level quickly, so it must be replaced more often.</p>",
       "covers": [
         "5.3.A.6",
         "5.3.A.5"
+      ],
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Three snapshots of a sample of radioactive nuclei. At the start: 16 carbon-14 nuclei. After one half-life: 8 carbon-14 and 8 nitrogen-14. After two half-lives: 4 carbon-14 and 12 nitrogen-14.",
+          "atoms": {
+            "C": {
+              "label": "C-14",
+              "size": 1.0,
+              "tone": 2
+            },
+            "N": {
+              "label": "N-14",
+              "size": 1.0,
+              "tone": 1
+            }
+          },
+          "boxes": [
+            {
+              "title": "Start",
+              "layout": "solid",
+              "items": [
+                {
+                  "mol": [
+                    "C"
+                  ],
+                  "n": 16
+                }
+              ]
+            },
+            {
+              "title": "After 1 half-life",
+              "layout": "solid",
+              "items": [
+                {
+                  "mol": [
+                    "C"
+                  ],
+                  "n": 8
+                },
+                {
+                  "mol": [
+                    "N"
+                  ],
+                  "n": 8
+                }
+              ]
+            },
+            {
+              "title": "After 2 half-lives",
+              "layout": "solid",
+              "items": [
+                {
+                  "mol": [
+                    "C"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "N"
+                  ],
+                  "n": 12
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Zeroth-order integrated rate law",
+      "eq": "[A]<sub>t</sub> − [A]<sub>0</sub> = −kt",
+      "meaning": "[A]<sub>0</sub> = concentration at t = 0 (M); [A]<sub>t</sub> = concentration at time t (M); t = elapsed time (s, min, …); k = zeroth-order rate constant (M/s, or M per whatever time unit is used)",
+      "why": "<p>Start from the rate law: rate = k[A]<sup>0</sup> = k. The rate does not change as A is used up, so A disappears by the same amount every second, k moles per liter per second, like water draining from a tank through a faucet that always lets out the same volume per minute.</p><p>Constant rate makes the bookkeeping easy: after t seconds the total amount lost is (amount per second) × (number of seconds) = kt. The concentration that remains is the starting concentration minus that loss: [A]<sub>t</sub> = [A]<sub>0</sub> − kt, which is the equation on the sheet rearranged. Written as [A]<sub>t</sub> = (−k)t + [A]<sub>0</sub>, it has the form y = mx + b, so a graph of [A] against t is a straight line with slope −k and intercept [A]<sub>0</sub>. In the figure, the slope triangle drops 0.24 M in 120 s: slope = −2.0 × 10<sup>−3</sup> M/s, so k = 2.0 × 10<sup>−3</sup> M/s.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Zeroth-order plot of [A] versus time: a straight line from 0.600 M at 0 s down to 0 M at 300 s. A dashed slope triangle runs from 0.48 M at 60 s across to 180 s and down to 0.24 M, showing a drop of 0.24 M in 120 s, a slope of −2.0 × 10^−3 M/s.",
+          "xLabel": "Time (s)",
+          "yLabel": "[A] (M)",
+          "x": {
+            "min": 0,
+            "max": 350,
+            "ticks": [
+              0,
+              50,
+              100,
+              150,
+              200,
+              250,
+              300,
+              350
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 0.7,
+            "ticks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7
+            ]
+          },
+          "series": [
+            {
+              "name": "[A]",
+              "pts": [
+                [
+                  0,
+                  0.6
+                ],
+                [
+                  300,
+                  0
+                ],
+                [
+                  350,
+                  0
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Slope triangle (rise −0.24 M, run 120 s)",
+              "pts": [
+                [
+                  60,
+                  0.48
+                ],
+                [
+                  180,
+                  0.48
+                ],
+                [
+                  180,
+                  0.24
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Only for a reaction that is zeroth order in A (rate = k), such as a reaction on a fully covered catalyst surface or a saturated enzyme, and only until A runs out: [A] cannot go below zero.",
+      "forms": [
+        "[A]<sub>t</sub> = [A]<sub>0</sub> − kt",
+        "t = ([A]<sub>0</sub> − [A]<sub>t</sub>)/k",
+        "k = ([A]<sub>0</sub> − [A]<sub>t</sub>)/t = −slope of [A] vs t"
+      ],
+      "setups": [
+        {
+          "situation": "<p>[A]<sub>0</sub> = 0.80 M and k = 0.012 M/min. Find [A] after 25 min. (Unknown: [A]<sub>t</sub>.)</p>",
+          "setup": "<p>[A]<sub>t</sub> = 0.80 M − (0.012 M/min)(25 min)</p>",
+          "result": "[A]<sub>t</sub> = 0.50 M"
+        },
+        {
+          "situation": "<p>[A]<sub>0</sub> = 0.50 M and k = 2.0 × 10<sup>−3</sup> M/s. How long until A is used up? (Unknown: time, with [A]<sub>t</sub> = 0.)</p>",
+          "setup": "<p>t = (0.50 M − 0 M)/(2.0 × 10<sup>−3</sup> M/s)</p>",
+          "result": "t = 250 s"
+        },
+        {
+          "situation": "<p>In the figure, the line passes through (0 s, 0.600 M) and (120 s, 0.360 M). Find k. (From the slope of the linear plot.)</p>",
+          "setup": "<p>slope = (0.360 M − 0.600 M)/(120 s − 0 s) = −2.0 × 10<sup>−3</sup> M/s; k = −slope</p>",
+          "result": "k = 2.0 × 10<sup>−3</sup> M/s"
+        },
+        {
+          "situation": "<p>Ammonia decomposes on hot tungsten at a constant rate. Its partial pressure starts at 0.250 atm and k = 1.5 × 10<sup>−3</sup> atm/s. Find the partial pressure after 100. s. (Pressure in place of concentration: at constant V and T, P is proportional to concentration.)</p>",
+          "setup": "<p>P<sub>t</sub> = 0.250 atm − (1.5 × 10<sup>−3</sup> atm/s)(100. s)</p>",
+          "result": "P<sub>t</sub> = 0.100 atm"
+        },
+        {
+          "situation": "<p>For 2 NH<sub>3</sub>(g) → N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) on tungsten (zeroth order), [NH<sub>3</sub>] falls from 0.0200 M to 0.0140 M in 300. s. Find k and the [H<sub>2</sub>] formed by 300. s. (Combine with the coefficients of topic 5.1.)</p>",
+          "setup": "<p>k = (0.0200 M − 0.0140 M)/(300. s) = 2.0 × 10<sup>−5</sup> M/s; Δ[H<sub>2</sub>] = (0.0060 M)(3/2)</p>",
+          "result": "k = 2.0 × 10<sup>−5</sup> M/s; [H<sub>2</sub>] = 0.0090 M"
+        }
+      ]
+    },
+    {
+      "name": "First-order integrated rate law",
+      "eq": "ln[A]<sub>t</sub> − ln[A]<sub>0</sub> = −kt, the same as ln([A]<sub>t</sub>/[A]<sub>0</sub>) = −kt",
+      "meaning": "ln = natural logarithm (base e); [A]<sub>0</sub>, [A]<sub>t</sub> = concentrations at t = 0 and at time t (M, or any quantity proportional to concentration); t = time; k = first-order rate constant (s<sup>−1</sup>, min<sup>−1</sup>, …, the same time unit as t)",
+      "why": "<p>Start from the rate law, rate = k[A]. In a short time Δt, the amount of A that reacts is k[A]Δt, so the <b>fraction</b> of the A present that reacts is k[A]Δt/[A] = kΔt. The [A] cancels: the same fraction reacts in every equal time interval, whether there is a lot of A or a little. (At the particle level, each A molecule has the same chance of reacting per second regardless of the others.)</p><p>Losing the same fraction in each interval means [A] is <i>multiplied</i> by the same factor in each interval. In the table (k = 0.10 min<sup>−1</sup>), every 5 minutes [A] is multiplied by 0.607: 1.000 → 0.607 → 0.368 → 0.223. Repeated multiplication is hard to graph as a straight line, but logarithms turn multiplication into addition: ln(0.607 × [A]) = ln[A] + ln 0.607 = ln[A] − 0.50. So ln[A] drops by the same <b>amount</b>, 0.50, every 5 minutes. Equal drops in equal times is a straight line, with slope −0.50/5 min = −0.10 min<sup>−1</sup> = −k. Written as an equation: ln[A]<sub>t</sub> = −kt + ln[A]<sub>0</sub>.</p><p>Because ln[A]<sub>t</sub> − ln[A]<sub>0</sub> = ln([A]<sub>t</sub>/[A]<sub>0</sub>), only the ratio of concentrations matters. That is why masses, pressures, absorbances or numbers of nuclei can be used directly in place of concentrations.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "A first-order reaction with k = 0.10 per minute starting at 1.000 M. At 0, 5, 10, 15 and 20 min, [A] is 1.000, 0.607, 0.368, 0.223 and 0.135 M: each value is 0.607 times the one before. ln[A] is 0, −0.50, −1.00, −1.50 and −2.00: it drops by 0.50 every 5 minutes.",
+          "headers": [
+            "t (min)",
+            "[A] (M)",
+            "[A] ÷ previous [A]",
+            "ln[A]",
+            "Change in ln[A]"
+          ],
+          "rows": [
+            [
+              "0",
+              "1.000",
+              "—",
+              "0.00",
+              "—"
+            ],
+            [
+              "5",
+              "0.607",
+              "0.607",
+              "−0.50",
+              "−0.50"
+            ],
+            [
+              "10",
+              "0.368",
+              "0.607",
+              "−1.00",
+              "−0.50"
+            ],
+            [
+              "15",
+              "0.223",
+              "0.607",
+              "−1.50",
+              "−0.50"
+            ],
+            [
+              "20",
+              "0.135",
+              "0.607",
+              "−2.00",
+              "−0.50"
+            ]
+          ],
+          "caption": "Same factor in each interval for [A] → same drop in each interval for ln[A] → a straight line with slope −k."
+        }
+      ],
+      "when": "Only when the reaction is first order in the monitored reactant (rate = k[A]), including radioactive decay and reactions made effectively first order by putting the other reactants in large excess. k and t must be in the same time unit. Use ln, not log.",
+      "forms": [
+        "[A]<sub>t</sub> = [A]<sub>0</sub>e<sup>−kt</sup>",
+        "t = ln([A]<sub>0</sub>/[A]<sub>t</sub>)/k",
+        "k = ln([A]<sub>0</sub>/[A]<sub>t</sub>)/t = −slope of ln[A] vs t",
+        "fraction remaining = [A]<sub>t</sub>/[A]<sub>0</sub> = e<sup>−kt</sup>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>[A]<sub>0</sub> = 0.500 M and k = 0.0450 min<sup>−1</sup>. Find [A] after 20.0 min. (Unknown: [A]<sub>t</sub>.)</p>",
+          "setup": "<p>ln[A]<sub>t</sub> = ln(0.500) − (0.0450 min<sup>−1</sup>)(20.0 min) = −0.693 − 0.900 = −1.593; [A]<sub>t</sub> = e<sup>−1.593</sup></p>",
+          "result": "[A]<sub>t</sub> = 0.203 M"
+        },
+        {
+          "situation": "<p>k = 3.0 × 10<sup>−3</sup> s<sup>−1</sup>. How long does it take [A] to fall from 0.120 M to 0.030 M? (Unknown: time.)</p>",
+          "setup": "<p>t = ln(0.120/0.030)/(3.0 × 10<sup>−3</sup> s<sup>−1</sup>) = ln 4/(3.0 × 10<sup>−3</sup> s<sup>−1</sup>) = 1.386/(3.0 × 10<sup>−3</sup> s<sup>−1</sup>)</p>",
+          "result": "t = 4.6 × 10<sup>2</sup> s (exactly two half-lives, because 0.030 is ¼ of 0.120)"
+        },
+        {
+          "situation": "<p>A first-order reactant falls from 0.0800 M to 0.0500 M in 150. s. Find k. (Unknown: k, from two data points.)</p>",
+          "setup": "<p>k = ln(0.0800/0.0500)/(150. s) = ln 1.60/(150. s) = 0.470/(150. s)</p>",
+          "result": "k = 3.13 × 10<sup>−3</sup> s<sup>−1</sup>"
+        },
+        {
+          "situation": "<p>With k = 0.0250 min<sup>−1</sup>, what percent of the reactant remains after 10.0 min? (Unknown: a fraction, no concentrations given.)</p>",
+          "setup": "<p>kt = (0.0250 min<sup>−1</sup>)(10.0 min) = 0.250; [A]<sub>t</sub>/[A]<sub>0</sub> = e<sup>−0.250</sup></p>",
+          "result": "0.779, so 77.9% remains (22.1% has reacted)"
+        },
+        {
+          "situation": "<p>The fading of a dye is followed with a spectrophotometer. The absorbance starts at 0.750 and the reaction is first order with k = 2.5 × 10<sup>−3</sup> s<sup>−1</sup>. Predict the absorbance after 300. s. (Absorbance in place of concentration: by Beer's law A = εbc, absorbance is proportional to concentration, so the ratio is the same.)</p>",
+          "setup": "<p>kt = (2.5 × 10<sup>−3</sup> s<sup>−1</sup>)(300. s) = 0.75; A<sub>t</sub> = 0.750 × e<sup>−0.75</sup></p>",
+          "result": "A<sub>t</sub> = 0.354"
+        },
+        {
+          "situation": "<p>k = 0.0120 min<sup>−1</sup>. What fraction of the reactant remains after 1.50 h? (Mismatched time units.)</p>",
+          "setup": "<p>t = 1.50 h × 60 min/h = 90.0 min; kt = (0.0120 min<sup>−1</sup>)(90.0 min) = 1.08; fraction = e<sup>−1.08</sup></p>",
+          "result": "0.340 (34.0% remains)"
+        }
+      ]
+    },
+    {
+      "name": "Second-order integrated rate law",
+      "eq": "1/[A]<sub>t</sub> − 1/[A]<sub>0</sub> = kt",
+      "meaning": "[A]<sub>0</sub>, [A]<sub>t</sub> = concentrations at t = 0 and at time t (M), so 1/[A] is in M<sup>−1</sup>; t = time; k = second-order rate constant (M<sup>−1</sup>·s<sup>−1</sup>, or M<sup>−1</sup> per the time unit used)",
+      "why": "<p>Start from the rate law, rate = k[A]<sup>2</sup>, and look at what happens to 1/[A] during a short time Δt, while [A] falls from [A]<sub>old</sub> to [A]<sub>new</sub>. With a common denominator,</p><p>1/[A]<sub>new</sub> − 1/[A]<sub>old</sub> = ([A]<sub>old</sub> − [A]<sub>new</sub>)/([A]<sub>old</sub> × [A]<sub>new</sub>)</p><p>The top is the amount of A that reacted, which is rate × Δt = k[A]<sup>2</sup>Δt. Over a short step [A]<sub>old</sub> and [A]<sub>new</sub> are almost equal, so the bottom is [A]<sup>2</sup>. The change in 1/[A] is therefore k[A]<sup>2</sup>Δt/[A]<sup>2</sup> = kΔt. The [A]<sup>2</sup> cancels: 1/[A] rises by the same amount in every equal time interval, no matter how much A is left. Equal rises in equal times is a straight line with slope +k, and adding up the steps gives 1/[A]<sub>t</sub> = kt + 1/[A]<sub>0</sub>.</p><p>The table shows it for k = 0.10 M<sup>−1</sup>·min<sup>−1</sup>: [A] itself falls by less and less each 5 minutes (0.333, 0.167, 0.100, 0.067 M), but 1/[A] rises by exactly 0.50 M<sup>−1</sup> every time. The line rises, not falls, because a smaller [A] means a larger 1/[A].</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "A second-order reaction with k = 0.10 per molar per minute starting at 1.000 M. At 0, 5, 10, 15 and 20 min, [A] is 1.000, 0.667, 0.500, 0.400 and 0.333 M, falling by smaller amounts each time, while 1/[A] is 1.00, 1.50, 2.00, 2.50 and 3.00 per molar, rising by 0.50 every 5 minutes.",
+          "headers": [
+            "t (min)",
+            "[A] (M)",
+            "Drop in [A] (M)",
+            "1/[A] (M<sup>−1</sup>)",
+            "Rise in 1/[A] (M<sup>−1</sup>)"
+          ],
+          "rows": [
+            [
+              "0",
+              "1.000",
+              "—",
+              "1.00",
+              "—"
+            ],
+            [
+              "5",
+              "0.667",
+              "0.333",
+              "1.50",
+              "0.50"
+            ],
+            [
+              "10",
+              "0.500",
+              "0.167",
+              "2.00",
+              "0.50"
+            ],
+            [
+              "15",
+              "0.400",
+              "0.100",
+              "2.50",
+              "0.50"
+            ],
+            [
+              "20",
+              "0.333",
+              "0.067",
+              "3.00",
+              "0.50"
+            ]
+          ],
+          "caption": "Equal rises in 1/[A] in equal times → a straight line with slope +k."
+        }
+      ],
+      "when": "Only when the reaction is second order in the single reactant being monitored (rate = k[A]<sup>2</sup>), or behaves that way because any other reactant is in large excess. Its half-life is not constant (each half-life is longer than the one before); the AP exam does not ask for a second-order half-life formula.",
+      "forms": [
+        "1/[A]<sub>t</sub> = kt + 1/[A]<sub>0</sub>",
+        "[A]<sub>t</sub> = 1/(kt + 1/[A]<sub>0</sub>)",
+        "t = (1/[A]<sub>t</sub> − 1/[A]<sub>0</sub>)/k",
+        "k = (1/[A]<sub>t</sub> − 1/[A]<sub>0</sub>)/t = slope of 1/[A] vs t"
+      ],
+      "setups": [
+        {
+          "situation": "<p>NO<sub>2</sub> decomposes with k = 0.544 M<sup>−1</sup>·s<sup>−1</sup>, starting at [NO<sub>2</sub>]<sub>0</sub> = 0.0100 M. Find [NO<sub>2</sub>] after 500. s. (Unknown: [A]<sub>t</sub>.)</p>",
+          "setup": "<p>1/[A]<sub>t</sub> = 1/(0.0100 M) + (0.544 M<sup>−1</sup>·s<sup>−1</sup>)(500. s) = 100. M<sup>−1</sup> + 272 M<sup>−1</sup> = 372 M<sup>−1</sup>; [A]<sub>t</sub> = 1/(372 M<sup>−1</sup>)</p>",
+          "result": "[NO<sub>2</sub>] = 2.69 × 10<sup>−3</sup> M"
+        },
+        {
+          "situation": "<p>k = 0.20 M<sup>−1</sup>·s<sup>−1</sup>. How long does it take [A] to fall from 0.50 M to 0.10 M? (Unknown: time.)</p>",
+          "setup": "<p>t = (1/0.10 M − 1/0.50 M)/(0.20 M<sup>−1</sup>·s<sup>−1</sup>) = (10. M<sup>−1</sup> − 2.0 M<sup>−1</sup>)/(0.20 M<sup>−1</sup>·s<sup>−1</sup>)</p>",
+          "result": "t = 40. s"
+        },
+        {
+          "situation": "<p>A linear plot of 1/[A] versus time rises from 5.0 M<sup>−1</sup> at 0 min to 25.0 M<sup>−1</sup> at 40.0 min. Find k in M<sup>−1</sup>·s<sup>−1</sup>. (Slope, then a time-unit conversion.)</p>",
+          "setup": "<p>k = slope = (25.0 − 5.0) M<sup>−1</sup>/(40.0 min) = 0.50 M<sup>−1</sup>·min<sup>−1</sup>; × (1 min/60 s)</p>",
+          "result": "k = 8.3 × 10<sup>−3</sup> M<sup>−1</sup>·s<sup>−1</sup>"
+        },
+        {
+          "situation": "<p>k = 0.0150 M<sup>−1</sup>·s<sup>−1</sup> and [A]<sub>0</sub> = 0.400 M. What percent of A remains after 200. s? (Unknown: a fraction.)</p>",
+          "setup": "<p>1/[A]<sub>t</sub> = 1/(0.400 M) + (0.0150 M<sup>−1</sup>·s<sup>−1</sup>)(200. s) = 2.50 + 3.00 = 5.50 M<sup>−1</sup>; [A]<sub>t</sub> = 0.182 M; 0.182/0.400</p>",
+          "result": "45.5% remains"
+        },
+        {
+          "situation": "<p>With k = 0.20 M<sup>−1</sup>·s<sup>−1</sup>, compare the time to go from 0.50 M to 0.25 M with the time to go from 0.25 M to 0.125 M. (A demonstration that a second-order half-life is not constant.)</p>",
+          "setup": "<p>first: (1/0.25 − 1/0.50)/0.20 = (4.0 − 2.0)/0.20; second: (1/0.125 − 1/0.25)/0.20 = (8.0 − 4.0)/0.20</p>",
+          "result": "10. s, then 20. s: each halving takes twice as long, unlike first order"
+        }
+      ]
+    },
+    {
+      "name": "First-order half-life",
+      "eq": "t<sub>½</sub> = 0.693/k",
+      "meaning": "t<sub>½</sub> = half-life, the time for [A] (or the amount of a radioactive isotope) to fall to half its value (s, min, h, years, …); k = first-order rate constant in the reciprocal of the same time unit; 0.693 = ln 2",
+      "why": "<p>Put the definition of a half-life into the first-order equation. After one half-life, [A]<sub>t</sub> = ½[A]<sub>0</sub>, so ln([A]<sub>t</sub>/[A]<sub>0</sub>) = ln(½) = −0.693. The first-order law says this equals −kt<sub>½</sub>, so −0.693 = −kt<sub>½</sub>, and t<sub>½</sub> = 0.693/k.</p><p>Look at what is missing: [A]<sub>0</sub> cancelled when we took the ratio. The half-life does not depend on how much A you start with. That is the constant-fraction idea again: a first-order reaction loses the same fraction in equal times, and \"half\" is just one particular fraction, so halving always takes the same time. The figure is a demonstration: two runs of the same reaction start at 0.80 M and 0.40 M, and both are exactly half gone at 20 min, then a quarter remains at 40 min.</p><p>Counting half-lives gives a shortcut. After n half-lives the fraction remaining is ½ × ½ × … = (½)<sup>n</sup>, and n = t/t<sub>½</sub>. When n is a whole number, halve repeatedly; when it is not, use the integrated rate law.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Two first-order decay curves of the same reaction with a half-life of 20 min. One starts at 0.80 M and passes 0.40 M at 20 min and 0.20 M at 40 min. The other starts at 0.40 M and passes 0.20 M at 20 min and 0.10 M at 40 min. Both halve in the same 20 minutes.",
+          "xLabel": "Time (min)",
+          "yLabel": "[A] (M)",
+          "x": {
+            "min": 0,
+            "max": 80,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 0.9,
+            "ticks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9
+            ]
+          },
+          "series": [
+            {
+              "name": "Start at 0.80 M",
+              "pts": [
+                [
+                  0,
+                  0.8
+                ],
+                [
+                  5,
+                  0.6727
+                ],
+                [
+                  10,
+                  0.5657
+                ],
+                [
+                  15,
+                  0.4757
+                ],
+                [
+                  20,
+                  0.4
+                ],
+                [
+                  25,
+                  0.3364
+                ],
+                [
+                  30,
+                  0.2828
+                ],
+                [
+                  35,
+                  0.2378
+                ],
+                [
+                  40,
+                  0.2
+                ],
+                [
+                  45,
+                  0.1682
+                ],
+                [
+                  50,
+                  0.1414
+                ],
+                [
+                  55,
+                  0.1189
+                ],
+                [
+                  60,
+                  0.1
+                ],
+                [
+                  65,
+                  0.0841
+                ],
+                [
+                  70,
+                  0.0707
+                ],
+                [
+                  75,
+                  0.0595
+                ],
+                [
+                  80,
+                  0.05
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Start at 0.40 M",
+              "pts": [
+                [
+                  0,
+                  0.4
+                ],
+                [
+                  5,
+                  0.3364
+                ],
+                [
+                  10,
+                  0.2828
+                ],
+                [
+                  15,
+                  0.2378
+                ],
+                [
+                  20,
+                  0.2
+                ],
+                [
+                  25,
+                  0.1682
+                ],
+                [
+                  30,
+                  0.1414
+                ],
+                [
+                  35,
+                  0.1189
+                ],
+                [
+                  40,
+                  0.1
+                ],
+                [
+                  45,
+                  0.0841
+                ],
+                [
+                  50,
+                  0.0707
+                ],
+                [
+                  55,
+                  0.0595
+                ],
+                [
+                  60,
+                  0.05
+                ],
+                [
+                  65,
+                  0.042
+                ],
+                [
+                  70,
+                  0.0354
+                ],
+                [
+                  75,
+                  0.0297
+                ],
+                [
+                  80,
+                  0.025
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 20,
+              "y": 0.4,
+              "text": "½"
+            },
+            {
+              "x": 20,
+              "y": 0.2,
+              "text": "½"
+            },
+            {
+              "x": 40,
+              "y": 0.2,
+              "text": "¼"
+            },
+            {
+              "x": 40,
+              "y": 0.1,
+              "text": "¼"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "First-order processes only, including radioactive decay and first-order drug elimination. For zeroth- and second-order reactions the half-life changes as the reaction proceeds, so neither this formula nor half-life counting applies. k and t<sub>½</sub> must use the same time unit.",
+      "forms": [
+        "k = 0.693/t<sub>½</sub>",
+        "number of half-lives n = t/t<sub>½</sub>",
+        "fraction remaining = (½)<sup>n</sup>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A first-order reaction has k = 5.0 × 10<sup>−4</sup> s<sup>−1</sup>. Find its half-life. (Unknown: t<sub>½</sub>.)</p>",
+          "setup": "<p>t<sub>½</sub> = 0.693/(5.0 × 10<sup>−4</sup> s<sup>−1</sup>)</p>",
+          "result": "t<sub>½</sub> = 1.4 × 10<sup>3</sup> s (about 23 min)"
+        },
+        {
+          "situation": "<p>Technetium-99m, used in medical imaging, has a half-life of 6.0 h. Find k in h<sup>−1</sup> and in s<sup>−1</sup>. (Unknown: k, with a unit conversion.)</p>",
+          "setup": "<p>k = 0.693/(6.0 h) = 0.12 h<sup>−1</sup>; (0.1155 h<sup>−1</sup>)(1 h/3600 s)</p>",
+          "result": "k = 0.12 h<sup>−1</sup> = 3.2 × 10<sup>−5</sup> s<sup>−1</sup>"
+        },
+        {
+          "situation": "<p>Tritium has a half-life of 12.3 years. How much of a 64.0 mg sample remains after 49.2 years? (A whole number of half-lives.)</p>",
+          "setup": "<p>n = 49.2 yr/12.3 yr = 4.00; 64.0 mg × (½)<sup>4</sup> (64.0 → 32.0 → 16.0 → 8.00 → 4.00)</p>",
+          "result": "4.00 mg"
+        },
+        {
+          "situation": "<p>A piece of ancient wood has 35.0% of the carbon-14 activity of living wood. Carbon-14 has t<sub>½</sub> = 5730 years. How old is the wood? (Not a whole number of half-lives: combine with the integrated rate law.)</p>",
+          "setup": "<p>k = 0.693/(5730 yr) = 1.209 × 10<sup>−4</sup> yr<sup>−1</sup>; t = ln(1/0.350)/k = 1.050/(1.209 × 10<sup>−4</sup> yr<sup>−1</sup>)</p>",
+          "result": "about 8.68 × 10<sup>3</sup> years"
+        },
+        {
+          "situation": "<p>A first-order reactant falls from 0.600 M to 0.150 M in 46 min. Find the half-life and k. (Unknown: t<sub>½</sub> from data.)</p>",
+          "setup": "<p>0.600 → 0.300 → 0.150 is 2 half-lives, so t<sub>½</sub> = 46 min/2 = 23 min; k = 0.693/(23 min)</p>",
+          "result": "t<sub>½</sub> = 23 min; k = 0.030 min<sup>−1</sup>"
+        },
+        {
+          "situation": "<p>A drug is removed from the blood by a first-order process with a half-life of 4.0 h. A patient has 100. mg in the blood. How much remains after 10.0 h? (A fractional number of half-lives.)</p>",
+          "setup": "<p>n = 10.0 h/4.0 h = 2.5; 100. mg × (½)<sup>2.5</sup></p>",
+          "result": "about 18 mg"
+        }
       ]
     }
   ],
@@ -911,7 +1646,9 @@
     "A zeroth-order reaction cannot continue below [A] = 0: the linear decrease stops when A is used up.",
     "When a second reactant is present in large excess, its concentration is nearly constant, so the integrated rate laws can be applied to the other reactant alone.",
     "Radioactive half-lives are not changed by temperature, pressure or chemical bonding; carbon-14 has t<sub>½</sub> ≈ 5730 years.",
-    "Beer's law makes absorbance proportional to concentration, so for a first-order reaction ln(absorbance) vs t is also linear with slope −k."
+    "Beer's law makes absorbance proportional to concentration, so for a first-order reaction ln(absorbance) vs t is also linear with slope −k.",
+    "ln(½) = −0.693 and ln 2 = 0.693, so the half-life equation is just the first-order law with [A]<sub>t</sub>/[A]<sub>0</sub> = ½.",
+    "The units of k identify which integrated law to use: M/s → zeroth order, s<sup>−1</sup> → first order, M<sup>−1</sup>·s<sup>−1</sup> → second order."
   ],
   "exam": "<p>Expect three kinds of tasks. First, graph reading: you are shown [A], ln[A] and 1/[A] versus time (or asked to pick which one to plot) and must identify the order and justify it with the linear plot; the trap is calling a curved [A] plot \"first order\". Second, slope work: determine k from the slope of the linear plot, with the correct sign (k = −slope for zeroth and first order, +slope for second) and units. Third, calculations with the integrated rate laws and the first-order half-life: find a concentration after a time, the time to reach a concentration, the fraction remaining after some half-lives, or k from t<sub>½</sub>. Multiple-choice questions often test that the first-order half-life is independent of the starting concentration, and use radioactive decay or drug elimination as first-order contexts. Free-response answers earn points by naming the linear plot, showing the slope calculation with units, and showing the substitution into the correct integrated law.</p>",
   "checks": [

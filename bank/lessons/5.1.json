@@ -1,7 +1,7 @@
 {
   "kind": "lesson",
   "topic": "5.1",
-  "minutes": 25,
+  "minutes": 35,
   "hook": "A steel nail takes months to rust, steel wool glowing in pure oxygen burns in seconds, and milk spoils in days on the counter but weeks in the refrigerator. Chemists call the study of how fast reactions go <b>kinetics</b>: what does \"how fast\" mean in numbers, and what controls it?",
   "goals": [
     "Calculate the average rate of a reaction from concentration–time data, and estimate an instantaneous rate from the slope of a tangent on a concentration–time graph",
@@ -18,13 +18,81 @@
   "sections": [
     {
       "heading": "What a reaction rate is",
-      "body": "<p>Every reaction turns reactants into products, but some do it in a microsecond (an explosion) and some take centuries (the slow fading of a painting). <b>Kinetics</b> is the part of chemistry that measures and explains how fast that conversion happens. Thermodynamics (Units 6 and 9) tells you whether a reaction <i>can</i> happen; kinetics tells you how quickly it <i>does</i>.</p><p>The <b>rate</b> of a reaction is the amount of a reactant used up, or the amount of a product made, per unit of time. Because most reactions we study happen in a solution or a closed container of gas, we express the amount as a molar concentration, so a rate has units of molarity per time: <b>M/s</b>, which is the same as mol/(L·s). Slow reactions may be reported in M/min or M/h.</p><p>For a reactant A, the concentration goes down, so the change Δ[A] is negative. To keep rates positive, the rate of disappearance carries a minus sign:</p><ul><li>rate of disappearance of A = −Δ[A]/Δt</li><li>rate of appearance of a product C = +Δ[C]/Δt</li></ul><p>Both expressions give a positive number. A rate is like the speed of a car: it is always reported as a positive number, and the word <i>disappearance</i> or <i>appearance</i> tells you which way the concentration is moving.</p><p>At the particle level, a rate counts events. A rate of 2.0 × 10<sup>−3</sup> M/s means that in every liter, 2.0 × 10<sup>−3</sup> mol of reactant particles (about 1.2 × 10<sup>21</sup> particles) are converted to product every second, one successful collision at a time.</p>",
+      "body": "<p>Every reaction turns reactants into products, but some do it in a microsecond (an explosion) and some take centuries (the slow fading of a painting). <b>Kinetics</b> is the part of chemistry that measures and explains how fast that conversion happens. Thermodynamics (Units 6 and 9) tells you whether a reaction <i>can</i> happen; kinetics tells you how quickly it <i>does</i>.</p><p>The <b>rate</b> of a reaction is the amount of a reactant used up, or the amount of a product made, per unit of time. Because most reactions we study happen in a solution or a closed container of gas, we express the amount as a molar concentration, so a rate has units of molarity per time: <b>M/s</b>, which is the same as mol/(L·s). Slow reactions may be reported in M/min or M/h.</p><p>For a reactant A, the concentration goes down, so the change Δ[A] is negative. To keep rates positive, the rate of disappearance carries a minus sign:</p><ul><li>rate of disappearance of A = −Δ[A]/Δt</li><li>rate of appearance of a product C = +Δ[C]/Δt</li></ul><p>Both expressions give a positive number. A rate is like the speed of a car: it is always reported as a positive number, and the word <i>disappearance</i> or <i>appearance</i> tells you which way the concentration is moving.</p><p>At the particle level, a rate counts events. A rate of 2.0 × 10<sup>−3</sup> M/s means that in every liter, 2.0 × 10<sup>−3</sup> mol of reactant particles (about 1.2 × 10<sup>21</sup> particles) are converted to product every second, one successful collision at a time.</p><p>Here is a demonstration you can count. The three boxes below are snapshots of the same 1-liter flask in which A molecules turn into B molecules (A → B). Between 0 s and 10 s, 4 of the 12 A molecules react; between 10 s and 20 s, only 2 more react. The rate has halved, and the reason is visible: with fewer A molecules left, fewer of them react each second. That is why almost every reaction slows down as it goes.</p>",
       "callout": {
         "kind": "key",
         "text": "Rate = change in concentration ÷ change in time, reported as a positive number in M/s; reactant concentrations fall and product concentrations rise."
       },
       "covers": [
         "5.1.A.1"
+      ],
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Three snapshots of a flask in which A turns into B. At 0 s there are 12 A particles and no B. At 10 s there are 8 A and 4 B. At 20 s there are 6 A and 6 B. Four A react in the first 10 seconds but only two in the next 10 seconds.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 0.9,
+              "tone": 1
+            },
+            "B": {
+              "label": "B",
+              "size": 0.9,
+              "tone": 4
+            }
+          },
+          "boxes": [
+            {
+              "title": "t = 0 s",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "A"
+                  ],
+                  "n": 12
+                }
+              ]
+            },
+            {
+              "title": "t = 10 s",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "A"
+                  ],
+                  "n": 8
+                },
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "t = 20 s",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "A"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -181,13 +249,83 @@
     },
     {
       "heading": "Relating the rates of different species",
-      "body": "<p>The coefficients of the balanced equation fix the mole ratios in which species react and form (Unit 4), and those same ratios hold for every second of the reaction. Take</p><p>N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g)</p><p>Every time one N<sub>2</sub> molecule reacts, three H<sub>2</sub> molecules react and two NH<sub>3</sub> molecules form. So in any time interval, H<sub>2</sub> disappears three times as fast as N<sub>2</sub>, and NH<sub>3</sub> appears twice as fast as N<sub>2</sub> disappears. If N<sub>2</sub> is consumed at 0.010 M/s, then H<sub>2</sub> is consumed at 0.030 M/s and NH<sub>3</sub> forms at 0.020 M/s.</p><p>To convert, multiply by the coefficient ratio, exactly as in a stoichiometry problem:</p><p>rate for species wanted = rate for species given × (coefficient of species wanted ÷ coefficient of species given)</p><p>Because each species has its own rate, a statement such as \"the rate is 0.010 M/s\" is ambiguous unless it names the species. Chemists remove the ambiguity by defining a single <b>rate of reaction</b>: divide each species' rate by its coefficient. For a general reaction aA + bB → cC + dD,</p><p>rate of reaction = −(1/a)Δ[A]/Δt = −(1/b)Δ[B]/Δt = (1/c)Δ[C]/Δt = (1/d)Δ[D]/Δt</p><p>For the ammonia reaction above, the rate of reaction is 0.010 M/s whichever species you measure: 0.030/3 = 0.020/2 = 0.010/1. Read questions carefully: \"rate of disappearance of H<sub>2</sub>\" and \"rate of the reaction\" are different numbers whenever the coefficient of H<sub>2</sub> is not 1.</p>",
+      "body": "<p>The coefficients of the balanced equation fix the mole ratios in which species react and form (Unit 4), and those same ratios hold for every second of the reaction. Take</p><p>N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g)</p><p>Every time one N<sub>2</sub> molecule reacts, three H<sub>2</sub> molecules react and two NH<sub>3</sub> molecules form. So in any time interval, H<sub>2</sub> disappears three times as fast as N<sub>2</sub>, and NH<sub>3</sub> appears twice as fast as N<sub>2</sub> disappears. The two snapshots below show it with particles: between them, 2 N<sub>2</sub> and 6 H<sub>2</sub> molecules are used up and 4 NH<sub>3</sub> molecules form, exactly the 1 : 3 : 2 ratio of the coefficients. If N<sub>2</sub> is consumed at 0.010 M/s, then H<sub>2</sub> is consumed at 0.030 M/s and NH<sub>3</sub> forms at 0.020 M/s.</p><p>To convert, multiply by the coefficient ratio, exactly as in a stoichiometry problem:</p><p>rate for species wanted = rate for species given × (coefficient of species wanted ÷ coefficient of species given)</p><p>Because each species has its own rate, a statement such as \"the rate is 0.010 M/s\" is ambiguous unless it names the species. Chemists remove the ambiguity by defining a single <b>rate of reaction</b>: divide each species' rate by its coefficient. For a general reaction aA + bB → cC + dD,</p><p>rate of reaction = −(1/a)Δ[A]/Δt = −(1/b)Δ[B]/Δt = (1/c)Δ[C]/Δt = (1/d)Δ[D]/Δt</p><p>For the ammonia reaction above, the rate of reaction is 0.010 M/s whichever species you measure: 0.030/3 = 0.020/2 = 0.010/1. Read questions carefully: \"rate of disappearance of H<sub>2</sub>\" and \"rate of the reaction\" are different numbers whenever the coefficient of H<sub>2</sub> is not 1.</p>",
       "callout": {
         "kind": "warning",
         "text": "Do not flip the ratio. A species with a larger coefficient changes faster: multiply by (coefficient wanted ÷ coefficient given), and check that the bigger coefficient gets the bigger rate."
       },
       "covers": [
         "5.1.A.2"
+      ],
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Two snapshots of a mixture of nitrogen and hydrogen. Earlier: 4 N2 molecules and 12 H2 molecules. Later: 2 N2 molecules, 6 H2 molecules and 4 NH3 molecules. In the time between them 2 N2 and 6 H2 were used and 4 NH3 formed.",
+          "atoms": {
+            "N": {
+              "label": "N",
+              "size": 1.0,
+              "tone": 2
+            },
+            "H": {
+              "label": "H",
+              "size": 0.6,
+              "tone": 1
+            }
+          },
+          "boxes": [
+            {
+              "title": "Earlier",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "N",
+                    "N"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "H",
+                    "H"
+                  ],
+                  "n": 12
+                }
+              ]
+            },
+            {
+              "title": "Later",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "N",
+                    "N"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "H",
+                    "H"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "N",
+                    "H",
+                    "H",
+                    "H"
+                  ],
+                  "n": 4,
+                  "shape": "trigonal"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
@@ -293,10 +431,1069 @@
     },
     {
       "heading": "Faster does not mean more",
-      "body": "<p>A rate tells you how quickly the products appear, not how much product you end up with. The final amount of product is set by the amount of the <b>limiting reactant</b> (Unit 4), or by the equilibrium position for a reversible reaction (Unit 7). Speeding a reaction up with a powder, a higher temperature or a catalyst makes its product curve steeper at the start, so the curve reaches its final level sooner, but the final level itself does not change when the amounts of reactants are the same.</p><p>The converse matters too: a large concentration change does not mean a fast reaction. On a concentration–time graph, look at the <i>steepness</i> (slope) of the curve to judge the rate, and at the <i>final height</i> of a product curve to judge how much product formed.</p><p>Finally, remember the link between rates and the balanced equation when you read graphs. In 2 H<sub>2</sub>O<sub>2</sub>(aq) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g), the O<sub>2</sub> concentration (or amount) rises half as fast as H<sub>2</sub>O<sub>2</sub> falls, so an O<sub>2</sub> curve is never steeper than the H<sub>2</sub>O<sub>2</sub> curve drawn on the same molar scale.</p>",
+      "body": "<p>A rate tells you how quickly the products appear, not how much product you end up with. The final amount of product is set by the amount of the <b>limiting reactant</b> (Unit 4), or by the equilibrium position for a reversible reaction (Unit 7). Speeding a reaction up with a powder, a higher temperature or a catalyst makes its product curve steeper at the start, so the curve reaches its final level sooner, but the final level itself does not change when the amounts of reactants are the same.</p><p>The graph shows three product curves side by side. Adding a catalyst makes the curve steeper but it levels off at the same height; doubling the amount of the limiting reactant raises the final height, because there is more of it to convert.</p><p>The converse matters too: a large concentration change does not mean a fast reaction. On a concentration–time graph, look at the <i>steepness</i> (slope) of the curve to judge the rate, and at the <i>final height</i> of a product curve to judge how much product formed.</p><p>Finally, remember the link between rates and the balanced equation when you read graphs. In 2 H<sub>2</sub>O<sub>2</sub>(aq) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g), the O<sub>2</sub> concentration (or amount) rises half as fast as H<sub>2</sub>O<sub>2</sub> falls, so an O<sub>2</sub> curve is never steeper than the H<sub>2</sub>O<sub>2</sub> curve drawn on the same molar scale.</p>",
       "covers": [
         "5.1.A.3",
         "5.1.A.2"
+      ],
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Amount of product versus time for three runs. The original run rises and levels off at 5 units after about 8 time units. The catalyzed run rises much more steeply and levels off at the same 5 units after about 3 time units. The run with twice as much limiting reactant levels off at 10 units.",
+          "xLabel": "Time",
+          "yLabel": "Amount of product",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 11,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "Original",
+              "pts": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.5,
+                  1.007
+                ],
+                [
+                  1.0,
+                  1.812
+                ],
+                [
+                  1.5,
+                  2.454
+                ],
+                [
+                  2.0,
+                  2.967
+                ],
+                [
+                  2.5,
+                  3.377
+                ],
+                [
+                  3.0,
+                  3.704
+                ],
+                [
+                  3.5,
+                  3.965
+                ],
+                [
+                  4.0,
+                  4.174
+                ],
+                [
+                  4.5,
+                  4.34
+                ],
+                [
+                  5.0,
+                  4.473
+                ],
+                [
+                  5.5,
+                  4.579
+                ],
+                [
+                  6.0,
+                  4.664
+                ],
+                [
+                  6.5,
+                  4.732
+                ],
+                [
+                  7.0,
+                  4.786
+                ],
+                [
+                  7.5,
+                  4.829
+                ],
+                [
+                  8.0,
+                  4.863
+                ],
+                [
+                  8.5,
+                  4.891
+                ],
+                [
+                  9.0,
+                  4.913
+                ],
+                [
+                  9.5,
+                  4.93
+                ],
+                [
+                  10.0,
+                  4.944
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Catalyst added",
+              "pts": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.5,
+                  2.517
+                ],
+                [
+                  1.0,
+                  3.767
+                ],
+                [
+                  1.5,
+                  4.388
+                ],
+                [
+                  2.0,
+                  4.696
+                ],
+                [
+                  2.5,
+                  4.849
+                ],
+                [
+                  3.0,
+                  4.925
+                ],
+                [
+                  3.5,
+                  4.963
+                ],
+                [
+                  4.0,
+                  4.982
+                ],
+                [
+                  4.5,
+                  4.991
+                ],
+                [
+                  5.0,
+                  4.995
+                ],
+                [
+                  5.5,
+                  4.998
+                ],
+                [
+                  6.0,
+                  4.999
+                ],
+                [
+                  6.5,
+                  4.999
+                ],
+                [
+                  7.0,
+                  5.0
+                ],
+                [
+                  7.5,
+                  5.0
+                ],
+                [
+                  8.0,
+                  5.0
+                ],
+                [
+                  8.5,
+                  5.0
+                ],
+                [
+                  9.0,
+                  5.0
+                ],
+                [
+                  9.5,
+                  5.0
+                ],
+                [
+                  10.0,
+                  5.0
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            },
+            {
+              "name": "Twice the limiting reactant",
+              "pts": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.5,
+                  2.015
+                ],
+                [
+                  1.0,
+                  3.624
+                ],
+                [
+                  1.5,
+                  4.908
+                ],
+                [
+                  2.0,
+                  5.934
+                ],
+                [
+                  2.5,
+                  6.753
+                ],
+                [
+                  3.0,
+                  7.408
+                ],
+                [
+                  3.5,
+                  7.93
+                ],
+                [
+                  4.0,
+                  8.347
+                ],
+                [
+                  4.5,
+                  8.68
+                ],
+                [
+                  5.0,
+                  8.946
+                ],
+                [
+                  5.5,
+                  9.158
+                ],
+                [
+                  6.0,
+                  9.328
+                ],
+                [
+                  6.5,
+                  9.463
+                ],
+                [
+                  7.0,
+                  9.571
+                ],
+                [
+                  7.5,
+                  9.658
+                ],
+                [
+                  8.0,
+                  9.727
+                ],
+                [
+                  8.5,
+                  9.782
+                ],
+                [
+                  9.0,
+                  9.826
+                ],
+                [
+                  9.5,
+                  9.861
+                ],
+                [
+                  10.0,
+                  9.889
+                ]
+              ],
+              "mode": "curve"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Average rate of disappearance or appearance",
+      "eq": "rate of disappearance of A = −Δ[A]/Δt; rate of appearance of C = Δ[C]/Δt",
+      "meaning": "Δ[A] = [A]<sub>final</sub> − [A]<sub>initial</sub>, the change in molar concentration of reactant A (M); Δ[C] the same for product C; Δt = t<sub>final</sub> − t<sub>initial</sub> (s, min or h); the rate is in M/s (or M/min, M/h)",
+      "why": "<p>Start with something familiar: a car's average speed is the distance it covers divided by the time it takes. A reaction's rate is the same idea with \"amount converted\" in place of distance. We measure the amount as a <b>concentration</b> (moles per liter) rather than as moles so that the rate describes the reaction itself and not the size of the flask: a 2 L flask of the same mixture converts twice as many moles per second as a 1 L flask, but the same number of moles per liter per second.</p><p>The minus sign is bookkeeping. A reactant's concentration falls, so [A]<sub>final</sub> is smaller than [A]<sub>initial</sub> and Δ[A] is negative; multiplying by −1 makes the rate a positive number. A product's concentration rises, so Δ[C] is already positive.</p><p>Why \"average\"? The rate changes during the run (it usually slows), so Δ[A]/Δt over an interval is an average of all the rates within it. On a graph it is the slope of the straight line (the <b>secant</b>) joining the two points, as in the figure: from 0 s to 2000 s the secant falls 0.75 M in 2000 s.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Concentration of hydrogen peroxide versus time, falling from 1.00 M at 0 s through 0.50 M at 1000 s to 0.25 M at 2000 s and 0.06 M at 4000 s. A dashed straight secant line joins the points at 0 s (1.00 M) and 2000 s (0.25 M); its slope, −0.75 M divided by 2000 s, is the average rate over that interval.",
+          "xLabel": "Time (s)",
+          "yLabel": "[H<sub>2</sub>O<sub>2</sub>] (M)",
+          "x": {
+            "min": 0,
+            "max": 4000,
+            "ticks": [
+              0,
+              1000,
+              2000,
+              3000,
+              4000
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0,
+            "ticks": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ]
+          },
+          "series": [
+            {
+              "name": "[H<sub>2</sub>O<sub>2</sub>]",
+              "pts": [
+                [
+                  0,
+                  1.0
+                ],
+                [
+                  250,
+                  0.8409
+                ],
+                [
+                  500,
+                  0.7071
+                ],
+                [
+                  750,
+                  0.5946
+                ],
+                [
+                  1000,
+                  0.5
+                ],
+                [
+                  1250,
+                  0.4204
+                ],
+                [
+                  1500,
+                  0.3536
+                ],
+                [
+                  1750,
+                  0.2973
+                ],
+                [
+                  2000,
+                  0.25
+                ],
+                [
+                  2250,
+                  0.2102
+                ],
+                [
+                  2500,
+                  0.1768
+                ],
+                [
+                  2750,
+                  0.1487
+                ],
+                [
+                  3000,
+                  0.125
+                ],
+                [
+                  3250,
+                  0.1051
+                ],
+                [
+                  3500,
+                  0.0884
+                ],
+                [
+                  3750,
+                  0.0743
+                ],
+                [
+                  4000,
+                  0.0625
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Secant from 0 s to 2000 s",
+              "pts": [
+                [
+                  0,
+                  1.0
+                ],
+                [
+                  2000,
+                  0.25
+                ]
+              ],
+              "mode": "line+points",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Works for any reaction over any time interval, using a dissolved or gaseous species (pure solids and liquids have constant concentration). It gives an average; it equals the rate at an instant only if the rate is constant or the interval is very short.",
+      "forms": [
+        "Δ[A] = −(rate) × Δt",
+        "Δt = −Δ[A]/rate = ([A]<sub>initial</sub> − [A]<sub>final</sub>)/rate",
+        "[A]<sub>final</sub> = [A]<sub>initial</sub> − (rate)(Δt)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>The concentration of Br<sub>2</sub>(aq) in a reaction falls from 0.0120 M to 0.0101 M in 50.0 s. Find the average rate of disappearance of Br<sub>2</sub>.</p>",
+          "setup": "<p>rate = −Δ[Br<sub>2</sub>]/Δt = −(0.0101 M − 0.0120 M)/(50.0 s) = (0.0019 M)/(50.0 s)</p>",
+          "result": "3.8 × 10<sup>−5</sup> M/s"
+        },
+        {
+          "situation": "<p>A dye fades at an average rate of 2.5 × 10<sup>−4</sup> M/min. How long does it take for its concentration to fall from 0.0150 M to 0.0100 M? (Unknown: the time.)</p>",
+          "setup": "<p>Δt = ([dye]<sub>initial</sub> − [dye]<sub>final</sub>)/rate = (0.0150 M − 0.0100 M)/(2.5 × 10<sup>−4</sup> M/min)</p>",
+          "result": "20 min"
+        },
+        {
+          "situation": "<p>A product C, absent at the start, forms at an average rate of 1.2 × 10<sup>−3</sup> M/s for the first 45 s. What is [C] at 45 s? (Unknown: a concentration.)</p>",
+          "setup": "<p>[C]<sub>final</sub> = [C]<sub>initial</sub> + (rate)(Δt) = 0 M + (1.2 × 10<sup>−3</sup> M/s)(45 s)</p>",
+          "result": "[C] = 0.054 M"
+        },
+        {
+          "situation": "<p>A slow reaction is reported as 0.36 M/h. Express the rate in M/s. (Unit conversion.)</p>",
+          "setup": "<p>(0.36 M/h) × (1 h/3600 s)</p>",
+          "result": "1.0 × 10<sup>−4</sup> M/s"
+        },
+        {
+          "situation": "<p>0.0250 mol of O<sub>2</sub>(g) is produced in a sealed 2.00 L flask during the first 125 s. Find the average rate of appearance of O<sub>2</sub>. (Given moles, not molarity.)</p>",
+          "setup": "<p>Δ[O<sub>2</sub>] = 0.0250 mol/2.00 L = 0.0125 M; rate = (0.0125 M)/(125 s)</p>",
+          "result": "1.0 × 10<sup>−4</sup> M/s"
+        },
+        {
+          "situation": "<p>The absorbance of a colored reactant falls from 0.800 to 0.500 in 60.0 s. Its molar absorptivity is 1.60 × 10<sup>4</sup> M<sup>−1</sup>·cm<sup>−1</sup> and the cuvette path length is 1.00 cm. Find the average rate of disappearance. (Combine with Beer's law, A = εbc.)</p>",
+          "setup": "<p>c = A/(εb): c<sub>initial</sub> = 0.800/(1.60 × 10<sup>4</sup> M<sup>−1</sup>) = 5.00 × 10<sup>−5</sup> M; c<sub>final</sub> = 0.500/(1.60 × 10<sup>4</sup> M<sup>−1</sup>) = 3.13 × 10<sup>−5</sup> M; rate = (5.00 × 10<sup>−5</sup> M − 3.13 × 10<sup>−5</sup> M)/(60.0 s)</p>",
+          "result": "3.1 × 10<sup>−7</sup> M/s"
+        }
+      ]
+    },
+    {
+      "name": "Relating the rates of different species",
+      "eq": "For aA + bB → cC + dD: rate of reaction = −(1/a)Δ[A]/Δt = −(1/b)Δ[B]/Δt = (1/c)Δ[C]/Δt = (1/d)Δ[D]/Δt",
+      "meaning": "a, b, c, d = coefficients of the balanced equation (no units); each Δ[ ]/Δt = rate of change of that species (M/s); the rate of reaction is one number for the whole reaction (M/s)",
+      "why": "<p>Imagine you could count how many times the reaction \"happens\" in one liter during a time Δt. Call that number of reaction events x (in mol/L, because we count in moles). Each event uses exactly a particles of A and b of B and makes c of C and d of D: that is what the balanced equation says. So during Δt:</p><ul><li>Δ[A] = −a·x and Δ[B] = −b·x (used up)</li><li>Δ[C] = +c·x and Δ[D] = +d·x (made)</li></ul><p>Divide each change by its own coefficient (with a minus sign for reactants) and every one of them becomes the same number, x. Divide by Δt and they all equal x/Δt, the number of reaction events per liter per second: that is the <b>rate of reaction</b>. The whole relationship is just a mole ratio applied every second.</p><p>The graph shows it for 2 N<sub>2</sub>O<sub>5</sub> → 4 NO<sub>2</sub> + O<sub>2</sub>: at every moment the NO<sub>2</sub> curve is twice as steep as the N<sub>2</sub>O<sub>5</sub> curve and the O<sub>2</sub> curve is half as steep. When the N<sub>2</sub>O<sub>5</sub> has fallen by 0.0080 M (point A, at 300 s), NO<sub>2</sub> has risen by 0.0160 M (point B) and O<sub>2</sub> by 0.0040 M (point C): changes in the ratio 2 : 4 : 1, the coefficients.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Concentrations versus time for 2 N2O5 → 4 NO2 + O2. N2O5 falls from 0.0200 M to 0.0120 M at 300 s and 0.0026 M at 1200 s. NO2 rises from 0 to 0.0160 M at 300 s and 0.0348 M at 1200 s, twice as fast as N2O5 falls. O2 rises from 0 to 0.0040 M at 300 s and 0.0087 M at 1200 s, half as fast as N2O5 falls.",
+          "xLabel": "Time (s)",
+          "yLabel": "Concentration (M)",
+          "x": {
+            "min": 0,
+            "max": 1200,
+            "ticks": [
+              0,
+              300,
+              600,
+              900,
+              1200
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 0.04,
+            "ticks": [
+              0,
+              0.01,
+              0.02,
+              0.03,
+              0.04
+            ]
+          },
+          "series": [
+            {
+              "name": "[N<sub>2</sub>O<sub>5</sub>]",
+              "pts": [
+                [
+                  0,
+                  0.02
+                ],
+                [
+                  50,
+                  0.01837
+                ],
+                [
+                  100,
+                  0.01687
+                ],
+                [
+                  150,
+                  0.01549
+                ],
+                [
+                  200,
+                  0.01423
+                ],
+                [
+                  250,
+                  0.01307
+                ],
+                [
+                  300,
+                  0.012
+                ],
+                [
+                  350,
+                  0.01102
+                ],
+                [
+                  400,
+                  0.01012
+                ],
+                [
+                  450,
+                  0.0093
+                ],
+                [
+                  500,
+                  0.00854
+                ],
+                [
+                  550,
+                  0.00784
+                ],
+                [
+                  600,
+                  0.0072
+                ],
+                [
+                  650,
+                  0.00661
+                ],
+                [
+                  700,
+                  0.00607
+                ],
+                [
+                  750,
+                  0.00558
+                ],
+                [
+                  800,
+                  0.00512
+                ],
+                [
+                  850,
+                  0.0047
+                ],
+                [
+                  900,
+                  0.00432
+                ],
+                [
+                  950,
+                  0.00397
+                ],
+                [
+                  1000,
+                  0.00364
+                ],
+                [
+                  1050,
+                  0.00335
+                ],
+                [
+                  1100,
+                  0.00307
+                ],
+                [
+                  1150,
+                  0.00282
+                ],
+                [
+                  1200,
+                  0.00259
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "[NO<sub>2</sub>]",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  50,
+                  0.00326
+                ],
+                [
+                  100,
+                  0.00626
+                ],
+                [
+                  150,
+                  0.00902
+                ],
+                [
+                  200,
+                  0.01154
+                ],
+                [
+                  250,
+                  0.01387
+                ],
+                [
+                  300,
+                  0.016
+                ],
+                [
+                  350,
+                  0.01796
+                ],
+                [
+                  400,
+                  0.01976
+                ],
+                [
+                  450,
+                  0.02141
+                ],
+                [
+                  500,
+                  0.02293
+                ],
+                [
+                  550,
+                  0.02432
+                ],
+                [
+                  600,
+                  0.0256
+                ],
+                [
+                  650,
+                  0.02678
+                ],
+                [
+                  700,
+                  0.02785
+                ],
+                [
+                  750,
+                  0.02885
+                ],
+                [
+                  800,
+                  0.02976
+                ],
+                [
+                  850,
+                  0.03059
+                ],
+                [
+                  900,
+                  0.03136
+                ],
+                [
+                  950,
+                  0.03207
+                ],
+                [
+                  1000,
+                  0.03271
+                ],
+                [
+                  1050,
+                  0.03331
+                ],
+                [
+                  1100,
+                  0.03385
+                ],
+                [
+                  1150,
+                  0.03436
+                ],
+                [
+                  1200,
+                  0.03482
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            },
+            {
+              "name": "[O<sub>2</sub>]",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  50,
+                  0.00082
+                ],
+                [
+                  100,
+                  0.00157
+                ],
+                [
+                  150,
+                  0.00225
+                ],
+                [
+                  200,
+                  0.00289
+                ],
+                [
+                  250,
+                  0.00347
+                ],
+                [
+                  300,
+                  0.004
+                ],
+                [
+                  350,
+                  0.00449
+                ],
+                [
+                  400,
+                  0.00494
+                ],
+                [
+                  450,
+                  0.00535
+                ],
+                [
+                  500,
+                  0.00573
+                ],
+                [
+                  550,
+                  0.00608
+                ],
+                [
+                  600,
+                  0.0064
+                ],
+                [
+                  650,
+                  0.00669
+                ],
+                [
+                  700,
+                  0.00696
+                ],
+                [
+                  750,
+                  0.00721
+                ],
+                [
+                  800,
+                  0.00744
+                ],
+                [
+                  850,
+                  0.00765
+                ],
+                [
+                  900,
+                  0.00784
+                ],
+                [
+                  950,
+                  0.00802
+                ],
+                [
+                  1000,
+                  0.00818
+                ],
+                [
+                  1050,
+                  0.00833
+                ],
+                [
+                  1100,
+                  0.00846
+                ],
+                [
+                  1150,
+                  0.00859
+                ],
+                [
+                  1200,
+                  0.0087
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 300,
+              "y": 0.012,
+              "text": "A"
+            },
+            {
+              "x": 300,
+              "y": 0.016,
+              "text": "B"
+            },
+            {
+              "x": 300,
+              "y": 0.004,
+              "text": "C"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Holds at every moment (average or instantaneous rates) for a reaction described by one balanced equation, provided no intermediate builds up to a significant amount, which you may assume on the AP exam. It relates species to each other; it does not tell you how the rate depends on concentration (that is the rate law, topic 5.2).",
+      "forms": [
+        "rate of X = rate of Y × (coefficient of X ÷ coefficient of Y)",
+        "rate of reaction = (rate of change of any species) ÷ (its coefficient)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>For 2 N<sub>2</sub>O<sub>5</sub>(g) → 4 NO<sub>2</sub>(g) + O<sub>2</sub>(g), O<sub>2</sub> appears at 1.5 × 10<sup>−4</sup> M/s. Find the rates for N<sub>2</sub>O<sub>5</sub> and NO<sub>2</sub>. (Given a product, find a reactant and another product.)</p>",
+          "setup": "<p>N<sub>2</sub>O<sub>5</sub>: (1.5 × 10<sup>−4</sup> M/s)(2/1); NO<sub>2</sub>: (1.5 × 10<sup>−4</sup> M/s)(4/1)</p>",
+          "result": "N<sub>2</sub>O<sub>5</sub> disappears at 3.0 × 10<sup>−4</sup> M/s; NO<sub>2</sub> appears at 6.0 × 10<sup>−4</sup> M/s"
+        },
+        {
+          "situation": "<p>For 2 NOCl(g) → 2 NO(g) + Cl<sub>2</sub>(g), NOCl disappears at 0.018 M/s. Find the rate of reaction and the rate of appearance of Cl<sub>2</sub>.</p>",
+          "setup": "<p>rate of reaction = (0.018 M/s)/2; Cl<sub>2</sub>: (0.018 M/s)(1/2)</p>",
+          "result": "rate of reaction = 0.0090 M/s; Cl<sub>2</sub> appears at 0.0090 M/s (they agree because Cl<sub>2</sub> has coefficient 1)"
+        },
+        {
+          "situation": "<p>For 2 HI(g) → H<sub>2</sub>(g) + I<sub>2</sub>(g), [HI] falls from 0.500 M to 0.420 M in 80.0 s. Find the average rate of appearance of I<sub>2</sub>. (Combine with the average-rate definition.)</p>",
+          "setup": "<p>HI rate = (0.500 M − 0.420 M)/(80.0 s) = 1.0 × 10<sup>−3</sup> M/s; I<sub>2</sub> rate = (1.0 × 10<sup>−3</sup> M/s)(1/2)</p>",
+          "result": "5.0 × 10<sup>−4</sup> M/s"
+        },
+        {
+          "situation": "<p>Propane burns in a 10.0 L vessel: C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(g). O<sub>2</sub> is consumed at 0.0250 M/s. How many grams of CO<sub>2</sub> form per second? (Combine with volume and molar mass.)</p>",
+          "setup": "<p>CO<sub>2</sub> rate = (0.0250 M/s)(3/5) = 0.0150 M/s; × 10.0 L = 0.150 mol/s; × 44.01 g/mol</p>",
+          "result": "6.60 g of CO<sub>2</sub> per second"
+        },
+        {
+          "situation": "<p>For 2 NO<sub>2</sub>(g) → 2 NO(g) + O<sub>2</sub>(g) at constant volume and temperature, the partial pressure of O<sub>2</sub> rises at 0.012 atm/min. How fast does the partial pressure of NO<sub>2</sub> fall? (Pressures instead of concentrations: at constant V and T, P is proportional to n/V.)</p>",
+          "setup": "<p>NO<sub>2</sub> rate = (0.012 atm/min) × (2/1)</p>",
+          "result": "0.024 atm/min"
+        }
+      ]
+    },
+    {
+      "name": "Instantaneous rate from the tangent",
+      "eq": "instantaneous rate at time t = |slope of the tangent at t| = |Δy/Δx between two points on the tangent line|",
+      "meaning": "the tangent is the straight line that touches the concentration–time curve at time t; Δy is its rise (M) and Δx its run (s) between two points read on that line; the rate is in M/s",
+      "why": "<p>An average rate over a long interval blurs a changing rate. Shrink the interval and the secant line through the two points swings closer and closer to one particular line: the line that just touches the curve at that time and has the same steepness as the curve there. That line is the <b>tangent</b>, and its slope is the rate at that instant, just as a car's speedometer reading is its speed at one moment rather than its average over a trip.</p><p>The figure shows three tangents on the same curve. At 0 s the tangent is steep (fast initial rate); at 1000 s it is gentler; at 3000 s it is nearly flat. The steepness shrinks because less reactant is left. Reading two points far apart on each tangent line (not on the curve) gives its slope; for a reactant the slope is negative, and the rate of disappearance is its magnitude.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Concentration of hydrogen peroxide versus time, starting at 1.00 M, with three dashed tangent lines. The tangent at 0 s runs from 1.00 M at 0 s to 0 M at about 1440 s. The tangent at 1000 s runs from about 0.85 M at 0 s to 0 M at about 2440 s. The tangent at 3000 s runs from 0.25 M at about 1560 s to 0.04 M at 4000 s. The tangents get less steep as time goes on.",
+          "xLabel": "Time (s)",
+          "yLabel": "[H<sub>2</sub>O<sub>2</sub>] (M)",
+          "x": {
+            "min": 0,
+            "max": 4000,
+            "ticks": [
+              0,
+              1000,
+              2000,
+              3000,
+              4000
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0,
+            "ticks": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ]
+          },
+          "series": [
+            {
+              "name": "[H<sub>2</sub>O<sub>2</sub>]",
+              "pts": [
+                [
+                  0,
+                  1.0
+                ],
+                [
+                  250,
+                  0.8409
+                ],
+                [
+                  500,
+                  0.7071
+                ],
+                [
+                  750,
+                  0.5946
+                ],
+                [
+                  1000,
+                  0.5
+                ],
+                [
+                  1250,
+                  0.4204
+                ],
+                [
+                  1500,
+                  0.3536
+                ],
+                [
+                  1750,
+                  0.2973
+                ],
+                [
+                  2000,
+                  0.25
+                ],
+                [
+                  2250,
+                  0.2102
+                ],
+                [
+                  2500,
+                  0.1768
+                ],
+                [
+                  2750,
+                  0.1487
+                ],
+                [
+                  3000,
+                  0.125
+                ],
+                [
+                  3250,
+                  0.1051
+                ],
+                [
+                  3500,
+                  0.0884
+                ],
+                [
+                  3750,
+                  0.0743
+                ],
+                [
+                  4000,
+                  0.0625
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Tangent at 0 s",
+              "pts": [
+                [
+                  0,
+                  1.0
+                ],
+                [
+                  1443,
+                  0
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            },
+            {
+              "name": "Tangent at 1000 s",
+              "pts": [
+                [
+                  0,
+                  0.8466
+                ],
+                [
+                  2443,
+                  0
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            },
+            {
+              "name": "Tangent at 3000 s",
+              "pts": [
+                [
+                  1557,
+                  0.25
+                ],
+                [
+                  4000,
+                  0.0384
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 0,
+              "y": 1.0,
+              "text": "P"
+            },
+            {
+              "x": 1000,
+              "y": 0.5,
+              "text": "Q"
+            },
+            {
+              "x": 3000,
+              "y": 0.125,
+              "text": "R"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it whenever the rate is changing (almost always) and the question asks for the rate at a particular time; the initial rate is the tangent at t = 0. Its accuracy depends on how well the tangent is drawn, so AP questions either give points on the tangent or ask only which tangent is steeper.",
+      "setups": [
+        {
+          "situation": "<p>In the figure, the tangent at P (t = 0) passes through (0 s, 1.00 M) and (1440 s, 0 M). Find the initial rate of disappearance of H<sub>2</sub>O<sub>2</sub>.</p>",
+          "setup": "<p>slope = (0 M − 1.00 M)/(1440 s − 0 s) = −6.9 × 10<sup>−4</sup> M/s; rate = |slope|</p>",
+          "result": "initial rate ≈ 6.9 × 10<sup>−4</sup> M/s"
+        },
+        {
+          "situation": "<p>The tangent at R (3000 s) passes through (1560 s, 0.25 M) and (4000 s, 0.038 M). Find the rate at 3000 s and compare it with the initial rate. (Reading a tangent that does not cross an axis.)</p>",
+          "setup": "<p>slope = (0.038 M − 0.25 M)/(4000 s − 1560 s) = (−0.212 M)/(2440 s); 6.9 × 10<sup>−4</sup> ÷ 8.7 × 10<sup>−5</sup></p>",
+          "result": "8.7 × 10<sup>−5</sup> M/s, about 1/8 of the initial rate, just as [H<sub>2</sub>O<sub>2</sub>] has fallen to 1/8 of its starting value"
+        },
+        {
+          "situation": "<p>For 2 H<sub>2</sub>O<sub>2</sub>(aq) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g), a tangent drawn to a graph of [O<sub>2</sub>] versus time at 600 s passes through (200 s, 0.010 M) and (1000 s, 0.026 M). Find the rate of appearance of O<sub>2</sub> and the rate of disappearance of H<sub>2</sub>O<sub>2</sub> at 600 s. (A product curve, combined with coefficients.)</p>",
+          "setup": "<p>O<sub>2</sub>: (0.026 M − 0.010 M)/(1000 s − 200 s) = 2.0 × 10<sup>−5</sup> M/s; H<sub>2</sub>O<sub>2</sub>: (2.0 × 10<sup>−5</sup> M/s)(2/1)</p>",
+          "result": "O<sub>2</sub> appears at 2.0 × 10<sup>−5</sup> M/s; H<sub>2</sub>O<sub>2</sub> disappears at 4.0 × 10<sup>−5</sup> M/s"
+        }
       ]
     }
   ],
@@ -585,7 +1782,9 @@
     "A catalyst is regenerated, so it does not appear in the balanced overall equation; it may be written over the arrow.",
     "Absorbance is proportional to concentration (A = εbc), so a spectrophotometer reading versus time is a direct way to follow a colored species.",
     "How fast a reaction goes says nothing about whether it is thermodynamically favored: diamond turning into graphite is favored at room conditions but immeasurably slow.",
-    "Lowering the temperature slows all reactions; that is why food is refrigerated and why samples are cooled (quenched) to stop a reaction before analysis."
+    "Lowering the temperature slows all reactions; that is why food is refrigerated and why samples are cooled (quenched) to stop a reaction before analysis.",
+    "The slope of a concentration–time graph has the units of the y-axis divided by the units of the x-axis (M/s); read both axes before reporting a rate.",
+    "An average rate over an interval is the slope of the secant joining its two end points; an instantaneous rate is the slope of the tangent at one point."
   ],
   "exam": "<p>Multiple-choice questions give a balanced equation and the rate of one species and ask for the rate of another (watch for the inverted ratio and for \"rate of reaction\" versus \"rate of disappearance\"), or show a concentration–time graph and ask where the rate is greatest, how the rate changes over time, or which curve corresponds to a hotter, more concentrated, powdered or catalyzed run. Free-response questions ask you to calculate an average rate from a table with units, to estimate a rate from a graph, or to <i>explain</i> a difference in rate. An explanation earns the point only if it names the factor and gives the particle-level reason: more collisions per second (concentration, surface area), a greater fraction of collisions with energy ≥ E<sub>a</sub> (temperature), or a lower-E<sub>a</sub> pathway (catalyst). Saying \"the particles move faster\" or \"there is more energy\" without connecting it to collisions does not earn the point.</p>",
   "checks": [
@@ -659,6 +1858,162 @@
         "More A in the same volume raises [A], so A and B collide more often and the rate increases (unless the reaction is zeroth order in A).",
         "Correct. In a rigid container, argon raises the total pressure but leaves the moles per liter (and partial pressures) of A and B unchanged, so A–B collisions are no more frequent.",
         "A higher temperature increases the fraction of collisions with energy ≥ E<sub>a</sub>, so the rate increases."
+      ]
+    },
+    {
+      "q": "<p>The graph shows the concentration of a product during a reaction. At which labeled point is the rate of appearance of the product greatest?</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Concentration of a product versus time. The curve rises steeply from zero, then more and more gently, and levels off near 0.80 M. Point P is near the start on the steep part, point Q is in the middle where the curve is bending, and point R is on the flat part near the end.",
+          "xLabel": "Time (s)",
+          "yLabel": "[Product] (M)",
+          "x": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0,
+            "ticks": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1.0
+            ]
+          },
+          "series": [
+            {
+              "name": "[Product]",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  5,
+                  0.177
+                ],
+                [
+                  10,
+                  0.3148
+                ],
+                [
+                  15,
+                  0.4221
+                ],
+                [
+                  20,
+                  0.5057
+                ],
+                [
+                  25,
+                  0.5708
+                ],
+                [
+                  30,
+                  0.6215
+                ],
+                [
+                  35,
+                  0.661
+                ],
+                [
+                  40,
+                  0.6917
+                ],
+                [
+                  45,
+                  0.7157
+                ],
+                [
+                  50,
+                  0.7343
+                ],
+                [
+                  55,
+                  0.7489
+                ],
+                [
+                  60,
+                  0.7602
+                ],
+                [
+                  65,
+                  0.769
+                ],
+                [
+                  70,
+                  0.7758
+                ],
+                [
+                  75,
+                  0.7812
+                ],
+                [
+                  80,
+                  0.7853
+                ],
+                [
+                  85,
+                  0.7886
+                ],
+                [
+                  90,
+                  0.7911
+                ],
+                [
+                  95,
+                  0.7931
+                ],
+                [
+                  100,
+                  0.7946
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 5,
+              "y": 0.177,
+              "text": "P"
+            },
+            {
+              "x": 30,
+              "y": 0.621,
+              "text": "Q"
+            },
+            {
+              "x": 85,
+              "y": 0.789,
+              "text": "R"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "choices": [
+        "At R, where the concentration of product is highest",
+        "At Q, in the middle of the reaction",
+        "At P, near the start of the reaction"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This confuses how much product there is with how fast it is forming; at R the curve is nearly flat, so the rate is close to zero.",
+        "At Q the curve is less steep than at P; the rate falls steadily as the reactants are used up, so the middle is not the fastest point.",
+        "Correct. The rate is the steepness of the curve, and the curve is steepest at P, where the reactant concentrations are highest."
       ]
     }
   ],

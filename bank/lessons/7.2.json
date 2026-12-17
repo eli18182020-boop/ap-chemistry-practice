@@ -1,697 +1,1121 @@
 {
- "kind": "lesson",
- "topic": "7.2",
- "minutes": 20,
- "hook": "Seal some liquid bromine in a flask and the brown vapor above it darkens for a while, then stops changing, even though molecules never stop leaving and returning to the liquid. What decides which way a reversible change goes, and when it stops?",
- "goals": [
-  "Explain the direction of net change in terms of the relative rates of the forward and reverse reactions",
-  "Predict whether reactant or product concentrations are increasing from information about the two rates",
-  "Calculate forward and reverse rates from rate laws of elementary steps and use them to predict the direction of change",
-  "Explain why the two rates become equal and why concentrations then stop changing even though both reactions continue",
-  "Interpret graphs of forward and reverse rates versus time, including after a disturbance"
- ],
- "builds": [
-  "5.2",
-  "5.4",
-  "5.5",
-  "7.1"
- ],
- "sections": [
-  {
-   "heading": "Two reactions running at once",
-   "body": "<p>A reversible reaction is really two reactions happening in the same container. For</p><p>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g)</p><p>the <b>forward reaction</b> turns colorless N<sub>2</sub>O<sub>4</sub> into brown NO<sub>2</sub>, and the <b>reverse reaction</b> turns NO<sub>2</sub> back into N<sub>2</sub>O<sub>4</sub>. Both happen whenever both substances are present.</p><p>Each reaction has its own rate, and from Unit 5 you know what controls it. At the particle level, N<sub>2</sub>O<sub>4</sub> molecules break apart when collisions give them enough energy; the more N<sub>2</sub>O<sub>4</sub> molecules there are in each liter, the more of them break apart each second, so the <b>forward rate increases with [N<sub>2</sub>O<sub>4</sub>]</b>. NO<sub>2</sub> molecules must collide with each other, with enough energy and the right orientation, to join; more NO<sub>2</sub> per liter means more such collisions each second, so the <b>reverse rate increases with [NO<sub>2</sub>]</b>.</p><p>Temperature affects both rates too (a higher temperature speeds up both reactions, though usually not by the same factor), so throughout this topic we keep the temperature constant.</p>",
-   "covers": [
-    "7.2.A.1"
-   ]
-  },
-  {
-   "heading": "Net change follows the faster reaction",
-   "body": "<p>What we observe (color getting darker, pressure rising, a precipitate forming) is the <b>net</b> result of the two reactions: how much product the forward reaction makes per second minus how much the reverse reaction destroys per second.</p><ul><li>If the forward rate is greater than the reverse rate, products are made faster than they are used up. There is a <b>net conversion of reactants into products</b>: reactant concentrations fall and product concentrations rise.</li><li>If the reverse rate is greater than the forward rate, there is a <b>net conversion of products into reactants</b>: product concentrations fall and reactant concentrations rise.</li><li>If the two rates are equal, every product particle that forms is matched by one that turns back. There is <b>no net change</b>: this is equilibrium.</li></ul><p>Notice the word <i>net</i>. Even when the net change is toward products, the reverse reaction is still happening; it is simply slower. Think of a sink with the tap running and the drain open: the water level rises if water flows in faster than it drains, falls if it drains faster, and stays constant when the two flows are equal, even though water is still flowing in and out.</p>",
-   "callout": {
-    "kind": "key",
-    "text": "The direction of net change is the direction of the faster reaction; equal rates mean no net change."
-   },
-   "covers": [
-    "7.2.A.1"
-   ]
-  },
-  {
-   "heading": "Why the rates become equal",
-   "body": "<p>Start with only N<sub>2</sub>O<sub>4</sub> in a sealed flask. At first there is no NO<sub>2</sub>, so the reverse rate is zero and the forward rate is at its largest. As the forward reaction proceeds:</p><ul><li>[N<sub>2</sub>O<sub>4</sub>] falls, so the forward rate decreases;</li><li>[NO<sub>2</sub>] rises, so the reverse rate increases.</li></ul><p>The two rates move toward each other until they are equal. From then on the concentrations stay constant: the system is at equilibrium. The same thing happens if you start with only NO<sub>2</sub>, just with the roles swapped: the reverse rate starts high and falls, the forward rate starts at zero and rises.</p><p>This is self-correcting. The faster reaction uses up the very substance that drives it and builds up the substance that drives its opponent, so the gap between the rates always shrinks. That is why any closed reversible system, left alone at constant temperature, heads toward equilibrium and then stays there.</p>",
-   "figures": [
+  "kind": "lesson",
+  "topic": "7.2",
+  "minutes": 30,
+  "hook": "Seal some liquid bromine in a flask and the brown vapor above it darkens for a while, then stops changing, even though molecules never stop leaving and returning to the liquid. What decides which way a reversible change goes, and when it stops?",
+  "goals": [
+    "Explain the direction of net change in terms of the relative rates of the forward and reverse reactions",
+    "Predict whether reactant or product concentrations are increasing from information about the two rates",
+    "Calculate forward and reverse rates from rate laws of elementary steps and use them to predict the direction of net change",
+    "Explain why the two rates become equal and why concentrations then stop changing even though both reactions continue",
+    "Interpret graphs of forward and reverse rates versus time, including after a disturbance",
+    "Explain why equal rates lead to a fixed ratio of equilibrium concentrations"
+  ],
+  "builds": [
+    "5.2",
+    "5.4",
+    "5.5",
+    "7.1"
+  ],
+  "sections": [
     {
-     "type": "xy",
-     "alt": "Rates of the forward and reverse reactions versus time for a flask that starts with only N2O4. The forward rate starts high and decreases; the reverse rate starts at zero and increases. The two curves meet partway through and stay equal, constant and above zero afterward.",
-     "xLabel": "Time",
-     "yLabel": "Rate",
-     "x": {
-      "min": 0,
-      "max": 10,
-      "ticks": "none"
-     },
-     "y": {
-      "min": 0,
-      "max": 10,
-      "ticks": "none"
-     },
-     "series": [
-      {
-       "name": "Forward rate",
-       "pts": [
-        [
-         0,
-         9
-        ],
-        [
-         1,
-         7.3
-        ],
-        [
-         2,
-         6.1
-        ],
-        [
-         3,
-         5.3
-        ],
-        [
-         4,
-         4.8
-        ],
-        [
-         5,
-         4.55
-        ],
-        [
-         6,
-         4.5
-        ],
-        [
-         8,
-         4.5
-        ],
-        [
-         10,
-         4.5
-        ]
-       ],
-       "mode": "curve"
-      },
-      {
-       "name": "Reverse rate",
-       "pts": [
-        [
-         0,
-         0
-        ],
-        [
-         1,
-         1.9
-        ],
-        [
-         2,
-         3.0
-        ],
-        [
-         3,
-         3.8
-        ],
-        [
-         4,
-         4.25
-        ],
-        [
-         5,
-         4.45
-        ],
-        [
-         6,
-         4.5
-        ],
-        [
-         8,
-         4.5
-        ],
-        [
-         10,
-         4.5
-        ]
-       ],
-       "mode": "curve",
-       "dash": true
-      }
-     ],
-     "marks": [
-      {
-       "x": 6,
-       "y": 4.5,
-       "text": "rates equal"
-      }
-     ]
-    }
-   ],
-   "covers": [
-    "7.2.A.1"
-   ]
-  },
-  {
-   "heading": "Putting numbers on the rates",
-   "body": "<p>For an <b>elementary</b> reaction (one that happens in a single collision step, topic 5.4) the rate law can be written from the coefficients. Take the one-step change A ⇌ B, with forward rate = k<sub>f</sub>[A] and reverse rate = k<sub>r</sub>[B]. Suppose k<sub>f</sub> = 0.30 s<sup>−1</sup> and k<sub>r</sub> = 0.10 s<sup>−1</sup>, and the total of [A] + [B] is 1.00 M. The table shows four moments.</p><ul><li>With only A present, the forward rate is 0.30 M/s and the reverse rate is 0: net change toward B.</li><li>At [A] = [B] = 0.50 M the forward reaction is still faster (0.15 versus 0.050 M/s), so the system is <i>not</i> at equilibrium even though the concentrations are equal.</li><li>At [A] = 0.25 M and [B] = 0.75 M the rates are equal (0.075 M/s each): this is equilibrium.</li><li>If a mixture had [A] = 0.10 M and [B] = 0.90 M, the reverse reaction would be faster, and B would be converted back to A until the rates matched again.</li></ul><p>Two lessons hide in this table. First, <b>equal rates do not need equal concentrations</b>: because k<sub>f</sub> is three times k<sub>r</sub>, the rates balance only when [B] is three times [A]. Second, <b>equal rates do not mean equal rate constants</b>: the rates are equal at equilibrium, but k<sub>f</sub> and k<sub>r</sub> stay as they were.</p>",
-   "figures": [
-    {
-     "type": "table",
-     "alt": "For A converting to B with forward rate constant 0.30 per second and reverse rate constant 0.10 per second: at A 1.00 and B 0 molar the rates are 0.30 and 0, net toward B; at 0.50 and 0.50 the rates are 0.15 and 0.050, net toward B; at 0.25 and 0.75 both rates are 0.075, equilibrium; at 0.10 and 0.90 the rates are 0.030 and 0.090, net toward A.",
-     "headers": [
-      "[A] (M)",
-      "[B] (M)",
-      "Forward rate k<sub>f</sub>[A] (M/s)",
-      "Reverse rate k<sub>r</sub>[B] (M/s)",
-      "Net change"
-     ],
-     "rows": [
-      [
-       "1.00",
-       "0",
-       "0.30",
-       "0",
-       "A → B"
-      ],
-      [
-       "0.50",
-       "0.50",
-       "0.15",
-       "0.050",
-       "A → B"
-      ],
-      [
-       "0.25",
-       "0.75",
-       "0.075",
-       "0.075",
-       "none (equilibrium)"
-      ],
-      [
-       "0.10",
-       "0.90",
-       "0.030",
-       "0.090",
-       "B → A"
+      "heading": "Two reactions running at once",
+      "body": "<p>A reversible reaction is really two reactions happening in the same container. For</p><p>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g)</p><p>the <b>forward reaction</b> turns colorless N<sub>2</sub>O<sub>4</sub> into brown NO<sub>2</sub>, and the <b>reverse reaction</b> turns NO<sub>2</sub> back into N<sub>2</sub>O<sub>4</sub>. Both happen whenever both substances are present.</p><p>Each reaction has its own rate, and from Unit 5 you know what controls it. At the particle level, N<sub>2</sub>O<sub>4</sub> molecules break apart when collisions give them enough energy; the more N<sub>2</sub>O<sub>4</sub> molecules there are in each liter, the more of them break apart each second, so the <b>forward rate increases with [N<sub>2</sub>O<sub>4</sub>]</b>. NO<sub>2</sub> molecules must collide with each other, with enough energy and the right orientation, to join; more NO<sub>2</sub> per liter means more such collisions each second, so the <b>reverse rate increases with [NO<sub>2</sub>]</b>.</p><p>Temperature affects both rates too (a higher temperature speeds up both reactions, though usually not by the same factor), so throughout this topic we keep the temperature constant.</p>",
+      "covers": [
+        "7.2.A.1"
       ]
-     ],
-     "caption": "A ⇌ B as a single elementary step with k<sub>f</sub> = 0.30 s<sup>−1</sup> and k<sub>r</sub> = 0.10 s<sup>−1</sup>."
-    }
-   ],
-   "callout": {
-    "kind": "warning",
-    "text": "Equal rates do not mean equal concentrations. At equilibrium the amounts can be very different from each other; they are only constant."
-   },
-   "covers": [
-    "7.2.A.1"
-   ]
-  },
-  {
-   "heading": "Physical changes follow the same rule",
-   "body": "<p>The rate argument is not limited to chemical reactions. In a sealed bottle of water, molecules escape from the liquid (evaporation) and vapor molecules hit the surface and stick (condensation). At first the vapor is nearly empty, so condensation is slow and evaporation wins: the amount of vapor rises. As the vapor fills up, condensation speeds up until it matches evaporation. From then on the vapor pressure is constant. The rate of evaporation depends on the temperature and the surface area, not on how much vapor is present, so it is the condensation rate that climbs to meet it.</p><p>Dissolving a solid works the same way. In a saturated solution with undissolved crystal at the bottom, ions leave the crystal and ions from the solution rejoin it at equal rates, so the concentration of the solution stays constant. If the crystal is dissolving faster than ions rejoin it, the solution is not yet saturated and the concentration is still rising.</p>",
-   "covers": [
-    "7.2.A.1"
-   ]
-  },
-  {
-   "heading": "Disturbing an equilibrium: the rates fall out of balance",
-   "body": "<p>What happens if you inject more N<sub>2</sub>O<sub>4</sub> into a flask that is already at equilibrium? The extra N<sub>2</sub>O<sub>4</sub> molecules mean more decompositions per second, so the <b>forward rate jumps up</b> the instant the gas is added, while the reverse rate has not changed yet (no extra NO<sub>2</sub> has formed).</p><p>Now the forward reaction is faster, so there is a net conversion of N<sub>2</sub>O<sub>4</sub> into NO<sub>2</sub>. As that happens, the forward rate falls again (N<sub>2</sub>O<sub>4</sub> is being used) and the reverse rate rises (NO<sub>2</sub> is building up). The rates meet again at a new equilibrium. The graph shows this: the new equal rate is higher than before, because both concentrations are now larger.</p><p>This is the rate-based reason behind Le Châtelier's principle, which you will meet in topic 7.9. Removing a product works the opposite way: the reverse rate drops, the forward reaction is momentarily faster, and the net change is toward products until the rates balance again.</p>",
-   "figures": [
+    },
     {
-     "type": "xy",
-     "alt": "Forward and reverse rates versus time. Until time 4 both rates are equal at 4 units. At time 4 extra reactant is added: the forward rate jumps to 8 and then decreases, while the reverse rate rises gradually from 4. The two rates meet again at about time 9 at a new, higher equal value of 5 units.",
-     "xLabel": "Time",
-     "yLabel": "Rate",
-     "x": {
-      "min": 0,
-      "max": 10,
-      "ticks": "none"
-     },
-     "y": {
-      "min": 0,
-      "max": 9,
-      "ticks": "none"
-     },
-     "series": [
-      {
-       "name": "Forward rate",
-       "pts": [
-        [
-         0,
-         4
-        ],
-        [
-         4,
-         4
-        ],
-        [
-         4,
-         8
-        ],
-        [
-         4.25,
-         7.336
-        ],
-        [
-         4.5,
-         6.82
-        ],
-        [
-         4.75,
-         6.417
-        ],
-        [
-         5.0,
-         6.104
-        ],
-        [
-         5.25,
-         5.86
-        ],
-        [
-         5.5,
-         5.669
-        ],
-        [
-         5.75,
-         5.521
-        ],
-        [
-         6.0,
-         5.406
-        ],
-        [
-         6.25,
-         5.316
-        ],
-        [
-         6.5,
-         5.246
-        ],
-        [
-         6.75,
-         5.192
-        ],
-        [
-         7.0,
-         5.149
-        ],
-        [
-         7.25,
-         5.116
-        ],
-        [
-         7.5,
-         5.091
-        ],
-        [
-         7.75,
-         5.071
-        ],
-        [
-         8.0,
-         5.055
-        ],
-        [
-         8.25,
-         5.043
-        ],
-        [
-         8.5,
-         5.033
-        ],
-        [
-         8.75,
-         5.026
-        ],
-        [
-         9.0,
-         5.02
-        ],
-        [
-         9.25,
-         5.016
-        ],
-        [
-         9.5,
-         5.012
-        ],
-        [
-         9.75,
-         5.01
-        ],
-        [
-         10.0,
-         5.007
-        ]
-       ],
-       "mode": "line"
+      "heading": "Net change follows the faster reaction",
+      "body": "<p>What we observe (color getting darker, pressure rising, a precipitate forming) is the <b>net</b> result of the two reactions: how much product the forward reaction makes per second minus how much the reverse reaction destroys per second.</p><ul><li>If the forward rate is greater than the reverse rate, products are made faster than they are used up. There is a <b>net conversion of reactants into products</b>: reactant concentrations fall and product concentrations rise.</li><li>If the reverse rate is greater than the forward rate, there is a <b>net conversion of products into reactants</b>: product concentrations fall and reactant concentrations rise.</li><li>If the two rates are equal, every product particle that forms is matched by one that turns back. There is <b>no net change</b>: this is equilibrium.</li></ul><p>Notice the word <i>net</i>. Even when the net change is toward products, the reverse reaction is still happening; it is simply slower. Think of a sink with the tap running and the drain open: the water level rises if water flows in faster than it drains, falls if it drains faster, and stays constant when the two flows are equal, even though water is still flowing in and out.</p>",
+      "callout": {
+        "kind": "key",
+        "text": "The direction of net change is the direction of the faster reaction; equal rates mean no net change."
       },
-      {
-       "name": "Reverse rate",
-       "pts": [
-        [
-         0,
-         4
-        ],
-        [
-         4,
-         4
-        ],
-        [
-         4.25,
-         4.221
-        ],
-        [
-         4.5,
-         4.393
-        ],
-        [
-         4.75,
-         4.528
-        ],
-        [
-         5.0,
-         4.632
-        ],
-        [
-         5.25,
-         4.713
-        ],
-        [
-         5.5,
-         4.777
-        ],
-        [
-         5.75,
-         4.826
-        ],
-        [
-         6.0,
-         4.865
-        ],
-        [
-         6.25,
-         4.895
-        ],
-        [
-         6.5,
-         4.918
-        ],
-        [
-         6.75,
-         4.936
-        ],
-        [
-         7.0,
-         4.95
-        ],
-        [
-         7.25,
-         4.961
-        ],
-        [
-         7.5,
-         4.97
-        ],
-        [
-         7.75,
-         4.976
-        ],
-        [
-         8.0,
-         4.982
-        ],
-        [
-         8.25,
-         4.986
-        ],
-        [
-         8.5,
-         4.989
-        ],
-        [
-         8.75,
-         4.991
-        ],
-        [
-         9.0,
-         4.993
-        ],
-        [
-         9.25,
-         4.995
-        ],
-        [
-         9.5,
-         4.996
-        ],
-        [
-         9.75,
-         4.997
-        ],
-        [
-         10.0,
-         4.998
-        ]
-       ],
-       "mode": "line",
-       "dash": true
-      }
-     ],
-     "marks": [
-      {
-       "x": 4,
-       "y": 8,
-       "text": "reactant added"
+      "covers": [
+        "7.2.A.1"
+      ]
+    },
+    {
+      "heading": "Why the rates become equal",
+      "body": "<p>Start with only N<sub>2</sub>O<sub>4</sub> in a sealed flask. At first there is no NO<sub>2</sub>, so the reverse rate is zero and the forward rate is at its largest. As the forward reaction proceeds:</p><ul><li>[N<sub>2</sub>O<sub>4</sub>] falls, so the forward rate decreases;</li><li>[NO<sub>2</sub>] rises, so the reverse rate increases.</li></ul><p>The two rates move toward each other until they are equal. From then on the concentrations stay constant: the system is at equilibrium. The same thing happens if you start with only NO<sub>2</sub>, just with the roles swapped: the reverse rate starts high and falls, the forward rate starts at zero and rises.</p><p>This is self-correcting. The faster reaction uses up the very substance that drives it and builds up the substance that drives its opponent, so the gap between the rates always shrinks. That is why any closed reversible system, left alone at constant temperature, heads toward equilibrium and then stays there.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Rates of the forward and reverse reactions versus time for a flask that starts with only N2O4. The forward rate starts high and decreases; the reverse rate starts at zero and increases. The two curves meet partway through and stay equal, constant and above zero afterward.",
+          "xLabel": "Time",
+          "yLabel": "Rate",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "Forward rate",
+              "pts": [
+                [
+                  0,
+                  9
+                ],
+                [
+                  1,
+                  7.3
+                ],
+                [
+                  2,
+                  6.1
+                ],
+                [
+                  3,
+                  5.3
+                ],
+                [
+                  4,
+                  4.8
+                ],
+                [
+                  5,
+                  4.55
+                ],
+                [
+                  6,
+                  4.5
+                ],
+                [
+                  8,
+                  4.5
+                ],
+                [
+                  10,
+                  4.5
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Reverse rate",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1.9
+                ],
+                [
+                  2,
+                  3.0
+                ],
+                [
+                  3,
+                  3.8
+                ],
+                [
+                  4,
+                  4.25
+                ],
+                [
+                  5,
+                  4.45
+                ],
+                [
+                  6,
+                  4.5
+                ],
+                [
+                  8,
+                  4.5
+                ],
+                [
+                  10,
+                  4.5
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 6,
+              "y": 4.5,
+              "text": "rates equal"
+            }
+          ]
+        }
+      ],
+      "covers": [
+        "7.2.A.1"
+      ]
+    },
+    {
+      "heading": "Putting numbers on the rates",
+      "body": "<p>For an <b>elementary</b> reaction (one that happens in a single collision step, topic 5.4) the rate law can be written from the coefficients. Take the one-step change A ⇌ B, with forward rate = k<sub>f</sub>[A] and reverse rate = k<sub>r</sub>[B]. Suppose k<sub>f</sub> = 0.30 s<sup>−1</sup> and k<sub>r</sub> = 0.10 s<sup>−1</sup>, and the total of [A] + [B] is 1.00 M. The table shows four moments.</p><ul><li>With only A present, the forward rate is 0.30 M/s and the reverse rate is 0: net change toward B.</li><li>At [A] = [B] = 0.50 M the forward reaction is still faster (0.15 versus 0.050 M/s), so the system is <i>not</i> at equilibrium even though the concentrations are equal.</li><li>At [A] = 0.25 M and [B] = 0.75 M the rates are equal (0.075 M/s each): this is equilibrium.</li><li>If a mixture had [A] = 0.10 M and [B] = 0.90 M, the reverse reaction would be faster, and B would be converted back to A until the rates matched again.</li></ul><p>Two lessons hide in this table. First, <b>equal rates do not need equal concentrations</b>: because k<sub>f</sub> is three times k<sub>r</sub>, the rates balance only when [B] is three times [A]. Second, <b>equal rates do not mean equal rate constants</b>: the rates are equal at equilibrium, but k<sub>f</sub> and k<sub>r</sub> stay as they were.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "For A converting to B with forward rate constant 0.30 per second and reverse rate constant 0.10 per second: at A 1.00 and B 0 molar the rates are 0.30 and 0, net toward B; at 0.50 and 0.50 the rates are 0.15 and 0.050, net toward B; at 0.25 and 0.75 both rates are 0.075, equilibrium; at 0.10 and 0.90 the rates are 0.030 and 0.090, net toward A.",
+          "headers": [
+            "[A] (M)",
+            "[B] (M)",
+            "Forward rate k<sub>f</sub>[A] (M/s)",
+            "Reverse rate k<sub>r</sub>[B] (M/s)",
+            "Net change"
+          ],
+          "rows": [
+            [
+              "1.00",
+              "0",
+              "0.30",
+              "0",
+              "A → B"
+            ],
+            [
+              "0.50",
+              "0.50",
+              "0.15",
+              "0.050",
+              "A → B"
+            ],
+            [
+              "0.25",
+              "0.75",
+              "0.075",
+              "0.075",
+              "none (equilibrium)"
+            ],
+            [
+              "0.10",
+              "0.90",
+              "0.030",
+              "0.090",
+              "B → A"
+            ]
+          ],
+          "caption": "A ⇌ B as a single elementary step with k<sub>f</sub> = 0.30 s<sup>−1</sup> and k<sub>r</sub> = 0.10 s<sup>−1</sup>."
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Equal rates do not mean equal concentrations. At equilibrium the amounts can be very different from each other; they are only constant."
       },
-      {
-       "x": 9,
-       "y": 5,
-       "text": "new equilibrium"
-      }
-     ]
+      "covers": [
+        "7.2.A.1"
+      ]
+    },
+    {
+      "heading": "Physical changes follow the same rule",
+      "body": "<p>The rate argument is not limited to chemical reactions. In a sealed bottle of water, molecules escape from the liquid (evaporation) and vapor molecules hit the surface and stick (condensation). At first the vapor is nearly empty, so condensation is slow and evaporation wins: the amount of vapor rises. As the vapor fills up, condensation speeds up until it matches evaporation. From then on the vapor pressure is constant. The rate of evaporation depends on the temperature and the surface area, not on how much vapor is present, so it is the condensation rate that climbs to meet it.</p><p>Dissolving a solid works the same way. In a saturated solution with undissolved crystal at the bottom, ions leave the crystal and ions from the solution rejoin it at equal rates, so the concentration of the solution stays constant. If the crystal is dissolving faster than ions rejoin it, the solution is not yet saturated and the concentration is still rising.</p>",
+      "covers": [
+        "7.2.A.1"
+      ]
+    },
+    {
+      "heading": "Disturbing an equilibrium: the rates fall out of balance",
+      "body": "<p>What happens if you add more of a reactant to a system that is already at equilibrium? Take the one-step reaction A ⇌ B of the table above, sitting at equilibrium with [A] = 0.25 M and [B] = 0.75 M, both rates 0.075 M/s. At t = 10 s, enough A is injected to raise [A] to 0.50 M.</p><ul><li><b>The instant A is added</b>, the forward rate doubles to k<sub>f</sub>[A] = (0.30)(0.50) = 0.15 M/s, because there are twice as many A particles per liter to react. The reverse rate is still (0.10)(0.75) = 0.075 M/s: no extra B has formed yet.</li><li>Now the forward reaction is faster, so there is a <b>net conversion of A into B</b>.</li><li>As that happens the forward rate falls (A is being used up) and the reverse rate rises (B is building up). The rates meet again at a new equilibrium, [A] = 0.3125 M and [B] = 0.9375 M, where both rates are 0.094 M/s.</li></ul><p>The new equal rate is higher than the old one, because both concentrations are now larger. Notice too that [B]/[A] is 3.0 again at the new equilibrium (0.9375 ÷ 0.3125), the same ratio as before; the next equation section explains why.</p><p>The same story holds for any reversible reaction. Inject N<sub>2</sub>O<sub>4</sub> into an equilibrium mixture with NO<sub>2</sub> and the forward rate jumps; remove some NO<sub>2</sub> and the reverse rate drops. Either way the forward reaction is momentarily faster and the net change is toward products until the rates balance again. This is the rate-based reason behind Le Châtelier's principle (topic 7.9).</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Forward and reverse rates in M/s versus time in seconds for A converting to B. Until 10 s both rates are 0.075. At 10 s extra A is added: the forward rate jumps to 0.15 and then decreases, while the reverse rate rises gradually from 0.075. The two rates meet again at about 0.094 M/s by about 25 s.",
+          "xLabel": "Time (s)",
+          "yLabel": "Rate (M/s)",
+          "x": {
+            "min": 0,
+            "max": 25,
+            "ticks": [
+              0,
+              5,
+              10,
+              15,
+              20,
+              25
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 0.16,
+            "ticks": [
+              0,
+              0.04,
+              0.08,
+              0.12,
+              0.16
+            ]
+          },
+          "series": [
+            {
+              "name": "Forward rate",
+              "pts": [
+                [
+                  0,
+                  0.075
+                ],
+                [
+                  10,
+                  0.075
+                ],
+                [
+                  10,
+                  0.15
+                ],
+                [
+                  10.5,
+                  0.1398
+                ],
+                [
+                  11,
+                  0.1315
+                ],
+                [
+                  11.5,
+                  0.1246
+                ],
+                [
+                  12,
+                  0.119
+                ],
+                [
+                  13,
+                  0.1107
+                ],
+                [
+                  14,
+                  0.1051
+                ],
+                [
+                  15,
+                  0.1014
+                ],
+                [
+                  16,
+                  0.0989
+                ],
+                [
+                  18,
+                  0.096
+                ],
+                [
+                  20,
+                  0.0948
+                ],
+                [
+                  22,
+                  0.0942
+                ],
+                [
+                  25,
+                  0.0939
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Reverse rate",
+              "pts": [
+                [
+                  0,
+                  0.075
+                ],
+                [
+                  10,
+                  0.075
+                ],
+                [
+                  10.5,
+                  0.0784
+                ],
+                [
+                  11,
+                  0.0812
+                ],
+                [
+                  11.5,
+                  0.0835
+                ],
+                [
+                  12,
+                  0.0853
+                ],
+                [
+                  13,
+                  0.0881
+                ],
+                [
+                  14,
+                  0.09
+                ],
+                [
+                  15,
+                  0.0912
+                ],
+                [
+                  16,
+                  0.092
+                ],
+                [
+                  18,
+                  0.093
+                ],
+                [
+                  20,
+                  0.0934
+                ],
+                [
+                  22,
+                  0.0936
+                ],
+                [
+                  25,
+                  0.0937
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 10,
+              "y": 0.15,
+              "text": "A added"
+            },
+            {
+              "x": 25,
+              "y": 0.0938,
+              "text": "new equilibrium"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "covers": [
+        "7.2.A.1"
+      ]
+    },
+    {
+      "heading": "Reading the direction from data",
+      "body": "<p>Questions often describe a mixture and ask which way it will go. Three ways to decide, which always agree:</p><ol><li><b>Compare rates.</b> If you are told (or can calculate) that the forward rate is larger at this moment, products will increase until the rates are equal.</li><li><b>Read a concentration–time graph.</b> A curve that is still rising or falling means the rates are unequal at that time; the species whose curve rises is being formed faster than it is used. Flat curves mean the rates are equal. In the graph below, a mixture of A ⇌ B that starts with too much B (0.10 M A and 0.90 M B) shows [B] falling and [A] rising: the reverse rate is the larger one until both curves flatten at 0.25 M and 0.75 M.</li><li><b>Compare Q with K</b> (topics 7.3 and 7.10). Q &lt; K means the forward rate is the larger one right now; Q &gt; K means the reverse rate is larger; Q = K means they are equal.</li></ol><p>Whichever tool you use, write the answer in terms of the <i>net</i> change: \"there is a net conversion of reactants into products\", not \"only the forward reaction occurs\".</p>",
+      "callout": {
+        "kind": "exam",
+        "text": "When asked why a mixture changes, say which rate is larger and conclude the direction of net change; when asked why it stops changing, say the rates are now equal."
+      },
+      "covers": [
+        "7.2.A.1"
+      ],
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Concentration versus time in seconds for A converting to B, starting with 0.10 molar A and 0.90 molar B. [A] rises and [B] falls; both level off by about 12 seconds at 0.25 molar A and 0.75 molar B.",
+          "xLabel": "Time (s)",
+          "yLabel": "Concentration (M)",
+          "x": {
+            "min": 0,
+            "max": 15,
+            "ticks": [
+              0,
+              3,
+              6,
+              9,
+              12,
+              15
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1.0,
+            "ticks": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1.0
+            ]
+          },
+          "series": [
+            {
+              "name": "[A]",
+              "pts": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  1,
+                  0.149
+                ],
+                [
+                  2,
+                  0.183
+                ],
+                [
+                  3,
+                  0.205
+                ],
+                [
+                  4,
+                  0.22
+                ],
+                [
+                  5,
+                  0.23
+                ],
+                [
+                  6,
+                  0.236
+                ],
+                [
+                  8,
+                  0.244
+                ],
+                [
+                  10,
+                  0.247
+                ],
+                [
+                  12,
+                  0.249
+                ],
+                [
+                  15,
+                  0.25
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "[B]",
+              "pts": [
+                [
+                  0,
+                  0.9
+                ],
+                [
+                  1,
+                  0.851
+                ],
+                [
+                  2,
+                  0.817
+                ],
+                [
+                  3,
+                  0.795
+                ],
+                [
+                  4,
+                  0.78
+                ],
+                [
+                  5,
+                  0.77
+                ],
+                [
+                  6,
+                  0.764
+                ],
+                [
+                  8,
+                  0.756
+                ],
+                [
+                  10,
+                  0.753
+                ],
+                [
+                  12,
+                  0.751
+                ],
+                [
+                  15,
+                  0.75
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ]
     }
-   ],
-   "covers": [
-    "7.2.A.1"
-   ]
-  },
-  {
-   "heading": "Reading the direction from data",
-   "body": "<p>Questions often describe a mixture and ask which way it will go. Three ways to decide, which always agree:</p><ol><li><b>Compare rates.</b> If you are told (or can calculate) that the forward rate is larger at this moment, products will increase until the rates are equal.</li><li><b>Read a concentration–time graph.</b> A curve that is still rising or falling means the rates are unequal at that time; the species whose curve rises is being formed faster than it is used. Flat curves mean the rates are equal.</li><li><b>Compare Q with K</b> (topics 7.3 and 7.10). Q &lt; K means the forward rate is the larger one right now; Q &gt; K means the reverse rate is larger; Q = K means they are equal.</li></ol><p>Whichever tool you use, write the answer in terms of the <i>net</i> change: \"there is a net conversion of reactants into products\", not \"only the forward reaction occurs\".</p>",
-   "callout": {
-    "kind": "exam",
-    "text": "When asked why a mixture changes, say which rate is larger and conclude the direction of net change; when asked why it stops changing, say the rates are now equal."
-   },
-   "covers": [
-    "7.2.A.1"
-   ]
-  }
- ],
- "terms": [
-  {
-   "term": "reversible reaction",
-   "def": "A reaction that can proceed in both directions, written with ⇌; reactants form products and products re-form reactants."
-  },
-  {
-   "term": "forward rate",
-   "def": "The rate at which reactants are converted into products; it increases with the concentrations of the reactants."
-  },
-  {
-   "term": "reverse rate",
-   "def": "The rate at which products are converted back into reactants; it increases with the concentrations of the products."
-  },
-  {
-   "term": "net change",
-   "def": "The observable change in amounts: the result of the forward and reverse reactions together, in the direction of the faster one."
-  },
-  {
-   "term": "dynamic equilibrium",
-   "def": "The state in which the forward and reverse rates are equal, so concentrations stay constant while both reactions continue."
-  },
-  {
-   "term": "rate constant (k)",
-   "def": "The proportionality constant in a rate law; it depends on temperature and is generally different for the forward (k<sub>f</sub>) and reverse (k<sub>r</sub>) reactions."
-  },
-  {
-   "term": "elementary reaction",
-   "def": "A reaction that occurs in a single collision step; only for such a step can the rate law be written from the coefficients."
-  }
- ],
- "examples": [
-  {
-   "title": "Which way is the mixture changing?",
-   "problem": "<p>For H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g) in a sealed flask, a student measures that at one moment HI is being formed at 0.040 M/s by the forward reaction and consumed at 0.015 M/s by the reverse reaction. Is the color of the violet I<sub>2</sub> vapor getting darker, getting lighter, or staying the same?</p>",
-   "steps": [
-    "<p>Compare the two rates. HI forms at 0.040 M/s and is consumed at 0.015 M/s, so the forward reaction is faster.</p>",
-    "<p>A faster forward reaction means a net conversion of reactants into products: [HI] rises by 0.040 − 0.015 = 0.025 M/s, and H<sub>2</sub> and I<sub>2</sub> are being used up (each by half that amount, 0.0125 M/s, because 2 HI form per I<sub>2</sub>).</p>",
-    "<p>Since [I<sub>2</sub>] is decreasing, the violet color is getting lighter. It will stop changing when the two rates become equal.</p>"
-   ],
-   "answer": "Lighter: the forward rate is greater, so I<sub>2</sub> is being consumed (net)."
-  },
-  {
-   "title": "Calculating both rates from rate laws",
-   "problem": "<p>The reaction 2 A(g) ⇌ A<sub>2</sub>(g) occurs as a single elementary step in each direction, with forward rate = k<sub>f</sub>[A]<sup>2</sup> and reverse rate = k<sub>r</sub>[A<sub>2</sub>], where k<sub>f</sub> = 0.50 M<sup>−1</sup> s<sup>−1</sup> and k<sub>r</sub> = 0.020 s<sup>−1</sup>. At one moment [A] = 0.20 M and [A<sub>2</sub>] = 0.50 M. (a) Is the system at equilibrium? (b) If not, which concentration is increasing?</p>",
-   "steps": [
-    "<p>Forward rate: k<sub>f</sub>[A]<sup>2</sup> = (0.50 M<sup>−1</sup> s<sup>−1</sup>)(0.20 M)<sup>2</sup> = (0.50)(0.040) = 0.020 M/s.</p>",
-    "<p>Reverse rate: k<sub>r</sub>[A<sub>2</sub>] = (0.020 s<sup>−1</sup>)(0.50 M) = 0.010 M/s.</p>",
-    "<p>Compare: 0.020 M/s &gt; 0.010 M/s, so the rates are not equal and the system is not at equilibrium.</p>",
-    "<p>The forward reaction is faster, so there is a net conversion of A into A<sub>2</sub>: [A<sub>2</sub>] is increasing and [A] is decreasing. As that continues, the forward rate falls (it depends on [A]<sup>2</sup>) and the reverse rate rises until they are equal.</p>"
-   ],
-   "answer": "Not at equilibrium: forward rate 0.020 M/s &gt; reverse rate 0.010 M/s, so [A<sub>2</sub>] is increasing and [A] decreasing."
-  },
-  {
-   "title": "Writing the explanation the way the exam wants it",
-   "problem": "<p>A sealed flask of N<sub>2</sub>O<sub>4</sub>(g) and NO<sub>2</sub>(g) has had a constant brown color for an hour. A student claims that no reactions are happening in the flask. Explain why the claim is wrong.</p>",
-   "steps": [
-    "<p>State what the evidence shows: the color is constant, so [NO<sub>2</sub>] is constant; the system is at equilibrium.</p>",
-    "<p>Give the reasoning: at equilibrium the forward reaction (N<sub>2</sub>O<sub>4</sub> → 2 NO<sub>2</sub>) and the reverse reaction (2 NO<sub>2</sub> → N<sub>2</sub>O<sub>4</sub>) still occur, at equal rates.</p>",
-    "<p>Connect the two: because NO<sub>2</sub> is formed exactly as fast as it is consumed, its concentration (and the color) does not change, even though molecules are still reacting.</p>"
-   ],
-   "answer": "Both reactions continue at equal rates; the color is constant because there is no net change, not because reactions have stopped."
-  },
-  {
-   "title": "Explaining the effect of adding a reactant",
-   "problem": "<p>A mixture of H<sub>2</sub>(g), I<sub>2</sub>(g) and HI(g) is at equilibrium in a rigid flask at constant temperature. More I<sub>2</sub>(g) is injected. Explain, in terms of the rates of the forward and reverse reactions, what happens to the color of the mixture (I<sub>2</sub> is violet; H<sub>2</sub> and HI are colorless) after the violet color first deepens.</p>",
-   "steps": [
-    "<p>Immediate effect: adding I<sub>2</sub> raises [I<sub>2</sub>], so the violet color deepens at once. The forward reaction H<sub>2</sub> + I<sub>2</sub> → 2 HI depends on collisions between H<sub>2</sub> and I<sub>2</sub>; more I<sub>2</sub> molecules per liter means more such collisions per second, so the forward rate increases. The reverse rate, which depends on [HI], has not changed yet.</p>",
-    "<p>Direction of net change: the forward rate is now greater than the reverse rate, so there is a net conversion of H<sub>2</sub> and I<sub>2</sub> into HI.</p>",
-    "<p>Consequence for the color: some of the added I<sub>2</sub> is consumed, so the violet color fades somewhat from its peak (it does not return all the way to the original shade, because only part of the added I<sub>2</sub> reacts).</p>",
-    "<p>End point: as H<sub>2</sub> and I<sub>2</sub> are used up the forward rate falls, and as HI builds up the reverse rate rises, until the rates are equal again and the color stops changing at a new equilibrium.</p>"
-   ],
-   "answer": "The forward rate exceeds the reverse rate, so I<sub>2</sub> is consumed (net) and the color fades partway back until the rates are equal again."
-  }
- ],
- "mistakes": [
-  {
-   "wrong": "At equilibrium the reactions stop.",
-   "right": "Both reactions continue at equal rates; only the net change stops."
-  },
-  {
-   "wrong": "At equilibrium the reactant and product concentrations are equal.",
-   "right": "The concentrations are constant, not equal; their sizes depend on the reaction and the temperature (on K)."
-  },
-  {
-   "wrong": "If the net change is toward products, the reverse reaction is not happening.",
-   "right": "The reverse reaction is happening, just more slowly than the forward reaction."
-  },
-  {
-   "wrong": "Equal rates means equal rate constants.",
-   "right": "The rates (k times concentration terms) are equal; the rate constants k<sub>f</sub> and k<sub>r</sub> are usually different."
-  },
-  {
-   "wrong": "When the concentrations of reactant and product become equal, the system has reached equilibrium.",
-   "right": "Only equal <i>rates</i> mean equilibrium. With k<sub>f</sub> ≠ k<sub>r</sub>, a mixture with equal concentrations still has a net change."
-  },
-  {
-   "wrong": "Adding a reactant to an equilibrium increases both rates at the same moment.",
-   "right": "At the instant of addition only the forward rate increases; the reverse rate rises afterward as product builds up."
-  },
-  {
-   "wrong": "Writing \"the reaction shifts right because it wants to make more product.\"",
-   "right": "Explain with rates: the forward rate is greater than the reverse rate, so there is a net conversion of reactants into products."
-  }
- ],
- "details": [
-  "The ⇌ arrow signals a reversible process; a single → means the reaction goes essentially to completion.",
-  "Equilibrium can be approached from either side: start with reactants, products or a mixture, and the system ends at the same equilibrium if the temperature and total amounts of each element (in the same volume) are the same.",
-  "A catalyst speeds up the forward and reverse reactions by the same factor, so equilibrium is reached sooner but the equilibrium amounts do not change.",
-  "On a rate–time graph equilibrium is the point where the two rate curves meet and then stay together, above zero; on a concentration–time graph it is where every curve becomes flat.",
-  "Equilibrium requires a closed system: if a gaseous product escapes from an open container, the reverse reaction cannot keep up and the reaction keeps going forward.",
-  "Rate laws can be written from coefficients only for elementary steps; for an overall reaction with a mechanism the rate law must come from experiment.",
-  "Rates at equilibrium are equal but not zero; a rate graph that drops both rates to zero shows a reaction that has stopped, not an equilibrium.",
-  "When a reactant is added to an equilibrium, the forward rate jumps immediately while the reverse rate rises gradually; the new equal rates are higher than the old ones.",
-  "Changing the temperature changes both rate constants, generally by different factors, so the system moves to a new equilibrium with different concentrations.",
-  "For a physical equilibrium such as liquid ⇌ vapor at constant temperature, the evaporation rate stays constant and it is the condensation rate that rises to match it."
- ],
- "exam": "<p>Multiple-choice questions describe a mixture (or show a graph of rate or concentration versus time) and ask which way it will change, or ask what is true at equilibrium; the trap answers are \"the reactions stop\", \"the concentrations are equal\" and \"the rate constants are equal\". Some questions give rate laws for elementary forward and reverse steps and ask you to compare the two rates at a given moment, or show a rate–time graph with a sudden jump and ask what was added.</p><p>In free-response questions you may be asked to explain why a measured property (color, pressure, pH) is changing or constant. Earn the point by comparing the forward and reverse rates explicitly: \"the forward rate is greater than the reverse rate, so there is a net conversion of reactants to products\", or \"the forward and reverse rates are equal, so there is no net change in concentration, while both reactions continue\". Answers that say only \"the reaction shifts right\" or \"it is at equilibrium\" without the rate comparison usually do not earn the point.</p>",
- "checks": [
-  {
-   "q": "<p>In a reversible reaction at one moment, the forward rate is greater than the reverse rate. What is happening to the concentration of the products?</p>",
-   "choices": [
-    "Increasing",
-    "Decreasing",
-    "Staying constant"
-   ],
-   "answer": 0,
-   "rationales": [
-    "Correct. A faster forward reaction makes products faster than the reverse reaction uses them, so there is a net increase.",
-    "This would be true if the reverse rate were greater; here the forward reaction is faster, so products accumulate.",
-    "Concentrations stay constant only when the two rates are equal, which is not the case here."
-   ]
-  },
-  {
-   "q": "<p>Which statement about a system at chemical equilibrium is true?</p>",
-   "choices": [
-    "The forward and reverse reactions have both stopped.",
-    "The concentrations of reactants and products are equal.",
-    "The forward and reverse reactions occur at equal rates.",
-    "Only the forward reaction is still occurring."
-   ],
-   "answer": 2,
-   "rationales": [
-    "Equilibrium is dynamic: the reactions continue; what stops is the net change in concentrations.",
-    "Equilibrium concentrations are constant but usually not equal; how much of each is present depends on the reaction (on K).",
-    "Correct. Equal forward and reverse rates are what make the concentrations constant.",
-    "If only the forward reaction occurred, products would keep increasing; at equilibrium the reverse reaction keeps pace with it."
-   ]
-  },
-  {
-   "q": "<p>Pure NO<sub>2</sub>(g) is sealed in a flask and allowed to react: 2 NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g). Before equilibrium is reached, how do the two rates change?</p>",
-   "choices": [
-    "Both rates increase until they are equal.",
-    "The forward rate decreases and the reverse rate increases until they are equal.",
-    "The forward rate increases and the reverse rate decreases until they are equal.",
-    "Both rates stay constant from the start."
-   ],
-   "answer": 1,
-   "rationales": [
-    "The forward rate depends on [NO<sub>2</sub>], which is falling, so the forward rate cannot increase.",
-    "Correct. As NO<sub>2</sub> is used up the forward rate falls, and as N<sub>2</sub>O<sub>4</sub> builds up the reverse rate rises, until they meet.",
-    "This reverses the roles: the reaction starts with only NO<sub>2</sub>, so the forward rate is largest at the start and the reverse rate starts at zero.",
-    "The rates depend on concentrations, which change until equilibrium is reached, so the rates change too."
-   ]
-  },
-  {
-   "q": "<p>For the elementary reaction X ⇌ Y, k<sub>f</sub> = 0.20 s<sup>−1</sup> and k<sub>r</sub> = 0.050 s<sup>−1</sup>. At one moment [X] = 0.10 M and [Y] = 0.60 M. What happens next?</p>",
-   "choices": [
-    "[Y] increases, because the forward rate constant is larger.",
-    "[Y] decreases, because the reverse rate is larger.",
-    "Nothing changes, because the system is at equilibrium."
-   ],
-   "answer": 1,
-   "rationales": [
-    "The rate constant alone does not decide the direction; the rates do. Forward rate = 0.20 × 0.10 = 0.020 M/s is smaller than the reverse rate.",
-    "Correct. Forward rate = (0.20)(0.10) = 0.020 M/s and reverse rate = (0.050)(0.60) = 0.030 M/s, so there is a net conversion of Y into X.",
-    "The rates are 0.020 and 0.030 M/s, which are not equal, so the system is not at equilibrium."
-   ]
-  },
-  {
-   "q": "<p>A system is at equilibrium. Some product is suddenly removed. Immediately after the removal, how do the rates compare?</p>",
-   "choices": [
-    "The forward rate is greater than the reverse rate.",
-    "The reverse rate is greater than the forward rate.",
-    "The two rates are still equal."
-   ],
-   "answer": 0,
-   "rationales": [
-    "Correct. Removing product lowers the reverse rate at once while the forward rate is unchanged, so the forward reaction is momentarily faster and makes more product.",
-    "Removing product makes the reverse reaction slower, not faster, because the reverse rate depends on the product concentration.",
-    "The rates were equal only because the concentrations had their equilibrium values; changing a product concentration upsets that balance."
-   ]
-  }
- ],
- "summary": [
-  "A reversible reaction is a forward and a reverse reaction happening at the same time.",
-  "The forward rate depends on the reactant concentrations and the reverse rate on the product concentrations.",
-  "Net change goes in the direction of the faster reaction: forward faster means net conversion of reactants to products; reverse faster means the opposite.",
-  "As a reaction approaches equilibrium the faster rate decreases and the slower rate increases until they are equal.",
-  "At equilibrium the rates are equal (not zero), so concentrations are constant, not equal, while both reactions continue.",
-  "Equal rates do not require equal concentrations or equal rate constants.",
-  "Adding or removing a substance unbalances the rates; the net change then runs until the rates are equal again."
- ]
+  ],
+  "terms": [
+    {
+      "term": "reversible reaction",
+      "def": "A reaction that can proceed in both directions, written with ⇌; reactants form products and products re-form reactants."
+    },
+    {
+      "term": "forward rate",
+      "def": "The rate at which reactants are converted into products; it increases with the concentrations of the reactants."
+    },
+    {
+      "term": "reverse rate",
+      "def": "The rate at which products are converted back into reactants; it increases with the concentrations of the products."
+    },
+    {
+      "term": "net change",
+      "def": "The observable change in amounts: the result of the forward and reverse reactions together, in the direction of the faster one."
+    },
+    {
+      "term": "dynamic equilibrium",
+      "def": "The state in which the forward and reverse rates are equal, so concentrations stay constant while both reactions continue."
+    },
+    {
+      "term": "rate constant (k)",
+      "def": "The proportionality constant in a rate law; it depends on temperature and is generally different for the forward (k<sub>f</sub>) and reverse (k<sub>r</sub>) reactions."
+    },
+    {
+      "term": "elementary reaction",
+      "def": "A reaction that occurs in a single collision step; only for such a step can the rate law be written from the coefficients."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Which way is the mixture changing?",
+      "problem": "<p>For H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g) in a sealed flask, a student measures that at one moment HI is being formed at 0.040 M/s by the forward reaction and consumed at 0.015 M/s by the reverse reaction. Is the color of the violet I<sub>2</sub> vapor getting darker, getting lighter, or staying the same?</p>",
+      "steps": [
+        "<p>Compare the two rates. HI forms at 0.040 M/s and is consumed at 0.015 M/s, so the forward reaction is faster.</p>",
+        "<p>A faster forward reaction means a net conversion of reactants into products: [HI] rises by 0.040 − 0.015 = 0.025 M/s, and H<sub>2</sub> and I<sub>2</sub> are being used up (each by half that amount, 0.0125 M/s, because 2 HI form per I<sub>2</sub>).</p>",
+        "<p>Since [I<sub>2</sub>] is decreasing, the violet color is getting lighter. It will stop changing when the two rates become equal.</p>"
+      ],
+      "answer": "Lighter: the forward rate is greater, so I<sub>2</sub> is being consumed (net)."
+    },
+    {
+      "title": "Calculating both rates from rate laws",
+      "problem": "<p>The reaction 2 A(g) ⇌ A<sub>2</sub>(g) occurs as a single elementary step in each direction, with forward rate = k<sub>f</sub>[A]<sup>2</sup> and reverse rate = k<sub>r</sub>[A<sub>2</sub>], where k<sub>f</sub> = 0.50 M<sup>−1</sup> s<sup>−1</sup> and k<sub>r</sub> = 0.020 s<sup>−1</sup>. At one moment [A] = 0.20 M and [A<sub>2</sub>] = 0.50 M. (a) Is the system at equilibrium? (b) If not, which concentration is increasing?</p>",
+      "steps": [
+        "<p>Forward rate: k<sub>f</sub>[A]<sup>2</sup> = (0.50 M<sup>−1</sup> s<sup>−1</sup>)(0.20 M)<sup>2</sup> = (0.50)(0.040) = 0.020 M/s.</p>",
+        "<p>Reverse rate: k<sub>r</sub>[A<sub>2</sub>] = (0.020 s<sup>−1</sup>)(0.50 M) = 0.010 M/s.</p>",
+        "<p>Compare: 0.020 M/s &gt; 0.010 M/s, so the rates are not equal and the system is not at equilibrium.</p>",
+        "<p>The forward reaction is faster, so there is a net conversion of A into A<sub>2</sub>: [A<sub>2</sub>] is increasing and [A] is decreasing. As that continues, the forward rate falls (it depends on [A]<sup>2</sup>) and the reverse rate rises until they are equal.</p>"
+      ],
+      "answer": "Not at equilibrium: forward rate 0.020 M/s &gt; reverse rate 0.010 M/s, so [A<sub>2</sub>] is increasing and [A] decreasing."
+    },
+    {
+      "title": "Writing the explanation the way the exam wants it",
+      "problem": "<p>A sealed flask of N<sub>2</sub>O<sub>4</sub>(g) and NO<sub>2</sub>(g) has had a constant brown color for an hour. A student claims that no reactions are happening in the flask. Explain why the claim is wrong.</p>",
+      "steps": [
+        "<p>State what the evidence shows: the color is constant, so [NO<sub>2</sub>] is constant; the system is at equilibrium.</p>",
+        "<p>Give the reasoning: at equilibrium the forward reaction (N<sub>2</sub>O<sub>4</sub> → 2 NO<sub>2</sub>) and the reverse reaction (2 NO<sub>2</sub> → N<sub>2</sub>O<sub>4</sub>) still occur, at equal rates.</p>",
+        "<p>Connect the two: because NO<sub>2</sub> is formed exactly as fast as it is consumed, its concentration (and the color) does not change, even though molecules are still reacting.</p>"
+      ],
+      "answer": "Both reactions continue at equal rates; the color is constant because there is no net change, not because reactions have stopped."
+    },
+    {
+      "title": "Explaining the effect of adding a reactant",
+      "problem": "<p>A mixture of H<sub>2</sub>(g), I<sub>2</sub>(g) and HI(g) is at equilibrium in a rigid flask at constant temperature. More I<sub>2</sub>(g) is injected. Explain, in terms of the rates of the forward and reverse reactions, what happens to the color of the mixture (I<sub>2</sub> is violet; H<sub>2</sub> and HI are colorless) after the violet color first deepens.</p>",
+      "steps": [
+        "<p>Immediate effect: adding I<sub>2</sub> raises [I<sub>2</sub>], so the violet color deepens at once. The forward reaction H<sub>2</sub> + I<sub>2</sub> → 2 HI depends on collisions between H<sub>2</sub> and I<sub>2</sub>; more I<sub>2</sub> molecules per liter means more such collisions per second, so the forward rate increases. The reverse rate, which depends on [HI], has not changed yet.</p>",
+        "<p>Direction of net change: the forward rate is now greater than the reverse rate, so there is a net conversion of H<sub>2</sub> and I<sub>2</sub> into HI.</p>",
+        "<p>Consequence for the color: some of the added I<sub>2</sub> is consumed, so the violet color fades somewhat from its peak (it does not return all the way to the original shade, because only part of the added I<sub>2</sub> reacts).</p>",
+        "<p>End point: as H<sub>2</sub> and I<sub>2</sub> are used up the forward rate falls, and as HI builds up the reverse rate rises, until the rates are equal again and the color stops changing at a new equilibrium.</p>"
+      ],
+      "answer": "The forward rate exceeds the reverse rate, so I<sub>2</sub> is consumed (net) and the color fades partway back until the rates are equal again."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "At equilibrium the reactions stop.",
+      "right": "Both reactions continue at equal rates; only the net change stops."
+    },
+    {
+      "wrong": "At equilibrium the reactant and product concentrations are equal.",
+      "right": "The concentrations are constant, not equal; their sizes depend on the reaction and the temperature (on K)."
+    },
+    {
+      "wrong": "If the net change is toward products, the reverse reaction is not happening.",
+      "right": "The reverse reaction is happening, just more slowly than the forward reaction."
+    },
+    {
+      "wrong": "Equal rates means equal rate constants.",
+      "right": "The rates (k times concentration terms) are equal; the rate constants k<sub>f</sub> and k<sub>r</sub> are usually different."
+    },
+    {
+      "wrong": "When the concentrations of reactant and product become equal, the system has reached equilibrium.",
+      "right": "Only equal <i>rates</i> mean equilibrium. With k<sub>f</sub> ≠ k<sub>r</sub>, a mixture with equal concentrations still has a net change."
+    },
+    {
+      "wrong": "Adding a reactant to an equilibrium increases both rates at the same moment.",
+      "right": "At the instant of addition only the forward rate increases; the reverse rate rises afterward as product builds up."
+    },
+    {
+      "wrong": "Writing \"the reaction shifts right because it wants to make more product.\"",
+      "right": "Explain with rates: the forward rate is greater than the reverse rate, so there is a net conversion of reactants into products."
+    }
+  ],
+  "details": [
+    "The ⇌ arrow signals a reversible process; a single → means the reaction goes essentially to completion.",
+    "Equilibrium can be approached from either side: start with reactants, products or a mixture, and the system ends at the same equilibrium if the temperature and total amounts of each element (in the same volume) are the same.",
+    "A catalyst speeds up the forward and reverse reactions by the same factor, so equilibrium is reached sooner but the equilibrium amounts do not change.",
+    "On a rate–time graph equilibrium is the point where the two rate curves meet and then stay together, above zero; on a concentration–time graph it is where every curve becomes flat.",
+    "Equilibrium requires a closed system: if a gaseous product escapes from an open container, the reverse reaction cannot keep up and the reaction keeps going forward.",
+    "Rate laws can be written from coefficients only for elementary steps; for an overall reaction with a mechanism the rate law must come from experiment.",
+    "Rates at equilibrium are equal but not zero; a rate graph that drops both rates to zero shows a reaction that has stopped, not an equilibrium.",
+    "When a reactant is added to an equilibrium, the forward rate jumps immediately while the reverse rate rises gradually; the new equal rates are higher than the old ones.",
+    "Changing the temperature changes both rate constants, generally by different factors, so the system moves to a new equilibrium with different concentrations.",
+    "For a physical equilibrium such as liquid ⇌ vapor at constant temperature, the evaporation rate stays constant and it is the condensation rate that rises to match it.",
+    "For a one-step reaction, setting k<sub>f</sub>[reactants] = k<sub>r</sub>[products] shows that the equilibrium ratio of concentrations equals k<sub>f</sub>/k<sub>r</sub>, a constant at a given temperature; this ratio is the equilibrium constant K of topic 7.3."
+  ],
+  "exam": "<p>Multiple-choice questions describe a mixture (or show a graph of rate or concentration versus time) and ask which way it will change, or ask what is true at equilibrium; the trap answers are \"the reactions stop\", \"the concentrations are equal\" and \"the rate constants are equal\". Some questions give rate laws for elementary forward and reverse steps and ask you to compare the two rates at a given moment, or show a rate–time graph with a sudden jump and ask what was added.</p><p>In free-response questions you may be asked to explain why a measured property (color, pressure, pH) is changing or constant. Earn the point by comparing the forward and reverse rates explicitly: \"the forward rate is greater than the reverse rate, so there is a net conversion of reactants to products\", or \"the forward and reverse rates are equal, so there is no net change in concentration, while both reactions continue\". Answers that say only \"the reaction shifts right\" or \"it is at equilibrium\" without the rate comparison usually do not earn the point.</p>",
+  "checks": [
+    {
+      "q": "<p>In a reversible reaction at one moment, the forward rate is greater than the reverse rate. What is happening to the concentration of the products?</p>",
+      "choices": [
+        "Increasing",
+        "Decreasing",
+        "Staying constant"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. A faster forward reaction makes products faster than the reverse reaction uses them, so there is a net increase.",
+        "This would be true if the reverse rate were greater; here the forward reaction is faster, so products accumulate.",
+        "Concentrations stay constant only when the two rates are equal, which is not the case here."
+      ]
+    },
+    {
+      "q": "<p>Which statement about a system at chemical equilibrium is true?</p>",
+      "choices": [
+        "The forward and reverse reactions have both stopped.",
+        "The concentrations of reactants and products are equal.",
+        "The forward and reverse reactions occur at equal rates.",
+        "Only the forward reaction is still occurring."
+      ],
+      "answer": 2,
+      "rationales": [
+        "Equilibrium is dynamic: the reactions continue; what stops is the net change in concentrations.",
+        "Equilibrium concentrations are constant but usually not equal; how much of each is present depends on the reaction (on K).",
+        "Correct. Equal forward and reverse rates are what make the concentrations constant.",
+        "If only the forward reaction occurred, products would keep increasing; at equilibrium the reverse reaction keeps pace with it."
+      ]
+    },
+    {
+      "q": "<p>Pure NO<sub>2</sub>(g) is sealed in a flask and allowed to react: 2 NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g). Before equilibrium is reached, how do the two rates change?</p>",
+      "choices": [
+        "Both rates increase until they are equal.",
+        "The forward rate decreases and the reverse rate increases until they are equal.",
+        "The forward rate increases and the reverse rate decreases until they are equal.",
+        "Both rates stay constant from the start."
+      ],
+      "answer": 1,
+      "rationales": [
+        "The forward rate depends on [NO<sub>2</sub>], which is falling, so the forward rate cannot increase.",
+        "Correct. As NO<sub>2</sub> is used up the forward rate falls, and as N<sub>2</sub>O<sub>4</sub> builds up the reverse rate rises, until they meet.",
+        "This reverses the roles: the reaction starts with only NO<sub>2</sub>, so the forward rate is largest at the start and the reverse rate starts at zero.",
+        "The rates depend on concentrations, which change until equilibrium is reached, so the rates change too."
+      ]
+    },
+    {
+      "q": "<p>For the elementary reaction X ⇌ Y, k<sub>f</sub> = 0.20 s<sup>−1</sup> and k<sub>r</sub> = 0.050 s<sup>−1</sup>. At one moment [X] = 0.10 M and [Y] = 0.60 M. What happens next?</p>",
+      "choices": [
+        "[Y] increases, because the forward rate constant is larger.",
+        "[Y] decreases, because the reverse rate is larger.",
+        "Nothing changes, because the system is at equilibrium."
+      ],
+      "answer": 1,
+      "rationales": [
+        "The rate constant alone does not decide the direction; the rates do. Forward rate = 0.20 × 0.10 = 0.020 M/s is smaller than the reverse rate.",
+        "Correct. Forward rate = (0.20)(0.10) = 0.020 M/s and reverse rate = (0.050)(0.60) = 0.030 M/s, so there is a net conversion of Y into X.",
+        "The rates are 0.020 and 0.030 M/s, which are not equal, so the system is not at equilibrium."
+      ]
+    },
+    {
+      "q": "<p>A system is at equilibrium. Some product is suddenly removed. Immediately after the removal, how do the rates compare?</p>",
+      "choices": [
+        "The forward rate is greater than the reverse rate.",
+        "The reverse rate is greater than the forward rate.",
+        "The two rates are still equal."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Removing product lowers the reverse rate at once while the forward rate is unchanged, so the forward reaction is momentarily faster and makes more product.",
+        "Removing product makes the reverse reaction slower, not faster, because the reverse rate depends on the product concentration.",
+        "The rates were equal only because the concentrations had their equilibrium values; changing a product concentration upsets that balance."
+      ]
+    },
+    {
+      "q": "<p>For the one-step reaction A ⇌ B, k<sub>f</sub> = 0.40 s<sup>−1</sup> and k<sub>r</sub> = 0.10 s<sup>−1</sup>. What is the ratio [B]/[A] once the system reaches equilibrium?</p>",
+      "choices": [
+        "1.0",
+        "0.25",
+        "4.0"
+      ],
+      "answer": 2,
+      "rationales": [
+        "A ratio of 1.0 would mean equal concentrations, which happens only if k<sub>f</sub> = k<sub>r</sub>. Equal rates are not equal concentrations.",
+        "This inverts the ratio. From k<sub>f</sub>[A] = k<sub>r</sub>[B], [B]/[A] = k<sub>f</sub>/k<sub>r</sub>, not k<sub>r</sub>/k<sub>f</sub>.",
+        "Correct. At equilibrium k<sub>f</sub>[A] = k<sub>r</sub>[B], so [B]/[A] = 0.40/0.10 = 4.0: B ends up four times as concentrated as A."
+      ]
+    }
+  ],
+  "summary": [
+    "A reversible reaction is a forward and a reverse reaction happening at the same time.",
+    "The forward rate depends on the reactant concentrations and the reverse rate on the product concentrations.",
+    "Net change goes in the direction of the faster reaction: forward faster means net conversion of reactants to products; reverse faster means the opposite.",
+    "As a reaction approaches equilibrium the faster rate decreases and the slower rate increases until they are equal.",
+    "At equilibrium the rates are equal (not zero), so concentrations are constant, not equal, while both reactions continue.",
+    "Equal rates do not require equal concentrations or equal rate constants.",
+    "Adding or removing a substance unbalances the rates; the net change then runs until the rates are equal again."
+  ],
+  "equations": [
+    {
+      "name": "Direction of net change from the two rates",
+      "eq": "net rate (toward products) = rate<sub>forward</sub> − rate<sub>reverse</sub>",
+      "meaning": "Each rate is the rate of reaction events in that direction, usually in M/s; a positive net rate means net conversion of reactants into products, a negative one net conversion of products into reactants, zero means equilibrium.",
+      "why": "<p>Both reactions run in the same flask at the same time, and each one changes the amounts in the opposite way. In one second the forward reaction turns some reactant particles into products and the reverse reaction turns some product particles back into reactants. What you can observe is only the difference: the amount of product rises by (made by the forward reaction) − (destroyed by the reverse reaction).</p><p>So the sign of the difference gives the direction. Forward faster: positive, net change toward products. Reverse faster: negative, net change toward reactants. Equal: zero, no net change. Think of a sink with the tap on and the drain open: the water level depends only on inflow minus outflow. To turn the net rate of events into the rate of change of a particular species, multiply by that species' coefficient, because one reaction event makes or uses that many particles of it.</p>",
+      "when": "Always valid for a reversible process, chemical or physical. The rates must refer to the same quantity (both as rates of reaction events, or both as rates of formation and use of the same species) and be measured at the same moment.",
+      "forms": [
+        "rate<sub>forward</sub> &gt; rate<sub>reverse</sub>: net toward products",
+        "rate<sub>forward</sub> &lt; rate<sub>reverse</sub>: net toward reactants",
+        "rate of change of X = (coefficient of X) × net rate, with the sign for its side"
+      ],
+      "setups": [
+        {
+          "situation": "<p>For 2 NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g), at one moment N<sub>2</sub>O<sub>4</sub> forms at 0.0030 M/s and decomposes at 0.0045 M/s. Which way is the net change, and is the brown color (NO<sub>2</sub>) getting darker or lighter?</p>",
+          "setup": "net rate toward N<sub>2</sub>O<sub>4</sub> = 0.0030 − 0.0045 M/s; rate of change of [NO<sub>2</sub>] = −2 × (−0.0015 M/s)",
+          "result": "−0.0015 M/s: net reverse reaction; [N<sub>2</sub>O<sub>4</sub>] falls 0.0015 M/s and [NO<sub>2</sub>] rises 0.0030 M/s, so the color darkens."
+        },
+        {
+          "situation": "<p>In a 2.0 L flask of H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g), HI forms at 0.040 M/s and is consumed at 0.015 M/s. How many moles of HI accumulate per second, and how fast is I<sub>2</sub> used up?</p>",
+          "setup": "net for HI = (0.040 − 0.015) M/s × 2.0 L; I<sub>2</sub> used = ½ × 0.025 M/s",
+          "result": "0.050 mol HI per second; [I<sub>2</sub>] falls at 0.0125 M/s."
+        },
+        {
+          "situation": "<p>Solid PbI<sub>2</sub> is stirred in water. At one moment it dissolves at 5.0 × 10<sup>−6</sup> M/s and ions crystallize back at 1.0 × 10<sup>−6</sup> M/s (both counted as PbI<sub>2</sub> units). What is happening to [Pb<sup>2+</sup>] and [I<sup>−</sup>]?</p>",
+          "setup": "net dissolving = 5.0 × 10<sup>−6</sup> − 1.0 × 10<sup>−6</sup> M/s; [I<sup>−</sup>] changes at 2 × that",
+          "result": "[Pb<sup>2+</sup>] rises 4.0 × 10<sup>−6</sup> M/s and [I<sup>−</sup>] rises 8.0 × 10<sup>−6</sup> M/s: the solution is not yet saturated."
+        },
+        {
+          "situation": "<p>A rate–time graph shows that at t = 30 s the forward rate is 0.012 M/s and the reverse rate is 0.012 M/s, and both stay at that value afterward. What is the net rate, and what is true of the concentrations?</p>",
+          "setup": "net rate = 0.012 − 0.012 M/s",
+          "result": "0 M/s: the system is at equilibrium from t = 30 s on; concentrations are constant (not zero, and generally not equal)."
+        }
+      ]
+    },
+    {
+      "name": "Rates of one-step forward and reverse reactions",
+      "eq": "for an elementary step a A + b B ⇌ c C + d D: rate<sub>forward</sub> = k<sub>f</sub>[A]<sup>a</sup>[B]<sup>b</sup> and rate<sub>reverse</sub> = k<sub>r</sub>[C]<sup>c</sup>[D]<sup>d</sup>",
+      "meaning": "k<sub>f</sub>, k<sub>r</sub> = rate constants of the forward and reverse steps (units depend on the order, e.g. s<sup>−1</sup> or M<sup>−1</sup> s<sup>−1</sup>); [X] = molar concentration (M); rates in M/s.",
+      "why": "<p>A step that happens in one collision can only go as fast as the right particles meet. Picture a box with A and B particles. Every A can collide with every B, so the number of possible A–B pairs is (number of A) × (number of B). Double the A particles and you double the pairs, so the forward rate doubles: rate ∝ [A][B]. If the step needs two A particles to collide (2 A → …), the number of A–A meetings grows as [A] × [A] = [A]<sup>2</sup>, which is why a coefficient becomes an exponent.</p><p>The reverse step is a collision of the product particles, so its rate depends on the product concentrations in the same way. The rate constants k<sub>f</sub> and k<sub>r</sub> carry everything else (the fraction of collisions with enough energy and the right orientation), and they are generally different numbers.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Left box: 2 A particles and 2 B particles, giving 2 times 2 equals 4 possible A–B pairs. Right box: 4 A particles and 2 B particles, giving 4 times 2 equals 8 possible A–B pairs. Doubling the A particles doubles the number of possible A–B collisions.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 0.9,
+              "tone": 1
+            },
+            "B": {
+              "label": "B",
+              "size": 0.9,
+              "tone": 3
+            }
+          },
+          "boxes": [
+            {
+              "title": "2 A, 2 B: 4 possible A–B pairs",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "A"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 2
+                }
+              ]
+            },
+            {
+              "title": "4 A, 2 B: 8 possible A–B pairs",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "A"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 2
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "when": "Only for elementary (single-step) reactions; for an overall reaction with a multistep mechanism the rate law must be found by experiment (Unit 5). The temperature must be constant, because k<sub>f</sub> and k<sub>r</sub> change with temperature.",
+      "forms": [
+        "k<sub>f</sub> = rate<sub>forward</sub>/([A]<sup>a</sup>[B]<sup>b</sup>)",
+        "at equilibrium: k<sub>r</sub> = k<sub>f</sub>[A]<sup>a</sup>[B]<sup>b</sup>/([C]<sup>c</sup>[D]<sup>d</sup>)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>For the one-step reaction A + B ⇌ C + D, k<sub>f</sub> = 2.0 M<sup>−1</sup> s<sup>−1</sup> and k<sub>r</sub> = 0.50 M<sup>−1</sup> s<sup>−1</sup>. At one moment [A] = [B] = 0.10 M and [C] = [D] = 0.30 M. Which way is the net change?</p>",
+          "setup": "rate<sub>f</sub> = (2.0)(0.10)(0.10) = 0.020 M/s; rate<sub>r</sub> = (0.50)(0.30)(0.30) = 0.045 M/s",
+          "result": "Reverse rate is larger: net conversion of C and D into A and B."
+        },
+        {
+          "situation": "<p>For the elementary step 2 A → A<sub>2</sub>, by what factor does the forward rate change if [A] is doubled? Compare with a step A → B.</p>",
+          "setup": "2 A → A<sub>2</sub>: rate ∝ [A]<sup>2</sup>, factor = 2<sup>2</sup>; A → B: rate ∝ [A], factor = 2<sup>1</sup>",
+          "result": "The 2 A step speeds up 4 times; the A → B step only 2 times."
+        },
+        {
+          "situation": "<p>For the one-step reaction X ⇌ Y at equilibrium, [X] = 0.040 M and [Y] = 0.16 M, and k<sub>f</sub> = 0.20 s<sup>−1</sup>. Find k<sub>r</sub>.</p>",
+          "setup": "k<sub>f</sub>[X] = k<sub>r</sub>[Y] → k<sub>r</sub> = (0.20 s<sup>−1</sup>)(0.040 M) / (0.16 M)",
+          "result": "k<sub>r</sub> = 0.050 s<sup>−1</sup> (smaller than k<sub>f</sub>, even though the two rates are equal)."
+        },
+        {
+          "situation": "<p>For the one-step reaction X ⇌ 2 Y, k<sub>f</sub> = 0.10 s<sup>−1</sup> and k<sub>r</sub> = 2.5 M<sup>−1</sup> s<sup>−1</sup>. If [X] = 0.40 M, what [Y] makes the two rates equal?</p>",
+          "setup": "k<sub>f</sub>[X] = k<sub>r</sub>[Y]<sup>2</sup> → [Y]<sup>2</sup> = (0.10)(0.40)/2.5 = 0.016",
+          "result": "[Y] = 0.13 M (√0.016 = 0.126)."
+        }
+      ]
+    },
+    {
+      "name": "Equal rates fix a ratio of concentrations",
+      "eq": "for one-step A ⇌ B at equilibrium: k<sub>f</sub>[A] = k<sub>r</sub>[B], so [B]/[A] = k<sub>f</sub>/k<sub>r</sub> (a constant at a given temperature)",
+      "meaning": "[A], [B] = equilibrium concentrations (M); k<sub>f</sub>, k<sub>r</sub> = forward and reverse rate constants. For other one-step reactions the same algebra gives products over reactants with coefficients as exponents (for 2 A ⇌ A<sub>2</sub>: [A<sub>2</sub>]/[A]<sup>2</sup> = k<sub>f</sub>/k<sub>r</sub>).",
+      "why": "<p>Start from the definition of equilibrium in this topic: the two rates are equal. Write each rate from its rate law and set them equal: k<sub>f</sub>[A] = k<sub>r</sub>[B]. Divide both sides by k<sub>r</sub>[A] and you get [B]/[A] = k<sub>f</sub>/k<sub>r</sub>.</p><p>The right side contains only rate constants, which depend on temperature but not on how much A or B you started with. So <b>every equilibrium mixture of this reaction at this temperature has the same ratio [B]/[A]</b>, whatever the starting amounts or the direction of approach. The graph shows three mixtures with very different starts; the ratio [B]/[A] climbs or falls until it reaches k<sub>f</sub>/k<sub>r</sub> = 3.0 in every case.</p><p>This constant ratio is the equilibrium constant K of topic 7.3, seen from the rate side. It also explains the \"constant, not equal\" rule: the concentrations are equal at equilibrium only in the special case k<sub>f</sub> = k<sub>r</sub>.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "The ratio [B] over [A] versus time in seconds for A converting to B with forward rate constant 0.30 and reverse rate constant 0.10 per second, for three starting mixtures. Starting with only A the ratio rises from 0; starting with 0.10 molar A and 0.90 molar B it falls from 9; starting with 0.60 molar of each it rises from 1. All three approach 3.0.",
+          "xLabel": "Time (s)",
+          "yLabel": "[B]/[A]",
+          "x": {
+            "min": 0,
+            "max": 15,
+            "ticks": [
+              0,
+              3,
+              6,
+              9,
+              12,
+              15
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 9,
+            "ticks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          },
+          "series": [
+            {
+              "name": "Start: 1.00 M A, 0 M B",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  1,
+                  0.33
+                ],
+                [
+                  2,
+                  0.7
+                ],
+                [
+                  3,
+                  1.1
+                ],
+                [
+                  4,
+                  1.49
+                ],
+                [
+                  5,
+                  1.84
+                ],
+                [
+                  6,
+                  2.14
+                ],
+                [
+                  8,
+                  2.56
+                ],
+                [
+                  10,
+                  2.79
+                ],
+                [
+                  12,
+                  2.9
+                ],
+                [
+                  15,
+                  2.97
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Start: 0.10 M A, 0.90 M B",
+              "pts": [
+                [
+                  0,
+                  9.0
+                ],
+                [
+                  1,
+                  5.69
+                ],
+                [
+                  2,
+                  4.48
+                ],
+                [
+                  3,
+                  3.88
+                ],
+                [
+                  4,
+                  3.55
+                ],
+                [
+                  5,
+                  3.35
+                ],
+                [
+                  6,
+                  3.23
+                ],
+                [
+                  8,
+                  3.1
+                ],
+                [
+                  10,
+                  3.04
+                ],
+                [
+                  12,
+                  3.02
+                ],
+                [
+                  15,
+                  3.01
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            },
+            {
+              "name": "Start: 0.60 M A, 0.60 M B",
+              "pts": [
+                [
+                  0,
+                  1.0
+                ],
+                [
+                  1,
+                  1.39
+                ],
+                [
+                  2,
+                  1.76
+                ],
+                [
+                  3,
+                  2.07
+                ],
+                [
+                  4,
+                  2.33
+                ],
+                [
+                  5,
+                  2.52
+                ],
+                [
+                  6,
+                  2.67
+                ],
+                [
+                  8,
+                  2.84
+                ],
+                [
+                  10,
+                  2.93
+                ],
+                [
+                  12,
+                  2.97
+                ],
+                [
+                  15,
+                  2.99
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 15,
+              "y": 3.0,
+              "text": "k<sub>f</sub>/k<sub>r</sub> = 3.0"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Derived here for one-step reactions at constant temperature. The conclusion (a fixed equilibrium ratio built from the balanced equation) holds for every reaction, including multistep ones, and is written as K in topic 7.3; but the shortcut K = k<sub>f</sub>/k<sub>r</sub> is only used for a single elementary step.",
+      "forms": [
+        "[B] = (k<sub>f</sub>/k<sub>r</sub>)[A]",
+        "k<sub>f</sub>/k<sub>r</sub> = [B]<sub>eq</sub>/[A]<sub>eq</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A ⇌ B with k<sub>f</sub> = 0.30 s<sup>−1</sup> and k<sub>r</sub> = 0.10 s<sup>−1</sup>, and [A] + [B] = 1.00 M. Find the equilibrium concentrations.</p>",
+          "setup": "[B]/[A] = 0.30/0.10 = 3.0, so [B] = 3.0[A]; [A] + 3.0[A] = 1.00 M",
+          "result": "[A] = 0.25 M and [B] = 0.75 M."
+        },
+        {
+          "situation": "<p>The same reaction starts with 0.60 M A and 0.60 M B. Find the equilibrium concentrations.</p>",
+          "setup": "[A] + [B] = 1.20 M and [B] = 3.0[A] → 4.0[A] = 1.20 M",
+          "result": "[A] = 0.30 M and [B] = 0.90 M (ratio 3.0 again)."
+        },
+        {
+          "situation": "<p>For the one-step reaction 2 A ⇌ A<sub>2</sub>, k<sub>f</sub> = 0.50 M<sup>−1</sup> s<sup>−1</sup> and k<sub>r</sub> = 0.020 s<sup>−1</sup>. At equilibrium [A] = 0.040 M. Find [A<sub>2</sub>].</p>",
+          "setup": "k<sub>f</sub>[A]<sup>2</sup> = k<sub>r</sub>[A<sub>2</sub>] → [A<sub>2</sub>] = (0.50/0.020)(0.040)<sup>2</sup> = (25)(0.0016)",
+          "result": "[A<sub>2</sub>] = 0.040 M."
+        },
+        {
+          "situation": "<p>For the same reaction, a mixture has [A] = 0.20 M and [A<sub>2</sub>] = 0.50 M. Use the ratio to decide the direction of net change.</p>",
+          "setup": "[A<sub>2</sub>]/[A]<sup>2</sup> = 0.50/(0.20)<sup>2</sup> = 12.5, compared with k<sub>f</sub>/k<sub>r</sub> = 25",
+          "result": "The ratio is too small, so more A<sub>2</sub> must form: net forward reaction (same answer as comparing the rates directly, 0.020 M/s &gt; 0.010 M/s)."
+        }
+      ]
+    }
+  ]
 }

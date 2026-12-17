@@ -1,7 +1,7 @@
 {
   "kind": "lesson",
   "topic": "2.7",
-  "minutes": 45,
+  "minutes": 55,
   "hook": "Water and carbon dioxide are both three-atom molecules with polar bonds, yet water molecules are bent and polar while carbon dioxide molecules are straight and nonpolar, and that one difference shapes how each behaves. How does a flat Lewis diagram tell you a molecule's three-dimensional shape, and what else can it tell you about the bonds inside?",
   "goals": [
     "Predict the electron-domain geometry, molecular geometry and ideal bond angles of a molecule or ion with 2–6 electron domains from its Lewis diagram",
@@ -9,7 +9,7 @@
     "Justify whether a molecule is polar from its geometry and bond dipoles",
     "Identify sp, sp<sup>2</sup> or sp<sup>3</sup> hybridization from the number of electron domains",
     "Count σ and π bonds and explain how each forms, why σ is stronger and why a π bond prevents rotation",
-    "Compare bond lengths and bond energies using bond order and atomic size"
+    "Compare bond lengths and bond energies using bond order (including average bond orders from resonance) and atomic size"
   ],
   "builds": [
     "2.1",
@@ -20,18 +20,73 @@
   "sections": [
     {
       "heading": "The VSEPR idea: electron groups push apart",
-      "body": "<p>A Lewis diagram tells you which atoms are bonded and where the lone pairs are, but it is flat. Real molecules are three-dimensional, and their shape decides a great deal: whether the molecule is polar, how strongly its molecules attract one another, and how it fits against other molecules. <b>Valence shell electron pair repulsion (VSEPR) theory</b> predicts that shape from the Lewis diagram.</p><p>The idea is Coulomb's law applied to electrons. Every bond and every lone pair around a central atom is a region of negative charge. Like charges repel, so these regions arrange themselves around the central atom to be <b>as far apart as possible</b>, which makes the repulsion, and the potential energy, as small as possible. Each such region is called an <b>electron domain</b> (or electron group).</p><p>Picture balloons tied together at their knots: two balloons point in opposite directions, three spread into a flat triangle, four point toward the corners of a tetrahedron. Electron domains do the same thing around a central atom, for a similar reason: each one takes the position farthest from the others.</p><p>Two different geometries are used, and keeping them apart is half of this topic:</p><ul><li>the <b>electron-domain geometry</b> describes where all the domains point, lone pairs included;</li><li>the <b>molecular geometry</b> (the \"shape\") describes only where the atoms are. Lone pairs are not part of the shape's name, but they still take up space and push the atoms around.</li></ul>",
+      "body": "<p>A Lewis diagram tells you which atoms are bonded and where the lone pairs are, but it is flat. Real molecules are three-dimensional, and their shape decides whether they are polar, how strongly they attract one another and how they fit against other molecules. <b>Valence shell electron pair repulsion (VSEPR) theory</b> predicts that shape from the Lewis diagram.</p><p>The idea is Coulomb's law applied to electrons. Every bond and every lone pair around a central atom is a region of negative charge, called an <b>electron domain</b> (or electron group). Like charges repel, so the domains arrange themselves <b>as far apart as possible</b>, which makes the repulsion, and the potential energy, as small as possible. Picture balloons tied together at their knots: two point in opposite directions, three spread into a flat triangle, four point toward the corners of a tetrahedron.</p><p>Two different geometries are used, and keeping them apart is half of this topic:</p><ul><li>the <b>electron-domain geometry</b> describes where all the domains point, lone pairs included;</li><li>the <b>molecular geometry</b> (the \"shape\") describes only where the atoms are. Lone pairs are not part of the shape's name, but they still take up space and push the atoms around.</li></ul>",
       "callout": {
         "kind": "key",
         "text": "Electron domains around a central atom repel one another and spread out as far apart as possible; the arrangement of the domains fixes the shape of the molecule."
       },
       "covers": [
         "2.7.A.1"
+      ],
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Space-filling pictures of molecules. Left box: three CO2 molecules, each a carbon atom with two oxygen atoms on exactly opposite sides in a straight line. Right box: three H2O molecules, each an oxygen atom with two hydrogen atoms forming a bent V shape.",
+          "atoms": {
+            "C": {
+              "label": "C",
+              "size": 0.9,
+              "tone": 1
+            },
+            "O": {
+              "label": "O",
+              "size": 1.0,
+              "tone": 2
+            },
+            "H": {
+              "label": "H",
+              "size": 0.6,
+              "tone": 3
+            }
+          },
+          "boxes": [
+            {
+              "title": "CO<sub>2</sub>: linear",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "C",
+                    "O",
+                    "O"
+                  ],
+                  "n": 3,
+                  "shape": "linear"
+                }
+              ]
+            },
+            {
+              "title": "H<sub>2</sub>O: bent",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "O",
+                    "H",
+                    "H"
+                  ],
+                  "n": 3,
+                  "shape": "bent"
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     {
       "heading": "Counting electron domains",
-      "body": "<p>Everything in VSEPR starts with one number: the number of electron domains on the central atom. Read it from a correct Lewis diagram (topic 2.5):</p><p><b>Electron domains = (atoms bonded to the central atom) + (lone pairs on the central atom)</b></p><p>The rule that trips students up: a single, a double and a triple bond each count as <b>one</b> domain. The two or three shared pairs of a multiple bond all lie between the same two nuclei, so they point in the same direction and act as one region of charge. In CO<sub>2</sub> the carbon has two double bonds and no lone pairs, so it has 2 domains, not 4.</p><p>The procedure:</p><ol><li>Count the valence electrons and draw the complete Lewis diagram, including every lone pair.</li><li>Find the central atom (the atom bonded to two or more others).</li><li>Count the atoms bonded to it, counting each atom once whatever the bond order.</li><li>Count the lone pairs on the central atom only; lone pairs on the outer atoms do not affect its geometry.</li><li>Add the two numbers.</li></ol><p>Resonance does not change the count. In every resonance structure of NO<sub>3</sub><sup>−</sup> the nitrogen is bonded to three O atoms and has no lone pair, so it always has 3 domains. The table shows counts for some common species.</p>",
+      "body": "<p>Everything in VSEPR starts with one number: the number of electron domains on the central atom, read from a correct Lewis diagram (topic 2.5):</p><p><b>electron domains = (atoms bonded to the central atom) + (lone pairs on the central atom)</b></p><p>The rule that trips students up: a single, a double and a triple bond each count as <b>one</b> domain. The two or three shared pairs of a multiple bond all lie between the same two nuclei, so they point in the same direction and act as one region of charge. In CO<sub>2</sub> the carbon has two double bonds and no lone pairs, so it has 2 domains, not 4.</p><p>Count lone pairs on the central atom only; lone pairs on the outer atoms do not affect its geometry. Resonance does not change the count: in every resonance structure of NO<sub>3</sub><sup>−</sup> the nitrogen is bonded to three O atoms and has no lone pair, so it always has 3 domains. The equations part of this lesson shows a quick way to find the central atom's lone pairs from the electron count.</p>",
       "figures": [
         {
           "type": "table",
@@ -117,7 +172,7 @@
     },
     {
       "heading": "Shapes with two, three and four domains",
-      "body": "<p>Once you know the number of domains, the electron-domain geometry follows, and the ideal angles come from simple geometry:</p><ul><li><b>2 domains: linear</b>, 180°. The two regions point in opposite directions.</li><li><b>3 domains: trigonal planar</b>, 120°. The three regions form a flat triangle.</li><li><b>4 domains: tetrahedral</b>, 109.5°. The four regions point toward the corners of a tetrahedron. Students often guess a flat square (90°), but in three dimensions the tetrahedron lets the domains get farther apart (109.5° &gt; 90°).</li></ul><p>Now take the lone pairs out of the picture and name what is left. With no lone pairs, the molecular geometry has the same name as the electron-domain geometry. With lone pairs:</p><ul><li>3 domains, 1 lone pair (SO<sub>2</sub>, O<sub>3</sub>): the three atoms form a <b>bent</b> molecule, angle a little under 120°.</li><li>4 domains, 1 lone pair (NH<sub>3</sub>, H<sub>3</sub>O<sup>+</sup>): the central atom sits at the top of a low pyramid whose base is the three outer atoms: <b>trigonal pyramidal</b>.</li><li>4 domains, 2 lone pairs (H<sub>2</sub>O, OF<sub>2</sub>): <b>bent</b>, angle well under 109.5°.</li></ul><p>\"Bent\" arises from two different electron-domain geometries: H<sub>2</sub>O is bent because two of its four tetrahedral positions hold lone pairs, while SO<sub>2</sub> is bent because one of its three trigonal planar positions holds a lone pair. And methane, ammonia and water all have 4 domains in a tetrahedral arrangement, yet they have three different shapes. Lewis diagrams are drawn flat, so the labels in the figure give the real three-dimensional shapes.</p>",
+      "body": "<p>Once you know the number of domains, the electron-domain geometry follows, and the ideal angles come from simple geometry:</p><ul><li><b>2 domains: linear</b>, 180°. The two regions point in opposite directions.</li><li><b>3 domains: trigonal planar</b>, 120°. The three regions form a flat triangle.</li><li><b>4 domains: tetrahedral</b>, 109.5°. The four regions point toward the corners of a tetrahedron. A flat square would put them only 90° apart; the tetrahedron keeps them farther apart (the equations part derives 109.5°).</li></ul><p>Now take the lone pairs out of the picture and name what is left. With no lone pairs, the molecular geometry has the same name as the electron-domain geometry. With lone pairs:</p><ul><li>3 domains, 1 lone pair (SO<sub>2</sub>, O<sub>3</sub>): the three atoms form a <b>bent</b> molecule, angle a little under 120°.</li><li>4 domains, 1 lone pair (NH<sub>3</sub>, H<sub>3</sub>O<sup>+</sup>): the central atom sits at the top of a low pyramid whose base is the three outer atoms: <b>trigonal pyramidal</b>.</li><li>4 domains, 2 lone pairs (H<sub>2</sub>O, OF<sub>2</sub>): <b>bent</b>, angle well under 109.5°.</li></ul><p>\"Bent\" arises from two different electron-domain geometries: H<sub>2</sub>O is bent because two of its four tetrahedral positions hold lone pairs, while SO<sub>2</sub> is bent because one of its three trigonal planar positions holds a lone pair. And methane, ammonia and water all have 4 domains in a tetrahedral arrangement, yet they have three different shapes.</p>",
       "figures": [
         {
           "type": "table",
@@ -323,7 +378,7 @@
     },
     {
       "heading": "Shapes with five and six domains",
-      "body": "<p>Central atoms from period 3 and below (P, S, Cl, Br, I, Xe) can have expanded octets, giving 5 or 6 domains.</p><p><b>Five domains: trigonal bipyramidal.</b> Three domains lie in a flat triangle around the \"equator\" of the central atom, 120° apart: the <b>equatorial</b> positions. The other two point straight up and straight down: the <b>axial</b> positions, at 90° to the equator and 180° to each other. The two kinds of position are not equivalent. An axial domain has three neighbors at 90°; an equatorial domain has only two neighbors at 90°, because its other two neighbors are at a roomier 120°. So lone pairs take the less crowded <b>equatorial</b> positions:</p><ul><li>0 lone pairs: trigonal bipyramidal (PCl<sub>5</sub>).</li><li>1 lone pair: <b>seesaw</b> (SF<sub>4</sub>).</li><li>2 lone pairs: <b>T-shaped</b> (ClF<sub>3</sub>).</li><li>3 lone pairs: <b>linear</b> (XeF<sub>2</sub>, I<sub>3</sub><sup>−</sup>). The three lone pairs fill the equator, and the two outer atoms sit on the axis.</li></ul><p><b>Six domains: octahedral.</b> The six domains point along +x, −x, +y, −y, +z and −z. Every neighboring pair is 90° apart, and all six positions are equivalent.</p><ul><li>0 lone pairs: octahedral (SF<sub>6</sub>).</li><li>1 lone pair: <b>square pyramidal</b> (BrF<sub>5</sub>).</li><li>2 lone pairs: <b>square planar</b> (XeF<sub>4</sub>). The second lone pair goes opposite the first, 180° away, which keeps the two lone pairs as far apart as possible.</li></ul><p>For atoms with 5 or 6 domains the AP exam asks only for the geometry and the angles; it does not ask for a hybridization.</p>",
+      "body": "<p>Central atoms from period 3 and below (P, S, Cl, Br, I, Xe) can have expanded octets, giving 5 or 6 domains.</p><p><b>Five domains: trigonal bipyramidal.</b> Three domains lie in a flat triangle around the \"equator\" of the central atom, 120° apart: the <b>equatorial</b> positions. The other two point straight up and straight down: the <b>axial</b> positions, at 90° to the equator and 180° to each other. The two kinds of position are not equivalent. An axial domain has three neighbors at 90°; an equatorial domain has only two neighbors at 90°, because its other two neighbors are at a roomier 120°. So lone pairs take the less crowded <b>equatorial</b> positions. The second table counts the 90° repulsions for each possible placement and shows why:</p><ul><li>0 lone pairs: trigonal bipyramidal (PCl<sub>5</sub>).</li><li>1 lone pair: <b>seesaw</b> (SF<sub>4</sub>).</li><li>2 lone pairs: <b>T-shaped</b> (ClF<sub>3</sub>).</li><li>3 lone pairs: <b>linear</b> (XeF<sub>2</sub>, I<sub>3</sub><sup>−</sup>). The three lone pairs fill the equator, and the two outer atoms sit on the axis.</li></ul><p><b>Six domains: octahedral.</b> The six domains point along +x, −x, +y, −y, +z and −z. Every neighboring pair is 90° apart, and all six positions are equivalent.</p><ul><li>0 lone pairs: octahedral (SF<sub>6</sub>).</li><li>1 lone pair: <b>square pyramidal</b> (BrF<sub>5</sub>).</li><li>2 lone pairs: <b>square planar</b> (XeF<sub>4</sub>). The second lone pair goes opposite the first, 180° away, which keeps the two lone pairs as far apart as possible.</li></ul><p>For 5 or 6 domains the AP exam asks only for the geometry and angles, not a hybridization.</p>",
       "figures": [
         {
           "type": "table",
@@ -386,6 +441,214 @@
               "XeF<sub>4</sub>"
             ]
           ]
+        },
+        {
+          "type": "table",
+          "alt": "Counting 90 degree repulsions involving lone pairs. SF4 with the lone pair axial: 0 lone pair–lone pair and 3 lone pair–bond repulsions at 90 degrees; lone pair equatorial: 0 and 2, so equatorial is chosen (seesaw). ClF3 with both lone pairs equatorial: 0 and 4 (chosen, T-shaped); one axial and one equatorial: 1 and 3; both axial: 0 and 6. XeF4 with the two lone pairs opposite: 0 and 8 (chosen, square planar); adjacent: 1 and 6.",
+          "headers": [
+            "Molecule",
+            "Where the lone pairs go",
+            "Lone pair–lone pair repulsions at 90°",
+            "Lone pair–bond repulsions at 90°",
+            "Result"
+          ],
+          "rows": [
+            [
+              "SF<sub>4</sub>",
+              "1 axial",
+              "0",
+              "3",
+              "worse"
+            ],
+            [
+              "SF<sub>4</sub>",
+              "1 equatorial",
+              "0",
+              "2",
+              "<b>chosen: seesaw</b>"
+            ],
+            [
+              "ClF<sub>3</sub>",
+              "2 equatorial",
+              "0",
+              "4",
+              "<b>chosen: T-shaped</b>"
+            ],
+            [
+              "ClF<sub>3</sub>",
+              "1 axial + 1 equatorial",
+              "1",
+              "3",
+              "worse (a lone pair–lone pair clash)"
+            ],
+            [
+              "ClF<sub>3</sub>",
+              "2 axial",
+              "0",
+              "6",
+              "worse"
+            ],
+            [
+              "XeF<sub>4</sub>",
+              "2 opposite (180°)",
+              "0",
+              "8",
+              "<b>chosen: square planar</b>"
+            ],
+            [
+              "XeF<sub>4</sub>",
+              "2 adjacent (90°)",
+              "1",
+              "6",
+              "worse (a lone pair–lone pair clash)"
+            ]
+          ],
+          "caption": "Lone pair–lone pair repulsion is the strongest, so it is avoided first; then the arrangement with fewer lone pair–bond repulsions at 90° wins."
+        },
+        {
+          "type": "lewis",
+          "alt": "Lewis diagrams of ClF3, XeF2 and XeF4. ClF3: chlorine with single bonds to three fluorine atoms (up, down and left) and two lone pairs, T-shaped. XeF2: xenon with single bonds to two fluorine atoms in a straight line and three lone pairs, linear. XeF4: xenon with single bonds to four fluorine atoms in a square and two lone pairs, square planar. Each fluorine has three lone pairs.",
+          "resonance": false,
+          "structures": [
+            {
+              "label": "ClF<sub>3</sub>: T-shaped",
+              "atoms": [
+                {
+                  "el": "Cl",
+                  "x": 0,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "F",
+                  "x": 0,
+                  "y": 1,
+                  "lp": 3
+                },
+                {
+                  "el": "F",
+                  "x": 0,
+                  "y": -1,
+                  "lp": 3
+                },
+                {
+                  "el": "F",
+                  "x": -1,
+                  "y": 0,
+                  "lp": 3
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  3,
+                  1
+                ]
+              ]
+            },
+            {
+              "label": "XeF<sub>2</sub>: linear",
+              "atoms": [
+                {
+                  "el": "Xe",
+                  "x": 0,
+                  "y": 0,
+                  "lp": 3
+                },
+                {
+                  "el": "F",
+                  "x": 0,
+                  "y": 1,
+                  "lp": 3
+                },
+                {
+                  "el": "F",
+                  "x": 0,
+                  "y": -1,
+                  "lp": 3
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "label": "XeF<sub>4</sub>: square planar",
+              "atoms": [
+                {
+                  "el": "Xe",
+                  "x": 0,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "F",
+                  "x": 0,
+                  "y": 1,
+                  "lp": 3
+                },
+                {
+                  "el": "F",
+                  "x": 0,
+                  "y": -1,
+                  "lp": 3
+                },
+                {
+                  "el": "F",
+                  "x": -1,
+                  "y": 0,
+                  "lp": 3
+                },
+                {
+                  "el": "F",
+                  "x": 1,
+                  "y": 0,
+                  "lp": 3
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  3,
+                  1
+                ],
+                [
+                  0,
+                  4,
+                  1
+                ]
+              ]
+            }
+          ]
         }
       ],
       "callout": {
@@ -398,7 +661,7 @@
     },
     {
       "heading": "Bond angles: what lone pairs and multiple bonds do",
-      "body": "<p>The ideal angles assume that every domain repels equally. They do not. A lone pair is attracted by only one nucleus, so its electron cloud is spread wider and sits closer to the central atom than a bonding pair, which is stretched out between two nuclei. The bulkier lone pair pushes the bonding pairs closer together. The repulsions rank:</p><p>lone pair–lone pair &gt; lone pair–bonding pair &gt; bonding pair–bonding pair</p><p>The classic series has 4 domains in every case:</p><ul><li>CH<sub>4</sub>, no lone pairs: H–C–H = 109.5°</li><li>NH<sub>3</sub>, one lone pair: H–N–H ≈ 107°</li><li>H<sub>2</sub>O, two lone pairs: H–O–H ≈ 104.5°</li></ul><p>Each additional lone pair squeezes the angle a little more. The same reasoning gives an angle slightly less than 120° in SO<sub>2</sub> (about 119°) and angles slightly less than 90° in BrF<sub>5</sub>.</p><p>A multiple bond also holds more electron density than a single bond and pushes a little harder. In formaldehyde, H<sub>2</sub>C=O (3 domains, trigonal planar), the H–C–H angle is about 116°, while each H–C=O angle is a little more than 120°.</p><p>When lone pairs sit symmetrically on opposite sides of the central atom, their pushes balance. That is why the F–Xe–F angles are exactly 180° in linear XeF<sub>2</sub> and exactly 90° in square planar XeF<sub>4</sub>.</p>",
+      "body": "<p>The ideal angles assume that every domain repels equally. They do not. A lone pair is attracted by only one nucleus, so its electron cloud is spread wider and sits closer to the central atom than a bonding pair, which is stretched out between two nuclei. The bulkier lone pair pushes the bonding pairs closer together. The repulsions rank:</p><p>lone pair–lone pair &gt; lone pair–bonding pair &gt; bonding pair–bonding pair</p><p>The classic series has 4 domains in every case:</p><ul><li>CH<sub>4</sub>, no lone pairs: H–C–H = 109.5°</li><li>NH<sub>3</sub>, one lone pair: H–N–H ≈ 107°</li><li>H<sub>2</sub>O, two lone pairs: H–O–H ≈ 104.5°</li></ul><p>The same reasoning gives an angle slightly less than 120° in SO<sub>2</sub> (about 119°) and angles slightly less than 90° in BrF<sub>5</sub>.</p><p>A multiple bond also holds more electron density than a single bond and pushes a little harder. In formaldehyde, H<sub>2</sub>C=O (3 domains, trigonal planar), the H–C–H angle is about 116°, while each H–C=O angle is a little more than 120°.</p><p>When lone pairs sit symmetrically on opposite sides of the central atom, their pushes balance. That is why the F–Xe–F angles are exactly 180° in linear XeF<sub>2</sub> and exactly 90° in square planar XeF<sub>4</sub>.</p>",
       "callout": {
         "kind": "exam",
         "text": "Unless data are given, the exam expects the ideal angle and the direction of the change: \"less than 109.5°, because the lone pair on N repels the bonding pairs more strongly than they repel each other\" earns the point."
@@ -406,11 +669,78 @@
       "covers": [
         "2.7.A.1",
         "2.7.A.2"
+      ],
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Bond angle versus number of lone pairs on the central atom for three molecules that all have 4 electron domains: CH4 with 0 lone pairs, 109.5 degrees; NH3 with 1 lone pair, about 107 degrees; H2O with 2 lone pairs, about 104.5 degrees. The angle falls by roughly 2.5 degrees for each added lone pair.",
+          "xLabel": "Lone pairs on the central atom (4 domains in each case)",
+          "yLabel": "Bond angle (°)",
+          "x": {
+            "min": -0.5,
+            "max": 2.5,
+            "ticks": [
+              0,
+              1,
+              2
+            ]
+          },
+          "y": {
+            "min": 102,
+            "max": 112,
+            "ticks": [
+              102,
+              104,
+              106,
+              108,
+              110,
+              112
+            ]
+          },
+          "series": [
+            {
+              "name": "H–X–H angle",
+              "pts": [
+                [
+                  0,
+                  109.5
+                ],
+                [
+                  1,
+                  107
+                ],
+                [
+                  2,
+                  104.5
+                ]
+              ],
+              "mode": "line+points"
+            }
+          ],
+          "marks": [
+            {
+              "x": 0,
+              "y": 109.5,
+              "text": "CH<sub>4</sub> 109.5°"
+            },
+            {
+              "x": 1,
+              "y": 107,
+              "text": "NH<sub>3</sub> 107°"
+            },
+            {
+              "x": 2,
+              "y": 104.5,
+              "text": "H<sub>2</sub>O 104.5°"
+            }
+          ],
+          "grid": true
+        }
       ]
     },
     {
       "heading": "From bond dipoles to molecular polarity",
-      "body": "<p>A bond between atoms of different electronegativity is polar: the more electronegative atom carries a partial negative charge (δ−) and the other atom a partial positive charge (δ+) (topic 2.1). Each polar bond has a <b>bond dipole</b>, drawn as an arrow pointing toward the δ− end. A bond dipole has both a size and a direction, so bond dipoles add like forces.</p><p>A <b>polar molecule</b> has a net <b>dipole moment</b>: its electron density is shifted toward one side, so one end is δ− and the other δ+. Decide in two steps:</p><ol><li>Are there polar bonds? If not (H<sub>2</sub>, Cl<sub>2</sub>), the molecule is nonpolar. Hydrocarbons, whose C–H bonds are only very slightly polar, are treated as nonpolar too.</li><li>Do the bond dipoles cancel? If identical bonds are arranged symmetrically around the central atom, the arrows cancel and the molecule is nonpolar even though every bond in it is polar.</li></ol><p>The two C=O dipoles of linear CO<sub>2</sub> point in exactly opposite directions and cancel: nonpolar. The three B–F dipoles of trigonal planar BF<sub>3</sub> cancel, and so do the four C–Cl dipoles of tetrahedral CCl<sub>4</sub>. In bent H<sub>2</sub>O both O–H dipoles point partly toward the O side of the molecule, so they add: polar. Pyramidal NH<sub>3</sub> is polar for the same reason.</p><p>A useful pattern: a molecule is nonpolar when its central atom has no lone pairs and all its outer atoms are identical (CO<sub>2</sub>, BF<sub>3</sub>, CCl<sub>4</sub>, PCl<sub>5</sub>, SF<sub>6</sub>), and also in the two shapes whose lone pairs are placed symmetrically, linear XeF<sub>2</sub> and square planar XeF<sub>4</sub>. A molecule with polar bonds is usually polar if its shape is lopsided (bent, trigonal pyramidal, seesaw, T-shaped, square pyramidal) or if different outer atoms sit in a symmetric shape (CH<sub>2</sub>Cl<sub>2</sub>, CHCl<sub>3</sub>).</p><p>Polarity matters well beyond this topic: it controls the intermolecular forces, boiling points and solubilities of Unit 3.</p>",
+      "body": "<p>A bond between atoms of different electronegativity is polar: the more electronegative atom carries a partial negative charge (δ−) and the other a partial positive charge (δ+) (topic 2.1). Each polar bond has a <b>bond dipole</b>, drawn as an arrow pointing toward the δ− end. Bond dipoles have a size and a direction, so they add like forces.</p><p>A <b>polar molecule</b> has a net <b>dipole moment</b>: its electron density is shifted toward one side. Decide in two steps:</p><ol><li>Are there polar bonds? If not (H<sub>2</sub>, Cl<sub>2</sub>), the molecule is nonpolar. C–H bonds are so slightly polar that hydrocarbons are treated as nonpolar.</li><li>Do the bond dipoles cancel? Identical bonds arranged symmetrically around the central atom cancel, so the molecule is nonpolar even though every bond in it is polar.</li></ol><p>The two C=O dipoles of linear CO<sub>2</sub> point in exactly opposite directions and cancel; so do the three B–F dipoles of trigonal planar BF<sub>3</sub> and the four C–Cl dipoles of tetrahedral CCl<sub>4</sub> (the equations part proves each one with components). In bent H<sub>2</sub>O both O–H dipoles point partly toward the O side, so they add: polar. Pyramidal NH<sub>3</sub> is polar for the same reason.</p><p>The pattern: a molecule is nonpolar when its central atom has no lone pairs and all its outer atoms are identical (CO<sub>2</sub>, BF<sub>3</sub>, CCl<sub>4</sub>, PCl<sub>5</sub>, SF<sub>6</sub>), and in the two shapes whose lone pairs sit symmetrically (linear XeF<sub>2</sub>, square planar XeF<sub>4</sub>). Polar bonds in a lopsided shape (bent, trigonal pyramidal, seesaw, T-shaped, square pyramidal), or different outer atoms in a symmetric shape (CH<sub>2</sub>Cl<sub>2</sub>), usually give a polar molecule. Polarity controls the intermolecular forces, boiling points and solubilities of Unit 3.</p>",
       "figures": [
         {
           "type": "table",
@@ -483,7 +813,7 @@
     },
     {
       "heading": "Bond order, bond length and bond energy",
-      "body": "<p>The Lewis diagram also gives the <b>bond order</b>: the number of electron pairs shared between two atoms (1 for a single bond, 2 for a double bond, 3 for a triple bond). More shared pairs put more negative charge between the two nuclei, which attracts both nuclei more strongly and pulls them closer. So, for bonds between the same two elements:</p><p><b>higher bond order → shorter bond → greater bond energy (stronger bond)</b></p><p>The table gives typical values for carbon–carbon bonds, and the potential-energy curves (topic 2.2) show the same data: the higher the bond order, the deeper the well (more energy is needed to separate the atoms) and the farther left its minimum (shorter bond).</p><p>Resonance gives fractional bond orders (topic 2.6). Bonds that are single in one resonance structure and double in another are all identical, with an average bond order between 1 and 2. In NO<sub>3</sub><sup>−</sup>, four bonding pairs are shared among three N–O bonds, so each has bond order 4/3 ≈ 1.33: longer and weaker than an N=O double bond, shorter and stronger than an N–O single bond.</p><p>Atomic size matters too. For bonds of the same order, a bond to a larger atom is longer, because the larger atom's valence electrons are farther from its nucleus, and it is usually weaker. Going down the halogen group, H–F is 92 pm, H–Cl 127 pm, H–Br 141 pm and H–I 161 pm, while the bond energies fall from 567 to 431 to 366 to 299 kJ/mol.</p>",
+      "body": "<p>The Lewis diagram also gives the <b>bond order</b>: the number of electron pairs shared between two atoms (1 for a single bond, 2 for a double bond, 3 for a triple bond). More shared pairs put more negative charge between the two nuclei, which attracts both nuclei more strongly and pulls them closer. So, for bonds between the same two elements:</p><p><b>higher bond order → shorter bond → greater bond energy (stronger bond)</b></p><p>The potential-energy curves (topic 2.2) show the same data: the higher the bond order, the deeper the well (more energy is needed to separate the atoms) and the farther left its minimum (shorter bond).</p><p>Resonance gives fractional bond orders (topic 2.6). The three identical N–O bonds of NO<sub>3</sub><sup>−</sup> each have bond order 4/3 ≈ 1.33 (derived in the equations part), so each is longer and weaker than an N=O double bond and shorter and stronger than an N–O single bond.</p><p>Atomic size matters too. For bonds of the same order, a bond to a larger atom is longer, because the larger atom's valence electrons are farther from its nucleus, and it is usually weaker. Down the halogen group the H–X bond gets steadily longer and weaker, as the last graph shows.</p>",
       "figures": [
         {
           "type": "table",
@@ -537,6 +867,84 @@
               "depth": 839
             }
           ]
+        },
+        {
+          "type": "xy",
+          "alt": "Bond energy versus bond length for the hydrogen halides. H–F: 92 pm, 567 kJ/mol. H–Cl: 127 pm, 431 kJ/mol. H–Br: 141 pm, 366 kJ/mol. H–I: 161 pm, 299 kJ/mol. As the halogen atom gets larger, the bond gets longer and weaker.",
+          "xLabel": "Bond length (pm)",
+          "yLabel": "Bond energy (kJ/mol)",
+          "x": {
+            "min": 80,
+            "max": 170,
+            "ticks": [
+              80,
+              100,
+              120,
+              140,
+              160
+            ]
+          },
+          "y": {
+            "min": 250,
+            "max": 600,
+            "ticks": [
+              250,
+              300,
+              350,
+              400,
+              450,
+              500,
+              550,
+              600
+            ]
+          },
+          "series": [
+            {
+              "name": "H–X bonds",
+              "pts": [
+                [
+                  92,
+                  567
+                ],
+                [
+                  127,
+                  431
+                ],
+                [
+                  141,
+                  366
+                ],
+                [
+                  161,
+                  299
+                ]
+              ],
+              "mode": "line+points"
+            }
+          ],
+          "marks": [
+            {
+              "x": 92,
+              "y": 567,
+              "text": "H–F"
+            },
+            {
+              "x": 127,
+              "y": 431,
+              "text": "H–Cl"
+            },
+            {
+              "x": 141,
+              "y": 366,
+              "text": "H–Br"
+            },
+            {
+              "x": 161,
+              "y": 299,
+              "text": "H–I"
+            }
+          ],
+          "grid": true
         }
       ],
       "callout": {
@@ -549,7 +957,7 @@
     },
     {
       "heading": "Hybridization: sp, sp<sup>2</sup> and sp<sup>3</sup>",
-      "body": "<p>VSEPR says the four domains of methane point toward the corners of a tetrahedron. But the valence orbitals of a carbon atom are one 2s orbital and three 2p orbitals, and the p orbitals are at 90° to one another. How can carbon form four identical bonds at 109.5°? The model that answers this is <b>hybridization</b>: when an atom bonds, its valence s and p orbitals mix to form the same number of new, equivalent <b>hybrid orbitals</b>, which point in the directions VSEPR predicts.</p><ul><li>one s + three p → four <b>sp<sup>3</sup></b> orbitals, pointing to the corners of a tetrahedron, 109.5° apart; no p orbital is left over;</li><li>one s + two p → three <b>sp<sup>2</sup></b> orbitals in a plane, 120° apart, plus <b>one</b> unhybridized p orbital perpendicular to that plane;</li><li>one s + one p → two <b>sp</b> orbitals, 180° apart, plus <b>two</b> unhybridized p orbitals, perpendicular to the bond axis and to each other.</li></ul><p>You will not have to draw these orbitals. What you need is the link to domain counting: <b>the number of hybrid orbitals equals the number of electron domains</b>, because each domain (a lone pair, or the σ part of a bond) occupies one hybrid orbital.</p><p>Lone pairs count: the N of NH<sub>3</sub> and the O of H<sub>2</sub>O have 4 domains each, so both are sp<sup>3</sup>, even though their shapes are pyramidal and bent. Multiple bonds count once: the carbon of CO<sub>2</sub> has 2 domains, so it is sp. Resonance changes nothing: N in NO<sub>3</sub><sup>−</sup> has 3 domains in every structure, so it is sp<sup>2</sup>.</p><p>The AP exam limits hybridization to sp, sp<sup>2</sup> and sp<sup>3</sup>. For atoms with 5 or 6 domains (PCl<sub>5</sub>, SF<sub>6</sub>) only the shape is asked.</p>",
+      "body": "<p>VSEPR says the four domains of methane point toward the corners of a tetrahedron, yet carbon's valence orbitals are one 2s and three 2p orbitals, and the p orbitals are at 90° to one another. How can carbon form four identical bonds at 109.5°? The model that answers this is <b>hybridization</b>: when an atom bonds, its valence s and p orbitals mix to form the same number of new, equivalent <b>hybrid orbitals</b>, which point in the directions VSEPR predicts.</p><ul><li>one s + three p → four <b>sp<sup>3</sup></b> orbitals, 109.5° apart; no p orbital is left over;</li><li>one s + two p → three <b>sp<sup>2</sup></b> orbitals in a plane, 120° apart, plus <b>one</b> unhybridized p orbital perpendicular to that plane;</li><li>one s + one p → two <b>sp</b> orbitals, 180° apart, plus <b>two</b> unhybridized p orbitals, perpendicular to the bond axis and to each other.</li></ul><p>You will not have to draw these orbitals. What you need: <b>the number of hybrid orbitals equals the number of electron domains</b>, because each domain (a lone pair, or the σ part of a bond) occupies one hybrid orbital. So lone pairs count (N in NH<sub>3</sub> and O in H<sub>2</sub>O are sp<sup>3</sup>, although their shapes are pyramidal and bent), a multiple bond counts once (C in CO<sub>2</sub> is sp), and resonance changes nothing (N in NO<sub>3</sub><sup>−</sup> is sp<sup>2</sup> in every structure). The AP exam limits hybridization to sp, sp<sup>2</sup> and sp<sup>3</sup>; for atoms with 5 or 6 domains (PCl<sub>5</sub>, SF<sub>6</sub>) only the shape is asked.</p>",
       "figures": [
         {
           "type": "table",
@@ -597,18 +1005,61 @@
     },
     {
       "heading": "Sigma and pi bonds: two ways orbitals overlap",
-      "body": "<p>A covalent bond forms when an orbital on one atom overlaps an orbital on another and a pair of electrons occupies the overlap region, attracted to both nuclei. Orbitals can overlap in two geometrically different ways.</p><p><b>Sigma (σ) bond: end-to-end (head-on) overlap.</b> The two orbitals point straight at each other along the <b>bond axis</b>, the imaginary line joining the two nuclei. The shared electron density is concentrated on that line, between the nuclei, and is symmetric around it like a cylinder. Overlap of two s orbitals (H–H), of an s orbital with a hybrid orbital (C–H in methane), or of two hybrid orbitals (C–C in ethane) gives σ bonds. <b>Every single bond is a σ bond.</b></p><p><b>Pi (π) bond: side-by-side overlap.</b> Two parallel, unhybridized p orbitals on neighboring atoms, both perpendicular to the bond axis, overlap sideways. The electron density lies in two regions, one above and one below the bond axis, with none on the axis itself. The two regions together are <b>one</b> π bond holding two electrons. A π bond forms only between atoms that are already joined by a σ bond, so it never exists alone.</p><p>Ethene, H<sub>2</sub>C=CH<sub>2</sub>, shows both. Each carbon has 3 domains and is sp<sup>2</sup>: its three sp<sup>2</sup> orbitals form σ bonds to two H atoms and to the other carbon, all in one plane at about 120°. The single unhybridized p orbital on each carbon stands perpendicular to that plane. The two p orbitals are parallel and overlap side by side above and below the plane, forming the π bond. So the C=C double bond is one σ bond plus one π bond.</p><p>In ethyne, HC≡CH, each carbon is sp and keeps two unhybridized p orbitals at right angles to each other. They form two π bonds, one above-and-below the axis and one in-front-and-behind it, so the triple bond is one σ bond plus two π bonds.</p>",
+      "body": "<p>A covalent bond forms when an orbital on one atom overlaps an orbital on another and a pair of electrons occupies the overlap region, attracted to both nuclei. Orbitals can overlap in two geometrically different ways, compared in the table.</p><p><b>Sigma (σ) bond: end-to-end (head-on) overlap.</b> The two orbitals point straight at each other along the <b>bond axis</b>, the line joining the two nuclei. The shared electron density is concentrated on that line, between the nuclei, and is symmetric around it like a cylinder. Two s orbitals (H–H), an s and a hybrid orbital (C–H in methane) or two hybrid orbitals (C–C in ethane) form σ bonds. <b>Every single bond is a σ bond.</b></p><p><b>Pi (π) bond: side-by-side overlap.</b> Two parallel unhybridized p orbitals on neighboring atoms, both perpendicular to the bond axis, overlap sideways. The electron density lies in two regions, one above and one below the axis, with none on the axis itself; together they are <b>one</b> π bond holding two electrons. A π bond forms only between atoms already joined by a σ bond.</p><p>In ethene, H<sub>2</sub>C=CH<sub>2</sub>, each carbon has 3 domains and is sp<sup>2</sup>: its three hybrids form σ bonds to two H atoms and to the other carbon, all in one plane at about 120°. The leftover p orbital on each carbon stands perpendicular to that plane; the two are parallel and overlap above and below it, forming the π bond. So C=C is one σ bond plus one π bond. In ethyne, HC≡CH, each sp carbon keeps two p orbitals at right angles to each other, which form two π bonds (one above-and-below the axis, one in-front-and-behind it), so C≡C is one σ bond plus two π bonds.</p>",
       "callout": {
         "kind": "key",
         "text": "Single bond = 1 σ. Double bond = 1 σ + 1 π. Triple bond = 1 σ + 2 π. σ bonds come from head-on overlap along the bond axis; π bonds from side-by-side overlap of p orbitals above and below it."
       },
       "covers": [
         "2.7.A.4"
+      ],
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Comparison of sigma and pi bonds. Overlap: sigma end-to-end along the bond axis; pi side-by-side overlap of parallel p orbitals. Electron density: sigma on the axis between the nuclei; pi above and below the axis, none on it. Orbitals: sigma from s, hybrid or p orbitals pointing at each other; pi from unhybridized p orbitals only. Found in: sigma in every single, double and triple bond (one each); pi only in double bonds (one) and triple bonds (two). Strength: sigma stronger; pi weaker, about 267 versus 347 kJ/mol for carbon-carbon bonds. Rotation: free about a sigma bond; prevented by a pi bond.",
+          "headers": [
+            "Property",
+            "σ bond",
+            "π bond"
+          ],
+          "rows": [
+            [
+              "How the orbitals overlap",
+              "end-to-end (head-on), along the bond axis",
+              "side-by-side, two parallel p orbitals"
+            ],
+            [
+              "Where the shared electrons are",
+              "on the axis, directly between the nuclei",
+              "above and below the axis; none on the axis"
+            ],
+            [
+              "Orbitals that can form it",
+              "s, hybrid or p orbitals pointing at each other",
+              "unhybridized p orbitals only"
+            ],
+            [
+              "Found in",
+              "every bond: one in each single, double and triple bond",
+              "only in multiple bonds: one in a double, two in a triple"
+            ],
+            [
+              "Strength (C–C example)",
+              "stronger, about 347 kJ/mol",
+              "weaker, about 267 kJ/mol"
+            ],
+            [
+              "Rotation about the bond",
+              "free: turning does not change the overlap",
+              "prevented: twisting destroys the overlap"
+            ]
+          ]
+        }
       ]
     },
     {
       "heading": "Counting σ and π bonds and comparing their strength",
-      "body": "<p>Counting follows from the key sentence above: every pair of bonded atoms is joined by exactly one σ bond, and only the extra bonds of a multiple bond are π bonds.</p><ul><li>Number of σ bonds = number of connections between atoms (count each single, double or triple bond once).</li><li>Number of π bonds = (number of double bonds) + 2 × (number of triple bonds).</li></ul><p>HCN (H–C≡N) has 2 connections, so 2 σ bonds, and one triple bond, so 2 π bonds. Acetic acid, CH<sub>3</sub>COOH, has 7 connections (three C–H, one C–C, one C=O, one C–O and one O–H), so 7 σ bonds; its one C=O double bond gives 1 π bond.</p><p><b>Which overlap is stronger?</b> Head-on overlap is greater and puts the shared electrons directly between the nuclei, where both nuclei attract them strongly. Side-by-side overlap is smaller and places the electrons off the axis. So <b>a σ bond is stronger than a π bond</b>. Average bond energies show it: breaking C–C takes about 347 kJ/mol and breaking C=C about 614 kJ/mol, so adding the π bond added only about 614 − 347 = 267 kJ/mol, less than the σ bond alone.</p><p>Keep two comparisons separate:</p><ul><li>One π bond is weaker than one σ bond.</li><li>A double bond (σ + π) is still stronger and shorter than a single bond (σ alone) between the same atoms, because it has two bonds' worth of shared electrons. It is less than twice as strong, though: 614 kJ/mol &lt; 2 × 347 = 694 kJ/mol.</li></ul>",
+      "body": "<p>Counting follows from the key sentence above: every pair of bonded atoms is joined by exactly one σ bond, and only the extra bonds of a multiple bond are π bonds. So σ bonds = connections between atoms, and π bonds = (double bonds) + 2 × (triple bonds). HCN (H–C≡N) has 2 connections and one triple bond: 2 σ and 2 π. The equations part adds a shortcut for big molecules and an electron-count check.</p><p><b>Which overlap is stronger?</b> Head-on overlap is greater and puts the shared electrons directly between the nuclei, where both nuclei attract them strongly; side-by-side overlap is smaller and off the axis. So <b>a σ bond is stronger than a π bond</b>: C=C (614 kJ/mol) minus C–C (347 kJ/mol) puts the π bond at only about 267 kJ/mol. Keep two comparisons separate:</p><ul><li>One π bond is weaker than one σ bond.</li><li>A double bond (σ + π) is still stronger and shorter than a single bond (σ alone) between the same atoms, because it has more shared electrons between the nuclei, though it is less than twice as strong (614 &lt; 2 × 347 = 694 kJ/mol).</li></ul>",
       "callout": {
         "kind": "warning",
         "text": "\"π bonds are weaker\" does not mean \"double bonds are weaker\". A double bond is stronger and shorter than a single bond between the same two atoms."
@@ -620,7 +1071,7 @@
     },
     {
       "heading": "Pi bonds prevent rotation: cis and trans isomers",
-      "body": "<p>Atoms joined only by a single bond can spin around the bond axis like a wheel on an axle. A σ bond is symmetric around its axis, so turning one end does not change the overlap and the bond survives. At room temperature the two ends of the C–C bond in ethane or in 1,2-dichloroethane rotate freely.</p><p>A π bond is different: it exists only while the two p orbitals are parallel. Twist one end of a C=C bond by 90° and the p orbitals become perpendicular, the side-by-side overlap disappears, and the π bond breaks. That costs roughly the 267 kJ/mol estimated above, far more energy than molecular collisions supply at room temperature. <b>So there is no rotation about a double bond</b>: the two carbons and the four atoms attached to them are locked in one plane.</p><p>The result is <b>geometric (cis–trans) isomers</b>: compounds with the same formula and the same bonds but different fixed arrangements in space. In 1,2-dichloroethene, ClHC=CHCl, the two Cl atoms can be on the same side of the double bond (<i>cis</i>) or on opposite sides (<i>trans</i>). These are different substances. The cis isomer is polar, because both C–Cl dipoles point to the same side, and boils at about 60 °C; the trans isomer is nonpolar, because its C–Cl dipoles point in opposite directions and cancel, and boils at about 48 °C.</p><p>Cis–trans isomers need each carbon of the double bond to carry two different groups. H<sub>2</sub>C=CHCl has none, because one carbon carries two identical H atoms. Triple bonds give none either: each triple-bonded carbon has only one other attachment, on the axis (sp, 180°), so there is no \"same side\" or \"opposite side\".</p>",
+      "body": "<p>Atoms joined only by a single bond can spin around the bond axis like a wheel on an axle. A σ bond is symmetric around its axis, so turning one end does not change the overlap. At room temperature the two ends of the C–C bond in ethane rotate freely.</p><p>A π bond is different: it exists only while the two p orbitals are parallel. Twist one end of a C=C bond by 90° and the p orbitals become perpendicular, the side-by-side overlap disappears, and the π bond breaks. That costs roughly 267 kJ/mol, about 70 times the average kinetic energy of molecules at 25 °C (see the graph and the equations part). <b>So there is no rotation about a double bond</b>: the two carbons and the four atoms attached to them are locked in one plane.</p><p>The result is <b>geometric (cis–trans) isomers</b>: compounds with the same formula and the same bonds but different fixed arrangements in space. In 1,2-dichloroethene, ClHC=CHCl, the two Cl atoms can be on the same side of the double bond (<i>cis</i>) or on opposite sides (<i>trans</i>). These are different substances. The cis isomer is polar, because both C–Cl dipoles point to the same side, and boils at about 60 °C; the trans isomer is nonpolar, because its C–Cl dipoles point in opposite directions and cancel, and boils at about 48 °C.</p><p>Cis–trans isomers need each carbon of the double bond to carry two different groups (H<sub>2</sub>C=CHCl has none). Triple bonds give none either: each sp carbon has only one other attachment, on the axis.</p>",
       "figures": [
         {
           "type": "lewis",
@@ -756,6 +1207,165 @@
               ]
             }
           ]
+        },
+        {
+          "type": "xy",
+          "alt": "Schematic graph of energy versus twist angle about a bond, from 0 to 180 degrees. For the C=C double bond the energy rises from 0 to a maximum of about 267 kJ/mol at 90 degrees, where the p orbitals are perpendicular and the pi bond is broken, then falls back to 0 at 180 degrees (the other isomer). For the C–C single bond of ethane the energy only ripples between 0 and about 12 kJ/mol, so rotation is easy.",
+          "xLabel": "Twist angle about the bond (°)",
+          "yLabel": "Energy needed (kJ/mol)",
+          "x": {
+            "min": 0,
+            "max": 180,
+            "ticks": [
+              0,
+              30,
+              60,
+              90,
+              120,
+              150,
+              180
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 300,
+            "ticks": [
+              0,
+              50,
+              100,
+              150,
+              200,
+              250,
+              300
+            ]
+          },
+          "series": [
+            {
+              "name": "C=C: the π bond breaks at 90°",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  15,
+                  17.9
+                ],
+                [
+                  30,
+                  66.7
+                ],
+                [
+                  45,
+                  133.5
+                ],
+                [
+                  60,
+                  200.2
+                ],
+                [
+                  75,
+                  249.1
+                ],
+                [
+                  90,
+                  267.0
+                ],
+                [
+                  105,
+                  249.1
+                ],
+                [
+                  120,
+                  200.3
+                ],
+                [
+                  135,
+                  133.5
+                ],
+                [
+                  150,
+                  66.7
+                ],
+                [
+                  165,
+                  17.9
+                ],
+                [
+                  180,
+                  0.0
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "C–C single bond (ethane)",
+              "pts": [
+                [
+                  0,
+                  12.0
+                ],
+                [
+                  15,
+                  10.2
+                ],
+                [
+                  30,
+                  6.0
+                ],
+                [
+                  45,
+                  1.8
+                ],
+                [
+                  60,
+                  0.0
+                ],
+                [
+                  75,
+                  1.8
+                ],
+                [
+                  90,
+                  6.0
+                ],
+                [
+                  105,
+                  10.2
+                ],
+                [
+                  120,
+                  12.0
+                ],
+                [
+                  135,
+                  10.2
+                ],
+                [
+                  150,
+                  6.0
+                ],
+                [
+                  165,
+                  1.8
+                ],
+                [
+                  180,
+                  0.0
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 90,
+              "y": 267,
+              "text": "p orbitals perpendicular: no π overlap"
+            }
+          ],
+          "grid": true
         }
       ],
       "callout": {
@@ -768,7 +1378,7 @@
     },
     {
       "heading": "Molecules with several central atoms",
-      "body": "<p>Larger molecules have several interior atoms. Every atom bonded to two or more other atoms has its own electron domains, its own local geometry and its own hybridization, so analyze each one separately.</p><p>Acetic acid, CH<sub>3</sub>COOH, has three different environments in one molecule:</p><ul><li>the CH<sub>3</sub> carbon: four single bonds, 4 domains, tetrahedral, sp<sup>3</sup>, angles 109.5°;</li><li>the carbon bonded to both O atoms: two single bonds and one double bond, 3 domains, trigonal planar, sp<sup>2</sup>, angles about 120°;</li><li>the O bonded to H: two single bonds and two lone pairs, 4 domains, bent, sp<sup>3</sup>, C–O–H angle less than 109.5°.</li></ul><p>Work through any molecule the same way: draw the Lewis diagram first, then for each interior atom count bonded atoms plus lone pairs and read off the geometry, ideal angle and hybridization from the tables above. Counting σ and π bonds is a separate count over the whole molecule.</p>",
+      "body": "<p>Larger molecules have several interior atoms. Every atom bonded to two or more others has its own electron domains, its own local geometry and its own hybridization, so analyze each one separately. Acetic acid, CH<sub>3</sub>COOH, has three different environments:</p><ul><li>the CH<sub>3</sub> carbon: four single bonds, 4 domains, tetrahedral, sp<sup>3</sup>, 109.5°;</li><li>the carbon bonded to both O atoms: two single bonds and one double bond, 3 domains, trigonal planar, sp<sup>2</sup>, about 120°;</li><li>the O bonded to H: two bonds and two lone pairs, 4 domains, bent, sp<sup>3</sup>, C–O–H angle less than 109.5°.</li></ul><p>Counting σ and π bonds is a separate count over the whole molecule (equations part).</p>",
       "figures": [
         {
           "type": "lewis",
@@ -929,6 +1539,10 @@
       "def": "A covalent bond formed by end-to-end overlap of orbitals, with electron density concentrated along the bond axis; every single bond is a σ bond."
     },
     {
+      "term": "unhybridized p orbital",
+      "def": "A valence p orbital not used in forming hybrids: one on an sp<sup>2</sup> atom, two on an sp atom, none on an sp<sup>3</sup> atom; π bonds form from these."
+    },
+    {
       "term": "pi (π) bond",
       "def": "A covalent bond formed by side-by-side overlap of parallel unhybridized p orbitals, with electron density above and below the bond axis; found only in double and triple bonds."
     },
@@ -1008,13 +1622,13 @@
         }
       ],
       "steps": [
-        "<p>Count valence electrons: S has 6 and each F has 7, so 6 + 4(7) = 34 electrons.</p>",
-        "<p>Build the diagram: S is the less electronegative atom, so it is central, with four S–F single bonds (8 electrons). Three lone pairs on each F use 4 × 6 = 24 more. That leaves 34 − 8 − 24 = 2 electrons, which go on S as one lone pair. S ends up with 10 electrons around it, an expanded octet, which is allowed because S is in period 3.</p>",
+        "<p>What do I need? Shape, angles and polarity all follow from the domains on S, so start with a correct Lewis diagram. Count valence electrons: S has 6 and each F has 7, so 6 + 4(7) = 34.</p>",
+        "<p>Build the diagram: S, the less electronegative atom, is central, with four S–F single bonds (8 electrons) and three lone pairs on each F (24 electrons). The 34 − 8 − 24 = 2 electrons left go on S as a lone pair, an expanded octet (10 electrons), allowed because S is in period 3.</p>",
         "<p>Count domains on S: 4 bonded atoms + 1 lone pair = 5 domains, so the electron-domain geometry is trigonal bipyramidal.</p>",
-        "<p>Place the lone pair: it takes an equatorial position, where it has only two neighbors at 90° instead of three. The four F atoms then occupy the two axial positions and the two remaining equatorial positions, so the molecular geometry is seesaw.</p>",
-        "<p>Angles: ideally 180° between the two axial F atoms, 120° between the two equatorial F atoms and 90° between an axial and an equatorial F. The lone pair pushes the bonding pairs together, so each real angle is somewhat smaller (the measured axial–axial angle is about 173° and the equatorial–equatorial angle about 102°).</p>",
-        "<p>Polarity: each S–F bond is polar, with F the δ− end. The two axial dipoles point in nearly opposite directions and almost cancel, but the two equatorial dipoles both point toward the side of the molecule opposite the lone pair, so they add. The bond dipoles do not cancel and SF<sub>4</sub> is polar.</p>",
-        "<p>Hybridization: S has 5 domains, so the AP exam would ask only for the shape, not for a hybridization.</p>"
+        "<p>Place the lone pair: it takes an equatorial position, where it has two neighbors at 90° instead of three. The four F atoms fill the two axial positions and the two remaining equatorial positions, so the molecular geometry is seesaw.</p>",
+        "<p>Angles: ideally 180° between the axial F atoms, 120° between the equatorial F atoms and 90° between an axial and an equatorial F. The lone pair pushes the bonding pairs together, so each real angle is smaller (measured: about 173° and 102° for the first two).</p>",
+        "<p>Polarity: each S–F bond is polar, with F the δ− end. The two axial dipoles point in nearly opposite directions and almost cancel, but the two equatorial dipoles both point away from the lone pair, so they add. The dipoles do not cancel: SF<sub>4</sub> is polar.</p>",
+        "<p>Hybridization: S has 5 domains, so the AP exam would ask only for the shape.</p>"
       ],
       "answer": "34 valence electrons; 5 domains on S (4 bonds + 1 lone pair); trigonal bipyramidal electron-domain geometry; seesaw shape; angles slightly less than 180°, 120° and 90°; polar."
     },
@@ -1104,27 +1718,14 @@
         }
       ],
       "steps": [
-        "<p>Number the carbons from the left: C1 is the CH<sub>2</sub> carbon, C2 the CH carbon, C3 the carbon bonded to N. For each one, count bonded atoms plus lone pairs, counting a multiple bond once.</p>",
+        "<p>Hybridization and angles belong to individual atoms, so treat each carbon separately. Number them from the left: C1 (the CH<sub>2</sub> carbon), C2 (the CH carbon), C3 (bonded to N). For each, count bonded atoms plus lone pairs, counting a multiple bond once.</p>",
         "<p>C1 is bonded to 2 H and to C2, with no lone pairs: 3 domains, so sp<sup>2</sup>. C2 is bonded to H, C1 and C3: 3 domains, so sp<sup>2</sup>. C3 is bonded to C2 and N only: 2 domains, so sp.</p>",
         "<p>Angles follow from the hybridization of the atom in the middle of each angle: C2 is sp<sup>2</sup> (trigonal planar), so C1=C2–C3 is about 120°; C3 is sp (linear), so C2–C3≡N is 180°.</p>",
         "<p>σ bonds: one per connection. The connections are two C1–H, one C2–H, C1=C2, C2–C3 and C3≡N, so there are 6 σ bonds.</p>",
         "<p>π bonds: 1 from the C=C double bond + 2 from the C≡N triple bond = 3 π bonds. Check: the lines in the diagram represent 1 + 1 + 1 + 2 + 1 + 3 = 9 bonding pairs, and 6 σ + 3 π = 9.</p>",
-        "<p>The orbital picture agrees: C1 and C2 each have one unhybridized p orbital, and these overlap side by side to form the C=C π bond; C3 (and the N, which also has 2 domains) each have two unhybridized p orbitals, which form the two π bonds of the C≡N triple bond.</p>"
+        "<p>Orbital check: C1 and C2 each keep one p orbital, which together form the C=C π bond; C3 and N are sp and each keep two, which form the two π bonds of C≡N.</p>"
       ],
       "answer": "C1 and C2 are sp<sup>2</sup>, C3 is sp; C–C–C ≈ 120° and C–C–N = 180°; 6 σ bonds and 3 π bonds."
-    },
-    {
-      "title": "Ranking carbon–oxygen bond lengths",
-      "problem": "<p>Rank the carbon–oxygen bonds in CO, CO<sub>2</sub>, CO<sub>3</sub><sup>2−</sup> and CH<sub>3</sub>OH from shortest to longest, and identify the strongest one. Justify the ranking using bond order.</p>",
-      "steps": [
-        "<p>Find the bond order in each Lewis diagram. CO has a triple bond between C and O (each atom with one lone pair): bond order 3.</p>",
-        "<p>CO<sub>2</sub> is O=C=O: each carbon–oxygen bond has bond order 2.</p>",
-        "<p>CO<sub>3</sub><sup>2−</sup> has three equivalent resonance structures, each with one C=O and two C–O bonds. The real ion has three identical bonds sharing 4 bonding pairs, so the average bond order is 4 ÷ 3 = 1.33.</p>",
-        "<p>CH<sub>3</sub>OH has a C–O single bond: bond order 1.</p>",
-        "<p>All four bonds join the same two elements, so bond order decides: the higher the bond order, the more shared electron density between the nuclei, the shorter and stronger the bond. Shortest to longest: CO (3) &lt; CO<sub>2</sub> (2) &lt; CO<sub>3</sub><sup>2−</sup> (1.33) &lt; CH<sub>3</sub>OH (1).</p>",
-        "<p>Check against measured lengths: about 113 pm, 116 pm, 129 pm and 143 pm, in the predicted order. The bond in CO, with the highest bond order, is the strongest.</p>"
-      ],
-      "answer": "CO &lt; CO<sub>2</sub> &lt; CO<sub>3</sub><sup>2−</sup> &lt; CH<sub>3</sub>OH (bond orders 3, 2, 1.33, 1); the CO bond is the strongest."
     },
     {
       "title": "Explaining why CO<sub>2</sub> is nonpolar but SO<sub>2</sub> is polar",
@@ -1212,9 +1813,9 @@
       "steps": [
         "<p>Claim: CO<sub>2</sub> is linear, so its two bond dipoles cancel; SO<sub>2</sub> is bent, so its two bond dipoles do not cancel.</p>",
         "<p>Evidence for CO<sub>2</sub>: the C atom has two double bonds and no lone pairs, so it has 2 electron domains, which point in opposite directions: linear, 180°.</p>",
-        "<p>Evidence for SO<sub>2</sub> (18 valence electrons): the S atom has one double bond, one single bond and one lone pair, so it has 3 electron domains in a trigonal planar arrangement. With one of the three positions taken by a lone pair, the molecule is bent (about 119°). The diagram with two S=O double bonds and a lone pair on S, also acceptable, gives the same 3 domains and the same bent shape.</p>",
-        "<p>Reasoning for CO<sub>2</sub>: the two C=O dipoles are equal in size and point in exactly opposite directions, so they cancel and the molecule has no net dipole.</p>",
-        "<p>Reasoning for SO<sub>2</sub>: the two S–O bonds are identical in the real molecule (resonance), and both S–O dipoles point partly toward the side of the molecule where the O atoms are, so they add. The O side of the molecule is δ− and the S side δ+: a net dipole, so SO<sub>2</sub> is polar.</p>",
+        "<p>Evidence for SO<sub>2</sub> (18 valence electrons): S has one double bond, one single bond and one lone pair, so it has 3 electron domains in a trigonal planar arrangement. With one position taken by a lone pair, the molecule is bent (about 119°). (The expanded-octet diagram with two S=O bonds gives the same 3 domains and shape.)</p>",
+        "<p>Reasoning for CO<sub>2</sub>: the two C=O dipoles are equal in size and point in exactly opposite directions, so they cancel: no net dipole.</p>",
+        "<p>Reasoning for SO<sub>2</sub>: the two S–O bonds are identical in the real molecule (resonance), and both dipoles point partly toward the O side of the molecule, so they add. The O side is δ− and the S side δ+: SO<sub>2</sub> is polar.</p>",
         "<p>What earns the point: name the geometry of each molecule and connect it to whether the bond dipoles cancel. \"SO<sub>2</sub> has a lone pair\" by itself does not explain the polarity.</p>"
       ],
       "answer": "CO<sub>2</sub>: 2 domains, linear, equal bond dipoles cancel (nonpolar). SO<sub>2</sub>: 3 domains including a lone pair, bent, bond dipoles add to a net dipole (polar)."
@@ -1273,7 +1874,7 @@
     "Resonance structures always give the same domain count, geometry and hybridization for the central atom, because they differ only in where electrons are, not where atoms are.",
     "C–H bonds are only very slightly polar, so hydrocarbons are treated as nonpolar; a molecule with no polar bonds is nonpolar whatever its shape.",
     "An sp<sup>3</sup> atom has no unhybridized p orbital and so cannot form π bonds; an sp<sup>2</sup> atom has one (one π bond), an sp atom two (two π bonds: a triple bond, or two double bonds as in the C of CO<sub>2</sub>).",
-    "The number of hybrid orbitals always equals the number of atomic orbitals mixed: 2 for sp, 3 for sp<sup>2</sup>, 4 for sp<sup>3</sup>.",
+    "Only atoms of period 3 and below (P, S, Cl, Br, I, Xe) can have 5 or 6 domains; C, N and O never have more than 4, so they are always sp, sp<sup>2</sup> or sp<sup>3</sup>.",
     "The first bond between two atoms is always a σ bond; π bonds appear only as the second and third bonds of multiple bonds.",
     "A π bond has two lobes of electron density, above and below the bond axis, but it is ONE bond holding two electrons; there is no π electron density on the axis itself.",
     "Bonds in a resonance hybrid are all the same length: the three N–O bonds of NO<sub>3</sub><sup>−</sup> are identical, each with bond order 4/3.",
@@ -1314,17 +1915,17 @@
       ]
     },
     {
-      "q": "<p>What is the hybridization of the carbon atom in CO<sub>2</sub>?</p>",
+      "q": "<p>What is the hybridization of the oxygen atom in formaldehyde, H<sub>2</sub>C=O? (In the Lewis diagram the O atom has two lone pairs.)</p>",
       "choices": [
         "sp",
         "sp<sup>2</sup>",
         "sp<sup>3</sup>"
       ],
-      "answer": 0,
+      "answer": 1,
       "rationales": [
-        "Correct. C is bonded to two O atoms with no lone pairs: 2 domains, linear, sp. Each double bond is one domain.",
-        "sp<sup>2</sup> requires 3 domains; this answer comes from counting the three atoms of the molecule instead of the domains on carbon.",
-        "sp<sup>3</sup> would require 4 domains; counting the four shared electron pairs as four domains treats each double bond as two domains."
+        "This leaves out a lone pair (1 bonded atom + 1 lone pair = 2 domains). Both lone pairs on O are domains, so O has 1 + 2 = 3 domains, not 2.",
+        "Correct. O has 1 bonded atom + 2 lone pairs = 3 domains, so it is sp<sup>2</sup>; its one unhybridized p orbital forms the π bond of C=O.",
+        "This counts the double bond as two domains (2 + 2 lone pairs = 4). A double bond is one domain, so O has 3 domains, not 4."
       ]
     },
     {
@@ -1385,5 +1986,620 @@
     "Higher bond order means a shorter, stronger bond between the same two elements; bonds to larger atoms are longer.",
     "2 domains → sp, 3 → sp<sup>2</sup>, 4 → sp<sup>3</sup>; an sp atom keeps two unhybridized p orbitals and an sp<sup>2</sup> atom one, which form π bonds.",
     "Single bond = 1 σ; double = 1 σ + 1 π; triple = 1 σ + 2 π. σ (head-on overlap) is stronger than π (side-by-side overlap), and a π bond prevents rotation, which gives cis–trans isomers."
+  ],
+  "equations": [
+    {
+      "name": "Electron domains and lone pairs on the central atom",
+      "eq": "domains = (atoms bonded to the central atom) + (lone pairs on the central atom); lone pairs = [V − 8 × (outer atoms other than H) − 2 × (outer H atoms)] ÷ 2",
+      "meaning": "V = total valence electrons of the molecule or ion (add 1 for each negative charge, subtract 1 for each positive charge); 8 and 2 are the electrons an outer atom needs for an octet (a duet for H); domains and lone pairs are counts, with no units",
+      "why": "<p>The first part is a definition: each atom bonded to the center, whatever the bond order, is one region of charge, and each lone pair is another. The second part is bookkeeping. Every valence electron ends up either in the octet of an outer atom or on the central atom. When each outer atom is bonded only to the central atom, its octet already includes the electrons it shares with the center, so the outer atoms account for 8 electrons each (2 for H). Whatever is left over sits on the central atom; divide by 2 to count pairs. A leftover of 1 means an odd electron.</p>",
+      "when": "Use the shortcut for a molecule or ion with one central atom whose outer atoms are bonded only to it and have complete octets (duets for H): halides, hydrides, oxides and oxoanions. For chains and rings, or whenever you are unsure, draw the full Lewis diagram; on a free-response question the drawn diagram is what earns the point.",
+      "forms": [
+        "lone pairs on the center = domains − bonded atoms",
+        "V = 8 × (outer atoms other than H) + 2 × (outer H atoms) + 2 × (lone pairs on the center)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Predict the shape of XeF<sub>4</sub>, a stable compound of xenon.</p>",
+          "setup": "V = 8 + 4(7) = 36; lone pairs on Xe = (36 − 4 × 8) ÷ 2 = 2; domains = 4 + 2 = 6",
+          "result": "6 domains (octahedral), 2 lone pairs opposite each other: square planar, 90°"
+        },
+        {
+          "situation": "<p>Predict the shape of the triiodide ion, I<sub>3</sub><sup>−</sup>, with one I in the center.</p>",
+          "setup": "V = 3(7) + 1 = 22; lone pairs on the central I = (22 − 2 × 8) ÷ 2 = 3; domains = 2 + 3 = 5",
+          "result": "5 domains, 3 equatorial lone pairs: linear, 180°"
+        },
+        {
+          "situation": "<p>Predict the shape and bond angle of the sulfite ion, SO<sub>3</sub><sup>2−</sup>.</p>",
+          "setup": "V = 6 + 3(6) + 2 = 26; lone pairs on S = (26 − 3 × 8) ÷ 2 = 1; domains = 3 + 1 = 4",
+          "result": "trigonal pyramidal; O–S–O angle less than 109.5°"
+        },
+        {
+          "situation": "<p>A positive ion with H outer atoms: the hydronium ion, H<sub>3</sub>O<sup>+</sup>.</p>",
+          "setup": "V = 6 + 3(1) − 1 = 8; lone pairs on O = (8 − 3 × 2) ÷ 2 = 1; domains = 3 + 1 = 4",
+          "result": "trigonal pyramidal like NH<sub>3</sub>; O is sp<sup>3</sup>"
+        },
+        {
+          "situation": "<p>An odd-electron molecule: nitrogen dioxide, NO<sub>2</sub>.</p>",
+          "setup": "V = 5 + 2(6) = 17; electrons left on N = 17 − 2 × 8 = 1 (a single electron, not a pair)",
+          "result": "the single electron acts as a third, weaker domain: bent, angle about 134° (wider than 120°)"
+        },
+        {
+          "situation": "<p>Working backward: the ion XF<sub>4</sub><sup>−</sup> is square planar. How many valence electrons does X have?</p>",
+          "setup": "square planar = 6 domains = 4 bonds + 2 lone pairs, so V = 4 × 8 + 2 × 2 = 36; X supplies 36 − 4(7) − 1 = 7",
+          "result": "7 valence electrons: X is a halogen (BrF<sub>4</sub><sup>−</sup> is a real example)"
+        }
+      ]
+    },
+    {
+      "name": "Ideal bond angles from \"as far apart as possible\"",
+      "eq": "2 domains: θ = 360° ÷ 2 = 180°; 3 domains: θ = 360° ÷ 3 = 120°; 4 domains: cos θ = −1/3, so θ = 109.5°",
+      "meaning": "θ = ideal angle between two domains (two bonds) at the central atom, in degrees, assuming all domains repel equally",
+      "why": "<p>Domains repel, so the lowest-energy arrangement puts them as far apart as possible. Two do best on opposite sides (180°); three share a full circle equally (120°). Four in a flat square would be only 90° apart, but in three dimensions they can do better. Put the central atom at the center of a cube and point the domains at four alternating corners: (1, 1, 1), (1, −1, −1), (−1, 1, −1) and (−1, −1, 1). For two directions, cos θ = (x<sub>1</sub>x<sub>2</sub> + y<sub>1</sub>y<sub>2</sub> + z<sub>1</sub>z<sub>2</sub>) ÷ (length × length) = (1 − 1 − 1) ÷ 3 = −1/3, so θ = 109.5° for every pair.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "How far apart the tips of two domains of length 1 are for each arrangement, using d = 2 sin(theta/2). Linear, 180 degrees: 2.00. Trigonal planar, 120 degrees: 1.73. Tetrahedral, 109.5 degrees: 1.63. Flat square, 90 degrees: 1.41. Trigonal bipyramidal and octahedral closest pairs, 90 degrees: 1.41.",
+          "headers": [
+            "Domains",
+            "Arrangement",
+            "Closest angle",
+            "Distance between domain tips (domain length = 1)"
+          ],
+          "rows": [
+            [
+              "2",
+              "linear",
+              "180°",
+              "2.00"
+            ],
+            [
+              "3",
+              "trigonal planar",
+              "120°",
+              "1.73"
+            ],
+            [
+              "4",
+              "tetrahedral",
+              "109.5°",
+              "1.63"
+            ],
+            [
+              "4",
+              "flat square (not used)",
+              "90°",
+              "1.41"
+            ],
+            [
+              "5",
+              "trigonal bipyramidal",
+              "90° (axial–equatorial)",
+              "1.41"
+            ],
+            [
+              "6",
+              "octahedral",
+              "90°",
+              "1.41"
+            ]
+          ],
+          "caption": "Distance between tips = 2 sin(θ/2). The tetrahedron keeps four domains about 15% farther apart than a square."
+        }
+      ],
+      "when": "These are ideal angles for identical domains; lone pairs and multiple bonds distort them. Five or six domains cannot all be equally spaced, so they have more than one angle: 90°, 120° and 180° in a trigonal bipyramid, 90° and 180° in an octahedron. You will never be asked to do this trigonometry; it shows why the numbers are what they are.",
+      "setups": [
+        {
+          "situation": "<p>Why is the tetrahedron better than a flat square for four domains?</p>",
+          "setup": "distance between the tips of two domains of length r: d = 2r sin(θ/2). Square: 2r sin 45° = 1.41r. Tetrahedron: 2r sin 54.7° = 1.63r",
+          "result": "the tetrahedral domains are about 15% farther apart, so they repel less"
+        },
+        {
+          "situation": "<p>Check the cube argument with a different pair of corners.</p>",
+          "setup": "(1, −1, −1) and (−1, 1, −1): cos θ = [(1)(−1) + (−1)(1) + (−1)(−1)] ÷ (√3 × √3) = −1 ÷ 3",
+          "result": "θ = 109.5° again: all six angles of a tetrahedron are equal"
+        },
+        {
+          "situation": "<p>List the angles in a trigonal bipyramid and count each position's 90° neighbors.</p>",
+          "setup": "equatorial–equatorial: 360° ÷ 3 = 120°; axial–equatorial: 90°; axial–axial: 180°. An axial position has 3 neighbors at 90°, an equatorial position 2",
+          "result": "equatorial positions are less crowded, so lone pairs go there"
+        },
+        {
+          "situation": "<p>List the angles in an octahedron.</p>",
+          "setup": "domains along +x, −x, +y, −y, +z, −z: each has 4 neighbors at 90° and 1 opposite at 180°",
+          "result": "all six positions are equivalent; a second lone pair goes opposite the first"
+        }
+      ]
+    },
+    {
+      "name": "Net dipole from bond dipoles",
+      "eq": "μ<sub>net</sub> = 2 μ<sub>bond</sub> cos(θ/2), for two identical bonds at angle θ",
+      "meaning": "μ<sub>bond</sub> = size of one bond dipole; θ = bond angle; μ<sub>net</sub> = size of the molecule's dipole, which points along the line bisecting the angle",
+      "why": "<p>Bond dipoles add like forces: by components. Draw the line that bisects the bond angle. Each bond dipole makes an angle θ/2 with that line, so it has a component μ cos(θ/2) along the line and μ sin(θ/2) across it. The two components across the line point in opposite directions and cancel; the two along the line point the same way and add, giving 2μ cos(θ/2). At 180°, cos 90° = 0, so the dipoles cancel exactly. The more bent the molecule, the larger its dipole. The same component method shows that three identical bonds at 120° or four at 109.5° cancel too.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Net dipole of two identical bond dipoles, as a multiple of one bond dipole, versus bond angle from 90 to 180 degrees. The curve falls from 1.41 at 90 degrees to 1.22 at 104.5 degrees (H2O), 1.02 at 119 degrees (SO2) and exactly 0 at 180 degrees (CO2).",
+          "xLabel": "Bond angle θ (°)",
+          "yLabel": "μ<sub>net</sub> ÷ μ<sub>bond</sub>",
+          "x": {
+            "min": 90,
+            "max": 180,
+            "ticks": [
+              90,
+              105,
+              120,
+              135,
+              150,
+              165,
+              180
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1.6,
+            "ticks": [
+              0,
+              0.4,
+              0.8,
+              1.2,
+              1.6
+            ]
+          },
+          "series": [
+            {
+              "name": "2 cos(θ/2)",
+              "pts": [
+                [
+                  90,
+                  1.414
+                ],
+                [
+                  100,
+                  1.286
+                ],
+                [
+                  104.5,
+                  1.224
+                ],
+                [
+                  110,
+                  1.147
+                ],
+                [
+                  120,
+                  1.0
+                ],
+                [
+                  130,
+                  0.845
+                ],
+                [
+                  140,
+                  0.684
+                ],
+                [
+                  150,
+                  0.518
+                ],
+                [
+                  160,
+                  0.347
+                ],
+                [
+                  170,
+                  0.174
+                ],
+                [
+                  180,
+                  0.0
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 104.5,
+              "y": 1.224,
+              "text": "H<sub>2</sub>O"
+            },
+            {
+              "x": 119,
+              "y": 1.015,
+              "text": "SO<sub>2</sub>"
+            },
+            {
+              "x": 180,
+              "y": 0,
+              "text": "CO<sub>2</sub>"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "A reasoning tool for symmetry: the AP exam asks only whether bond dipoles cancel, never for a calculated dipole. It assumes identical bond dipoles; in real molecules lone pairs also contribute to the measured dipole.",
+      "setups": [
+        {
+          "situation": "<p>Net dipole of linear CO<sub>2</sub> (θ = 180°).</p>",
+          "setup": "μ<sub>net</sub> = 2 μ<sub>C=O</sub> cos 90° = 2 μ<sub>C=O</sub> × 0 = 0",
+          "result": "nonpolar, although each C=O bond is polar"
+        },
+        {
+          "situation": "<p>Net dipole of bent H<sub>2</sub>O (θ = 104.5°).</p>",
+          "setup": "μ<sub>net</sub> = 2 μ<sub>O–H</sub> cos 52.25° = 1.22 μ<sub>O–H</sub>",
+          "result": "polar; the net dipole points from the H side toward O"
+        },
+        {
+          "situation": "<p>BF<sub>3</sub>: three identical bonds 120° apart in a plane.</p>",
+          "setup": "point one B–F dipole along +y (size μ). The other two each make 120° with it: y-component μ cos 120° = −0.5μ each, and their sideways components cancel. Total: μ − 0.5μ − 0.5μ = 0",
+          "result": "the dipoles cancel: nonpolar"
+        },
+        {
+          "situation": "<p>CCl<sub>4</sub>: four identical bonds at 109.5°.</p>",
+          "setup": "point one C–Cl dipole straight up (μ). The other three each make 109.5° with it: vertical component μ cos 109.5° = −μ/3 each (the −1/3 of the cube argument). Total: μ − 3(μ/3) = 0; their sideways components cancel by symmetry",
+          "result": "the dipoles cancel: nonpolar"
+        },
+        {
+          "situation": "<p>CHCl<sub>3</sub>: replace the top Cl of CCl<sub>4</sub> with an H atom.</p>",
+          "setup": "the three C–Cl dipoles still add to 3(μ/3) = μ pointing toward the Cl side; the very small C–H dipole cannot cancel it",
+          "result": "net dipole not zero: CHCl<sub>3</sub> is polar"
+        }
+      ]
+    },
+    {
+      "name": "Hybrid orbitals and leftover p orbitals",
+      "eq": "number of hybrid orbitals = number of electron domains; unhybridized p orbitals = 4 − (number of domains), for 2–4 domains",
+      "meaning": "domains = bonded atoms + lone pairs on that atom (a multiple bond counts once); 4 = the number of valence s and p orbitals (one s + three p) the atom can mix",
+      "why": "<p>An atom bonding with its s and p valence orbitals has four of them: one s and three p. Each electron domain (a lone pair, or the σ part of a bond) needs one orbital pointing in its VSEPR direction, so the atom mixes exactly as many orbitals as it has domains: the s orbital plus (domains − 1) p orbitals. Mixing never creates or destroys orbitals, so n orbitals in gives n hybrids out. The p orbitals not mixed are left over: 3 − (domains − 1) = 4 − domains. Only those leftover p orbitals can overlap side by side, so they set how many π bonds the atom can form.</p>",
+      "when": "Applies to any atom with 2, 3 or 4 domains, central or not, including atoms with lone pairs. For 5 or 6 domains the AP exam asks only for the shape, not a hybridization.",
+      "forms": [
+        "2 domains → sp, 2 leftover p orbitals (up to 2 π bonds)",
+        "3 domains → sp<sup>2</sup>, 1 leftover p orbital (1 π bond)",
+        "4 domains → sp<sup>3</sup>, no leftover p orbital (no π bonds)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>The nitrogen atom of HCN (H–C≡N, one lone pair on N).</p>",
+          "setup": "domains on N = 1 bonded atom (C) + 1 lone pair = 2 → sp; leftover p = 4 − 2 = 2",
+          "result": "N is sp; its two p orbitals form the two π bonds of C≡N"
+        },
+        {
+          "situation": "<p>The oxygen atom of formaldehyde, H<sub>2</sub>C=O (two lone pairs on O).</p>",
+          "setup": "domains on O = 1 bonded atom + 2 lone pairs = 3 → sp<sup>2</sup>; leftover p = 4 − 3 = 1",
+          "result": "O is sp<sup>2</sup>; its one p orbital forms the π bond of C=O"
+        },
+        {
+          "situation": "<p>The carbon atom of CO<sub>2</sub>, which forms two π bonds.</p>",
+          "setup": "domains on C = 2 bonded atoms + 0 lone pairs = 2 → sp; leftover p = 2, at right angles to each other",
+          "result": "one π bond to each O, in two perpendicular planes"
+        },
+        {
+          "situation": "<p>Can the nitrogen of NH<sub>4</sub><sup>+</sup> form a π bond?</p>",
+          "setup": "domains on N = 4 bonded atoms + 0 lone pairs = 4 → sp<sup>3</sup>; leftover p = 4 − 4 = 0",
+          "result": "no: an sp<sup>3</sup> atom has no p orbital left for side-by-side overlap"
+        },
+        {
+          "situation": "<p>Working backward: an atom has 120° bond angles and one π bond. Find its domains and hybridization.</p>",
+          "setup": "120° → trigonal planar → 3 domains → sp<sup>2</sup>; leftover p = 4 − 3 = 1, which matches the one π bond",
+          "result": "3 domains, sp<sup>2</sup> (for example each C of C<sub>2</sub>H<sub>4</sub>)"
+        }
+      ]
+    },
+    {
+      "name": "Counting σ and π bonds",
+      "eq": "σ bonds = bonded pairs of atoms = (atoms − 1) + (rings); π bonds = (double bonds) + 2 × (triple bonds); valence electrons = 2 × (σ + π) + 2 × (lone pairs)",
+      "meaning": "atoms = total number of atoms in the molecule; rings = number of closed loops of atoms (0 for most AP molecules); each σ bond, π bond and lone pair holds 2 electrons",
+      "why": "<p>The first bond between two atoms is always σ, because orbitals pointing straight at each other overlap best; after that, the only room for another shared pair is side by side, above and below the axis. So every connection holds exactly one σ bond, and only the second and third bonds of a multiple bond are π. To count connections, build the molecule one atom at a time: the first atom needs no bond and each new atom adds one, so N atoms without a ring have N − 1 connections; closing a ring adds one more. Every valence electron is in a bond or a lone pair, which gives a check.</p>",
+      "figures": [
+        {
+          "type": "lewis",
+          "alt": "Lewis diagram of benzene, C6H6: a hexagonal ring of six carbon atoms joined by alternating double and single bonds (three of each), with one hydrogen atom bonded to each carbon on the outside of the ring.",
+          "resonance": false,
+          "structures": [
+            {
+              "label": "benzene, C<sub>6</sub>H<sub>6</sub> (one resonance structure)",
+              "atoms": [
+                {
+                  "el": "C",
+                  "x": 0.0,
+                  "y": 1.0
+                },
+                {
+                  "el": "C",
+                  "x": 0.866,
+                  "y": 0.5
+                },
+                {
+                  "el": "C",
+                  "x": 0.866,
+                  "y": -0.5
+                },
+                {
+                  "el": "C",
+                  "x": 0.0,
+                  "y": -1.0
+                },
+                {
+                  "el": "C",
+                  "x": -0.866,
+                  "y": -0.5
+                },
+                {
+                  "el": "C",
+                  "x": -0.866,
+                  "y": 0.5
+                },
+                {
+                  "el": "H",
+                  "x": 0.0,
+                  "y": 2.0
+                },
+                {
+                  "el": "H",
+                  "x": 1.732,
+                  "y": 1.0
+                },
+                {
+                  "el": "H",
+                  "x": 1.732,
+                  "y": -1.0
+                },
+                {
+                  "el": "H",
+                  "x": 0.0,
+                  "y": -2.0
+                },
+                {
+                  "el": "H",
+                  "x": -1.732,
+                  "y": -1.0
+                },
+                {
+                  "el": "H",
+                  "x": -1.732,
+                  "y": 1.0
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  2
+                ],
+                [
+                  3,
+                  4,
+                  1
+                ],
+                [
+                  4,
+                  5,
+                  2
+                ],
+                [
+                  5,
+                  0,
+                  1
+                ],
+                [
+                  0,
+                  6,
+                  1
+                ],
+                [
+                  1,
+                  7,
+                  1
+                ],
+                [
+                  2,
+                  8,
+                  1
+                ],
+                [
+                  3,
+                  9,
+                  1
+                ],
+                [
+                  4,
+                  10,
+                  1
+                ],
+                [
+                  5,
+                  11,
+                  1
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "when": "Works for any molecule or ion once a valid Lewis diagram is known. For a resonance hybrid, count from any one resonance structure: all of them have the same numbers of σ and π bonds.",
+      "setups": [
+        {
+          "situation": "<p>Count the σ and π bonds in ethyne, HC≡CH.</p>",
+          "setup": "4 atoms, no ring: σ = 4 − 1 = 3; one triple bond: π = 2 × 1 = 2",
+          "result": "3 σ and 2 π"
+        },
+        {
+          "situation": "<p>Benzene, C<sub>6</sub>H<sub>6</sub>, drawn as a ring with alternating double bonds (figure).</p>",
+          "setup": "12 atoms, 1 ring: σ = (12 − 1) + 1 = 12; three double bonds: π = 3",
+          "result": "12 σ and 3 π"
+        },
+        {
+          "situation": "<p>Acetic acid, CH<sub>3</sub>COOH, with the electron check.</p>",
+          "setup": "8 atoms, no ring: σ = 7; one C=O: π = 1. V = 2(4) + 4(1) + 2(6) = 24; lone pairs = [24 − 2(7 + 1)] ÷ 2 = 4",
+          "result": "7 σ, 1 π and 4 lone pairs (two on each O), as in the Lewis diagram"
+        },
+        {
+          "situation": "<p>Count the bonds and lone pairs in acetonitrile, CH<sub>3</sub>C≡N.</p>",
+          "setup": "6 atoms: σ = 5; one triple bond: π = 2. V = 4 + 4 + 3(1) + 5 = 16; lone pairs = [16 − 2(5 + 2)] ÷ 2 = 1",
+          "result": "5 σ, 2 π and one lone pair (on N)"
+        },
+        {
+          "situation": "<p>Working backward: a hydrocarbon C<sub>3</sub>H<sub>4</sub> has no rings. How many π bonds does it have?</p>",
+          "setup": "σ = 7 − 1 = 6; V = 3(4) + 4(1) = 16 and a hydrocarbon has no lone pairs, so σ + π = 16 ÷ 2 = 8; π = 8 − 6 = 2",
+          "result": "2 π bonds: one triple bond (HC≡C–CH<sub>3</sub>) or two double bonds (H<sub>2</sub>C=C=CH<sub>2</sub>)"
+        }
+      ]
+    },
+    {
+      "name": "Average bond order in a resonance hybrid",
+      "eq": "bond order = (shared electron pairs in a set of equivalent bonds) ÷ (number of those bonds)",
+      "meaning": "count the bonding pairs drawn in those bonds in any one resonance structure; the result is shared pairs per bond, with no units",
+      "why": "<p>The real ion is not any one resonance structure but a hybrid in which the electrons of the shifting π bond are spread evenly over all the equivalent positions. In each structure of NO<sub>3</sub><sup>−</sup>, 4 bonding pairs join N to the three O atoms (one double and two single bonds). Spread evenly, each N–O bond gets 4 ÷ 3 = 1.33 pairs, the same as averaging one bond over the three structures: (2 + 1 + 1) ÷ 3. Because bond order measures the electron density holding the nuclei together, a bond order between 1 and 2 gives a length and energy between those of the single and double bonds, as the graph shows.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Carbon-oxygen bond length versus bond order. CH3OH, bond order 1: 143 pm. CO3 2−, bond order 1.33: 129 pm. CO2, bond order 2: 116 pm. CO, bond order 3: 113 pm. Length decreases as bond order increases, and the fractional bond order of carbonate gives an intermediate length.",
+          "xLabel": "Carbon–oxygen bond order",
+          "yLabel": "Bond length (pm)",
+          "x": {
+            "min": 0.5,
+            "max": 3.5,
+            "ticks": [
+              1,
+              1.5,
+              2,
+              2.5,
+              3
+            ]
+          },
+          "y": {
+            "min": 100,
+            "max": 150,
+            "ticks": [
+              100,
+              110,
+              120,
+              130,
+              140,
+              150
+            ]
+          },
+          "series": [
+            {
+              "name": "C–O bonds",
+              "pts": [
+                [
+                  1,
+                  143
+                ],
+                [
+                  1.33,
+                  129
+                ],
+                [
+                  2,
+                  116
+                ],
+                [
+                  3,
+                  113
+                ]
+              ],
+              "mode": "line+points"
+            }
+          ],
+          "marks": [
+            {
+              "x": 1,
+              "y": 143,
+              "text": "CH<sub>3</sub>OH"
+            },
+            {
+              "x": 1.33,
+              "y": 129,
+              "text": "CO<sub>3</sub><sup>2−</sup>"
+            },
+            {
+              "x": 2,
+              "y": 116,
+              "text": "CO<sub>2</sub>"
+            },
+            {
+              "x": 3,
+              "y": 113,
+              "text": "CO"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Only for bonds that are truly equivalent by resonance. In formic acid, HCOOH, the two carbon–oxygen bonds are different (C=O and C–O–H), so they keep bond orders 2 and 1; in the formate ion, HCOO<sup>−</sup>, they are equivalent and each is 1.5.",
+      "setups": [
+        {
+          "situation": "<p>The carbonate ion, CO<sub>3</sub><sup>2−</sup>, with three equivalent C–O bonds.</p>",
+          "setup": "4 bonding pairs ÷ 3 bonds = 1.33",
+          "result": "bond order 1.33; length about 129 pm, between C–O (143 pm) and C=O (116 pm)"
+        },
+        {
+          "situation": "<p>Ozone, O<sub>3</sub>, with two equivalent O–O bonds.</p>",
+          "setup": "3 bonding pairs ÷ 2 bonds = 1.5",
+          "result": "bond order 1.5; length about 128 pm, between O–O (148 pm) and O=O (121 pm)"
+        },
+        {
+          "situation": "<p>Benzene, C<sub>6</sub>H<sub>6</sub>: six equivalent C–C bonds in two resonance structures.</p>",
+          "setup": "each structure has 3 double + 3 single C–C bonds = 9 bonding pairs; 9 ÷ 6 = 1.5",
+          "result": "every C–C bond has bond order 1.5 and length about 140 pm (between 154 and 134 pm)"
+        },
+        {
+          "situation": "<p>Which ion has shorter N–O bonds, NO<sub>2</sub><sup>−</sup> or NO<sub>3</sub><sup>−</sup>?</p>",
+          "setup": "NO<sub>2</sub><sup>−</sup>: 3 pairs ÷ 2 bonds = 1.5; NO<sub>3</sub><sup>−</sup>: 4 pairs ÷ 3 bonds = 1.33",
+          "result": "NO<sub>2</sub><sup>−</sup>: higher bond order, so shorter and stronger N–O bonds"
+        },
+        {
+          "situation": "<p>AP style: rank the carbon–oxygen bonds in CO, CO<sub>2</sub>, CO<sub>3</sub><sup>2−</sup> and CH<sub>3</sub>OH from shortest to longest and justify.</p>",
+          "setup": "bond orders from the Lewis diagrams: CO 3 (triple bond), CO<sub>2</sub> 2, CO<sub>3</sub><sup>2−</sup> 4 ÷ 3 = 1.33 (resonance), CH<sub>3</sub>OH 1. Same two elements, so a higher bond order (more shared pairs pulling the nuclei together) means a shorter bond",
+          "result": "CO (113 pm) &lt; CO<sub>2</sub> (116 pm) &lt; CO<sub>3</sub><sup>2−</sup> (129 pm) &lt; CH<sub>3</sub>OH (143 pm); the CO bond is also the strongest"
+        }
+      ]
+    },
+    {
+      "name": "Estimating the energy of a π bond",
+      "eq": "E<sub>π</sub> ≈ E(double bond) − E(single bond)",
+      "meaning": "E = average bond energy in kJ/mol (energy to break one mole of the bond in the gas phase); the single bond is σ alone, the double bond is σ + π",
+      "why": "<p>A C=C double bond is a σ bond plus a π bond, and a C–C single bond is the σ bond alone. If the σ part of the double bond is about as strong as an ordinary single bond, then the extra energy needed to break the double bond is the energy of the π bond: 614 − 347 = 267 kJ/mol. That is less than the 347 kJ/mol of the σ bond, which is the numerical evidence that side-by-side overlap is weaker than head-on overlap. The same subtraction between a triple and a double bond estimates the second π bond.</p>",
+      "when": "A rough estimate from average bond energies that works well for carbon–carbon bonds, the usual exam case. For bonds between atoms that carry lone pairs (N–N, O–O) the single bond is unusually weak because the lone pairs repel, so the subtraction overstates the π bond.",
+      "forms": [
+        "E(double) ≈ E(single) + E<sub>π</sub>",
+        "E(triple) ≈ E(single) + 2 π bonds"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Estimate the energy of the π bond in C=C.</p>",
+          "setup": "E<sub>π</sub> ≈ 614 kJ/mol − 347 kJ/mol",
+          "result": "≈ 267 kJ/mol, less than the σ bond (347 kJ/mol)"
+        },
+        {
+          "situation": "<p>Estimate the energy of the second π bond in C≡C.</p>",
+          "setup": "E<sub>π,2</sub> ≈ E(C≡C) − E(C=C) = 839 kJ/mol − 614 kJ/mol",
+          "result": "≈ 225 kJ/mol"
+        },
+        {
+          "situation": "<p>Is a C=C double bond twice as strong as a C–C single bond?</p>",
+          "setup": "2 × 347 kJ/mol = 694 kJ/mol, but C=C is 614 kJ/mol; 614 ÷ 347 = 1.77",
+          "result": "no: stronger than a single bond but less than twice as strong, because its second bond is a weaker π bond"
+        },
+        {
+          "situation": "<p>Why does a C=C bond not rotate at 25 °C? Compare the π-bond energy with the average kinetic energy of molecules, (3/2)RT.</p>",
+          "setup": "(3/2)RT = 1.5 × (8.314 J/(mol·K))(298 K) = 3.72 × 10<sup>3</sup> J/mol = 3.72 kJ/mol; 267 kJ/mol ÷ 3.72 kJ/mol = 72",
+          "result": "breaking the π bond by twisting needs about 70 times the average kinetic energy, so it essentially never happens at room temperature"
+        }
+      ]
+    }
   ]
 }

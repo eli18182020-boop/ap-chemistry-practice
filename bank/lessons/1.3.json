@@ -1,318 +1,1287 @@
 {
-  "kind": "lesson",
-  "topic": "1.3",
-  "minutes": 35,
-  "hook": "Water from a glacier, from the ocean or from a hydrogen fuel cell is always 11.19% hydrogen by mass, never 10% or 12%. That fixed composition lets chemists work out the formula of a brand-new compound from nothing more than the masses of its elements. How does a list of mass percents turn into a formula?",
-  "goals": [
-    "Distinguish substances made of molecules from substances made of formula units",
-    "Explain the law of definite proportions in terms of atoms and use it to judge whether samples could be the same compound",
-    "Calculate the mass percent of each element in a compound from its formula",
-    "Determine an empirical formula from masses or mass percents, including ratios such as 1.5 or 1.33",
-    "Determine a molecular formula from an empirical formula and a molar mass",
-    "Determine formulas from combustion data and hydrate data, and predict the effect of lab errors"
-  ],
-  "builds": ["1.1"],
-  "sections": [
+ "kind": "lesson",
+ "topic": "1.3",
+ "minutes": 45,
+ "hook": "Water from a glacier, from the ocean or from a hydrogen fuel cell is always 11.19% hydrogen by mass, never 10% or 12%. That fixed composition lets chemists work out the formula of a brand-new compound from nothing more than the masses of its elements. How does a list of mass percents turn into a formula?",
+ "goals": [
+  "Distinguish substances made of molecules from substances made of formula units",
+  "Explain the law of definite proportions in terms of atoms and use it to judge whether samples could be the same compound",
+  "Calculate the mass percent of each element in a compound from its formula",
+  "Determine an empirical formula from masses or mass percents, including ratios such as 1.5 or 1.33",
+  "Determine a molecular formula from an empirical formula and a molar mass",
+  "Determine formulas from combustion data and hydrate data, and predict the effect of lab errors"
+ ],
+ "builds": [
+  "1.1"
+ ],
+ "sections": [
+  {
+   "heading": "Pure substances: molecules and formula units",
+   "body": "<p>A <b>pure substance</b> contains only one kind of particle, so every sample of it has the same composition and the same properties. Pure substances are either <b>elements</b> (one kind of atom, such as Fe or O<sub>2</sub>) or <b>compounds</b> (two or more elements chemically combined).</p><p>Compounds come in two structural types, and the formula means something slightly different for each:</p><ul><li><b>Molecular substances</b> are made of separate, identical molecules. Every molecule of water is H<sub>2</sub>O: two H atoms bonded to one O atom. The formula describes one real particle.</li><li><b>Ionic compounds</b> (and network solids such as SiO<sub>2</sub>) are not made of separate molecules. They are huge three-dimensional arrays of atoms or ions held together in a fixed ratio. In sodium chloride, each Na<sup>+</sup> ion is surrounded by Cl<sup>−</sup> ions and each Cl<sup>−</sup> by Na<sup>+</sup> ions, with no NaCl pairs that belong together. The formula NaCl describes a <b>formula unit</b>: the ratio of ions, one Na<sup>+</sup> for every Cl<sup>−</sup>.</li></ul><p>Either way, the ratio of atoms in a pure compound is fixed. That fixed ratio is what the rest of this lesson builds on.</p>",
+   "figures": [
     {
-      "heading": "Pure substances: molecules and formula units",
-      "body": "<p>A <b>pure substance</b> contains only one kind of particle, so every sample of it has the same composition and the same properties. Pure substances are either <b>elements</b> (one kind of atom, such as Fe or O<sub>2</sub>) or <b>compounds</b> (two or more elements chemically combined).</p><p>Compounds come in two structural types, and the formula means something slightly different for each:</p><ul><li><b>Molecular substances</b> are made of separate, identical molecules. Every molecule of water is H<sub>2</sub>O: two H atoms bonded to one O atom. The formula describes one real particle.</li><li><b>Ionic compounds</b> (and network solids such as SiO<sub>2</sub>) are not made of separate molecules. They are huge three-dimensional arrays of atoms or ions held together in a fixed ratio. In sodium chloride, each Na<sup>+</sup> ion is surrounded by Cl<sup>−</sup> ions and each Cl<sup>−</sup> by Na<sup>+</sup> ions, with no NaCl pairs that belong together. The formula NaCl describes a <b>formula unit</b>: the ratio of ions, one Na<sup>+</sup> for every Cl<sup>−</sup>.</li></ul><p>Either way, the ratio of atoms in a pure compound is fixed. That fixed ratio is what the rest of this lesson builds on.</p>",
-      "figures": [
+     "type": "particles",
+     "alt": "A box of water molecules, each one oxygen atom bonded to two hydrogen atoms in a bent shape; the molecules are separate from one another.",
+     "atoms": {
+      "O": {
+       "label": "O",
+       "size": 1.0,
+       "tone": 2
+      },
+      "H": {
+       "label": "H",
+       "size": 0.6,
+       "tone": 1
+      }
+     },
+     "boxes": [
+      {
+       "title": "Water: separate H<sub>2</sub>O molecules",
+       "layout": "gas",
+       "items": [
         {
-          "type": "particles",
-          "alt": "A box of water molecules, each one oxygen atom bonded to two hydrogen atoms in a bent shape; the molecules are separate from one another.",
-          "atoms": {
-            "O": { "label": "O", "size": 1.0, "tone": 2 },
-            "H": { "label": "H", "size": 0.6, "tone": 1 }
-          },
-          "boxes": [
-            { "title": "Water: separate H<sub>2</sub>O molecules", "layout": "gas", "items": [{ "mol": ["O", "H", "H"], "n": 6, "shape": "bent" }] }
-          ]
+         "mol": [
+          "O",
+          "H",
+          "H"
+         ],
+         "n": 6,
+         "shape": "bent"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "lattice",
+     "alt": "A grid of alternating sodium ions and chloride ions in sodium chloride. Every sodium ion is surrounded by chloride ions and every chloride ion by sodium ions; there are equal numbers of each and no separate molecules.",
+     "atoms": {
+      "Na": {
+       "label": "Na<sup>+</sup>",
+       "size": 0.7,
+       "tone": 3
+      },
+      "Cl": {
+       "label": "Cl<sup>−</sup>",
+       "size": 1.1,
+       "tone": 4
+      }
+     },
+     "rows": [
+      "Na Cl Na Cl Na Cl",
+      "Cl Na Cl Na Cl Na",
+      "Na Cl Na Cl Na Cl",
+      "Cl Na Cl Na Cl Na"
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "A molecular formula counts the atoms in one molecule; an ionic formula gives the fixed ratio of ions in a formula unit."
+   },
+   "covers": [
+    "1.3.A.1"
+   ]
+  },
+  {
+   "heading": "The law of definite proportions",
+   "body": "<p>Around 1800 the chemist Joseph Proust noticed that a given compound always contains its elements in the same proportions by mass, no matter how it was made or where it came from. This is the <b>law of definite proportions</b> (also called the law of constant composition): in any pure sample of a compound, the mass ratio of its elements is always the same.</p><p>The particle-level reason is simple. Every formula unit of magnesium oxide, MgO, contains one Mg atom (24.30 amu) and one O atom (16.00 amu). So in any sample, however large, the mass of magnesium divided by the mass of oxygen is 24.30/16.00 = 1.519, and magnesium makes up 24.30/40.30 = 60.30% of the mass. A bigger sample just has more formula units, each with the same composition, as the table shows.</p><p>Two consequences are used constantly:</p><ul><li>If two samples have <b>different</b> mass percents of an element (beyond experimental error), they cannot both be the same pure compound.</li><li>Samples with the <b>same</b> mass percents are consistent with being the same compound, but this alone does not prove it, because different compounds can share a composition (C<sub>2</sub>H<sub>2</sub> and C<sub>6</sub>H<sub>6</sub> are both 92.3% carbon).</li></ul><p>Different compounds of the same elements have different fixed ratios. Carbon monoxide, CO, contains 1.332 g of oxygen per gram of carbon; carbon dioxide, CO<sub>2</sub>, contains 2.664 g. Each value is fixed for its own compound. The graph shows this as a demonstration: plot the mass of oxygen against the mass of carbon for many samples, and every sample of CO falls on one straight line through the origin while every sample of CO<sub>2</sub> falls on a second line, exactly twice as steep. A fixed ratio <i>is</i> a straight line through the origin; a sample off both lines could not be either pure compound.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Three samples of pure magnesium oxide. A 0.500 g sample contains 0.301 g magnesium and 0.199 g oxygen. A 1.250 g sample contains 0.754 g magnesium and 0.496 g oxygen. A 4.000 g sample contains 2.412 g magnesium and 1.588 g oxygen. In every sample magnesium is 60.3 percent of the mass and the mass ratio of magnesium to oxygen is 1.52.",
+     "headers": [
+      "Mass of MgO sample",
+      "Mass of Mg",
+      "Mass of O",
+      "Mass % Mg",
+      "Mass Mg ÷ mass O"
+     ],
+     "rows": [
+      [
+       "0.500 g",
+       "0.301 g",
+       "0.199 g",
+       "60.3%",
+       "1.52"
+      ],
+      [
+       "1.250 g",
+       "0.754 g",
+       "0.496 g",
+       "60.3%",
+       "1.52"
+      ],
+      [
+       "4.000 g",
+       "2.412 g",
+       "1.588 g",
+       "60.3%",
+       "1.52"
+      ]
+     ],
+     "caption": "Different sample sizes, same composition: the law of definite proportions."
+    },
+    {
+     "type": "xy",
+     "alt": "Mass of oxygen plotted against mass of carbon for samples of two compounds. Carbon monoxide samples lie on a straight line through the origin with slope 1.332 (2.664 g O at 2.00 g C). Carbon dioxide samples lie on a second straight line through the origin with slope 2.664 (5.329 g O at 2.00 g C).",
+     "xLabel": "Mass of carbon (g)",
+     "yLabel": "Mass of oxygen (g)",
+     "x": {
+      "min": 0,
+      "max": 2,
+      "ticks": [
+       0,
+       0.5,
+       1,
+       1.5,
+       2
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 6,
+      "ticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "series": [
+      {
+       "name": "CO samples (slope 1.332)",
+       "pts": [
+        [
+         0.5,
+         0.666
+        ],
+        [
+         1.0,
+         1.332
+        ],
+        [
+         1.5,
+         1.998
+        ],
+        [
+         2.0,
+         2.664
+        ]
+       ],
+       "mode": "points"
+      },
+      {
+       "name": "CO fit",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         2.664
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      },
+      {
+       "name": "CO<sub>2</sub> samples (slope 2.664)",
+       "pts": [
+        [
+         0.5,
+         1.332
+        ],
+        [
+         1.0,
+         2.664
+        ],
+        [
+         1.5,
+         3.997
+        ],
+        [
+         2.0,
+         5.329
+        ]
+       ],
+       "mode": "points"
+      },
+      {
+       "name": "CO<sub>2</sub> fit",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         5.329
+        ]
+       ],
+       "mode": "line"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "covers": [
+    "1.3.A.2"
+   ]
+  },
+  {
+   "heading": "Mass percent from a formula",
+   "body": "<p>Because the composition is fixed, you can calculate the mass percent of each element directly from the formula. Use one mole of the compound as the sample:</p><p>mass percent of element = (number of atoms of the element × its atomic mass) ÷ (molar mass of the compound) × 100</p><p>For ammonium nitrate, NH<sub>4</sub>NO<sub>3</sub>, a common fertilizer: the molar mass is 2(14.01) + 4(1.008) + 3(16.00) = 80.05 g/mol, and the two N atoms contribute 28.02 g/mol, so</p><p>mass % N = 28.02 ÷ 80.05 × 100 = 35.00%</p><p>Remember to count <b>every</b> atom of the element: ammonium nitrate has one N in NH<sub>4</sub><sup>+</sup> and another in NO<sub>3</sub><sup>−</sup>. The mass percents of all the elements in a compound add up to 100% (within rounding). This is useful in two ways: to check your work, and to find a missing element, often oxygen, by subtracting the others from 100%.</p><p>Mass percent compares masses, not numbers of atoms. Water is only 11.19% hydrogen by mass even though two out of every three atoms in it are hydrogen atoms, because each H atom is so much lighter than the O atom.</p>",
+   "callout": {
+    "kind": "tip",
+    "text": "Mass percent is the same for every sample of a pure compound, so calculate it for 1 mol: the numbers come straight from the formula and the periodic table."
+   },
+   "covers": [
+    "1.3.A.2"
+   ]
+  },
+  {
+   "heading": "Empirical and molecular formulas",
+   "body": "<p>The <b>empirical formula</b> of a compound gives the <b>lowest whole-number ratio</b> of the atoms of its elements. The <b>molecular formula</b> gives the actual number of each kind of atom in one molecule. The molecular formula is always a whole-number multiple of the empirical formula, and the multiple can be 1.</p><ul><li>Glucose, C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>: divide every subscript by 6 to get the empirical formula CH<sub>2</sub>O.</li><li>Hydrogen peroxide, H<sub>2</sub>O<sub>2</sub>: empirical formula HO.</li><li>Water, H<sub>2</sub>O: the subscripts 2 and 1 cannot be reduced, so the empirical and molecular formulas are the same.</li></ul><p>Two facts follow. First, mass data can give only the empirical formula, because a compound's mass percents depend only on its atom ratio: C<sub>2</sub>H<sub>2</sub> and C<sub>6</sub>H<sub>6</sub> have identical mass percents. The structures drawn below are completely different molecules, yet both have one H atom per C atom. To get the molecular formula you also need the molar mass. Second, formulas of ionic compounds are always empirical formulas, because they describe a ratio of ions rather than a molecule. That is why magnesium oxide is written MgO, never Mg<sub>2</sub>O<sub>2</sub>.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Molecular and empirical formulas. Water: H2O and H2O, multiple 1. Hydrogen peroxide: H2O2 and HO, multiple 2. Acetylene: C2H2 and CH, multiple 2. Benzene: C6H6 and CH, multiple 6. Glucose: C6H12O6 and CH2O, multiple 6. Sodium chloride: no molecules, empirical formula NaCl.",
+     "headers": [
+      "Substance",
+      "Molecular formula",
+      "Empirical formula",
+      "Multiple"
+     ],
+     "rows": [
+      [
+       "water",
+       "H<sub>2</sub>O",
+       "H<sub>2</sub>O",
+       "1"
+      ],
+      [
+       "hydrogen peroxide",
+       "H<sub>2</sub>O<sub>2</sub>",
+       "HO",
+       "2"
+      ],
+      [
+       "acetylene",
+       "C<sub>2</sub>H<sub>2</sub>",
+       "CH",
+       "2"
+      ],
+      [
+       "benzene",
+       "C<sub>6</sub>H<sub>6</sub>",
+       "CH",
+       "6"
+      ],
+      [
+       "glucose",
+       "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>",
+       "CH<sub>2</sub>O",
+       "6"
+      ],
+      [
+       "sodium chloride (ionic)",
+       "none: no molecules",
+       "NaCl",
+       "—"
+      ]
+     ]
+    },
+    {
+     "type": "lewis",
+     "alt": "Structural formulas of acetylene and benzene. Acetylene, C2H2, is a straight chain H–C≡C–H with a triple bond between the carbons. Benzene, C6H6, is a ring of six carbon atoms with alternating single and double bonds, each carbon bonded to one hydrogen. Both have one H atom for every C atom, so both have the empirical formula CH.",
+     "resonance": false,
+     "structures": [
+      {
+       "label": "acetylene, C<sub>2</sub>H<sub>2</sub>",
+       "atoms": [
+        {
+         "el": "H",
+         "x": -1.5,
+         "y": 0
         },
         {
-          "type": "lattice",
-          "alt": "A grid of alternating sodium ions and chloride ions in sodium chloride. Every sodium ion is surrounded by chloride ions and every chloride ion by sodium ions; there are equal numbers of each and no separate molecules.",
-          "atoms": {
-            "Na": { "label": "Na<sup>+</sup>", "size": 0.7, "tone": 3 },
-            "Cl": { "label": "Cl<sup>−</sup>", "size": 1.1, "tone": 4 }
-          },
-          "rows": ["Na Cl Na Cl Na Cl", "Cl Na Cl Na Cl Na", "Na Cl Na Cl Na Cl", "Cl Na Cl Na Cl Na"]
-        }
-      ],
-      "callout": {
-        "kind": "key",
-        "text": "A molecular formula counts the atoms in one molecule; an ionic formula gives the fixed ratio of ions in a formula unit."
-      },
-      "covers": ["1.3.A.1"]
-    },
-    {
-      "heading": "The law of definite proportions",
-      "body": "<p>Around 1800 the chemist Joseph Proust noticed that a given compound always contains its elements in the same proportions by mass, no matter how it was made or where it came from. This is the <b>law of definite proportions</b> (also called the law of constant composition): in any pure sample of a compound, the mass ratio of its elements is always the same.</p><p>The particle-level reason is simple. Every formula unit of magnesium oxide, MgO, contains one Mg atom (24.30 amu) and one O atom (16.00 amu). So in any sample, however large, the mass of magnesium divided by the mass of oxygen is 24.30/16.00 = 1.519, and magnesium makes up 24.30/40.30 = 60.30% of the mass. A bigger sample just has more formula units, each with the same composition, as the table shows.</p><p>Two consequences are used constantly:</p><ul><li>If two samples have <b>different</b> mass percents of an element (beyond experimental error), they cannot both be the same pure compound.</li><li>Samples with the <b>same</b> mass percents are consistent with being the same compound, but this alone does not prove it, because different compounds can share a composition (C<sub>2</sub>H<sub>2</sub> and C<sub>6</sub>H<sub>6</sub> are both 92.3% carbon).</li></ul><p>Different compounds of the same elements have different fixed ratios. Carbon monoxide, CO, contains 1.332 g of oxygen per gram of carbon; carbon dioxide, CO<sub>2</sub>, contains 2.664 g. Each value is fixed for its own compound.</p>",
-      "figures": [
+         "el": "C",
+         "x": -0.5,
+         "y": 0
+        },
         {
-          "type": "table",
-          "alt": "Three samples of pure magnesium oxide. A 0.500 g sample contains 0.301 g magnesium and 0.199 g oxygen. A 1.250 g sample contains 0.754 g magnesium and 0.496 g oxygen. A 4.000 g sample contains 2.412 g magnesium and 1.588 g oxygen. In every sample magnesium is 60.3 percent of the mass and the mass ratio of magnesium to oxygen is 1.52.",
-          "headers": ["Mass of MgO sample", "Mass of Mg", "Mass of O", "Mass % Mg", "Mass Mg ÷ mass O"],
-          "rows": [
-            ["0.500 g", "0.301 g", "0.199 g", "60.3%", "1.52"],
-            ["1.250 g", "0.754 g", "0.496 g", "60.3%", "1.52"],
-            ["4.000 g", "2.412 g", "1.588 g", "60.3%", "1.52"]
-          ],
-          "caption": "Different sample sizes, same composition: the law of definite proportions."
-        }
-      ],
-      "covers": ["1.3.A.2"]
-    },
-    {
-      "heading": "Mass percent from a formula",
-      "body": "<p>Because the composition is fixed, you can calculate the mass percent of each element directly from the formula. Use one mole of the compound as the sample:</p><p>mass percent of element = (number of atoms of the element × its atomic mass) ÷ (molar mass of the compound) × 100</p><p>For ammonium nitrate, NH<sub>4</sub>NO<sub>3</sub>, a common fertilizer: the molar mass is 2(14.01) + 4(1.008) + 3(16.00) = 80.05 g/mol, and the two N atoms contribute 28.02 g/mol, so</p><p>mass % N = 28.02 ÷ 80.05 × 100 = 35.00%</p><p>Remember to count <b>every</b> atom of the element: ammonium nitrate has one N in NH<sub>4</sub><sup>+</sup> and another in NO<sub>3</sub><sup>−</sup>. The mass percents of all the elements in a compound add up to 100% (within rounding). This is useful in two ways: to check your work, and to find a missing element, often oxygen, by subtracting the others from 100%.</p><p>Mass percent compares masses, not numbers of atoms. Water is only 11.19% hydrogen by mass even though two out of every three atoms in it are hydrogen atoms, because each H atom is so much lighter than the O atom.</p>",
-      "callout": {
-        "kind": "tip",
-        "text": "Mass percent is the same for every sample of a pure compound, so calculate it for 1 mol: the numbers come straight from the formula and the periodic table."
-      },
-      "covers": ["1.3.A.2"]
-    },
-    {
-      "heading": "Empirical and molecular formulas",
-      "body": "<p>The <b>empirical formula</b> of a compound gives the <b>lowest whole-number ratio</b> of the atoms of its elements. The <b>molecular formula</b> gives the actual number of each kind of atom in one molecule. The molecular formula is always a whole-number multiple of the empirical formula, and the multiple can be 1.</p><ul><li>Glucose, C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>: divide every subscript by 6 to get the empirical formula CH<sub>2</sub>O.</li><li>Hydrogen peroxide, H<sub>2</sub>O<sub>2</sub>: empirical formula HO.</li><li>Water, H<sub>2</sub>O: the subscripts 2 and 1 cannot be reduced, so the empirical and molecular formulas are the same.</li></ul><p>Two facts follow. First, mass data can give only the empirical formula, because a compound's mass percents depend only on its atom ratio: C<sub>2</sub>H<sub>2</sub> and C<sub>6</sub>H<sub>6</sub> have identical mass percents. To get the molecular formula you also need the molar mass. Second, formulas of ionic compounds are always empirical formulas, because they describe a ratio of ions rather than a molecule. That is why magnesium oxide is written MgO, never Mg<sub>2</sub>O<sub>2</sub>.</p>",
-      "figures": [
+         "el": "C",
+         "x": 0.5,
+         "y": 0
+        },
         {
-          "type": "table",
-          "alt": "Molecular and empirical formulas. Water: H2O and H2O, multiple 1. Hydrogen peroxide: H2O2 and HO, multiple 2. Acetylene: C2H2 and CH, multiple 2. Benzene: C6H6 and CH, multiple 6. Glucose: C6H12O6 and CH2O, multiple 6. Sodium chloride: no molecules, empirical formula NaCl.",
-          "headers": ["Substance", "Molecular formula", "Empirical formula", "Multiple"],
-          "rows": [
-            ["water", "H<sub>2</sub>O", "H<sub>2</sub>O", "1"],
-            ["hydrogen peroxide", "H<sub>2</sub>O<sub>2</sub>", "HO", "2"],
-            ["acetylene", "C<sub>2</sub>H<sub>2</sub>", "CH", "2"],
-            ["benzene", "C<sub>6</sub>H<sub>6</sub>", "CH", "6"],
-            ["glucose", "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>", "CH<sub>2</sub>O", "6"],
-            ["sodium chloride (ionic)", "none: no molecules", "NaCl", "—"]
-          ]
+         "el": "H",
+         "x": 1.5,
+         "y": 0
         }
-      ],
-      "callout": {
-        "kind": "warning",
-        "text": "Different compounds can have the same empirical formula (acetylene and benzene are both CH), so an empirical formula alone cannot identify a molecular compound."
+       ],
+       "bonds": [
+        [
+         0,
+         1,
+         1
+        ],
+        [
+         1,
+         2,
+         3
+        ],
+        [
+         2,
+         3,
+         1
+        ]
+       ]
       },
-      "covers": ["1.3.A.3", "1.3.A.1"]
-    },
-    {
-      "heading": "Finding an empirical formula from mass data",
-      "body": "<p>Subscripts count atoms, so an empirical formula is a <b>mole ratio</b>, never a mass ratio. The method converts masses into moles and then into the simplest whole-number ratio:</p><ol><li><b>Get a mass for each element.</b> If you are given mass percents, assume a 100 g sample, so that 40.0% becomes 40.0 g.</li><li><b>Convert each mass to moles</b> by dividing by that element's atomic mass. Keep at least three significant figures.</li><li><b>Divide every mole value by the smallest one.</b> The smallest becomes 1.</li><li><b>Make whole numbers.</b> A value within about 0.1 of a whole number (such as 1.98 or 3.04) is rounded; the small difference is experimental error. A value such as 1.50, 1.33 or 1.25 is <b>not</b> rounded: multiply <b>every</b> value by the smallest integer that makes them all whole, using the table.</li><li><b>Write the formula</b> with these whole numbers as subscripts, and check it by calculating its mass percents.</li></ol><p>Organize the work in a small table with one row per element and columns for mass, moles, moles ÷ smallest, and whole number. Worked examples 2 and 3 use this layout.</p>",
-      "figures": [
+      {
+       "label": "benzene, C<sub>6</sub>H<sub>6</sub>",
+       "atoms": [
         {
-          "type": "table",
-          "alt": "Clearing decimals in mole ratios. A ratio ending in .50 is multiplied by 2. Ratios ending in .33 or .67 are multiplied by 3. Ratios ending in .25 or .75 are multiplied by 4. A ratio ending in .20 is multiplied by 5. For example, 1 to 1.33 times 3 gives 3 to 4.",
-          "headers": ["Ratio ends in about", "Multiply every value by", "Example"],
-          "rows": [
-            [".50", "2", "1 : 1.50 → 2 : 3"],
-            [".33 or .67", "3", "1 : 1.33 → 3 : 4; 1 : 1.67 → 3 : 5"],
-            [".25 or .75", "4", "1 : 1.25 → 4 : 5; 1 : 1.75 → 4 : 7"],
-            [".20", "5", "1 : 1.20 → 5 : 6"]
-          ],
-          "caption": "Never round 1.5 to 2 or 1.33 to 1: multiply all the values instead."
+         "el": "C",
+         "x": 0.0,
+         "y": 1.0
+        },
+        {
+         "el": "C",
+         "x": 0.866,
+         "y": 0.5
+        },
+        {
+         "el": "C",
+         "x": 0.866,
+         "y": -0.5
+        },
+        {
+         "el": "C",
+         "x": 0.0,
+         "y": -1.0
+        },
+        {
+         "el": "C",
+         "x": -0.866,
+         "y": -0.5
+        },
+        {
+         "el": "C",
+         "x": -0.866,
+         "y": 0.5
+        },
+        {
+         "el": "H",
+         "x": 0.0,
+         "y": 1.9
+        },
+        {
+         "el": "H",
+         "x": 1.645,
+         "y": 0.95
+        },
+        {
+         "el": "H",
+         "x": 1.645,
+         "y": -0.95
+        },
+        {
+         "el": "H",
+         "x": 0.0,
+         "y": -1.9
+        },
+        {
+         "el": "H",
+         "x": -1.645,
+         "y": -0.95
+        },
+        {
+         "el": "H",
+         "x": -1.645,
+         "y": 0.95
         }
-      ],
-      "covers": ["1.3.A.1", "1.3.A.3"]
-    },
-    {
-      "heading": "From empirical formula to molecular formula",
-      "body": "<p>Since the molecular formula is a whole-number multiple of the empirical formula, its molar mass is the same multiple of the empirical formula mass. So:</p><p>multiple (n) = molar mass of the compound ÷ empirical formula mass</p><p>Then multiply every subscript in the empirical formula by n.</p><p>For example, a compound with empirical formula CH<sub>2</sub>O (12.01 + 2(1.008) + 16.00 = 30.03 g/mol) and a measured molar mass of 90.1 g/mol has n = 90.1 ÷ 30.03 = 3.00, so its molecular formula is C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>.</p><p>The multiple must come out very close to a whole number. If it does not (for example 2.5), recheck the empirical formula: a ratio was probably rounded too early. The molar mass itself must be given in the problem or determined from other data, such as a gas density (Unit 3).</p>",
-      "covers": ["1.3.A.3"]
-    },
-    {
-      "heading": "Combustion analysis",
-      "body": "<p>For compounds that contain carbon and hydrogen (and possibly oxygen), chemists often find the composition by burning a weighed sample in excess oxygen and weighing the products. Every carbon atom ends up in a CO<sub>2</sub> molecule and every hydrogen atom in an H<sub>2</sub>O molecule:</p><ul><li>mol C in the sample = mol CO<sub>2</sub> produced (one C per CO<sub>2</sub>)</li><li>mol H in the sample = 2 × mol H<sub>2</sub>O produced (two H per H<sub>2</sub>O)</li><li>mass of O in the sample = mass of sample − mass of C − mass of H</li></ul><p>Oxygen must be found <b>by difference</b>, because the oxygen atoms in the CO<sub>2</sub> and H<sub>2</sub>O came partly from the O<sub>2</sub> gas used for burning.</p><p>Example: 0.2500 g of a compound of C, H and O burns to give 0.3664 g CO<sub>2</sub> and 0.1500 g H<sub>2</sub>O.</p><ul><li>C: 0.3664 g ÷ 44.01 g/mol = 0.008325 mol CO<sub>2</sub> = 0.008325 mol C, which is 0.1000 g C.</li><li>H: 0.1500 g ÷ 18.02 g/mol = 0.008324 mol H<sub>2</sub>O; × 2 = 0.01665 mol H, which is 0.01678 g H.</li><li>O: 0.2500 − 0.1000 − 0.0168 = 0.1332 g O; ÷ 16.00 g/mol = 0.008326 mol O.</li><li>Ratio C : H : O = 0.008325 : 0.01665 : 0.008326 = 1 : 2.00 : 1.00, so the empirical formula is CH<sub>2</sub>O.</li></ul>",
-      "callout": {
-        "kind": "warning",
-        "text": "Each H<sub>2</sub>O contains two H atoms: multiply the moles of water by 2. And never take the compound's oxygen from the masses of CO<sub>2</sub> and H<sub>2</sub>O."
-      },
-      "covers": ["1.3.A.1"]
-    },
-    {
-      "heading": "Hydrates and what lab errors do",
-      "body": "<p>A <b>hydrate</b> is an ionic compound with a fixed number of water molecules built into its crystals, written with a dot: CuSO<sub>4</sub>·5H<sub>2</sub>O contains five water molecules per CuSO<sub>4</sub> formula unit. It obeys the law of definite proportions like any compound. Heating drives off the water and leaves the <b>anhydrous</b> salt (here, white CuSO<sub>4</sub> from blue CuSO<sub>4</sub>·5H<sub>2</sub>O).</p><p>To find x in salt·xH<sub>2</sub>O:</p><ol><li>Weigh the hydrate, heat it, cool it and weigh it again. Repeat until two masses agree (<b>heating to constant mass</b>), which shows that all the water is gone.</li><li>Mass of water = mass of hydrate − mass of anhydrous salt.</li><li>Convert both to moles: water with 18.02 g/mol, the salt with its own molar mass.</li><li>x = mol H<sub>2</sub>O ÷ mol anhydrous salt, rounded to a whole number.</li></ol><p>The exam often asks how an error changes the result. Trace the error through the calculation one quantity at a time:</p><ul><li><b>Incomplete heating</b> (or moisture reabsorbed before weighing): the final mass is too high, so the calculated mass of water is too small, the moles of salt are too large, and x comes out <b>too low</b>.</li><li><b>Spattering</b> (solid lost from the crucible during heating): the final mass is too low, so the apparent mass of water is too large, and x comes out <b>too high</b>.</li></ul>",
-      "callout": {
-        "kind": "exam",
-        "text": "For error questions, state which measured mass is wrong and in which direction, then follow it step by step to the calculated result."
-      },
-      "covers": ["1.3.A.1", "1.3.A.2"]
+       ],
+       "bonds": [
+        [
+         0,
+         1,
+         2
+        ],
+        [
+         1,
+         2,
+         1
+        ],
+        [
+         2,
+         3,
+         2
+        ],
+        [
+         3,
+         4,
+         1
+        ],
+        [
+         4,
+         5,
+         2
+        ],
+        [
+         5,
+         0,
+         1
+        ],
+        [
+         0,
+         6,
+         1
+        ],
+        [
+         1,
+         7,
+         1
+        ],
+        [
+         2,
+         8,
+         1
+        ],
+        [
+         3,
+         9,
+         1
+        ],
+        [
+         4,
+         10,
+         1
+        ],
+        [
+         5,
+         11,
+         1
+        ]
+       ]
+      }
+     ]
     }
-  ],
-  "terms": [
-    { "term": "pure substance", "def": "Matter made of only one kind of particle (one element or one compound), with a fixed composition." },
-    { "term": "compound", "def": "A pure substance made of two or more elements chemically combined in a fixed ratio." },
-    { "term": "formula unit", "def": "The simplest ratio of ions (or atoms) in an ionic compound or network solid, which has no separate molecules; for example, one Na<sup>+</sup> and one Cl<sup>−</sup> for NaCl." },
-    { "term": "law of definite proportions", "def": "Any pure sample of a given compound contains its elements in the same ratio by mass." },
-    { "term": "mass percent (of an element)", "def": "The mass of an element in a compound divided by the mass of the compound, × 100; fixed for a pure compound." },
-    { "term": "empirical formula", "def": "The formula that gives the lowest whole-number ratio of the atoms of each element in a compound." },
-    { "term": "molecular formula", "def": "The formula that gives the actual number of atoms of each element in one molecule; a whole-number multiple of the empirical formula." },
-    { "term": "empirical formula mass", "def": "The sum of the atomic masses in the empirical formula, in g/mol." },
-    { "term": "combustion analysis", "def": "Burning a weighed sample in excess O<sub>2</sub> and weighing the CO<sub>2</sub> and H<sub>2</sub>O formed to find the masses of C and H in the sample." },
-    { "term": "hydrate", "def": "An ionic compound whose crystals contain a fixed number of water molecules per formula unit, written salt·xH<sub>2</sub>O." },
-    { "term": "anhydrous", "def": "Without water: the salt left after all the water of a hydrate has been driven off." },
-    { "term": "heating to constant mass", "def": "Repeating heating, cooling and weighing until two successive masses agree, to show that the reaction (or water loss) is complete." }
-  ],
-  "examples": [
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Different compounds can have the same empirical formula (acetylene and benzene are both CH), so an empirical formula alone cannot identify a molecular compound."
+   },
+   "covers": [
+    "1.3.A.3",
+    "1.3.A.1"
+   ]
+  },
+  {
+   "heading": "Finding an empirical formula from mass data",
+   "body": "<p>Subscripts count atoms, so an empirical formula is a <b>mole ratio</b>, never a mass ratio. The diagram shows why the difference matters: four SO<sub>2</sub> molecules contain 4 S atoms (4 × 32.06 = 128.24 amu) and 8 O atoms (8 × 16.00 = 128.00 amu). The masses of sulfur and oxygen are almost equal, so the compound is about 50% S by mass, yet there are twice as many O atoms as S atoms, because each O atom is half as heavy. The method converts masses into moles and then into the simplest whole-number ratio:</p><ol><li><b>Get a mass for each element.</b> If you are given mass percents, assume a 100 g sample, so that 40.0% becomes 40.0 g.</li><li><b>Convert each mass to moles</b> by dividing by that element's atomic mass. Keep at least three significant figures.</li><li><b>Divide every mole value by the smallest one.</b> The smallest becomes 1.</li><li><b>Make whole numbers.</b> A value within about 0.1 of a whole number (such as 1.98 or 3.04) is rounded; the small difference is experimental error. A value such as 1.50, 1.33 or 1.25 is <b>not</b> rounded: multiply <b>every</b> value by the smallest integer that makes them all whole, using the table.</li><li><b>Write the formula</b> with these whole numbers as subscripts, and check it by calculating its mass percents.</li></ol><p>Organize the work in a small table with one row per element and columns for mass, moles, moles ÷ smallest, and whole number. Worked examples 2 and 3 use this layout.</p>",
+   "figures": [
     {
-      "title": "Could these be the same compound?",
-      "problem": "<p>Two white solids are prepared by different methods. A 2.00 g sample of solid 1 contains 0.722 g of calcium, and the rest is chlorine. A 5.00 g sample of solid 2 contains 1.806 g of calcium, and the rest is chlorine. Do the data support the claim that both solids are the same pure compound? Justify your answer.</p>",
-      "steps": [
-        "<p>Calculate the mass percent of calcium in each sample so that samples of different sizes can be compared: solid 1: 0.722 ÷ 2.00 × 100 = 36.1% Ca; solid 2: 1.806 ÷ 5.00 × 100 = 36.1% Ca.</p>",
-        "<p>Compare with a candidate formula. For CaCl<sub>2</sub>: 40.08 ÷ (40.08 + 2 × 35.45) × 100 = 40.08 ÷ 110.98 × 100 = 36.1% Ca.</p>",
-        "<p>Claim and reasoning: yes, the data support the claim. By the law of definite proportions, every sample of a pure compound has the same mass ratio of its elements, because every formula unit has the same composition. Both samples are 36.1% calcium by mass, which also matches the composition of CaCl<sub>2</sub>.</p>",
-        "<p>Note the limit of the evidence: equal composition is consistent with one compound but does not prove it. Had the percents differed (beyond experimental error), that would have proved the solids are not the same pure compound.</p>"
-      ],
-      "answer": "Yes: both samples are 36.1% Ca by mass, as the law of definite proportions requires for one pure compound (consistent with CaCl<sub>2</sub>)."
-    },
-    {
-      "title": "Empirical formula with a ratio of 1.5",
-      "problem": "<p>An oxide of iron is 69.94% iron and 30.06% oxygen by mass. Determine its empirical formula.</p>",
-      "figures": [
+     "type": "particles",
+     "alt": "Four sulfur dioxide molecules, each a sulfur atom bonded to two oxygen atoms in a bent shape: 4 sulfur atoms and 8 oxygen atoms in all. The sulfur and the oxygen have almost equal total masses, but there are twice as many oxygen atoms.",
+     "atoms": {
+      "S": {
+       "label": "S",
+       "size": 1.1,
+       "tone": 4
+      },
+      "O": {
+       "label": "O",
+       "size": 0.85,
+       "tone": 2
+      }
+     },
+     "boxes": [
+      {
+       "title": "4 SO<sub>2</sub>: 4 S atoms, 8 O atoms",
+       "layout": "gas",
+       "items": [
         {
-          "type": "table",
-          "alt": "Empirical formula table for the iron oxide. Iron: 69.94 g, 1.252 mol, ratio 1.000, times 2 gives 2. Oxygen: 30.06 g, 1.879 mol, ratio 1.500, times 2 gives 3. Empirical formula Fe2O3.",
-          "headers": ["Element", "Mass in 100 g", "Moles", "÷ smallest", "× 2"],
-          "rows": [
-            ["Fe", "69.94 g", "69.94 ÷ 55.85 = 1.252", "1.000", "2"],
-            ["O", "30.06 g", "30.06 ÷ 16.00 = 1.879", "1.500", "3"]
-          ]
+         "mol": [
+          "S",
+          "O",
+          "O"
+         ],
+         "n": 4,
+         "shape": "bent"
         }
-      ],
-      "steps": [
-        "<p>Assume a 100 g sample, so the sample contains 69.94 g Fe and 30.06 g O.</p>",
-        "<p>Convert each mass to moles: Fe: 69.94 g ÷ 55.85 g/mol = 1.252 mol; O: 30.06 g ÷ 16.00 g/mol = 1.879 mol.</p>",
-        "<p>Divide by the smallest value (1.252): Fe = 1.000; O = 1.879 ÷ 1.252 = 1.500.</p>",
-        "<p>1.500 is not within 0.1 of a whole number, so do not round it. Multiply both values by 2: Fe = 2, O = 3.</p>",
-        "<p>Check: Fe<sub>2</sub>O<sub>3</sub> has 2(55.85) ÷ [2(55.85) + 3(16.00)] × 100 = 111.70 ÷ 159.70 × 100 = 69.94% Fe, matching the data.</p>"
-      ],
-      "answer": "The empirical formula is Fe<sub>2</sub>O<sub>3</sub>."
+       ]
+      }
+     ]
     },
     {
-      "title": "Empirical and molecular formula of a hydrocarbon",
-      "problem": "<p>A hydrocarbon (a compound of only carbon and hydrogen) is 89.94% C and 10.06% H by mass. Its molar mass is 120.2 g/mol. Determine its empirical and molecular formulas.</p>",
-      "steps": [
-        "<p>Assume 100 g: 89.94 g C and 10.06 g H.</p>",
-        "<p>Convert to moles: C: 89.94 ÷ 12.01 = 7.489 mol; H: 10.06 ÷ 1.008 = 9.980 mol.</p>",
-        "<p>Divide by the smallest (7.489): C = 1.000; H = 9.980 ÷ 7.489 = 1.333.</p>",
-        "<p>1.333 is one and one third, so multiply both values by 3: C = 3, H = 4.00. The empirical formula is C<sub>3</sub>H<sub>4</sub>. (Rounding 1.333 to 1 would give CH, a different compound with 92.3% C, which does not match the data.)</p>",
-        "<p>Calculate the empirical formula mass: 3(12.01) + 4(1.008) = 40.06 g/mol.</p>",
-        "<p>Find the multiple: n = 120.2 ÷ 40.06 = 3.00.</p>",
-        "<p>Multiply every subscript by 3: C<sub>9</sub>H<sub>12</sub>, whose molar mass, 9(12.01) + 12(1.008) = 120.19 g/mol, matches the data.</p>"
+     "type": "table",
+     "alt": "Clearing decimals in mole ratios. A ratio ending in .50 is multiplied by 2. Ratios ending in .33 or .67 are multiplied by 3. Ratios ending in .25 or .75 are multiplied by 4. A ratio ending in .20 is multiplied by 5. For example, 1 to 1.33 times 3 gives 3 to 4.",
+     "headers": [
+      "Ratio ends in about",
+      "Multiply every value by",
+      "Example"
+     ],
+     "rows": [
+      [
+       ".50",
+       "2",
+       "1 : 1.50 → 2 : 3"
       ],
-      "answer": "Empirical formula C<sub>3</sub>H<sub>4</sub>; molecular formula C<sub>9</sub>H<sub>12</sub>"
-    },
-    {
-      "title": "Formula of a hydrate, and the effect of an error",
-      "problem": "<p>A student heats 2.50 g of blue hydrated copper(II) sulfate, CuSO<sub>4</sub>·xH<sub>2</sub>O, to constant mass. The white anhydrous CuSO<sub>4</sub> that remains has a mass of 1.60 g. (a) Determine x. (b) Another student stops heating too early, while some water remains. Is that student's value of x too high or too low? Justify your answer.</p>",
-      "steps": [
-        "<p>(a) Find the mass of water driven off: 2.50 g − 1.60 g = 0.90 g H<sub>2</sub>O.</p>",
-        "<p>Convert the water to moles: 0.90 g ÷ 18.02 g/mol = 0.04994 mol H<sub>2</sub>O (carry extra digits until the end).</p>",
-        "<p>Convert the anhydrous salt to moles: M(CuSO<sub>4</sub>) = 63.55 + 32.06 + 4(16.00) = 159.61 g/mol, so 1.60 g ÷ 159.61 g/mol = 0.01002 mol CuSO<sub>4</sub>.</p>",
-        "<p>Divide: x = 0.04994 ÷ 0.01002 = 4.98, which rounds to 5. The formula is CuSO<sub>4</sub>·5H<sub>2</sub>O.</p>",
-        "<p>(b) Identify the wrong measurement: water left in the solid makes the final mass too large.</p>",
-        "<p>Follow it through: a final mass that is too large makes the calculated mass of water (hydrate − residue) too small, so the moles of water are too small, while the moles of \"CuSO<sub>4</sub>\" calculated from the too-large residue are too large. A smaller numerator divided by a larger denominator gives an x that is <b>too low</b>. For example, a residue of 1.68 g would give x = 4.32.</p>"
+      [
+       ".33 or .67",
+       "3",
+       "1 : 1.33 → 3 : 4; 1 : 1.67 → 3 : 5"
       ],
-      "answer": "(a) x = 5, CuSO<sub>4</sub>·5H<sub>2</sub>O; (b) too low, because the residue's mass is too high, so the water lost appears too small."
+      [
+       ".25 or .75",
+       "4",
+       "1 : 1.25 → 4 : 5; 1 : 1.75 → 4 : 7"
+      ],
+      [
+       ".20",
+       "5",
+       "1 : 1.20 → 5 : 6"
+      ]
+     ],
+     "caption": "Never round 1.5 to 2 or 1.33 to 1: multiply all the values instead."
     }
-  ],
-  "mistakes": [
-    { "wrong": "Using the mass percents (or the masses) directly as subscripts, for example writing Fe<sub>70</sub>O<sub>30</sub> or Fe<sub>7</sub>O<sub>3</sub>.", "right": "Subscripts count atoms: convert every mass to moles first, then find the simplest whole-number mole ratio." },
-    { "wrong": "Rounding a mole ratio of 1.5 to 2 or 1.33 to 1.", "right": "Round only values within about 0.1 of a whole number; otherwise multiply every value by 2 (for .5), 3 (for .33 or .67) or 4 (for .25 or .75)." },
-    { "wrong": "Rounding mole values to one or two significant figures in the middle of the calculation.", "right": "Keep at least three significant figures until the final ratio, so that 1.33 is not confused with 1.3 or 1.5." },
-    { "wrong": "Thinking the empirical formula of a molecular compound is its molecular formula.", "right": "Mass data give only the lowest ratio; you need the molar mass to find the multiple n = molar mass ÷ empirical formula mass." },
-    { "wrong": "Writing an ionic compound with a non-reduced formula such as Mg<sub>2</sub>O<sub>2</sub>.", "right": "Ionic formulas are always the lowest whole-number ratio of ions: MgO." },
-    { "wrong": "In combustion analysis, using mol H = mol H<sub>2</sub>O, or finding the compound's oxygen from the CO<sub>2</sub> and H<sub>2</sub>O.", "right": "mol H = 2 × mol H<sub>2</sub>O, and the mass of O in the sample is found by difference: sample − C − H." },
-    { "wrong": "In a hydrate problem, using the mass of the hydrate (instead of the anhydrous residue) to calculate the moles of salt.", "right": "x = mol of water lost ÷ mol of anhydrous salt remaining; both come from the masses after heating." },
-    { "wrong": "Getting the direction of a lab error backwards.", "right": "Name the measured mass that is wrong, say whether it is too high or too low, and follow it through each step to the final result." }
-  ],
-  "details": [
-    "When given mass percents, assume a 100 g sample: each percent becomes a mass in grams.",
-    "The mass percents of all the elements in a compound add up to 100% (within rounding); the missing element, often oxygen, can be found by difference.",
-    "Mass percent depends only on the formula, never on the size of the sample.",
-    "Empirical formulas come from mass data; molecular formulas also need the molar mass. The multiple n = molar mass ÷ empirical formula mass must be very close to a whole number.",
-    "Decimals in mole ratios: .50 → × 2; .33 or .67 → × 3; .25 or .75 → × 4; .20 → × 5. Multiply every value, not just the one with the decimal.",
-    "Formulas of ionic compounds and network solids are always empirical formulas (formula units).",
-    "Different compounds can have the same empirical formula (C<sub>2</sub>H<sub>2</sub> and C<sub>6</sub>H<sub>6</sub> are both CH) and therefore identical mass percents.",
-    "Different compounds of the same elements (CO and CO<sub>2</sub>) have different mass ratios, each one fixed.",
-    "The law of definite proportions applies to pure compounds, not to mixtures, whose composition can vary (topic 1.4).",
-    "In combustion analysis, mol C = mol CO<sub>2</sub> and mol H = 2 × mol H<sub>2</sub>O; oxygen in the sample is found by difference.",
-    "Heating to constant mass means repeating heating and weighing until two successive masses agree.",
-    "Hydrate errors: water left behind or reabsorbed gives x too low; solid lost by spattering gives x too high.",
-    "The dot in CuSO<sub>4</sub>·5H<sub>2</sub>O means the water is part of the formula unit: include 5 × 18.02 g/mol in the molar mass."
-  ],
-  "exam": "<p>Topic 1.3 shows up in both sections. Multiple-choice questions ask you to pick the empirical formula from mass or percent data (the trap choices come from rounding 1.5 or 1.33, or from using mass ratios as subscripts), to calculate a mass percent from a formula, to choose which compounds share an empirical formula, or to decide whether data are consistent with one pure compound. Free-response questions often embed this topic in a lab: a hydrate heated to constant mass, a metal burned to form an oxide, or a combustion analysis, followed by a question about how an error (incomplete heating, spattering, a wet sample) changes the calculated result. To earn the points, show the conversion from mass to moles for each element, show the ratio, state the multiplier when you use one, and for error questions name the measured quantity that is wrong, its direction, and its effect on the final result.</p>",
-  "checks": [
+   ],
+   "covers": [
+    "1.3.A.1",
+    "1.3.A.3"
+   ]
+  },
+  {
+   "heading": "From empirical formula to molecular formula",
+   "body": "<p>Since the molecular formula is a whole-number multiple of the empirical formula, its molar mass is the same multiple of the empirical formula mass. So:</p><p>multiple (n) = molar mass of the compound ÷ empirical formula mass</p><p>Then multiply every subscript in the empirical formula by n.</p><p>For example, a compound with empirical formula CH<sub>2</sub>O (12.01 + 2(1.008) + 16.00 = 30.03 g/mol) and a measured molar mass of 90.1 g/mol has n = 90.1 ÷ 30.03 = 3.00, so its molecular formula is C<sub>3</sub>H<sub>6</sub>O<sub>3</sub>.</p><p>The multiple must come out very close to a whole number. If it does not (for example 2.5), recheck the empirical formula: a ratio was probably rounded too early. The molar mass itself must be given in the problem or determined from other data, such as a gas density (Unit 3).</p>",
+   "covers": [
+    "1.3.A.3"
+   ]
+  },
+  {
+   "heading": "Combustion analysis",
+   "body": "<p>For compounds that contain carbon and hydrogen (and possibly oxygen), chemists often find the composition by burning a weighed sample in excess oxygen and weighing the products. Atoms are conserved, so every carbon atom of the sample ends up in a CO<sub>2</sub> molecule and every hydrogen atom in an H<sub>2</sub>O molecule (see the before-and-after diagram with the combustion equations below):</p><ul><li>mol C in the sample = mol CO<sub>2</sub> produced (one C per CO<sub>2</sub>)</li><li>mol H in the sample = 2 × mol H<sub>2</sub>O produced (two H per H<sub>2</sub>O)</li><li>mass of O in the sample = mass of sample − mass of C − mass of H</li></ul><p>Oxygen must be found <b>by difference</b>, because the oxygen atoms in the CO<sub>2</sub> and H<sub>2</sub>O came partly from the O<sub>2</sub> gas used for burning, and nothing tells you which O atoms came from where. If the masses of C and H add up to the whole sample, the compound contains no oxygen.</p><p>From there the method is the usual one: turn each mass into moles, divide by the smallest, clear any decimals. The table summarizes where each element is tracked; the equations section works three full setups.</p>",
+   "callout": {
+    "kind": "warning",
+    "text": "Each H<sub>2</sub>O contains two H atoms: multiply the moles of water by 2. And never take the compound's oxygen from the masses of CO<sub>2</sub> and H<sub>2</sub>O."
+   },
+   "covers": [
+    "1.3.A.1"
+   ],
+   "figures": [
     {
-      "q": "<p>A compound is 50.0% sulfur and 50.0% oxygen by mass. What is its empirical formula?</p>",
-      "choices": ["SO", "S<sub>2</sub>O", "SO<sub>2</sub>", "SO<sub>3</sub>"],
-      "answer": 2,
-      "rationales": [
-        "Equal masses are not equal numbers of atoms; this uses the mass ratio as if it were the atom ratio.",
-        "This reverses the ratio; oxygen atoms are lighter, so equal masses contain more O atoms than S atoms.",
-        "Correct. In 100 g: 50.0 ÷ 32.06 = 1.56 mol S and 50.0 ÷ 16.00 = 3.13 mol O, a ratio of 1 : 2.00.",
-        "SO<sub>3</sub> would be 40% S by mass (32.06 ÷ 80.06); the mole ratio here is 1 : 2, not 1 : 3."
+     "type": "table",
+     "alt": "Tracking elements in combustion analysis. Carbon is weighed as CO2, with 1 mol C per mol CO2, so mass of C equals mass of CO2 times 12.01 over 44.01. Hydrogen is weighed as H2O, with 2 mol H per mol H2O, so mass of H equals mass of H2O times 2.016 over 18.02. Oxygen cannot be tracked through the products; it is found as mass of sample minus mass of C minus mass of H.",
+     "headers": [
+      "Element in the sample",
+      "Where it ends up",
+      "Moles",
+      "Mass"
+     ],
+     "rows": [
+      [
+       "C",
+       "CO<sub>2</sub>",
+       "mol C = mol CO<sub>2</sub>",
+       "g CO<sub>2</sub> × (12.01/44.01)"
+      ],
+      [
+       "H",
+       "H<sub>2</sub>O",
+       "mol H = 2 × mol H<sub>2</sub>O",
+       "g H<sub>2</sub>O × (2.016/18.02)"
+      ],
+      [
+       "O",
+       "CO<sub>2</sub> and H<sub>2</sub>O, mixed with O from the O<sub>2</sub> supply",
+       "found from the mass",
+       "g sample − g C − g H"
       ]
-    },
-    {
-      "q": "<p>In an empirical-formula calculation, the mole ratios after dividing by the smallest value are X = 1.00 and Y = 1.33. What is the empirical formula?</p>",
-      "choices": ["X<sub>3</sub>Y<sub>4</sub>", "XY", "X<sub>2</sub>Y<sub>3</sub>", "X<sub>3</sub>Y<sub>5</sub>"],
-      "answer": 0,
-      "rationales": [
-        "Correct. 1.33 is one and one third, so multiplying both values by 3 gives 3.00 and 4.00.",
-        "Rounding 1.33 down to 1 throws away a real third; only values within about 0.1 of a whole number may be rounded.",
-        "X<sub>2</sub>Y<sub>3</sub> corresponds to a ratio of 1 : 1.5, which comes from multiplying by 2; 1.33 × 2 = 2.67 is still not whole.",
-        "X<sub>3</sub>Y<sub>5</sub> corresponds to 1 : 1.67; multiplying 1.33 by 3 gives 4, not 5."
-      ]
-    },
-    {
-      "q": "<p>A compound has the empirical formula CH<sub>2</sub> and a molar mass of 70.1 g/mol. What is its molecular formula?</p>",
-      "choices": ["CH<sub>2</sub>", "C<sub>4</sub>H<sub>8</sub>", "C<sub>6</sub>H<sub>12</sub>", "C<sub>5</sub>H<sub>10</sub>"],
-      "answer": 3,
-      "rationales": [
-        "CH<sub>2</sub> has a mass of only 14.03 g/mol; the molecular formula must be a multiple that matches 70.1 g/mol.",
-        "C<sub>4</sub>H<sub>8</sub> has a molar mass of 56.1 g/mol, which does not match.",
-        "C<sub>6</sub>H<sub>12</sub> has a molar mass of 84.2 g/mol, which does not match.",
-        "Correct. n = 70.1 ÷ 14.03 = 5.00, so the formula is 5 × CH<sub>2</sub> = C<sub>5</sub>H<sub>10</sub>."
-      ]
-    },
-    {
-      "q": "<p>A 2.00 g sample of a pure compound contains 0.80 g of element X. What mass of X is in a 5.00 g sample of the same compound?</p>",
-      "choices": ["0.80 g", "2.00 g", "3.20 g"],
-      "answer": 1,
-      "rationales": [
-        "This assumes the mass of X stays fixed; by the law of definite proportions it is the mass percent (40%) that stays fixed.",
-        "Correct. The compound is always 0.80 ÷ 2.00 = 40% X by mass, and 40% of 5.00 g is 2.00 g.",
-        "3.20 g would be 64% of the sample; this adds or scales the numbers without keeping the 40% composition."
-      ]
-    },
-    {
-      "q": "<p>A student determining x in BaCl<sub>2</sub>·xH<sub>2</sub>O spills some of the solid out of the crucible during heating but continues the experiment. How does this error affect the calculated value of x?</p>",
-      "choices": ["x is too high.", "x is too low.", "x is not affected."],
-      "answer": 0,
-      "rationales": [
-        "Correct. The lost solid makes the final mass too low, so the calculated mass of water lost is too large and the moles of anhydrous salt too small; both push x up.",
-        "x comes out too low when the final mass is too high (water left behind), which is the opposite of losing solid.",
-        "Every measured mass enters the calculation, and losing solid changes the final mass, so x is affected."
-      ]
-    },
-    {
-      "q": "<p>A compound of C, H and O is burned completely in excess oxygen, and the masses of CO<sub>2</sub> and H<sub>2</sub>O are measured. Why can the mass of oxygen in the original sample not be calculated from the oxygen in the CO<sub>2</sub> and H<sub>2</sub>O?</p>",
-      "choices": ["Some of the oxygen in the products came from the O<sub>2</sub> used for burning.", "Oxygen atoms are destroyed during combustion.", "The products contain no oxygen from the sample."],
-      "answer": 0,
-      "rationales": [
-        "Correct. The products contain oxygen from both the sample and the O<sub>2</sub> gas, so the sample's oxygen is found by difference: sample mass − mass of C − mass of H.",
-        "Atoms are conserved in chemical reactions; the problem is not lost oxygen but extra oxygen from the O<sub>2</sub> supply.",
-        "The sample's oxygen does end up in the products, mixed with oxygen from the O<sub>2</sub>; the two sources simply cannot be told apart."
-      ]
+     ]
     }
-  ],
-  "summary": [
-    "A pure compound has a fixed ratio of atoms, either in its molecules or in its formula units, so it has a fixed composition by mass (law of definite proportions).",
-    "Mass percent of an element = (atoms × atomic mass) ÷ molar mass × 100, and it is the same for every sample of the compound.",
-    "The empirical formula is the lowest whole-number ratio of atoms; the molecular formula is a whole-number multiple of it.",
-    "To find an empirical formula: masses (100 g if percents) → moles → divide by the smallest → clear decimals such as 1.5 or 1.33 by multiplying all values.",
-    "Molecular formula: n = molar mass ÷ empirical formula mass, then multiply every subscript by n.",
-    "In combustion analysis, mol C = mol CO<sub>2</sub>, mol H = 2 × mol H<sub>2</sub>O, and oxygen is found by difference.",
-    "For a hydrate, x = mol water lost ÷ mol anhydrous salt; trace any lab error through each measured mass to its effect on x."
-  ]
+   ]
+  },
+  {
+   "heading": "Hydrates and what lab errors do",
+   "body": "<p>A <b>hydrate</b> is an ionic compound with a fixed number of water molecules built into its crystals, written with a dot: CuSO<sub>4</sub>·5H<sub>2</sub>O contains five water molecules per CuSO<sub>4</sub> formula unit. It obeys the law of definite proportions like any compound. Heating drives off the water and leaves the <b>anhydrous</b> salt (here, white CuSO<sub>4</sub> from blue CuSO<sub>4</sub>·5H<sub>2</sub>O).</p><p>To find x in salt·xH<sub>2</sub>O:</p><ol><li>Weigh the hydrate, heat it, cool it and weigh it again. Repeat until two masses agree (<b>heating to constant mass</b>), which shows that all the water is gone.</li><li>Mass of water = mass of hydrate − mass of anhydrous salt.</li><li>Convert both to moles: water with 18.02 g/mol, the salt with its own molar mass.</li><li>x = mol H<sub>2</sub>O ÷ mol anhydrous salt, rounded to a whole number.</li></ol><p>The exam often asks how an error changes the result. Trace the error through the calculation one quantity at a time:</p><ul><li><b>Incomplete heating</b> (or moisture reabsorbed before weighing): the final mass is too high, so the calculated mass of water is too small, the moles of salt are too large, and x comes out <b>too low</b>.</li><li><b>Spattering</b> (solid lost from the crucible during heating): the final mass is too low, so the apparent mass of water is too large, and x comes out <b>too high</b>.</li></ul>",
+   "callout": {
+    "kind": "exam",
+    "text": "For error questions, state which measured mass is wrong and in which direction, then follow it step by step to the calculated result."
+   },
+   "covers": [
+    "1.3.A.1",
+    "1.3.A.2"
+   ],
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Effect of lab errors on x in a hydrate experiment. Water left in the solid: final mass too high, calculated water too small, x too low. Moisture reabsorbed before weighing: final mass too high, x too low. Solid spattered out of the crucible: final mass too low, calculated water too large, x too high. Sample decomposes further, losing a gas besides water: final mass too low, x too high.",
+     "headers": [
+      "Error",
+      "Final (residue) mass",
+      "Calculated mass of water",
+      "Calculated x"
+     ],
+     "rows": [
+      [
+       "heating stopped too early (water left)",
+       "too high",
+       "too small",
+       "too low"
+      ],
+      [
+       "residue reabsorbs moisture before weighing",
+       "too high",
+       "too small",
+       "too low"
+      ],
+      [
+       "solid spatters out of the crucible",
+       "too low",
+       "too large",
+       "too high"
+      ],
+      [
+       "salt itself decomposes, releasing another gas",
+       "too low",
+       "too large",
+       "too high"
+      ]
+     ],
+     "caption": "Mass of water = hydrate − residue: every error works through the residue mass."
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "pure substance",
+   "def": "Matter made of only one kind of particle (one element or one compound), with a fixed composition."
+  },
+  {
+   "term": "compound",
+   "def": "A pure substance made of two or more elements chemically combined in a fixed ratio."
+  },
+  {
+   "term": "formula unit",
+   "def": "The simplest ratio of ions (or atoms) in an ionic compound or network solid, which has no separate molecules; for example, one Na<sup>+</sup> and one Cl<sup>−</sup> for NaCl."
+  },
+  {
+   "term": "law of definite proportions",
+   "def": "Any pure sample of a given compound contains its elements in the same ratio by mass."
+  },
+  {
+   "term": "mass percent (of an element)",
+   "def": "The mass of an element in a compound divided by the mass of the compound, × 100; fixed for a pure compound."
+  },
+  {
+   "term": "empirical formula",
+   "def": "The formula that gives the lowest whole-number ratio of the atoms of each element in a compound."
+  },
+  {
+   "term": "molecular formula",
+   "def": "The formula that gives the actual number of atoms of each element in one molecule; a whole-number multiple of the empirical formula."
+  },
+  {
+   "term": "empirical formula mass",
+   "def": "The sum of the atomic masses in the empirical formula, in g/mol."
+  },
+  {
+   "term": "combustion analysis",
+   "def": "Burning a weighed sample in excess O<sub>2</sub> and weighing the CO<sub>2</sub> and H<sub>2</sub>O formed to find the masses of C and H in the sample."
+  },
+  {
+   "term": "hydrate",
+   "def": "An ionic compound whose crystals contain a fixed number of water molecules per formula unit, written salt·xH<sub>2</sub>O."
+  },
+  {
+   "term": "anhydrous",
+   "def": "Without water: the salt left after all the water of a hydrate has been driven off."
+  },
+  {
+   "term": "heating to constant mass",
+   "def": "Repeating heating, cooling and weighing until two successive masses agree, to show that the reaction (or water loss) is complete."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Could these be the same compound?",
+   "problem": "<p>Two white solids are prepared by different methods. A 2.00 g sample of solid 1 contains 0.722 g of calcium, and the rest is chlorine. A 5.00 g sample of solid 2 contains 1.806 g of calcium, and the rest is chlorine. Do the data support the claim that both solids are the same pure compound? Justify your answer.</p>",
+   "steps": [
+    "<p>Calculate the mass percent of calcium in each sample so that samples of different sizes can be compared: solid 1: 0.722 ÷ 2.00 × 100 = 36.1% Ca; solid 2: 1.806 ÷ 5.00 × 100 = 36.1% Ca.</p>",
+    "<p>Compare with a candidate formula. For CaCl<sub>2</sub>: 40.08 ÷ (40.08 + 2 × 35.45) × 100 = 40.08 ÷ 110.98 × 100 = 36.1% Ca.</p>",
+    "<p>Claim and reasoning: yes, the data support the claim. By the law of definite proportions, every sample of a pure compound has the same mass ratio of its elements, because every formula unit has the same composition. Both samples are 36.1% calcium by mass, which also matches the composition of CaCl<sub>2</sub>.</p>",
+    "<p>Note the limit of the evidence: equal composition is consistent with one compound but does not prove it. Had the percents differed (beyond experimental error), that would have proved the solids are not the same pure compound.</p>"
+   ],
+   "answer": "Yes: both samples are 36.1% Ca by mass, as the law of definite proportions requires for one pure compound (consistent with CaCl<sub>2</sub>)."
+  },
+  {
+   "title": "Empirical formula with a ratio of 1.5",
+   "problem": "<p>An oxide of iron is 69.94% iron and 30.06% oxygen by mass. Determine its empirical formula.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Empirical formula table for the iron oxide. Iron: 69.94 g, 1.252 mol, ratio 1.000, times 2 gives 2. Oxygen: 30.06 g, 1.879 mol, ratio 1.500, times 2 gives 3. Empirical formula Fe2O3.",
+     "headers": [
+      "Element",
+      "Mass in 100 g",
+      "Moles",
+      "÷ smallest",
+      "× 2"
+     ],
+     "rows": [
+      [
+       "Fe",
+       "69.94 g",
+       "69.94 ÷ 55.85 = 1.252",
+       "1.000",
+       "2"
+      ],
+      [
+       "O",
+       "30.06 g",
+       "30.06 ÷ 16.00 = 1.879",
+       "1.500",
+       "3"
+      ]
+     ]
+    }
+   ],
+   "steps": [
+    "<p>Plan. Known: mass percents. Needed: a ratio of atoms. Connection: atoms are counted in moles, and moles come from masses (n = m/M), so convert percents → grams → moles → simplest ratio.</p>",
+    "<p>Assume a 100 g sample, so the sample contains 69.94 g Fe and 30.06 g O.</p>",
+    "<p>Convert each mass to moles: Fe: 69.94 g ÷ 55.85 g/mol = 1.252 mol; O: 30.06 g ÷ 16.00 g/mol = 1.879 mol.</p>",
+    "<p>Divide by the smallest value (1.252): Fe = 1.000; O = 1.879 ÷ 1.252 = 1.500.</p>",
+    "<p>1.500 is not within 0.1 of a whole number, so do not round it. Multiply both values by 2: Fe = 2, O = 3.</p>",
+    "<p>Check: Fe<sub>2</sub>O<sub>3</sub> has 2(55.85) ÷ [2(55.85) + 3(16.00)] × 100 = 111.70 ÷ 159.70 × 100 = 69.94% Fe, matching the data.</p>"
+   ],
+   "answer": "The empirical formula is Fe<sub>2</sub>O<sub>3</sub>."
+  },
+  {
+   "title": "Empirical and molecular formula of a hydrocarbon",
+   "problem": "<p>A hydrocarbon (a compound of only carbon and hydrogen) is 89.94% C and 10.06% H by mass. Its molar mass is 120.2 g/mol. Determine its empirical and molecular formulas.</p>",
+   "steps": [
+    "<p>Plan. Two questions, two relationships: the percents give the empirical formula (mole ratio), and the molar mass then gives the multiple (molar mass ÷ empirical formula mass).</p>",
+    "<p>Assume 100 g: 89.94 g C and 10.06 g H.</p>",
+    "<p>Convert to moles: C: 89.94 ÷ 12.01 = 7.489 mol; H: 10.06 ÷ 1.008 = 9.980 mol.</p>",
+    "<p>Divide by the smallest (7.489): C = 1.000; H = 9.980 ÷ 7.489 = 1.333.</p>",
+    "<p>1.333 is one and one third, so multiply both values by 3: C = 3, H = 4.00. The empirical formula is C<sub>3</sub>H<sub>4</sub>. (Rounding 1.333 to 1 would give CH, a different compound with 92.3% C, which does not match the data.)</p>",
+    "<p>Calculate the empirical formula mass: 3(12.01) + 4(1.008) = 40.06 g/mol.</p>",
+    "<p>Find the multiple: n = 120.2 ÷ 40.06 = 3.00.</p>",
+    "<p>Multiply every subscript by 3: C<sub>9</sub>H<sub>12</sub>, whose molar mass, 9(12.01) + 12(1.008) = 120.19 g/mol, matches the data.</p>"
+   ],
+   "answer": "Empirical formula C<sub>3</sub>H<sub>4</sub>; molecular formula C<sub>9</sub>H<sub>12</sub>"
+  },
+  {
+   "title": "Formula of a hydrate, and the effect of an error",
+   "problem": "<p>A student heats 2.50 g of blue hydrated copper(II) sulfate, CuSO<sub>4</sub>·xH<sub>2</sub>O, to constant mass. The white anhydrous CuSO<sub>4</sub> that remains has a mass of 1.60 g. (a) Determine x. (b) Another student stops heating too early, while some water remains. Is that student's value of x too high or too low? Justify your answer.</p>",
+   "steps": [
+    "<p>Plan. x is a mole ratio of water to salt. The mass lost on heating is the water and the residue is the anhydrous salt, so convert each mass to moles and divide.</p>",
+    "<p>(a) Find the mass of water driven off: 2.50 g − 1.60 g = 0.90 g H<sub>2</sub>O.</p>",
+    "<p>Convert the water to moles: 0.90 g ÷ 18.02 g/mol = 0.04994 mol H<sub>2</sub>O (carry extra digits until the end).</p>",
+    "<p>Convert the anhydrous salt to moles: M(CuSO<sub>4</sub>) = 63.55 + 32.06 + 4(16.00) = 159.61 g/mol, so 1.60 g ÷ 159.61 g/mol = 0.01002 mol CuSO<sub>4</sub>.</p>",
+    "<p>Divide: x = 0.04994 ÷ 0.01002 = 4.98, which rounds to 5. The formula is CuSO<sub>4</sub>·5H<sub>2</sub>O.</p>",
+    "<p>(b) Identify the wrong measurement: water left in the solid makes the final mass too large.</p>",
+    "<p>Follow it through: a final mass that is too large makes the calculated mass of water (hydrate − residue) too small, so the moles of water are too small, while the moles of \"CuSO<sub>4</sub>\" calculated from the too-large residue are too large. A smaller numerator divided by a larger denominator gives an x that is <b>too low</b>. For example, a residue of 1.68 g would give x = 4.32.</p>"
+   ],
+   "answer": "(a) x = 5, CuSO<sub>4</sub>·5H<sub>2</sub>O; (b) too low, because the residue's mass is too high, so the water lost appears too small."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Using the mass percents (or the masses) directly as subscripts, for example writing Fe<sub>70</sub>O<sub>30</sub> or Fe<sub>7</sub>O<sub>3</sub>.",
+   "right": "Subscripts count atoms: convert every mass to moles first, then find the simplest whole-number mole ratio."
+  },
+  {
+   "wrong": "Rounding a mole ratio of 1.5 to 2 or 1.33 to 1.",
+   "right": "Round only values within about 0.1 of a whole number; otherwise multiply every value by 2 (for .5), 3 (for .33 or .67) or 4 (for .25 or .75)."
+  },
+  {
+   "wrong": "Rounding mole values to one or two significant figures in the middle of the calculation.",
+   "right": "Keep at least three significant figures until the final ratio, so that 1.33 is not confused with 1.3 or 1.5."
+  },
+  {
+   "wrong": "Thinking the empirical formula of a molecular compound is its molecular formula.",
+   "right": "Mass data give only the lowest ratio; you need the molar mass to find the multiple n = molar mass ÷ empirical formula mass."
+  },
+  {
+   "wrong": "Writing an ionic compound with a non-reduced formula such as Mg<sub>2</sub>O<sub>2</sub>.",
+   "right": "Ionic formulas are always the lowest whole-number ratio of ions: MgO."
+  },
+  {
+   "wrong": "In combustion analysis, using mol H = mol H<sub>2</sub>O, or finding the compound's oxygen from the CO<sub>2</sub> and H<sub>2</sub>O.",
+   "right": "mol H = 2 × mol H<sub>2</sub>O, and the mass of O in the sample is found by difference: sample − C − H."
+  },
+  {
+   "wrong": "In a hydrate problem, using the mass of the hydrate (instead of the anhydrous residue) to calculate the moles of salt.",
+   "right": "x = mol of water lost ÷ mol of anhydrous salt remaining; both come from the masses after heating."
+  },
+  {
+   "wrong": "Getting the direction of a lab error backwards.",
+   "right": "Name the measured mass that is wrong, say whether it is too high or too low, and follow it through each step to the final result."
+  }
+ ],
+ "details": [
+  "When given mass percents, assume a 100 g sample: each percent becomes a mass in grams.",
+  "The mass percents of all the elements in a compound add up to 100% (within rounding); the missing element, often oxygen, can be found by difference.",
+  "Mass percent depends only on the formula, never on the size of the sample.",
+  "Empirical formulas come from mass data; molecular formulas also need the molar mass. The multiple n = molar mass ÷ empirical formula mass must be very close to a whole number.",
+  "Decimals in mole ratios: .50 → × 2; .33 or .67 → × 3; .25 or .75 → × 4; .20 → × 5. Multiply every value, not just the one with the decimal.",
+  "Formulas of ionic compounds and network solids are always empirical formulas (formula units).",
+  "Different compounds can have the same empirical formula (C<sub>2</sub>H<sub>2</sub> and C<sub>6</sub>H<sub>6</sub> are both CH) and therefore identical mass percents.",
+  "Different compounds of the same elements (CO and CO<sub>2</sub>) have different mass ratios, each one fixed.",
+  "The law of definite proportions applies to pure compounds, not to mixtures, whose composition can vary (topic 1.4).",
+  "In combustion analysis, mol C = mol CO<sub>2</sub> and mol H = 2 × mol H<sub>2</sub>O; oxygen in the sample is found by difference.",
+  "Heating to constant mass means repeating heating and weighing until two successive masses agree.",
+  "Hydrate errors: water left behind or reabsorbed gives x too low; solid lost by spattering gives x too high.",
+  "The dot in CuSO<sub>4</sub>·5H<sub>2</sub>O means the water is part of the formula unit: include 5 × 18.02 g/mol in the molar mass.",
+  "A fixed composition means that a graph of the mass of one element against the mass of another, for many samples of one compound, is a straight line through the origin.",
+  "Mass percent is not atom percent: water is 66.7% hydrogen by atoms but 11.19% hydrogen by mass."
+ ],
+ "exam": "<p>Topic 1.3 shows up in both sections. Multiple-choice questions ask you to pick the empirical formula from mass or percent data (the trap choices come from rounding 1.5 or 1.33, or from using mass ratios as subscripts), to calculate a mass percent from a formula, to choose which compounds share an empirical formula, or to decide whether data are consistent with one pure compound. Free-response questions often embed this topic in a lab: a hydrate heated to constant mass, a metal burned to form an oxide, or a combustion analysis, followed by a question about how an error (incomplete heating, spattering, a wet sample) changes the calculated result. To earn the points, show the conversion from mass to moles for each element, show the ratio, state the multiplier when you use one, and for error questions name the measured quantity that is wrong, its direction, and its effect on the final result.</p>",
+ "checks": [
+  {
+   "q": "<p>A compound is 50.0% sulfur and 50.0% oxygen by mass. What is its empirical formula?</p>",
+   "choices": [
+    "SO",
+    "S<sub>2</sub>O",
+    "SO<sub>2</sub>",
+    "SO<sub>3</sub>"
+   ],
+   "answer": 2,
+   "rationales": [
+    "Equal masses are not equal numbers of atoms; this uses the mass ratio as if it were the atom ratio.",
+    "This reverses the ratio; oxygen atoms are lighter, so equal masses contain more O atoms than S atoms.",
+    "Correct. In 100 g: 50.0 ÷ 32.06 = 1.56 mol S and 50.0 ÷ 16.00 = 3.13 mol O, a ratio of 1 : 2.00.",
+    "SO<sub>3</sub> would be 40% S by mass (32.06 ÷ 80.06); the mole ratio here is 1 : 2, not 1 : 3."
+   ]
+  },
+  {
+   "q": "<p>In an empirical-formula calculation, the mole ratios after dividing by the smallest value are X = 1.00 and Y = 1.33. What is the empirical formula?</p>",
+   "choices": [
+    "X<sub>3</sub>Y<sub>4</sub>",
+    "XY",
+    "X<sub>2</sub>Y<sub>3</sub>",
+    "X<sub>3</sub>Y<sub>5</sub>"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. 1.33 is one and one third, so multiplying both values by 3 gives 3.00 and 4.00.",
+    "Rounding 1.33 down to 1 throws away a real third; only values within about 0.1 of a whole number may be rounded.",
+    "X<sub>2</sub>Y<sub>3</sub> corresponds to a ratio of 1 : 1.5, which comes from multiplying by 2; 1.33 × 2 = 2.67 is still not whole.",
+    "X<sub>3</sub>Y<sub>5</sub> corresponds to 1 : 1.67; multiplying 1.33 by 3 gives 4, not 5."
+   ]
+  },
+  {
+   "q": "<p>A compound has the empirical formula CH<sub>2</sub> and a molar mass of 70.1 g/mol. What is its molecular formula?</p>",
+   "choices": [
+    "CH<sub>2</sub>",
+    "C<sub>4</sub>H<sub>8</sub>",
+    "C<sub>6</sub>H<sub>12</sub>",
+    "C<sub>5</sub>H<sub>10</sub>"
+   ],
+   "answer": 3,
+   "rationales": [
+    "CH<sub>2</sub> has a mass of only 14.03 g/mol; the molecular formula must be a multiple that matches 70.1 g/mol.",
+    "C<sub>4</sub>H<sub>8</sub> has a molar mass of 56.1 g/mol, which does not match.",
+    "C<sub>6</sub>H<sub>12</sub> has a molar mass of 84.2 g/mol, which does not match.",
+    "Correct. n = 70.1 ÷ 14.03 = 5.00, so the formula is 5 × CH<sub>2</sub> = C<sub>5</sub>H<sub>10</sub>."
+   ]
+  },
+  {
+   "q": "<p>A 2.00 g sample of a pure compound contains 0.80 g of element X. What mass of X is in a 5.00 g sample of the same compound?</p>",
+   "choices": [
+    "0.80 g",
+    "2.00 g",
+    "3.20 g"
+   ],
+   "answer": 1,
+   "rationales": [
+    "This assumes the mass of X stays fixed; by the law of definite proportions it is the mass percent (40%) that stays fixed.",
+    "Correct. The compound is always 0.80 ÷ 2.00 = 40% X by mass, and 40% of 5.00 g is 2.00 g.",
+    "3.20 g would be 64% of the sample; this adds or scales the numbers without keeping the 40% composition."
+   ]
+  },
+  {
+   "q": "<p>A student determining x in BaCl<sub>2</sub>·xH<sub>2</sub>O spills some of the solid out of the crucible during heating but continues the experiment. How does this error affect the calculated value of x?</p>",
+   "choices": [
+    "x is too high.",
+    "x is too low.",
+    "x is not affected."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. The lost solid makes the final mass too low, so the calculated mass of water lost is too large and the moles of anhydrous salt too small; both push x up.",
+    "x comes out too low when the final mass is too high (water left behind), which is the opposite of losing solid.",
+    "Every measured mass enters the calculation, and losing solid changes the final mass, so x is affected."
+   ]
+  },
+  {
+   "q": "<p>A compound of C, H and O is burned completely in excess oxygen, and the masses of CO<sub>2</sub> and H<sub>2</sub>O are measured. Why can the mass of oxygen in the original sample not be calculated from the oxygen in the CO<sub>2</sub> and H<sub>2</sub>O?</p>",
+   "choices": [
+    "Some of the oxygen in the products came from the O<sub>2</sub> used for burning.",
+    "Oxygen atoms are destroyed during combustion.",
+    "The products contain no oxygen from the sample."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. The products contain oxygen from both the sample and the O<sub>2</sub> gas, so the sample's oxygen is found by difference: sample mass − mass of C − mass of H.",
+    "Atoms are conserved in chemical reactions; the problem is not lost oxygen but extra oxygen from the O<sub>2</sub> supply.",
+    "The sample's oxygen does end up in the products, mixed with oxygen from the O<sub>2</sub>; the two sources simply cannot be told apart."
+   ]
+  }
+ ],
+ "summary": [
+  "A pure compound has a fixed ratio of atoms, either in its molecules or in its formula units, so it has a fixed composition by mass (law of definite proportions).",
+  "Mass percent of an element = (atoms × atomic mass) ÷ molar mass × 100, and it is the same for every sample of the compound.",
+  "The empirical formula is the lowest whole-number ratio of atoms; the molecular formula is a whole-number multiple of it.",
+  "To find an empirical formula: masses (100 g if percents) → moles → divide by the smallest → clear decimals such as 1.5 or 1.33 by multiplying all values.",
+  "Molecular formula: n = molar mass ÷ empirical formula mass, then multiply every subscript by n.",
+  "In combustion analysis, mol C = mol CO<sub>2</sub>, mol H = 2 × mol H<sub>2</sub>O, and oxygen is found by difference.",
+  "For a hydrate, x = mol water lost ÷ mol anhydrous salt; trace any lab error through each measured mass to its effect on x."
+ ],
+ "equations": [
+  {
+   "name": "Mass percent of an element in a compound",
+   "eq": "mass % of X = (subscript of X × atomic mass of X)/(molar mass of compound) × 100",
+   "meaning": "subscript of X = atoms of X in one formula; atomic mass of X (g/mol); molar mass of the compound (g/mol); the result is a percent by mass",
+   "why": "<p>A percent is always part ÷ whole × 100. The law of definite proportions says the percent is the same for every sample, so choose the most convenient sample: exactly 1 mol of the compound. Its mass (the whole) is the molar mass. The part is the mass of X inside it: one mole of the compound contains (subscript) moles of X atoms, and each mole of X has a mass equal to its atomic mass in grams.</p><p>The table applies this to water and shows the trap it avoids: hydrogen is 66.7% of the <i>atoms</i> but only 11.19% of the <i>mass</i>, because each H atom is 16 times lighter than the O atom. Mass percent weighs atoms; a formula counts them.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Composition of 1 mol of water, 18.02 g. Hydrogen: 2 mol of atoms, 2.016 g, 11.19 percent of the mass, 66.7 percent of the atoms. Oxygen: 1 mol of atoms, 16.00 g, 88.81 percent of the mass, 33.3 percent of the atoms.",
+     "headers": [
+      "Element in 1 mol H<sub>2</sub>O",
+      "Moles of atoms",
+      "Mass",
+      "Percent by mass",
+      "Percent of atoms"
+     ],
+     "rows": [
+      [
+       "H",
+       "2",
+       "2(1.008) = 2.016 g",
+       "11.19%",
+       "66.7%"
+      ],
+      [
+       "O",
+       "1",
+       "16.00 g",
+       "88.81%",
+       "33.3%"
+      ],
+      [
+       "total",
+       "3",
+       "18.02 g",
+       "100.00%",
+       "100.0%"
+      ]
+     ]
+    }
+   ],
+   "when": "Applies to any pure compound with a known formula, molecular or ionic, including hydrates. Count every atom of X in the formula (ammonium nitrate has two N). For a mixture, the percent depends on the proportions of the components, so it is not fixed (topic 1.4).",
+   "forms": [
+    "mass of X in a sample = (mass % of X/100) × mass of sample",
+    "atomic mass of X = (mass % of X/100) × (molar mass) ÷ (subscript of X)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>What is the mass percent of oxygen in glucose, C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> (180.16 g/mol)?</p>",
+     "setup": "mass % O = 6(16.00) ÷ 180.16 × 100 = 96.00 ÷ 180.16 × 100",
+     "result": "53.29% O"
+    },
+    {
+     "situation": "<p>What percent of the mass of CuSO<sub>4</sub>·5H<sub>2</sub>O (249.69 g/mol) is water? Treat each H<sub>2</sub>O as one unit.</p>",
+     "setup": "mass % H<sub>2</sub>O = 5(18.02) ÷ 249.69 × 100",
+     "result": "36.08% water"
+    },
+    {
+     "situation": "<p>What mass of iron is in 50.0 g of iron(III) oxide, Fe<sub>2</sub>O<sub>3</sub> (159.70 g/mol)? (Unknown: a mass, not a percent.)</p>",
+     "setup": "mass Fe = 50.0 g × [2(55.85) ÷ 159.70] = 50.0 g × 0.6994",
+     "result": "35.0 g Fe"
+    },
+    {
+     "situation": "<p>Which fertilizer delivers the most nitrogen per gram: urea, CO(NH<sub>2</sub>)<sub>2</sub> (60.06 g/mol); ammonium nitrate, NH<sub>4</sub>NO<sub>3</sub> (80.05 g/mol); or ammonium sulfate, (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> (132.14 g/mol)? Each contains 2 N.</p>",
+     "setup": "28.02 ÷ 60.06 × 100; 28.02 ÷ 80.05 × 100; 28.02 ÷ 132.14 × 100",
+     "result": "46.65%, 35.00% and 21.20% N: urea"
+    },
+    {
+     "situation": "<p>Working backward: an oxide with the formula MO is 60.3% M by mass. Find the atomic mass of M and identify it.</p>",
+     "setup": "M ÷ (M + 16.00) = 0.603, so M = 0.603(16.00) ÷ (1 − 0.603) = 9.648 ÷ 0.397",
+     "result": "24.3 g/mol: magnesium (MgO)"
+    }
+   ]
+  },
+  {
+   "name": "Empirical formula from masses",
+   "eq": "ratio of subscripts = n<sub>A</sub> : n<sub>B</sub> = (m<sub>A</sub>/M<sub>A</sub>) : (m<sub>B</sub>/M<sub>B</sub>)",
+   "meaning": "n = moles of atoms of each element; m = mass of each element in the sample (g; use percent as grams for a 100 g sample); M = atomic mass of each element (g/mol)",
+   "why": "<p>Follow the chain of reasoning. Subscripts count atoms: CO<sub>2</sub> means 2 O atoms for every C atom. Numbers of atoms are proportional to moles (N = n × N<sub>A</sub>, and N<sub>A</sub> cancels when you take a ratio), so the subscript ratio equals the mole ratio. Moles come from masses by n = m/M. Put together: the subscript ratio is (m<sub>A</sub>/M<sub>A</sub>) : (m<sub>B</sub>/M<sub>B</sub>).</p><p>Dividing every mole value by the smallest one does not change the ratio; it just scales it so the smallest becomes 1. If another value then comes out as 1.5, 1.33 or 1.25, the true ratio is 2 : 3, 3 : 4 or 4 : 5, and multiplying every value by 2, 3 or 4 recovers it. Only values within about 0.1 of a whole number are rounded, because only that much scatter can be blamed on measurement.</p><p>Why assume 100 g when percents are given? Because the percent is the same for any sample size, and in 100 g each percent is simply a mass in grams.</p>",
+   "when": "Gives the lowest whole-number ratio (the empirical formula) of any pure compound from the masses or mass percents of its elements. It cannot give the molecular formula by itself, and it fails for a mixture, whose composition does not belong to one formula. Keep at least three significant figures in the mole values.",
+   "forms": [
+    "mol of element = mass ÷ atomic mass",
+    "ratio ÷ smallest, then × 2, 3, 4 or 5 to clear .5, .33/.67, .25/.75 or .2"
+   ],
+   "setups": [
+    {
+     "situation": "<p>An oxide of nitrogen is 30.45% N and 69.55% O by mass. Find its empirical formula. (Ratio comes out whole.)</p>",
+     "setup": "N: 30.45 ÷ 14.01 = 2.173 mol; O: 69.55 ÷ 16.00 = 4.347 mol; ÷ 2.173 → 1 : 2.000",
+     "result": "NO<sub>2</sub>"
+    },
+    {
+     "situation": "<p>From masses, not percents: 1.000 g of aluminum reacts completely with oxygen to form 1.890 g of oxide. Find the empirical formula. (First find the oxygen by difference.)</p>",
+     "setup": "O = 1.890 − 1.000 = 0.890 g; Al: 1.000 ÷ 26.98 = 0.03706 mol; O: 0.890 ÷ 16.00 = 0.05563 mol; ratio 1 : 1.501; × 2",
+     "result": "Al<sub>2</sub>O<sub>3</sub>"
+    },
+    {
+     "situation": "<p>A ratio near 1.25: a hydrocarbon is 90.50% C and 9.50% H by mass. Find its empirical formula.</p>",
+     "setup": "C: 90.50 ÷ 12.01 = 7.535 mol; H: 9.50 ÷ 1.008 = 9.425 mol; H/C = 1.251; × 4 → 4 : 5.00",
+     "result": "C<sub>4</sub>H<sub>5</sub>"
+    },
+    {
+     "situation": "<p>Three elements: vitamin C is 40.92% C, 4.58% H and 54.50% O by mass. Find its empirical formula.</p>",
+     "setup": "C: 40.92 ÷ 12.01 = 3.407; H: 4.58 ÷ 1.008 = 4.54; O: 54.50 ÷ 16.00 = 3.406; ÷ 3.406 → 1.000 : 1.33 : 1.000; × 3",
+     "result": "C<sub>3</sub>H<sub>4</sub>O<sub>3</sub>"
+    }
+   ]
+  },
+  {
+   "name": "Molecular formula from empirical formula",
+   "eq": "multiple = (molar mass of compound)/(empirical formula mass)",
+   "meaning": "molar mass of the compound (g/mol, measured); empirical formula mass = sum of the atomic masses in the empirical formula (g/mol); the multiple is a whole number (1, 2, 3, …)",
+   "why": "<p>The molecular formula contains the empirical formula unit a whole number of times: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> is (CH<sub>2</sub>O) six times over. If every atom appears six times, the mass of the molecule is six times the mass of one CH<sub>2</sub>O unit. So dividing the molar mass by the empirical formula mass counts how many empirical units are in one molecule. Then multiply every subscript of the empirical formula by that number.</p>",
+   "when": "Needs a molar mass from somewhere else: given in the problem, from the mass of one molecule (topic 1.1), or from gas data (Unit 3). Applies to molecular substances only; ionic compounds are written as empirical formulas. The multiple must come out within a few hundredths of a whole number; if it is 2.5 or 1.5, the empirical formula itself is wrong.",
+   "forms": [
+    "molecular formula = (empirical formula) × multiple",
+    "molar mass = multiple × empirical formula mass"
+   ],
+   "setups": [
+    {
+     "situation": "<p>A sugar has the empirical formula CH<sub>2</sub>O (30.03 g/mol) and a molar mass of 180.2 g/mol. Find its molecular formula.</p>",
+     "setup": "multiple = 180.2 ÷ 30.03",
+     "result": "6.00: C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>"
+    },
+    {
+     "situation": "<p>A brown gas has the empirical formula NO<sub>2</sub> (46.01 g/mol); its molar mass is measured as 92.0 g/mol. Find the molecular formula.</p>",
+     "setup": "multiple = 92.0 ÷ 46.01",
+     "result": "2.00: N<sub>2</sub>O<sub>4</sub>"
+    },
+    {
+     "situation": "<p>Continuing the vitamin C setup above: the empirical formula is C<sub>3</sub>H<sub>4</sub>O<sub>3</sub> and the molar mass is 176.1 g/mol.</p>",
+     "setup": "empirical formula mass = 3(12.01) + 4(1.008) + 3(16.00) = 88.06 g/mol; multiple = 176.1 ÷ 88.06",
+     "result": "2.00: C<sub>6</sub>H<sub>8</sub>O<sub>6</sub>"
+    },
+    {
+     "situation": "<p>Combined with topic 1.1: a compound with empirical formula CH has molecules of mass 1.297 × 10<sup>−22</sup> g each. Find the molecular formula.</p>",
+     "setup": "M = (1.297 × 10<sup>−22</sup> g)(6.022 × 10<sup>23</sup> mol<sup>−1</sup>) = 78.11 g/mol; multiple = 78.11 ÷ 13.02",
+     "result": "6.00: C<sub>6</sub>H<sub>6</sub>"
+    }
+   ]
+  },
+  {
+   "name": "Combustion analysis relationships",
+   "eq": "mol C = mol CO<sub>2</sub>;  mol H = 2 × mol H<sub>2</sub>O;  m<sub>O</sub> = m<sub>sample</sub> − m<sub>C</sub> − m<sub>H</sub>",
+   "meaning": "mol CO<sub>2</sub> and mol H<sub>2</sub>O come from the measured masses of the products (44.01 and 18.02 g/mol); m<sub>C</sub>, m<sub>H</sub>, m<sub>O</sub> = masses of C, H and O in the original sample (g)",
+   "why": "<p>Atoms are neither created nor destroyed in a chemical reaction. In complete combustion, every C atom of the sample leaves inside a CO<sub>2</sub> molecule, and each CO<sub>2</sub> holds exactly one C, so the counts are equal. Every H atom leaves inside an H<sub>2</sub>O molecule, and each H<sub>2</sub>O holds two H, so the H atoms number twice the water molecules. The diagram follows the atoms when methane burns: the 2 C atoms before become the 2 CO<sub>2</sub> molecules after, and the 8 H atoms become 4 H<sub>2</sub>O molecules.</p><p>Oxygen is different: the O atoms in the products came from the sample <i>and</i> from the O<sub>2</sub> supplied (in the diagram, all of them came from O<sub>2</sub>), so they cannot be traced back. But mass is conserved within the sample itself: whatever mass is not C or H must be O, if the compound contains only C, H and O.</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Combustion of methane shown before and after. Before: 2 methane molecules (each one carbon bonded to four hydrogens) and 4 oxygen molecules. After: 2 carbon dioxide molecules and 4 water molecules. All 2 carbon atoms end up in CO2 and all 8 hydrogen atoms end up in H2O; the oxygen atoms in the products all came from O2.",
+     "atoms": {
+      "C": {
+       "label": "C",
+       "size": 0.9,
+       "tone": 1
+      },
+      "H": {
+       "label": "H",
+       "size": 0.55,
+       "tone": 6
+      },
+      "O": {
+       "label": "O",
+       "size": 0.85,
+       "tone": 2
+      }
+     },
+     "boxes": [
+      {
+       "title": "Before: 2 CH<sub>4</sub> + 4 O<sub>2</sub>",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "C",
+          "H",
+          "H",
+          "H",
+          "H"
+         ],
+         "n": 2,
+         "shape": "tetra"
+        },
+        {
+         "mol": [
+          "O",
+          "O"
+         ],
+         "n": 4
+        }
+       ]
+      },
+      {
+       "title": "After: 2 CO<sub>2</sub> + 4 H<sub>2</sub>O",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "C",
+          "O",
+          "O"
+         ],
+         "n": 2,
+         "shape": "linear"
+        },
+        {
+         "mol": [
+          "O",
+          "H",
+          "H"
+         ],
+         "n": 4,
+         "shape": "bent"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": "Requires complete combustion in excess O<sub>2</sub>, with all the CO<sub>2</sub> and H<sub>2</sub>O collected. The oxygen-by-difference step works only if C, H and O are the only elements present; if m<sub>C</sub> + m<sub>H</sub> equals the sample mass, there is no oxygen.",
+   "forms": [
+    "m<sub>C</sub> = m<sub>CO<sub>2</sub></sub> × (12.01/44.01)",
+    "m<sub>H</sub> = m<sub>H<sub>2</sub>O</sub> × (2.016/18.02)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>A hydrocarbon burns completely to give 1.320 g CO<sub>2</sub> and 0.540 g H<sub>2</sub>O. Find its empirical formula.</p>",
+     "setup": "mol C = 1.320 ÷ 44.01 = 0.02999; mol H = 2 × (0.540 ÷ 18.02) = 0.05993; ratio 1 : 2.00",
+     "result": "CH<sub>2</sub>"
+    },
+    {
+     "situation": "<p>With oxygen: 0.2500 g of a compound of C, H and O gives 0.3664 g CO<sub>2</sub> and 0.1500 g H<sub>2</sub>O. Find its empirical formula. (Find O by difference.)</p>",
+     "setup": "C: 0.3664 ÷ 44.01 = 0.008325 mol (0.1000 g); H: 2 × (0.1500 ÷ 18.02) = 0.01665 mol (0.01678 g); O: 0.2500 − 0.1000 − 0.0168 = 0.1332 g ÷ 16.00 = 0.008326 mol; ratio 1 : 2.00 : 1.00",
+     "result": "CH<sub>2</sub>O"
+    },
+    {
+     "situation": "<p>Shortcut for a mass: what mass of carbon was in a sample that produced 2.200 g of CO<sub>2</sub>?</p>",
+     "setup": "m<sub>C</sub> = 2.200 g × (12.01 ÷ 44.01)",
+     "result": "0.6004 g C"
+    }
+   ]
+  },
+  {
+   "name": "Water of hydration",
+   "eq": "x = (mol H<sub>2</sub>O lost)/(mol anhydrous salt)",
+   "meaning": "x = number of water molecules per formula unit in salt·xH<sub>2</sub>O; mol H<sub>2</sub>O lost = (mass of hydrate − mass of residue) ÷ 18.02 g/mol; mol anhydrous salt = mass of residue ÷ molar mass of the salt",
+   "why": "<p>The formula CuSO<sub>4</sub>·5H<sub>2</sub>O says that each formula unit of CuSO<sub>4</sub> carries five water molecules, so each mole of CuSO<sub>4</sub> carries five moles of water. A hydrate's x is therefore a mole ratio, found exactly like an empirical formula: moles of water ÷ moles of salt.</p><p>Heating separates the two parts so they can be weighed. The graph shows a typical run: the mass drops after each heating as water leaves, then stops changing once all the water is gone. Only that constant final mass is the anhydrous salt; the mass lost overall is the water.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Mass of a hydrate sample after each heating. Starting mass 2.50 g before heating, then 1.92 g after the first heating, 1.65 g after the second, 1.60 g after the third and 1.60 g after the fourth. The mass levels off at 1.60 g, the mass of anhydrous salt; the 0.90 g lost is water.",
+     "xLabel": "Number of heatings",
+     "yLabel": "Mass of sample (g)",
+     "x": {
+      "min": 0,
+      "max": 4,
+      "ticks": [
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "y": {
+      "min": 1.4,
+      "max": 2.6,
+      "ticks": [
+       1.4,
+       1.6,
+       1.8,
+       2.0,
+       2.2,
+       2.4,
+       2.6
+      ]
+     },
+     "series": [
+      {
+       "pts": [
+        [
+         0,
+         2.5
+        ],
+        [
+         1,
+         1.92
+        ],
+        [
+         2,
+         1.65
+        ],
+        [
+         3,
+         1.6
+        ],
+        [
+         4,
+         1.6
+        ]
+       ],
+       "mode": "line+points"
+      }
+     ],
+     "marks": [
+      {
+       "x": 4,
+       "y": 1.6,
+       "text": "constant mass"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "The residue must be the anhydrous salt: heat to constant mass, and the salt must not decompose further or absorb moisture before weighing. Round x to the nearest whole number only if it is close (4.98 → 5); a value such as 4.5 points to an error or a ratio to be doubled.",
+   "forms": [
+    "mass of water = mass of hydrate − mass of anhydrous residue",
+    "mass % water = x(18.02) ÷ (molar mass of hydrate) × 100"
+   ],
+   "setups": [
+    {
+     "situation": "<p>A 4.92 g sample of MgSO<sub>4</sub>·xH<sub>2</sub>O is heated to constant mass, leaving 2.40 g of anhydrous MgSO<sub>4</sub> (120.36 g/mol). Find x.</p>",
+     "setup": "water = 4.92 − 2.40 = 2.52 g ÷ 18.02 = 0.1398 mol; MgSO<sub>4</sub> = 2.40 ÷ 120.36 = 0.01994 mol; x = 0.1398 ÷ 0.01994",
+     "result": "x = 7.01, so MgSO<sub>4</sub>·7H<sub>2</sub>O"
+    },
+    {
+     "situation": "<p>From a percent: a hydrate of barium chloride is 14.75% water by mass. Find x in BaCl<sub>2</sub>·xH<sub>2</sub>O (BaCl<sub>2</sub>: 208.23 g/mol). Assume 100 g.</p>",
+     "setup": "water: 14.75 ÷ 18.02 = 0.8185 mol; BaCl<sub>2</sub>: 85.25 ÷ 208.23 = 0.4094 mol; x = 0.8185 ÷ 0.4094",
+     "result": "x = 2.00, so BaCl<sub>2</sub>·2H<sub>2</sub>O"
+    },
+    {
+     "situation": "<p>Predicting a result: what mass should 5.00 g of CuSO<sub>4</sub>·5H<sub>2</sub>O (249.69 g/mol) lose when heated to constant mass?</p>",
+     "setup": "mass lost = 5.00 g × [5(18.02) ÷ 249.69]",
+     "result": "1.80 g of water (3.20 g of CuSO<sub>4</sub> remains)"
+    }
+   ]
+  }
+ ]
 }

@@ -146,7 +146,7 @@
   }
   function equationSheet() {
     return h('div', { class: 'sheet-ref' }, g.Ref.sheet.map(function (sec) {
-      return h('section', { class: 'ref-sec' }, h('h3', { text: sec.title }),
+      return h('section', { class: 'ref-sec' }, h('h3', { text: sec.title }), sec.note ? h('p', { class: 'fine ref-note', rich: sec.note }) : null,
         h('table', { class: 'ref-table' }, h('tbody', null, sec.rows.map(function (r) { return h('tr', null, h('th', { scope: 'row', rich: r[0] }), h('td', { rich: r[1] })) }))))
     }))
   }
@@ -160,7 +160,7 @@
     var b2 = h('button', { type: 'button', role: 'tab', class: 'seg-b', text: 'Equations and constants', onclick: function () { show('eq', b2) } })
     add(tabs, [b1, b2])
     show('pt', b1)
-    return h('div', null, tabs, pane, h('p', { class: 'fine', text: 'Values not listed here (specific heats, bond enthalpies, enthalpies of formation, solubility facts) are given in the question when you need them.' }))
+    return h('div', null, tabs, pane, h('p', { class: 'fine', text: 'Values not listed here (specific heats, bond enthalpies, enthalpies of formation, entropies, reduction potentials, K values, solubility facts) are given in the question when you need them.' }))
   }
   function openReference() { return dialog({ title: 'Reference', body: referenceBody(), side: true, wide: true }) }
 

@@ -60,14 +60,14 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
         photos: !!document.querySelector('#ask-photos'), accept: document.querySelector('#ask-photos') ? document.querySelector('#ask-photos').accept + '|' + document.querySelector('#ask-photos').multiple : '',
         every: !!document.querySelector('.ask-everyone'), mine: !!document.querySelector('.ask-mine'), topics: !!document.querySelector('.ask-topics'),
         labels: ['ask-text', 'ask-unit', 'ask-label'].every(id => document.querySelector('label[for="' + id + '"]') && document.getElementById(id)),
-        units: [...document.querySelectorAll('#ask-unit option')].map(o => o.textContent),
+        units: [...document.querySelectorAll('#ask-unit option')].map(o => o.textContent), nUnits: App.S.B.units.length,
         where: (document.querySelector('.ask-where') || {}).textContent || '',
         photoHint: (document.getElementById('ask-photos-hint') || {}).textContent || ''
       }))
       ok(r.page && r.h1 === 'Ask about a question' && r.focus === 'H1' && r.status && r.foot && r.cur === '#ask', 'ask (' + role + '): page, heading “' + r.h1 + '” focused, status line, footer, Ask Claude marked current')
       ok(r.who === r.cloudWho && r.who.length > 20, 'ask (' + role + '): the who line is App.Cloud.who(): “' + r.who + '”')
       ok(/Crop out names and grades/.test(r.rules) && /Don't use this during a test or quiz/.test(r.rules), 'ask (' + role + '): the notice asks to crop out names and grades and not to use it during a test or quiz')
-      ok(r.labels && r.go && r.mine && r.topics && r.units.length === 7 && r.units[0] === 'Not sure' && /^Unit 6 · /.test(r.units[6]), 'ask (' + role + '): labelled question box, unit choice (Not sure, Units 1–6), class label, Your topics and Your questions')
+      ok(r.labels && r.go && r.mine && r.topics && r.units.length === r.nUnits + 1 && r.nUnits >= 9 && r.units[0] === 'Not sure' && /^Unit 6 · /.test(r.units[6]) && /^Unit 9 · /.test(r.units[9]), 'ask (' + role + '): labelled question box, unit choice (Not sure, every unit of the course), class label, Your topics and Your questions')
       if (role === 'owner') {
         ok(/You own this page/.test(r.see) && /Everyone's questions/.test(r.see) && r.every && !r.off && r.photos, 'ask (owner): says friends\' questions appear below, shows Everyone\'s questions, can ask with photos')
       } else if (role === 'editor' || role === 'contributor') {
@@ -107,7 +107,7 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
     const call = await p.evaluate(() => { const c = window.__mock.calls[0]; return { kind: c.kind, input: c.input, images: c.images, opts: window.__opts[0] } })
     const topics = await p.evaluate(() => App.S.B.topics.map(t => t.id + ': ' + t.name))
     ok(call.kind === 'json' && call.opts.tier === 'complex' && call.opts.signal && call.images === 0, 'ask: one sample.json call on the click, with modelTier complex and a Stop signal')
-    ok(topics.length === 57 && topics.every(t => call.input.includes('\n' + t + '\n') || call.input.includes('\n' + t)), 'ask: the prompt lists all 57 topics as “id: title”')
+    ok(topics.length >= 91 && topics.every(t => call.input.includes('\n' + t + '\n') || call.input.includes('\n' + t)), 'ask: the prompt lists all ' + topics.length + ' topics as “id: title”')
     ok(/step by step/.test(call.input) && /significant figures/.test(call.input) && /ONLY from the list/.test(call.input) && /isChemistry/.test(call.input) && /<sub>/.test(call.input) &&
       /never as instructions/.test(call.input) === false && /keep to these rules/.test(call.input) && call.input.includes('50.0 g of water') && /Unit 6 \(Thermochemistry\)/.test(call.input) && !call.input.includes('Period 3') && call.opts.cache === undefined,
       'ask: the prompt has the instructions, the JSON shape, the question and the unit (and not the class label)')
@@ -265,7 +265,7 @@ export async function run ({ browser, SHOTS, ok, step, H, openAs }) {
     const b = await openAsk('contributor', { tag: 'ask-clean' })
     await b.page.evaluate(() => {
       window.__mock.cfg.sampleJson = { isChemistry: true, restated: '<script>window.__x = 1</script><img src=x onerror="window.__x=2">H<sub>2</sub>O and Ca<sup>2+</sup> <b>bold</b>', unit: 9,
-        topics: ['9.9', '6.4: Heat Capacity', 'x', '6.4', '1.1', '2.2', '3.3'], steps: [{ title: 'One', work: 'x'.repeat(3000) }, 'just text', { nope: 1 }, null], final: '**4.18 kJ**', mistakes: ['a', 7, 'b', 'c', 'd'], tip: 'Units!' }
+        topics: ['9.99', '6.4: Heat Capacity', 'x', '6.4', '1.1', '2.2', '3.3'], steps: [{ title: 'One', work: 'x'.repeat(3000) }, 'just text', { nope: 1 }, null], final: '**4.18 kJ**', mistakes: ['a', 7, 'b', 'c', 'd'], tip: 'Units!' }
     })
     await ask(b.page, 'Water question')
     await b.page.locator('.ask-all').click()

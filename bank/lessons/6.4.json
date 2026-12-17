@@ -1,7 +1,7 @@
 {
   "kind": "lesson",
   "topic": "6.4",
-  "minutes": 30,
+  "minutes": 40,
   "hook": "On a sunny afternoon the sand of a beach can be too hot to walk on while the sea beside it is still cool, although both have absorbed sunshine all day. Why do some substances warm up so much faster than others, and how can a foam cup and a thermometer measure the energy of a chemical change?",
   "goals": [
     "Calculate the heat absorbed or released by a substance from its mass, specific heat capacity and temperature change (q = mcΔT)",
@@ -11,130 +11,897 @@
     "Determine from the temperature change in a calorimeter whether a dissolution or reaction is exothermic or endothermic, and calculate its q",
     "Justify how an experimental error, such as heat lost to the room, changes a calculated result"
   ],
-  "builds": ["6.1", "6.3"],
+  "builds": [
+    "6.1",
+    "6.3"
+  ],
   "sections": [
     {
       "heading": "Three ways a system gains or loses energy",
       "body": "<p>Thermochemistry splits the world in two. The <b>system</b> is the part we are studying: a lump of metal, the ions of a salt that is dissolving, the molecules that react. The <b>surroundings</b> are everything else: the water, the cup, the air, the thermometer. Energy that leaves the system enters the surroundings, and energy that enters the system comes from the surroundings.</p><p>A chemical system changes its energy in three main ways:</p><ol><li><b>Heating or cooling</b> (this topic). The temperature changes because the particles speed up or slow down.</li><li><b>Phase changes</b> (topic 6.5). Melting, boiling, freezing and condensing change how strongly the particles are held together, while the temperature stays constant.</li><li><b>Chemical reactions</b> (topic 6.6). Bonds break and form, so the chemical potential energy of the substances changes.</li></ol><p>Real processes often combine these. Warming ice until it melts and the water warms up is heating, then a phase change, then heating again; the total energy is simply the sum of the parts.</p><p><b>Heating a system increases its energy, and cooling a system decreases its energy.</b> At the particle level, energy added as heat makes the particles move faster on average (they travel, rotate and vibrate more vigorously), so the kinetic energy of the particles increases. Temperature is a measure of the average kinetic energy of the particles, which is why the temperature rises. Removing heat slows the particles down, lowers their kinetic energy and lowers the temperature.</p>",
-      "callout": { "kind": "key", "text": "As long as no phase change or reaction happens, heating a substance raises both its energy and its temperature, and cooling lowers both." },
-      "covers": ["6.4.A.4", "6.4.A.6"]
+      "callout": {
+        "kind": "key",
+        "text": "As long as no phase change or reaction happens, heating a substance raises both its energy and its temperature, and cooling lowers both."
+      },
+      "covers": [
+        "6.4.A.4",
+        "6.4.A.6"
+      ]
     },
     {
       "heading": "Heat capacity: how much energy per degree",
-      "body": "<p>Put the same amount of energy into equal masses of two different substances and they warm by different amounts. The property that decides how much is the <b>specific heat capacity</b>, c: the energy needed to raise the temperature of 1 gram of the substance by 1 °C. Its unit is J/(g·°C). Liquid water has an unusually large value, 4.18 J/(g·°C); most metals have values below 1 J/(g·°C).</p><p>A large specific heat capacity means the substance needs a lot of energy for each degree, so it warms slowly and cools slowly. A small one means it warms and cools quickly. That explains the beach: sand has a much smaller specific heat capacity than water, so the same sunshine raises its temperature much more.</p><p>The table shows what 500. J does to 25.0 g of several substances. The same energy warms the water by only 4.78 °C but the copper by 51.9 °C and the lead by 155 °C. <b>For equal masses receiving equal energy, the substance with the smaller specific heat capacity has the larger temperature change.</b></p><p>Sometimes it is more natural to count particles than grams. The <b>molar heat capacity</b> is the energy needed to raise the temperature of 1 mole of a substance by 1 °C, in J/(mol·°C). Convert with the molar mass:</p><p>molar heat capacity = specific heat capacity × molar mass</p><p>For water: 4.18 J/(g·°C) × 18.02 g/mol = 75.3 J/(mol·°C). To go the other way, divide by the molar mass. Use the specific heat capacity when the amount is in grams and the molar heat capacity when it is in moles; the units must cancel.</p><p>Look at the molar column for the four metals: their specific heat capacities differ by a factor of about 7, but their molar heat capacities are all close to 25 J/(mol·°C). Lead's specific heat capacity is small mainly because its atoms are heavy, so a gram of lead contains few atoms to share the energy.</p>",
+      "body": "<p>Put the same amount of energy into equal masses of two different substances and they warm by different amounts. The property that decides how much is the <b>specific heat capacity</b>, c: the energy needed to raise the temperature of 1 gram of the substance by 1°C. Its unit is J/(g·°C). Liquid water has an unusually large value, 4.18 J/(g·°C); most metals have values below 1 J/(g·°C).</p><p>A large specific heat capacity means the substance needs a lot of energy for each degree, so it warms slowly and cools slowly. A small one means it warms and cools quickly. That explains the beach: sand has a much smaller specific heat capacity than water, so the same sunshine raises its temperature much more.</p><p>The table shows what 500. J does to 25.0 g of several substances. The same energy warms the water by only 4.78°C but the copper by 51.9°C and the lead by 155°C. <b>For equal masses receiving equal energy, the substance with the smaller specific heat capacity has the larger temperature change.</b></p><p>Sometimes it is more natural to count particles than grams. The <b>molar heat capacity</b> is the energy needed to raise the temperature of 1 mole of a substance by 1°C, in J/(mol·°C). Convert with the molar mass:</p><p>molar heat capacity = specific heat capacity × molar mass</p><p>For water: 4.18 J/(g·°C) × 18.02 g/mol = 75.3 J/(mol·°C). To go the other way, divide by the molar mass. Use the specific heat capacity when the amount is in grams and the molar heat capacity when it is in moles; the units must cancel.</p><p>Look at the molar column for the four metals: their specific heat capacities differ by a factor of about 7, but their molar heat capacities are all close to 25 J/(mol·°C). Lead's specific heat capacity is small mainly because its atoms are heavy, so a gram of lead contains few atoms to share the energy.</p>",
       "figures": [
         {
           "type": "table",
-          "alt": "Table of specific and molar heat capacities near 25 °C and the temperature change when 25.0 g absorbs 500. J. Water: c 4.18 J/(g·°C), molar mass 18.02, molar heat capacity 75.3 J/(mol·°C), temperature rise 4.78 °C. Ethanol: 2.44, 46.07, 112, 8.20 °C. Aluminum: 0.897, 26.98, 24.2, 22.3 °C. Iron: 0.449, 55.85, 25.1, 44.5 °C. Copper: 0.385, 63.55, 24.5, 51.9 °C. Lead: 0.129, 207.2, 26.7, 155 °C.",
-          "headers": ["Substance", "c (J/(g·°C))", "Molar mass (g/mol)", "Molar heat capacity (J/(mol·°C))", "ΔT when 25.0 g absorbs 500. J (°C)"],
-          "rows": [
-            ["Water(l)", "4.18", "18.02", "75.3", "4.78"],
-            ["Ethanol(l)", "2.44", "46.07", "112", "8.20"],
-            ["Aluminum(s)", "0.897", "26.98", "24.2", "22.3"],
-            ["Iron(s)", "0.449", "55.85", "25.1", "44.5"],
-            ["Copper(s)", "0.385", "63.55", "24.5", "51.9"],
-            ["Lead(s)", "0.129", "207.2", "26.7", "155"]
+          "alt": "Table of specific and molar heat capacities near 25°C and the temperature change when 25.0 g absorbs 500. J. Water: c 4.18 J/(g·°C), molar mass 18.02, molar heat capacity 75.3 J/(mol·°C), temperature rise 4.78°C. Ethanol: 2.44, 46.07, 112, 8.20°C. Aluminum: 0.897, 26.98, 24.2, 22.3°C. Iron: 0.449, 55.85, 25.1, 44.5°C. Copper: 0.385, 63.55, 24.5, 51.9°C. Lead: 0.129, 207.2, 26.7, 155°C.",
+          "headers": [
+            "Substance",
+            "c (J/(g·°C))",
+            "Molar mass (g/mol)",
+            "Molar heat capacity (J/(mol·°C))",
+            "ΔT when 25.0 g absorbs 500. J (°C)"
           ],
-          "caption": "Values near 25 °C. Molar heat capacity = c × molar mass; ΔT = q/(mc)."
+          "rows": [
+            [
+              "Water(l)",
+              "4.18",
+              "18.02",
+              "75.3",
+              "4.78"
+            ],
+            [
+              "Ethanol(l)",
+              "2.44",
+              "46.07",
+              "112",
+              "8.20"
+            ],
+            [
+              "Aluminum(s)",
+              "0.897",
+              "26.98",
+              "24.2",
+              "22.3"
+            ],
+            [
+              "Iron(s)",
+              "0.449",
+              "55.85",
+              "25.1",
+              "44.5"
+            ],
+            [
+              "Copper(s)",
+              "0.385",
+              "63.55",
+              "24.5",
+              "51.9"
+            ],
+            [
+              "Lead(s)",
+              "0.129",
+              "207.2",
+              "26.7",
+              "155"
+            ]
+          ],
+          "caption": "Values near 25°C. Molar heat capacity = c × molar mass; ΔT = q/(mc)."
         }
       ],
-      "callout": { "kind": "tip", "text": "Match the heat capacity to the amount: J/(g·°C) goes with a mass in grams, J/(mol·°C) goes with an amount in moles." },
-      "covers": ["6.4.A.3", "6.4.A.5"]
+      "callout": {
+        "kind": "tip",
+        "text": "Match the heat capacity to the amount: J/(g·°C) goes with a mass in grams, J/(mol·°C) goes with an amount in moles."
+      },
+      "covers": [
+        "6.4.A.3",
+        "6.4.A.5"
+      ]
     },
     {
       "heading": "The heat equation q = mcΔT",
-      "body": "<p>Mass, specific heat capacity and temperature change together give the heat, q, that a substance absorbs or releases when its temperature changes:</p><p><b>q = mcΔT</b></p><ul><li>q = heat, in J: positive if the substance absorbed energy, negative if it released energy</li><li>m = mass of the substance whose temperature changed, in g</li><li>c = specific heat capacity of that substance, in J/(g·°C)</li><li>ΔT = T<sub>final</sub> − T<sub>initial</sub>, in °C (or K)</li></ul><p>The sign takes care of itself if you always calculate ΔT as final minus initial. A substance that warms has ΔT &gt; 0, so q &gt; 0: it absorbed heat. A substance that cools has ΔT &lt; 0, so q &lt; 0: it released heat. With an amount in moles, use q = n × (molar heat capacity) × ΔT instead.</p><p>Units decide many points on the exam:</p><ul><li><b>Temperature changes.</b> A kelvin and a degree Celsius are the same size, so a change of 6.5 °C is a change of 6.5 K, and J/(g·°C) is the same unit as J/(g·K). Never add 273 to a ΔT; add 273 only when converting a temperature reading itself.</li><li><b>Joules and kilojoules.</b> With c in J/(g·°C), q = mcΔT gives joules. Divide by 1000 to get kilojoules (2462 J = 2.462 kJ) before combining q with values in kJ.</li><li><b>Kilograms and grams.</b> 1 kg = 1000 g. Convert a mass in kilograms to grams before using c in J/(g·°C).</li><li><b>Volumes of water.</b> Water has a density of about 1.00 g/mL, so 150. mL of water has a mass of about 150. g. For dilute aqueous solutions, a question normally tells you to use the same density and c = 4.18 J/(g·°C).</li></ul><p>q = mcΔT is on the AP equation sheet, but specific heat capacities are not: a question gives you the value it wants you to use.</p>",
-      "callout": { "kind": "warning", "text": "q = mcΔT applies only while the substance stays in one phase. If it melts or boils along the way, the phase change needs its own step (topic 6.5)." },
-      "covers": ["6.4.A.1"]
+      "body": "<p>Mass, specific heat capacity and temperature change together give the heat, q, that a substance absorbs or releases when its temperature changes. The equation is just the definition of c turned around: c is joules per gram per degree, so multiplying by the grams and by the degrees leaves joules (the full derivation, with a graph, is in the Equations part of this lesson):</p><p><b>q = mcΔT</b></p><ul><li>q = heat, in J: positive if the substance absorbed energy, negative if it released energy</li><li>m = mass of the substance whose temperature changed, in g</li><li>c = specific heat capacity of that substance, in J/(g·°C)</li><li>ΔT = T<sub>final</sub> − T<sub>initial</sub>, in °C (or K)</li></ul><p>The sign takes care of itself if you always calculate ΔT as final minus initial. A substance that warms has ΔT &gt; 0, so q &gt; 0: it absorbed heat. A substance that cools has ΔT &lt; 0, so q &lt; 0: it released heat. With an amount in moles, use q = n × (molar heat capacity) × ΔT instead.</p><p>Units decide many points on the exam:</p><ul><li><b>Temperature changes.</b> A kelvin and a degree Celsius are the same size; the two scales only start at different zeros. See it with numbers: warming from 20.0°C to 30.0°C is warming from 293.2 K to 303.2 K, and both differences are 10.0. The 273.15 cancels whenever you subtract. So a change of 6.5°C is a change of 6.5 K, and J/(g·°C) is the same unit as J/(g·K). Never add 273 to a ΔT; add 273 only when converting a temperature reading itself.</li><li><b>Joules and kilojoules.</b> With c in J/(g·°C), q = mcΔT gives joules. Divide by 1000 to get kilojoules (2462 J = 2.462 kJ) before combining q with values in kJ.</li><li><b>Kilograms and grams.</b> 1 kg = 1000 g. Convert a mass in kilograms to grams before using c in J/(g·°C).</li><li><b>Volumes of water.</b> Water has a density of about 1.00 g/mL, so 150. mL of water has a mass of about 150. g. For dilute aqueous solutions, a question normally tells you to use the same density and c = 4.18 J/(g·°C).</li></ul><p>q = mcΔT is on the AP equation sheet, but specific heat capacities are not: a question gives you the value it wants you to use.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "q = mcΔT applies only while the substance stays in one phase. If it melts or boils along the way, the phase change needs its own step (topic 6.5)."
+      },
+      "covers": [
+        "6.4.A.1"
+      ]
     },
     {
       "heading": "Energy is conserved: heat lost = heat gained",
-      "body": "<p>The <b>first law of thermodynamics</b> states that energy is conserved: in any physical or chemical process energy can be transferred from one place to another or changed from one form to another, but it is never created or destroyed. In calorimetry this means that every joule that leaves the system ends up in the surroundings.</p><p>Drop a hot piece of metal into cool water in an insulated cup. As you saw in topic 6.3, the faster-moving particles of the metal collide with the slower water molecules and pass kinetic energy to them, until both have the same temperature (thermal equilibrium). If no energy escapes from the cup,</p><p><b>q<sub>metal</sub> + q<sub>water</sub> = 0, so q<sub>metal</sub> = −q<sub>water</sub></b></p><p>The heat lost by the metal (a negative q) equals in size the heat gained by the water (a positive q). Writing out each q:</p><p>m<sub>metal</sub>c<sub>metal</sub>(T<sub>f</sub> − T<sub>i,metal</sub>) = −m<sub>water</sub>c<sub>water</sub>(T<sub>f</sub> − T<sub>i,water</sub>)</p><p>Both sides use the <i>same</i> final temperature T<sub>f</sub> but each substance's <i>own</i> starting temperature. The two temperature changes are generally not equal: the heats are equal in size, so the body with the larger m × c changes temperature less. In the graph (the data of worked example 1), 75.0 g of iron cools by 73.11 °C while 100.0 g of water warms by only 5.89 °C, because the water's m × c (418 J/°C) is much larger than the iron's (33.7 J/°C).</p><p>Two checks work for any answer: the final temperature must lie between the two starting temperatures, and it lies closer to the starting temperature of the body with the larger m × c.</p>",
+      "body": "<p>The <b>first law of thermodynamics</b> states that energy is conserved: in any physical or chemical process energy can be transferred from one place to another or changed from one form to another, but it is never created or destroyed. In calorimetry this means that every joule that leaves the system ends up in the surroundings.</p><p>Drop a hot piece of metal into cool water in an insulated cup. As you saw in topic 6.3, the faster-moving particles of the metal collide with the slower water molecules and pass kinetic energy to them, until both have the same temperature (thermal equilibrium). If no energy escapes from the cup,</p><p><b>q<sub>metal</sub> + q<sub>water</sub> = 0, so q<sub>metal</sub> = −q<sub>water</sub></b></p><p>The heat lost by the metal (a negative q) equals in size the heat gained by the water (a positive q). Writing out each q:</p><p>m<sub>metal</sub>c<sub>metal</sub>(T<sub>f</sub> − T<sub>i,metal</sub>) = −m<sub>water</sub>c<sub>water</sub>(T<sub>f</sub> − T<sub>i,water</sub>)</p><p>Both sides use the <i>same</i> final temperature T<sub>f</sub> but each substance's <i>own</i> starting temperature. The two temperature changes are generally not equal: the heats are equal in size, so the body with the larger m × c changes temperature less. In the graph (the data of worked example 1), 75.0 g of iron cools by 73.11°C while 100.0 g of water warms by only 5.89°C, because the water's m × c (418 J/°C) is much larger than the iron's (33.7 J/°C).</p><p>Two checks work for any answer: the final temperature must lie between the two starting temperatures, and it lies closer to the starting temperature of the body with the larger m × c. Solving the equation for T<sub>f</sub> shows why: the final temperature is an average of the two starting temperatures in which each one is weighted by its body's m × c (see the Equations part).</p>",
       "figures": [
         {
           "type": "xy",
-          "alt": "Temperature versus time after 75.0 g of iron at 99.00 °C is placed in 100.0 g of water at 20.00 °C. The iron curve falls steeply from 99 °C; the water curve rises gently from 20 °C. Both level off at the same final temperature, 25.89 °C, after about 90 seconds.",
+          "alt": "Temperature versus time after 75.0 g of iron at 99.00°C is placed in 100.0 g of water at 20.00°C. The iron curve falls steeply from 99°C; the water curve rises gently from 20°C. Both level off at the same final temperature, 25.89°C, after about 90 seconds.",
           "xLabel": "Time (s)",
           "yLabel": "Temperature (°C)",
-          "x": { "min": 0, "max": 120, "ticks": [0, 20, 40, 60, 80, 100, 120] },
-          "y": { "min": 0, "max": 100, "ticks": [0, 20, 40, 60, 80, 100] },
+          "x": {
+            "min": 0,
+            "max": 120,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100,
+              120
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
           "series": [
-            { "name": "Iron", "pts": [[0, 99.0], [6, 70.23], [12, 52.79], [18, 42.2], [24, 35.78], [30, 31.89], [36, 29.53], [42, 28.1], [48, 27.23], [54, 26.7], [60, 26.38], [72, 26.07], [84, 25.96], [96, 25.91], [108, 25.9], [120, 25.89]], "mode": "curve" },
-            { "name": "Water", "pts": [[0, 20.0], [6, 22.32], [12, 23.72], [18, 24.58], [24, 25.09], [30, 25.41], [36, 25.6], [42, 25.71], [48, 25.78], [60, 25.85], [72, 25.88], [84, 25.88], [96, 25.89], [108, 25.89], [120, 25.89]], "mode": "curve", "dash": true }
+            {
+              "name": "Iron",
+              "pts": [
+                [
+                  0,
+                  99.0
+                ],
+                [
+                  6,
+                  70.23
+                ],
+                [
+                  12,
+                  52.79
+                ],
+                [
+                  18,
+                  42.2
+                ],
+                [
+                  24,
+                  35.78
+                ],
+                [
+                  30,
+                  31.89
+                ],
+                [
+                  36,
+                  29.53
+                ],
+                [
+                  42,
+                  28.1
+                ],
+                [
+                  48,
+                  27.23
+                ],
+                [
+                  54,
+                  26.7
+                ],
+                [
+                  60,
+                  26.38
+                ],
+                [
+                  72,
+                  26.07
+                ],
+                [
+                  84,
+                  25.96
+                ],
+                [
+                  96,
+                  25.91
+                ],
+                [
+                  108,
+                  25.9
+                ],
+                [
+                  120,
+                  25.89
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Water",
+              "pts": [
+                [
+                  0,
+                  20.0
+                ],
+                [
+                  6,
+                  22.32
+                ],
+                [
+                  12,
+                  23.72
+                ],
+                [
+                  18,
+                  24.58
+                ],
+                [
+                  24,
+                  25.09
+                ],
+                [
+                  30,
+                  25.41
+                ],
+                [
+                  36,
+                  25.6
+                ],
+                [
+                  42,
+                  25.71
+                ],
+                [
+                  48,
+                  25.78
+                ],
+                [
+                  60,
+                  25.85
+                ],
+                [
+                  72,
+                  25.88
+                ],
+                [
+                  84,
+                  25.88
+                ],
+                [
+                  96,
+                  25.89
+                ],
+                [
+                  108,
+                  25.89
+                ],
+                [
+                  120,
+                  25.89
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
           ],
-          "marks": [{ "x": 110, "y": 25.89, "text": "T<sub>f</sub> = 25.89 °C" }],
+          "marks": [
+            {
+              "x": 110,
+              "y": 25.89,
+              "text": "T<sub>f</sub> = 25.89°C"
+            }
+          ],
           "grid": true
         }
       ],
-      "callout": { "kind": "key", "text": "In an insulated calorimeter the heats are equal and opposite (q<sub>lost</sub> = −q<sub>gained</sub>); the temperature changes usually are not." },
-      "covers": ["6.4.A.2", "6.4.A.3"]
+      "callout": {
+        "kind": "key",
+        "text": "In an insulated calorimeter the heats are equal and opposite (q<sub>lost</sub> = −q<sub>gained</sub>); the temperature changes usually are not."
+      },
+      "covers": [
+        "6.4.A.2",
+        "6.4.A.3"
+      ]
     },
     {
       "heading": "The coffee-cup calorimeter",
       "body": "<p>A <b>calorimeter</b> is a device that measures heat from a temperature change. In the classroom version, the <b>coffee-cup calorimeter</b>, two nested foam cups hold a measured amount of water or solution; a lid reduces heat exchange with the room, and a thermometer (or temperature probe) and a stirrer pass through the lid. The cup is open to the atmosphere, so the process happens at constant pressure, which is why the heat measured this way equals the enthalpy change, ΔH (topic 6.6).</p><p>Foam conducts heat poorly, so we assume that no heat enters or leaves the cup. Then everything inside is a trade between the process (the system) and the water or solution (the surroundings):</p><p><b>q<sub>rxn</sub> = −q<sub>solution</sub> = −m<sub>solution</sub>c<sub>solution</sub>ΔT</b></p><p>The thermometer sits in the solution, so it reports the temperature of the <i>surroundings</i>. For a dissolution or a reaction in solution, read it like this:</p><ul><li><b>The temperature of the mixture rises:</b> the process released thermal energy into the solution, so it is exothermic; q<sub>solution</sub> &gt; 0 and q<sub>rxn</sub> &lt; 0. Calcium chloride dissolving in water is an example.</li><li><b>The temperature of the mixture falls:</b> the process absorbed thermal energy from the solution, so it is endothermic; q<sub>solution</sub> &lt; 0 and q<sub>rxn</sub> &gt; 0. Ammonium nitrate dissolving in water (the chemistry of an instant cold pack) is an example.</li></ul><p>Which mass belongs in q = mcΔT? The mass of everything whose temperature changed together. For a solid dissolved in water, that is the water plus the solid; for two solutions mixed, it is the total volume of the mixture times its density (50.0 mL + 50.0 mL of dilute solutions is about 100. g). If the question says to use only the mass of the water, follow the question. The cup itself also absorbs a little heat; simple problems ignore it.</p><p>The same idea measures the specific heat capacity of a metal: the metal is the system, the water is the surroundings, and q<sub>metal</sub> = −q<sub>water</sub>.</p>",
-      "callout": { "kind": "tip", "text": "Write q<sub>rxn</sub> = −q<sub>solution</sub> as its own line in every calorimetry answer. It is the step graders look for and the step students most often skip." },
-      "covers": ["6.4.A.1", "6.4.A.7"]
+      "callout": {
+        "kind": "tip",
+        "text": "Write q<sub>rxn</sub> = −q<sub>solution</sub> as its own line in every calorimetry answer. It is the step graders look for and the step students most often skip."
+      },
+      "covers": [
+        "6.4.A.1",
+        "6.4.A.7"
+      ]
     },
     {
       "heading": "Errors: why calorimeters usually underestimate heat",
-      "body": "<p>A foam cup is not a perfect insulator. AP questions often describe an error and ask how it affects a calculated result. Always trace the chain: what happens to a measured quantity → what happens to q → what happens to the final answer.</p><ul><li><b>Heat exchanged with the room.</b> During an exothermic process some of the released heat escapes through the walls and lid, so the solution does not get as warm as it should. The measured ΔT is too small, so the calculated q<sub>solution</sub>, and the magnitude of q<sub>rxn</sub>, are too small. During an endothermic process the room leaks heat <i>into</i> the cold solution, so the measured temperature drop is too small: the magnitude is again too small.</li><li><b>Heat absorbed by the cup, thermometer and stirrer.</b> These are part of the surroundings, but they are left out of m<sub>solution</sub>c<sub>solution</sub>ΔT, so the heat they take is not counted: the calculated magnitude is too small.</li><li><b>Hot metal cools on the way to the cup.</b> Its real starting temperature is lower than the recorded one, so the calculated size of ΔT<sub>metal</sub> is too large and the calculated specific heat capacity of the metal comes out too small.</li><li><b>Solid not fully dissolved, or reaction incomplete.</b> Less heat is produced than the weighed-out amount should give, so a heat per gram or per mole comes out too small in magnitude.</li></ul><p>The graph shows a typical exothermic dissolution. The temperature is steady until the solid is added at 60 s, rises quickly, peaks, and then drifts down as heat leaks to the room. Use the <b>maximum</b> temperature (27.41 °C here, ΔT = +6.41 °C), not a reading taken minutes later. Even the maximum is a little low, because some heat had already escaped while the solution was warming.</p>",
+      "body": "<p>A foam cup is not a perfect insulator. AP questions often describe an error and ask how it affects a calculated result. Always trace the chain: what happens to a measured quantity → what happens to q → what happens to the final answer.</p><ul><li><b>Heat exchanged with the room.</b> During an exothermic process some of the released heat escapes through the walls and lid, so the solution does not get as warm as it should. The measured ΔT is too small, so the calculated q<sub>solution</sub>, and the magnitude of q<sub>rxn</sub>, are too small. During an endothermic process the room leaks heat <i>into</i> the cold solution, so the measured temperature drop is too small: the magnitude is again too small.</li><li><b>Heat absorbed by the cup, thermometer and stirrer.</b> These are part of the surroundings, but they are left out of m<sub>solution</sub>c<sub>solution</sub>ΔT, so the heat they take is not counted: the calculated magnitude is too small.</li><li><b>Hot metal cools on the way to the cup.</b> Its real starting temperature is lower than the recorded one, so the calculated size of ΔT<sub>metal</sub> is too large and the calculated specific heat capacity of the metal comes out too small.</li><li><b>Solid not fully dissolved, or reaction incomplete.</b> Less heat is produced than the weighed-out amount should give, so a heat per gram or per mole comes out too small in magnitude.</li></ul><p>The graph shows a typical exothermic dissolution. The temperature is steady until the solid is added at 60 s, rises quickly, peaks, and then drifts down as heat leaks to the room. Use the <b>maximum</b> temperature (27.41°C here, ΔT = +6.41°C), not a reading taken minutes later. Even the maximum is a little low, because some heat had already escaped while the solution was warming.</p>",
       "figures": [
         {
           "type": "xy",
-          "alt": "Temperature of the solution in a coffee-cup calorimeter versus time. The temperature is constant at 21.00 °C from 0 to 60 s, when the solid is added. It rises quickly to a maximum of 27.41 °C at about 120 s, then falls slowly to 26.25 °C at 600 s as heat leaks to the room.",
+          "alt": "Temperature of the solution in a coffee-cup calorimeter versus time. The temperature is constant at 21.00°C from 0 to 60 s, when the solid is added. It rises quickly to a maximum of 27.41°C at about 120 s, then falls slowly to 26.25°C at 600 s as heat leaks to the room.",
           "xLabel": "Time (s)",
           "yLabel": "Temperature (°C)",
-          "x": { "min": 0, "max": 600, "ticks": [0, 100, 200, 300, 400, 500, 600] },
-          "y": { "min": 20, "max": 28, "ticks": [20, 22, 24, 26, 28] },
+          "x": {
+            "min": 0,
+            "max": 600,
+            "ticks": [
+              0,
+              100,
+              200,
+              300,
+              400,
+              500,
+              600
+            ]
+          },
+          "y": {
+            "min": 20,
+            "max": 28,
+            "ticks": [
+              20,
+              22,
+              24,
+              26,
+              28
+            ]
+          },
           "series": [
-            { "pts": [[0, 21.0], [20, 21.0], [40, 21.0], [60, 21.0], [65, 23.24], [70, 24.71], [75, 25.67], [80, 26.3], [90, 26.98], [100, 27.26], [110, 27.37], [120, 27.41], [140, 27.39], [160, 27.35], [200, 27.25], [250, 27.12], [300, 27.0], [350, 26.87], [400, 26.75], [450, 26.62], [500, 26.5], [550, 26.38], [600, 26.25]], "mode": "line" }
+            {
+              "pts": [
+                [
+                  0,
+                  21.0
+                ],
+                [
+                  20,
+                  21.0
+                ],
+                [
+                  40,
+                  21.0
+                ],
+                [
+                  60,
+                  21.0
+                ],
+                [
+                  65,
+                  23.24
+                ],
+                [
+                  70,
+                  24.71
+                ],
+                [
+                  75,
+                  25.67
+                ],
+                [
+                  80,
+                  26.3
+                ],
+                [
+                  90,
+                  26.98
+                ],
+                [
+                  100,
+                  27.26
+                ],
+                [
+                  110,
+                  27.37
+                ],
+                [
+                  120,
+                  27.41
+                ],
+                [
+                  140,
+                  27.39
+                ],
+                [
+                  160,
+                  27.35
+                ],
+                [
+                  200,
+                  27.25
+                ],
+                [
+                  250,
+                  27.12
+                ],
+                [
+                  300,
+                  27.0
+                ],
+                [
+                  350,
+                  26.87
+                ],
+                [
+                  400,
+                  26.75
+                ],
+                [
+                  450,
+                  26.62
+                ],
+                [
+                  500,
+                  26.5
+                ],
+                [
+                  550,
+                  26.38
+                ],
+                [
+                  600,
+                  26.25
+                ]
+              ],
+              "mode": "line"
+            }
           ],
-          "marks": [{ "x": 60, "y": 21.0, "text": "solid added" }, { "x": 120, "y": 27.41, "text": "T<sub>max</sub>" }],
+          "marks": [
+            {
+              "x": 60,
+              "y": 21.0,
+              "text": "solid added"
+            },
+            {
+              "x": 120,
+              "y": 27.41,
+              "text": "T<sub>max</sub>"
+            }
+          ],
           "grid": true
         }
       ],
-      "callout": { "kind": "warning", "text": "Heat that escapes is heat that is not counted. Losses to the room or to the cup make the calculated |q| smaller than the true value, for exothermic and endothermic processes alike." },
-      "covers": ["6.4.A.1"]
+      "callout": {
+        "kind": "warning",
+        "text": "Heat that escapes is heat that is not counted. Losses to the room or to the cup make the calculated |q| smaller than the true value, for exothermic and endothermic processes alike."
+      },
+      "covers": [
+        "6.4.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "The heat equation",
+      "eq": "q = mcΔT",
+      "meaning": "q heat absorbed (+) or released (−) by the substance, in J; m mass of the substance whose temperature changes, in g; c its specific heat capacity, in J/(g·°C); ΔT = T<sub>final</sub> − T<sub>initial</sub>, in °C (the same number in K)",
+      "why": "<p>Start from what c means: the energy needed to warm <b>1 gram</b> by <b>1 degree</b>. Now build up with two thought experiments.</p><ol><li><b>Double the mass.</b> Two grams of water are just two one-gram portions side by side. Each portion needs its own 4.18 J to warm by 1°C, so the pair needs 2 × 4.18 J. The energy is proportional to the mass: q ∝ m.</li><li><b>Double the temperature change.</b> Warming one gram from 20°C to 22°C is warming it from 20 to 21 and then from 21 to 22. Each degree costs another 4.18 J (c is nearly constant over a normal range), so q ∝ ΔT.</li></ol><p>A quantity proportional to both m and ΔT is a constant times m × ΔT, and the constant is the energy per gram per degree, which is c itself: q = c × m × ΔT. The units confirm it: (g) × (J/(g·°C)) × (°C) leaves J.</p><p>At the particle level, ΔT tracks the change in the average kinetic energy of the particles, m counts how many particles must be sped up, and c says how many joules each gram needs per degree (water's large c means much of the energy goes into molecular motions, such as rotations and the jostling of hydrogen-bonded neighbours, that the temperature does not show directly). The graph shows the equation as a picture: for 50.0 g of each substance, ΔT = q/(mc) is a straight line through the origin, and the smaller c is, the steeper the line.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Temperature change versus energy absorbed for 50.0 g each of water, aluminum and copper. All three are straight lines through the origin. At 1000 J the water has warmed by 4.78°C, the aluminum by 22.3°C and the copper by 51.9°C, so the line for copper is steepest and the line for water is flattest.",
+          "xLabel": "Energy absorbed, q (J)",
+          "yLabel": "Temperature change, ΔT (°C)",
+          "x": {
+            "min": 0,
+            "max": 1000,
+            "ticks": [
+              0,
+              250,
+              500,
+              750,
+              1000
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 60,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ]
+          },
+          "series": [
+            {
+              "name": "Copper, c = 0.385",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1000,
+                  51.95
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Aluminum, c = 0.897",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1000,
+                  22.3
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            },
+            {
+              "name": "Water, c = 4.18",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1000,
+                  4.78
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "marks": [
+            {
+              "x": 1000,
+              "y": 51.95,
+              "text": "51.9"
+            },
+            {
+              "x": 1000,
+              "y": 22.3,
+              "text": "22.3"
+            },
+            {
+              "x": 1000,
+              "y": 4.78,
+              "text": "4.78"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it while a substance warms or cools within one phase, with no phase change and no reaction happening to that substance; c is treated as constant over the range. It does not apply across a melting or boiling point (add a q = nΔH step there, topic 6.5). With an amount in moles use the molar heat capacity instead of c.",
+      "forms": [
+        "ΔT = q/(mc)",
+        "T<sub>final</sub> = T<sub>initial</sub> + q/(mc)",
+        "m = q/(cΔT)",
+        "c = q/(mΔT)"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>Find q, in kJ.</b> How much heat is needed to warm 250.0 g of water from 22.0°C to 85.0°C? (c = 4.18 J/(g·°C))</p>",
+          "setup": "q = (250.0 g)(4.18 J/(g·°C))(85.0°C − 22.0°C) = 65,835 J; 65,835 J ÷ 1000 J/kJ",
+          "result": "q = +65.8 kJ (absorbed by the water)"
+        },
+        {
+          "situation": "<p><b>Find the final temperature.</b> A 40.0 g block of aluminum (c = 0.897 J/(g·°C)) at 25.0°C absorbs 1.50 kJ. What is its final temperature?</p>",
+          "setup": "ΔT = q/(mc) = (1500 J)/[(40.0 g)(0.897 J/(g·°C))] = 41.8°C; T<sub>final</sub> = 25.0°C + 41.8°C",
+          "result": "T<sub>final</sub> = 66.8°C (convert 1.50 kJ to 1500 J first, because c is per joule)"
+        },
+        {
+          "situation": "<p><b>Find the mass.</b> What mass of water warms by 12.5°C when it absorbs 3.27 kJ? (c = 4.18 J/(g·°C))</p>",
+          "setup": "m = q/(cΔT) = (3270 J)/[(4.18 J/(g·°C))(12.5°C)]",
+          "result": "m = 62.6 g"
+        },
+        {
+          "situation": "<p><b>Find c (identify a substance).</b> A 15.0 g metal sample absorbs 135 J and warms from 21.0°C to 41.0°C. What is its specific heat capacity?</p>",
+          "setup": "c = q/(mΔT) = (135 J)/[(15.0 g)(41.0°C − 21.0°C)]",
+          "result": "c = 0.450 J/(g·°C), consistent with iron (0.449 J/(g·°C))"
+        },
+        {
+          "situation": "<p><b>Volume in liters, cooling, answer in kJ.</b> 2.00 L of water (density 1.00 g/mL) cools from 80.0°C to 25.0°C. What is q for the water?</p>",
+          "setup": "m = 2.00 L × 1000 mL/L × 1.00 g/mL = 2000 g; q = (2000 g)(4.18 J/(g·°C))(25.0°C − 80.0°C) = −459,800 J",
+          "result": "q = −460. kJ (negative: the water released energy)"
+        }
+      ]
+    },
+    {
+      "name": "Specific and molar heat capacity",
+      "eq": "molar heat capacity = c × M, and q = n × (molar heat capacity) × ΔT",
+      "meaning": "c specific heat capacity, J/(g·°C); M molar mass, g/mol; molar heat capacity in J/(mol·°C); n amount in mol; ΔT in °C; q in J",
+      "why": "<p>The two heat capacities describe the same substance counted in two different ways: per gram or per mole. One mole of a substance is M grams (one mole of copper is 63.55 g). If each gram needs c joules per degree, then M grams need M times as many:</p><p>energy per mole per degree = (J per gram per degree) × (grams per mole) = c × M</p><p>The units show the logic: J/(g·°C) × g/mol = J/(mol·°C), because grams cancel. Dividing by M goes back the other way.</p><p>Why bother with moles? Because energy is shared among particles, and a mole is a fixed number of particles. Lead's specific heat capacity is tiny because a gram of lead contains few (heavy) atoms; per mole, lead, iron, copper and aluminum all need about 25 J/(mol·°C), as the table in this lesson shows. Once you have the molar heat capacity, the heat equation is the same idea with moles in place of grams: q = n × (molar heat capacity) × ΔT.</p>",
+      "when": "Use the specific heat capacity with a mass in grams and the molar heat capacity with an amount in moles; never mix them. Like c, the molar heat capacity applies only within one phase.",
+      "forms": [
+        "c = (molar heat capacity)/M",
+        "q = n × (molar heat capacity) × ΔT",
+        "ΔT = q/[n × (molar heat capacity)]"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>Specific → molar.</b> Copper has c = 0.385 J/(g·°C) and M = 63.55 g/mol. Find its molar heat capacity.</p>",
+          "setup": "(0.385 J/(g·°C))(63.55 g/mol)",
+          "result": "24.5 J/(mol·°C)"
+        },
+        {
+          "situation": "<p><b>Molar → specific.</b> Silver has a molar heat capacity of 25.4 J/(mol·°C) and M = 107.87 g/mol. Find its specific heat capacity.</p>",
+          "setup": "c = (25.4 J/(mol·°C)) ÷ (107.87 g/mol)",
+          "result": "c = 0.235 J/(g·°C)"
+        },
+        {
+          "situation": "<p><b>Heat from moles.</b> How much heat warms 2.50 mol of liquid water by 10.0°C? (molar heat capacity 75.3 J/(mol·°C))</p>",
+          "setup": "q = (2.50 mol)(75.3 J/(mol·°C))(10.0°C)",
+          "result": "q = 1880 J = 1.88 kJ"
+        },
+        {
+          "situation": "<p><b>Grams given, molar value given.</b> How much heat warms 54.0 g of aluminum by 15.0°C, using its molar heat capacity of 24.2 J/(mol·°C)? (M = 26.98 g/mol)</p>",
+          "setup": "n = 54.0 g ÷ 26.98 g/mol = 2.001 mol; q = (2.001 mol)(24.2 J/(mol·°C))(15.0°C)",
+          "result": "q = 727 J; the same answer as (54.0 g)(0.897 J/(g·°C))(15.0°C) = 727 J"
+        }
+      ]
+    },
+    {
+      "name": "Heat lost = heat gained (insulated calorimeter)",
+      "eq": "q<sub>hot</sub> + q<sub>cold</sub> = 0, so m<sub>1</sub>c<sub>1</sub>(T<sub>f</sub> − T<sub>1</sub>) = −m<sub>2</sub>c<sub>2</sub>(T<sub>f</sub> − T<sub>2</sub>)",
+      "meaning": "body 1 starts at T<sub>1</sub>, body 2 at T<sub>2</sub>; both end at the same final temperature T<sub>f</sub>; m in g, c in J/(g·°C), each q in J",
+      "why": "<p>Treat the insulated cup as a sealed box for energy. Nothing enters or leaves it, and the first law says energy is never created or destroyed, so the total energy inside cannot change. The only thing that can happen is that energy moves from one body to the other. Every joule the hot body loses is a joule the cold body gains: the two q values have the same size and opposite signs, and they add to zero.</p><p>Write each q as mcΔT, with each body's own starting temperature but the shared final temperature (thermal equilibrium, topic 6.3), and you get the equation above. Solving it for T<sub>f</sub> reveals something useful:</p><p>T<sub>f</sub> = (m<sub>1</sub>c<sub>1</sub>T<sub>1</sub> + m<sub>2</sub>c<sub>2</sub>T<sub>2</sub>) ÷ (m<sub>1</sub>c<sub>1</sub> + m<sub>2</sub>c<sub>2</sub>)</p><p>This is a <b>weighted average</b> of the two starting temperatures, with each one weighted by m × c. So T<sub>f</sub> always lies between them, and it is pulled toward the body with the larger m × c. The graph shows the demonstration: drop 50.0 g of copper at 100.0°C into more and more water at 20.0°C, and the final temperature slides from 100.0°C toward 20.0°C as the water's m × c grows.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Final temperature versus mass of water when 50.0 g of copper at 100.0°C is placed in water at 20.0°C. With 0 g of water the temperature stays 100.0°C; with 10 g it is 45.2°C, with 50 g 26.8°C, with 100 g 23.5°C, with 200 g 21.8°C and with 500 g 20.7°C. The curve falls steeply and levels off just above 20°C.",
+          "xLabel": "Mass of water at 20.0°C (g)",
+          "yLabel": "Final temperature (°C)",
+          "x": {
+            "min": 0,
+            "max": 500,
+            "ticks": [
+              0,
+              100,
+              200,
+              300,
+              400,
+              500
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  100.0
+                ],
+                [
+                  5,
+                  60.84
+                ],
+                [
+                  10,
+                  45.23
+                ],
+                [
+                  25,
+                  32.44
+                ],
+                [
+                  50,
+                  26.75
+                ],
+                [
+                  100,
+                  23.52
+                ],
+                [
+                  150,
+                  22.38
+                ],
+                [
+                  200,
+                  21.8
+                ],
+                [
+                  300,
+                  21.21
+                ],
+                [
+                  400,
+                  20.91
+                ],
+                [
+                  500,
+                  20.73
+                ]
+              ],
+              "mode": "curve+points"
+            }
+          ],
+          "marks": [
+            {
+              "x": 50,
+              "y": 26.75,
+              "text": "50 g: 26.8°C"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Applies when the only heat transfer is between the bodies inside an insulated container and no phase change or reaction occurs (add those terms if they do). With more than two bodies, all the q values add to zero. A real cup leaks a little heat, which is a source of error.",
+      "forms": [
+        "T<sub>f</sub> = (m<sub>1</sub>c<sub>1</sub>T<sub>1</sub> + m<sub>2</sub>c<sub>2</sub>T<sub>2</sub>)/(m<sub>1</sub>c<sub>1</sub> + m<sub>2</sub>c<sub>2</sub>)",
+        "c<sub>1</sub> = −m<sub>2</sub>c<sub>2</sub>ΔT<sub>2</sub>/(m<sub>1</sub>ΔT<sub>1</sub>)",
+        "m<sub>2</sub> = −m<sub>1</sub>c<sub>1</sub>ΔT<sub>1</sub>/(c<sub>2</sub>ΔT<sub>2</sub>)"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>Find T<sub>f</sub>.</b> A 50.0 g piece of aluminum (c = 0.897 J/(g·°C)) at 95.0°C is placed in 120.0 g of water (c = 4.18 J/(g·°C)) at 22.0°C.</p>",
+          "setup": "(50.0)(0.897)(T<sub>f</sub> − 95.0) = −(120.0)(4.18)(T<sub>f</sub> − 22.0); T<sub>f</sub> = [(50.0)(0.897)(95.0) + (120.0)(4.18)(22.0)] ÷ [(50.0)(0.897) + (120.0)(4.18)]",
+          "result": "T<sub>f</sub> = 28.0°C (between 22.0 and 95.0°C, close to the water)"
+        },
+        {
+          "situation": "<p><b>Mixing two samples of water.</b> 100.0 g of water at 80.0°C is mixed with 50.0 g of water at 20.0°C. Here c is the same on both sides, so it cancels.</p>",
+          "setup": "(100.0)(T<sub>f</sub> − 80.0) = −(50.0)(T<sub>f</sub> − 20.0); T<sub>f</sub> = [(100.0)(80.0) + (50.0)(20.0)] ÷ 150.0",
+          "result": "T<sub>f</sub> = 60.0°C: the hot water cools by 20.0°C, the cold water warms by 40.0°C"
+        },
+        {
+          "situation": "<p><b>Find a mass.</b> What mass of water at 20.0°C is needed to cool 100.0 g of copper (c = 0.385 J/(g·°C)) from 150.0°C to a final temperature of 25.0°C?</p>",
+          "setup": "m<sub>water</sub> = −(100.0 g)(0.385 J/(g·°C))(25.0°C − 150.0°C) ÷ [(4.18 J/(g·°C))(25.0°C − 20.0°C)]",
+          "result": "m<sub>water</sub> = 230. g"
+        },
+        {
+          "situation": "<p><b>Find the metal's starting temperature.</b> A 60.0 g piece of iron (c = 0.449 J/(g·°C)) is taken from a flame and dropped into 200.0 g of water at 20.00°C; the final temperature is 24.50°C.</p>",
+          "setup": "q<sub>water</sub> = (200.0 g)(4.18 J/(g·°C))(4.50°C) = 3762 J; q<sub>iron</sub> = −3762 J = (60.0 g)(0.449 J/(g·°C))(24.50°C − T<sub>i</sub>)",
+          "result": "T<sub>i</sub> = 24.50°C + (3762 J ÷ 26.94 J/°C) = 24.50°C + 139.6°C = 164°C"
+        }
+      ]
+    },
+    {
+      "name": "Calorimetry of a dissolution or reaction",
+      "eq": "q<sub>rxn</sub> = −q<sub>solution</sub> = −m<sub>solution</sub>c<sub>solution</sub>ΔT<sub>solution</sub>",
+      "meaning": "q<sub>rxn</sub> heat of the process (the system), J; m<sub>solution</sub> mass of all the solution that changes temperature, g; c<sub>solution</sub> usually taken as 4.18 J/(g·°C); ΔT<sub>solution</sub> = T<sub>final</sub> − T<sub>initial</sub> of the solution",
+      "why": "<p>This is the same conservation idea with a different pair of partners. Inside the cup there are only two things that can exchange energy: the process (the ions separating and being hydrated, or the bonds breaking and forming) and the water or solution around it. We cannot put a thermometer on a single ion, but we can measure the solution. Whatever energy the process releases, the solution gains, and whatever the process absorbs, the solution loses. So q<sub>rxn</sub> + q<sub>solution</sub> = 0, which rearranges to q<sub>rxn</sub> = −q<sub>solution</sub>.</p><p>The minus sign is the whole point: the thermometer reads the surroundings, so its story has the opposite sign of the system's story. A temperature rise means the solution gained energy, so the process lost it (exothermic, q<sub>rxn</sub> &lt; 0). A temperature drop means the solution lost energy, so the process gained it (endothermic, q<sub>rxn</sub> &gt; 0). The table lays out the logic.</p><p>If a question gives the heat capacity of the calorimeter itself (in J/°C), the cup is part of the surroundings too: q<sub>rxn</sub> = −(m<sub>solution</sub>c<sub>solution</sub>ΔT + C<sub>cal</sub>ΔT).</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Sign logic for a coffee-cup calorimeter. If the solution's temperature rises, ΔT is positive, q of the solution is positive, q of the process is negative and the process is exothermic. If the temperature falls, ΔT is negative, q of the solution is negative, q of the process is positive and the process is endothermic.",
+          "headers": [
+            "Thermometer shows",
+            "ΔT<sub>solution</sub>",
+            "q<sub>solution</sub>",
+            "q<sub>rxn</sub> = −q<sub>solution</sub>",
+            "The process is"
+          ],
+          "rows": [
+            [
+              "temperature rises",
+              "+",
+              "+ (solution gained energy)",
+              "− (process released energy)",
+              "exothermic"
+            ],
+            [
+              "temperature falls",
+              "−",
+              "− (solution lost energy)",
+              "+ (process absorbed energy)",
+              "endothermic"
+            ]
+          ],
+          "caption": "The thermometer measures the surroundings; the system's q always has the opposite sign."
+        }
+      ],
+      "when": "Applies to a process in an insulated coffee-cup calorimeter at constant pressure when all the heat stays in the solution (and, if given, the cup). The mass is the mass of everything that changed temperature, usually the whole solution. Heat lost to the room breaks the assumption and makes |q<sub>rxn</sub>| too small.",
+      "forms": [
+        "ΔT<sub>solution</sub> = −q<sub>rxn</sub>/(m<sub>solution</sub>c<sub>solution</sub>)",
+        "q<sub>rxn</sub> = −(m<sub>solution</sub>c<sub>solution</sub> + C<sub>cal</sub>)ΔT when the calorimeter's heat capacity C<sub>cal</sub> is given"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>Dissolving a solid.</b> 5.00 g of CaCl<sub>2</sub> dissolves in 100.0 g of water, and the temperature rises from 21.0°C to 29.4°C. Find q for the dissolution, treating the solution's c as 4.18 J/(g·°C).</p>",
+          "setup": "m = 100.0 g + 5.00 g = 105.0 g; q<sub>solution</sub> = (105.0 g)(4.18 J/(g·°C))(8.4°C) = 3687 J; q<sub>rxn</sub> = −q<sub>solution</sub>",
+          "result": "q<sub>rxn</sub> = −3.7 kJ: exothermic"
+        },
+        {
+          "situation": "<p><b>Mixing two solutions.</b> 40.0 mL of one dilute solution is mixed with 40.0 mL of another (density 1.00 g/mL, c = 4.18 J/(g·°C)); the temperature rises from 22.4°C to 25.9°C.</p>",
+          "setup": "m = 80.0 mL × 1.00 g/mL = 80.0 g; q<sub>solution</sub> = (80.0 g)(4.18 J/(g·°C))(3.5°C) = 1170 J; q<sub>rxn</sub> = −1170 J",
+          "result": "q<sub>rxn</sub> = −1.2 kJ (use the 80.0 g of mixture, not 40.0 g)"
+        },
+        {
+          "situation": "<p><b>Predict the temperature change.</b> A dissolution releases 2.10 kJ into 75.0 g of solution (c = 4.18 J/(g·°C)). By how much does the temperature change?</p>",
+          "setup": "q<sub>solution</sub> = −q<sub>rxn</sub> = +2100 J; ΔT = (2100 J)/[(75.0 g)(4.18 J/(g·°C))]",
+          "result": "ΔT = +6.70°C (the solution warms)"
+        },
+        {
+          "situation": "<p><b>Including the calorimeter.</b> A reaction in 100.0 g of solution (c = 4.18 J/(g·°C)) raises the temperature by 4.80°C. The cup and thermometer together have a heat capacity of 25.0 J/°C.</p>",
+          "setup": "q<sub>solution</sub> = (100.0 g)(4.18 J/(g·°C))(4.80°C) = 2006 J; q<sub>cal</sub> = (25.0 J/°C)(4.80°C) = 120. J; q<sub>rxn</sub> = −(2006 J + 120. J)",
+          "result": "q<sub>rxn</sub> = −2.13 kJ; ignoring the cup would give −2.01 kJ, an underestimate"
+        }
+      ]
     }
   ],
   "terms": [
-    { "term": "system", "def": "The part of the universe being studied, such as the substances that react, dissolve or change temperature." },
-    { "term": "surroundings", "def": "Everything outside the system; in a calorimeter, mainly the water or solution whose temperature is measured." },
-    { "term": "heat (q)", "def": "Energy transferred between two bodies because of a temperature difference; positive when the system absorbs energy, negative when it releases energy." },
-    { "term": "specific heat capacity (c)", "def": "The energy needed to raise the temperature of 1 g of a substance by 1 °C, in J/(g·°C); 4.18 J/(g·°C) for liquid water." },
-    { "term": "molar heat capacity", "def": "The energy needed to raise the temperature of 1 mol of a substance by 1 °C, in J/(mol·°C); equal to the specific heat capacity times the molar mass." },
-    { "term": "heat capacity of an object", "def": "The energy needed to raise the temperature of a whole object by 1 °C, in J/°C; equal to m × c, so it depends on the amount of material." },
-    { "term": "first law of thermodynamics", "def": "Energy is conserved: it can be transferred or converted from one form to another but is never created or destroyed." },
-    { "term": "calorimetry", "def": "Measuring the heat of a process from the temperature change of a substance of known mass and heat capacity." },
-    { "term": "coffee-cup calorimeter", "def": "An insulated foam cup with a lid, thermometer and stirrer that holds water or a solution at constant (atmospheric) pressure; q<sub>rxn</sub> = −q<sub>solution</sub>." },
-    { "term": "thermal equilibrium", "def": "The state in which bodies in contact have the same temperature, so there is no net transfer of heat between them." },
-    { "term": "exothermic", "def": "Describes a process that releases energy to the surroundings; the surroundings warm and q for the system is negative." },
-    { "term": "endothermic", "def": "Describes a process that absorbs energy from the surroundings; the surroundings cool and q for the system is positive." }
+    {
+      "term": "system",
+      "def": "The part of the universe being studied, such as the substances that react, dissolve or change temperature."
+    },
+    {
+      "term": "surroundings",
+      "def": "Everything outside the system; in a calorimeter, mainly the water or solution whose temperature is measured."
+    },
+    {
+      "term": "heat (q)",
+      "def": "Energy transferred between two bodies because of a temperature difference; positive when the system absorbs energy, negative when it releases energy."
+    },
+    {
+      "term": "specific heat capacity (c)",
+      "def": "The energy needed to raise the temperature of 1 g of a substance by 1°C, in J/(g·°C); 4.18 J/(g·°C) for liquid water."
+    },
+    {
+      "term": "molar heat capacity",
+      "def": "The energy needed to raise the temperature of 1 mol of a substance by 1°C, in J/(mol·°C); equal to the specific heat capacity times the molar mass."
+    },
+    {
+      "term": "heat capacity of an object",
+      "def": "The energy needed to raise the temperature of a whole object by 1°C, in J/°C; equal to m × c, so it depends on the amount of material."
+    },
+    {
+      "term": "first law of thermodynamics",
+      "def": "Energy is conserved: it can be transferred or converted from one form to another but is never created or destroyed."
+    },
+    {
+      "term": "calorimetry",
+      "def": "Measuring the heat of a process from the temperature change of a substance of known mass and heat capacity."
+    },
+    {
+      "term": "coffee-cup calorimeter",
+      "def": "An insulated foam cup with a lid, thermometer and stirrer that holds water or a solution at constant (atmospheric) pressure; q<sub>rxn</sub> = −q<sub>solution</sub>."
+    },
+    {
+      "term": "thermal equilibrium",
+      "def": "The state in which bodies in contact have the same temperature, so there is no net transfer of heat between them."
+    },
+    {
+      "term": "exothermic",
+      "def": "Describes a process that releases energy to the surroundings; the surroundings warm and q for the system is negative."
+    },
+    {
+      "term": "endothermic",
+      "def": "Describes a process that absorbs energy from the surroundings; the surroundings cool and q for the system is positive."
+    }
   ],
   "examples": [
     {
       "title": "Identifying a metal from its specific heat capacity",
-      "problem": "<p>A 75.0 g sample of an unknown metal is heated in boiling water to 99.00 °C and quickly transferred to a coffee-cup calorimeter containing 100.0 g of water at 20.00 °C. The final temperature of the metal and water is 25.89 °C. Assuming that no heat is exchanged with the surroundings, calculate the specific heat capacity of the metal and identify the metal using the table in this lesson. The specific heat capacity of water is 4.18 J/(g·°C).</p>",
+      "problem": "<p>A 75.0 g sample of an unknown metal is heated in boiling water to 99.00°C and quickly transferred to a coffee-cup calorimeter containing 100.0 g of water at 20.00°C. The final temperature of the metal and water is 25.89°C. Assuming that no heat is exchanged with the surroundings, calculate the specific heat capacity of the metal and identify the metal using the table in this lesson. The specific heat capacity of water is 4.18 J/(g·°C).</p>",
       "steps": [
         "<p>Name the two heats and write the conservation statement: the metal loses heat, the water gains it, and in an insulated calorimeter q<sub>metal</sub> = −q<sub>water</sub>.</p>",
-        "<p>Find the temperature change of the water, the substance whose c is known: ΔT<sub>water</sub> = 25.89 °C − 20.00 °C = +5.89 °C.</p>",
-        "<p>Calculate the heat gained by the water: q<sub>water</sub> = (100.0 g)(4.18 J/(g·°C))(5.89 °C) = +2462 J. It is positive because the water absorbed energy.</p>",
+        "<p>Find the temperature change of the water, the substance whose c is known: ΔT<sub>water</sub> = 25.89°C − 20.00°C = +5.89°C.</p>",
+        "<p>Calculate the heat gained by the water: q<sub>water</sub> = (100.0 g)(4.18 J/(g·°C))(5.89°C) = +2462 J. It is positive because the water absorbed energy.</p>",
         "<p>Apply conservation of energy: q<sub>metal</sub> = −q<sub>water</sub> = −2462 J.</p>",
-        "<p>Find the metal's temperature change from its own starting temperature: ΔT<sub>metal</sub> = 25.89 °C − 99.00 °C = −73.11 °C.</p>",
-        "<p>Solve q = mcΔT for c: c = q/(mΔT) = (−2462 J)/((75.0 g)(−73.11 °C)) = 0.449 J/(g·°C). The two negative signs cancel, as they must, because a specific heat capacity is always positive.</p>",
+        "<p>Find the metal's temperature change from its own starting temperature: ΔT<sub>metal</sub> = 25.89°C − 99.00°C = −73.11°C.</p>",
+        "<p>Solve q = mcΔT for c: c = q/(mΔT) = (−2462 J)/((75.0 g)(−73.11°C)) = 0.449 J/(g·°C). The two negative signs cancel, as they must, because a specific heat capacity is always positive.</p>",
         "<p>Compare with the table: 0.449 J/(g·°C) matches iron.</p>",
-        "<p>Check that the result is reasonable: the final temperature (25.89 °C) lies between 20.00 °C and 99.00 °C and much closer to the water's starting temperature, because the water's m × c (418 J/°C) is far larger than the metal's (75.0 g × 0.449 J/(g·°C) = 33.7 J/°C).</p>"
+        "<p>Check that the result is reasonable: the final temperature (25.89°C) lies between 20.00°C and 99.00°C and much closer to the water's starting temperature, because the water's m × c (418 J/°C) is far larger than the metal's (75.0 g × 0.449 J/(g·°C) = 33.7 J/°C).</p>"
       ],
       "answer": "c = 0.449 J/(g·°C); the metal is iron."
     },
     {
       "title": "An instant cold pack in a calorimeter",
-      "problem": "<p>A student dissolves 4.00 g of NH<sub>4</sub>NO<sub>3</sub>(s) in 50.0 g of water in a coffee-cup calorimeter. The temperature of the solution changes from 22.0 °C to 16.3 °C. Treat the solution as having a specific heat capacity of 4.18 J/(g·°C). (a) Is the dissolution exothermic or endothermic? (b) Calculate q for the dissolution, in kJ.</p>",
+      "problem": "<p>A student dissolves 4.00 g of NH<sub>4</sub>NO<sub>3</sub>(s) in 50.0 g of water in a coffee-cup calorimeter. The temperature of the solution changes from 22.0°C to 16.3°C. Treat the solution as having a specific heat capacity of 4.18 J/(g·°C). (a) Is the dissolution exothermic or endothermic? (b) Calculate q for the dissolution, in kJ.</p>",
       "steps": [
         "<p>(a) Read the thermometer as the surroundings: the temperature of the solution fell, so the solution lost thermal energy. That energy was absorbed by the dissolving NH<sub>4</sub>NO<sub>3</sub> (the system), so the dissolution is endothermic.</p>",
         "<p>(b) Find the mass of everything that changed temperature: the water plus the dissolved solid, 50.0 g + 4.00 g = 54.0 g.</p>",
-        "<p>Find the temperature change of the solution: ΔT = 16.3 °C − 22.0 °C = −5.7 °C.</p>",
-        "<p>Calculate the heat of the solution: q<sub>solution</sub> = (54.0 g)(4.18 J/(g·°C))(−5.7 °C) = −1287 J. Negative, because the solution released energy.</p>",
+        "<p>Find the temperature change of the solution: ΔT = 16.3°C − 22.0°C = −5.7°C.</p>",
+        "<p>Calculate the heat of the solution: q<sub>solution</sub> = (54.0 g)(4.18 J/(g·°C))(−5.7°C) = −1287 J. Negative, because the solution released energy.</p>",
         "<p>Apply conservation of energy: q<sub>dissolution</sub> = −q<sub>solution</sub> = +1287 J.</p>",
         "<p>Convert to kilojoules and round to the two significant figures of ΔT: +1287 J ÷ 1000 = +1.3 kJ. The positive sign agrees with part (a): the system absorbed energy.</p>"
       ],
@@ -142,16 +909,16 @@
     },
     {
       "title": "Justifying which block gets hotter (free-response style)",
-      "problem": "<p>A 10.0 g block of aluminum (c = 0.897 J/(g·°C)) and a 10.0 g block of copper (c = 0.385 J/(g·°C)) are both at 22.0 °C. Each block absorbs 250. J of heat. Which block reaches the higher final temperature? Justify your answer with a calculation and an explanation.</p>",
+      "problem": "<p>A 10.0 g block of aluminum (c = 0.897 J/(g·°C)) and a 10.0 g block of copper (c = 0.385 J/(g·°C)) are both at 22.0°C. Each block absorbs 250. J of heat. Which block reaches the higher final temperature? Justify your answer with a calculation and an explanation.</p>",
       "steps": [
         "<p>State the claim first: the copper block reaches the higher temperature.</p>",
         "<p>Rearrange q = mcΔT to ΔT = q/(mc), because the heat, the masses and the specific heat capacities are given.</p>",
-        "<p>Aluminum: ΔT = 250. J ÷ ((10.0 g)(0.897 J/(g·°C))) = 27.9 °C, so its final temperature is 22.0 °C + 27.9 °C = 49.9 °C.</p>",
-        "<p>Copper: ΔT = 250. J ÷ ((10.0 g)(0.385 J/(g·°C))) = 64.9 °C, so its final temperature is 22.0 °C + 64.9 °C = 86.9 °C.</p>",
+        "<p>Aluminum: ΔT = 250. J ÷ ((10.0 g)(0.897 J/(g·°C))) = 27.9°C, so its final temperature is 22.0°C + 27.9°C = 49.9°C.</p>",
+        "<p>Copper: ΔT = 250. J ÷ ((10.0 g)(0.385 J/(g·°C))) = 64.9°C, so its final temperature is 22.0°C + 64.9°C = 86.9°C.</p>",
         "<p>Give the reasoning that connects the evidence to the claim: the blocks have the same mass and absorb the same energy, but copper has the smaller specific heat capacity, so fewer joules are needed to raise the temperature of each gram of copper by one degree. The same 250. J therefore produces a larger temperature increase in copper.</p>",
         "<p>Notice what earns the point: naming the equal mass and equal heat, and tying the larger ΔT to the smaller specific heat capacity. Saying only that copper is a better conductor does not answer the question.</p>"
       ],
-      "answer": "Copper reaches about 86.9 °C and aluminum about 49.9 °C: with equal mass and equal heat, the smaller specific heat capacity gives the larger temperature change."
+      "answer": "Copper reaches about 86.9°C and aluminum about 49.9°C: with equal mass and equal heat, the smaller specific heat capacity gives the larger temperature change."
     },
     {
       "title": "How heat loss changes the result",
@@ -161,21 +928,48 @@
         "<p>Follow the effect on the numerator: the measured ΔT<sub>water</sub> is too small, so the calculated q<sub>water</sub> (and therefore the heat attributed to the metal) is smaller than the heat the metal actually released.</p>",
         "<p>Follow the effect on the denominator: a lower final temperature makes the size of ΔT<sub>metal</sub> slightly larger.</p>",
         "<p>Combine the two in c = |q<sub>water</sub>| ÷ (m<sub>metal</sub> × |ΔT<sub>metal</sub>|): a smaller numerator and a larger denominator both make c smaller.</p>",
-        "<p>Illustrate with numbers: if the final temperature had been 25.50 °C instead of 25.89 °C, c = (100.0 g)(4.18 J/(g·°C))(5.50 °C) ÷ ((75.0 g)(73.50 °C)) = 0.417 J/(g·°C), lower than the true 0.449 J/(g·°C).</p>"
+        "<p>Illustrate with numbers: if the final temperature had been 25.50°C instead of 25.89°C, c = (100.0 g)(4.18 J/(g·°C))(5.50°C) ÷ ((75.0 g)(73.50°C)) = 0.417 J/(g·°C), lower than the true 0.449 J/(g·°C).</p>"
       ],
       "answer": "Too small: lost heat makes the measured q<sub>water</sub> smaller and the metal's |ΔT| larger, and both lower the calculated c."
     }
   ],
   "mistakes": [
-    { "wrong": "When 50.0 mL of one solution is mixed with 50.0 mL of another, using m = 50.0 g in q = mcΔT.", "right": "Use the mass of everything that changed temperature: the whole 100.0 mL of mixture, about 100. g. For a dissolved solid, include the solid's mass unless told otherwise." },
-    { "wrong": "The solution warmed by 6 °C, so q<sub>rxn</sub> is positive.", "right": "The solution is the surroundings. If it warmed, q<sub>solution</sub> &gt; 0 and q<sub>rxn</sub> = −q<sub>solution</sub> &lt; 0: the process is exothermic." },
-    { "wrong": "Giving the hot metal and the water the same ΔT, or calculating the metal's ΔT from the water's starting temperature.", "right": "They share only the final temperature. Each ΔT is T<sub>f</sub> minus that substance's own starting temperature; the metal's ΔT is negative and usually much larger in size." },
-    { "wrong": "Converting a temperature change to kelvins by adding 273 (ΔT = 5.0 °C becomes 278 K).", "right": "A change of 5.0 °C is a change of 5.0 K. Add 273 only to a temperature reading, never to a difference." },
-    { "wrong": "Adding a q in joules from mcΔT to a value in kilojoules.", "right": "Convert first: divide joules by 1000 to get kilojoules (and convert kilograms to grams before using c in J/(g·°C))." },
-    { "wrong": "A substance with a larger specific heat capacity gets hotter when it absorbs the same heat.", "right": "ΔT = q/(mc): for the same q and m, a larger c gives a smaller temperature change." },
-    { "wrong": "Using a molar heat capacity, J/(mol·°C), with a mass in grams.", "right": "Use moles with a molar heat capacity and grams with a specific heat capacity, or convert between them with the molar mass." },
-    { "wrong": "Heat lost from the calorimeter makes the calculated heat of reaction too large.", "right": "Lost heat is not counted, so the measured |ΔT| is too small and the calculated |q| is too small. State the chain: ΔT → q → result." },
-    { "wrong": "The water and the metal stop exchanging energy when they contain the same amount of heat.", "right": "Net transfer stops when they reach the same temperature; heat is energy in transfer, not something a body contains." }
+    {
+      "wrong": "When 50.0 mL of one solution is mixed with 50.0 mL of another, using m = 50.0 g in q = mcΔT.",
+      "right": "Use the mass of everything that changed temperature: the whole 100.0 mL of mixture, about 100. g. For a dissolved solid, include the solid's mass unless told otherwise."
+    },
+    {
+      "wrong": "The solution warmed by 6°C, so q<sub>rxn</sub> is positive.",
+      "right": "The solution is the surroundings. If it warmed, q<sub>solution</sub> &gt; 0 and q<sub>rxn</sub> = −q<sub>solution</sub> &lt; 0: the process is exothermic."
+    },
+    {
+      "wrong": "Giving the hot metal and the water the same ΔT, or calculating the metal's ΔT from the water's starting temperature.",
+      "right": "They share only the final temperature. Each ΔT is T<sub>f</sub> minus that substance's own starting temperature; the metal's ΔT is negative and usually much larger in size."
+    },
+    {
+      "wrong": "Converting a temperature change to kelvins by adding 273 (ΔT = 5.0°C becomes 278 K).",
+      "right": "A change of 5.0°C is a change of 5.0 K. Add 273 only to a temperature reading, never to a difference."
+    },
+    {
+      "wrong": "Adding a q in joules from mcΔT to a value in kilojoules.",
+      "right": "Convert first: divide joules by 1000 to get kilojoules (and convert kilograms to grams before using c in J/(g·°C))."
+    },
+    {
+      "wrong": "A substance with a larger specific heat capacity gets hotter when it absorbs the same heat.",
+      "right": "ΔT = q/(mc): for the same q and m, a larger c gives a smaller temperature change."
+    },
+    {
+      "wrong": "Using a molar heat capacity, J/(mol·°C), with a mass in grams.",
+      "right": "Use moles with a molar heat capacity and grams with a specific heat capacity, or convert between them with the molar mass."
+    },
+    {
+      "wrong": "Heat lost from the calorimeter makes the calculated heat of reaction too large.",
+      "right": "Lost heat is not counted, so the measured |ΔT| is too small and the calculated |q| is too small. State the chain: ΔT → q → result."
+    },
+    {
+      "wrong": "The water and the metal stop exchanging energy when they contain the same amount of heat.",
+      "right": "Net transfer stops when they reach the same temperature; heat is energy in transfer, not something a body contains."
+    }
   ],
   "details": [
     "q = mcΔT is on the AP equation sheet; specific heat capacities, including water's 4.18 J/(g·°C), are given in the question when needed.",
@@ -195,8 +989,12 @@
   "exam": "<p>Calorimetry appears every year. Multiple-choice questions ask you to compare temperature changes of substances with different specific heat capacities, to pick the right setup of q = mcΔT (the right mass, the sign of ΔT, the J → kJ conversion), to decide whether a dissolution is exothermic from a temperature change, or to predict the effect of an experimental error. Free-response questions usually describe a lab: a hot metal in water, a salt dissolving or a neutralization in a coffee cup, often with a data table or a temperature–time graph. You may be asked to calculate q for the solution, then q for the process (state q<sub>rxn</sub> = −q<sub>solution</sub>), to justify the sign, and to explain how heat loss or a measurement error affects the result. To earn the points, show the equation with numbers and units, use the mass of the whole solution, keep track of the sign, and for error questions name the measured quantity that changes, the direction it changes, and the resulting direction of the error in the final answer.</p>",
   "checks": [
     {
-      "q": "<p>Equal masses of liquid water (c = 4.18 J/(g·°C)) and copper (c = 0.385 J/(g·°C)), both at 25 °C, each absorb the same amount of heat. Which one has the larger temperature increase?</p>",
-      "choices": ["The water", "The copper", "Both change by the same amount"],
+      "q": "<p>Equal masses of liquid water (c = 4.18 J/(g·°C)) and copper (c = 0.385 J/(g·°C)), both at 25°C, each absorb the same amount of heat. Which one has the larger temperature increase?</p>",
+      "choices": [
+        "The water",
+        "The copper",
+        "Both change by the same amount"
+      ],
       "answer": 1,
       "rationales": [
         "Water's large specific heat capacity means it needs more energy per gram per degree, so the same heat gives it the smaller temperature rise.",
@@ -205,7 +1003,7 @@
       ]
     },
     {
-      "q": "<p>A salt dissolves in water in a coffee-cup calorimeter and the temperature of the solution falls from 22.5 °C to 19.8 °C. Which statement is correct?</p>",
+      "q": "<p>A salt dissolves in water in a coffee-cup calorimeter and the temperature of the solution falls from 22.5°C to 19.8°C. Which statement is correct?</p>",
       "choices": [
         "The dissolution is exothermic, and q for the dissolution is negative.",
         "The dissolution is endothermic, and q for the dissolution is positive.",
@@ -222,7 +1020,12 @@
     },
     {
       "q": "<p>Aluminum has a specific heat capacity of 0.897 J/(g·°C) and a molar mass of 26.98 g/mol. What is its molar heat capacity?</p>",
-      "choices": ["0.0332 J/(mol·°C)", "30.1 J/(mol·°C)", "24.2 J/(mol·°C)", "0.897 J/(mol·°C)"],
+      "choices": [
+        "0.0332 J/(mol·°C)",
+        "30.1 J/(mol·°C)",
+        "24.2 J/(mol·°C)",
+        "0.897 J/(mol·°C)"
+      ],
       "answer": 2,
       "rationales": [
         "This divides the specific heat capacity by the molar mass; the units would be J·mol/(g<sup>2</sup>·°C), not J/(mol·°C).",
@@ -232,16 +1035,16 @@
       ]
     },
     {
-      "q": "<p>A 50.0 g piece of copper (c = 0.385 J/(g·°C)) at 90.0 °C is placed in 50.0 g of water (c = 4.18 J/(g·°C)) at 20.0 °C in an insulated cup. Which statement about the final state is true?</p>",
+      "q": "<p>A 50.0 g piece of copper (c = 0.385 J/(g·°C)) at 90.0°C is placed in 50.0 g of water (c = 4.18 J/(g·°C)) at 20.0°C in an insulated cup. Which statement about the final state is true?</p>",
       "choices": [
-        "The heat lost by the copper equals the heat gained by the water, and the final temperature is much closer to 20.0 °C than to 90.0 °C.",
+        "The heat lost by the copper equals the heat gained by the water, and the final temperature is much closer to 20.0°C than to 90.0°C.",
         "The copper's temperature fell by the same number of degrees as the water's temperature rose.",
-        "The final temperature is 55.0 °C, the average of the two starting temperatures.",
+        "The final temperature is 55.0°C, the average of the two starting temperatures.",
         "The copper lost more heat than the water gained, because the copper's temperature changed more."
       ],
       "answer": 0,
       "rationales": [
-        "Correct. Energy is conserved, so the heats are equal in size; water's m × c is about 11 times larger, so it changes temperature far less and the final temperature is about 25.9 °C.",
+        "Correct. Energy is conserved, so the heats are equal in size; water's m × c is about 11 times larger, so it changes temperature far less and the final temperature is about 25.9°C.",
         "The heats are equal, not the temperature changes; equal changes would require equal m × c.",
         "The average is the answer only when m × c is the same for both bodies, as for equal masses of the same substance.",
         "In an insulated cup no energy escapes, so the heat lost equals the heat gained; the larger temperature change of copper comes from its smaller m × c."
@@ -249,7 +1052,11 @@
     },
     {
       "q": "<p>During an exothermic neutralization in a coffee-cup calorimeter, the student forgets the lid and some heat escapes to the room. How does this affect the calculated magnitude of q<sub>rxn</sub>?</p>",
-      "choices": ["It is too small.", "It is too large.", "It is unaffected."],
+      "choices": [
+        "It is too small.",
+        "It is too large.",
+        "It is unaffected."
+      ],
       "answer": 0,
       "rationales": [
         "Correct. Escaping heat keeps the solution from warming fully, so the measured ΔT and the calculated q<sub>solution</sub> = mcΔT are too small, and so is |q<sub>rxn</sub>|.",
@@ -259,11 +1066,15 @@
     },
     {
       "q": "<p>A 250. g sample of water (c = 4.18 J/(g·°C)) absorbs 5.23 kJ of heat. By how much does its temperature rise?</p>",
-      "choices": ["0.00500 °C", "5.00 °C", "5.00 × 10<sup>3</sup> °C"],
+      "choices": [
+        "0.00500°C",
+        "5.00°C",
+        "5.00 × 10<sup>3</sup> °C"
+      ],
       "answer": 1,
       "rationales": [
         "This uses 5.23 instead of 5230 J: kilojoules must be converted to joules because c is in J/(g·°C).",
-        "Correct. ΔT = q/(mc) = 5230 J ÷ ((250. g)(4.18 J/(g·°C))) = 5.00 °C.",
+        "Correct. ΔT = q/(mc) = 5230 J ÷ ((250. g)(4.18 J/(g·°C))) = 5.00°C.",
         "This uses the mass in kilograms (0.250) with a specific heat capacity per gram; the mass must be in grams."
       ]
     }

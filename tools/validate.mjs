@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Validates a question-bank file (kind: mcq | frq | notes | plan) against the format in docs/AUTHOR_GUIDE.md,
-// or a lesson file (kind: lesson | lesson-unit, in bank/lessons/) against docs/LESSON_GUIDE.md.
+// or a lesson file (kind: lesson | lesson-unit, in bank/lessons/) against docs/LESSON_GUIDE.md,
+// or a recall-card file (kind: recall, bank/recall/u<unit>.json) against docs/RECALL_GUIDE.md.
 // Usage: node tools/validate.mjs <file.json> [--summary]
 // On success for mcq/frq files it also writes a "blind" copy (no answers or explanations) to bank/blind/.
 import fs from 'node:fs'
@@ -643,6 +644,51 @@ function checkLessonUnit(d, file) {
   return n
 }
 
+// ---------- recall cards (docs/RECALL_GUIDE.md) ----------
+const RECALL_TYPES = ['recall', 'why', 'apply', 'picture', 'connect']
+function checkRecall(d, file) {
+  keys(d, ['kind', 'unit', 'cards'], 'file')
+  if (!TOP.units.some(u => u.unit === d.unit)) return E('file.unit', 'unknown unit')
+  if (path.basename(file) !== `u${d.unit}.json`) E('file', `a recall file must be named bank/recall/u${d.unit}.json`)
+  if (!arr(d.cards, 'cards', 1, 400)) return 0
+  const ids = new Set(), per = {}, qs = new Set()
+  d.cards.forEach((c, i) => {
+    const w = c?.id || `cards[${i}]`
+    if (!isObj(c)) return E(w, 'must be an object')
+    keys(c, ['id', 'topic', 'type', 'q', 'figures', 'a', 'answerFigures', 'points', 'links', 'covers'], w)
+    if (!topicOk(c.topic, d.unit, `${w}.topic`)) return
+    const p = per[c.topic] = per[c.topic] || { n: 0, types: {}, covered: new Set() }
+    p.n++
+    if (typeof c.id !== 'string' || !new RegExp(`^r${c.topic.replace('.', '\\.')}-\\d{1,2}$`).test(c.id)) E(`${w}.id`, `must look like "r${c.topic}-1"`)
+    else { if (ids.has(c.id)) E(w, 'duplicate id'); ids.add(c.id) }
+    if (!RECALL_TYPES.includes(c.type)) E(`${w}.type`, `must be one of ${RECALL_TYPES.join(' | ')}`)
+    else p.types[c.type] = (p.types[c.type] || 0) + 1
+    text(c.q, `${w}.q`, { mode: 'block', min: 6 })
+    const k = norm(c.q || ''); if (qs.has(k)) E(`${w}.q`, 'the same prompt appears twice'); qs.add(k)
+    figures(c.figures, `${w}.figures`, 2)
+    const n = text(c.a, `${w}.a`, { mode: 'block', min: 15 })
+    if (n > 200) W(`${w}.a`, `${n} words: a model answer this long is hard to check yourself against; tighten it`)
+    figures(c.answerFigures, `${w}.answerFigures`, 2)
+    if (c.type === 'picture' && !((Array.isArray(c.figures) && c.figures.length) || (Array.isArray(c.answerFigures) && c.answerFigures.length))) E(w, 'a picture card needs a figure (in figures or answerFigures)')
+    if (arr(c.points, `${w}.points`, 2, 5)) c.points.forEach((t, j) => text(t, `${w}.points[${j}]`, { mode: 'inline', min: 2 }))
+    if (c.links !== undefined && arr(c.links, `${w}.links`, 0, 4)) c.links.forEach((t, j) => { if (topicOk(t, 0, `${w}.links[${j}]`) && t === c.topic) E(`${w}.links[${j}]`, 'a card cannot link to its own topic') })
+    if (c.type === 'connect' && !(Array.isArray(c.links) && c.links.length)) E(`${w}.links`, 'a connect card names the topic(s) it connects to')
+    const need = CED[c.topic] || []
+    if (arr(c.covers, `${w}.covers`, 0, 8)) c.covers.forEach((x, j) => { if (!need.includes(x)) E(`${w}.covers[${j}]`, `"${x}" is not a code of topic ${c.topic} (codes: ${need.join(', ')})`); else p.covered.add(x) })
+  })
+  for (const t of TOP.topics.filter(t => t.unit === d.unit)) {
+    const p = per[t.id]
+    if (!p) { E('cards', `topic ${t.id} ${t.name} has no recall cards (needs 6–10)`); continue }
+    if (p.n < 6 || p.n > 10) E('cards', `topic ${t.id} has ${p.n} card(s); write 6–10 per topic`)
+    if ((p.types.why || 0) < 2) E('cards', `topic ${t.id} needs at least 2 "why" cards (the student learns from the reasons)`)
+    if (!p.types.apply) E('cards', `topic ${t.id} needs at least 1 "apply" card`)
+    if (QUANT.has(t.id) && (p.types.apply || 0) < 2) E('cards', `topic ${t.id} is quantitative: write at least 2 "apply" cards that make the student set up an equation`)
+    for (const x of CED[t.id] || []) if (!p.covered.has(x)) E('cards', `no card of topic ${t.id} lists ${x} in "covers": every Essential Knowledge code needs a card`)
+  }
+  if (!Object.values(per).some(p => p.types.connect)) W('cards', 'no "connect" cards in this unit: link ideas across topics where it helps')
+  return d.cards.length
+}
+
 // ---------- blind copies ----------
 function blind(d) {
   if (d.kind === 'mcq') return { kind: 'mcq-blind', packet: d.packet, unit: d.unit, sets: d.sets, questions: d.questions.map(q => ({ id: q.id, set: q.set, stem: q.stem, figures: q.figures, ask: q.ask, choices: q.choices, choiceFigures: q.choiceFigures })) }
@@ -663,7 +709,8 @@ else if (data.kind === 'notes') count = checkNotes(data)
 else if (data.kind === 'plan') count = checkPlan(data)
 else if (data.kind === 'lesson') count = checkLesson(data, file)
 else if (data.kind === 'lesson-unit') count = checkLessonUnit(data, file)
-else E('file.kind', 'must be mcq | frq | notes | plan | lesson | lesson-unit')
+else if (data.kind === 'recall') count = checkRecall(data, file)
+else E('file.kind', 'must be mcq | frq | notes | plan | lesson | lesson-unit | recall')
 
 for (const w of warns) console.log(`warning  ${w}`)
 for (const e of errs) console.log(`ERROR    ${e}`)
@@ -678,4 +725,4 @@ if (process.argv.includes('--summary') && data.kind === 'mcq' && Array.isArray(d
 if (errs.length) { console.log(`FAIL: ${errs.length} error(s), ${warns.length} warning(s) in ${file}`); process.exit(1) }
 const b = blind(data)
 if (b) { const out = path.join(ROOT, 'bank/blind', path.basename(file)); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(b, null, 1)) }
-console.log(`PASS: ${file} (${count} ${data.kind === 'mcq' ? 'questions' : data.kind === 'frq' ? 'free-response questions' : data.kind === 'notes' ? 'notes' : data.kind === 'lesson' ? 'teaching words' : data.kind === 'lesson-unit' ? 'overview words' : 'planned questions'}, ${warns.length} warning(s))`)
+console.log(`PASS: ${file} (${count} ${data.kind === 'mcq' ? 'questions' : data.kind === 'frq' ? 'free-response questions' : data.kind === 'notes' ? 'notes' : data.kind === 'lesson' ? 'teaching words' : data.kind === 'lesson-unit' ? 'overview words' : data.kind === 'recall' ? 'recall cards' : 'planned questions'}, ${warns.length} warning(s))`)

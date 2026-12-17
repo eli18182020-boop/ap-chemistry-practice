@@ -7,6 +7,7 @@
 //   docs/topics.json            units and topics             -> site/data/topics.json
 //   bank/lessons/<topic>.json   Learn-tab lessons            -> site/data/lessons-u<unit>.json (one file per unit)
 //   bank/lessons/u<unit>.json   unit overviews               -> site/data/lessons.json (index: overviews + lesson outlines)
+//   bank/recall/u<unit>.json    Daily-review recall cards    -> site/data/recall-u<unit>.json + site/data/recall.json (index: cards per topic)
 // Every bank file must pass tools/validate.mjs first. Data files hold one record per line.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -35,6 +36,14 @@ const lessonFiles = fs.existsSync(LES) ? fs.readdirSync(LES).filter(f => f.endsW
 for (const f of lessonFiles) {
   const res = spawnSync('node', [path.join(ROOT, 'tools/validate.mjs'), path.join(LES, f)], { encoding: 'utf8' })
   if (res.status !== 0) problems.push(`lessons/${f} does not pass the validator`)
+}
+
+// ---- recall cards (bank/recall) ----
+const REC = path.join(BANK, 'recall')
+const recallFiles = fs.existsSync(REC) ? fs.readdirSync(REC).filter(f => /^u\d\.json$/.test(f)).sort() : []
+for (const f of recallFiles) {
+  const res = spawnSync('node', [path.join(ROOT, 'tools/validate.mjs'), path.join(REC, f)], { encoding: 'utf8' })
+  if (res.status !== 0) problems.push(`recall/${f} does not pass the validator`)
 }
 
 const topics = read(path.join(ROOT, 'docs/topics.json'))
@@ -96,6 +105,10 @@ const missingLessons = topics.topics.filter(t => !haveLesson.has(t.id)).map(t =>
 if (missingLessons.length) problems.push(`${missingLessons.length} topic(s) have no lesson: ${missingLessons.join(' ')}`)
 for (const u of topics.units) if (!overviews.some(o => o.unit === u.unit)) problems.push(`unit ${u.unit} has no lesson overview (bank/lessons/u${u.unit}.json)`)
 
+const recall = []
+for (const f of recallFiles) { try { const d = read(path.join(REC, f)); if (d.kind === 'recall') recall.push(d) } catch (e) { /* reported by the validator above */ } }
+for (const u of topics.units) if (!recall.some(r => r.unit === u.unit)) problems.push(`unit ${u.unit} has no recall cards (bank/recall/u${u.unit}.json)`)
+
 if (problems.length) {
   console.log('PROBLEMS:\n  ' + problems.join('\n  '))
   if (!partial) { console.log('Build stopped (use --allow-partial to build anyway).'); process.exit(1) }
@@ -119,6 +132,14 @@ for (const u of topics.units) {
   const ls = lessons.filter(l => l.unit === u.unit)
   if (ls.length) fs.writeFileSync(path.join(OUT, `lessons-u${u.unit}.json`), lines(ls.map(({ kind, ...l }) => l)))
 }
+// Daily review: recall cards, one file per unit (loaded when needed) and a small index of how many each topic has
+for (const f of fs.readdirSync(OUT).filter(f => /^recall(-u\d)?\.json$/.test(f))) fs.unlinkSync(path.join(OUT, f))
+const recallCount = {}
+for (const r of recall.sort((a, b) => a.unit - b.unit)) {
+  for (const c of r.cards) recallCount[c.topic] = (recallCount[c.topic] || 0) + 1
+  fs.writeFileSync(path.join(OUT, `recall-u${r.unit}.json`), lines(r.cards))
+}
+fs.writeFileSync(path.join(OUT, 'recall.json'), JSON.stringify({ units: recall.map(r => r.unit), topics: recallCount }))
 const kb = f => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB'
 console.log(`Built site/data: ${mcq.length} multiple-choice (${sets.length} sets, ${conv.length} unit-conversion, ${mcq.filter(q => q.style === 'class').length} class-style), ${frq.length} free-response, ${notes.length} review cards`)
 console.log(`  mcq.json ${kb('mcq.json')}, frq.json ${kb('frq.json')}, notes.json ${kb('notes.json')}, sets.json ${kb('sets.json')}`)

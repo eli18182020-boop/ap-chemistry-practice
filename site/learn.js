@@ -1,19 +1,27 @@
 /* Learn tab (#learn): a full lesson for every topic of the course (Units 1–9), written to docs/LESSON_GUIDE.md.
    Three pages:
    - #learn            the course map: the nine units with their exam weight and how many lessons are learned, and a
-                       "Continue where you left off" button (the next unfinished lesson after the last one opened);
+                       "Continue where you left off" button (the last lesson opened while it is unfinished, else the next unfinished one);
    - #learn-u<unit>    a unit page: the unit overview (overview, big ideas, path), then every topic with its minutes, hook and goals;
-   - #learn-<topicId>  a lesson: hook, goals, the teaching sections with figures and callouts, key terms, worked examples revealed one
-                       step at a time, common mistakes, the little things, the exam, quick checks with instant feedback, the summary,
-                       then "Mark as learned", practice, the review card, the study guide and the previous / next lesson.
+   - #learn-<topicId>  a lesson: hook, goals, the teaching sections with figures and callouts, "Equations, explained" (each equation with
+                       its symbols, why it works, when it applies, its rearranged forms and setups to try first), key terms, worked
+                       examples revealed one step at a time, common mistakes, the little things, the exam, quick checks with instant
+                       feedback, the summary, then "Mark as learned", practice, the review card, the study guide and the previous / next lesson.
+   The student learns best from why an equation works and from many setups of it, so the equation cards put "Why it works" first
+   and every setup is hidden until asked for (try it first, then check).
    An id the bank does not have arrives as arg.unknown (the course map opens and says so).
    Data: data/lessons.json (an index: unit overviews and one outline per lesson, written by tools/build.mjs) is read the first time the
    tab opens; data/lessons-u<unit>.json (the full lessons of one unit) when a lesson of that unit opens. Lessons arrive topic by topic,
    so every page copes with a unit that has few or none: such a topic shows "Lesson coming soon" with its review card and practice.
    Progress is its own document, "learn", saved through Store like every other document (the person's database record, else this
-   browser): { v: 1, done: { topicId: ms }, last: { topic, at } | null, checks: { topicId: { a: [chosen choice or null per quick
-   check], at } }, updated }. A lesson counts as learned when the student presses "Mark as learned" or has answered every quick check.
-   Reset progress (App.emit('reset')) deletes it.
+   browser): { v: 1, opened: { topicId: ms of the latest visit }, done: { topicId: ms }, last: { topic, at } | null,
+   checks: { topicId: { a: [chosen choice or null per quick check], r: [true / false / null: was it right], at } }, updated }.
+   A lesson counts as learned when the student presses "Mark as learned" or has answered every quick check.
+   Reset progress (App.emit('reset')) deletes it. Every change emits App.emit('learn', { topic }).
+   For other tabs (the course tracker): App.Learn.load() resolves once the index and progress are read; then
+   App.Learn.lessonState(topicId) → { opened, done, openedAt, doneAt, hasLesson, checks: { right, total, answered } } and
+   App.Learn.allLessonStates() → { topicId: that state } for every topic. Topic rows on the map and unit pages have one status slot
+   (.ln-status); App.Learn.extraStatus(topicId), when another tab sets it, returns a node added to that slot.
    The DOM-free helpers are App.Learn.* (tested by tests/learn.test.mjs); the view is App.views.learn. Styles (screen, phone, dark and
    print) are in learn.css. Class name note: never use the class "topic" here (the Topics view's tests count .topic elements). */
 (function (g) {
@@ -27,19 +35,21 @@
 
   // ---------- saved progress (no DOM) ----------
   function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x) }
-  function empty() { return { v: 1, done: {}, last: null, checks: {}, updated: 0 } }
+  function empty() { return { v: 1, opened: {}, done: {}, last: null, checks: {}, updated: 0 } }
+  function times(m) { if (!isObj(m)) return {}; Object.keys(m).forEach(function (t) { var v = +m[t]; if (v > 0) m[t] = v; else delete m[t] }); return m }
   /** Repairs a stored progress record (anything missing or damaged becomes empty). Returns the same object when it was usable. */
   function normalize(d) {
     if (!isObj(d)) d = empty()
     d.v = 1
-    if (!isObj(d.done)) d.done = {}
-    Object.keys(d.done).forEach(function (t) { var v = +d.done[t]; if (v > 0) d.done[t] = v; else delete d.done[t] })
+    d.opened = times(d.opened)
+    d.done = times(d.done)
     d.last = isObj(d.last) && typeof d.last.topic === 'string' && d.last.topic ? { topic: d.last.topic, at: +d.last.at || 0 } : null
     if (!isObj(d.checks)) d.checks = {}
     Object.keys(d.checks).forEach(function (t) {
       var c = d.checks[t]
       if (!isObj(c) || !Array.isArray(c.a)) { delete d.checks[t]; return }
-      d.checks[t] = { a: c.a.map(function (x) { return typeof x === 'number' && x >= 0 && x % 1 === 0 ? x : null }), at: +c.at || 0 }
+      var a = c.a.map(function (x) { return typeof x === 'number' && x >= 0 && x % 1 === 0 ? x : null }), r = Array.isArray(c.r) ? c.r : []
+      d.checks[t] = { a: a, r: a.map(function (x, i) { return x === null ? null : r[i] === true ? true : r[i] === false ? false : null }), at: +c.at || 0 }
     })
     d.updated = +d.updated || 0
     return d
@@ -50,6 +60,7 @@
   function merge(name, stored, local) {
     var a = normalize(stored), b = normalize(local)
     Object.keys(b.done).forEach(function (t) { a.done[t] = Math.max(a.done[t] || 0, b.done[t]) })
+    Object.keys(b.opened).forEach(function (t) { a.opened[t] = Math.max(a.opened[t] || 0, b.opened[t]) })
     if (b.last && (!a.last || b.last.at > a.last.at)) a.last = b.last
     Object.keys(b.checks).forEach(function (t) { if (!a.checks[t] || b.checks[t].at > a.checks[t].at) a.checks[t] = b.checks[t] })
     a.updated = Math.max(a.updated, b.updated)
@@ -134,8 +145,50 @@
     if (!s.answered) return 'Answer the ' + (s.total === 1 ? 'quick check' : s.total + ' quick checks') + ' to finish the lesson.'
     return s.correct + ' of ' + s.total + ' correct' + (s.answered < s.total ? ' · ' + (s.total - s.answered) + ' still to answer' : '')
   }
+  /** The progress of one lesson for other tabs: { opened, done, openedAt, doneAt, hasLesson, checks: { right, total, answered } }.
+      outline: the lesson's entry in the index (or null); lesson: the full lesson when it is loaded (its answer key makes "right"
+      exact; without it the right / wrong flags saved with each answer are used). Saved answers that no longer fit the lesson count as none. */
+  function stateOf(prog, topicId, outline, lesson) {
+    var p = prog || empty(), c = p.checks && p.checks[topicId]
+    var total = lesson && Array.isArray(lesson.checks) ? lesson.checks.length : outline ? +outline.checks || 0 : c ? c.a.length : 0
+    var r = { opened: !!(p.opened && p.opened[topicId]), done: !!p.done[topicId], openedAt: (p.opened && p.opened[topicId]) || 0, doneAt: p.done[topicId] || 0,
+      hasLesson: !!(outline || lesson), checks: { right: 0, total: total, answered: 0 } }
+    if (!c || c.a.length !== total) return r
+    if (lesson) { var s = checkScore(lesson, answersFor(lesson, p)); r.checks.right = s.correct; r.checks.answered = s.answered; return r }
+    c.a.forEach(function (x, i) { if (x === null) return; r.checks.answered++; if (c.r[i] === true) r.checks.right++ })
+    return r
+  }
+  var SYM_WORDS = { the: 1, a: 1, an: 1, and: 1, or: 1, of: 1, 'in': 1, is: 1, per: 1, 'with': 1, 'for': 1, to: 1, at: 1, its: 1, which: 1, where: 1, when: 1, it: 1 }
+  /** Splits an equation's "meaning" ("P pressure (atm), V volume (L), and T temperature (K)") into [{ sym, text }] for a symbol list.
+      Splits at commas and semicolons outside brackets and tags; each piece must start with a short symbol (at most 8 visible characters,
+      not an ordinary word) then its meaning. Returns null when the text does not read as such a list (it is then shown as written). */
+  function symbolList(meaning) {
+    var s = String(meaning || ''), parts = [], cur = '', depth = 0, tag = false
+    for (var i = 0; i < s.length; i++) {
+      var ch = s.charAt(i)
+      if (ch === '<') tag = true
+      else if (ch === '>') tag = false
+      else if (!tag && (ch === '(' || ch === '[')) depth++
+      else if (!tag && (ch === ')' || ch === ']')) depth = Math.max(0, depth - 1)
+      if (!tag && !depth && (ch === ';' || (ch === ',' && /\s/.test(s.charAt(i + 1))))) { parts.push(cur); cur = ''; continue }
+      cur += ch
+    }
+    parts.push(cur)
+    parts = parts.map(function (x) { return x.trim().replace(/^and\s+/, '') }).filter(Boolean)
+    if (parts.length < 2) return null
+    var out = []
+    for (var k = 0; k < parts.length; k++) {
+      var m = /^(\S+)\s+(\S[\s\S]*)$/.exec(parts[k])
+      if (!m) return null
+      var vis = m[1].replace(/<[^>]*>/g, '')
+      if (!vis || vis.length > 8 || SYM_WORDS[vis.toLowerCase()]) return null
+      out.push({ sym: m[1], text: m[2] })
+    }
+    return out
+  }
   App.Learn = { empty: empty, normalize: normalize, merge: merge, normIndex: normIndex, lessonMap: lessonMap, overviewOf: overviewOf, unitProgress: unitProgress,
-    nextLesson: nextLesson, neighbours: neighbours, answersFor: answersFor, checkScore: checkScore, scoreText: scoreText, DOC: DOC }
+    nextLesson: nextLesson, neighbours: neighbours, answersFor: answersFor, checkScore: checkScore, scoreText: scoreText, stateOf: stateOf, symbolList: symbolList, DOC: DOC,
+    extraStatus: null }
 
   // ---------- loading ----------
   var cache = { idx: null, idxP: null, units: {}, unitP: {}, prog: null, progP: null }
@@ -169,14 +222,39 @@
   /** Resolves the progress record (read once per visit; Store.load never rejects). */
   function loadProg() {
     if (cache.prog) return Promise.resolve(cache.prog)
+    // Before the app has opened its store nothing can be read for certain; an empty record cached now could later overwrite real progress.
+    if (Store.mode() === 'loading') return Promise.resolve(empty())
     if (!cache.progP) cache.progP = Store.load(DOC, { merge: merge }).then(function (r) { cache.prog = normalize(r.value); cache.progP = null; return cache.prog })
     return cache.progP
   }
-  function saveProg(delay) { if (!cache.prog) return; cache.prog.updated = Date.now(); Store.save(DOC, cache.prog, delay === undefined ? 600 : delay) }
+  /** Saves the progress record (after delay ms, default 600) and tells other tabs which lesson changed. */
+  function saveProg(delay, topicId) {
+    if (!cache.prog) return
+    cache.prog.updated = Date.now()
+    Store.save(DOC, cache.prog, delay === undefined ? 600 : delay)
+    App.emit('learn', { topic: topicId || null })
+  }
   App.Learn.loadIndex = loadIndex
   App.Learn.progress = function () { return cache.prog }
   App.Learn.flush = function () { Store.flushAll() }
-  App.on('reset', function () { cache.prog = empty(); cache.progP = null; Store.save(DOC, null) })
+  /** Resolves { index, progress } once both are read (call after the app is ready). */
+  App.Learn.load = function () { return Promise.all([loadIndex(), loadProg()]).then(function (r) { return { index: r[0], progress: r[1] } }) }
+  /** True when the index is read and has a lesson for this topic; null while the index is not read yet. */
+  App.Learn.hasLesson = function (topicId) { return cache.idx ? !!lessonMap(cache.idx)[topicId] : null }
+  /** The state of one lesson from what is loaded so far (zeros before App.Learn.load() has resolved). */
+  App.Learn.lessonState = function (topicId) {
+    var outline = cache.idx ? lessonMap(cache.idx)[topicId] || null : null, unit = +String(topicId).split('.')[0], full = cache.units[unit]
+    return stateOf(cache.prog, topicId, outline, full && !full.failed ? full[topicId] || null : null)
+  }
+  /** { topicId: App.Learn.lessonState(topicId) } for every topic of the bank. */
+  App.Learn.allLessonStates = function () {
+    var out = {}
+    ;((App.S && App.S.B && App.S.B.topics) || []).forEach(function (t) { out[t.id] = App.Learn.lessonState(t.id) })
+    return out
+  }
+  App.on('reset', function () { cache.prog = empty(); cache.progP = null; Store.save(DOC, null); App.emit('learn', { topic: null }) })
+  // The small index is read soon after start (after the question bank), so review cards can say whether a topic's lesson exists yet.
+  if (typeof g.fetch === 'function' && g.document) setTimeout(function () { loadIndex() }, 1500)
 
   // ---------- small pieces ----------
   function B() { return App.S.B }
@@ -196,6 +274,12 @@
     return h('span', { class: 'ln-mark' + (done ? ' is-done' : '') , title: done ? 'Learned' : 'Not learned yet' },
       done ? UI.icon('check', 16) : h('span', { class: 'ln-dot', 'aria-hidden': 'true' }),
       h('span', { class: 'sr-only', text: done ? 'Learned' : 'Not learned yet' }))
+  }
+  /** The status slot of a topic row: the learned mark, then whatever another tab adds (App.Learn.extraStatus, e.g. the course tracker). */
+  function statusSlot(topicId, done) {
+    var slot = h('span', { class: 'ln-status', 'data-topic': topicId }, doneMark(done))
+    if (typeof App.Learn.extraStatus === 'function') { try { var x = App.Learn.extraStatus(topicId); if (x) slot.appendChild(x) } catch (e) { if (g.console) console.error(e) } }
+    return slot
   }
   function progressBar(done, total, label) {
     var frac = total ? done / total : 0
@@ -254,7 +338,7 @@
       var p = unitProgress(topics, idx, prog, u.unit), id = 'ln-u' + u.unit + '-h'
       var tl = h('ul', { class: 'ln-unit-topics' }, topics.filter(function (t) { return t.unit === u.unit }).map(function (t) {
         var l = have[t.id]
-        return h('li', null, doneMark(!!prog.done[t.id]),
+        return h('li', { 'data-topic': t.id }, statusSlot(t.id, !!prog.done[t.id]),
           h('a', { href: '#learn-' + t.id }, h('span', { class: 'ln-tid', text: t.id }), ' ', h('span', { text: t.name })),
           l ? h('span', { class: 'fine num ln-mins', text: l.minutes + ' min' }) : h('span', { class: 'chip ln-soon-chip', text: 'coming soon' }))
       }))
@@ -263,7 +347,7 @@
           h('span', { class: 'unit-sym', text: sym(u.unit), 'aria-hidden': 'true' }),
           h('div', { class: 'ln-unit-title' },
             h('h2', { id: id }, h('a', { href: '#learn-u' + u.unit, text: 'Unit ' + u.unit + ': ' + u.name })),
-            h('p', { class: 'fine', text: [u.weight ? 'AP exam weight ' + u.weight : '', plural(p.topics, 'topic'), p.lessons < p.topics ? p.lessons + ' lessons written' : ''].filter(Boolean).join(' · ') }))),
+            h('p', { class: 'fine', text: [u.weight ? 'AP exam weight ' + u.weight : '', plural(p.topics, 'topic'), p.lessons < p.topics ? plural(p.lessons, 'lesson') + ' written' : ''].filter(Boolean).join(' · ') }))),
         h('div', { class: 'ln-unit-prog' }, progressBar(p.done, p.topics, 'Unit ' + u.unit + ' lessons learned'), h('span', { class: 'fine num', text: p.done + ' of ' + p.topics + ' learned' })),
         h('div', { class: 'ln-unit-acts' },
           h('details', { class: 'disclose ln-unit-more' }, h('summary', null, h('span', { text: 'Show the ' + p.topics + ' topics' })), h('div', { class: 'disclose-body' }, tl)),
@@ -297,7 +381,7 @@
     topics.forEach(function (t) {
       var l = have[t.id], done = !!prog.done[t.id], hid = 'ln-t-' + t.id.replace(/\./g, '-')
       ol.appendChild(h('li', { class: 'card ln-tcard' + (done ? ' is-done' : '') + (l ? '' : ' is-soon'), 'data-topic': t.id, 'aria-labelledby': hid },
-        h('div', { class: 'ln-tcard-head' }, doneMark(done),
+        h('div', { class: 'ln-tcard-head' }, statusSlot(t.id, done),
           h('h3', { id: hid }, h('a', { href: '#learn-' + t.id }, h('span', { class: 'ln-tid', text: t.id }), ' ', h('span', { text: t.name }))),
           l ? h('span', { class: 'chip', text: l.minutes + ' min' }) : h('span', { class: 'chip ln-soon-chip', text: 'Lesson coming soon' }),
           done ? h('span', { class: 'chip chip-good', text: 'Learned' }) : null),
@@ -329,6 +413,70 @@
       h('p', { rich: c.text }))
   }
   function figs(list) { return list && list.length ? Fig.renderAll(list) : null }
+
+  // ---------- Equations, explained ----------
+  /** What each symbol means: a definition list when the text reads as "symbol meaning, symbol meaning", else the text as written. */
+  function symbols(meaning) {
+    var list = symbolList(meaning)
+    if (!list) return h('p', { class: 'ln-eq-meaning', rich: meaning })
+    return h('dl', { class: 'ln-symlist' }, list.map(function (x) { return h('div', null, h('dt', { rich: x.sym }), h('dd', { rich: x.text })) }))
+  }
+  /** One setup to try first: the situation, then "Show the setup" (the equation with the numbers in it), then "Show the result". */
+  function setupItem(su, id) {
+    var stage = 0
+    var setupBox = h('div', { class: 'ln-su-setup', hidden: true },
+      h('p', { class: 'ln-su-label', text: 'The setup' }), h('div', { class: 'ln-su-math', rich: su.setup }))
+    var resultBox = h('p', { class: 'ln-su-result', hidden: true, tabindex: '-1' }, h('span', { class: 'ln-su-label', text: 'Result ' }), h('span', { rich: su.result }))
+    var reveal = h('div', { class: 'ln-su-reveal', id: id + '-reveal', 'aria-live': 'polite' }, setupBox, resultBox)
+    var label = h('span', { text: 'Show the setup' })
+    var btn = h('button', { type: 'button', class: 'btn btn-sm btn-primary ln-su-btn', 'aria-controls': id + '-reveal', 'aria-expanded': 'false', onclick: function () {
+      stage = Math.min(2, stage + 1); paint()
+      if (stage === 2) App.focusHead(resultBox) // the button goes away: keep the keyboard on what it revealed
+    } }, UI.icon('eye'), label)
+    var hide = UI.btn('Hide', { cls: 'btn-sm ln-su-hide', kind: 'ghost', onclick: function () { stage = 0; paint(); btn.focus() } })
+    function paint() {
+      setupBox.hidden = stage < 1
+      resultBox.hidden = stage < 2
+      btn.hidden = stage >= 2
+      btn.setAttribute('aria-expanded', stage ? 'true' : 'false')
+      label.textContent = stage === 0 ? 'Show the setup' : 'Show the result'
+      hide.hidden = stage === 0
+    }
+    paint()
+    return h('li', { class: 'ln-setup', id: id },
+      h('div', { class: 'ln-body ln-su-sit', rich: su.situation }),
+      reveal,
+      h('div', { class: 'ln-su-acts' }, btn, hide))
+  }
+  /** One equation card: name, the equation large, its symbols, why it works (with its figures), when to use it, its forms and setups. */
+  function equationCard(e, k) {
+    var id = 'ln-eq-' + k, setups = Array.isArray(e.setups) ? e.setups : [], forms = Array.isArray(e.forms) ? e.forms : []
+    function sub(title, cls, children) { return h('div', { class: 'ln-eq-sub ' + cls }, h('h4', { class: 'ln-label', text: title }), children) }
+    return h('article', { class: 'ln-eqc', id: id, 'aria-labelledby': id + '-h' },
+      h('h3', { id: id + '-h', class: 'ln-eqc-h' }, h('span', { class: 'ln-eq-n', text: 'Equation ' + k + ': ' }), h('span', { rich: e.name })),
+      h('div', { class: 'ln-eq-big-wrap' }, h('p', { class: 'ln-eq-big', rich: e.eq })),
+      e.meaning ? sub('What each symbol means', 'ln-eq-syms', symbols(e.meaning)) : null,
+      e.why ? h('section', { class: 'ln-eqwhy', 'aria-labelledby': id + '-why' },
+        h('h4', { id: id + '-why', class: 'ln-eqwhy-h' }, UI.icon('bulb', 18), h('span', { text: 'Why it works' })),
+        h('div', { class: 'ln-body', rich: e.why }), figs(e.figures)) : null,
+      e.when ? sub('When you can use it', 'ln-eq-when', h('p', { rich: e.when })) : null,
+      forms.length ? sub('Rearranged forms', 'ln-eq-forms', h('ul', { class: 'ln-forms' }, forms.map(function (f) { return h('li', { rich: f }) }))) : null,
+      setups.length ? sub('Setups you might see', 'ln-eq-setups', [
+        h('p', { class: 'fine ln-su-note', text: 'Try each one first: write the equation with the numbers in it, then check the setup and the result.' }),
+        h('ol', { class: 'ln-setups' }, setups.map(function (su, j) { return setupItem(su, id + '-s' + (j + 1)) }))]) : null)
+  }
+  /** The "Equations, explained" part: a compact list of every equation of the lesson, then one card per equation. */
+  function equationsPart(eqs, topicId) {
+    var list = eqs.filter(function (e) { return isObj(e) && e.eq })
+    return [
+      h('p', { class: 'ln-eq-intro', text: 'Every equation of this lesson: where it comes from, what each symbol means, when it applies, and the ways it is set up on tests.' }),
+      h('div', { class: 'card ln-eqlist-card' }, h('h3', { class: 'ln-label', text: list.length === 1 ? 'The equation in this lesson' : 'All ' + list.length + ' equations in this lesson' }),
+        h('ol', { class: 'ln-eqlist' }, list.map(function (e, i) {
+          return h('li', null, h('a', { href: '#learn-' + topicId, 'data-target': 'ln-eq-' + (i + 1), onclick: function (ev) { ev.preventDefault(); jumpTo('ln-eq-' + (i + 1)) } },
+            h('span', { class: 'ln-eqlist-name', rich: e.name }), h('span', { class: 'ln-eqlist-eq', rich: e.eq })))
+        }))),
+      list.map(function (e, i) { return equationCard(e, i + 1) })]
+  }
 
   /** A worked example: the problem, "Try it first", then the steps one at a time and the answer. */
   function example(ex, k, n) {
@@ -436,6 +584,7 @@
     ;(L.sections || []).forEach(function (s, i) {
       main.appendChild(part('ln-s-' + (i + 1), s.heading, [h('div', { class: 'ln-body', rich: s.body }), figs(s.figures), s.callout ? callout(s.callout) : null], 'ln-sec'))
     })
+    if (L.equations && L.equations.length) main.appendChild(part('ln-equations', 'Equations, explained', equationsPart(L.equations, topicId), 'ln-eqpart'))
     if (L.terms && L.terms.length) {
       main.appendChild(part('ln-terms', 'Key terms', h('dl', { class: 'ln-terms' }, L.terms.map(function (x, i) {
         return h('div', { class: 'ln-term', id: 'ln-term-' + (i + 1) }, h('dt', { rich: x.term }), h('dd', { rich: x.def }))
@@ -457,7 +606,7 @@
     var score = h('p', { class: 'ln-score', role: 'status', 'aria-live': 'polite' })
     var again = UI.btn('Try the checks again', { cls: 'btn-sm', kind: 'ghost', icon: 'refresh', onclick: function () {
       delete prog.checks[topicId]
-      saveProg(0)
+      saveProg(0, topicId)
       App.rerender(true) // draws the lesson again with every check open; the learned mark stays
       setTimeout(function () { var q = document.getElementById('ln-checks'); if (q) { q.scrollIntoView({ block: 'start' }); var first = q.querySelector('.choice'); if (first) first.focus() } }, 0)
     } })
@@ -468,10 +617,10 @@
     }
     function onAnswer(i, j) {
       answers[i] = j
-      prog.checks[topicId] = { a: answers.slice(), at: Date.now() }
+      prog.checks[topicId] = { a: answers.slice(), r: answers.map(function (x, k) { return x === null || x === undefined ? null : x === checks[k].answer }), at: Date.now() }
       var s = checkScore(L, answers)
       paintScore()
-      if (s.answered === s.total && !prog.done[topicId]) { setDone(true); UI.toast('Every quick check answered: lesson marked as learned.') } else saveProg()
+      if (s.answered === s.total && !prog.done[topicId]) { setDone(true); UI.toast('Every quick check answered: lesson marked as learned.') } else saveProg(undefined, topicId)
     }
     if (checks.length) {
       main.appendChild(part('ln-checks', 'Quick checks', [h('p', { class: 'fine ln-checks-note', text: 'Choose an answer to see at once whether it is right and why. Answering them all marks the lesson as learned.' }),
@@ -484,7 +633,7 @@
     var markBtn = UI.btn('Mark as learned', { kind: 'primary', icon: 'check', onclick: function () { setDone(!prog.done[topicId]); UI.toast(prog.done[topicId] ? 'Lesson marked as learned.' : 'Lesson no longer marked as learned.') } })
     function setDone(on) {
       if (on) prog.done[topicId] = Date.now(); else delete prog.done[topicId]
-      saveProg(0)
+      saveProg(0, topicId)
       paintDone()
     }
     function paintDone() {
@@ -577,7 +726,8 @@
       if (topicId) {
         var L = lessons && !lessons.failed ? lessons[topicId] : null
         prog.last = { topic: topicId, at: Date.now() }
-        saveProg()
+        if (L) prog.opened[topicId] = Date.now()
+        saveProg(undefined, topicId)
         if (L) drawLesson(page, body, idx, prog, L, topicId, hero)
         else drawSoon(page, body, idx, topicId, !!(lessons && lessons.failed) || (!!lessonMap(idx)[topicId] && !L))
       } else if (unit) drawUnit(page, body, idx, prog, unit)

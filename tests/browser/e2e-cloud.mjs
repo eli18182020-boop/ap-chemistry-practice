@@ -301,7 +301,7 @@ await step('the sample stand-in (for the Ask tab)', async () => {
 await step('App.recordAsked in the page, and Reset progress clears it', async () => {
   const a = await openAs('none', { hash: 'history' })
   const r = await a.page.evaluate(async () => {
-    const done = App.recordAsked(['6.4', '9.9'])
+    const done = App.recordAsked(['6.4', '9.99'])
     await new Promise(r => setTimeout(r, 500))
     return { done, saved: JSON.parse(localStorage.getItem('apchem-final.state')).asked }
   })

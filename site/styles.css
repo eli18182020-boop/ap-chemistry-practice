@@ -169,16 +169,16 @@ claude-header, .app-head { display: flex; align-items: center; gap: 6px 14px; fl
 .top-nav a { padding: 7px 11px; border-radius: 8px; text-decoration: none; color: var(--ink-2); font-size: .92rem; font-weight: 500; }
 .top-nav a:hover { color: var(--ink); background: var(--surface-2); }
 .top-nav a[aria-current="page"] { color: var(--accent); background: var(--accent-soft); }
-/* Nine sections: links never wrap; the current one also gets an underline so colour is not the only sign. */
+/* Ten sections: links never wrap; the current one also gets an underline so colour is not the only sign. */
 .top-nav { min-width: 0; position: relative; }
 .top-nav a { flex: none; white-space: nowrap; }
 .top-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
 .top-nav a[aria-current="page"]:focus-visible { box-shadow: inset 0 -2px 0 var(--accent), var(--ring); }
 /* Below the width where brand, links and theme button fit on one line, the links get their own row that scrolls sideways inside itself.
-   Measured: brand + nine links + theme button need 1057 px in IBM Plex Sans and 1093 px in a wider fallback font (Inter, close to
-   the system fonts used when the web font does not load). The breakpoint sits above both, leaving room for a desktop scrollbar
-   (about 17 px). Re-measure when a link is added or renamed. */
-@media (max-width: 1120px) {
+   Measured: brand + ten links (Learn added) + theme button need 1118 px in IBM Plex Sans and 1157 px in a wider fallback font
+   (Inter, close to the system fonts used when the web font does not load). The breakpoint sits above both, leaving room for a
+   desktop scrollbar (about 17 px). Re-measure when a link is added or renamed. */
+@media (max-width: 1190px) {
   .top-nav { order: 3; flex: 1 1 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 4px; margin: 0 -4px; }
   /* A soft shadow appears at whichever end has more links out of view (the surface-coloured covers scroll with the links and hide it at the ends). */
   .top-nav {
@@ -499,6 +499,7 @@ kbd { font-family: var(--font-ui); font-size: .76rem; border: 1px solid var(--li
 .ref-pane { margin-top: 6px; }
 .ref-sec { margin-top: 18px; }
 .ref-sec h3 { margin-bottom: 6px; }
+.ref-note { margin-bottom: 6px; }
 .ref-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
 .ref-table th, .ref-table td { border-top: 1px solid var(--line); padding: 7px 8px 7px 0; text-align: left; vertical-align: top; font-weight: 400; }
 .ref-table th { font-family: var(--font-read); width: 46%; }

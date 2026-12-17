@@ -69,7 +69,7 @@ for (let k = 1; k <= 5; k++) {
   const t0 = Date.now(), ex = Engine.buildExam(full, state, 1000 + k), ms = Date.now() - t0
   const ids = checkExam(ex, full, 'full#' + k)
   const topicsCovered = new Set(ex.items.map(i => i.topic))
-  const missing = B.topics.filter(t => !topicsCovered.has(t.id) && (B.byTopic[t.id].length || Gen.forTopic(t.id).length)).map(t => t.id)
+  const missing = B.topics.filter(t => full.units.includes(t.unit) && !topicsCovered.has(t.id) && ((B.byTopic[t.id] || []).length || Gen.forTopic(t.id).length)).map(t => t.id)
   ok(missing.length === 0, `full#${k}: topics not covered: ${missing.join(' ')}`)
   const conv = ex.items.filter(it => it.topic === '6.4' && (it.gen ? Gen.get(it.gen).conv : B.q[it.id].conv))
   ok(conv.length >= 2, `full#${k}: only ${conv.length} specific-heat unit-conversion questions`)
@@ -331,8 +331,8 @@ console.log(`state size after 5 exams: ${(JSON.stringify(state).length / 1024).t
 {
   const st = Engine.emptyState()
   ok(st.asked && typeof st.asked === 'object' && !Object.keys(st.asked).length, 'emptyState has an empty asked record')
-  const done = Engine.noteAsked(st, ['6.4', '6.4', '9.9', 'x', '3.4'], 1000)
-  ok(done.join() === '6.4,3.4' && st.asked['6.4'].n === 1 && st.asked['3.4'].last === 1000 && !st.asked['9.9'] && !st.asked.x, 'noteAsked counts each known topic once and skips ids the bank does not have')
+  const done = Engine.noteAsked(st, ['6.4', '6.4', '9.99', 'x', '3.4'], 1000)
+  ok(done.join() === '6.4,3.4' && st.asked['6.4'].n === 1 && st.asked['3.4'].last === 1000 && !st.asked['9.99'] && !st.asked.x, 'noteAsked counts each known topic once and skips ids the bank does not have')
   ok(Engine.noteAsked(st, '6.4', 2000).join() === '6.4' && st.asked['6.4'].n === 2 && st.asked['6.4'].last === 2000, 'noteAsked takes one id too and keeps the latest time')
   ok(Engine.noteAsked(st, [], 3000).length === 0 && Engine.noteAsked(st, null, 3000).length === 0 && st.asked['6.4'].n === 2, 'nothing to count changes nothing')
   ok(Engine.noteAsked(Engine.emptyState(), B.topics.slice(0, 12).map(t => t.id)).length === 8, 'one question counts toward at most 8 topics')
@@ -641,6 +641,99 @@ console.log(`state size after 5 exams: ${(JSON.stringify(state).length / 1024).t
     const figs = [fakeQ('synf-01', 2, '2.1', 'synf:s1', 0, { choices: ['', '', '', ''] }), fakeQ('synf-02', 2, '2.2', 'synf:s1', 1, { choices: ['', '', '', ''] })]
     c3.Engine.init({ ...data, mcq: data.mcq.concat(figs), sets: data.sets.concat([{ id: 'synf:s1', intro: '<p>Synthetic set with figures as choices.</p>' }]) })
     ok(!c3.Engine.sharedList('synf:s1') && realLists.every(s => c3.Engine.sharedList(s)), 'sharedList: a set with figures as the choices is not a shared answer list')
+  }
+}
+// 15. Units 1–9: the course scope, the Full AP exam (preset 'ap') and the most-tested Unit 7–9 topics
+{
+  const all = B.units.map(u => u.unit)
+  ok(all.length === 9 && B.topics.length === 91 && all.join() === '1,2,3,4,5,6,7,8,9', 'topics.json has Units 1–9 and 91 topics (' + all.join() + ', ' + B.topics.length + ')')
+  ok(Engine.allUnits().join() === all.join() && Engine.SEMESTER_UNITS.join() === '1,2,3,4,5,6', 'allUnits comes from the data; the semester is Units 1–6')
+  // course scope: 'semester' (Units 1–6) unless 'full' is saved; old saves and unknown values are the semester
+  const st = Engine.emptyState()
+  ok(Engine.courseScope(st) === 'semester' && Engine.courseUnits(st).join() === '1,2,3,4,5,6' && Engine.courseScope(null) === 'semester' && Engine.courseScope({ prefs: { courseScope: 'nope' } }) === 'semester', 'the default course scope is the semester, Units 1–6 (also for old saves and unknown values)')
+  st.prefs.courseScope = 'full'
+  ok(Engine.courseScope(st) === 'full' && Engine.courseUnits(st).join() === all.join(), 'the full course scope is every unit')
+  ok(Engine.scopeLabel('semester') === 'Semester · Units 1–6' && Engine.scopeLabel('full') === 'Full course · Units 1–9', 'scope labels: ' + Engine.scopeLabel('semester') + ' / ' + Engine.scopeLabel('full'))
+  ok(Engine.unitsText([3]) === 'Unit 3' && Engine.unitsText([6, 1, 2, 3, 4, 5]) === 'Units 1–6' && Engine.unitsText([1, 3, 5]) === 'Units 1, 3 and 5' && Engine.unitsText([]) === '', 'unitsText: one unit, a run, gaps, none')
+  // without units, a test follows the course scope
+  const qSem = Engine.buildExam({ kind: 'quick', nMcq: 15 }, Engine.emptyState(), 3), qFull = Engine.buildExam({ kind: 'quick', nMcq: 15 }, st, 3)
+  ok(qSem.items.length === 15 && qSem.items.every(it => it.unit <= 6), 'a quick check without units stays in Units 1–6 by default')
+  const fullHas = all.filter(u => Engine.unitCount(u) > 0)
+  ok(qFull.items.length === 15 && qFull.items.every(it => fullHas.includes(it.unit)), 'a quick check in the full course draws only from units that have questions (' + [...new Set(qFull.items.map(i => i.unit))].sort().join() + ')')
+  { // over many draws the full course reaches beyond Unit 6 as soon as Units 7–9 have questions
+    const later = all.filter(u => u > 6 && Engine.unitCount(u) > 0), seen = new Set()
+    for (let sd = 1; sd <= 30; sd++) Engine.buildExam({ kind: 'quick', nMcq: 15 }, st, 100 + sd).items.forEach(it => seen.add(it.unit))
+    ok(!later.length || later.some(u => seen.has(u)), 'quick checks in the full course include Unit 7–9 questions when there are some (' + [...seen].sort().join() + ')')
+  }
+  // Adaptive's "all topics" follows the scope; a single unit is always offered
+  ok(Engine.adaptList(Engine.emptyState(), 'all').list.length === B.topics.filter(t => t.unit <= 6).length && Engine.adaptList(st, 'all').list.length === 91, 'adaptList("all") follows the course scope')
+  ok(Engine.adaptList(Engine.emptyState(), 'u8').list.every(t => B.topic[t].unit === 8) && Engine.adaptList(Engine.emptyState(), 'u8').list.length === B.topics.filter(t => t.unit === 8).length, 'adaptList("u8") gives Unit 8 whatever the scope')
+  for (let sd = 1; sd <= 10; sd++) { const one = Engine.pickOne(Engine.emptyState(), { seed: sd }); ok(!!one && Engine.hasContent(one.focus || one.topic), 'pickOne without a topic never chooses one that has no questions yet') }
+  // HIGH_YIELD: the most-tested Unit 7–9 topics
+  ok(['7.4', '7.7', '7.9', '7.11', '8.3', '8.5', '8.9', '9.3', '9.5', '9.9', '9.11'].every(t => Engine.HIGH_YIELD.includes(t) && B.topic[t]), 'HIGH_YIELD lists 7.4, 7.7, 7.9, 7.11, 8.3, 8.5, 8.9, 9.3, 9.5, 9.9 and 9.11')
+
+  // the Full AP exam: 60 multiple choice by the AP unit weights, 7 free response (3 long, 4 short), AP style only, no shared lists
+  const P = Engine.PRESETS.ap
+  ok(P && P.title === 'Full AP exam' && P.nMcq === 60 && P.long === 3 && P.short === 4 && /all nine units/.test(P.blurb) && /90 minutes/.test(P.blurb) && /105 minutes/.test(P.blurb), 'ap preset: 60 multiple choice, 3 long + 4 short, a blurb with the times')
+  ok(['full', 'classmcq', 'classfrq'].every(k => /Units 1–6/.test(Engine.PRESETS[k].blurb)), 'the semester finals say Units 1–6 in their blurbs')
+  const mix = Engine.apUnitMix(60), w = Engine.apWeights()
+  ok(Object.values(mix).reduce((a, b) => a + b, 0) === 60 && all.every(u => mix[u] >= Math.floor(60 * w[u]) && mix[u] <= Math.ceil(60 * w[u])), 'apUnitMix: 60 in all, each unit its share rounded down or up: ' + all.map(u => 'U' + u + ' ' + mix[u]).join(' '))
+  ok(all.map(u => mix[u]).join('/') === '6/6/14/5/5/5/5/9/5', 'apUnitMix from the CED midpoints (8, 8, 20, 8, 8, 8, 8, 13, 8 %), largest remainders: ' + all.map(u => mix[u]).join('/'))
+  ok(Math.abs(Object.values(w).reduce((a, b) => a + b, 0) - 1) < 1e-9 && Math.abs(w[3] - 20 / 89) < 1e-9 && Math.abs(w[8] - 13 / 89) < 1e-9, 'apWeights: midpoints normalised')
+  const apCfg = { kind: 'ap', title: P.title, nMcq: 60, long: 3, short: 4, units: all, mode: 'exam', timed: true }
+  const apAvail = u => { let n = 0; B.topics.filter(t => t.unit === u).forEach(t => { n += (B.byTopic[t.id] || []).filter(q => q.style !== 'class').length + Gen.forTopic(t.id).length }); return n }
+  for (let sd = 1; sd <= 8; sd++) {
+    const ex = Engine.buildExam(apCfg, Engine.emptyState(), 300 + sd), per = {}
+    ex.items.forEach(it => { per[it.unit] = (per[it.unit] || 0) + 1 })
+    checkExam(ex, { units: all }, 'ap seed ' + sd)
+    const total = all.reduce((t, u) => t + Math.min(apAvail(u), 99), 0)
+    ok(ex.kind === 'ap' && ex.items.length === Math.min(60, total), `ap seed ${sd}: ${ex.items.length} multiple-choice questions`)
+    ok(ex.items.every(it => it.gen || B.q[it.id].style !== 'class'), `ap seed ${sd}: AP-style questions only`)
+    ok(!ex.items.some(it => it.set && Engine.sharedList(it.set)), `ap seed ${sd}: no shared-answer-list set`)
+    const short = (ex.fill && ex.fill.short || []).map(x => x.unit)
+    ok(all.every(u => short.includes(u) ? (per[u] || 0) >= ex.fill.short.find(x => x.unit === u).got : (per[u] || 0) >= mix[u]), `ap seed ${sd}: every unit with enough questions has at least its AP share: ` + all.map(u => 'U' + u + ' ' + (per[u] || 0) + '/' + mix[u]).join(' '))
+    ok(all.filter(u => apAvail(u) < mix[u]).every(u => short.includes(u)), `ap seed ${sd}: a unit without enough questions is reported in exam.fill (${short.join(',') || 'none'})`)
+    if (ex.fill) ok(ex.fill.filled === ex.items.length - ex.fill.short.reduce((t, x) => t + x.got, 0) - all.filter(u => !short.includes(u)).reduce((t, u) => t + mix[u], 0), `ap seed ${sd}: exam.fill.filled counts the places given to other units (${ex.fill.filled})`)
+    ok(ex.minutes.mcq === 90 || ex.items.length < 60, `ap seed ${sd}: 90 minutes for Section I`)
+    if (complete) {
+      const longs = ex.frqs.filter(id => B.frq[id].kind === 'long').length, units = new Set(ex.frqs.map(id => B.frq[id].unit))
+      ok(ex.frqs.length === 7 && longs === 3 && ex.minutes.frq === 105, `ap seed ${sd}: 7 free-response questions, 3 long, 105 minutes (${ex.frqs.length}, ${longs}, ${ex.minutes.frq})`)
+      ok(ex.frqs.every(id => B.frq[id].style !== 'class'), `ap seed ${sd}: AP-style free response only`)
+      const frqUnits = all.filter(u => data.frq.some(f => f.unit === u && f.style !== 'class'))
+      ok(units.size === Math.min(7, frqUnits.length), `ap seed ${sd}: free response from ${units.size} different units`)
+    }
+    const res = Engine.score(answer(ex, skill, Engine.rng(sd))), resOk = res.ap >= 1 && res.ap <= 5
+    ok(resOk, `ap seed ${sd}: the score has an AP estimate (${res.ap})`)
+  }
+  { // least-practised first: units whose free response has been practised come after the others
+    const st2 = Engine.emptyState()
+    data.frq.filter(f => f.unit === 3).forEach(f => { st2.frqSeen[f.id] = { n: 3, last: 1 } })
+    const ex = Engine.buildExam(apCfg, st2, 77)
+    const us = ex.frqs.map(id => B.frq[id].unit), frqUnits = all.filter(u => data.frq.some(f => f.unit === u && f.style !== 'class'))
+    if (complete) ok(!us.includes(3) || frqUnits.every(u => us.includes(u)), 'ap: a unit whose free response was practised three times comes in only after every other unit (' + us.join() + ')')
+  }
+  { // graceful fill: a unit with only two questions gives its other places to the other units, and the exam says so
+    const c4 = { console, Date, Math }
+    c4.globalThis = c4
+    vm.createContext(c4)
+    for (const f of siteFiles.filter(f => !/^gen-u4/.test(f))) vm.runInContext(fs.readFileSync(path.join(ROOT, 'site', f), 'utf8'), c4, { filename: f })
+    const keep4 = data.mcq.filter(q => q.unit === 4 && !q.set && q.style !== 'class').slice(0, 2).map(q => q.id)
+    const E4 = c4.Engine, B4 = E4.init({ ...data, mcq: data.mcq.filter(q => q.unit !== 4 || keep4.includes(q.id)) })
+    const ex = E4.buildExam({ ...apCfg }, E4.emptyState(), 5), per4 = ex.items.filter(it => it.unit === 4).length
+    const s4 = ex.fill && ex.fill.short.find(x => x.unit === 4)
+    ok(per4 === 2 && s4 && s4.want === mix[4] && s4.got === 2, `fill: Unit 4 gives the 2 questions it has (${per4}) and is reported short (${JSON.stringify(ex.fill && ex.fill.short)})`)
+    ok(ex.items.length === Math.min(60, B4.units.reduce((t, u) => t + E4.unitCount(u.unit, 'ap'), 0)) && ex.fill.filled >= mix[4] - 2, `fill: the paper still has ${ex.items.length} questions, ${ex.fill && ex.fill.filled} places given to other units`)
+    checkExam(ex, { units: all }, 'ap with a short unit', { E: E4 })
+  }
+  { // a unit with no questions at all (Units 7–9 while they are written): unit counts, hasContent and quotas cope
+    ok(all.every(u => Engine.unitCount(u) >= 0) && all.filter(u => u <= 6).every(u => Engine.unitCount(u) > 20), 'unitCount is a number for every unit, and Units 1–6 have their questions')
+    const empty = all.filter(u => !Engine.unitCount(u))
+    for (const u of empty) {
+      const ex = Engine.buildExam({ kind: 'unit', units: [u], nMcq: 15, short: 1 }, Engine.emptyState(), 9)
+      ok(ex.items.length === 0, `a quiz on Unit ${u}, which has no questions yet, comes back empty (the app says so) rather than failing`)
+    }
+    const cls = Engine.buildExam({ kind: 'class', style: 'class', classUnit: 9, units: all, nMcq: 23 }, Engine.emptyState(), 4)
+    ok(cls.items.length === 23 && cls.items.every(it => it.unit <= 9), 'a class-style test focused on Unit 9 still builds 23 questions (review from earlier units fills in while Unit 9 is written)')
   }
 }
 const an = Engine.analyze(state, null)

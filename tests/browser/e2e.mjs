@@ -23,8 +23,8 @@ await page.waitForSelector('h1:has-text("AP Chemistry final practice")', { timeo
 ok(true, 'home loads')
 // by name, so the check holds when a card is added or the cards are regrouped
 const starts = await page.locator('.preset h3').allInnerTexts()
-ok(['Full practice final', 'Half-length exam', 'Quick check', 'Build your own', 'Class-style test', 'Class-style MCQ final', 'Class-style FRQ final'].every(t => starts.includes(t)) && new Set(starts).size === starts.length, 'every way to start a test has its card (' + starts.length + ': ' + starts.join(', ') + ')')
-ok(await page.locator('.tile').count() === 6, 'six unit tiles')
+ok(['Full practice final', 'Full AP exam', 'Half-length exam', 'Quick check', 'Build your own', 'Class-style test', 'Class-style MCQ final', 'Class-style FRQ final'].every(t => starts.includes(t)) && new Set(starts).size === starts.length, 'every way to start a test has its card (' + starts.length + ': ' + starts.join(', ') + ')')
+{ const nU = await page.evaluate(() => App.S.B.units.length); ok(nU === 9 && await page.locator('.tile').count() === nU, 'one tile per unit (' + nU + ')') }
 await page.screenshot({ path: SHOTS + '01-home.png', fullPage: true })
 
 // ---- study mode quick quiz ----
@@ -155,7 +155,7 @@ await step('other screens', async () => {
   ok(await page.locator('.list li, .list a').count() >= 2, 'history lists the finished tests')
   await page.goto(URL + '#topics')
   await page.waitForSelector('.topic')
-  ok(await page.locator('.topic').count() === 57, 'topics screen lists 57 topics (' + await page.locator('.topic').count() + ')')
+  ok(await page.locator('.topic').count() === 91, 'topics screen lists all 91 topics of Units 1–9 (' + await page.locator('.topic').count() + ')')
   await page.locator('.topic').nth(40).locator('summary').click()
   await page.waitForSelector('.topic[open] .notecard')
   await page.screenshot({ path: SHOTS + '17-notecard.png' })

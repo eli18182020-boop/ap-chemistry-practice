@@ -3,7 +3,8 @@
 // Usage: node tools/render-figs.mjs <bank-file.json> [--dark]
 // Output: bank/figs/<question-or-frq-id>.png (one image per question that has figures) and a list of the files written.
 // Lesson files (bank/lessons/<topic>.json) give one image per section, worked example or quick check with figures,
-// named L<unit>_<topic>-s<n>.png, -ex<n>.png and -check<n>.png (e.g. bank/figs/L2_7-s3.png).
+// named L<unit>_<topic>-s<n>.png, -ex<n>.png, -check<n>.png and -eq<n>.png (e.g. bank/figs/L2_7-s3.png).
+// Recall-card files (bank/recall/u<unit>.json) give one image per card with figures, named by card id.
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
@@ -36,7 +37,10 @@ if (data.kind === 'lesson') {
   ;(data.sections || []).forEach((s, i) => add(`${T}-s${i + 1}`, [{ title: `section ${i + 1}: ${String(s.heading || '').replace(/<[^>]+>/g, '')}`, figures: s.figures }]))
   ;(data.examples || []).forEach((x, i) => add(`${T}-ex${i + 1}`, [{ title: `worked example ${i + 1}`, figures: x.figures }]))
   ;(data.checks || []).forEach((c, i) => add(`${T}-check${i + 1}`, [{ title: `quick check ${i + 1}`, figures: c.figures }]))
+  ;(data.equations || []).forEach((q, i) => add(`${T}-eq${i + 1}`, [{ title: `equation ${i + 1}: ${String(q.name || '').replace(/<[^>]+>/g, '')} (why it works)`, figures: q.figures }]))
 }
+// Recall-card files (bank/recall/u<unit>.json): one image per card with figures, named by the card id (e.g. bank/figs/r7.4-3.png)
+if (data.kind === 'recall') for (const c of data.cards || []) add(c.id, [{ title: 'prompt figure(s)', figures: c.figures }, { title: 'ANSWER figure(s)', figures: c.answerFigures }])
 if (data.figures) add(data.id || 'gallery', data.figures.map((f, i) => ({ title: `${i + 1}. ${f.type}`, figures: [f], compact: f.__compact })))
 if (!cards.length) { console.log('No figures in this file.'); process.exit(0) }
 

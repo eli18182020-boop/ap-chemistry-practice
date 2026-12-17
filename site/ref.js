@@ -1,4 +1,5 @@
-/* Reference data: the periodic table and the Units 1–6 equations and constants a student may use during the exam. */
+/* Reference data: the periodic table and the equations and constants of the AP Chemistry exam sheet (Units 1–9) a student may use
+   during the exam. */
 (function (g) {
   'use strict'
   // [symbol, name, atomic mass (as printed on exam-style tables), row, column]; index + 1 = atomic number.
@@ -20,7 +21,10 @@
   var bySym = {}
   elements.forEach(function (e) { bySym[e.sym] = e })
 
-  // Equations and constants for Units 1–6. Text uses the same small markup as the question bank.
+  // Equations and constants of the AP Chemistry equations and constants sheet (effective 2025), grouped like the real sheet:
+  // Atomic structure, Equilibrium, Kinetics, Gases/liquids/solutions, Thermodynamics/Electrochemistry, then units the app adds.
+  // Each section: { title, note? (one line under the heading), rows: [[equation or name, what the symbols mean]] }. Text uses
+  // the same small markup as the question bank.
   var sheet = [
     { title: 'Atomic structure', rows: [
       ['<i>E</i> = <i>h</i>ν', '<i>E</i> = energy of a photon, ν = frequency'],
@@ -29,6 +33,27 @@
       ['Speed of light', '<i>c</i> = 2.998 × 10<sup>8</sup> m/s'],
       ['Avogadro’s number', '6.022 × 10<sup>23</sup> mol<sup>−1</sup>'],
       ['Electron charge', '<i>e</i> = −1.602 × 10<sup>−19</sup> C']
+    ] },
+    { title: 'Equilibrium', note: 'For the reaction <i>a</i>A + <i>b</i>B ⇌ <i>c</i>C + <i>d</i>D (pure solids and liquids are left out of every expression):', rows: [
+      ['<i>K</i><sub>c</sub> = [C]<sup><i>c</i></sup>[D]<sup><i>d</i></sup> ÷ ([A]<sup><i>a</i></sup>[B]<sup><i>b</i></sup>)', '<i>K</i><sub>c</sub> = equilibrium constant from molar concentrations, [ ] in mol/L'],
+      ['<i>K</i><sub>p</sub> = (<i>P</i><sub>C</sub>)<sup><i>c</i></sup>(<i>P</i><sub>D</sub>)<sup><i>d</i></sup> ÷ ((<i>P</i><sub>A</sub>)<sup><i>a</i></sup>(<i>P</i><sub>B</sub>)<sup><i>b</i></sup>)', '<i>K</i><sub>p</sub> = equilibrium constant from gas partial pressures'],
+      ['<i>K</i><sub>a</sub> = [H<sup>+</sup>][A<sup>−</sup>] ÷ [HA]', '<i>K</i><sub>a</sub> = weak acid ionization constant'],
+      ['<i>K</i><sub>b</sub> = [OH<sup>−</sup>][HB<sup>+</sup>] ÷ [B]', '<i>K</i><sub>b</sub> = weak base ionization constant'],
+      ['<i>K</i><sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 1.0 × 10<sup>−14</sup> at 25 °C', '<i>K</i><sub>w</sub> = water ionization constant; [H<sup>+</sup>] and [H<sub>3</sub>O<sup>+</sup>] mean the same thing'],
+      ['<i>K</i><sub>w</sub> = <i>K</i><sub>a</sub> × <i>K</i><sub>b</sub>', 'for a conjugate acid–base pair'],
+      ['pH = −log[H<sub>3</sub>O<sup>+</sup>]', ''],
+      ['pOH = −log[OH<sup>−</sup>]', ''],
+      ['14 = pH + pOH', 'at 25 °C'],
+      ['p<i>K</i><sub>a</sub> = −log <i>K</i><sub>a</sub>', ''],
+      ['p<i>K</i><sub>b</sub> = −log <i>K</i><sub>b</sub>', ''],
+      ['p<i>K</i><sub>w</sub> = p<i>K</i><sub>a</sub> + p<i>K</i><sub>b</sub>', '= 14 at 25 °C, for a conjugate pair'],
+      ['pH = p<i>K</i><sub>a</sub> + log([A<sup>−</sup>] ÷ [HA])', 'Henderson–Hasselbalch: a buffer of the weak acid HA and its conjugate base A<sup>−</sup>']
+    ] },
+    { title: 'Kinetics', rows: [
+      ['[A]<sub><i>t</i></sub> − [A]<sub>0</sub> = −<i>kt</i>', 'zero order'],
+      ['ln[A]<sub><i>t</i></sub> − ln[A]<sub>0</sub> = −<i>kt</i>', 'first order'],
+      ['1/[A]<sub><i>t</i></sub> − 1/[A]<sub>0</sub> = <i>kt</i>', 'second order'],
+      ['<i>t</i><sub>½</sub> = 0.693 ÷ <i>k</i>', 'half-life of a first-order process']
     ] },
     { title: 'Gases, liquids, and solutions', rows: [
       ['<i>PV</i> = <i>nRT</i>', '<i>P</i> = pressure, <i>V</i> = volume, <i>n</i> = moles, <i>T</i> = temperature in K'],
@@ -44,15 +69,17 @@
       ['Pressure', '1 atm = 760 mm Hg = 760 torr'],
       ['STP', '273.15 K and 1.0 atm; an ideal gas at STP occupies 22.4 L/mol']
     ] },
-    { title: 'Kinetics', rows: [
-      ['[A]<sub><i>t</i></sub> − [A]<sub>0</sub> = −<i>kt</i>', 'zero order'],
-      ['ln[A]<sub><i>t</i></sub> − ln[A]<sub>0</sub> = −<i>kt</i>', 'first order'],
-      ['1/[A]<sub><i>t</i></sub> − 1/[A]<sub>0</sub> = <i>kt</i>', 'second order'],
-      ['<i>t</i><sub>½</sub> = 0.693 ÷ <i>k</i>', 'half-life of a first-order process']
-    ] },
-    { title: 'Thermochemistry', rows: [
+    { title: 'Thermodynamics/Electrochemistry', rows: [
       ['<i>q</i> = <i>mc</i>Δ<i>T</i>', '<i>q</i> = heat, <i>m</i> = mass, <i>c</i> = specific heat capacity, Δ<i>T</i> = change in temperature'],
-      ['Δ<i>H</i>°<sub>rxn</sub> = ΣΔ<i>H</i><sub>f</sub>° products − ΣΔ<i>H</i><sub>f</sub>° reactants', 'standard enthalpies of formation'],
+      ['Δ<i>S</i>° = Σ<i>S</i>° products − Σ<i>S</i>° reactants', '<i>S</i>° = standard entropy'],
+      ['Δ<i>H</i>° = ΣΔ<i>H</i><sub>f</sub>° products − ΣΔ<i>H</i><sub>f</sub>° reactants', '<i>H</i>° = standard enthalpy (from standard enthalpies of formation)'],
+      ['Δ<i>G</i>° = ΣΔ<i>G</i><sub>f</sub>° products − ΣΔ<i>G</i><sub>f</sub>° reactants', '<i>G</i>° = standard Gibbs free energy'],
+      ['Δ<i>G</i>° = Δ<i>H</i>° − <i>T</i>Δ<i>S</i>° = −<i>RT</i> ln <i>K</i> = −<i>nFE</i>°', '<i>T</i> = temperature in K, <i>K</i> = equilibrium constant, <i>n</i> = moles of electrons transferred, <i>E</i>° = standard cell potential (from standard reduction potentials)'],
+      ['<i>I</i> = <i>q</i> ÷ <i>t</i>', '<i>I</i> = current (amperes), <i>q</i> = charge (coulombs), <i>t</i> = time (seconds)'],
+      ['<i>E</i><sub>cell</sub> = <i>E</i>°<sub>cell</sub> − (<i>RT</i> ÷ <i>nF</i>) ln <i>Q</i>', '<i>Q</i> = reaction quotient (same form as <i>K</i>, with the concentrations at that moment)'],
+      ['Faraday’s constant', '<i>F</i> = 96,485 coulombs per mole of electrons'],
+      ['1 volt', '= 1 joule ÷ 1 coulomb (1 V = 1 J/C)'],
+      ['1 ampere', '= 1 coulomb ÷ 1 second (1 A = 1 C/s)'],
       ['Δ<i>H</i> ≈ Σ(bonds broken) − Σ(bonds formed)', 'estimate from average bond enthalpies (not printed on the exam sheet)']
     ] },
     { title: 'Metric prefixes and energy units', rows: [

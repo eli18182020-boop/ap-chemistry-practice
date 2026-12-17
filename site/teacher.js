@@ -5,7 +5,7 @@
 
    Data (see site/cloud.js for the platform API, App.Cloud):
      teacher/<uid>               index doc { v: 1, n, updated }: lets the owner's listing of "teacher" find this person
-     teacher/<uid>/items/<id>    { v: 1, unit (1-6), topic (id or ''), kind, label (<= 40), note (10-2000), photos: [{ id, w, h, type }],
+     teacher/<uid>/items/<id>    { v: 1, unit (a unit in topics.json, 1-9), topic (id or ''), kind, label (<= 40), note (10-2000), photos: [{ id, w, h, type }],
                                    created, updated }. Ids only: never names, never an upload's url (a photo shows from "/_blob/" + id).
      review/<uid>/items/<itemId> { v: 1, status: 'approved' | 'rejected' | 'applied', at, note? }, the owner's decision on teacher/<uid>/items/
                                    <itemId>, written only by the owner ('applied' is set later by Claude through the owner's tools). No
@@ -61,13 +61,15 @@
   function num(v) { return typeof v === 'number' && isFinite(v) && v >= 0 ? v : 0 }
   function dim(v) { var n = Math.round(num(v)); return n <= 10000 ? n : 0 } // a photo's stored size in pixels (0 = not known)
   function isSeg(s) { return typeof s === 'string' && SEG.test(s) && s !== '.' && s !== '..' }
+  /** True for a unit the course has (topics.json; before the bank loads, any unit 1–9). */
+  function unitOk(u) { var B = App.S && App.S.B; return u >= 1 && (B && B.units ? B.units.some(function (x) { return x.unit === u }) : u <= 9) }
   function topicOk(t, unit) { var B = App.S && App.S.B; return !!(B && typeof t === 'string' && B.topic[t] && (!unit || B.topic[t].unit === unit)) }
   function isPhotoId(id) { return App.Cloud ? App.Cloud.isId(id) : typeof id === 'string' && /^[A-Za-z0-9_\-~][A-Za-z0-9_\-.~]{3,127}$/.test(id) }
   /** A stored submission as the page uses it (stored data is untrusted: every field is checked, text is cut to its limit). */
   function normItem(uid, id, d) {
     d = d && typeof d === 'object' ? d : {}
     var unit = Math.floor(+d.unit)
-    if (!(unit >= 1 && unit <= 6)) unit = 0
+    if (!unitOk(unit)) unit = 0
     var photos = (Array.isArray(d.photos) ? d.photos : []).filter(function (p) { return p && typeof p === 'object' && isPhotoId(p.id) }).slice(0, MAX_PHOTOS)
       .map(function (p) { return { id: p.id, w: dim(p.w), h: dim(p.h), type: str(p.type, 40) } })
     return { uid: uid, id: id, key: uid + '~' + id, unit: unit, topic: topicOk(d.topic, unit) ? d.topic : '', kind: KIND[d.kind] ? d.kind : 'other',
@@ -82,7 +84,7 @@
   /** Field errors for the form: { unit?, kind?, label?, note?, photos? } (empty object = fine). f = { unit, kind, label, note, pending, photos }. */
   function validate(f) {
     var e = {}, n = String(f.note || '').trim().length
-    if (!(f.unit >= 1 && f.unit <= 6)) e.unit = 'Choose a unit.'
+    if (!unitOk(f.unit)) e.unit = 'Choose a unit.'
     if (!KIND[f.kind]) e.kind = 'Choose what it is.'
     if (String(f.label || '').length > LABEL_MAX) e.label = 'Keep the class label to 40 characters or fewer.'
     if (n < NOTE_MIN) e.note = n ? 'Write a little more: at least 10 characters.' : 'Describe the format in at least 10 characters.'

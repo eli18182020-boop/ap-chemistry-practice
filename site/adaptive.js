@@ -44,11 +44,11 @@
     if (arg.unit && validScope('u' + arg.unit, state)) return 'u' + arg.unit
     return validScope(saved, state) ? saved : 'all'
   }
-  /** The topic list and banner note for a scope: Engine.adaptList, plus 'asked' (the asked-about topics, or every unit when there are none). */
+  /** The topic list and banner note for a scope: Engine.adaptList, plus 'asked' (the asked-about topics, or the course scope's topics when there are none). */
   function listFor(state, scope) {
     if (scope !== 'asked') return Engine.adaptList(state, scope)
     var l = askedTopics(state)
-    return l.length ? { list: l, note: '' } : { list: bank().topics.map(function (t) { return t.id }), note: 'no-asked' }
+    return l.length ? { list: l, note: '' } : { list: Engine.adaptList(state, 'all').list, note: 'no-asked' }
   }
   /** The address that reopens a scope ('weak', 'asked' and 'all' reopen from the saved scope). */
   function hashFor(sc) { return sc === 'all' || sc === 'weak' || sc === 'asked' ? 'adaptive' : 'adaptive-' + sc }
@@ -250,11 +250,14 @@
   }
 
   // ---------- the view ----------
+  // The fallbacks use every topic in the course scope chosen in Practice (Units 1–6 unless the full course is chosen); %s is
+  // replaced by "Units 1–6" or "Units 1–9" (courseText).
   var NOTES = {
-    'no-weak': 'None of your latest answers is wrong, so there are no weak topics right now. This is using all six units instead.',
-    'no-results': 'You have no results yet, so this is using all six units. Take a test from Practice to find your weak topics.',
-    'no-asked': 'You have not asked Claude about any topic yet, so this is using all six units. Ask a question in Ask Claude to fill this choice.'
+    'no-weak': 'None of your latest answers is wrong, so there are no weak topics right now. This is using every topic in %s instead.',
+    'no-results': 'You have no results yet, so this is using every topic in %s. Take a test from Practice to find your weak topics.',
+    'no-asked': 'You have not asked Claude about any topic yet, so this is using every topic in %s. Ask a question in Ask Claude to fill this choice.'
   }
+  function courseText(state) { return Engine.unitsText(Engine.courseUnits(state)) }
   function chip(text, cls, icon) { return h('span', { class: 'chip ' + (cls || '') }, icon ? UI.icon(icon, 13) : null, h('span', { text: text })) }
   function kbd(k) { return h('kbd', { text: k }) }
 
@@ -285,7 +288,9 @@
       onblur: function () { selPointer = false },
       onchange: function () { var byPointer = selPointer; selPointer = false; setScope(select.value); if (byPointer) focusHeading() } }), weakOpt = h('option', { value: 'weak' })
     var nAsked = askedTopics(S.state).length
-    select.appendChild(h('option', { value: 'all', text: 'All six units (' + B.topics.length + ' topics)' }))
+    // "All topics" follows the course scope chosen in Practice (Engine.adaptList); single units are always all offered
+    var nCourse = Engine.adaptList(S.state, 'all').list.length
+    select.appendChild(h('option', { value: 'all', text: 'All topics, ' + courseText(S.state) + ' (' + nCourse + ' topics)' }))
     B.units.forEach(function (u) { select.appendChild(h('option', { value: 'u' + u.unit, text: 'Unit ' + u.unit + ' · ' + u.name })) })
     select.appendChild(weakOpt)
     if (nAsked) select.appendChild(h('option', { value: 'asked', text: 'Topics I asked about (' + nAsked + ')' })) // from the Ask Claude tab
@@ -311,7 +316,7 @@
       statMastered.textContent = masteredIn(S.state, list) + ' of ' + list.length
       var n = A().n
       statAnswered.textContent = n ? n + ', ' + Math.round(A().ok / n * 100) + '% correct' : '0'
-      banner.textContent = NOTES[note] || ''
+      banner.textContent = NOTES[note] ? NOTES[note].replace('%s', courseText(S.state)) : ''
       banner.hidden = !NOTES[note]
     }
 

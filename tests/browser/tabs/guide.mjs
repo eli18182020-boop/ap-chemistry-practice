@@ -33,16 +33,17 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
         traps: document.querySelectorAll('.gd-unit .gd-traps li').length, trapBoxes: document.querySelectorAll('.gd-unit .gd-traps').length,
         noTopicClass: document.querySelectorAll('main .topic').length === 0, levelsOk: levels.every((l, i) => i === 0 || l <= levels[i - 1] + 1),
         practise: document.querySelectorAll('.gd-entry a[href^="#adaptive-"]').length, review: [...document.querySelectorAll('.gd-entry button')].filter(b => /Review card/.test(b.textContent)).length,
-        bullets: [...document.querySelectorAll('.gd-entry')].every(e => { const n = e.querySelectorAll('.gd-points > li').length + (e.querySelector('.gd-eqs') ? 1 : 0); return n >= 1 && n <= 8 }),
+        withNotes: App.S.B.topics.filter(t => App.S.B.notes[t.id]).length, nUnits: App.S.B.units.length,
+        bullets: [...document.querySelectorAll('.gd-entry')].filter(e => App.S.B.notes[e.getAttribute('data-topic')]).every(e => { const n = e.querySelectorAll('.gd-points > li').length + (e.querySelector('.gd-eqs') ? 1 : 0); return n >= 1 && n <= 8 }),
         foot: !!document.querySelector('main .page.guide .site-foot') && /not affiliated/.test(document.querySelector('.site-foot').textContent),
         eqNotes: document.querySelectorAll('.gd-eq-note').length, examples: [...document.querySelectorAll('.gd-eqs li')].some(li => /^Example/.test(li.textContent)) }
     })
-    ok(s.units === 6 && s.h3 === 57 && s.topics === 57, 'guide: all six unit cards and 57 topic headings render (' + s.units + ' units, ' + s.h3 + ' topics)')
-    ok(s.orderOk, 'guide: the cards come in order: how to use, AP exam, class tests, Units 1–6, free response' + (s.orderOk ? '' : ': ' + s.heads.join(' | ')))
+    ok(s.units === 9 && s.nUnits === 9 && s.h3 === 91 && s.topics === 91, 'guide: all nine unit cards and 91 topic headings render (' + s.units + ' units, ' + s.h3 + ' topics)')
+    ok(s.orderOk, 'guide: the cards come in order: how to use, AP exam, class tests, Units 1–9, free response' + (s.orderOk ? '' : ': ' + s.heads.join(' | ')))
     ok(s.levelsOk, 'guide: headings never skip a level')
-    ok(JSON.stringify(s.jump) === JSON.stringify(['#guide-u1', '#guide-u2', '#guide-u3', '#guide-u4', '#guide-u5', '#guide-u6']), 'guide: the Jump-to row links to the six units')
-    ok(s.trapBoxes === 6 && s.traps >= 45, 'guide: each unit ends with a traps box (' + s.traps + ' mistakes in all)')
-    ok(s.practise === 57 && s.review === 57, 'guide: every topic has a Practise link and a Review card button')
+    ok(JSON.stringify(s.jump) === JSON.stringify([1, 2, 3, 4, 5, 6, 7, 8, 9].map(u => '#guide-u' + u)), 'guide: the Jump-to row links to the nine units')
+    ok(s.trapBoxes >= 6 && s.traps >= 45, 'guide: each unit with review cards ends with a traps box (' + s.trapBoxes + ' boxes, ' + s.traps + ' mistakes in all)')
+    ok(s.practise === 91 && s.review === s.withNotes, 'guide: every topic has a Practise link, and every topic with a review card a Review card button (' + s.review + ' of ' + s.withNotes + ')')
     ok(s.bullets, 'guide: every topic shows 1–8 bullets (its must-know points plus one equations block)')
     ok(s.eqNotes > 20 && !s.examples, 'guide: equations are split into equation and gloss, and worked examples stay in the review cards')
     ok(s.noTopicClass, 'guide: no element uses the Topics view’s .topic class')
@@ -106,21 +107,21 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     ok(JSON.stringify(want) === JSON.stringify(marks) && JSON.stringify(marks) === JSON.stringify(['1.5', '3.4', '6.4']), 'the topics with a wrong latest answer are marked, as on the Results tab: ' + marks.join(', '))
     ok(!marks.includes('2.7') && !marks.includes('4.5'), 'a topic answered right (once, or every time) is not marked weak')
     ok(chips.t34 === 'Needs work' && chips.t15 === chips.want15 && chips.count34 === '0 of 2 right on the latest try' && !chips.t27 && !chips.t45, 'weak topics carry the Results tab’s status chip with words and counts (' + chips.t34 + ', ' + chips.count34 + '; ' + chips.t15 + '); other topics have none')
-    ok(await p.evaluate(() => [...document.querySelectorAll('.gd-jump a')].map(a => a.innerText.replace(/\s+/g, ' ')).join('|')) === 'Unit 1|Unit 2|Unit 3|Unit 4|Unit 5|Unit 6', 'the Jump-to links read “Unit 1” … “Unit 6”, with a space')
+    ok(await p.evaluate(() => [...document.querySelectorAll('.gd-jump a')].map(a => a.innerText.replace(/\s+/g, ' ')).join('|')) === [1, 2, 3, 4, 5, 6, 7, 8, 9].map(u => 'Unit ' + u).join('|'), 'the Jump-to links read “Unit 1” … “Unit 9”, with a space')
     const toggle = p.locator('.gd-weak-toggle')
     await toggle.click(); await p.waitForTimeout(150)
     const on = await p.evaluate(() => ({ pressed: document.querySelector('.gd-weak-toggle').getAttribute('aria-pressed'), shown: [...document.querySelectorAll('.gd-entry')].filter(e => !e.hidden && e.offsetParent).map(e => e.dataset.topic).sort(),
       status: document.querySelector('.gd-status').textContent, none: [...document.querySelectorAll('.gd-none')].filter(e => !e.hidden).length, live: document.querySelector('.gd-status').getAttribute('aria-live') }))
     ok(on.pressed === 'true' && JSON.stringify(on.shown) === JSON.stringify(want), 'Show only my weak topics hides every other topic (' + on.shown.length + ' shown)')
     ok(/Showing only your 3 weak topics, in Units 1, 3 and 6/.test(on.status) && /Results page/.test(on.status) && on.live === 'polite', 'the status line (aria-live) says what is shown: “' + on.status + '”')
-    ok(on.none === 3, 'units without a weak topic say so (Units 2, 4 and 5)')
+    ok(on.none === 6, 'units without a weak topic say so (Units 2, 4, 5, 7, 8 and 9)')
     await p.screenshot({ path: SHOTS + 'tab-guide-weak.png', fullPage: false })
     await go(p, 'guide-u3')
     ok(await p.evaluate(() => document.querySelector('.gd-weak-toggle').getAttribute('aria-pressed') === 'true' && document.querySelectorAll('.gd-entry:not([hidden])').length === 3), 'the filter stays on when jumping to a unit')
     await go(p, 'guide-4.5')
     ok(await p.evaluate(() => !document.getElementById('gd-4-5').hidden && document.querySelector('.gd-weak-toggle').getAttribute('aria-pressed') === 'false'), 'a link to a topic that is not weak turns the filter off so the topic shows')
     await p.locator('.gd-weak-toggle').click(); await p.waitForTimeout(100); await p.locator('.gd-weak-toggle').click(); await p.waitForTimeout(100)
-    ok(await p.evaluate(() => document.querySelectorAll('.gd-entry:not([hidden])').length === 57), 'turning the filter off shows all 57 topics again')
+    ok(await p.evaluate(() => document.querySelectorAll('.gd-entry:not([hidden])').length === 91), 'turning the filter off shows all 91 topics again')
   })
 
   await step('guide: Practise opens adaptive on that topic', async () => {
@@ -144,7 +145,7 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
         foot: vis(document.querySelector('.site-foot .fine')) }
     })
     ok(!pr.nav && !pr.head && !pr.jump && !pr.tools && pr.buttons === 0, 'print hides the header, the nav, the Jump-to row, the tools and every button')
-    ok(pr.h1 && pr.entries === 57 && pr.foot, 'print keeps the heading, all 57 topics and the disclaimer')
+    ok(pr.h1 && pr.entries === 91 && pr.foot, 'print keeps the heading, all 91 topics and the disclaimer')
     ok(pr.breaks, 'print starts each unit on a new page')
     ok(pr.bg === 'rgb(255, 255, 255)' && pr.ink === 'rgb(23, 33, 43)', 'print uses light colours (' + pr.bg + ', ' + pr.ink + ')')
     await p.emulateMedia({ media: 'screen' })
@@ -167,8 +168,9 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
   await phone.goto(URL + '#guide')
   await phone.waitForSelector('main .page.guide')
   ok(await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, 'guide: no sideways scroll at 375 px')
-  const chipsFit = await phone.evaluate(() => { const ul = document.querySelector('.gd-jump ul'); return ul.scrollWidth <= ul.clientWidth + 1 })
-  ok(chipsFit, 'guide: all six Jump-to links fit on one row at 375 px')
+  // nine links: one row that scrolls sideways inside itself when it is wider than the phone (the page itself never does)
+  const chipsFit = await phone.evaluate(() => { const ul = document.querySelector('.gd-jump ul'), tops = new Set([...ul.children].map(li => Math.round(li.getBoundingClientRect().top))); return tops.size === 1 && ul.children.length === App.S.B.units.length && (ul.scrollWidth <= ul.clientWidth + 1 || getComputedStyle(ul).overflowX === 'auto') })
+  ok(chipsFit, 'guide: the nine Jump-to links sit on one row at 375 px (scrolling inside the row if needed)')
   await phone.screenshot({ path: SHOTS + 'tab-guide-375.png', fullPage: false })
   await phone.evaluate(() => { location.hash = 'guide-u6' }); await phone.waitForTimeout(300)
   ok(await phone.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 0, 'guide: no sideways scroll at 375 px in Unit 6')

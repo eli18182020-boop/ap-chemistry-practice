@@ -32,9 +32,9 @@ async function open(p, hash) { await p.evaluate(h => { location.hash = h }, hash
 const current = p => p.evaluate(() => [...document.querySelectorAll('.top-nav a[aria-current="page"]')].map(a => a.getAttribute('href')))
 const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 
-const NAV = [['#home', 'Practice'], ['#adaptive', 'Adaptive'], ['#frq', 'FRQs'], ['#guide', 'Study guide'], ['#overview', 'Results'], ['#ask', 'Ask Claude'], ['#teacher', 'Teacher format'], ['#topics', 'Topics'], ['#history', 'Progress']]
-const VIEW_CLASS = { '#adaptive': 'adaptive', '#frq': 'frqs', '#guide': 'guide', '#overview': 'overview', '#ask': 'ask', '#teacher': 'teacher' }
-const BREAK = 1120 // styles.css: at this width and below, the links get their own sideways-scrolling row
+const NAV = [['#home', 'Practice'], ['#learn', 'Learn'], ['#adaptive', 'Adaptive'], ['#frq', 'FRQs'], ['#guide', 'Study guide'], ['#overview', 'Results'], ['#ask', 'Ask Claude'], ['#teacher', 'Teacher format'], ['#topics', 'Topics'], ['#history', 'Progress']]
+const VIEW_CLASS = { '#learn': 'learn', '#adaptive': 'adaptive', '#frq': 'frqs', '#guide': 'guide', '#overview': 'overview', '#ask': 'ask', '#teacher': 'teacher' }
+const BREAK = 1190 // styles.css: at this width and below, the links get their own sideways-scrolling row
 
 await page.goto(URL + '#home')
 await ready(page)
@@ -42,7 +42,7 @@ await page.waitForSelector('.preset')
 
 await step('header links', async () => {
   const links = await page.$$eval('.top-nav a', as => as.map(a => [a.getAttribute('href'), a.textContent.trim()]))
-  ok(JSON.stringify(links) === JSON.stringify(NAV), 'the header has the nine sections in order: ' + links.map(l => l[1]).join(', '))
+  ok(JSON.stringify(links) === JSON.stringify(NAV), 'the header has the ten sections in order: ' + links.map(l => l[1]).join(', '))
   ok(JSON.stringify(await current(page)) === '["#home"]', 'Practice is marked current on the home page')
 })
 
@@ -66,10 +66,10 @@ await step('each section opens from the header', async () => {
 
 await step('sub-routes and unknown ids', async () => {
   const info = await page.evaluate(() => ({ frq: Object.keys(App.S.B.frq)[0], title: App.S.B.frq[Object.keys(App.S.B.frq)[0]].title, topic: App.S.B.topics[0].id, unitOf: App.S.B.topics[0].unit }))
-  const parse = await page.evaluate(i => [App.parseHash('frq-' + i.frq), App.parseHash('frq-nope'), App.parseHash('adaptive-' + i.topic), App.parseHash('adaptive-u3'), App.parseHash('adaptive-9.9'),
+  const parse = await page.evaluate(i => [App.parseHash('frq-' + i.frq), App.parseHash('frq-nope'), App.parseHash('adaptive-' + i.topic), App.parseHash('adaptive-u3'), App.parseHash('adaptive-9.99'),
     App.parseHash('guide-u2'), App.parseHash('guide-' + i.topic), App.parseHash('guide-x'), App.parseHash('unit-4'), App.parseHash('overview'), App.parseHash('')], info)
   const want = [{ name: 'frq', arg: { id: info.frq } }, { name: 'frq', arg: { unknown: 'nope' } }, { name: 'adaptive', arg: { topic: info.topic } }, { name: 'adaptive', arg: { unit: 3 } },
-    { name: 'adaptive', arg: { unknown: '9.9' } }, { name: 'guide', arg: { unit: 2 } }, { name: 'guide', arg: { topic: info.topic, unit: info.unitOf } }, { name: 'guide', arg: { unknown: 'x' } },
+    { name: 'adaptive', arg: { unknown: '9.99' } }, { name: 'guide', arg: { unit: 2 } }, { name: 'guide', arg: { topic: info.topic, unit: info.unitOf } }, { name: 'guide', arg: { unknown: 'x' } },
     { name: 'topics', arg: { unit: 4 } }, { name: 'overview', arg: {} }, { name: 'home', arg: {} }]
   ok(JSON.stringify(parse) === JSON.stringify(want), 'App.parseHash reads every sub-route' + (JSON.stringify(parse) === JSON.stringify(want) ? '' : ': ' + JSON.stringify(parse)))
   const cases = [['frq-' + info.frq, '#frq', { id: info.frq }], ['frq-nope', '#frq', { unknown: 'nope' }], ['adaptive-' + info.topic, '#adaptive', { topic: info.topic }], ['adaptive-u3', '#adaptive', { unit: 3 }],
@@ -83,6 +83,64 @@ await step('sub-routes and unknown ids', async () => {
   ok((await page.locator('main h1').innerText()) === info.title, 'one free-response question opens with its title as the heading')
   await open(page, 'no-such-page')
   ok(JSON.stringify(await current(page)) === '["#home"]', 'an unknown page falls back to Practice')
+})
+
+// Units 1–9: the course scope saved on the Practice page (Semester · Units 1–6 by default, or Full course · Units 1–9), the Full AP
+// exam card (60 multiple choice over every unit by the AP weights, 7 free response), the unit routes and units with no questions yet
+await step('course scope and the Full AP exam', async () => {
+  await open(page, 'home'); await page.waitForSelector('.preset')
+  const scope = page.getByRole('radiogroup', { name: 'Course scope' })
+  const radios = await scope.getByRole('radio').allInnerTexts()
+  ok(radios.join('|') === 'Semester · Units 1–6|Full course · Units 1–9' && await scope.getByRole('radio', { name: 'Semester · Units 1–6' }).getAttribute('aria-checked') === 'true', 'Practice has the course-scope choice, Semester · Units 1–6 by default (' + radios.join(', ') + ')')
+  const quickUnits = () => page.locator('.preset[data-preset="quick"] .chip-units').innerText()
+  const sem = await page.evaluate(() => App.presetConfig('quick', 'exam').units.join())
+  ok(sem === '1,2,3,4,5,6' && await quickUnits() === 'Units 1–6', 'the Quick check draws from Units 1–6 by default (' + sem + ')')
+  await scope.getByRole('radio', { name: 'Full course · Units 1–9' }).click(); await page.waitForTimeout(150)
+  const full = await page.evaluate(() => ({ pref: App.S.state.prefs.courseScope, quick: App.presetConfig('quick', 'exam').units.join(), half: App.presetConfig('half', 'exam').units.join(), fin: App.presetConfig('full', 'exam').units.join() }))
+  ok(full.pref === 'full' && full.quick === '1,2,3,4,5,6,7,8,9' && full.half === full.quick && await quickUnits() === 'Units 1–9', 'choosing Full course is saved and the Quick check and Half-length exam then draw from Units 1–9')
+  ok(full.fin === '1,2,3,4,5,6' && await page.locator('.preset[data-preset="full"] .chip-units').innerText() === 'Units 1–6', 'the Full practice final stays Units 1–6 (the semester final)')
+  ok(await page.getByRole('radiogroup', { name: 'Course scope' }).getByRole('radio', { name: 'Full course · Units 1–9' }).getAttribute('aria-checked') === 'true', 'the scope choice shows as chosen after the page redraws')
+  { // a quick check built in the full course reaches Units 7–9 as soon as they have questions
+    const r = await page.evaluate(() => { const later = [7, 8, 9].filter(u => App.unitCount(u) > 0), seen = {}; for (let i = 0; i < 12; i++) Engine.buildExam(App.presetConfig('quick', 'exam'), App.S.state, 50 + i).items.forEach(it => { seen[it.unit] = 1 }); return { later, seen: Object.keys(seen).map(Number) } })
+    ok(!r.later.length || r.later.some(u => r.seen.includes(u)), 'quick checks in the full course include Unit 7–9 questions (units drawn: ' + r.seen.join(',') + ')')
+  }
+  await page.getByRole('radiogroup', { name: 'Course scope' }).getByRole('radio', { name: 'Semester · Units 1–6' }).click(); await page.waitForTimeout(150)
+  ok(await page.evaluate(() => App.S.state.prefs.courseScope) === 'semester' && await quickUnits() === 'Units 1–6', 'switching back to Semester gives Units 1–6 again')
+  // the Full AP exam card
+  const card = page.locator('article.preset[data-preset="ap"]')
+  const chips = await card.locator('.chip').allInnerTexts()
+  ok(await card.locator('h3').innerText() === 'Full AP exam' && chips.includes('60 multiple-choice') && chips.includes('7 free-response') && chips.includes('Units 1–9'), 'the Full AP exam card: 60 multiple-choice, 7 free-response, Units 1–9 (' + chips.join(', ') + ')')
+  await page.getByRole('radio', { name: 'Exam mode' }).click(); await page.waitForTimeout(100)
+  ok((await page.locator('article.preset[data-preset="ap"] .chip').allInnerTexts()).includes('3 h 15 min'), 'in exam mode the card shows 3 h 15 min (90 + 105)')
+  await page.locator('article.preset[data-preset="ap"]').getByRole('button', { name: 'Start' }).click()
+  await page.waitForSelector('text=Begin')
+  const s = await page.evaluate(() => { const s = App.S.session, B = App.S.B; return { kind: s.kind, n: s.items.length, f: s.frqs.length, long: s.frqs.filter(id => B.frq[id].kind === 'long').length, cls: s.items.filter(it => !it.gen && B.q[it.id].style === 'class').length,
+    units: [...new Set(s.items.map(i => i.unit))].sort().join(), mcqMin: s.minutes.mcq, frqMin: s.minutes.frq, fill: s.fill, frqTotal: Object.keys(B.frq).length, intro: document.querySelector('.intro-list').innerText } })
+  ok(s.kind === 'ap' && s.n === 60 && s.mcqMin === 90 && s.cls === 0, 'Start builds a 60-question Full AP exam, 90 minutes, AP-style questions only (' + s.n + ', units ' + s.units + ')')
+  if (s.frqTotal >= 18) ok(s.f === 7 && s.long === 3 && s.frqMin === 105, 'Section II has 7 free-response questions, 3 long, 105 minutes (' + s.f + ', ' + s.long + ', ' + s.frqMin + ')')
+  ok(/60 multiple-choice questions in 1 h 30 min/.test(s.intro) && /Like the real AP exam/.test(s.intro), 'the instructions describe the AP exam')
+  ok(!s.fill || /had (none of its|\d+ of its)/.test(s.intro), 'a unit without enough questions yet is named in the instructions' + (s.fill ? ' (' + s.fill.short.map(x => 'U' + x.unit).join(',') + ')' : ' (every unit had enough)'))
+  await page.getByRole('button', { name: 'Not now' }).click(); await page.waitForTimeout(150)
+  // unit routes for Units 7–9, and a unit with no questions yet
+  for (const [hash, link, arg] of [['unit-9', '#topics', { unit: 9 }], ['adaptive-u8', '#adaptive', { unit: 8 }], ['guide-u7', '#guide', { unit: 7 }]]) {
+    await open(page, hash)
+    const cur = await current(page), got = await page.evaluate(() => { const a = Object.assign({}, App.S.arg); delete a.keepScroll; return a })
+    ok(JSON.stringify(cur) === JSON.stringify([link]) && JSON.stringify(got) === JSON.stringify(arg), '#' + hash + ' opens ' + link + ' with ' + JSON.stringify(got))
+  }
+  await open(page, 'topics')
+  const t = await page.evaluate(() => ({ lede: document.querySelector('.hero .lede').textContent, secs: document.querySelectorAll('[id^="unit-sec-"]').length,
+    empty: [...document.querySelectorAll('[id^="unit-sec-"]')].filter(s => /No questions yet/.test(s.querySelector('.unit-head .fine').textContent)).map(s => ({ u: +s.id.split('-')[2], off: s.querySelector('.unit-head button').disabled })),
+    expected: App.S.B.units.map(u => u.unit).filter(u => !App.unitCount(u) && !(App.S.B.frqByUnit[u] || []).length) }))
+  ok(/Units 1–9/.test(t.lede) && t.secs === 9, 'Topics has every unit (' + t.secs + ' sections): ' + t.lede.slice(0, 40))
+  ok(JSON.stringify(t.empty.map(e => e.u)) === JSON.stringify(t.expected) && t.empty.every(e => e.off), 'a unit with no questions yet says so and its quiz button waits (' + (t.expected.join(',') || 'none right now') + ')')
+  for (const w of [390, 320]) {
+    const ph = await fresh({ width: w, height: 800, tag: 'scope' + w })
+    await ph.goto(URL + '#home'); await ready(ph); await ph.waitForSelector('.preset')
+    const m = await ph.evaluate(() => { const r = document.getElementById('course-scope').getBoundingClientRect(), c = document.querySelector('.preset[data-preset="ap"]').getBoundingClientRect(); return { over: document.documentElement.scrollWidth - document.documentElement.clientWidth, seg: r.right <= innerWidth + 1, card: c.right <= innerWidth + 1 } })
+    ok(m.over <= 0 && m.seg && m.card, w + 'px: the scope choice and the Full AP exam card fit without sideways scroll')
+    await ph.screenshot({ path: SHOTS + 'tabs-scope-' + w + '.png', fullPage: false })
+    await ph.context().close()
+  }
 })
 
 await step('wide and narrow headers', async () => {

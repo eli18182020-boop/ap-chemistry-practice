@@ -1,7 +1,7 @@
 {
   "kind": "lesson",
   "topic": "6.2",
-  "minutes": 20,
+  "minutes": 30,
   "hook": "A match does not light itself, yet once it is struck it keeps burning and pours out heat. One picture, the energy diagram, shows both facts at once: the energy the reaction releases overall, and the energy barrier that has to be crossed first.",
   "goals": [
     "Represent an exothermic or endothermic process with a correctly labeled energy diagram",
@@ -17,13 +17,54 @@
   "sections": [
     {
       "heading": "What an energy diagram shows",
-      "body": "<p>An <b>energy diagram</b> (also called a reaction energy profile) is a graph that follows the energy of the system as reactants turn into products.</p><ul><li>The <b>vertical axis</b> is the potential energy of the system, usually labeled “Potential energy” or “Enthalpy”, in kJ/mol. This is <i>chemical</i> potential energy: energy stored in the arrangement of charged particles, in bonds and in attractions between particles.</li><li>The <b>horizontal axis</b> is “Reaction progress”: how far the change has gone from reactants (left) to products (right). It is not time and has no units.</li><li>The <b>reactants</b> and <b>products</b> are drawn as flat levels at their energies.</li><li>The curve between them rises to a <b>peak</b>, the <b>transition state</b>, and comes down again.</li></ul><p>The single most important quantity on the diagram is the <b>enthalpy change</b>, the difference between the two flat levels:</p><p>ΔH = H<sub>products</sub> − H<sub>reactants</sub></p><p>Always final minus initial. If the products sit lower than the reactants, ΔH is negative; if they sit higher, ΔH is positive. The <i>size</i> of ΔH is the vertical distance between the two levels, nothing more.</p><p>Why do absolute heights not matter? Nobody can measure the total energy of a substance, only changes. That is why a diagram may have no numbers on its axis at all and still show everything that matters: which level is higher, and by how much.</p>",
+      "body": "<p>An <b>energy diagram</b> (also called a reaction energy profile) is a graph that follows the energy of the system as reactants turn into products.</p><ul><li>The <b>vertical axis</b> is the potential energy of the system, usually labeled “Potential energy” or “Enthalpy”, in kJ/mol. This is <i>chemical</i> potential energy: energy stored in the arrangement of charged particles, in bonds and in attractions between particles.</li><li>The <b>horizontal axis</b> is “Reaction progress”: how far the change has gone from reactants (left) to products (right). It is not time and has no units.</li><li>The <b>reactants</b> and <b>products</b> are drawn as flat levels at their energies.</li><li>The curve between them rises to a <b>peak</b>, the <b>transition state</b>, and comes down again.</li></ul><p>The single most important quantity on the diagram is the <b>enthalpy change</b>, the difference between the two flat levels:</p><p>ΔH = H<sub>products</sub> − H<sub>reactants</sub></p><p>Always final minus initial. If the products sit lower than the reactants, ΔH is negative; if they sit higher, ΔH is positive. The <i>size</i> of ΔH is the vertical distance between the two levels, nothing more.</p><p>The labeled diagram shows every feature at once: reactants at 80 kJ/mol, products at 20 kJ/mol, the peak at 130 kJ/mol. Here ΔH = 20 − 80 = −60 kJ/mol; arrow A (peak minus reactants, 50 kJ/mol) is the activation energy and arrow B (peak minus products, 110 kJ/mol) is the activation energy of the reverse reaction. Both belong to the peak and answer a separate question, covered later in this lesson.</p><p>Why do absolute heights not matter? Nobody can measure the total energy of a substance, only changes. That is why a diagram may have no numbers on its axis at all and still show everything that matters: which level is higher, and by how much.</p>",
       "callout": {
         "kind": "key",
         "text": "ΔH is the vertical distance from the reactant level to the product level, read as products minus reactants, with its sign."
       },
       "covers": [
         "6.2.A.1"
+      ],
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Labeled energy diagram of a one-step exothermic reaction. The reactant level is at 80 kJ/mol on the left, the transition-state peak is at 130 kJ/mol, and the product level is at 20 kJ/mol on the right. Arrow A (the activation energy, Ea) spans from 80 up to 130 (50 kJ/mol). Arrow B (the activation energy of the reverse reaction) spans from the product level 20 up to the peak 130 (110 kJ/mol). Arrow ΔH spans from the reactant level 80 down to the product level 20 (−60 kJ/mol).",
+          "yLabel": "Potential energy (kJ/mol)",
+          "showValues": true,
+          "path": [
+            {
+              "e": 80,
+              "label": "Reactants"
+            },
+            {
+              "ts": 130
+            },
+            {
+              "e": 20,
+              "label": "Products"
+            }
+          ],
+          "arrows": [
+            {
+              "label": "A",
+              "from": 80,
+              "to": 130,
+              "at": 0.22
+            },
+            {
+              "label": "B",
+              "from": 20,
+              "to": 130,
+              "at": 0.78
+            },
+            {
+              "label": "ΔH",
+              "from": 80,
+              "to": 20,
+              "at": 0.97
+            }
+          ]
+        }
       ]
     },
     {
@@ -69,7 +110,7 @@
     },
     {
       "heading": "Endothermic processes: products above reactants",
-      "body": "<p>In an endothermic reaction the products have <b>more</b> potential energy than the reactants: the product level is drawn <b>above</b> the reactant level and ΔH &gt; 0.</p><p>Here the bonds and attractions broken are stronger in total than those formed. The extra potential energy stored in the products has to come from somewhere: it is absorbed from the surroundings, whose particles slow down on average, so their temperature falls. The ΔH arrow starts at the reactants and points <b>up</b>; the energy-transfer arrow points <i>into</i> the system.</p><p>A common slip is to draw the products of an endothermic reaction lower “because energy was used up”. Think of it the other way: the absorbed energy is not lost, it is <b>stored</b> in the products, so they sit higher. For example, N<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 NO(g) has ΔH = +180.6 kJ/mol: the 2 NO level is 180.6 kJ/mol above the N<sub>2</sub> + O<sub>2</sub> level. In nature, NO forms in significant amounts only at the very high temperatures of lightning bolts and car engines.</p>",
+      "body": "<p>In an endothermic reaction the products have <b>more</b> potential energy than the reactants: the product level is drawn <b>above</b> the reactant level and ΔH &gt; 0.</p><p>Here the bonds and attractions broken are stronger in total than those formed. The extra potential energy stored in the products has to come from somewhere: it is absorbed from the surroundings, whose particles slow down on average, so their temperature falls. The ΔH arrow starts at the reactants and points <b>up</b>; the energy-transfer arrow points <i>into</i> the system.</p><p>A common slip is to draw the products of an endothermic reaction lower “because energy was used up”. Think of it the other way: the absorbed energy is not lost, it is <b>stored</b> in the products, so they sit higher. For example, N<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 NO(g) has ΔH = +180.6 kJ/mol: the 2 NO level is 180.6 kJ/mol above the N<sub>2</sub> + O<sub>2</sub> level. Nitrogen and oxygen in air form NO in noticeable amounts only at very high temperatures, such as in lightning and in car engines.</p>",
       "figures": [
         {
           "type": "profile",
@@ -291,6 +332,10 @@
     {
       "term": "chemical potential energy",
       "def": "Energy stored in the arrangement of charged particles in bonds and intermolecular attractions; the quantity on the vertical axis of an energy diagram."
+    },
+    {
+      "term": "elementary step",
+      "def": "A single molecular event in a reaction mechanism; on an energy diagram each elementary step is one peak."
     }
   ],
   "examples": [
@@ -376,6 +421,17 @@
         "<p><b>Reasoning:</b> ΔH depends only on the energies of the reactants and products, which are the same substances with or without the catalyst. What the catalyst lowers is the peak: E<sub>a</sub> drops from 120 − 50 = 70 kJ/mol to 85 − 50 = 35 kJ/mol, which makes the reaction faster, not more exothermic.</p>"
       ],
       "answer": "Disagree: ΔH = −30 kJ/mol on both pathways; the catalyst lowers E<sub>a</sub> (70 → 35 kJ/mol) and changes only the rate."
+    },
+    {
+      "title": "From the diagram to the thermometer",
+      "problem": "<p>An energy diagram for a reaction carried out in water shows the product level 35 kJ/mol above the reactant level (per mole of reaction as written). In an experiment 0.020 mol of reaction occurs in an insulated cup. Predict whether the temperature of the water rises or falls, and calculate q for the water.</p>",
+      "steps": [
+        "<p><b>What do I know?</b> The diagram gives ΔH = H<sub>products</sub> − H<sub>reactants</sub> = +35 kJ/mol. <b>What do I need?</b> The direction of the temperature change and q<sub>water</sub>. <b>What connects them?</b> ΔH per mole times moles of reaction gives q<sub>reaction</sub>, and q<sub>water</sub> = −q<sub>reaction</sub>.</p>",
+        "<p>Read the sign: the products are higher, so the system gains energy (endothermic). That energy comes from the water, so the water's temperature <b>falls</b>.</p>",
+        "<p>Scale ΔH to the amount that reacts: q<sub>reaction</sub> = (0.020 mol)(+35 kJ/mol) = +0.70 kJ.</p>",
+        "<p>Switch to the surroundings: q<sub>water</sub> = −q<sub>reaction</sub> = −0.70 kJ = −7.0 × 10<sup>2</sup> J. The negative sign agrees with the falling temperature.</p>"
+      ],
+      "answer": "The water cools; q<sub>water</sub> = −0.70 kJ (−7.0 × 10<sup>2</sup> J)."
     }
   ],
   "mistakes": [
@@ -406,6 +462,10 @@
     {
       "wrong": "The horizontal axis of an energy diagram is time.",
       "right": "It is reaction progress (the path from reactants to products); the diagram says nothing about how long the reaction takes."
+    },
+    {
+      "wrong": "Taking the height of the product level itself (for example 60 kJ/mol) as ΔH.",
+      "right": "ΔH is a difference: product level minus reactant level. A level by itself has no meaning, because the zero of the energy axis is arbitrary."
     }
   ],
   "details": [
@@ -419,7 +479,9 @@
     "State symbols change the levels: forming 1 mol H<sub>2</sub>O(l) from H<sub>2</sub> and O<sub>2</sub> releases 285.8 kJ, forming 1 mol H<sub>2</sub>O(g) releases 241.8 kJ; the 44.0 kJ difference is the energy of condensation.",
     "ΔH in kJ/mol is per mole of reaction as written; doubling the coefficients doubles the gap between the levels.",
     "Products below reactants means the surroundings warm (exothermic); products above reactants means the surroundings cool (endothermic).",
-    "An energy-transfer sketch shows the same thing in words and arrows: an arrow labeled heat leaving the system for an exothermic process, entering it for an endothermic one."
+    "An energy-transfer sketch shows the same thing in words and arrows: an arrow labeled heat leaving the system for an exothermic process, entering it for an endothermic one.",
+    "For a reaction in several steps, ΔH<sub>overall</sub> = ΔH<sub>1</sub> + ΔH<sub>2</sub> + …; the levels of the intermediates cancel out.",
+    "ΔH can be read off a diagram as an energy per mole of reaction; to get the heat for an actual amount, multiply by the moles of reaction that occur."
   ],
   "exam": "<p>Multiple-choice questions show a diagram with labeled arrows or numbered levels and ask which arrow is ΔH or E<sub>a</sub>, whether the process is exothermic or endothermic, what the activation energy of the reverse reaction is, or what a catalyst changes. The wrong choices use the peak in place of a level, the reverse sign, or a catalyst that shifts the product level.</p><p>Free-response questions ask you to <i>draw</i> or <i>complete</i> a diagram (for example, add the product level for a given ΔH or sketch a catalyzed pathway) and to <i>justify</i> a claim from it. To earn the drawing point, label the axes and the levels, put the product level on the correct side, draw a hump above both levels, and mark ΔH from reactants to products. To earn a justification point, cite the two levels (for ΔH) or the peak (for E<sub>a</sub>) explicitly.</p>",
   "checks": [
@@ -559,6 +621,22 @@
         "Correct. The rate is controlled by the height of the peak; a high E<sub>a</sub> keeps the reaction extremely slow until a flame supplies energy.",
         "ΔH for combustion is large and negative; the size of ΔH does not decide whether a reaction starts."
       ]
+    },
+    {
+      "q": "<p>A two-step reaction has its reactants at 50 kJ/mol, an intermediate at 80 kJ/mol and its products at 20 kJ/mol. What is ΔH for the overall reaction?</p>",
+      "choices": [
+        "+30 kJ/mol",
+        "−30 kJ/mol",
+        "−60 kJ/mol",
+        "+60 kJ/mol"
+      ],
+      "answer": 1,
+      "rationales": [
+        "+30 kJ/mol is ΔH of the first step only (80 − 50); the overall ΔH runs from the reactants to the final products.",
+        "Correct. ΔH<sub>overall</sub> = 20 − 50 = −30 kJ/mol, which equals (+30) + (−60): the intermediate cancels.",
+        "−60 kJ/mol is ΔH of the second step only (20 − 80), measured from the intermediate rather than from the reactants.",
+        "This has the right size for the second step but the wrong sign and the wrong starting level; the products end below the reactants, so ΔH is negative."
+      ]
     }
   ],
   "summary": [
@@ -567,7 +645,262 @@
     "Exothermic: products below reactants, ΔH &lt; 0, surroundings warm. Endothermic: products above reactants, ΔH &gt; 0, surroundings cool.",
     "The peak is the transition state; its height above the reactants is E<sub>a</sub>, which controls the rate and is independent of ΔH.",
     "Reading the diagram backward gives the reverse reaction: ΔH changes sign and E<sub>a</sub>(reverse) = E<sub>a</sub>(forward) − ΔH.",
+    "For several steps, the overall ΔH is the sum of the steps' ΔH values; the intermediate levels cancel.",
     "A catalyst lowers the peak but leaves both levels, and ΔH, unchanged.",
     "Physical changes have energy diagrams too: gas above liquid above solid, and the physical states of the products change ΔH."
+  ],
+  "equations": [
+    {
+      "name": "ΔH from an energy diagram",
+      "eq": "ΔH = H<sub>products</sub> − H<sub>reactants</sub>",
+      "meaning": "ΔH = enthalpy change of the process (kJ/mol of reaction as written); H<sub>products</sub> and H<sub>reactants</sub> = enthalpies (heights) of the product and reactant levels on the diagram (kJ/mol)",
+      "why": "<p>Think of a hike. Your change in elevation is <i>where you end minus where you started</i>. It does not matter whether the trail went over one tall hill or two small ones: if you start at 900 m and finish at 300 m, you are 600 m lower. An energy diagram is the same kind of map, with energy in place of elevation.</p><p>So ΔH, the change in the system's enthalpy, is final minus initial: products minus reactants. The subtraction gives the sign automatically. If the product level is lower, the system ends with less energy; the missing energy went to the surroundings (exothermic, ΔH &lt; 0). If the product level is higher, the system gained energy from the surroundings (endothermic, ΔH &gt; 0).</p><p>The figure shows the hiking idea directly: a one-step path and a two-step path climb different hills, yet both start at 90 kJ/mol and end at 30 kJ/mol, so ΔH = −60 kJ/mol for both. Because only the two levels matter, a diagram with no numbers on its axis still shows the sign of ΔH, and its size is just the vertical gap.</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Two pathways between the same reactant level (90 kJ/mol) and product level (30 kJ/mol). The solid one-step path rises to a single peak at 150 kJ/mol. The dashed two-step path rises to a peak at 125 kJ/mol, dips to an intermediate at 70 kJ/mol, rises to a second peak at 110 kJ/mol and ends at 30 kJ/mol. An arrow labeled ΔH spans from 90 down to 30, the same for both paths.",
+          "yLabel": "Potential energy (kJ/mol)",
+          "showValues": true,
+          "path": [
+            {
+              "e": 90,
+              "label": "Reactants"
+            },
+            {
+              "ts": 150
+            },
+            {
+              "e": 30,
+              "label": "Products"
+            }
+          ],
+          "path2": [
+            {
+              "e": 90
+            },
+            {
+              "ts": 125
+            },
+            {
+              "e": 70
+            },
+            {
+              "ts": 110
+            },
+            {
+              "e": 30
+            }
+          ],
+          "pathLabel": "One-step path",
+          "path2Label": "Two-step path",
+          "arrows": [
+            {
+              "label": "ΔH",
+              "from": 90,
+              "to": 30,
+              "at": 0.97
+            }
+          ]
+        }
+      ],
+      "when": "Works for any physical or chemical process drawn as reactant and product levels. ΔH refers to the amounts in the equation as written (per mole of reaction); if the equation is multiplied, ΔH is multiplied too. It tells you nothing about how fast the process is: that is the peak's job.",
+      "forms": [
+        "H<sub>products</sub> = H<sub>reactants</sub> + ΔH",
+        "H<sub>reactants</sub> = H<sub>products</sub> − ΔH",
+        "ΔH<sub>reverse</sub> = −ΔH<sub>forward</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A diagram shows reactants at 120 kJ/mol and products at 35 kJ/mol. Find ΔH and classify the reaction.</p>",
+          "setup": "<p>ΔH = 35 kJ/mol − 120 kJ/mol</p>",
+          "result": "ΔH = −85 kJ/mol: exothermic"
+        },
+        {
+          "situation": "<p>The reactants of a process sit at 40 kJ/mol and ΔH = +65 kJ/mol. Where should the product level be drawn?</p>",
+          "setup": "<p>H<sub>products</sub> = H<sub>reactants</sub> + ΔH = 40 + 65 kJ/mol</p>",
+          "result": "Products at 105 kJ/mol, above the reactants"
+        },
+        {
+          "situation": "<p>Using the same diagram read from right to left, find ΔH for the reverse process (products at 105 kJ/mol back to reactants at 40 kJ/mol).</p>",
+          "setup": "<p>ΔH<sub>reverse</sub> = 40 − 105 kJ/mol = −(+65 kJ/mol)</p>",
+          "result": "ΔH<sub>reverse</sub> = −65 kJ/mol: exothermic"
+        },
+        {
+          "situation": "<p>For N<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 NO(g), ΔH = +180.6 kJ/mol. How far apart are the levels on a diagram drawn for ½ N<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → NO(g)?</p>",
+          "setup": "<p>The equation is multiplied by ½, so ΔH = ½ × (+180.6 kJ/mol)</p>",
+          "result": "ΔH = +90.3 kJ/mol: the gap is half as tall"
+        },
+        {
+          "situation": "<p>Relative to H<sub>2</sub>(g) + ½ O<sub>2</sub>(g), the H<sub>2</sub>O(g) level is at −241.8 kJ/mol and the H<sub>2</sub>O(l) level is at −285.8 kJ/mol. Find ΔH for condensing 1 mol of water vapor.</p>",
+          "setup": "<p>ΔH = H<sub>final</sub> − H<sub>initial</sub> = (−285.8) − (−241.8) kJ/mol</p>",
+          "result": "ΔH = −44.0 kJ/mol: condensation is exothermic"
+        },
+        {
+          "situation": "<p>AP-style: a reaction run in water makes the water's temperature fall. Its reactant level is drawn at 50 kJ/mol. Must the product level be above or below 50 kJ/mol?</p>",
+          "setup": "<p>Water cools → reaction absorbs energy → ΔH &gt; 0 → H<sub>products</sub> = 50 + (positive number)</p>",
+          "result": "Above 50 kJ/mol"
+        }
+      ]
+    },
+    {
+      "name": "Activation energies, forward and reverse",
+      "eq": "E<sub>a</sub>(rev) = E<sub>a</sub>(fwd) − ΔH",
+      "meaning": "E<sub>a</sub>(fwd) = H<sub>peak</sub> − H<sub>reactants</sub> (kJ/mol); E<sub>a</sub>(rev) = H<sub>peak</sub> − H<sub>products</sub> (kJ/mol); ΔH = H<sub>products</sub> − H<sub>reactants</sub> (kJ/mol)",
+      "why": "<p>Every activation energy is a climb measured from where the traveler starts. The forward reaction starts at the reactant level, so E<sub>a</sub>(fwd) = H<sub>peak</sub> − H<sub>reactants</sub>. The reverse reaction starts at the product level and crosses the same peak, so E<sub>a</sub>(rev) = H<sub>peak</sub> − H<sub>products</sub>.</p><p>Subtract the second from the first. The peak cancels:</p><p>E<sub>a</sub>(fwd) − E<sub>a</sub>(rev) = H<sub>products</sub> − H<sub>reactants</sub> = ΔH</p><p>Rearranged, E<sub>a</sub>(rev) = E<sub>a</sub>(fwd) − ΔH. In the figure, arrow B (the reverse barrier, 130 kJ/mol) is longer than arrow A (the forward barrier, 80 kJ/mol) by exactly the drop from reactants to products: for an exothermic reaction (ΔH negative) the reverse barrier is the taller one; for an endothermic reaction it is the shorter one. No new law is needed: it is just three vertical distances on one picture.</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Energy diagram with reactants at 30 kJ/mol, a peak at 110 kJ/mol and products at −20 kJ/mol. Arrow A, the forward activation energy, spans 30 to 110 (80 kJ/mol), arrow B, the reverse activation energy, spans −20 to 110 (130 kJ/mol), and arrow ΔH spans 30 down to −20 (−50 kJ/mol). The reverse barrier is longer than the forward barrier by exactly the size of ΔH.",
+          "yLabel": "Potential energy (kJ/mol)",
+          "showValues": true,
+          "path": [
+            {
+              "e": 30,
+              "label": "Reactants"
+            },
+            {
+              "ts": 110
+            },
+            {
+              "e": -20,
+              "label": "Products"
+            }
+          ],
+          "arrows": [
+            {
+              "label": "A",
+              "from": 30,
+              "to": 110,
+              "at": 0.2
+            },
+            {
+              "label": "B",
+              "from": -20,
+              "to": 110,
+              "at": 0.8
+            },
+            {
+              "label": "ΔH",
+              "from": 30,
+              "to": -20,
+              "at": 0.97
+            }
+          ]
+        }
+      ],
+      "when": "Applies to a one-step reaction, or to the highest barrier of a pathway, read from one diagram at one temperature. Activation energies are always positive. A catalyst lowers E<sub>a</sub>(fwd) and E<sub>a</sub>(rev) by the same amount, so the relation still holds and ΔH does not change.",
+      "forms": [
+        "E<sub>a</sub>(fwd) = E<sub>a</sub>(rev) + ΔH",
+        "ΔH = E<sub>a</sub>(fwd) − E<sub>a</sub>(rev)",
+        "H<sub>peak</sub> = H<sub>reactants</sub> + E<sub>a</sub>(fwd)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Reactants 30 kJ/mol, peak 110 kJ/mol, products −20 kJ/mol. Find both activation energies and check the relation.</p>",
+          "setup": "<p>E<sub>a</sub>(fwd) = 110 − 30 = 80 kJ/mol; E<sub>a</sub>(rev) = 110 − (−20) = 130 kJ/mol</p><p>Check: E<sub>a</sub>(fwd) − ΔH = 80 − (−50) = 130 kJ/mol</p>",
+          "result": "E<sub>a</sub>(fwd) = 80 kJ/mol, E<sub>a</sub>(rev) = 130 kJ/mol"
+        },
+        {
+          "situation": "<p>A reaction has E<sub>a</sub>(fwd) = 45 kJ/mol and ΔH = +25 kJ/mol. Find E<sub>a</sub>(rev).</p>",
+          "setup": "<p>E<sub>a</sub>(rev) = E<sub>a</sub>(fwd) − ΔH = 45 − (+25) kJ/mol</p>",
+          "result": "E<sub>a</sub>(rev) = 20 kJ/mol (smaller, since the reaction is endothermic)"
+        },
+        {
+          "situation": "<p>Measured barriers: E<sub>a</sub>(fwd) = 60 kJ/mol and E<sub>a</sub>(rev) = 95 kJ/mol. Find ΔH and classify the forward reaction.</p>",
+          "setup": "<p>ΔH = E<sub>a</sub>(fwd) − E<sub>a</sub>(rev) = 60 − 95 kJ/mol</p>",
+          "result": "ΔH = −35 kJ/mol: exothermic"
+        },
+        {
+          "situation": "<p>A catalyst lowers the peak of the first setup (110 kJ/mol) by 30 kJ/mol. Find the new barriers and ΔH.</p>",
+          "setup": "<p>New peak = 80 kJ/mol; E<sub>a</sub>(fwd) = 80 − 30 = 50 kJ/mol; E<sub>a</sub>(rev) = 80 − (−20) = 100 kJ/mol; ΔH = −20 − 30 kJ/mol</p>",
+          "result": "E<sub>a</sub>(fwd) = 50, E<sub>a</sub>(rev) = 100, ΔH still −50 kJ/mol"
+        },
+        {
+          "situation": "<p>Reactants are at −10 kJ/mol and E<sub>a</sub>(fwd) = 75 kJ/mol. At what energy should the peak be drawn?</p>",
+          "setup": "<p>H<sub>peak</sub> = H<sub>reactants</sub> + E<sub>a</sub>(fwd) = −10 + 75 kJ/mol</p>",
+          "result": "Peak at 65 kJ/mol"
+        }
+      ]
+    },
+    {
+      "name": "ΔH of a process in several steps",
+      "eq": "ΔH<sub>overall</sub> = ΔH<sub>1</sub> + ΔH<sub>2</sub> + …",
+      "meaning": "ΔH<sub>overall</sub> = enthalpy change from the starting level to the final level (kJ/mol); ΔH<sub>1</sub>, ΔH<sub>2</sub>, … = enthalpy changes of the successive steps, each its own final level minus its own starting level (kJ/mol)",
+      "why": "<p>On a diagram with an intermediate, each step has its own ΔH: ΔH<sub>1</sub> = H<sub>intermediate</sub> − H<sub>reactants</sub> and ΔH<sub>2</sub> = H<sub>products</sub> − H<sub>intermediate</sub>. Add them:</p><p>ΔH<sub>1</sub> + ΔH<sub>2</sub> = (H<sub>intermediate</sub> − H<sub>reactants</sub>) + (H<sub>products</sub> − H<sub>intermediate</sub>) = H<sub>products</sub> − H<sub>reactants</sub></p><p>The intermediate's level appears once with + and once with −, so it cancels, leaving the overall ΔH. On the figure, going up 30 kJ/mol and then down 60 kJ/mol leaves you 30 kJ/mol below where you started. It is the hiking argument again: the total change in height is the sum of the ups and downs. This is why physical steps can be chained too (for example vapor forming and then condensing), and it is the seed of Hess's law (topic 6.9).</p>",
+      "figures": [
+        {
+          "type": "profile",
+          "alt": "Energy diagram of a two-step reaction: reactants at 40 kJ/mol, first peak at 95 kJ/mol, intermediate at 70 kJ/mol, second peak at 100 kJ/mol, products at 10 kJ/mol. Arrow ΔH1 spans 40 up to 70 (+30 kJ/mol), arrow ΔH2 spans 70 down to 10 (−60 kJ/mol), and arrow ΔH (overall) spans 40 down to 10 (−30 kJ/mol).",
+          "yLabel": "Potential energy (kJ/mol)",
+          "showValues": true,
+          "path": [
+            {
+              "e": 40,
+              "label": "Reactants"
+            },
+            {
+              "ts": 95
+            },
+            {
+              "e": 70,
+              "label": "Intermediate"
+            },
+            {
+              "ts": 100
+            },
+            {
+              "e": 10,
+              "label": "Products"
+            }
+          ],
+          "arrows": [
+            {
+              "label": "ΔH1",
+              "from": 40,
+              "to": 70,
+              "at": 0.4
+            },
+            {
+              "label": "ΔH2",
+              "from": 70,
+              "to": 10,
+              "at": 0.62
+            },
+            {
+              "label": "ΔH",
+              "from": 40,
+              "to": 10,
+              "at": 0.97
+            }
+          ]
+        }
+      ],
+      "when": "Works for any chain of steps whose levels connect the same start and end: elementary steps through intermediates, phase changes in sequence, or imaginary steps. Each step's ΔH must refer to the same amounts as the overall process. The peaks play no part in ΔH.",
+      "forms": [
+        "ΔH<sub>2</sub> = ΔH<sub>overall</sub> − ΔH<sub>1</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Read the figure: reactants 40, intermediate 70, products 10 kJ/mol. Find each step's ΔH and the overall ΔH.</p>",
+          "setup": "<p>ΔH<sub>1</sub> = 70 − 40 = +30 kJ/mol; ΔH<sub>2</sub> = 10 − 70 = −60 kJ/mol; ΔH<sub>overall</sub> = (+30) + (−60)</p>",
+          "result": "ΔH<sub>overall</sub> = −30 kJ/mol (= 10 − 40)"
+        },
+        {
+          "situation": "<p>H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(g) has ΔH = −241.8 kJ/mol, and H<sub>2</sub>O(g) → H<sub>2</sub>O(l) has ΔH = −44.0 kJ/mol. Find ΔH for forming liquid water from the elements.</p>",
+          "setup": "<p>ΔH = (−241.8) + (−44.0) kJ/mol</p>",
+          "result": "ΔH = −285.8 kJ/mol"
+        },
+        {
+          "situation": "<p>A two-step reaction has ΔH<sub>overall</sub> = −120 kJ/mol and ΔH<sub>1</sub> = +35 kJ/mol. Find ΔH<sub>2</sub>.</p>",
+          "setup": "<p>ΔH<sub>2</sub> = ΔH<sub>overall</sub> − ΔH<sub>1</sub> = −120 − 35 kJ/mol</p>",
+          "result": "ΔH<sub>2</sub> = −155 kJ/mol"
+        },
+        {
+          "situation": "<p>At 0°C, water has ΔH<sub>fus</sub> = +6.01 kJ/mol and ΔH<sub>vap</sub> = +45.05 kJ/mol. Sublimation (solid → gas) is melting followed by vaporizing. Find ΔH<sub>sub</sub> at 0°C.</p>",
+          "setup": "<p>ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub> = 6.01 + 45.05 kJ/mol</p>",
+          "result": "ΔH<sub>sub</sub> = +51.06 kJ/mol"
+        }
+      ]
+    }
   ]
 }

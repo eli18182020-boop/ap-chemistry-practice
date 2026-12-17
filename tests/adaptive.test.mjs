@@ -31,10 +31,12 @@ function fresh () { const st = Engine.emptyState(); st.kept = []; return st }
 
 // 1. scopes and addresses
 ok(Ad.scopeFor({ topic: '6.4' }, 'all') === '6.4' && Ad.scopeFor({ unit: 3 }, '6.4') === 'u3', 'the address chooses the scope (#adaptive-6.4, #adaptive-u3)')
-ok(Ad.scopeFor({}, 'weak') === 'weak' && Ad.scopeFor({ unknown: 'zz' }, 'u2') === 'u2' && Ad.scopeFor({}, '9.9') === 'all' && Ad.scopeFor({}, undefined) === 'all', 'without one, the saved scope is used when it still exists')
+ok(Ad.scopeFor({}, 'weak') === 'weak' && Ad.scopeFor({ unknown: 'zz' }, 'u2') === 'u2' && Ad.scopeFor({}, '9.99') === 'all' && Ad.scopeFor({}, undefined) === 'all', 'without one, the saved scope is used when it still exists')
 ok(Ad.hashFor('all') === 'adaptive' && Ad.hashFor('weak') === 'adaptive' && Ad.hashFor('u4') === 'adaptive-u4' && Ad.hashFor('5.3') === 'adaptive-5.3', 'each scope has an address')
 ok(Ad.guideFor('u2') === 'guide-u2' && Ad.guideFor('6.4') === 'guide-6.4' && Ad.guideFor('all') === 'guide', 'the completion card links to the matching study-guide page')
-ok(B.topics.every(t => Ad.hasQuestions(t.id)) && !Ad.hasQuestions('9.9'), 'every topic in the bank has something to ask')
+// Units 7–9 may still be partly written: Units 1–6 must be complete; a later topic without questions just has none yet
+ok(B.topics.filter(t => t.unit <= 6).every(t => Ad.hasQuestions(t.id)) && !Ad.hasQuestions('9.99'), 'every Units 1–6 topic has something to ask')
+ok(B.topics.every(t => Ad.hasQuestions(t.id) === Engine.hasContent(t.id)), 'hasQuestions agrees with Engine.hasContent for every topic of Units 1–9')
 
 // 2. feedback wording, one case each
 const fb = (res, o) => Ad.feedback(Object.assign({ topic: '6.4', need: 3, repeat: false, cleared: false, justMastered: false, mastered: false, owed: false }, res), o).text
@@ -130,9 +132,9 @@ ok(/You already had 3 in a row, so topic 6\.4 is now mastered\.$/.test(fb({ ok: 
 // 7. a topic with no questions is never counted as mastered
 {
   const st = fresh()
-  const r = Ad.next(st, ['9.9'])
-  ok(r.kind === 'done' && r.emptyTopics.join() === '9.9' && Ad.masteredIn(st, ['9.9']) === 0, 'an empty topic gives the completion state without mastery')
-  const r2 = Ad.next(st, ['9.9', '1.1'], { seed: 3 })
+  const r = Ad.next(st, ['9.99'])
+  ok(r.kind === 'done' && r.emptyTopics.join() === '9.99' && Ad.masteredIn(st, ['9.99']) === 0, 'an empty topic gives the completion state without mastery')
+  const r2 = Ad.next(st, ['9.99', '1.1'], { seed: 3 })
   ok(r2.kind !== 'done' && (r2.item.focus || r2.item.topic) === '1.1', 'the other topics in the set are still asked')
 }
 
@@ -237,11 +239,14 @@ ok(/You already had 3 in a row, so topic 6\.4 is now mastered\.$/.test(fb({ ok: 
   ok(!Ad.validScope('asked', st) && Ad.askedTopics(st).length === 0 && !Ad.validScope('asked'), 'with nothing asked yet, “asked” is not a scope (the select does not offer it)')
   ok(Ad.scopeFor({}, 'asked', st) === 'all', 'a saved “asked” scope with nothing asked falls back to every unit')
   const nl = Ad.listFor(st, 'asked')
-  ok(nl.note === 'no-asked' && nl.list.length === B.topics.length, 'listFor(“asked”) with nothing asked: every topic, with a note to explain')
+  ok(nl.note === 'no-asked' && nl.list.length === B.topics.filter(t => t.unit <= 6).length, 'listFor(“asked”) with nothing asked: every topic in the course scope (Units 1–6 by default), with a note to explain')
+  st.prefs.courseScope = 'full'
+  ok(Ad.listFor(st, 'asked').list.length === B.topics.length && Ad.listFor(st, 'all').list.length === B.topics.length, 'with the full course chosen, the fallback and “all” hold every topic of Units 1–9')
+  delete st.prefs.courseScope
   ok(JSON.stringify(Ad.listFor(st, 'u2')) === JSON.stringify(Engine.adaptList(st, 'u2')) && JSON.stringify(Ad.listFor(st, 'weak')) === JSON.stringify(Engine.adaptList(st, 'weak')), 'every other scope still comes from Engine.adaptList')
   Engine.noteAsked(st, ['6.4', '3.4'], 1000)
   Engine.noteAsked(st, ['6.4'], 2000)
-  st.asked['9.9'] = { n: 2, last: 3000 } // a topic the bank does not have (an old save)
+  st.asked['9.99'] = { n: 2, last: 3000 } // a topic the bank does not have (an old save)
   ok(Ad.askedTopics(st).join() === '3.4,6.4', 'askedTopics: the asked topics the bank has, in course order (' + Ad.askedTopics(st).join(', ') + ')')
   ok(Ad.validScope('asked', st) && Ad.scopeFor({}, 'asked', st) === 'asked' && Ad.scopeFor({ topic: '5.1' }, 'asked', st) === '5.1' && Ad.scopeFor({ unit: 4 }, 'asked', st) === 'u4', 'once a topic is asked about, “asked” is a scope; an address still wins')
   ok(Ad.hashFor('asked') === 'adaptive' && Ad.guideFor('asked') === 'guide', '“asked” reopens from #adaptive and links to the whole study guide')

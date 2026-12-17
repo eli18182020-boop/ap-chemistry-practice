@@ -1,4 +1,4 @@
-/* Study guide tab (#guide): the key points of every topic in Units 1–6 on one readable, printable page, modelled on the physics
+/* Study guide tab (#guide): the key points of every topic in Units 1–9 on one readable, printable page, modelled on the physics
    page's Study guide. Fixed cards (how to use the page, the AP exam, class tests, writing free-response answers) frame one card
    per unit. Each unit card is built from the verified review cards in data/notes.json: per topic the first sentence of the
    summary, every must-know point and the equations (worked examples stay in the review card), then a "Practise this topic" link
@@ -124,10 +124,10 @@
       h('ul', { class: 'gd-list' },
         li(lead('Section I, multiple choice:'), ' 60 questions in 90 minutes, worth 50% of the score. Each question has four choices, and some come in sets that share one table, graph or experiment.'),
         li(lead('Section II, free response:'), ' 7 questions in 105 minutes, worth 50% of the score: 3 long questions worth 10 points each and 4 short questions worth 4 points each. Each question is split into lettered parts.'),
-        li(lead('This app covers Units 1–6.'), ' The real exam covers all nine units of the course. The app’s Full practice final keeps Section I at 60 questions and scales Section II to 6 questions, 3 long and 3 short, one from each unit.'),
+        li(lead('Two full-length tests in this app.'), ' The Full AP exam has the real exam’s shape over all nine units: 60 multiple-choice questions, as many from each unit as the exam weights give it, then 7 free-response questions. The Full practice final is for the semester final on Units 1–6: 60 multiple-choice questions and 6 free-response questions, 3 long and 3 short, one from each unit.'),
         li(lead('Check the current rules.'), ' Details that can change from year to year, such as calculator rules, exam dates and how the exam is given, are published by College Board each year. Check its current AP Chemistry exam information, or ask your teacher.')),
       h('h3', { class: 'gd-sub', text: 'Question types that keep coming up' }),
-      h('p', { class: 'gd-p', text: 'AP-style questions on Units 1–6 return to the same few tasks, and the questions in this app are written in these forms:' }),
+      h('p', { class: 'gd-p', text: 'AP-style questions return to the same few tasks, and the questions in this app are written in these forms:' }),
       h('ul', { class: 'gd-list' },
         li('Calculations with units: moles and molar mass, empirical formulas, gas laws, molarity and dilution, stoichiometry and limiting reactants, titrations, q = mcΔT, and ΔH from calorimetry, bond enthalpies, enthalpies of formation or Hess’s law.'),
         li('Claim-and-reason choices such as “Increases, because …”, where a wrong choice can pair the right claim with the wrong reason.'),
@@ -250,7 +250,7 @@
     if (!weakIds.length) weakOnly = false
     if (arg.topic && weakOnly && !weak[arg.topic]) weakOnly = false // a link to one topic always shows it
     var page = h('div', { class: 'page page-narrow fade-in guide' })
-    var hero = App.hero('Before the final', 'Study guide', 'The key points of every topic in Units 1–6, taken from the review cards, plus what to expect on the AP exam and on your class tests.')
+    var hero = App.hero('Before the final', 'Study guide', 'The key points of every topic in ' + Engine.unitsText(Engine.allUnits()) + ', taken from the review cards, plus what to expect on the AP exam and on your class tests.')
     page.appendChild(hero.el)
     if (arg.unknown) page.appendChild(h('p', { class: 'fine gd-unknown', text: 'There is no unit or topic called “' + arg.unknown + '”, so the guide opens at the top.' }))
 

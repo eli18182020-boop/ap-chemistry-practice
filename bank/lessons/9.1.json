@@ -1,14 +1,14 @@
 {
   "kind": "lesson",
   "topic": "9.1",
-  "minutes": 22,
+  "minutes": 30,
   "hook": "An ice cube melts on a kitchen counter even though melting absorbs energy, and a drop of food coloring spreads through a glass of still water with nobody stirring it. Neither change is energy rolling downhill. So what pushes them along?",
   "goals": [
-    "Explain entropy as the dispersal of matter and of energy among particles",
+    "Explain entropy as the dispersal of matter and of energy, using a particle-level picture",
     "Predict the sign of ΔS for phase changes, gas expansion or compression, mixing, dissolving and temperature changes",
-    "Predict the sign of ΔS for a chemical reaction by comparing moles of gas, and judge when the change will be large or small",
+    "Predict the sign of ΔS for a chemical reaction by comparing moles of gas, and judge whether the change will be large or small",
     "Compare the entropies of substances using phase, molar mass and molecular complexity",
-    "Justify a predicted entropy change with particle-level reasoning, as an AP free-response answer requires"
+    "Justify a predicted entropy change with claim, evidence and particle-level reasoning, as an AP free-response answer requires"
   ],
   "builds": [
     "3.3",
@@ -18,7 +18,7 @@
   "sections": [
     {
       "heading": "What entropy measures",
-      "body": "<p>In Unit 6 you described changes by their energy: exothermic changes release energy, endothermic changes absorb it. But energy alone cannot explain the melting ice cube or the spreading dye. A second tendency is at work: <b>matter and energy tend to spread out</b>.</p><p><b>Entropy</b> (symbol S) is the quantity that measures how spread out, or <b>dispersed</b>, the matter and energy of a system are. A useful way to picture it: count the number of different ways the particles could be arranged, and the number of ways the total energy could be shared among them. The more ways there are, the higher the entropy.</p><p>Why do things tend to spread out? Not because of any force, but because of numbers. Picture shuffling a new deck of cards. There is only one arrangement in perfect order and an astronomically large number of mixed-up arrangements, so a shuffled deck is essentially never in order. Molecules are shuffled constantly by their motion, and with about 10<sup>23</sup> particles the dispersed arrangements outnumber the concentrated ones so overwhelmingly that dispersal is what we always observe.</p><p>The <b>entropy change</b> of a process is ΔS = S<sub>final</sub> − S<sub>initial</sub>. A positive ΔS means the matter or energy of the system became more dispersed; a negative ΔS means it became less dispersed. Entropy is a <b>state function</b>: ΔS depends only on the starting and ending states, not on the path between them.</p>",
+      "body": "<p>In Unit 6 you described changes by their energy: exothermic changes release energy, endothermic changes absorb it. But energy alone cannot explain the melting ice cube or the spreading dye. A second tendency is at work: <b>matter and energy tend to spread out</b>.</p><p><b>Entropy</b> (symbol S) is the quantity that measures how spread out, or <b>dispersed</b>, the matter and energy of a system are. A useful way to picture it: count the number of different ways the particles could be arranged in space, and the number of ways the total energy could be shared among them. The more ways there are, the higher the entropy.</p><p>The <b>entropy change</b> of a process is ΔS = S<sub>final</sub> − S<sub>initial</sub>. A positive ΔS means the matter or energy of the system became more dispersed; a negative ΔS means it became less dispersed. Entropy is a <b>state function</b>: ΔS depends only on the starting and ending states, not on the path between them, so the reverse of any process has the same ΔS with the opposite sign.</p><p>The <b>system</b> is the part of the universe you are studying (the reacting substances); everything else is the <b>surroundings</b>. In this lesson ΔS always means the entropy change of the system.</p>",
       "callout": {
         "kind": "key",
         "text": "Entropy measures dispersal: more ways to arrange the particles and share their energy means higher entropy; ΔS &gt; 0 means more dispersal."
@@ -26,8 +26,341 @@
       "covers": []
     },
     {
+      "heading": "A demonstration: why spreading out wins",
+      "body": "<p>Why do things spread out? Not because of any force, but because of numbers. Try this thought experiment. Two equal glass bulbs are joined by a tube with a closed valve. Four gas molecules, call them a, b, c and d, are in the left bulb; the right bulb is empty. Open the valve. The molecules move randomly, so at any instant each one is equally likely to be in either bulb.</p><p>Count the arrangements. Each molecule has 2 choices, so there are 2 × 2 × 2 × 2 = 16 equally likely arrangements. Only <b>1</b> of them has all four molecules back in the left bulb, but <b>6</b> of them have a 2-and-2 split (ab|cd, ac|bd, ad|bc, bc|ad, bd|ac, cd|ab). The even split is the most likely simply because more arrangements produce it.</p><p>Now scale up. With 20 molecules, an even split has about 185,000 arrangements and \"all on the left\" still has just 1. With 100 molecules, the chance of finding all of them on the left is (½)<sup>100</sup> ≈ 8 × 10<sup>−31</sup>. The graph shows how the arrangements pile up ever more sharply around the 50:50 split as the number of molecules grows. A real sample holds about 10<sup>23</sup> molecules, so the dispersed state is not just likely; it is the only thing anyone will ever observe.</p><p>This is the whole idea of entropy. A state that can be achieved in more ways has higher entropy, and random molecular motion carries a system toward the states with the most arrangements. A gas expanding into a larger volume, two gases mixing, and dye spreading through water are all this same counting argument at work.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Arrangements of four molecules between two equal bulbs. Four in the left bulb and none in the right: 1 arrangement. Three and one: 4. Two and two: 6. One and three: 4. None and four: 1. Total 16.",
+          "headers": [
+            "Molecules in left bulb",
+            "Molecules in right bulb",
+            "Number of arrangements",
+            "Fraction of all 16"
+          ],
+          "rows": [
+            [
+              "4",
+              "0",
+              "1",
+              "1/16"
+            ],
+            [
+              "3",
+              "1",
+              "4",
+              "4/16"
+            ],
+            [
+              "2",
+              "2",
+              "6",
+              "6/16"
+            ],
+            [
+              "1",
+              "3",
+              "4",
+              "4/16"
+            ],
+            [
+              "0",
+              "4",
+              "1",
+              "1/16"
+            ]
+          ],
+          "caption": "The even split has the most arrangements, so it is the most probable."
+        },
+        {
+          "type": "xy",
+          "alt": "Number of arrangements, relative to the most likely split, plotted against the fraction of molecules in the left bulb, for 4, 20 and 100 molecules. All three curves peak at a fraction of 0.5. The 4-molecule points are spread widely, the 20-molecule curve is narrower, and the 100-molecule curve is narrower still, falling to nearly zero below 0.35 and above 0.65.",
+          "xLabel": "Fraction of molecules in the left bulb",
+          "yLabel": "Arrangements (relative to the 50:50 split)",
+          "x": {
+            "min": 0,
+            "max": 1,
+            "ticks": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1,
+            "ticks": [
+              0,
+              0.25,
+              0.5,
+              0.75,
+              1
+            ]
+          },
+          "series": [
+            {
+              "name": "4 molecules",
+              "pts": [
+                [
+                  0.0,
+                  0.167
+                ],
+                [
+                  0.25,
+                  0.667
+                ],
+                [
+                  0.5,
+                  1.0
+                ],
+                [
+                  0.75,
+                  0.667
+                ],
+                [
+                  1.0,
+                  0.167
+                ]
+              ],
+              "mode": "line+points",
+              "dash": true
+            },
+            {
+              "name": "20 molecules",
+              "pts": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.05,
+                  0.0
+                ],
+                [
+                  0.1,
+                  0.001
+                ],
+                [
+                  0.15,
+                  0.006
+                ],
+                [
+                  0.2,
+                  0.026
+                ],
+                [
+                  0.25,
+                  0.084
+                ],
+                [
+                  0.3,
+                  0.21
+                ],
+                [
+                  0.35,
+                  0.42
+                ],
+                [
+                  0.4,
+                  0.682
+                ],
+                [
+                  0.45,
+                  0.909
+                ],
+                [
+                  0.5,
+                  1.0
+                ],
+                [
+                  0.55,
+                  0.909
+                ],
+                [
+                  0.6,
+                  0.682
+                ],
+                [
+                  0.65,
+                  0.42
+                ],
+                [
+                  0.7,
+                  0.21
+                ],
+                [
+                  0.75,
+                  0.084
+                ],
+                [
+                  0.8,
+                  0.026
+                ],
+                [
+                  0.85,
+                  0.006
+                ],
+                [
+                  0.9,
+                  0.001
+                ],
+                [
+                  0.95,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.0
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "100 molecules",
+              "pts": [
+                [
+                  0.2,
+                  0.0
+                ],
+                [
+                  0.22,
+                  0.0
+                ],
+                [
+                  0.24,
+                  0.0
+                ],
+                [
+                  0.26,
+                  0.0
+                ],
+                [
+                  0.28,
+                  0.0
+                ],
+                [
+                  0.3,
+                  0.0003
+                ],
+                [
+                  0.32,
+                  0.0014
+                ],
+                [
+                  0.34,
+                  0.0058
+                ],
+                [
+                  0.36,
+                  0.0196
+                ],
+                [
+                  0.38,
+                  0.0562
+                ],
+                [
+                  0.4,
+                  0.1362
+                ],
+                [
+                  0.42,
+                  0.2801
+                ],
+                [
+                  0.44,
+                  0.4894
+                ],
+                [
+                  0.46,
+                  0.7282
+                ],
+                [
+                  0.48,
+                  0.9238
+                ],
+                [
+                  0.5,
+                  1.0
+                ],
+                [
+                  0.52,
+                  0.9238
+                ],
+                [
+                  0.54,
+                  0.7282
+                ],
+                [
+                  0.56,
+                  0.4894
+                ],
+                [
+                  0.58,
+                  0.2801
+                ],
+                [
+                  0.6,
+                  0.1362
+                ],
+                [
+                  0.62,
+                  0.0562
+                ],
+                [
+                  0.64,
+                  0.0196
+                ],
+                [
+                  0.66,
+                  0.0058
+                ],
+                [
+                  0.68,
+                  0.0014
+                ],
+                [
+                  0.7,
+                  0.0003
+                ],
+                [
+                  0.72,
+                  0.0
+                ],
+                [
+                  0.74,
+                  0.0
+                ],
+                [
+                  0.76,
+                  0.0
+                ],
+                [
+                  0.78,
+                  0.0
+                ],
+                [
+                  0.8,
+                  0.0
+                ]
+              ],
+              "mode": "curve"
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Systems move toward the states that can be reached in the most ways; with trillions of trillions of particles, that means toward dispersal."
+      },
+      "covers": [
+        "9.1.A.1"
+      ]
+    },
+    {
       "heading": "Dispersal of matter: changes of phase",
-      "body": "<p>Think about what the particles are doing in each phase.</p><ul><li>In a <b>solid</b>, particles vibrate about fixed positions in an ordered arrangement. There are few ways to arrange them.</li><li>In a <b>liquid</b>, particles are still in contact but slide past one another, so they can be found in many more arrangements.</li><li>In a <b>gas</b>, particles are far apart, move freely and fill the whole container. The number of possible arrangements is enormously larger.</li></ul><p>So for the same substance, <b>S(gas) &gt; S(liquid) &gt; S(solid)</b>, and every phase change toward the gas phase has ΔS &gt; 0: melting (fusion), vaporization and sublimation. The reverse changes, freezing, condensation and deposition, have ΔS &lt; 0.</p><p>The size of the change matters too. For water, ΔS of melting is about +22.0 J/(mol·K) at 0 °C, but ΔS of vaporization is about +109 J/(mol·K) at 100 °C, roughly five times larger. Melting only loosens the particles; boiling sends them out to fill a volume more than a thousand times larger. <b>Changes that create or destroy gas give the largest entropy changes.</b></p>",
+      "body": "<p>Think about what the particles are doing in each phase.</p><ul><li>In a <b>solid</b>, particles vibrate about fixed positions in an ordered arrangement. There are few ways to arrange them.</li><li>In a <b>liquid</b>, particles are still in contact but slide past one another, so they can be found in many more arrangements.</li><li>In a <b>gas</b>, particles are far apart, move freely and fill the whole container. The number of possible arrangements is enormously larger.</li></ul><p>So for the same substance, <b>S(gas) &gt; S(liquid) &gt; S(solid)</b>, and every phase change toward the gas has ΔS &gt; 0: melting (fusion), vaporization and sublimation (solid directly to gas). The reverse changes, freezing, condensation and deposition (gas directly to solid), have ΔS &lt; 0.</p><p>The size of the change matters too. For water, ΔS of melting is about +22.0 J/(mol·K) at 0 °C, but ΔS of vaporization is about +109 J/(mol·K) at 100 °C, roughly five times larger. Melting only loosens the particles; boiling sends them out to fill a volume more than a thousand times larger. <b>Changes that create or destroy gas give the largest entropy changes.</b></p>",
       "figures": [
         {
           "type": "particles",
@@ -88,10 +421,66 @@
     },
     {
       "heading": "Dispersal of matter: volume, mixing and dissolving",
-      "body": "<p><b>Gas volume.</b> If a gas expands into a larger volume at constant temperature, each molecule has more places it could be, so the entropy increases. Compressing a gas into a smaller volume (at constant temperature) decreases its entropy. Equivalently, lowering the pressure of a gas at constant temperature increases its entropy.</p><p><b>Mixing.</b> When two gases, or two miscible liquids, mix, each kind of particle spreads into the space formerly held only by the other. Mixing increases entropy, which is why the food coloring spreads on its own.</p><p><b>Dissolving.</b> When a solid or liquid dissolves in a liquid, the solute particles leave a compact solid (or their own liquid) and spread through the whole solution. Dissolving a solid usually has ΔS &gt; 0, for example NaCl(s) → Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq). Two cautions keep this from being an absolute rule:</p><ul><li><b>Dissolving a gas</b> in a liquid, such as CO<sub>2</sub>(g) → CO<sub>2</sub>(aq), has ΔS &lt; 0: the gas molecules lose their freedom to roam a large volume and are confined in the liquid.</li><li>Small, highly charged ions (such as Mg<sup>2+</sup> or Al<sup>3+</sup>) hold water molecules tightly in ordered shells around them. That ordering of the water can make ΔS of dissolving smaller or even negative. You will weigh this effect in topic 9.6.</li></ul><p>The reverse of dissolving, <b>precipitation</b> of a solid from solution, usually has ΔS &lt; 0 for the same reasons.</p>",
+      "body": "<p><b>Gas volume.</b> If a gas expands into a larger volume at constant temperature, each molecule has more places it could be, so the entropy increases: this is exactly the two-bulb demonstration. Compressing a gas into a smaller volume at constant temperature decreases its entropy. Since a larger volume at constant temperature means a lower pressure, lowering the pressure of a gas also increases its entropy.</p><p><b>Mixing.</b> When two gases, or two miscible liquids, mix, each kind of particle spreads into the space formerly held only by the other. Mixing increases entropy, which is why the food coloring spreads on its own.</p><p><b>Dissolving.</b> When a solid dissolves in a liquid, its particles leave a compact, ordered solid and spread through the whole solution. Dissolving a solid usually has ΔS &gt; 0, for example NaCl(s) → Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq), shown below. Two cautions keep this from being an absolute rule:</p><ul><li><b>Dissolving a gas</b> in a liquid, such as CO<sub>2</sub>(g) → CO<sub>2</sub>(aq), has ΔS &lt; 0: the gas molecules lose their freedom to roam a large volume and are confined in the liquid.</li><li>Small, highly charged ions (such as Mg<sup>2+</sup> or Al<sup>3+</sup>) hold water molecules tightly in ordered shells around them. That ordering of the water can make ΔS of dissolving smaller or even negative. You will weigh this effect in topic 9.6.</li></ul><p>The reverse of dissolving, <b>precipitation</b> of a solid from solution, usually has ΔS &lt; 0 for the same reasons.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Before and after diagram of sodium chloride dissolving. Before: 8 sodium ions and 8 chloride ions packed in ordered rows as a solid. After: the same 8 sodium ions and 8 chloride ions spread randomly through a shaded liquid; water molecules are not drawn.",
+          "atoms": {
+            "Na": {
+              "label": "Na<sup>+</sup>",
+              "size": 0.6,
+              "tone": 2
+            },
+            "Cl": {
+              "label": "Cl<sup>−</sup>",
+              "size": 1.0,
+              "tone": 4
+            }
+          },
+          "boxes": [
+            {
+              "title": "Before: NaCl(s)",
+              "layout": "solid",
+              "items": [
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 8
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 8
+                }
+              ]
+            },
+            {
+              "title": "After: Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 8
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 8
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "callout": {
         "kind": "warning",
-        "text": "\"Dissolving increases entropy\" is true for most solids and liquids, but a gas dissolving in a liquid always loses entropy."
+        "text": "\"Dissolving increases entropy\" is true for most solids, but a gas dissolving in a liquid loses entropy, and small, highly charged ions can make ΔS of dissolving negative."
       },
       "covers": [
         "9.1.A.1"
@@ -99,10 +488,66 @@
     },
     {
       "heading": "Chemical reactions: count the moles of gas",
-      "body": "<p>For a chemical reaction, the quickest reliable prediction compares the <b>moles of gas</b> on each side of the balanced equation, because gas particles carry far more entropy than particles of solids, liquids or solutes.</p><ul><li><b>More moles of gas in the products</b> → ΔS &gt; 0. Example: 2 H<sub>2</sub>O<sub>2</sub>(l) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g) goes from 0 to 1 mol of gas.</li><li><b>Fewer moles of gas in the products</b> → ΔS &lt; 0. Example: N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g) goes from 4 to 2 mol of gas.</li><li><b>Same moles of gas on both sides</b> → ΔS is small, and its sign cannot be decided by counting. Example: H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2 HCl(g). Do not claim a sign here unless you are given data.</li></ul><p>When no gases are involved, look for other dispersal: a solid producing aqueous ions (ΔS usually &gt; 0), a solid or liquid splitting into more particles (ΔS &gt; 0), or ions joining into a precipitate (ΔS usually &lt; 0). These changes are typically much smaller than a change in moles of gas.</p><p>Be careful with phases written in the equation. In CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l), the water is a liquid, so the gas count goes from 3 to 1 and ΔS &lt; 0. If the water were written as H<sub>2</sub>O(g), the count would be 3 to 3 and ΔS would be small.</p>",
+      "body": "<p>For a chemical reaction, the quickest reliable prediction compares the <b>moles of gas</b> on each side of the balanced equation, because gas particles carry far more entropy than particles of solids, liquids or solutes. Define Δn<sub>gas</sub> = (moles of gaseous products) − (moles of gaseous reactants).</p><ul><li><b>Δn<sub>gas</sub> &gt; 0</b> → ΔS &gt; 0. Example: 2 H<sub>2</sub>O<sub>2</sub>(l) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g) goes from 0 to 1 mol of gas.</li><li><b>Δn<sub>gas</sub> &lt; 0</b> → ΔS &lt; 0. Example: N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g) goes from 4 to 2 mol of gas. The diagram shows why: 8 molecules zooming around independently become 4. Fewer independent particles means fewer ways to arrange them.</li><li><b>Δn<sub>gas</sub> = 0</b> → ΔS is small, and its sign cannot be decided by counting. Example: H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2 HCl(g). Do not claim a sign here unless you are given data.</li></ul><p>When no gases are involved, look for other dispersal: a solid producing aqueous ions (ΔS usually &gt; 0), a solid or liquid splitting into more particles (ΔS &gt; 0), or ions joining into a precipitate (ΔS usually &lt; 0). These changes are typically much smaller than a change in moles of gas.</p><p>Be careful with the state symbols. In CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l), the water is a liquid, so the gas count goes from 3 to 1 and ΔS &lt; 0. If the water were written as H<sub>2</sub>O(g), the count would be 3 to 3 and ΔS would be small.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Before and after diagram of ammonia synthesis in the gas phase. Before: 2 nitrogen molecules and 6 hydrogen molecules, 8 gas molecules in all. After: 4 ammonia molecules, each a nitrogen atom bonded to three hydrogen atoms. The number of gas particles is halved.",
+          "atoms": {
+            "N": {
+              "label": "N",
+              "size": 0.9,
+              "tone": 2
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            }
+          },
+          "boxes": [
+            {
+              "title": "Before: 8 gas molecules",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "N",
+                    "N"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "H",
+                    "H"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "After: 4 gas molecules",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "N",
+                    "H",
+                    "H",
+                    "H"
+                  ],
+                  "n": 4,
+                  "shape": "trigonal"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "callout": {
         "kind": "tip",
-        "text": "Write Δn<sub>gas</sub> = (mol gas in products) − (mol gas in reactants) under every equation. Positive: ΔS &gt; 0. Negative: ΔS &lt; 0. Zero: small, no prediction."
+        "text": "Write Δn<sub>gas</sub> under every equation. Positive: ΔS &gt; 0. Negative: ΔS &lt; 0. Zero: ΔS small, no prediction from counting."
       },
       "covers": [
         "9.1.A.1"
@@ -110,11 +555,11 @@
     },
     {
       "heading": "Dispersal of energy: temperature",
-      "body": "<p>Entropy is not only about where the particles are; it is also about how their energy is shared. Recall from kinetic molecular theory (topic 3.5) that the particles of a gas do not all move at the same speed. Their kinetic energies follow the Maxwell–Boltzmann distribution.</p><p>When the temperature rises, the distribution shifts to higher speeds and also <b>spreads out</b>: the curve becomes lower and broader, so the particles occupy a wider range of kinetic energies. With a wider range available, there are more ways to share the total energy among the particles. The energy is more dispersed, so <b>the entropy of a substance increases as its temperature increases</b>, even with no change of phase or volume.</p><p>This holds for liquids and solids too: heating any substance increases its entropy, and cooling it decreases its entropy. Combined with the phase rule, this means a sample of water has its lowest entropy as cold ice and its highest as hot steam.</p>",
+      "body": "<p>Entropy is not only about where the particles are; it is also about how their energy is shared. Recall from kinetic molecular theory (topic 3.5) that the particles of a gas do not all move at the same speed. Their kinetic energies follow the Maxwell–Boltzmann distribution.</p><p>When the temperature rises, the distribution shifts to higher speeds and also <b>spreads out</b>: the curve becomes lower and broader, so the particles occupy a wider range of kinetic energies. Think of the total energy as a pile of coins to be handed out to the particles. At low temperature there are few coins and most particles get about the same small amount, so there are few ways to hand them out. At high temperature there are more coins and a wider range of possible amounts, so there are far more ways to share them. The energy is more dispersed, so <b>the entropy of a substance increases as its temperature increases</b>, even with no change of phase or volume.</p><p>This holds for liquids and solids too: heating any substance increases its entropy, and cooling it decreases its entropy. A gas heated in a sealed, rigid flask gains entropy even though its volume and number of particles do not change.</p>",
       "figures": [
         {
           "type": "mb",
-          "alt": "Maxwell–Boltzmann distributions of molecular speeds for the same gas at 300 K and 600 K. The 600 K curve peaks at a higher speed and is lower and broader, spread over a wider range of speeds; both curves enclose the same area.",
+          "alt": "Maxwell–Boltzmann distributions of molecular speeds for the same gas at 300 K and 600 K. The 600 K curve peaks at a higher speed and is lower and broader, spread over a wider range of speeds; both curves enclose the same area because the number of molecules is the same.",
           "xLabel": "Molecular speed",
           "yLabel": "Number of molecules",
           "curves": [
@@ -138,8 +583,146 @@
       ]
     },
     {
+      "heading": "The whole picture: one substance from cold solid to hot gas",
+      "body": "<p>Put the two kinds of dispersal together by following the entropy of one mole of a substance as it is heated from very cold solid to hot gas, as in the graph.</p><ul><li><b>Within each phase</b> the line rises gradually: higher temperature, more dispersed energy (energy dispersal).</li><li><b>At the melting point</b> the line jumps up at constant temperature: the particles gain freedom to move past one another (matter dispersal).</li><li><b>At the boiling point</b> it jumps again, and much higher: the particles escape into a huge volume.</li></ul><p>Read the graph backward and every cooling step or condensation lowers the entropy. The graph also shows why the entropy at a given temperature depends so strongly on phase: the gas sits far above the liquid, which sits above the solid. Topic 9.2 uses this same graph to explain where tabulated entropy values come from.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Qualitative graph of the entropy of one mole of a substance against temperature. Starting near zero at very low temperature, the entropy of the solid rises gradually, jumps up vertically at the melting point, rises gradually through the liquid, jumps up by a much larger amount at the boiling point, and then rises gradually through the gas.",
+          "xLabel": "Temperature",
+          "yLabel": "Entropy, S",
+          "x": {
+            "min": 0,
+            "max": 100,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 50,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "1 mol of one substance",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  5,
+                  0.6
+                ],
+                [
+                  10,
+                  2
+                ],
+                [
+                  15,
+                  3.6
+                ],
+                [
+                  20,
+                  5
+                ],
+                [
+                  25,
+                  6.3
+                ],
+                [
+                  30,
+                  7.5
+                ],
+                [
+                  35,
+                  8.6
+                ],
+                [
+                  40,
+                  9.6
+                ],
+                [
+                  45,
+                  10.5
+                ],
+                [
+                  50,
+                  11.3
+                ],
+                [
+                  50,
+                  16.5
+                ],
+                [
+                  55,
+                  17.3
+                ],
+                [
+                  60,
+                  18
+                ],
+                [
+                  65,
+                  18.7
+                ],
+                [
+                  70,
+                  19.3
+                ],
+                [
+                  75,
+                  19.9
+                ],
+                [
+                  80,
+                  20.5
+                ],
+                [
+                  80,
+                  42
+                ],
+                [
+                  85,
+                  42.6
+                ],
+                [
+                  90,
+                  43.2
+                ],
+                [
+                  95,
+                  43.7
+                ],
+                [
+                  100,
+                  44.2
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "marks": [
+            {
+              "x": 50,
+              "y": 14,
+              "text": "melting point"
+            },
+            {
+              "x": 80,
+              "y": 31,
+              "text": "boiling point"
+            }
+          ]
+        }
+      ],
+      "covers": [
+        "9.1.A.1",
+        "9.1.A.2"
+      ]
+    },
+    {
       "heading": "Comparing the entropies of substances",
-      "body": "<p>You will often be asked which of several substances has the greater entropy (at the same temperature and pressure). Use these rules in order:</p><ol><li><b>Phase first.</b> A gas has much higher entropy than a liquid or solid. For the same substance, gas &gt; liquid &gt; solid.</li><li><b>Same phase: more atoms and more complex structure means higher entropy.</b> A molecule with more atoms can rotate and vibrate in more ways, so its energy can be stored in more ways. Propane, C<sub>3</sub>H<sub>8</sub>, and carbon dioxide, CO<sub>2</sub>, both have a molar mass of 44 g/mol, but propane, with 11 atoms, has the higher entropy.</li><li><b>Same phase and similar structure: heavier particles have higher entropy.</b> Down the noble gases, from He to Xe, entropy rises steadily.</li><li><b>A more rigid structure has lower entropy.</b> Diamond, with every atom locked in a stiff three-dimensional network, has lower entropy than graphite, whose layers can slide and flex.</li></ol><p>The values in the table are standard molar entropies (S°) at 298 K, which topic 9.2 explains and uses in calculations. Here, just use them to see the patterns.</p>",
+      "body": "<p>You will often be asked which of several substances has the greater entropy at the same temperature and pressure. Use these rules in order:</p><ol><li><b>Phase first.</b> For the same substance, gas &gt; liquid &gt; solid, and a gas is far above the other two.</li><li><b>Same phase: more atoms and a more complex structure mean higher entropy.</b> A molecule with more atoms can rotate and vibrate in more ways, so its energy can be stored in more ways. Propane, C<sub>3</sub>H<sub>8</sub>, and carbon dioxide, CO<sub>2</sub>, both have a molar mass of 44 g/mol, but propane, with 11 atoms, has the higher entropy.</li><li><b>Same phase and similar structure: heavier particles have higher entropy.</b> Down the noble gases, from He to Xe, entropy rises steadily, as the graph shows. Heavier particles have more closely spaced energy levels, so the same energy can be spread in more ways.</li><li><b>A more rigid structure has lower entropy.</b> Diamond, with every atom locked in a stiff three-dimensional network, has lower entropy than graphite, whose layers can slide and flex.</li></ol><p>The values in the table are standard molar entropies (S°) at 298 K, which topic 9.2 explains and uses in calculations. Here, just use them to see the patterns.</p>",
       "figures": [
         {
           "type": "table",
@@ -176,13 +759,173 @@
               "more rigid → lower"
             ]
           ],
-          "caption": "Standard molar entropies at 298 K (all gases at 1 atm)."
+          "caption": "Standard molar entropies at 298 K (gases at 1 atm)."
+        },
+        {
+          "type": "xy",
+          "alt": "Standard molar entropy of the noble gases plotted against molar mass: He 126.2 at 4.0 g/mol, Ne 146.3 at 20.2, Ar 154.8 at 39.9, Kr 164.1 at 83.8, Xe 169.7 at 131.3 J/(mol·K). The entropy rises with molar mass, steeply at first and then more gradually.",
+          "xLabel": "Molar mass (g/mol)",
+          "yLabel": "S° at 298 K (J/(mol·K))",
+          "x": {
+            "min": 0,
+            "max": 140,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100,
+              120,
+              140
+            ]
+          },
+          "y": {
+            "min": 120,
+            "max": 180,
+            "ticks": [
+              120,
+              130,
+              140,
+              150,
+              160,
+              170,
+              180
+            ]
+          },
+          "series": [
+            {
+              "name": "Noble gases",
+              "pts": [
+                [
+                  4.0,
+                  126.2
+                ],
+                [
+                  20.2,
+                  146.3
+                ],
+                [
+                  39.9,
+                  154.8
+                ],
+                [
+                  83.8,
+                  164.1
+                ],
+                [
+                  131.3,
+                  169.7
+                ]
+              ],
+              "mode": "curve+points"
+            }
+          ],
+          "marks": [
+            {
+              "x": 4.0,
+              "y": 126.2,
+              "text": "He"
+            },
+            {
+              "x": 20.2,
+              "y": 146.3,
+              "text": "Ne"
+            },
+            {
+              "x": 39.9,
+              "y": 154.8,
+              "text": "Ar"
+            },
+            {
+              "x": 83.8,
+              "y": 164.1,
+              "text": "Kr"
+            },
+            {
+              "x": 131.3,
+              "y": 169.7,
+              "text": "Xe"
+            }
+          ],
+          "grid": true
         }
       ],
       "callout": {
         "kind": "warning",
-        "text": "Phase usually wins, but not always across different substances: ethanol liquid (160.7 J/(mol·K)) has a higher S° than helium gas (126.2 J/(mol·K)). Compare the phase of the same substance with confidence; compare different substances with care."
+        "text": "Phase usually wins, but not always across different substances: liquid ethanol (160.7 J/(mol·K)) has a higher S° than helium gas (126.2 J/(mol·K)). Compare phases of the same substance with confidence; compare different substances with care."
       },
+      "covers": [
+        "9.1.A.1"
+      ]
+    },
+    {
+      "heading": "How big is the entropy change?",
+      "body": "<p>The CED asks for the sign <i>and the relative magnitude</i> of ΔS. You can rank changes by asking how much new freedom the particles gain or lose. The table lists real values, all per mole of the process as written.</p><ul><li><b>Largest (roughly 100 to 300 J/K or more):</b> changes that create or destroy moles of gas, such as boiling, sublimation, decomposition that releases a gas, or a reaction that changes Δn<sub>gas</sub>.</li><li><b>Medium (tens of J/K):</b> melting, and dissolving a solid. Particles gain freedom but stay in a condensed phase.</li><li><b>Small (a few J/K to a few tens of J/K, either sign):</b> reactions with Δn<sub>gas</sub> = 0, or rearrangements between solids, such as diamond → graphite.</li></ul><p>Notice the two negative dissolving values. CO<sub>2</sub>(g) dissolving loses the freedom of a gas. MgCl<sub>2</sub>(s) dissolving produces aqueous ions, yet ΔS is negative, because the small, doubly charged Mg<sup>2+</sup> ion locks many water molecules into an ordered shell. Compare NaCl, whose singly charged ions order water much less, giving a positive ΔS.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Typical entropy changes in J/K per mole of process. Liquid water to vapor at 100 °C: +109. Iodine solid to gas: +144.6. Calcium carbonate decomposing to calcium oxide and carbon dioxide: +160.6. Nitrogen and hydrogen forming ammonia: −198.7. Ice melting at 0 °C: +22.0. Sodium chloride dissolving: +43.4. Magnesium chloride dissolving: −114.7. Carbon dioxide gas dissolving: −96.1. Hydrogen and chlorine forming HCl: +20.0. Diamond to graphite: +3.3.",
+          "headers": [
+            "Process",
+            "What changes",
+            "ΔS° (J/K)"
+          ],
+          "rows": [
+            [
+              "H<sub>2</sub>O(l) → H<sub>2</sub>O(g) at 100 °C",
+              "liquid → gas",
+              "+109"
+            ],
+            [
+              "I<sub>2</sub>(s) → I<sub>2</sub>(g)",
+              "solid → gas",
+              "+144.6"
+            ],
+            [
+              "CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g)",
+              "Δn<sub>gas</sub> = +1",
+              "+160.6"
+            ],
+            [
+              "N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g)",
+              "Δn<sub>gas</sub> = −2",
+              "−198.7"
+            ],
+            [
+              "H<sub>2</sub>O(s) → H<sub>2</sub>O(l) at 0 °C",
+              "solid → liquid",
+              "+22.0"
+            ],
+            [
+              "NaCl(s) → Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)",
+              "solid → ions",
+              "+43.4"
+            ],
+            [
+              "MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)",
+              "solid → ions; water ordered around Mg<sup>2+</sup>",
+              "−114.7"
+            ],
+            [
+              "CO<sub>2</sub>(g) → CO<sub>2</sub>(aq)",
+              "gas → solute",
+              "−96.1"
+            ],
+            [
+              "H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2 HCl(g)",
+              "Δn<sub>gas</sub> = 0",
+              "+20.0"
+            ],
+            [
+              "C(diamond) → C(graphite)",
+              "rigid solid → less rigid solid",
+              "+3.3"
+            ]
+          ],
+          "caption": "Values at 298 K unless a temperature is stated."
+        }
+      ],
       "covers": [
         "9.1.A.1"
       ]
@@ -200,6 +943,208 @@
       ]
     }
   ],
+  "equations": [
+    {
+      "name": "Counting arrangements: the reason behind entropy",
+      "eq": "Number of arrangements of N molecules between two equal halves = 2<sup>N</sup>; chance that all N are in one half = (½)<sup>N</sup>",
+      "meaning": "N = number of molecules; each molecule independently has 2 equally likely places (left or right half), so the possibilities multiply. With k equal regions, the counts become k<sup>N</sup> and (1/k)<sup>N</sup>.",
+      "why": "<p>This is the counting logic behind every entropy rule, and it comes from one idea: independent choices multiply. If one molecule can be in the left or right half, there are 2 possibilities. A second molecule doubles that to 2 × 2 = 4, a third to 8, and N molecules to 2<sup>N</sup>. Exactly one of those arrangements has every molecule on the left, so the chance of finding them all there is 1/2<sup>N</sup> = (½)<sup>N</sup>.</p><p>The number of arrangements belonging to a split with k molecules on the left grows enormously near k = N/2 (the table in the demonstration section shows 1, 4, 6, 4, 1 for four molecules). As N grows, nearly all arrangements are close to an even split, so a gas spreads evenly through all the space it can reach. Ludwig Boltzmann turned this into the definition of entropy: S is larger when the number of arrangements, W, is larger (S = k<sub>B</sub> ln W). You will not calculate W or use Boltzmann's formula on the AP exam; the point is to see why \"more ways\" means \"higher entropy\" and why dispersal is what we observe.</p>",
+      "when": "A thinking tool, not an exam calculation. It assumes each molecule moves independently and each region is equally likely; it explains why gases expand, mix and spread, and the same counting idea extends to the ways of sharing energy.",
+      "forms": [
+        "Arrangements with all molecules in one of k equal regions = 1",
+        "Chance all N molecules are in one particular region of k = (1/k)<sup>N</sup>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Four molecules in a two-bulb flask. How many arrangements are there, and what is the chance all four are in the left bulb?</p>",
+          "setup": "arrangements = 2<sup>4</sup> = 16; chance = (½)<sup>4</sup> = 1/16",
+          "result": "16 arrangements; 1/16 ≈ 0.063 (about 6% of the time)"
+        },
+        {
+          "situation": "<p>Ten molecules in the same flask. What is the chance all ten are found in the left bulb?</p>",
+          "setup": "(½)<sup>10</sup> = 1/1024",
+          "result": "about 0.001 (once in 1024 looks)"
+        },
+        {
+          "situation": "<p>One hundred molecules. What is the chance all are in the left bulb?</p>",
+          "setup": "(½)<sup>100</sup> = 1/(1.27 × 10<sup>30</sup>)",
+          "result": "about 8 × 10<sup>−31</sup>: never observed"
+        },
+        {
+          "situation": "<p>Four molecules start in one bulb, and the valve opens to <i>two</i> more equal empty bulbs (three bulbs in all). What is the chance all four are back in the original bulb?</p>",
+          "setup": "(1/3)<sup>4</sup> = 1/81",
+          "result": "about 0.012: a bigger volume makes the concentrated state even less likely, so expansion raises entropy"
+        },
+        {
+          "situation": "<p>A real sample: 1 mol of gas (6.022 × 10<sup>23</sup> molecules). Estimate the chance that it spontaneously gathers in half its container.</p>",
+          "setup": "chance = (½) raised to the power 6.022 × 10<sup>23</sup>; since log(½) = −0.301, log(chance) = (6.022 × 10<sup>23</sup>)(−0.301) = −1.8 × 10<sup>23</sup>",
+          "result": "a decimal point followed by about 1.8 × 10<sup>23</sup> zeros: effectively zero"
+        }
+      ]
+    },
+    {
+      "name": "Entropy change of a process",
+      "eq": "ΔS = S<sub>final</sub> − S<sub>initial</sub>",
+      "meaning": "ΔS = entropy change of the system (J/K, or J/(mol·K) per mole of process); S<sub>final</sub>, S<sub>initial</sub> = entropy of the system after and before, in the same units",
+      "why": "<p>Entropy is a property of a state, like altitude on a map. The change in altitude on a hike is the ending altitude minus the starting altitude, no matter which trail you took. In the same way, because entropy depends only on the state of the system, the entropy change is simply \"after minus before\".</p><p>This fixes the sign convention: if the final state is more dispersed than the initial state, S<sub>final</sub> &gt; S<sub>initial</sub> and ΔS is positive. It also means a process and its reverse have changes of equal size and opposite sign: if melting a mole of ice gains 22.0 J/K, freezing that mole loses exactly 22.0 J/K. When you are given entropy values for the two states, as in the setups below, the subtraction confirms the qualitative rules of this lesson with numbers. Topic 9.2 extends this subtraction to whole reactions.</p>",
+      "when": "Always, for any process, because entropy is a state function. In this topic it is mainly used to reason about signs; numerical values of S must be given to you.",
+      "forms": [
+        "S<sub>final</sub> = S<sub>initial</sub> + ΔS",
+        "S<sub>initial</sub> = S<sub>final</sub> − ΔS",
+        "ΔS(reverse) = −ΔS(forward)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Vaporizing bromine at 298 K: S°[Br<sub>2</sub>(l)] = 152.2 and S°[Br<sub>2</sub>(g)] = 245.5 J/(mol·K). Find ΔS°.</p>",
+          "setup": "ΔS° = 245.5 − 152.2 J/(mol·K)",
+          "result": "+93.3 J/(mol·K): positive, as liquid → gas requires"
+        },
+        {
+          "situation": "<p>Condensing the same bromine vapor back to liquid.</p>",
+          "setup": "ΔS°(condensation) = −ΔS°(vaporization) = −(+93.3) J/(mol·K)",
+          "result": "−93.3 J/(mol·K)"
+        },
+        {
+          "situation": "<p>Subliming iodine: S°[I<sub>2</sub>(s)] = 116.1 and S°[I<sub>2</sub>(g)] = 260.7 J/(mol·K).</p>",
+          "setup": "ΔS° = 260.7 − 116.1 J/(mol·K)",
+          "result": "+144.6 J/(mol·K): bigger than vaporizing Br<sub>2</sub>, since it starts from an ordered solid"
+        },
+        {
+          "situation": "<p>Dissolving CO<sub>2</sub>: S°[CO<sub>2</sub>(g)] = 213.7 and S°[CO<sub>2</sub>(aq)] = 117.6 J/(mol·K).</p>",
+          "setup": "ΔS° = 117.6 − 213.7 J/(mol·K)",
+          "result": "−96.1 J/(mol·K): a gas dissolving loses entropy"
+        },
+        {
+          "situation": "<p>Unknown final entropy: ice at 0 °C has S = 41.3 J/(mol·K) and melting gains 22.0 J/(mol·K). What is S of the liquid water at 0 °C?</p>",
+          "setup": "S<sub>final</sub> = S<sub>initial</sub> + ΔS = 41.3 + 22.0 J/(mol·K)",
+          "result": "63.3 J/(mol·K)"
+        }
+      ]
+    },
+    {
+      "name": "The gas-count rule for reactions",
+      "eq": "Δn<sub>gas</sub> = Σn(gaseous products) − Σn(gaseous reactants); sign of ΔS° ≈ sign of Δn<sub>gas</sub>",
+      "meaning": "Δn<sub>gas</sub> = change in moles of gas, read from the coefficients of the species marked (g) in the balanced equation (no units); ΔS° = standard entropy change of the reaction (J/K)",
+      "why": "<p>Gas particles move freely through the whole container, so each mole of gas carries a large entropy, typically 130 to 270 J/(mol·K) at 298 K. A mole of a solid or liquid usually carries much less, from a few J/(mol·K) to about 150. So when a reaction creates or destroys a mole of gas, the gain or loss of entropy is far larger than anything else happening in the equation: the gas term dominates.</p><p>The graph plots real ΔS° values against Δn<sub>gas</sub> for eleven reactions. The points sort themselves into clusters: about −330 J/K at Δn<sub>gas</sub> = −3, about −200 at −2, about −150 to −175 at −1, near zero at 0, and +100 to +190 at +1. When Δn<sub>gas</sub> = 0 the points straddle zero, which is why counting cannot predict the sign in that case.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Scatter plot of standard entropy change in J/K against change in moles of gas for eleven reactions. At −3, one point near −327. At −2, one point near −199. At −1, three points between −176 and −147. At 0, three points between +3 and +25. At +1, three points between +101 and +188. The points rise from lower left to upper right and cross zero near Δn = 0.",
+          "xLabel": "Δn<sub>gas</sub> (mol)",
+          "yLabel": "ΔS° (J/K)",
+          "x": {
+            "min": -3.5,
+            "max": 1.5,
+            "ticks": [
+              -3,
+              -2,
+              -1,
+              0,
+              1
+            ]
+          },
+          "y": {
+            "min": -350,
+            "max": 250,
+            "ticks": [
+              -300,
+              -200,
+              -100,
+              0,
+              100,
+              200
+            ]
+          },
+          "series": [
+            {
+              "name": "Reactions",
+              "pts": [
+                [
+                  -3,
+                  -326.7
+                ],
+                [
+                  -2,
+                  -198.7
+                ],
+                [
+                  -1,
+                  -175.8
+                ],
+                [
+                  -1,
+                  -173.1
+                ],
+                [
+                  -1,
+                  -146.5
+                ],
+                [
+                  0,
+                  24.9
+                ],
+                [
+                  0,
+                  20.0
+                ],
+                [
+                  0,
+                  2.9
+                ],
+                [
+                  1,
+                  100.9
+                ],
+                [
+                  1,
+                  160.6
+                ],
+                [
+                  1,
+                  187.9
+                ]
+              ],
+              "mode": "points"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Reliable whenever Δn<sub>gas</sub> ≠ 0. When Δn<sub>gas</sub> = 0, ΔS° is small and its sign must come from data. When no gas is involved at all, reason from other dispersal (solids dissolving, precipitates forming, more or fewer particles).",
+      "setups": [
+        {
+          "situation": "<p>2 SO<sub>3</sub>(g) → 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g)</p>",
+          "setup": "Δn<sub>gas</sub> = (2 + 1) − 2 = +1",
+          "result": "ΔS° &gt; 0 (data: +187.9 J/K)"
+        },
+        {
+          "situation": "<p>2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l)</p>",
+          "setup": "Δn<sub>gas</sub> = 0 − (2 + 1) = −3 (liquid water does not count)",
+          "result": "ΔS° &lt; 0 and large (data: −326.7 J/K)"
+        },
+        {
+          "situation": "<p>The same reaction, but forming steam: 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g)</p>",
+          "setup": "Δn<sub>gas</sub> = 2 − 3 = −1",
+          "result": "ΔS° &lt; 0 but smaller (data: −88.9 J/K)"
+        },
+        {
+          "situation": "<p>Combustion of propane: C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(g)</p>",
+          "setup": "Δn<sub>gas</sub> = (3 + 4) − (1 + 5) = +1",
+          "result": "ΔS° &gt; 0 (data: +100.9 J/K)"
+        },
+        {
+          "situation": "<p>N<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 NO(g)</p>",
+          "setup": "Δn<sub>gas</sub> = 2 − 2 = 0",
+          "result": "no prediction from counting; ΔS° is small (data: +24.9 J/K)"
+        },
+        {
+          "situation": "<p>No gases: Pb<sup>2+</sup>(aq) + 2 I<sup>−</sup>(aq) → PbI<sub>2</sub>(s)</p>",
+          "setup": "Δn<sub>gas</sub> = 0, so reason from other dispersal: 3 mol of dissolved ions become 1 mol of solid",
+          "result": "ΔS° &lt; 0 (ions lose freedom as the precipitate forms)"
+        }
+      ]
+    }
+  ],
   "terms": [
     {
       "term": "entropy (S)",
@@ -212,6 +1157,10 @@
     {
       "term": "dispersal",
       "def": "Spreading out: of matter over more positions or a larger volume, or of energy over a wider range of particle energies."
+    },
+    {
+      "term": "arrangement (microstate)",
+      "def": "One specific way of placing the particles and sharing out their energy; a state that can be reached in more arrangements has higher entropy."
     },
     {
       "term": "state function",
@@ -234,6 +1183,10 @@
       "def": "The direct change from solid to gas (ΔS &gt; 0); its reverse, gas to solid, is deposition (ΔS &lt; 0)."
     },
     {
+      "term": "precipitation",
+      "def": "The formation of a solid from ions or molecules in solution; usually ΔS &lt; 0 because dissolved particles lose freedom."
+    },
+    {
       "term": "standard molar entropy (S°)",
       "def": "The entropy of 1 mol of a substance in its standard state, in J/(mol·K); used to compare substances and calculated with in topic 9.2."
     }
@@ -243,12 +1196,79 @@
       "title": "Predicting the sign of ΔS for four processes",
       "problem": "<p>Predict the sign of ΔS for each process and give the reason.</p><ol><li>I<sub>2</sub>(s) → I<sub>2</sub>(g)</li><li>2 H<sub>2</sub>S(g) + 3 O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g) + 2 SO<sub>2</sub>(g)</li><li>KBr(s) → K<sup>+</sup>(aq) + Br<sup>−</sup>(aq)</li><li>A sample of liquid water cools from 50 °C to 20 °C.</li></ol>",
       "steps": [
+        "<p>Strategy: for each process ask which kind of dispersal changes (phase, moles of gas, dissolving, temperature), then decide whether it increases or decreases.</p>",
         "<p>(a) A solid becomes a gas (sublimation). The molecules go from fixed positions in a crystal to moving freely through a large volume, so matter is far more dispersed: <b>ΔS &gt; 0</b>, and large.</p>",
         "<p>(b) Count moles of gas. Reactants: 2 + 3 = 5 mol of gas. Products: 2 + 2 = 4 mol of gas. Δn<sub>gas</sub> = 4 − 5 = −1. Fewer gas particles means fewer ways to arrange them: <b>ΔS &lt; 0</b>.</p>",
         "<p>(c) An ionic solid dissolves. The ions leave fixed positions in the crystal lattice and spread through the solution, so matter becomes more dispersed: <b>ΔS &gt; 0</b>. (K<sup>+</sup> and Br<sup>−</sup> are large ions with a charge of only 1, so ordering of water around them does not reverse this.)</p>",
-        "<p>(d) No phase change, but the temperature falls. The distribution of molecular kinetic energies narrows, so the energy is shared among fewer possible arrangements: <b>ΔS &lt; 0</b>.</p>"
+        "<p>(d) No phase change, but the temperature falls. The distribution of molecular kinetic energies narrows, so the energy can be shared in fewer ways: <b>ΔS &lt; 0</b>.</p>"
       ],
       "answer": "(a) positive; (b) negative; (c) positive; (d) negative."
+    },
+    {
+      "title": "Reading a particulate diagram",
+      "problem": "<p>The diagram shows a sealed, rigid container of gases at 400 K before and after a reaction; the temperature is the same in both. Write the balanced equation, then predict the sign of ΔS and justify it using the diagram.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Before: 4 hydrogen molecules and 2 oxygen molecules, 6 gas molecules in all, spread through the box. After: 4 water molecules, each a bent molecule of one oxygen and two hydrogen atoms, spread through the box.",
+          "atoms": {
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            },
+            "O": {
+              "label": "O",
+              "size": 0.9,
+              "tone": 4
+            }
+          },
+          "boxes": [
+            {
+              "title": "Before (400 K)",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "H",
+                    "H"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "O",
+                    "O"
+                  ],
+                  "n": 2
+                }
+              ]
+            },
+            {
+              "title": "After (400 K)",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "O",
+                    "H",
+                    "H"
+                  ],
+                  "n": 4,
+                  "shape": "bent"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "<p>Identify the particles. Before: 4 H<sub>2</sub> and 2 O<sub>2</sub>. After: 4 H<sub>2</sub>O. Divide by 2 for the smallest whole numbers: 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g). At 400 K the water is a gas.</p>",
+        "<p>Count gas particles in the diagram: 6 before, 4 after. Δn<sub>gas</sub> is negative.</p>",
+        "<p>Check the other kinds of dispersal: the volume is fixed and the temperature is the same, so only the number of gas particles changes.</p>",
+        "<p>Reason: with fewer independent gas particles there are fewer ways to arrange them in the container and to share out their energy, so the matter is less dispersed. <b>ΔS &lt; 0</b>.</p>"
+      ],
+      "answer": "2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g); ΔS &lt; 0, because 6 gas particles become 4, so there are fewer ways to disperse matter and energy."
     },
     {
       "title": "Ranking substances by entropy",
@@ -268,7 +1288,7 @@
         "<p><b>Claim.</b> ΔS° is negative.</p>",
         "<p><b>Evidence.</b> Every species is a gas. The reactants contain 2 + 1 = 3 mol of gas and the products contain 2 mol of gas, so the number of gas particles decreases.</p>",
         "<p><b>Reasoning.</b> With fewer independent gas particles, there are fewer ways to arrange the particles in the container and to distribute their energy. Matter and energy become less dispersed, so the entropy of the system decreases.</p>",
-        "<p>Check (optional, from data): ΔS° = 2(240.1) − [2(210.8) + 205.1] = −146.5 J/K, which is negative as predicted. You will learn this calculation in topic 9.2; the prediction itself needs no numbers.</p>"
+        "<p>Check (optional, from data): ΔS° = 2(240.1) − [2(210.8) + 205.1] = −146.5 J/K, negative as predicted. You will learn this calculation in topic 9.2; the prediction itself needs no numbers.</p>"
       ],
       "answer": "ΔS° &lt; 0, because 3 mol of gas form 2 mol of gas, so there are fewer ways to disperse the matter and energy."
     }
@@ -276,11 +1296,11 @@
   "mistakes": [
     {
       "wrong": "Dissolving always increases entropy.",
-      "right": "Dissolving a solid usually does, but a gas dissolving in a liquid always decreases entropy, and ordering of water around small, highly charged ions can make ΔS of dissolving negative."
+      "right": "Dissolving a solid usually does, but a gas dissolving in a liquid decreases entropy, and ordering of water around small, highly charged ions can make ΔS of dissolving negative (MgCl<sub>2</sub>: −114.7 J/K)."
     },
     {
       "wrong": "Predicting the sign of ΔS for a reaction by counting all moles, including solids and liquids.",
-      "right": "Count only moles of gas; gases dominate the entropy. Then look at the other phases only if Δn<sub>gas</sub> = 0 or there are no gases."
+      "right": "Count only moles of gas; gases dominate the entropy. Look at the other phases only if Δn<sub>gas</sub> = 0 or there are no gases."
     },
     {
       "wrong": "Predicting a definite sign for H<sub>2</sub>(g) + Cl<sub>2</sub>(g) → 2 HCl(g) from the equation alone.",
@@ -304,7 +1324,7 @@
     },
     {
       "wrong": "Ignoring the state symbols, for example treating H<sub>2</sub>O(l) as a gas when counting.",
-      "right": "Read every state symbol; changing H<sub>2</sub>O(l) to H<sub>2</sub>O(g) can change the sign of the prediction."
+      "right": "Read every state symbol; changing H<sub>2</sub>O(l) to H<sub>2</sub>O(g) can change the size or even the sign of the prediction."
     }
   ],
   "details": [
@@ -313,16 +1333,18 @@
     "ΔS of vaporization is much larger than ΔS of fusion for the same substance (water: about 109 versus 22.0 J/(mol·K)), because a gas fills a much larger volume.",
     "Expanding a gas at constant temperature (or lowering its pressure) increases its entropy; compressing it decreases its entropy.",
     "Mixing two gases or two miscible liquids increases entropy.",
-    "A gas dissolving in water, such as O<sub>2</sub>(g) → O<sub>2</sub>(aq), has ΔS &lt; 0.",
+    "A gas dissolving in water, such as O<sub>2</sub>(g) → O<sub>2</sub>(aq), has ΔS &lt; 0; this is one reason gases are less soluble in warm water.",
     "Precipitation from solution usually has ΔS &lt; 0, the reverse of dissolving.",
-    "Heating any substance raises its entropy; cooling lowers it.",
+    "Heating any substance raises its entropy and cooling lowers it, even at constant volume.",
     "If Δn<sub>gas</sub> = 0, ΔS for the reaction is small and you should not claim a sign without data.",
-    "At the same phase, molecules with more atoms have higher entropy (CH<sub>4</sub> &lt; C<sub>2</sub>H<sub>6</sub> &lt; C<sub>3</sub>H<sub>8</sub>), and among similar particles heavier ones have higher entropy (He &lt; Ne &lt; Ar &lt; Xe).",
+    "At the same phase, molecules with more atoms have higher entropy (CH<sub>4</sub> &lt; C<sub>2</sub>H<sub>6</sub> &lt; C<sub>3</sub>H<sub>8</sub>), and among similar particles heavier ones have higher entropy (He &lt; Ne &lt; Ar &lt; Kr &lt; Xe).",
     "Diamond (2.4 J/(mol·K)) has a lower standard entropy than graphite (5.7 J/(mol·K)) because its network is more rigid.",
     "Entropy is a state function, so ΔS for a reverse process has the same size and the opposite sign.",
-    "A large liquid molecule can have a higher entropy than a small gas (ethanol(l) 160.7 versus He(g) 126.2 J/(mol·K)); \"gas &gt; liquid\" is safe only for the same substance or similar ones."
+    "A large liquid molecule can have a higher entropy than a small gas (ethanol(l) 160.7 versus He(g) 126.2 J/(mol·K)); \"gas &gt; liquid\" is safe only for the same substance or similar ones.",
+    "Entropy values are in joules (J/(mol·K)), not kilojoules; this matters as soon as entropy is combined with enthalpy in topic 9.3.",
+    "On particulate diagrams, count gas particles before and after; a drawing with fewer, larger molecules after the reaction signals ΔS &lt; 0."
   ],
-  "exam": "<p>Entropy shows up in nearly every Unit 9 free-response question, usually as the first step of a favorability argument. Typical tasks: \"Predict the sign of ΔS° for the reaction and justify your answer\" (earn the point by naming the change in moles of gas or the phase change and connecting it to dispersal); \"Which has the greater entropy, and why?\" for two samples or two substances; and particulate diagrams showing particles before and after, where you count gas particles. Multiple-choice questions ask you to pick the process with ΔS &lt; 0 (look for a gas being consumed, condensation, freezing, a gas dissolving, or precipitation) or the substance with the highest S°. A bare sign earns nothing in a justification; write the evidence and the particle-level reason.</p>",
+  "exam": "<p>Entropy shows up in nearly every Unit 9 free-response question, usually as the first step of a favorability argument. Typical tasks: \"Predict the sign of ΔS° for the reaction and justify your answer\" (earn the point by naming the change in moles of gas or the phase change and connecting it to dispersal); \"Which has the greater entropy, and why?\" for two samples or two substances; and particulate diagrams showing particles before and after, where you count gas particles. Multiple-choice questions ask you to pick the process with ΔS &lt; 0 (look for a gas being consumed, condensation, freezing, a gas dissolving, or precipitation), the process with the largest increase in entropy (look for the biggest gain in moles of gas), or the substance with the highest S°. A bare sign earns nothing in a justification; write the evidence and the particle-level reason, using the language of dispersal of matter and energy.</p>",
   "checks": [
     {
       "q": "<p>What is the sign of ΔS for 2 SO<sub>3</sub>(g) → 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g)?</p>",
@@ -348,7 +1370,7 @@
       ],
       "answer": 1,
       "rationales": [
-        "Dissolving an ionic solid releases ions from the lattice to spread through the solution, so ΔS is positive.",
+        "Dissolving this ionic solid releases singly charged ions from the lattice to spread through the solution, so ΔS is positive.",
         "Correct. A gas dissolving in a liquid loses the freedom to move through a large volume, so its matter becomes less dispersed.",
         "Vaporization produces a gas, the phase with the highest entropy, so ΔS is large and positive.",
         "Constant volume does not mean constant entropy: higher temperature broadens the energy distribution, so S increases."
@@ -401,15 +1423,32 @@
         "Correct. A solid produces 1 mol of gas from no gas, the biggest gain in dispersal among these reactions.",
         "Ions leaving solution to form a solid precipitate generally lose entropy, so ΔS is negative."
       ]
+    },
+    {
+      "q": "<p>In the two-bulb demonstration, why does a gas released into an empty second bulb end up spread evenly between the bulbs?</p>",
+      "choices": [
+        "An attractive force pulls the molecules into the empty bulb.",
+        "Far more arrangements of the molecules correspond to an even spread than to all of them in one bulb, so random motion makes the even spread overwhelmingly likely.",
+        "The molecules repel one another, so they push apart until they are evenly spaced.",
+        "Spreading out releases energy, so it lowers the enthalpy of the gas."
+      ],
+      "answer": 1,
+      "rationales": [
+        "No force acts toward the empty bulb; for an ideal gas the spreading happens with no attractions or repulsions at all.",
+        "Correct. Each molecule moves randomly, and the even split can be reached in vastly more ways (6 of 16 for four molecules, nearly all for a mole), so that is what we observe.",
+        "Gas expansion does not need repulsions; ideal gas particles with no forces between them spread out just the same, because of the counting of arrangements.",
+        "An ideal gas expanding at constant temperature has essentially no enthalpy change; the driving tendency is the increase in entropy, not a release of energy."
+      ]
     }
   ],
   "summary": [
-    "Entropy measures how dispersed the matter and energy of a system are; ΔS &gt; 0 means more dispersal.",
+    "Entropy measures how dispersed the matter and energy of a system are; ΔS = S<sub>final</sub> − S<sub>initial</sub>, and ΔS &gt; 0 means more dispersal.",
+    "Dispersal wins because dispersed states can be reached in vastly more arrangements than concentrated ones.",
     "For the same substance, S(gas) &gt; S(liquid) &gt; S(solid); changes that make or destroy gas have the largest entropy changes.",
-    "Expanding a gas, mixing, and dissolving a solid usually increase entropy; dissolving a gas, compressing a gas and precipitation decrease it.",
-    "For a reaction, compare moles of gas: more gas in the products gives ΔS &gt; 0, less gives ΔS &lt; 0, equal gives a small ΔS.",
+    "Expanding a gas, mixing, and dissolving a solid usually increase entropy; dissolving a gas, compressing a gas and precipitation decrease it, and small, highly charged ions can make dissolving lower the entropy.",
+    "For a reaction, compare moles of gas: Δn<sub>gas</sub> &gt; 0 gives ΔS &gt; 0, Δn<sub>gas</sub> &lt; 0 gives ΔS &lt; 0, and Δn<sub>gas</sub> = 0 gives a small ΔS of uncertain sign.",
     "Raising the temperature broadens the distribution of particle energies, so entropy increases.",
-    "At the same phase, larger, heavier, more complex and less rigid particles have higher entropy.",
+    "At the same phase, heavier, larger, more complex and less rigid particles have higher entropy.",
     "An entropy justification names the evidence and connects it to dispersal of particles or energy."
   ]
 }

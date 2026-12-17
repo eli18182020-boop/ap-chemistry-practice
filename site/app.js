@@ -230,6 +230,7 @@
   // ---------- routing ----------
   /** Turns a hash (without '#') into { name, arg }. Sub-routes: unit-<n> → topics {unit}; frq-<id> → frq {id};
       adaptive-<topic> → adaptive {topic}; adaptive-u<n> → adaptive {unit}; guide-u<n> → guide {unit}; guide-<topic> → guide {topic};
+      learn-u<n> → learn {unit}; learn-<topic> → learn {topic} (the Learn tab, learn.js);
       ask-<item> → ask {id} or {uid, id}; teacher-<item> → teacher {id} or {uid, id} (see App.Cloud.parseItem for the item forms).
       An id the bank does not have gives arg.unknown = the text after the dash (the view shows its main page and may say so). */
   function parseHash(hash) {
@@ -241,7 +242,7 @@
       if (it) { arg.id = it.id; if (it.uid) arg.uid = it.uid } else arg.unknown = m[2]
       return { name: m[1], arg: arg }
     }
-    m = /^(frq|adaptive|guide)-(.+)$/.exec(name)
+    m = /^(frq|adaptive|guide|learn)-(.+)$/.exec(name)
     if (m) {
       var v = m[1], rest = m[2], u = /^u(\d{1,2})$/.exec(rest)
       name = v
@@ -390,7 +391,9 @@
       list('Formulas and relationships', n.formulas, 'formulas'),
       list('Mistakes that cost points', n.traps, 'traps'),
       n.tip ? h('div', { class: 'note' }, h('b', { text: 'Exam tip. ' }), h('span', { rich: n.tip })) : null,
-      h('div', { class: 'row' }, UI.btn('Practice ' + t.id, { kind: 'primary', cls: 'btn-sm', icon: 'target', onclick: function () { closeLayers(); App.start(App.topicConfig(topicId)) } })))
+      h('div', { class: 'row' }, UI.btn('Practice ' + t.id, { kind: 'primary', cls: 'btn-sm', icon: 'target', onclick: function () { closeLayers(); App.start(App.topicConfig(topicId)) } }),
+        // the full lesson in the Learn tab (following the link closes this panel: route() closes open layers)
+        h('a', { class: 'btn btn-sm note-lesson', href: '#learn-' + topicId }, UI.icon('book'), h('span', { text: App.Learn && App.Learn.hasLesson(topicId) === false ? 'Lesson (coming soon)' : 'Full lesson' }), h('span', { class: 'sr-only', text: ': ' + t.id + ' ' + t.name }))))
   }
   var noteHandle = null
   function closeLayers() { if (noteHandle && noteHandle.close) noteHandle.close() }
@@ -688,7 +691,8 @@
         h('span', { class: 'unit-sym', text: UNIT_SYM[u.unit], 'aria-hidden': 'true' }),
         h('div', { style: { flex: '1 1 220px' } }, h('h2', { id: 'h-unit-' + u.unit, text: 'Unit ' + u.unit + ' · ' + u.name }),
           h('p', { class: 'fine', text: (none ? 'No questions yet' : u.a ? u.c + ' of ' + u.a + ' multiple-choice questions right so far' : 'Not practiced yet') + ' · ' + u.topics + ' topics' })),
-        UI.btn('Unit ' + u.unit + ' quiz', { cls: 'btn-sm', icon: 'play', disabled: none, title: none ? 'Unit ' + u.unit + ' has no questions yet' : null, onclick: function () { App.start(App.unitConfig(u.unit)) } })))
+        UI.btn('Unit ' + u.unit + ' quiz', { cls: 'btn-sm', icon: 'play', disabled: none, title: none ? 'Unit ' + u.unit + ' has no questions yet' : null, onclick: function () { App.start(App.unitConfig(u.unit)) } }),
+        h('a', { class: 'btn btn-sm', href: '#learn-u' + u.unit }, UI.icon('book'), h('span', { text: 'Learn Unit ' + u.unit }))))
       B.topics.filter(function (t) { return t.unit === u.unit }).forEach(function (t) {
         var st = stats[t.id], body = h('div'), filled = false
         var d = h('details', { class: 'topic', id: 'topic-' + t.id.replace('.', '-'), ontoggle: function () { if (d.open && !filled) { filled = true; body.appendChild(App.noteCard(t.id)) } } },

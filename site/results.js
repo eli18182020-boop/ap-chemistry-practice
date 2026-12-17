@@ -16,6 +16,15 @@
       class-style test (too short for one), it shows its score as a percentage with no AP estimate. A retry holds only the
       questions that were missed, so it has none either. */
   function apEligible(res, s) { return !(s && (s.kind === 'classmcq' || s.kind === 'retry')) && Object.keys(res.byUnit).length >= 4 && (res.mcq.n >= 30 || (res.mcq.n >= 15 && res.frq.scored > 0)) }
+  /** What a Full AP exam did when some units had too few questions for their AP weight: exam.fill = { short: [{ unit, want, got }],
+      filled }. E.g. "Unit 8 had 2 of its 9 questions, so 7 places went to the other units." */
+  function fillText(fill) {
+    var parts = fill.short.map(function (x) { return 'Unit ' + x.unit + ' had ' + (x.got ? x.got + ' of its ' + x.want : 'none of its ' + x.want) + ' questions' })
+    var want = 0, got = 0
+    fill.short.forEach(function (x) { want += x.want; got += x.got })
+    return 'Not every unit had enough questions yet for its AP weight: ' + parts.join(', ') + '. ' + (fill.filled ? fill.filled + ' place' + (fill.filled === 1 ? ' went' : 's went') + ' to the other units instead' : 'The other units had no questions to spare either') + (fill.filled < want - got ? ', so the test has fewer questions than planned.' : '.')
+  }
+  App.fillText = fillText
   function unitName(u) { var x = App.S.B.units.filter(function (y) { return y.unit === +u })[0]; return x ? x.name : '' }
 
   /** Free-response points per unit over the scored questions: [{ unit, pts, max, n }] in unit order. */
@@ -77,7 +86,9 @@
     return L.join('\n')
   }
   function coachPrompt(s, res, an) {
-    var B = App.S.B, L = ['You are an AP Chemistry teacher. A student preparing for a final exam on Units 1–6 just finished a practice test. From the data below, write a short study plan.',
+    // the units the test covered (a Full AP exam: the whole course; the semester final: Units 1–6)
+    var covered = Engine.unitsText(Object.keys(res.byUnit).concat(s.frqs.map(function (id) { return App.S.B.frq[id] ? App.S.B.frq[id].unit : 0 })))
+    var B = App.S.B, L = ['You are an AP Chemistry teacher. A student preparing for ' + (s.kind === 'ap' ? 'the AP Chemistry exam (all nine units)' : 'an AP Chemistry exam') + ' just finished a practice test' + (covered ? ' on ' + covered : '') + '. From the data below, write a short study plan.',
       'Do three things: (1) name the two or three patterns behind the mistakes (for example unit conversions, signs, reading graphs, confusing two ideas), citing the topics; (2) list what to study next, in priority order, with one concrete action each; (3) end with one sentence of honest encouragement. Keep it under 230 words.', '', summaryText(s, res, an), '', 'Details of each missed multiple-choice question:']
     var count = 0
     s.items.forEach(function (it, i) {
@@ -147,6 +158,8 @@
     page.appendChild(tiles)
     if (!res.mcq.n && res.frq.n) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'No AP estimate for this test: the AP exam counts multiple choice and free response equally, so free response alone cannot give one.' }))
     if (s.kind === 'classmcq' && res.mcq.n) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'No AP estimate for this test: its questions and unit mix follow your teacher\'s final review, not the AP exam. Take a full or half-length practice final for an estimate.' }))
+    // a Full AP exam whose units did not all have enough questions yet (Units 7–9 while they are being written)
+    if (s.fill && s.fill.short && s.fill.short.length) page.appendChild(h('p', { class: 'note fill-note', style: { 'margin-top': '10px' }, text: fillText(s.fill) }))
     if (apEligible(res, s) && res.ap) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'The estimate weights the two sections equally and uses cut-offs typical of released exams (about 72% for a 5, 58% for a 4, 42% for a 3). Real cut-offs change every year, and self-scored free response is only as strict as you were.' }))
 
     // actions
@@ -195,7 +208,8 @@
           return h('li', { class: 'weak' },
             h('div', null, h('span', { class: 'tid', text: t.id }), h('b', { text: t.name }), ' ', App.levelChip(t.level)),
             h('div', { class: 'why', text: why.join('; ') + '.' }),
-            h('div', { class: 'acts' }, B.notes[t.id] ? UI.btn('Review card', { cls: 'btn-sm', icon: 'book', onclick: function () { App.openNote(t.id) } }) : null,
+            h('div', { class: 'acts' }, h('a', { class: 'btn btn-sm', href: '#learn-' + t.id, 'aria-label': 'Learn it, the full lesson: ' + t.id + ' ' + t.name }, UI.icon('bulb'), h('span', { text: 'Learn it' })),
+              B.notes[t.id] ? UI.btn('Review card', { cls: 'btn-sm', icon: 'book', onclick: function () { App.openNote(t.id) } }) : null,
               UI.btn('Practice', { cls: 'btn-sm', icon: 'target', onclick: function () { App.start(App.topicConfig(t.id)) } })))
         }))))
     }

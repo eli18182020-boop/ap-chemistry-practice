@@ -1,8 +1,8 @@
 {
   "kind": "lesson",
   "topic": "6.5",
-  "minutes": 30,
-  "hook": "A pot of water on a full flame sits at 100 °C for many minutes while it boils away, even though the burner never stops pouring energy into it. And a burn from steam at 100 °C is far worse than a splash of water at 100 °C. Where does the energy go while the temperature stays put, and where does it come from when the steam touches your skin?",
+  "minutes": 40,
+  "hook": "A pot of water on a full flame sits at 100°C for many minutes while it boils away, even though the burner never stops pouring energy into it. And a burn from steam at 100°C is far worse than a splash of water at 100°C. Where does the energy go while the temperature stays put, and where does it come from when the steam touches your skin?",
   "goals": [
     "Explain, in terms of attractions between particles, why melting, vaporization and sublimation absorb energy and freezing, condensation and deposition release it",
     "Explain why the temperature of a pure substance stays constant during a phase change even though energy is being transferred",
@@ -10,7 +10,11 @@
     "Relate the enthalpy of a phase change to the enthalpy of the opposite change",
     "Interpret heating and cooling curves and calculate the total heat for a multi-step process"
   ],
-  "builds": ["3.1", "3.3", "6.4"],
+  "builds": [
+    "3.1",
+    "3.3",
+    "6.4"
+  ],
   "sections": [
     {
       "heading": "Why phase changes absorb or release energy",
@@ -19,114 +23,714 @@
         {
           "type": "table",
           "alt": "Table of the six phase changes in opposite pairs. Melting, solid to liquid, absorbs energy, its reverse freezing releases the same energy. Vaporization, liquid to gas, absorbs energy, its reverse condensation releases it. Sublimation, solid to gas, absorbs energy, its reverse deposition releases it.",
-          "headers": ["Energy absorbed (ΔH &gt; 0)", "Change", "Energy released (ΔH &lt; 0)", "Change"],
+          "headers": [
+            "Energy absorbed (ΔH &gt; 0)",
+            "Change",
+            "Energy released (ΔH &lt; 0)",
+            "Change"
+          ],
           "rows": [
-            ["Melting (fusion)", "solid → liquid", "Freezing", "liquid → solid"],
-            ["Vaporization (boiling, evaporation)", "liquid → gas", "Condensation", "gas → liquid"],
-            ["Sublimation", "solid → gas", "Deposition", "gas → solid"]
+            [
+              "Melting (fusion)",
+              "solid → liquid",
+              "Freezing",
+              "liquid → solid"
+            ],
+            [
+              "Vaporization (boiling, evaporation)",
+              "liquid → gas",
+              "Condensation",
+              "gas → liquid"
+            ],
+            [
+              "Sublimation",
+              "solid → gas",
+              "Deposition",
+              "gas → solid"
+            ]
           ],
           "caption": "Each change in the right half is the reverse of the change in the same row on the left: same size of ΔH, opposite sign."
         }
       ],
-      "callout": { "kind": "key", "text": "Pulling particles apart (melting, vaporizing, subliming) absorbs energy; letting them come together (freezing, condensing, depositing) releases the same amount." },
-      "covers": ["6.5.A.1"]
+      "callout": {
+        "kind": "key",
+        "text": "Pulling particles apart (melting, vaporizing, subliming) absorbs energy; letting them come together (freezing, condensing, depositing) releases the same amount."
+      },
+      "covers": [
+        "6.5.A.1"
+      ]
     },
     {
       "heading": "Why the temperature stays constant",
-      "body": "<p>Heat a beaker of ice at 0 °C and stir it. As long as some ice remains, the thermometer stays at 0 °C, although energy is flowing in the whole time. Then, once the last crystal has melted, the temperature starts to rise again. The same thing happens at 100 °C while water boils.</p><p>The particle-level explanation comes from splitting the energy of the particles into two kinds:</p><ul><li><b>Kinetic energy</b> is the energy of motion. The average kinetic energy of the particles is what temperature measures.</li><li><b>Potential energy</b> here is the energy of the particles' positions relative to each other. Particles held close together by attractions have low potential energy; pulling them apart raises it, like lifting a weight against gravity.</li></ul><p>During a phase change, the energy that is added goes into overcoming attractions: it raises the <b>potential energy</b> of the particles, not their average kinetic energy. Because the average kinetic energy does not change, <b>the temperature of a pure substance stays constant during a phase change</b>. Both phases are present at the same time (ice and liquid water at the melting point, liquid and vapor at the boiling point), and the temperature stays fixed until the change is complete.</p><p>Run it backwards for freezing or condensation: energy leaves as attractions form, the potential energy falls, and again the temperature does not change until the change is finished.</p><p>So water at 100 °C and steam at 100 °C have the same average kinetic energy, but a mole of steam has 40.7 kJ more energy, stored as potential energy because its molecules have been pulled away from one another. The figure compares the three phases of the same ten water molecules.</p>",
+      "body": "<p>Heat a beaker of ice at 0°C and stir it. As long as some ice remains, the thermometer stays at 0°C, although energy is flowing in the whole time. Then, once the last crystal has melted, the temperature starts to rise again. The same thing happens at 100°C while water boils.</p><p>The particle-level explanation comes from splitting the energy of the particles into two kinds:</p><ul><li><b>Kinetic energy</b> is the energy of motion. The average kinetic energy of the particles is what temperature measures.</li><li><b>Potential energy</b> here is the energy of the particles' positions relative to each other. Particles held close together by attractions have low potential energy; pulling them apart raises it, like lifting a weight against gravity.</li></ul><p>During a phase change, the energy that is added goes into overcoming attractions: it raises the <b>potential energy</b> of the particles, not their average kinetic energy. Because the average kinetic energy does not change, <b>the temperature of a pure substance stays constant during a phase change</b>. Both phases are present at the same time (ice and liquid water at the melting point, liquid and vapor at the boiling point), and the temperature stays fixed until the change is complete.</p><p>Run it backwards for freezing or condensation: energy leaves as attractions form, the potential energy falls, and again the temperature does not change until the change is finished.</p><p>So water at 100°C and steam at 100°C have the same average kinetic energy, but a mole of steam has 40.7 kJ more energy, stored as potential energy because its molecules have been pulled away from one another. The figure compares the three phases of the same ten water molecules.</p>",
       "figures": [
         {
           "type": "particles",
           "alt": "Three boxes of ten water molecules each. Solid: molecules in ordered rows, touching, in the lower part of the box. Liquid: molecules close together but disordered, in the lower part of the box. Gas: molecules far apart, spread through the whole box. The molecules themselves are intact in every phase.",
           "atoms": {
-            "O": { "label": "O", "size": 0.9, "tone": 2 },
-            "H": { "label": "H", "size": 0.55, "tone": 1 }
+            "O": {
+              "label": "O",
+              "size": 0.9,
+              "tone": 2
+            },
+            "H": {
+              "label": "H",
+              "size": 0.55,
+              "tone": 1
+            }
           },
           "boxes": [
-            { "title": "Solid (ice)", "layout": "solid", "items": [{ "mol": ["O", "H", "H"], "n": 10, "shape": "bent" }] },
-            { "title": "Liquid water", "layout": "liquid", "items": [{ "mol": ["O", "H", "H"], "n": 10, "shape": "bent" }] },
-            { "title": "Gas (steam)", "layout": "gas", "items": [{ "mol": ["O", "H", "H"], "n": 10, "shape": "bent" }] }
+            {
+              "title": "Solid (ice)",
+              "layout": "solid",
+              "items": [
+                {
+                  "mol": [
+                    "O",
+                    "H",
+                    "H"
+                  ],
+                  "n": 10,
+                  "shape": "bent"
+                }
+              ]
+            },
+            {
+              "title": "Liquid water",
+              "layout": "liquid",
+              "items": [
+                {
+                  "mol": [
+                    "O",
+                    "H",
+                    "H"
+                  ],
+                  "n": 10,
+                  "shape": "bent"
+                }
+              ]
+            },
+            {
+              "title": "Gas (steam)",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "O",
+                    "H",
+                    "H"
+                  ],
+                  "n": 10,
+                  "shape": "bent"
+                }
+              ]
+            }
           ]
         }
       ],
-      "callout": { "kind": "warning", "text": "A flat part of a heating curve does not mean that no energy is being absorbed. Energy is absorbed and raises the potential energy of the particles; only the average kinetic energy (the temperature) stays the same." },
-      "covers": ["6.5.A.1"]
+      "callout": {
+        "kind": "warning",
+        "text": "A flat part of a heating curve does not mean that no energy is being absorbed. Energy is absorbed and raises the potential energy of the particles; only the average kinetic energy (the temperature) stays the same."
+      },
+      "covers": [
+        "6.5.A.1"
+      ]
     },
     {
       "heading": "Molar enthalpies of phase change: q = nΔH",
-      "body": "<p>The energy of a phase change is proportional to how much substance changes phase. It is tabulated per mole, at constant pressure:</p><ul><li>The <b>molar enthalpy of fusion</b>, ΔH<sub>fus</sub>, is the energy absorbed when 1 mol of solid melts at its melting point. Water: 6.01 kJ/mol.</li><li>The <b>molar enthalpy of vaporization</b>, ΔH<sub>vap</sub>, is the energy absorbed when 1 mol of liquid vaporizes. Water at 100 °C: 40.7 kJ/mol.</li></ul><p>The heat for a phase change is then</p><p><b>q = n × ΔH<sub>phase change</sub></b></p><p>with n in moles. There is no ΔT in this equation, because the temperature does not change. Convert grams to moles first (water: 18.02 g/mol). If a value is given per gram instead (water's heat of fusion is 334 J/g), multiply it by the mass.</p><p><b>The opposite change has the same size and the opposite sign.</b> The energy absorbed to melt a sample is exactly the energy released when the same sample freezes, so ΔH<sub>freezing</sub> = −ΔH<sub>fus</sub> = −6.01 kJ/mol for water. Likewise the molar enthalpy of condensation is the negative of the molar enthalpy of vaporization: −40.7 kJ/mol for water at 100 °C. Energy is conserved, so going around the loop (melt, then freeze) must bring the system back to the energy it started with.</p><p>Two patterns are worth knowing, and the table shows both:</p><ul><li><b>ΔH<sub>vap</sub> is much larger than ΔH<sub>fus</sub> for the same substance.</b> Melting overcomes only enough of the attractions to let the particles slide past one another; they are still touching. Vaporization separates the particles almost completely, overcoming nearly all the attractions. For water the ratio is about 7 to 1.</li><li><b>Stronger intermolecular forces mean a larger ΔH<sub>vap</sub></b> and a higher boiling point. Methane, with only London dispersion forces between small molecules, has ΔH<sub>vap</sub> = 8.2 kJ/mol; water, with extensive hydrogen bonding, has 40.7 kJ/mol.</li></ul><p>Sublimation goes all the way from solid to gas, so at the same temperature ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub>.</p>",
+      "body": "<p>The energy of a phase change is proportional to how much substance changes phase. It is tabulated per mole, at constant pressure:</p><ul><li>The <b>molar enthalpy of fusion</b>, ΔH<sub>fus</sub>, is the energy absorbed when 1 mol of solid melts at its melting point. Water: 6.01 kJ/mol.</li><li>The <b>molar enthalpy of vaporization</b>, ΔH<sub>vap</sub>, is the energy absorbed when 1 mol of liquid vaporizes. Water at 100°C: 40.7 kJ/mol.</li></ul><p>The heat for a phase change is then</p><p><b>q = n × ΔH<sub>phase change</sub></b></p><p>with n in moles. Why moles? Every mole of particles that changes phase has to be pulled away from (or allowed to settle among) its neighbours in the same way, so each mole costs the same energy, and two moles cost twice as much (see the Equations part for the graph). There is no ΔT in this equation, because the temperature does not change. Convert grams to moles first (water: 18.02 g/mol). If a value is given per gram instead (water's heat of fusion is 334 J/g), multiply it by the mass.</p><p><b>The opposite change has the same size and the opposite sign.</b> The energy absorbed to melt a sample is exactly the energy released when the same sample freezes, so ΔH<sub>freezing</sub> = −ΔH<sub>fus</sub> = −6.01 kJ/mol for water. Likewise the molar enthalpy of condensation is the negative of the molar enthalpy of vaporization: −40.7 kJ/mol for water at 100°C. Energy is conserved, so going around the loop (melt, then freeze) must bring the system back to the energy it started with.</p><p>Two patterns are worth knowing, and the table shows both:</p><ul><li><b>ΔH<sub>vap</sub> is much larger than ΔH<sub>fus</sub> for the same substance.</b> Melting overcomes only enough of the attractions to let the particles slide past one another; they are still touching. Vaporization separates the particles almost completely, overcoming nearly all the attractions. For water the ratio is about 7 to 1.</li><li><b>Stronger intermolecular forces mean a larger ΔH<sub>vap</sub></b> and a higher boiling point. Methane, with only London dispersion forces between small molecules, has ΔH<sub>vap</sub> = 8.2 kJ/mol; water, with extensive hydrogen bonding, has 40.7 kJ/mol.</li></ul><p>Sublimation goes all the way from solid to gas, so at the same temperature ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub>.</p>",
       "figures": [
         {
           "type": "table",
-          "alt": "Melting points, boiling points and molar enthalpies of fusion and vaporization at 1 atm. Methane, London dispersion forces only: melts at −182 °C, ΔH fus 0.94 kJ/mol, boils at −162 °C, ΔH vap 8.2 kJ/mol. Ammonia, hydrogen bonding: melts at −78 °C, 5.66 kJ/mol, boils at −33 °C, 23.3 kJ/mol. Ethanol, hydrogen bonding: melts at −114 °C, 4.93 kJ/mol, boils at 78 °C, 38.6 kJ/mol. Water, hydrogen bonding: melts at 0 °C, 6.01 kJ/mol, boils at 100 °C, 40.7 kJ/mol.",
-          "headers": ["Substance", "Strongest IMF", "Melting point (°C)", "ΔH<sub>fus</sub> (kJ/mol)", "Boiling point (°C)", "ΔH<sub>vap</sub> (kJ/mol)"],
+          "alt": "Melting points, boiling points and molar enthalpies of fusion and vaporization at 1 atm. Methane, London dispersion forces only: melts at −182°C, ΔH fus 0.94 kJ/mol, boils at −162°C, ΔH vap 8.2 kJ/mol. Ammonia, hydrogen bonding: melts at −78°C, 5.66 kJ/mol, boils at −33°C, 23.3 kJ/mol. Ethanol, hydrogen bonding: melts at −114°C, 4.93 kJ/mol, boils at 78°C, 38.6 kJ/mol. Water, hydrogen bonding: melts at 0°C, 6.01 kJ/mol, boils at 100°C, 40.7 kJ/mol.",
+          "headers": [
+            "Substance",
+            "Strongest IMF",
+            "Melting point (°C)",
+            "ΔH<sub>fus</sub> (kJ/mol)",
+            "Boiling point (°C)",
+            "ΔH<sub>vap</sub> (kJ/mol)"
+          ],
           "rows": [
-            ["CH<sub>4</sub>", "London dispersion", "−182", "0.94", "−162", "8.2"],
-            ["NH<sub>3</sub>", "hydrogen bonding", "−78", "5.66", "−33", "23.3"],
-            ["C<sub>2</sub>H<sub>5</sub>OH", "hydrogen bonding", "−114", "4.93", "78", "38.6"],
-            ["H<sub>2</sub>O", "hydrogen bonding", "0", "6.01", "100", "40.7"]
+            [
+              "CH<sub>4</sub>",
+              "London dispersion",
+              "−182",
+              "0.94",
+              "−162",
+              "8.2"
+            ],
+            [
+              "NH<sub>3</sub>",
+              "hydrogen bonding",
+              "−78",
+              "5.66",
+              "−33",
+              "23.3"
+            ],
+            [
+              "C<sub>2</sub>H<sub>5</sub>OH",
+              "hydrogen bonding",
+              "−114",
+              "4.93",
+              "78",
+              "38.6"
+            ],
+            [
+              "H<sub>2</sub>O",
+              "hydrogen bonding",
+              "0",
+              "6.01",
+              "100",
+              "40.7"
+            ]
           ],
           "caption": "ΔH<sub>vap</sub> values are at the normal boiling point. In every row ΔH<sub>vap</sub> is several times ΔH<sub>fus</sub>."
         }
       ],
-      "callout": { "kind": "tip", "text": "Units check: grams ÷ (g/mol) = mol, and mol × kJ/mol = kJ. If the units do not cancel to kJ, a conversion is missing." },
-      "covers": ["6.5.A.1", "6.5.A.2"]
+      "callout": {
+        "kind": "tip",
+        "text": "Units check: grams ÷ (g/mol) = mol, and mol × kJ/mol = kJ. If the units do not cancel to kJ, a conversion is missing."
+      },
+      "covers": [
+        "6.5.A.1",
+        "6.5.A.2"
+      ]
     },
     {
       "heading": "Heating curves and cooling curves",
-      "body": "<p>A <b>heating curve</b> plots the temperature of a sample against the energy added (or against time, if the energy is added at a steady rate). The graph shows 1.000 mol (18.02 g) of water heated from −20 °C to 120 °C at constant pressure, 1 atm.</p><ul><li><b>Sloped parts</b>: one phase is warming. The energy raises the average kinetic energy, so the temperature rises, and q = mcΔT with the specific heat capacity of <i>that</i> phase (ice 2.09, liquid water 4.18, steam 2.01 J/(g·°C)).</li><li><b>Flat parts</b>: a phase change. At 0 °C solid and liquid are both present; at 100 °C liquid and gas are both present. The energy raises the potential energy, and q = nΔH.</li></ul><p>Reading the graph quantitatively:</p><ul><li><b>The length of a flat part</b> (along the energy axis) equals n × ΔH for that change. The boiling plateau runs from 14.3 kJ to 55.0 kJ, a length of 40.7 kJ for 1.000 mol, which is ΔH<sub>vap</sub>. The melting plateau is only 6.01 kJ long. A longer plateau means a larger ΔH.</li><li><b>The slope of a sloped part</b> depends on the heat capacity of that phase: a smaller heat capacity gives a steeper line, because each kilojoule raises the temperature more. The ice and steam segments (about 27 °C per kJ) are about twice as steep as the liquid segment (about 13 °C per kJ), because liquid water's specific heat capacity is about twice theirs.</li><li><b>The heights of the flat parts</b> are the melting point and the boiling point.</li></ul><p>A <b>cooling curve</b> is the same graph traced backwards as energy is removed: the gas cools, condenses at the boiling point (flat), the liquid cools, freezes at the melting point (flat), and the solid cools. Each flat part now releases n × ΔH: the plateaus have the same lengths as on the heating curve, because opposite phase changes involve equal amounts of energy. A pure substance freezes at the same temperature at which it melts.</p>",
+      "body": "<p>A <b>heating curve</b> plots the temperature of a sample against the energy added (or against time, if the energy is added at a steady rate). The graph shows 1.000 mol (18.02 g) of water heated from −20°C to 120°C at constant pressure, 1 atm.</p><ul><li><b>Sloped parts</b>: one phase is warming. The energy raises the average kinetic energy, so the temperature rises, and q = mcΔT with the specific heat capacity of <i>that</i> phase (ice 2.09, liquid water 4.18, steam 2.01 J/(g·°C)).</li><li><b>Flat parts</b>: a phase change. At 0°C solid and liquid are both present; at 100°C liquid and gas are both present. The energy raises the potential energy, and q = nΔH.</li></ul><p>Reading the graph quantitatively:</p><ul><li><b>The length of a flat part</b> (along the energy axis) equals n × ΔH for that change. The boiling plateau runs from 14.3 kJ to 55.0 kJ, a length of 40.7 kJ for 1.000 mol, which is ΔH<sub>vap</sub>. The melting plateau is only 6.01 kJ long. A longer plateau means a larger ΔH.</li><li><b>The slope of a sloped part</b> depends on the heat capacity of that phase: a smaller heat capacity gives a steeper line, because each kilojoule raises the temperature more. The ice and steam segments (about 27°C per kJ) are about twice as steep as the liquid segment (about 13°C per kJ), because liquid water's specific heat capacity is about twice theirs.</li><li><b>The heights of the flat parts</b> are the melting point and the boiling point.</li></ul><p>A <b>cooling curve</b> is the same graph traced backwards as energy is removed: the gas cools, condenses at the boiling point (flat), the liquid cools, freezes at the melting point (flat), and the solid cools. Each flat part now releases n × ΔH: the plateaus have the same lengths as on the heating curve, because opposite phase changes involve equal amounts of energy. A pure substance freezes at the same temperature at which it melts.</p>",
       "figures": [
         {
           "type": "xy",
-          "alt": "Heating curve of 1.000 mol of water at 1 atm. Temperature rises steeply from −20 °C to 0 °C over the first 0.75 kJ (ice warming), stays flat at 0 °C from 0.75 to 6.76 kJ (melting), rises from 0 °C to 100 °C between 6.76 and 14.30 kJ (liquid warming), stays flat at 100 °C from 14.30 to 55.00 kJ (boiling), and rises steeply from 100 °C to 120 °C between 55.00 and 55.72 kJ (steam warming).",
+          "alt": "Heating curve of 1.000 mol of water at 1 atm. Temperature rises steeply from −20°C to 0°C over the first 0.75 kJ (ice warming), stays flat at 0°C from 0.75 to 6.76 kJ (melting), rises from 0°C to 100°C between 6.76 and 14.30 kJ (liquid warming), stays flat at 100°C from 14.30 to 55.00 kJ (boiling), and rises steeply from 100°C to 120°C between 55.00 and 55.72 kJ (steam warming).",
           "xLabel": "Energy added (kJ)",
           "yLabel": "Temperature (°C)",
-          "x": { "min": 0, "max": 60, "ticks": [0, 10, 20, 30, 40, 50, 60] },
-          "y": { "min": -40, "max": 140, "ticks": [-40, -20, 0, 20, 40, 60, 80, 100, 120, 140] },
+          "x": {
+            "min": 0,
+            "max": 60,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50,
+              60
+            ]
+          },
+          "y": {
+            "min": -40,
+            "max": 140,
+            "ticks": [
+              -40,
+              -20,
+              0,
+              20,
+              40,
+              60,
+              80,
+              100,
+              120,
+              140
+            ]
+          },
           "series": [
-            { "pts": [[0, -20], [0.753, 0], [6.763, 0], [14.296, 100], [54.996, 100], [55.72, 120]], "mode": "line" }
+            {
+              "pts": [
+                [
+                  0,
+                  -20
+                ],
+                [
+                  0.753,
+                  0
+                ],
+                [
+                  6.763,
+                  0
+                ],
+                [
+                  14.296,
+                  100
+                ],
+                [
+                  54.996,
+                  100
+                ],
+                [
+                  55.72,
+                  120
+                ]
+              ],
+              "mode": "line"
+            }
           ],
           "marks": [
-            { "x": 3.76, "y": 0, "text": "melting: s + l" },
-            { "x": 34.6, "y": 100, "text": "boiling: l + g" },
-            { "x": 10.53, "y": 50, "text": "liquid warms" }
+            {
+              "x": 3.76,
+              "y": 0,
+              "text": "melting: s + l"
+            },
+            {
+              "x": 34.6,
+              "y": 100,
+              "text": "boiling: l + g"
+            },
+            {
+              "x": 10.53,
+              "y": 50,
+              "text": "liquid warms"
+            }
           ],
           "grid": true
         }
       ],
-      "callout": { "kind": "exam", "text": "Questions show a heating curve with labeled segments and ask which segment has the largest heat, where two phases coexist, or where the average kinetic energy is constant. Flat = phase change, constant temperature, constant average kinetic energy." },
-      "covers": ["6.5.A.1", "6.5.A.2"]
+      "callout": {
+        "kind": "exam",
+        "text": "Questions show a heating curve with labeled segments and ask which segment has the largest heat, where two phases coexist, or where the average kinetic energy is constant. Flat = phase change, constant temperature, constant average kinetic energy."
+      },
+      "covers": [
+        "6.5.A.1",
+        "6.5.A.2"
+      ]
     },
     {
       "heading": "Multi-step heat calculations",
-      "body": "<p>Many problems take a substance across one or more phase changes, for example ice below 0 °C to steam above 100 °C. No single equation covers the whole trip, because q = mcΔT works only within one phase and q = nΔH only at the transition temperature. Break the trip into pieces that match the segments of the heating curve:</p><ol><li>Sketch the heating curve and mark the starting and ending temperatures.</li><li>Write one line for every segment between them: q = mcΔT for each sloped segment (with the specific heat capacity of that phase) and q = nΔH for each flat segment.</li><li>Convert every q to the same unit, usually kJ (q = mcΔT gives J).</li><li>Add the pieces. For heating every term is positive; for cooling every term is negative.</li></ol><p>Worked example 2 does all five steps for ice at −15.0 °C turned into steam at 115.0 °C. Notice how the energy is distributed: vaporization alone takes almost three-quarters of the total, more than warming the liquid all the way from 0 °C to 100 °C. This is the large ΔH<sub>vap</sub> at work.</p><p>Before calculating, check whether a phase change really happens in the range. Water heated from 20 °C to 80 °C is a single q = mcΔT step; ice taken from −10 °C to 0 °C but not melted is also a single step. A problem that says “to liquid water at 0 °C” includes melting; “to ice at 0 °C” does not.</p>",
-      "callout": { "kind": "tip", "text": "The sketch makes forgotten steps visible: every sloped or flat segment between the start and the end needs its own line of work." },
-      "covers": ["6.5.A.1", "6.5.A.2"]
+      "body": "<p>Many problems take a substance across one or more phase changes, for example ice below 0°C to steam above 100°C. No single equation covers the whole trip, because q = mcΔT works only within one phase and q = nΔH only at the transition temperature. Break the trip into pieces that match the segments of the heating curve:</p><ol><li>Sketch the heating curve and mark the starting and ending temperatures.</li><li>Write one line for every segment between them: q = mcΔT for each sloped segment (with the specific heat capacity of that phase) and q = nΔH for each flat segment.</li><li>Convert every q to the same unit, usually kJ (q = mcΔT gives J).</li><li>Add the pieces. For heating every term is positive; for cooling every term is negative.</li></ol><p>Worked example 2 does all five steps for ice at −15.0°C turned into steam at 115.0°C. Notice how the energy is distributed: vaporization alone takes almost three-quarters of the total, more than warming the liquid all the way from 0°C to 100°C. This is the large ΔH<sub>vap</sub> at work.</p><p>Before calculating, check whether a phase change really happens in the range. Water heated from 20°C to 80°C is a single q = mcΔT step; ice taken from −10°C to 0°C but not melted is also a single step. A problem that says “to liquid water at 0°C” includes melting; “to ice at 0°C” does not.</p>",
+      "callout": {
+        "kind": "tip",
+        "text": "The sketch makes forgotten steps visible: every sloped or flat segment between the start and the end needs its own line of work."
+      },
+      "covers": [
+        "6.5.A.1",
+        "6.5.A.2"
+      ]
     },
     {
       "heading": "Phase changes at work",
-      "body": "<p>The equality of opposite phase changes explains everyday events, and AP questions like to ask about them.</p><ul><li><b>Sweating cools you.</b> Evaporation of water from the skin is endothermic; the energy comes from the skin, so the skin cools. In a liquid, the molecules with the most kinetic energy are the ones that escape, so the average kinetic energy of those left behind drops.</li><li><b>Steam burns are severe.</b> Steam that touches the skin condenses, releasing the full ΔH<sub>vap</sub> (40.7 kJ for every mole) into the skin before the water even begins to cool (worked example 3).</li><li><b>Ice keeps a cooler cold.</b> Melting ice absorbs 6.01 kJ per mole from the drinks around it while staying at 0 °C, so it holds the temperature steady until the ice is gone.</li><li><b>Spraying water protects fruit on a frosty night.</b> As the water on the plants freezes it releases 6.01 kJ per mole, and the ice–water mixture stays at 0 °C, which keeps the plant tissue from falling much below the freezing point.</li><li><b>Reusable hand warmers</b> contain a liquid that crystallizes when triggered; the crystallization (freezing) releases energy and warms your hands.</li><li><b>Dry ice</b> (solid CO<sub>2</sub>) sublimes at −78 °C at 1 atm, absorbing energy as it turns directly into gas without melting.</li></ul>",
-      "covers": ["6.5.A.2"]
+      "body": "<p>The equality of opposite phase changes explains everyday events, and AP questions like to ask about them.</p><ul><li><b>Sweating cools you.</b> Evaporation of water from the skin is endothermic; the energy comes from the skin, so the skin cools. In a liquid, the molecules with the most kinetic energy are the ones that escape, so the average kinetic energy of those left behind drops.</li><li><b>Steam burns are severe.</b> Steam that touches the skin condenses, releasing the full ΔH<sub>vap</sub> (40.7 kJ for every mole) into the skin before the water even begins to cool (worked example 3).</li><li><b>Ice keeps a cooler cold.</b> Melting ice absorbs 6.01 kJ per mole from the drinks around it while staying at 0°C, so it holds the temperature steady until the ice is gone.</li><li><b>Spraying water protects fruit on a frosty night.</b> As the water on the plants freezes it releases 6.01 kJ per mole, and the ice–water mixture stays at 0°C, which keeps the plant tissue from falling much below the freezing point.</li><li><b>Reusable hand warmers</b> contain a liquid that crystallizes when triggered; the crystallization (freezing) releases energy and warms your hands.</li><li><b>Dry ice</b> (solid CO<sub>2</sub>) sublimes at −78°C at 1 atm, absorbing energy as it turns directly into gas without melting.</li></ul>",
+      "covers": [
+        "6.5.A.2"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Heat of a phase change",
+      "eq": "q = n × ΔH<sub>phase change</sub>  (q = nΔH<sub>fus</sub> for melting, q = nΔH<sub>vap</sub> for vaporization)",
+      "meaning": "q heat absorbed (+) or released (−), in kJ; n amount of substance that changes phase, in mol (n = mass ÷ molar mass); ΔH<sub>phase change</sub> molar enthalpy of that change, in kJ/mol",
+      "why": "<p>Picture melting one particle at a time. To free one water molecule from the ice crystal, the attractions holding it to its neighbours must be overcome, and that costs a definite amount of energy. Every molecule in the crystal is held the same way, so every molecule costs the same. A mole of molecules therefore costs a fixed amount, ΔH<sub>fus</sub> = 6.01 kJ for ice, and n moles cost n times as much: q = n × ΔH<sub>fus</sub>. The same argument with molecules escaping completely from the liquid gives q = n × ΔH<sub>vap</sub>.</p><p>There is no ΔT because nothing in this process speeds the particles up: all of the energy goes into potential energy, so the temperature stays at the melting or boiling point. On a heating curve this is the flat part, and its length (in energy) is exactly n × ΔH.</p><p>The graph shows the proportionality: the heat is a straight line through the origin when plotted against the moles that change phase, with slope ΔH. The vaporization line is about seven times steeper than the melting line, because separating molecules completely takes far more energy than loosening them. If a value is given per gram (water: 334 J/g for fusion), the same logic gives q = mass × (heat per gram).</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Heat absorbed versus moles of water changing phase. Both lines start at the origin. Vaporizing at 100°C rises to 81.4 kJ at 2.00 mol (slope 40.7 kJ/mol); melting at 0°C rises only to 12.0 kJ at 2.00 mol (slope 6.01 kJ/mol).",
+          "xLabel": "Amount of water changing phase, n (mol)",
+          "yLabel": "Heat absorbed, q (kJ)",
+          "x": {
+            "min": 0,
+            "max": 2,
+            "ticks": [
+              0,
+              0.5,
+              1.0,
+              1.5,
+              2.0
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 90,
+            "ticks": [
+              0,
+              15,
+              30,
+              45,
+              60,
+              75,
+              90
+            ]
+          },
+          "series": [
+            {
+              "name": "Vaporizing (ΔH<sub>vap</sub> = 40.7 kJ/mol)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  81.4
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Melting (ΔH<sub>fus</sub> = 6.01 kJ/mol)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  12.02
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 1,
+              "y": 40.7,
+              "text": "1 mol: 40.7 kJ"
+            },
+            {
+              "x": 1,
+              "y": 6.01,
+              "text": "1 mol: 6.01 kJ"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it only for the phase change itself, at the transition temperature (constant temperature, constant pressure). It never applies to warming or cooling within a phase (that is q = mcΔT). Use moles with a ΔH in kJ/mol and grams with a value in J/g or kJ/g.",
+      "forms": [
+        "n = q/ΔH",
+        "mass = (q/ΔH) × molar mass",
+        "ΔH = q/n"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>Find q from a mass.</b> How much heat is needed to vaporize 50.0 g of water at 100°C? (ΔH<sub>vap</sub> = 40.7 kJ/mol, 18.02 g/mol)</p>",
+          "setup": "n = 50.0 g ÷ 18.02 g/mol = 2.775 mol; q = (2.775 mol)(40.7 kJ/mol)",
+          "result": "q = +113 kJ"
+        },
+        {
+          "situation": "<p><b>Find the mass that changes phase.</b> What mass of ice at 0°C can 10.0 kJ melt? (ΔH<sub>fus</sub> = 6.01 kJ/mol)</p>",
+          "setup": "n = q/ΔH<sub>fus</sub> = 10.0 kJ ÷ 6.01 kJ/mol = 1.664 mol; mass = (1.664 mol)(18.02 g/mol)",
+          "result": "30.0 g of ice"
+        },
+        {
+          "situation": "<p><b>A per-gram value.</b> The heat of fusion of ice is 334 J/g. How much heat melts a 75.0 g ice cube at 0°C?</p>",
+          "setup": "q = (75.0 g)(334 J/g) = 25,050 J",
+          "result": "q = +25.1 kJ (no molar mass needed, because the value is per gram)"
+        },
+        {
+          "situation": "<p><b>Find ΔH from data.</b> Vaporizing 5.00 g of ethanol (46.07 g/mol) at its boiling point absorbs 4.19 kJ. What is ΔH<sub>vap</sub> of ethanol?</p>",
+          "setup": "n = 5.00 g ÷ 46.07 g/mol = 0.1085 mol; ΔH<sub>vap</sub> = 4.19 kJ ÷ 0.1085 mol",
+          "result": "ΔH<sub>vap</sub> = 38.6 kJ/mol"
+        },
+        {
+          "situation": "<p><b>Combined with calorimetry (AP style).</b> A 30.0 g ice cube at 0°C is dropped into 250. g of water at 25.0°C in an insulated cup and melts completely. Find the final temperature. (ΔH<sub>fus</sub> = 6.01 kJ/mol, c = 4.18 J/(g·°C))</p>",
+          "setup": "Heat lost by the warm water = heat to melt the ice + heat to warm the melted ice water: (250. g)(4.18)(25.0 − T<sub>f</sub>) = (30.0/18.02 mol)(6010 J/mol) + (30.0 g)(4.18)(T<sub>f</sub> − 0) → 26,125 − 1045 T<sub>f</sub> = 10,006 + 125.4 T<sub>f</sub>",
+          "result": "T<sub>f</sub> = 13.8°C (the ΔH<sub>fus</sub> must be in J/mol to match the J of mcΔT)"
+        }
+      ]
+    },
+    {
+      "name": "Opposite phase changes",
+      "eq": "ΔH<sub>freezing</sub> = −ΔH<sub>fus</sub>,  ΔH<sub>condensation</sub> = −ΔH<sub>vap</sub>,  ΔH<sub>deposition</sub> = −ΔH<sub>sub</sub>;  ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub> (same temperature)",
+      "meaning": "each ΔH is a molar enthalpy in kJ/mol; the positive values (fus, vap, sub) are for the changes that separate particles",
+      "why": "<p>Think of the energy of the particles as a height on a ladder: solid on the bottom rung, liquid above it, gas at the top. Melting climbs from the solid rung to the liquid rung and costs ΔH<sub>fus</sub>. Freezing climbs back down the same distance, so it must give back exactly the same energy: ΔH<sub>freezing</sub> = −ΔH<sub>fus</sub>.</p><p>Why must it be exactly the same? Suppose freezing released more energy than melting absorbed. Then you could melt a sample, freeze it, and come back to the identical ice with energy left over, and repeat forever. That would create energy from nothing, which the first law forbids. So the two values have the same size and opposite signs.</p><p>The ladder also shows sublimation: going from solid straight to gas covers the same height as climbing the two smaller steps, so at the same temperature ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub>. (The energy depends only on where you start and finish, an idea you will meet again as Hess's law in topic 6.9.)</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Qualitative enthalpy ladder for one substance at one temperature, with three levels: solid at the bottom, liquid a little higher, gas much higher. A solid staircase path climbs from solid to liquid (a short step labeled ΔH fus) and then from liquid to gas (a tall step labeled ΔH vap). A dashed path climbs directly from solid to gas in one step labeled ΔH sub. Both paths start at the same level and end at the same level, so ΔH sub = ΔH fus + ΔH vap; going down any step releases the energy that going up absorbs.",
+          "xLabel": "Path from solid to gas",
+          "yLabel": "Enthalpy of the substance",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "Step by step: melt, then vaporize",
+              "pts": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  3.5,
+                  1
+                ],
+                [
+                  3.5,
+                  3
+                ],
+                [
+                  7,
+                  3
+                ],
+                [
+                  7,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Directly: sublime",
+              "pts": [
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  9
+                ],
+                [
+                  9,
+                  9
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 1,
+              "y": 1,
+              "text": "Solid"
+            },
+            {
+              "x": 6,
+              "y": 3,
+              "text": "Liquid"
+            },
+            {
+              "x": 9,
+              "y": 9,
+              "text": "Gas"
+            },
+            {
+              "x": 3.5,
+              "y": 2,
+              "text": "ΔH<sub>fus</sub>"
+            },
+            {
+              "x": 7,
+              "y": 6,
+              "text": "ΔH<sub>vap</sub>"
+            },
+            {
+              "x": 2,
+              "y": 5,
+              "text": "ΔH<sub>sub</sub>"
+            }
+          ],
+          "grid": false
+        }
+      ],
+      "when": "Always true for a change and its exact reverse under the same conditions. The sum ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub> holds when all three values refer to the same temperature (water's 40.7 kJ/mol is for 100°C, not 0°C).",
+      "forms": [
+        "q<sub>freezing</sub> = −nΔH<sub>fus</sub>",
+        "q<sub>condensation</sub> = −nΔH<sub>vap</sub>",
+        "ΔH<sub>vap</sub> = ΔH<sub>sub</sub> − ΔH<sub>fus</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p><b>Condensation.</b> What is q when 0.750 mol of steam condenses at 100°C? (ΔH<sub>vap</sub> = 40.7 kJ/mol)</p>",
+          "setup": "q = n(−ΔH<sub>vap</sub>) = (0.750 mol)(−40.7 kJ/mol)",
+          "result": "q = −30.5 kJ (30.5 kJ released)"
+        },
+        {
+          "situation": "<p><b>Freezing a mass.</b> How much energy is released when 100.0 g of liquid water freezes at 0°C? (ΔH<sub>fus</sub> = 6.01 kJ/mol)</p>",
+          "setup": "n = 100.0 g ÷ 18.02 g/mol = 5.549 mol; q = (5.549 mol)(−6.01 kJ/mol)",
+          "result": "q = −33.4 kJ: 33.4 kJ is released to the surroundings"
+        },
+        {
+          "situation": "<p><b>Sublimation and deposition.</b> At 0°C water has ΔH<sub>fus</sub> = 6.01 kJ/mol and ΔH<sub>vap</sub> = 45.05 kJ/mol. Find ΔH<sub>sub</sub>, then q when 2.00 g of water vapor deposits as frost.</p>",
+          "setup": "ΔH<sub>sub</sub> = 6.01 + 45.05 = 51.06 kJ/mol; q = (2.00 g ÷ 18.02 g/mol)(−51.06 kJ/mol)",
+          "result": "ΔH<sub>sub</sub> = 51.06 kJ/mol; q = −5.67 kJ for the deposition"
+        },
+        {
+          "situation": "<p><b>Read the reverse from a given value.</b> The molar enthalpy of condensation of ammonia is −23.3 kJ/mol. How much heat must be supplied to vaporize 3.00 mol of liquid ammonia?</p>",
+          "setup": "ΔH<sub>vap</sub> = −(−23.3 kJ/mol) = +23.3 kJ/mol; q = (3.00 mol)(23.3 kJ/mol)",
+          "result": "q = +69.9 kJ"
+        }
+      ]
+    },
+    {
+      "name": "Multi-step heat: add the segments",
+      "eq": "q<sub>total</sub> = Σ(mcΔT for each phase that warms or cools) + Σ(±nΔH for each phase change crossed)",
+      "meaning": "each mcΔT term uses the specific heat capacity of the phase present on that segment; each nΔH term is + for melting or vaporizing and − for freezing or condensing; all terms must be in the same unit (usually kJ)",
+      "why": "<p>Energy is additive: the total energy added on a trip is the sum of the energy added on each leg. A heating curve breaks the trip into legs that each obey one simple rule: on a sloped leg only one phase is present and its temperature changes (q = mcΔT, with that phase's c); on a flat leg the temperature is fixed while the phase changes (q = nΔH). No single equation can cover a leg of both kinds, so you write one term per leg and add.</p><p>The graph shows a cooling trip, 50.0 g of steam at 110°C turned into liquid water at 40°C, plotted against the energy removed. Its three legs have lengths 1.01 kJ (steam cools), 112.9 kJ (condensation) and 12.5 kJ (liquid cools), and the whole horizontal length, 126.5 kJ, is their sum. For cooling every term is negative, because the system releases energy on every leg.</p><p>The slope of each sloped leg is ΔT/q = 1/(mc), which is why a phase with a small heat capacity gives a steep leg.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Cooling curve of 50.0 g of steam from 110°C to liquid water at 40°C plotted against energy removed. The temperature falls from 110 to 100°C over the first 1.01 kJ (steam cools), stays flat at 100°C from 1.01 to 113.9 kJ (condensation), then falls from 100 to 40°C between 113.9 and 126.5 kJ (liquid cools).",
+          "xLabel": "Energy removed (kJ)",
+          "yLabel": "Temperature (°C)",
+          "x": {
+            "min": 0,
+            "max": 140,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100,
+              120,
+              140
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 120,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100,
+              120
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  110
+                ],
+                [
+                  1.005,
+                  100
+                ],
+                [
+                  113.935,
+                  100
+                ],
+                [
+                  126.475,
+                  40
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "marks": [
+            {
+              "x": 57.5,
+              "y": 100,
+              "text": "condensing: g + l, 112.9 kJ"
+            },
+            {
+              "x": 126.475,
+              "y": 40,
+              "text": "126.5 kJ"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use for any process that crosses at least one melting or boiling point. If the start and end are in the same phase with no transition between them, a single q = mcΔT is enough. Check where the process ends: “liquid water at 0°C” includes melting; “ice at 0°C” does not.",
+      "setups": [
+        {
+          "situation": "<p><b>Two steps.</b> How much heat converts 18.0 g of water at 25.0°C into steam at 100°C? (c = 4.18 J/(g·°C), ΔH<sub>vap</sub> = 40.7 kJ/mol)</p>",
+          "setup": "q<sub>1</sub> = (18.0 g)(4.18 J/(g·°C))(75.0°C) = 5643 J = 5.643 kJ; q<sub>2</sub> = (18.0/18.02 mol)(40.7 kJ/mol) = 40.65 kJ; q = 5.643 + 40.65",
+          "result": "q = +46.3 kJ"
+        },
+        {
+          "situation": "<p><b>Cooling, three steps.</b> How much heat is released when 50.0 g of steam at 110°C becomes liquid water at 40°C? (c<sub>steam</sub> = 2.01, c<sub>liquid</sub> = 4.18 J/(g·°C); ΔH<sub>vap</sub> = 40.7 kJ/mol)</p>",
+          "setup": "q<sub>1</sub> = (50.0)(2.01)(100 − 110) = −1005 J; q<sub>2</sub> = (50.0/18.02 mol)(−40.7 kJ/mol) = −112.9 kJ; q<sub>3</sub> = (50.0)(4.18)(40 − 100) = −12,540 J; q = −1.005 − 112.9 − 12.54",
+          "result": "q = −126.5 kJ (126 kJ released; condensation is 89% of it)"
+        },
+        {
+          "situation": "<p><b>Three steps through the melting point.</b> How much heat converts 100. g of ice at −10.0°C into liquid water at 30.0°C? (c<sub>ice</sub> = 2.09, c<sub>liquid</sub> = 4.18 J/(g·°C); ΔH<sub>fus</sub> = 6.01 kJ/mol)</p>",
+          "setup": "q<sub>1</sub> = (100.)(2.09)(10.0) = 2090 J; q<sub>2</sub> = (100./18.02 mol)(6.01 kJ/mol) = 33.35 kJ; q<sub>3</sub> = (100.)(4.18)(30.0) = 12,540 J; q = 2.090 + 33.35 + 12.54",
+          "result": "q = +48.0 kJ"
+        },
+        {
+          "situation": "<p><b>Where does it end? (AP style)</b> 20.0 kJ is added to 50.0 g of ice at 0°C. What is the final state and temperature? (ΔH<sub>fus</sub> = 6.01 kJ/mol, c<sub>liquid</sub> = 4.18 J/(g·°C))</p>",
+          "setup": "Melting all the ice needs (50.0/18.02 mol)(6.01 kJ/mol) = 16.68 kJ &lt; 20.0 kJ, so all of it melts; 20.0 − 16.68 = 3.32 kJ is left to warm the liquid: ΔT = 3320 J ÷ [(50.0 g)(4.18 J/(g·°C))]",
+          "result": "All liquid, at 0°C + 15.9°C = 15.9°C"
+        },
+        {
+          "situation": "<p><b>ΔH from a heating curve.</b> On a heating curve of 0.500 mol of a substance plotted against energy added, the melting plateau runs from 1.20 kJ to 3.51 kJ. Find ΔH<sub>fus</sub>.</p>",
+          "setup": "plateau length = 3.51 kJ − 1.20 kJ = 2.31 kJ = nΔH<sub>fus</sub>; ΔH<sub>fus</sub> = 2.31 kJ ÷ 0.500 mol",
+          "result": "ΔH<sub>fus</sub> = 4.62 kJ/mol"
+        }
+      ]
     }
   ],
   "terms": [
-    { "term": "phase change", "def": "A physical change between solid, liquid and gas in which the particles stay the same but the attractions between them are overcome or formed." },
-    { "term": "molar enthalpy of fusion (ΔH<sub>fus</sub>)", "def": "The energy absorbed when 1 mol of a solid melts at constant pressure; water: 6.01 kJ/mol." },
-    { "term": "molar enthalpy of vaporization (ΔH<sub>vap</sub>)", "def": "The energy absorbed when 1 mol of a liquid vaporizes at constant pressure; water at 100 °C: 40.7 kJ/mol." },
-    { "term": "molar enthalpy of condensation", "def": "The energy change when 1 mol of a gas condenses; equal to −ΔH<sub>vap</sub>." },
-    { "term": "sublimation", "def": "A change directly from solid to gas; it absorbs energy (ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub> at the same temperature)." },
-    { "term": "deposition", "def": "A change directly from gas to solid; it releases the same energy that sublimation absorbs." },
-    { "term": "kinetic energy (of particles)", "def": "Energy of motion; the average kinetic energy of the particles determines the temperature." },
-    { "term": "potential energy (of particles)", "def": "Energy due to the positions of particles relative to one another; it rises when attracting particles are pulled apart and falls when they come together." },
-    { "term": "heating curve", "def": "A graph of temperature against energy added (or time at a steady heating rate); sloped parts are one phase warming, flat parts are phase changes." },
-    { "term": "cooling curve", "def": "A graph of temperature against energy removed (or time); its flat parts are condensation and freezing." },
-    { "term": "melting point", "def": "The temperature at which solid and liquid coexist; for a pure substance it equals the freezing point." },
-    { "term": "boiling point", "def": "The temperature at which a liquid boils at a given pressure; the normal boiling point is at 1 atm." }
+    {
+      "term": "phase change",
+      "def": "A physical change between solid, liquid and gas in which the particles stay the same but the attractions between them are overcome or formed."
+    },
+    {
+      "term": "molar enthalpy of fusion (ΔH<sub>fus</sub>)",
+      "def": "The energy absorbed when 1 mol of a solid melts at constant pressure; water: 6.01 kJ/mol."
+    },
+    {
+      "term": "molar enthalpy of vaporization (ΔH<sub>vap</sub>)",
+      "def": "The energy absorbed when 1 mol of a liquid vaporizes at constant pressure; water at 100°C: 40.7 kJ/mol."
+    },
+    {
+      "term": "molar enthalpy of condensation",
+      "def": "The energy change when 1 mol of a gas condenses; equal to −ΔH<sub>vap</sub>."
+    },
+    {
+      "term": "sublimation",
+      "def": "A change directly from solid to gas; it absorbs energy (ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub> at the same temperature)."
+    },
+    {
+      "term": "deposition",
+      "def": "A change directly from gas to solid; it releases the same energy that sublimation absorbs."
+    },
+    {
+      "term": "kinetic energy (of particles)",
+      "def": "Energy of motion; the average kinetic energy of the particles determines the temperature."
+    },
+    {
+      "term": "potential energy (of particles)",
+      "def": "Energy due to the positions of particles relative to one another; it rises when attracting particles are pulled apart and falls when they come together."
+    },
+    {
+      "term": "heating curve",
+      "def": "A graph of temperature against energy added (or time at a steady heating rate); sloped parts are one phase warming, flat parts are phase changes."
+    },
+    {
+      "term": "cooling curve",
+      "def": "A graph of temperature against energy removed (or time); its flat parts are condensation and freezing."
+    },
+    {
+      "term": "melting point",
+      "def": "The temperature at which solid and liquid coexist; for a pure substance it equals the freezing point."
+    },
+    {
+      "term": "boiling point",
+      "def": "The temperature at which a liquid boils at a given pressure; the normal boiling point is at 1 atm."
+    }
   ],
   "examples": [
     {
       "title": "Melting ice and refreezing it",
-      "problem": "<p>How much heat is needed to melt 25.0 g of ice at 0 °C? How much heat is released when the same water refreezes at 0 °C? (ΔH<sub>fus</sub> of water = 6.01 kJ/mol; molar mass of water = 18.02 g/mol)</p>",
+      "problem": "<p>How much heat is needed to melt 25.0 g of ice at 0°C? How much heat is released when the same water refreezes at 0°C? (ΔH<sub>fus</sub> of water = 6.01 kJ/mol; molar mass of water = 18.02 g/mol)</p>",
       "steps": [
         "<p>Recognize the process: melting at constant temperature, so q = nΔH<sub>fus</sub> (no ΔT).</p>",
         "<p>Convert the mass to moles, because ΔH<sub>fus</sub> is per mole: n = 25.0 g ÷ 18.02 g/mol = 1.387 mol.</p>",
@@ -137,90 +741,152 @@
     },
     {
       "title": "From cold ice to hot steam",
-      "problem": "<p>Calculate the total heat needed to convert 36.0 g of ice at −15.0 °C into steam at 115.0 °C at 1 atm. Use: c(ice) = 2.09 J/(g·°C), c(liquid water) = 4.18 J/(g·°C), c(steam) = 2.01 J/(g·°C), ΔH<sub>fus</sub> = 6.01 kJ/mol, ΔH<sub>vap</sub> = 40.7 kJ/mol, molar mass of water 18.02 g/mol.</p>",
+      "problem": "<p>Calculate the total heat needed to convert 36.0 g of ice at −15.0°C into steam at 115.0°C at 1 atm. Use: c(ice) = 2.09 J/(g·°C), c(liquid water) = 4.18 J/(g·°C), c(steam) = 2.01 J/(g·°C), ΔH<sub>fus</sub> = 6.01 kJ/mol, ΔH<sub>vap</sub> = 40.7 kJ/mol, molar mass of water 18.02 g/mol.</p>",
       "figures": [
         {
           "type": "table",
-          "alt": "The five steps for heating 36.0 g of ice from −15.0 °C to steam at 115.0 °C. Step 1, warm ice from −15.0 to 0 °C: 1.129 kJ. Step 2, melt at 0 °C: 12.01 kJ. Step 3, warm liquid from 0 to 100 °C: 15.05 kJ. Step 4, vaporize at 100 °C: 81.32 kJ. Step 5, warm steam from 100 to 115.0 °C: 1.085 kJ. Total 110.6 kJ, about 111 kJ.",
-          "headers": ["Step", "Process", "Equation", "q (kJ)"],
+          "alt": "The five steps for heating 36.0 g of ice from −15.0°C to steam at 115.0°C. Step 1, warm ice from −15.0 to 0°C: 1.129 kJ. Step 2, melt at 0°C: 12.01 kJ. Step 3, warm liquid from 0 to 100°C: 15.05 kJ. Step 4, vaporize at 100°C: 81.31 kJ. Step 5, warm steam from 100 to 115.0°C: 1.085 kJ. Total 110.6 kJ, about 111 kJ.",
+          "headers": [
+            "Step",
+            "Process",
+            "Equation",
+            "q (kJ)"
+          ],
           "rows": [
-            ["1", "Warm ice, −15.0 °C → 0 °C", "mc<sub>ice</sub>ΔT", "1.129"],
-            ["2", "Melt ice at 0 °C", "nΔH<sub>fus</sub>", "12.01"],
-            ["3", "Warm liquid, 0 °C → 100 °C", "mc<sub>liquid</sub>ΔT", "15.05"],
-            ["4", "Vaporize at 100 °C", "nΔH<sub>vap</sub>", "81.32"],
-            ["5", "Warm steam, 100 °C → 115.0 °C", "mc<sub>steam</sub>ΔT", "1.085"],
-            ["1–5", "Total", "sum of the steps", "110.6 ≈ 111"]
+            [
+              "1",
+              "Warm ice, −15.0°C → 0°C",
+              "mc<sub>ice</sub>ΔT",
+              "1.129"
+            ],
+            [
+              "2",
+              "Melt ice at 0°C",
+              "nΔH<sub>fus</sub>",
+              "12.01"
+            ],
+            [
+              "3",
+              "Warm liquid, 0°C → 100°C",
+              "mc<sub>liquid</sub>ΔT",
+              "15.05"
+            ],
+            [
+              "4",
+              "Vaporize at 100°C",
+              "nΔH<sub>vap</sub>",
+              "81.31"
+            ],
+            [
+              "5",
+              "Warm steam, 100°C → 115.0°C",
+              "mc<sub>steam</sub>ΔT",
+              "1.085"
+            ],
+            [
+              "1–5",
+              "Total",
+              "sum of the steps",
+              "110.6 ≈ 111"
+            ]
           ]
         }
       ],
       "steps": [
-        "<p>Sketch the path on a heating curve: the start (−15.0 °C) is below the melting point and the end (115.0 °C) is above the boiling point, so there are five segments: warm the ice, melt, warm the liquid, vaporize, warm the steam.</p>",
-        "<p>Find the moles once, for the two phase changes: n = 36.0 g ÷ 18.02 g/mol = 1.998 mol.</p>",
-        "<p>Step 1, warm the ice: q<sub>1</sub> = (36.0 g)(2.09 J/(g·°C))(15.0 °C) = 1129 J = 1.129 kJ.</p>",
+        "<p>Sketch the path on a heating curve: the start (−15.0°C) is below the melting point and the end (115.0°C) is above the boiling point, so there are five segments: warm the ice, melt, warm the liquid, vaporize, warm the steam.</p>",
+        "<p>Find the moles once, for the two phase changes: n = 36.0 g ÷ 18.02 g/mol = 1.998 mol (keep this unrounded in the calculator).</p>",
+        "<p>Step 1, warm the ice: q<sub>1</sub> = (36.0 g)(2.09 J/(g·°C))(15.0°C) = 1129 J = 1.129 kJ.</p>",
         "<p>Step 2, melt: q<sub>2</sub> = (1.998 mol)(6.01 kJ/mol) = 12.01 kJ.</p>",
-        "<p>Step 3, warm the liquid: q<sub>3</sub> = (36.0 g)(4.18 J/(g·°C))(100.0 °C) = 15,048 J = 15.05 kJ.</p>",
-        "<p>Step 4, vaporize: q<sub>4</sub> = (1.998 mol)(40.7 kJ/mol) = 81.32 kJ.</p>",
-        "<p>Step 5, warm the steam: q<sub>5</sub> = (36.0 g)(2.01 J/(g·°C))(15.0 °C) = 1085 J = 1.085 kJ.</p>",
-        "<p>Add the pieces, all in kJ (keep the extra digits until the end): 1.129 + 12.01 + 15.05 + 81.32 + 1.085 = 110.6 kJ, which rounds to 111 kJ (three significant figures).</p>",
-        "<p>Check the result for sense: every step is positive because energy is added throughout, and the vaporization step (81.32 kJ, about 74% of the total) is the largest, as expected from the large ΔH<sub>vap</sub>.</p>"
+        "<p>Step 3, warm the liquid: q<sub>3</sub> = (36.0 g)(4.18 J/(g·°C))(100.0°C) = 15,048 J = 15.05 kJ.</p>",
+        "<p>Step 4, vaporize: q<sub>4</sub> = (1.998 mol)(40.7 kJ/mol) = 81.31 kJ.</p>",
+        "<p>Step 5, warm the steam: q<sub>5</sub> = (36.0 g)(2.01 J/(g·°C))(15.0°C) = 1085 J = 1.085 kJ.</p>",
+        "<p>Add the pieces, all in kJ (keep the extra digits until the end): 1.129 + 12.01 + 15.05 + 81.31 + 1.085 = 110.6 kJ, which rounds to 111 kJ (three significant figures).</p>",
+        "<p>Check the result for sense: every step is positive because energy is added throughout, and the vaporization step (81.31 kJ, about 74% of the total) is the largest, as expected from the large ΔH<sub>vap</sub>.</p>"
       ],
       "answer": "About 111 kJ (110.6 kJ), of which 81.3 kJ is the vaporization step."
     },
     {
       "title": "Why steam burns worse than boiling water (free-response style)",
-      "problem": "<p>Compare the heat released to the skin by 10.0 g of steam at 100 °C and by 10.0 g of liquid water at 100 °C, each ending as liquid water at body temperature, 37.0 °C. Use this to explain why a steam burn is more severe. (ΔH<sub>vap</sub> = 40.7 kJ/mol, c(liquid water) = 4.18 J/(g·°C), 18.02 g/mol)</p>",
+      "problem": "<p>Compare the heat released to the skin by 10.0 g of steam at 100°C and by 10.0 g of liquid water at 100°C, each ending as liquid water at body temperature, 37.0°C. Use this to explain why a steam burn is more severe. (ΔH<sub>vap</sub> = 40.7 kJ/mol, c(liquid water) = 4.18 J/(g·°C), 18.02 g/mol)</p>",
       "steps": [
-        "<p>Liquid water at 100 °C only cools: q = (10.0 g)(4.18 J/(g·°C))(37.0 °C − 100.0 °C) = −2633 J = −2.63 kJ. So 2.63 kJ is released to the skin.</p>",
-        "<p>Steam must first condense at 100 °C. Condensation is the reverse of vaporization, so it releases n × ΔH<sub>vap</sub>: n = 10.0 g ÷ 18.02 g/mol = 0.555 mol, and q = (0.555 mol)(−40.7 kJ/mol) = −22.6 kJ.</p>",
-        "<p>The condensed water then cools from 100 °C to 37.0 °C, releasing the same 2.63 kJ as the liquid water did.</p>",
+        "<p>Liquid water at 100°C only cools: q = (10.0 g)(4.18 J/(g·°C))(37.0°C − 100.0°C) = −2633 J = −2.63 kJ. So 2.63 kJ is released to the skin.</p>",
+        "<p>Steam must first condense at 100°C. Condensation is the reverse of vaporization, so it releases n × ΔH<sub>vap</sub>: n = 10.0 g ÷ 18.02 g/mol = 0.555 mol, and q = (0.555 mol)(−40.7 kJ/mol) = −22.6 kJ.</p>",
+        "<p>The condensed water then cools from 100°C to 37.0°C, releasing the same 2.63 kJ as the liquid water did.</p>",
         "<p>Total for the steam: −22.6 kJ + (−2.63 kJ) = −25.2 kJ, so 25.2 kJ is released, about 9.6 times as much as the liquid water releases.</p>",
-        "<p>Write the explanation: claim, the steam transfers far more energy to the skin; evidence, 25.2 kJ compared with 2.63 kJ; reasoning, as the steam condenses on the skin, attractions form between the water molecules and the potential energy released (equal in size to the energy absorbed in vaporization) is transferred to the skin at 100 °C, before any cooling begins.</p>"
+        "<p>Write the explanation: claim, the steam transfers far more energy to the skin; evidence, 25.2 kJ compared with 2.63 kJ; reasoning, as the steam condenses on the skin, attractions form between the water molecules and the potential energy released (equal in size to the energy absorbed in vaporization) is transferred to the skin at 100°C, before any cooling begins.</p>"
       ],
       "answer": "Steam releases 25.2 kJ and the water only 2.63 kJ, because condensation releases the large ΔH<sub>vap</sub> before the water even starts to cool."
     },
     {
       "title": "Explaining the flat part of a heating curve (free-response style)",
-      "problem": "<p>A student heats a beaker of water steadily. Its temperature rises to 100 °C and then stays at 100 °C for several minutes while the water boils. The student writes: “The temperature stops rising because the O–H bonds in the water molecules are breaking.” Explain what actually happens to the energy, and correct the student's statement.</p>",
+      "problem": "<p>A student heats a beaker of water steadily. Its temperature rises to 100°C and then stays at 100°C for several minutes while the water boils. The student writes: “The temperature stops rising because the O–H bonds in the water molecules are breaking.” Explain what actually happens to the energy, and correct the student's statement.</p>",
       "steps": [
         "<p>State what the evidence shows: energy is still being added but the temperature is constant, so the average kinetic energy of the water molecules is not changing.</p>",
         "<p>Explain where the energy goes: it increases the potential energy of the molecules by overcoming the attractions between them (mainly hydrogen bonds) as they separate from the liquid to form gas.</p>",
-        "<p>Connect to the temperature: because the energy goes into potential energy rather than kinetic energy, the temperature stays at 100 °C until all the liquid has vaporized; only then does the temperature of the steam rise.</p>",
+        "<p>Connect to the temperature: because the energy goes into potential energy rather than kinetic energy, the temperature stays at 100°C until all the liquid has vaporized; only then does the temperature of the steam rise.</p>",
         "<p>Correct the claim: boiling overcomes <i>intermolecular</i> attractions between molecules; the covalent O–H bonds within each molecule stay intact, so the gas is still H<sub>2</sub>O molecules.</p>"
       ],
       "answer": "The added energy overcomes hydrogen bonds between molecules, raising their potential energy, not their average kinetic energy; no O–H bonds break."
     }
   ],
   "mistakes": [
-    { "wrong": "Using q = mcΔT straight from −10 °C ice to 50 °C water.", "right": "Split the calculation at every phase change: warm the ice to 0 °C, melt it with q = nΔH<sub>fus</sub>, then warm the liquid." },
-    { "wrong": "Adding 1129 J to 12.01 kJ as if they were the same unit.", "right": "q = mcΔT gives joules and q = nΔH usually gives kilojoules; convert everything to kJ before adding." },
-    { "wrong": "Multiplying grams by a ΔH in kJ/mol.", "right": "Convert grams to moles first (n = m/M), or use a per-gram value (J/g) with the mass." },
-    { "wrong": "Using 4.18 J/(g·°C) for ice or steam.", "right": "Each phase has its own specific heat capacity: about 2.09 J/(g·°C) for ice and 2.01 J/(g·°C) for steam, given in the problem." },
-    { "wrong": "Nothing is being absorbed on the flat part of a heating curve.", "right": "Energy is absorbed and raises the potential energy of the particles; the average kinetic energy and the temperature stay constant." },
-    { "wrong": "When water boils, the O–H bonds break.", "right": "Boiling overcomes intermolecular forces (hydrogen bonds) between molecules; the molecules stay intact." },
-    { "wrong": "Freezing absorbs energy because the substance gets cold.", "right": "Freezing releases energy (ΔH = −ΔH<sub>fus</sub>) as attractions form; the surroundings receive that energy." },
-    { "wrong": "The enthalpy of condensation of water is +40.7 kJ/mol, the same as vaporization.", "right": "It has the same size and the opposite sign: −40.7 kJ/mol." },
-    { "wrong": "Water at 100 °C and steam at 100 °C have the same energy because they have the same temperature.", "right": "They have the same average kinetic energy, but steam has more potential energy: 40.7 kJ/mol more." }
+    {
+      "wrong": "Using q = mcΔT straight from −10°C ice to 50°C water.",
+      "right": "Split the calculation at every phase change: warm the ice to 0°C, melt it with q = nΔH<sub>fus</sub>, then warm the liquid."
+    },
+    {
+      "wrong": "Adding 1129 J to 12.01 kJ as if they were the same unit.",
+      "right": "q = mcΔT gives joules and q = nΔH usually gives kilojoules; convert everything to kJ before adding."
+    },
+    {
+      "wrong": "Multiplying grams by a ΔH in kJ/mol.",
+      "right": "Convert grams to moles first (n = m/M), or use a per-gram value (J/g) with the mass."
+    },
+    {
+      "wrong": "Using 4.18 J/(g·°C) for ice or steam.",
+      "right": "Each phase has its own specific heat capacity: about 2.09 J/(g·°C) for ice and 2.01 J/(g·°C) for steam, given in the problem."
+    },
+    {
+      "wrong": "Nothing is being absorbed on the flat part of a heating curve.",
+      "right": "Energy is absorbed and raises the potential energy of the particles; the average kinetic energy and the temperature stay constant."
+    },
+    {
+      "wrong": "When water boils, the O–H bonds break.",
+      "right": "Boiling overcomes intermolecular forces (hydrogen bonds) between molecules; the molecules stay intact."
+    },
+    {
+      "wrong": "Freezing absorbs energy because the substance gets cold.",
+      "right": "Freezing releases energy (ΔH = −ΔH<sub>fus</sub>) as attractions form; the surroundings receive that energy."
+    },
+    {
+      "wrong": "The enthalpy of condensation of water is +40.7 kJ/mol, the same as vaporization.",
+      "right": "It has the same size and the opposite sign: −40.7 kJ/mol."
+    },
+    {
+      "wrong": "Water at 100°C and steam at 100°C have the same energy because they have the same temperature.",
+      "right": "They have the same average kinetic energy, but steam has more potential energy: 40.7 kJ/mol more."
+    }
   ],
   "details": [
     "The temperature stays constant during a phase change only for a pure substance; mixtures and solutions melt or boil over a range of temperatures.",
     "During a phase change both phases are present together: solid and liquid at the melting point, liquid and gas at the boiling point.",
     "The melting point and the freezing point of a pure substance are the same temperature.",
-    "The boiling point depends on the external pressure; the normal boiling point is the boiling point at 1 atm (100 °C for water).",
+    "The boiling point depends on the external pressure; the normal boiling point is the boiling point at 1 atm (100°C for water).",
     "q = nΔH has no ΔT, and q = mcΔT has no ΔH: one equation per segment of the heating curve.",
-    "Molar enthalpies of fusion and vaporization are not on the equation sheet; the question gives them. Water: 6.01 kJ/mol (334 J/g) and 40.7 kJ/mol at 100 °C (2.26 kJ/g).",
-    "ΔH<sub>vap</sub> depends slightly on temperature (water: 40.7 kJ/mol at 100 °C, about 44 kJ/mol at 25 °C); use the value the question gives.",
+    "Molar enthalpies of fusion and vaporization are not on the equation sheet; the question gives them. Water: 6.01 kJ/mol (334 J/g) and 40.7 kJ/mol at 100°C (2.26 kJ/g).",
+    "ΔH<sub>vap</sub> depends slightly on temperature (water: 40.7 kJ/mol at 100°C, about 44 kJ/mol at 25°C); use the value the question gives.",
     "For the same substance ΔH<sub>vap</sub> &gt; ΔH<sub>fus</sub>, because vaporization separates the particles almost completely.",
     "At the same temperature ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub>.",
     "Evaporation (at the surface, below the boiling point) and boiling are both vaporization and both absorb ΔH<sub>vap</sub>; evaporation cools the remaining liquid because the most energetic molecules escape.",
     "On a heating curve with energy on the horizontal axis, plateau length = n × ΔH, and a steeper slope means a smaller heat capacity of that phase.",
     "Plotting against time gives the same shape when the heater supplies energy at a constant rate, so time is proportional to energy added.",
-    "Dry ice, solid CO<sub>2</sub>, sublimes at −78 °C at 1 atm instead of melting.",
+    "Dry ice, solid CO<sub>2</sub>, sublimes at −78°C at 1 atm instead of melting.",
     "Signs: q is positive for melting, vaporization and sublimation and negative for freezing, condensation and deposition."
   ],
   "exam": "<p>Multiple-choice questions show a heating or cooling curve and ask which segment corresponds to a phase change, where two phases coexist, where the average kinetic energy or the potential energy changes, or which segment requires the most energy. Others give ΔH<sub>fus</sub> or ΔH<sub>vap</sub> and ask for the heat of a phase change of a given mass, or ask for the enthalpy of the opposite change (same size, opposite sign). Free-response questions combine this topic with calorimetry and intermolecular forces: a multi-step heat calculation, an explanation of why the temperature stays constant during boiling (the energy increases potential energy by overcoming intermolecular attractions, not kinetic energy), or a comparison of ΔH<sub>vap</sub> values from the strength of intermolecular forces. To earn the points, convert grams to moles before using kJ/mol, keep every term in the same unit, give the correct sign, and say intermolecular attractions (not covalent bonds) when you explain a phase change of a molecular substance.</p>",
   "checks": [
     {
-      "q": "<p>Water is boiling at 100 °C at 1 atm and the burner continues to supply energy. Which statement describes what happens while some liquid remains?</p>",
+      "q": "<p>Water is boiling at 100°C at 1 atm and the burner continues to supply energy. Which statement describes what happens while some liquid remains?</p>",
       "choices": [
         "The temperature rises, because the molecules move faster.",
         "The temperature stays constant; the energy raises the potential energy of the molecules as the attractions between them are overcome.",
@@ -229,7 +895,7 @@
       ],
       "answer": 1,
       "rationales": [
-        "If the molecules moved faster on average the temperature would rise; during boiling the thermometer stays at 100 °C.",
+        "If the molecules moved faster on average the temperature would rise; during boiling the thermometer stays at 100°C.",
         "Correct. During a phase change the added energy overcomes intermolecular attractions, increasing potential energy while the average kinetic energy (temperature) stays constant.",
         "Energy is still being absorbed (the water keeps boiling away); it goes into potential energy instead of kinetic energy.",
         "The O–H covalent bonds stay intact during boiling; the attractions overcome are the hydrogen bonds between molecules."
@@ -237,7 +903,12 @@
     },
     {
       "q": "<p>The molar enthalpy of vaporization of ethanol is 38.6 kJ/mol. What is q when 0.250 mol of ethanol vapor condenses at its boiling point?</p>",
-      "choices": ["+9.65 kJ", "−154 kJ", "−9.65 kJ", "−38.6 kJ"],
+      "choices": [
+        "+9.65 kJ",
+        "−154 kJ",
+        "−9.65 kJ",
+        "−38.6 kJ"
+      ],
       "answer": 2,
       "rationales": [
         "The size is right, but condensation releases energy, so q is negative.",
@@ -275,8 +946,13 @@
       ]
     },
     {
-      "q": "<p>ΔH<sub>fus</sub> of water is 6.01 kJ/mol. What happens to energy when 0.500 mol of liquid water freezes at 0 °C?</p>",
-      "choices": ["3.01 kJ is absorbed by the water.", "No energy is transferred, because the temperature does not change.", "3.01 kJ is released by the water.", "12.0 kJ is released by the water."],
+      "q": "<p>ΔH<sub>fus</sub> of water is 6.01 kJ/mol. What happens to energy when 0.500 mol of liquid water freezes at 0°C?</p>",
+      "choices": [
+        "3.01 kJ is absorbed by the water.",
+        "No energy is transferred, because the temperature does not change.",
+        "3.01 kJ is released by the water.",
+        "12.0 kJ is released by the water."
+      ],
       "answer": 2,
       "rationales": [
         "Freezing is the reverse of melting: the water releases energy as attractions form; it does not absorb it.",
@@ -286,12 +962,16 @@
       ]
     },
     {
-      "q": "<p>Ice at −10 °C is heated until it becomes steam at 110 °C. Which single step requires the most energy?</p>",
-      "choices": ["Melting the ice at 0 °C", "Warming the liquid from 0 °C to 100 °C", "Vaporizing the liquid at 100 °C"],
+      "q": "<p>Ice at −10°C is heated until it becomes steam at 110°C. Which single step requires the most energy?</p>",
+      "choices": [
+        "Melting the ice at 0°C",
+        "Warming the liquid from 0°C to 100°C",
+        "Vaporizing the liquid at 100°C"
+      ],
       "answer": 2,
       "rationales": [
         "Melting needs only 6.01 kJ per mole, the smallest of the three; melting leaves the molecules touching.",
-        "Warming liquid water by 100 °C takes 18.02 g × 4.18 J/(g·°C) × 100 °C ≈ 7.5 kJ per mole, far less than vaporizing it.",
+        "Warming liquid water by 100°C takes 18.02 g × 4.18 J/(g·°C) × 100°C ≈ 7.5 kJ per mole, far less than vaporizing it.",
         "Correct. Vaporization needs 40.7 kJ per mole, more than the warming of the liquid and the melting combined, because the molecules must be separated almost completely."
       ]
     }
