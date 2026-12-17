@@ -10,13 +10,23 @@
     "Distinguish drawings of strong electrolytes, weak electrolytes and nonelectrolytes and connect them to conductivity",
     "Explain what is wrong with an incorrect particulate representation"
   ],
-  "builds": ["2.3", "2.7", "3.1", "3.7"],
+  "builds": [
+    "2.3",
+    "2.7",
+    "3.1",
+    "3.7"
+  ],
   "sections": [
     {
       "heading": "Why draw a solution at all?",
       "body": "<p>On paper, \"0.20 M CaCl<sub>2</sub>(aq)\" is just a formula and a number. A <b>particulate representation</b> (a particle drawing) turns it into a picture of what is really in the beaker: which particles exist, how many of each there are relative to one another, and how they interact with the solvent. AP questions use these pictures constantly, because a student who can draw a solution correctly has shown that they understand dissolving, concentration and intermolecular forces all at once.</p><p>A correct drawing communicates two kinds of information:</p><ul><li><b>Concentration</b>: the relative numbers of solute particles. More solute particles in the same volume means a more concentrated solution. The numbers must also agree with the formula (two Cl<sup>−</sup> for every Ca<sup>2+</sup>).</li><li><b>Interactions</b>: how the particles attract one another. Water molecules cluster around ions with a specific orientation (ion–dipole attractions), and polar molecules line up to form hydrogen bonds or dipole–dipole attractions.</li></ul><p>Many drawings leave the water molecules out so the solute particles are easy to count; the shaded background stands for the solvent. Other drawings show only a few water molecules next to one ion, to focus on the interaction. Both are fine, as long as what is drawn is correct.</p>",
-      "callout": { "kind": "key", "text": "A particle drawing of a solution must get two things right: the numbers (ratio and concentration) and the interactions (which way the solvent molecules point)." },
-      "covers": ["3.8.A.1"]
+      "callout": {
+        "kind": "key",
+        "text": "A particle drawing of a solution must get two things right: the numbers (ratio and concentration) and the interactions (which way the solvent molecules point)."
+      },
+      "covers": [
+        "3.8.A.1"
+      ]
     },
     {
       "heading": "Rule 1: draw the particles that actually exist",
@@ -26,20 +36,92 @@
           "type": "particles",
           "alt": "Three boxes, water molecules not drawn. Box 1, labeled incorrect: 4 sodium–chloride units with each Na+ stuck to a Cl−. Box 2, labeled correct NaCl(aq): 4 separate Na+ ions and 4 separate Cl− ions spread randomly. Box 3, Na2SO4(aq): 6 separate Na+ ions and 3 intact sulfate ions, each a sulfur atom bonded to four oxygen atoms.",
           "atoms": {
-            "Na": { "label": "Na<sup>+</sup>", "size": 0.8, "tone": 3 },
-            "Cl": { "label": "Cl<sup>−</sup>", "size": 1.1, "tone": 4 },
-            "S": { "label": "S", "size": 0.9, "tone": 6 },
-            "O": { "label": "O", "size": 0.7, "tone": 2 }
+            "Na": {
+              "label": "Na<sup>+</sup>",
+              "size": 0.8,
+              "tone": 3
+            },
+            "Cl": {
+              "label": "Cl<sup>−</sup>",
+              "size": 1.1,
+              "tone": 4
+            },
+            "S": {
+              "label": "S",
+              "size": 0.9,
+              "tone": 6
+            },
+            "O": {
+              "label": "O",
+              "size": 0.7,
+              "tone": 2
+            }
           },
           "boxes": [
-            { "title": "Incorrect: NaCl units", "layout": "solution", "items": [{ "mol": ["Na", "Cl"], "n": 4 }] },
-            { "title": "Correct: NaCl(aq)", "layout": "solution", "items": [{ "mol": ["Na"], "n": 4 }, { "mol": ["Cl"], "n": 4 }] },
-            { "title": "Na<sub>2</sub>SO<sub>4</sub>(aq)", "layout": "solution", "items": [{ "mol": ["Na"], "n": 6 }, { "mol": ["S", "O", "O", "O", "O"], "n": 3, "shape": "tetra" }] }
+            {
+              "title": "Incorrect: NaCl units",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Na",
+                    "Cl"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "Correct: NaCl(aq)",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "Na<sub>2</sub>SO<sub>4</sub>(aq)",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "S",
+                    "O",
+                    "O",
+                    "O",
+                    "O"
+                  ],
+                  "n": 3,
+                  "shape": "tetra"
+                }
+              ]
+            }
           ]
         }
       ],
-      "callout": { "kind": "warning", "text": "Dissolving a salt separates ions from one another; it never breaks the covalent bonds inside a polyatomic ion, and it never turns Cl<sup>−</sup> ions into Cl<sub>2</sub> molecules." },
-      "covers": ["3.8.A.1"]
+      "callout": {
+        "kind": "warning",
+        "text": "Dissolving a salt separates ions from one another; it never breaks the covalent bonds inside a polyatomic ion, and it never turns Cl<sup>−</sup> ions into Cl<sub>2</sub> molecules."
+      },
+      "covers": [
+        "3.8.A.1"
+      ]
     },
     {
       "heading": "Rule 2: the numbers must match the formula and the concentration",
@@ -49,19 +131,87 @@
           "type": "particles",
           "alt": "Three boxes of equal volume, water molecules not drawn. 0.10 M NaCl: 3 Na+ and 3 Cl−. 0.20 M NaCl: 6 Na+ and 6 Cl−, twice as many of each. 0.10 M CaCl2: 3 Ca2+ and 6 Cl−, twice as many chloride ions as calcium ions.",
           "atoms": {
-            "Na": { "label": "Na<sup>+</sup>", "size": 0.8, "tone": 3 },
-            "Cl": { "label": "Cl<sup>−</sup>", "size": 1.1, "tone": 4 },
-            "Ca": { "label": "Ca<sup>2+</sup>", "size": 0.95, "tone": 5 }
+            "Na": {
+              "label": "Na<sup>+</sup>",
+              "size": 0.8,
+              "tone": 3
+            },
+            "Cl": {
+              "label": "Cl<sup>−</sup>",
+              "size": 1.1,
+              "tone": 4
+            },
+            "Ca": {
+              "label": "Ca<sup>2+</sup>",
+              "size": 0.95,
+              "tone": 5
+            }
           },
           "boxes": [
-            { "title": "0.10 M NaCl", "layout": "solution", "items": [{ "mol": ["Na"], "n": 3 }, { "mol": ["Cl"], "n": 3 }] },
-            { "title": "0.20 M NaCl", "layout": "solution", "items": [{ "mol": ["Na"], "n": 6 }, { "mol": ["Cl"], "n": 6 }] },
-            { "title": "0.10 M CaCl<sub>2</sub>", "layout": "solution", "items": [{ "mol": ["Ca"], "n": 3 }, { "mol": ["Cl"], "n": 6 }] }
+            {
+              "title": "0.10 M NaCl",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "title": "0.20 M NaCl",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "0.10 M CaCl<sub>2</sub>",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Ca"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 6
+                }
+              ]
+            }
           ]
         }
       ],
-      "callout": { "kind": "tip", "text": "Before judging any drawing, write the dissociation equation (CaCl<sub>2</sub> → Ca<sup>2+</sup> + 2 Cl<sup>−</sup>) and count: ratio, charge balance, and total particles for the volume shown." },
-      "covers": ["3.8.A.1"]
+      "callout": {
+        "kind": "tip",
+        "text": "Before judging any drawing, write the dissociation equation (CaCl<sub>2</sub> → Ca<sup>2+</sup> + 2 Cl<sup>−</sup>) and count: ratio, charge balance, and total particles for the volume shown."
+      },
+      "covers": [
+        "3.8.A.1"
+      ]
     },
     {
       "heading": "Rule 3: water points its oppositely charged end at each ion",
@@ -74,32 +224,250 @@
             {
               "label": "Na<sup>+</sup>: O atoms toward the cation",
               "atoms": [
-                { "el": "Na", "x": 0, "y": 0, "charge": "+" },
-                { "el": "O", "x": 1.4, "y": 0, "lp": 2 }, { "el": "H", "x": 2.0, "y": 0.8 }, { "el": "H", "x": 2.0, "y": -0.8 },
-                { "el": "O", "x": -1.4, "y": 0, "lp": 2 }, { "el": "H", "x": -2.0, "y": 0.8 }, { "el": "H", "x": -2.0, "y": -0.8 },
-                { "el": "O", "x": 0, "y": 1.4, "lp": 2 }, { "el": "H", "x": 0.8, "y": 2.0 }, { "el": "H", "x": -0.8, "y": 2.0 },
-                { "el": "O", "x": 0, "y": -1.4, "lp": 2 }, { "el": "H", "x": 0.8, "y": -2.0 }, { "el": "H", "x": -0.8, "y": -2.0 }
+                {
+                  "el": "Na",
+                  "x": 0,
+                  "y": 0,
+                  "charge": "+"
+                },
+                {
+                  "el": "O",
+                  "x": 1.4,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": 2.0,
+                  "y": 0.8
+                },
+                {
+                  "el": "H",
+                  "x": 2.0,
+                  "y": -0.8
+                },
+                {
+                  "el": "O",
+                  "x": -1.4,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": -2.0,
+                  "y": 0.8
+                },
+                {
+                  "el": "H",
+                  "x": -2.0,
+                  "y": -0.8
+                },
+                {
+                  "el": "O",
+                  "x": 0,
+                  "y": 1.4,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": 0.8,
+                  "y": 2.0
+                },
+                {
+                  "el": "H",
+                  "x": -0.8,
+                  "y": 2.0
+                },
+                {
+                  "el": "O",
+                  "x": 0,
+                  "y": -1.4,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": 0.8,
+                  "y": -2.0
+                },
+                {
+                  "el": "H",
+                  "x": -0.8,
+                  "y": -2.0
+                }
               ],
-              "bonds": [[1, 2, 1], [1, 3, 1], [4, 5, 1], [4, 6, 1], [7, 8, 1], [7, 9, 1], [10, 11, 1], [10, 12, 1]],
+              "bonds": [
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  5,
+                  1
+                ],
+                [
+                  4,
+                  6,
+                  1
+                ],
+                [
+                  7,
+                  8,
+                  1
+                ],
+                [
+                  7,
+                  9,
+                  1
+                ],
+                [
+                  10,
+                  11,
+                  1
+                ],
+                [
+                  10,
+                  12,
+                  1
+                ]
+              ],
               "bracket": "+"
             },
             {
               "label": "Cl<sup>−</sup>: H atoms toward the anion",
               "atoms": [
-                { "el": "Cl", "x": 0, "y": 0, "lp": 4, "charge": "−" },
-                { "el": "H", "x": 1.3, "y": 0 }, { "el": "O", "x": 2.3, "y": 0, "lp": 2 }, { "el": "H", "x": 2.6, "y": 0.95 },
-                { "el": "H", "x": -1.3, "y": 0 }, { "el": "O", "x": -2.3, "y": 0, "lp": 2 }, { "el": "H", "x": -2.6, "y": -0.95 },
-                { "el": "H", "x": 0, "y": 1.3 }, { "el": "O", "x": 0, "y": 2.3, "lp": 2 }, { "el": "H", "x": -0.95, "y": 2.6 },
-                { "el": "H", "x": 0, "y": -1.3 }, { "el": "O", "x": 0, "y": -2.3, "lp": 2 }, { "el": "H", "x": 0.95, "y": -2.6 }
+                {
+                  "el": "Cl",
+                  "x": 0,
+                  "y": 0,
+                  "lp": 4,
+                  "charge": "−"
+                },
+                {
+                  "el": "H",
+                  "x": 1.3,
+                  "y": 0
+                },
+                {
+                  "el": "O",
+                  "x": 2.3,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": 2.6,
+                  "y": 0.95
+                },
+                {
+                  "el": "H",
+                  "x": -1.3,
+                  "y": 0
+                },
+                {
+                  "el": "O",
+                  "x": -2.3,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": -2.6,
+                  "y": -0.95
+                },
+                {
+                  "el": "H",
+                  "x": 0,
+                  "y": 1.3
+                },
+                {
+                  "el": "O",
+                  "x": 0,
+                  "y": 2.3,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": -0.95,
+                  "y": 2.6
+                },
+                {
+                  "el": "H",
+                  "x": 0,
+                  "y": -1.3
+                },
+                {
+                  "el": "O",
+                  "x": 0,
+                  "y": -2.3,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": 0.95,
+                  "y": -2.6
+                }
               ],
-              "bonds": [[1, 2, 1], [2, 3, 1], [4, 5, 1], [5, 6, 1], [7, 8, 1], [8, 9, 1], [10, 11, 1], [11, 12, 1]],
+              "bonds": [
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  1
+                ],
+                [
+                  4,
+                  5,
+                  1
+                ],
+                [
+                  5,
+                  6,
+                  1
+                ],
+                [
+                  7,
+                  8,
+                  1
+                ],
+                [
+                  8,
+                  9,
+                  1
+                ],
+                [
+                  10,
+                  11,
+                  1
+                ],
+                [
+                  11,
+                  12,
+                  1
+                ]
+              ],
               "bracket": "−"
             }
           ]
         }
       ],
-      "callout": { "kind": "warning", "text": "The most common drawing error on the exam: hydrogen atoms pointing at a cation, or oxygen pointing at an anion. Opposite partial charge always faces the ion." },
-      "covers": ["3.8.A.1"]
+      "callout": {
+        "kind": "warning",
+        "text": "The most common drawing error on the exam: hydrogen atoms pointing at a cation, or oxygen pointing at an anion. Opposite partial charge always faces the ion."
+      },
+      "covers": [
+        "3.8.A.1"
+      ]
     },
     {
       "heading": "Interactions with dissolved molecules",
@@ -112,22 +480,98 @@
             {
               "label": "Hydrogen bond: methanol O–H ··· O of water",
               "atoms": [
-                { "el": "O", "x": 0, "y": 0, "lp": 2 },
-                { "el": "H", "x": 1.0, "y": 0 },
-                { "el": "C", "x": -0.5, "y": 0.87 },
-                { "el": "H", "x": -1.5, "y": 0.87 },
-                { "el": "H", "x": -0.5, "y": 1.87 },
-                { "el": "H", "x": 0.3, "y": 1.47 },
-                { "el": "O", "x": 2.4, "y": 0, "lp": 2 },
-                { "el": "H", "x": 3.0, "y": 0.8 },
-                { "el": "H", "x": 3.0, "y": -0.8 }
+                {
+                  "el": "O",
+                  "x": 0,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": 1.0,
+                  "y": 0
+                },
+                {
+                  "el": "C",
+                  "x": -0.5,
+                  "y": 0.87
+                },
+                {
+                  "el": "H",
+                  "x": -1.5,
+                  "y": 0.87
+                },
+                {
+                  "el": "H",
+                  "x": -0.5,
+                  "y": 1.87
+                },
+                {
+                  "el": "H",
+                  "x": 0.3,
+                  "y": 1.47
+                },
+                {
+                  "el": "O",
+                  "x": 2.4,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": 3.0,
+                  "y": 0.8
+                },
+                {
+                  "el": "H",
+                  "x": 3.0,
+                  "y": -0.8
+                }
               ],
-              "bonds": [[0, 1, 1], [0, 2, 1], [2, 3, 1], [2, 4, 1], [2, 5, 1], [6, 7, 1], [6, 8, 1]]
+              "bonds": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  3,
+                  1
+                ],
+                [
+                  2,
+                  4,
+                  1
+                ],
+                [
+                  2,
+                  5,
+                  1
+                ],
+                [
+                  6,
+                  7,
+                  1
+                ],
+                [
+                  6,
+                  8,
+                  1
+                ]
+              ]
             }
           ]
         }
       ],
-      "covers": ["3.8.A.1"]
+      "covers": [
+        "3.8.A.1"
+      ]
     },
     {
       "heading": "Strong electrolytes, weak electrolytes and nonelectrolytes",
@@ -137,27 +581,110 @@
           "type": "particles",
           "alt": "Three boxes at the same concentration, water molecules not drawn. HCl(aq), strong electrolyte: 5 hydronium ions and 5 chloride ions, no HCl molecules. HF(aq), weak electrolyte: 5 intact HF molecules plus 1 hydronium ion and 1 fluoride ion. CH3OH(aq), nonelectrolyte: 6 intact methanol molecules and no ions.",
           "atoms": {
-            "Hy": { "label": "H<sub>3</sub>O<sup>+</sup>", "size": 1.0, "tone": 3 },
-            "Cl": { "label": "Cl<sup>−</sup>", "size": 1.1, "tone": 4 },
-            "F": { "label": "F", "size": 0.9, "tone": 5 },
-            "H": { "label": "H", "size": 0.6, "tone": 1 },
-            "Fm": { "label": "F<sup>−</sup>", "size": 0.95, "tone": 6 },
-            "Me": { "label": "CH<sub>3</sub>OH", "size": 1.3, "tone": 2 }
+            "Hy": {
+              "label": "H<sub>3</sub>O<sup>+</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "Cl": {
+              "label": "Cl<sup>−</sup>",
+              "size": 1.1,
+              "tone": 4
+            },
+            "F": {
+              "label": "F",
+              "size": 0.9,
+              "tone": 5
+            },
+            "H": {
+              "label": "H",
+              "size": 0.6,
+              "tone": 1
+            },
+            "Fm": {
+              "label": "F<sup>−</sup>",
+              "size": 0.95,
+              "tone": 6
+            },
+            "Me": {
+              "label": "CH<sub>3</sub>OH",
+              "size": 1.3,
+              "tone": 2
+            }
           },
           "boxes": [
-            { "title": "HCl(aq): strong", "layout": "solution", "items": [{ "mol": ["Hy"], "n": 5 }, { "mol": ["Cl"], "n": 5 }] },
-            { "title": "HF(aq): weak", "layout": "solution", "items": [{ "mol": ["F", "H"], "n": 5 }, { "mol": ["Hy"], "n": 1 }, { "mol": ["Fm"], "n": 1 }] },
-            { "title": "CH<sub>3</sub>OH(aq): nonelectrolyte", "layout": "solution", "items": [{ "mol": ["Me"], "n": 6 }] }
+            {
+              "title": "HCl(aq): strong",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Hy"
+                  ],
+                  "n": 5
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 5
+                }
+              ]
+            },
+            {
+              "title": "HF(aq): weak",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "F",
+                    "H"
+                  ],
+                  "n": 5
+                },
+                {
+                  "mol": [
+                    "Hy"
+                  ],
+                  "n": 1
+                },
+                {
+                  "mol": [
+                    "Fm"
+                  ],
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "title": "CH<sub>3</sub>OH(aq): nonelectrolyte",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Me"
+                  ],
+                  "n": 6
+                }
+              ]
+            }
           ]
         }
       ],
-      "covers": ["3.8.A.1"]
+      "covers": [
+        "3.8.A.1"
+      ]
     },
     {
       "heading": "Checking any drawing: a five-point inspection",
       "body": "<p>Whether you are drawing a solution or choosing between four drawings, run the same inspection. Each point comes from one idea of this lesson:</p><ol><li><b>Right particles?</b> Separate ions for a soluble ionic compound; intact polyatomic ions; intact molecules for a molecular solute; mostly molecules and a few ions for a weak acid or base.</li><li><b>Right ratio?</b> The counts match the subscripts (one Al<sup>3+</sup> for every three NO<sub>3</sub><sup>−</sup>).</li><li><b>Charge balanced?</b> Total + charge drawn = total − charge drawn.</li><li><b>Right amount for the volume?</b> Compare boxes only after checking the volumes they represent; dilution keeps the number of particles but spreads them out; mixing two solutions puts all their particles into the combined volume.</li><li><b>Right orientation?</b> Water O toward cations, water H toward anions; hydrogen bonds drawn from an H on N, O or F to a lone pair on N, O or F.</li></ol><p>Also check that the solute particles are spread randomly and evenly through the solvent: a solution is homogeneous (topic 3.7), so a drawing with all the ions crowded on one side does not represent a solution. A drawing with solid crystals at the bottom shows a saturated solution with undissolved solid, a heterogeneous mixture.</p>",
-      "callout": { "kind": "exam", "text": "When asked to draw, include a key (which circle is which particle), keep the counts exact, and show at least a few water molecules correctly oriented if the question mentions interactions." },
-      "covers": ["3.8.A.1"]
+      "callout": {
+        "kind": "exam",
+        "text": "When asked to draw, include a key (which circle is which particle), keep the counts exact, and show at least a few water molecules correctly oriented if the question mentions interactions."
+      },
+      "covers": [
+        "3.8.A.1"
+      ]
     }
   ],
   "equations": [
@@ -230,17 +757,50 @@
     }
   ],
   "terms": [
-    { "term": "particulate representation", "def": "A drawing of a sample at the level of atoms, ions and molecules, showing which particles are present, their relative numbers and how they interact." },
-    { "term": "dissociation", "def": "The separation of an ionic compound into independent ions as it dissolves; polyatomic ions stay intact." },
-    { "term": "ion–dipole interaction", "def": "The Coulombic attraction between an ion and the oppositely charged end of a polar molecule such as water." },
-    { "term": "hydration shell", "def": "The cluster of water molecules that surrounds a dissolved ion, each oriented with its oppositely charged end toward the ion." },
-    { "term": "solvation (hydration)", "def": "The surrounding of dissolved particles by solvent molecules; called hydration when the solvent is water." },
-    { "term": "partial charge (δ+, δ−)", "def": "A fraction of a charge on an atom in a polar bond; in water, δ− on O and δ+ on each H." },
-    { "term": "electrolyte", "def": "A solute that produces ions in solution, so the solution conducts electricity." },
-    { "term": "strong electrolyte", "def": "A solute that is essentially completely converted to ions in solution: soluble ionic compounds and strong acids." },
-    { "term": "weak electrolyte", "def": "A solute that forms only a small fraction of ions in solution, existing mostly as intact molecules: weak acids and weak bases." },
-    { "term": "nonelectrolyte", "def": "A solute that dissolves as neutral molecules and forms no ions, so its solution does not conduct (sugar, ethanol)." },
-    { "term": "hydronium ion (H<sub>3</sub>O<sup>+</sup>)", "def": "The ion formed when an acid transfers H<sup>+</sup> to a water molecule; drawn instead of a bare H<sup>+</sup> in acid solutions." }
+    {
+      "term": "particulate representation",
+      "def": "A drawing of a sample at the level of atoms, ions and molecules, showing which particles are present, their relative numbers and how they interact."
+    },
+    {
+      "term": "dissociation",
+      "def": "The separation of an ionic compound into independent ions as it dissolves; polyatomic ions stay intact."
+    },
+    {
+      "term": "ion–dipole interaction",
+      "def": "The Coulombic attraction between an ion and the oppositely charged end of a polar molecule such as water."
+    },
+    {
+      "term": "hydration shell",
+      "def": "The cluster of water molecules that surrounds a dissolved ion, each oriented with its oppositely charged end toward the ion."
+    },
+    {
+      "term": "solvation (hydration)",
+      "def": "The surrounding of dissolved particles by solvent molecules; called hydration when the solvent is water."
+    },
+    {
+      "term": "partial charge (δ+, δ−)",
+      "def": "A fraction of a charge on an atom in a polar bond; in water, δ− on O and δ+ on each H."
+    },
+    {
+      "term": "electrolyte",
+      "def": "A solute that produces ions in solution, so the solution conducts electricity."
+    },
+    {
+      "term": "strong electrolyte",
+      "def": "A solute that is essentially completely converted to ions in solution: soluble ionic compounds and strong acids."
+    },
+    {
+      "term": "weak electrolyte",
+      "def": "A solute that forms only a small fraction of ions in solution, existing mostly as intact molecules: weak acids and weak bases."
+    },
+    {
+      "term": "nonelectrolyte",
+      "def": "A solute that dissolves as neutral molecules and forms no ions, so its solution does not conduct (sugar, ethanol)."
+    },
+    {
+      "term": "hydronium ion (H<sub>3</sub>O<sup>+</sup>)",
+      "def": "H<sub>3</sub>O<sup>+</sup>, the ion formed when an acid transfers H<sup>+</sup> to a water molecule; usually drawn in place of a bare H<sup>+</sup>, although H<sup>+</sup>(aq) is an accepted shorthand."
+    }
   ],
   "examples": [
     {
@@ -251,14 +811,69 @@
           "type": "particles",
           "alt": "Two boxes of equal volume, water molecules not drawn. Left, 0.10 M KCl: 3 K+ ions and 3 Cl− ions. Right, 0.20 M K2SO4: 12 K+ ions and 6 intact sulfate ions, each a sulfur atom bonded to four oxygen atoms.",
           "atoms": {
-            "K": { "label": "K<sup>+</sup>", "size": 0.9, "tone": 3 },
-            "Cl": { "label": "Cl<sup>−</sup>", "size": 1.1, "tone": 4 },
-            "S": { "label": "S", "size": 0.8, "tone": 6 },
-            "O": { "label": "O", "size": 0.6, "tone": 2 }
+            "K": {
+              "label": "K<sup>+</sup>",
+              "size": 0.9,
+              "tone": 3
+            },
+            "Cl": {
+              "label": "Cl<sup>−</sup>",
+              "size": 1.1,
+              "tone": 4
+            },
+            "S": {
+              "label": "S",
+              "size": 0.8,
+              "tone": 6
+            },
+            "O": {
+              "label": "O",
+              "size": 0.6,
+              "tone": 2
+            }
           },
           "boxes": [
-            { "title": "0.10 M KCl", "layout": "solution", "items": [{ "mol": ["K"], "n": 3 }, { "mol": ["Cl"], "n": 3 }] },
-            { "title": "0.20 M K<sub>2</sub>SO<sub>4</sub>", "layout": "solution", "items": [{ "mol": ["K"], "n": 12 }, { "mol": ["S", "O", "O", "O", "O"], "n": 6, "shape": "tetra" }] }
+            {
+              "title": "0.10 M KCl",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "K"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "title": "0.20 M K<sub>2</sub>SO<sub>4</sub>",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "K"
+                  ],
+                  "n": 12
+                },
+                {
+                  "mol": [
+                    "S",
+                    "O",
+                    "O",
+                    "O",
+                    "O"
+                  ],
+                  "n": 6,
+                  "shape": "tetra"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -302,16 +917,107 @@
           "type": "particles",
           "alt": "Three boxes, water not drawn. Box A, 50 mL NaCl: 4 Na+ and 4 Cl−. Box B, 50 mL KNO3: 4 K+ and 4 intact nitrate ions, each a nitrogen bonded to three oxygens. Box C, any 50 mL of the 100 mL mixture: 2 Na+, 2 Cl−, 2 K+ and 2 nitrate ions.",
           "atoms": {
-            "Na": { "label": "Na<sup>+</sup>", "size": 0.8, "tone": 3 },
-            "Cl": { "label": "Cl<sup>−</sup>", "size": 1.1, "tone": 4 },
-            "K": { "label": "K<sup>+</sup>", "size": 0.95, "tone": 5 },
-            "N": { "label": "N", "size": 0.75, "tone": 6 },
-            "O": { "label": "O", "size": 0.6, "tone": 2 }
+            "Na": {
+              "label": "Na<sup>+</sup>",
+              "size": 0.8,
+              "tone": 3
+            },
+            "Cl": {
+              "label": "Cl<sup>−</sup>",
+              "size": 1.1,
+              "tone": 4
+            },
+            "K": {
+              "label": "K<sup>+</sup>",
+              "size": 0.95,
+              "tone": 5
+            },
+            "N": {
+              "label": "N",
+              "size": 0.75,
+              "tone": 6
+            },
+            "O": {
+              "label": "O",
+              "size": 0.6,
+              "tone": 2
+            }
           },
           "boxes": [
-            { "title": "A: 50 mL NaCl", "layout": "solution", "items": [{ "mol": ["Na"], "n": 4 }, { "mol": ["Cl"], "n": 4 }] },
-            { "title": "B: 50 mL KNO<sub>3</sub>", "layout": "solution", "items": [{ "mol": ["K"], "n": 4 }, { "mol": ["N", "O", "O", "O"], "n": 4, "shape": "trigonal" }] },
-            { "title": "C: 50 mL of the mixture", "layout": "solution", "items": [{ "mol": ["Na"], "n": 2 }, { "mol": ["Cl"], "n": 2 }, { "mol": ["K"], "n": 2 }, { "mol": ["N", "O", "O", "O"], "n": 2, "shape": "trigonal" }] }
+            {
+              "title": "A: 50 mL NaCl",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "B: 50 mL KNO<sub>3</sub>",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "K"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "N",
+                    "O",
+                    "O",
+                    "O"
+                  ],
+                  "n": 4,
+                  "shape": "trigonal"
+                }
+              ]
+            },
+            {
+              "title": "C: 50 mL of the mixture",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "K"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "N",
+                    "O",
+                    "O",
+                    "O"
+                  ],
+                  "n": 2,
+                  "shape": "trigonal"
+                }
+              ]
+            }
           ]
         }
       ],
@@ -325,20 +1031,45 @@
     }
   ],
   "mistakes": [
-    { "wrong": "Drawing dissolved NaCl as Na–Cl pairs, or CaCl<sub>2</sub> as CaCl<sub>2</sub> units.", "right": "A soluble ionic compound is drawn as separate ions, each surrounded by water." },
-    { "wrong": "Drawing the chloride ions of CaCl<sub>2</sub>(aq) as a Cl<sub>2</sub> molecule.", "right": "Two separate Cl<sup>−</sup> ions; Cl<sub>2</sub> is a different substance." },
-    { "wrong": "Breaking NO<sub>3</sub><sup>−</sup> or SO<sub>4</sub><sup>2−</sup> into separate atoms in the drawing.", "right": "Polyatomic ions stay intact; only the ionic attractions between ions are overcome." },
-    { "wrong": "Pointing water's H atoms toward a cation, or its O atom toward an anion.", "right": "Opposite partial charges face the ion: O (δ−) toward cations, H (δ+) toward anions." },
-    { "wrong": "Drawing a weak acid such as HF as completely ionized (or as not ionized at all).", "right": "Mostly intact HF molecules with a few H<sub>3</sub>O<sup>+</sup> and an equal number of F<sup>−</sup>." },
-    { "wrong": "Drawing sugar or ethanol as ions because they dissolve in water.", "right": "Molecular nonelectrolytes dissolve as intact molecules; their covalent bonds do not break." },
-    { "wrong": "Comparing particle counts in boxes that represent different volumes.", "right": "Compare M × V: concentration comparisons need equal volumes or an adjustment for volume." },
-    { "wrong": "After a dilution, drawing fewer total solute particles in the whole solution.", "right": "Dilution keeps the same number of solute particles; only the number per unit volume decreases." }
+    {
+      "wrong": "Drawing dissolved NaCl as Na–Cl pairs, or CaCl<sub>2</sub> as CaCl<sub>2</sub> units.",
+      "right": "A soluble ionic compound is drawn as separate ions, each surrounded by water."
+    },
+    {
+      "wrong": "Drawing the chloride ions of CaCl<sub>2</sub>(aq) as a Cl<sub>2</sub> molecule.",
+      "right": "Two separate Cl<sup>−</sup> ions; Cl<sub>2</sub> is a different substance."
+    },
+    {
+      "wrong": "Breaking NO<sub>3</sub><sup>−</sup> or SO<sub>4</sub><sup>2−</sup> into separate atoms in the drawing.",
+      "right": "Polyatomic ions stay intact; only the ionic attractions between ions are overcome."
+    },
+    {
+      "wrong": "Pointing water's H atoms toward a cation, or its O atom toward an anion.",
+      "right": "Opposite partial charges face the ion: O (δ−) toward cations, H (δ+) toward anions."
+    },
+    {
+      "wrong": "Drawing a weak acid such as HF as completely ionized (or as not ionized at all).",
+      "right": "Mostly intact HF molecules with a few H<sub>3</sub>O<sup>+</sup> and an equal number of F<sup>−</sup>."
+    },
+    {
+      "wrong": "Drawing sugar or ethanol as ions because they dissolve in water.",
+      "right": "Molecular nonelectrolytes dissolve as intact molecules; their covalent bonds do not break."
+    },
+    {
+      "wrong": "Comparing particle counts in boxes that represent different volumes.",
+      "right": "Compare M × V: concentration comparisons need equal volumes or an adjustment for volume."
+    },
+    {
+      "wrong": "After a dilution, drawing fewer total solute particles in the whole solution.",
+      "right": "Dilution keeps the same number of solute particles; only the number per unit volume decreases."
+    }
   ],
   "details": [
     "Water molecules are often omitted from solution drawings to make the solute countable; the shaded background represents the solvent, and the question will say so.",
     "Water's O has two lone pairs and a δ− charge; each H has a δ+ charge. Cation: O inward. Anion: H inward.",
     "Smaller, more highly charged ions attract water more strongly (Coulomb's law), so Al<sup>3+</sup> and Mg<sup>2+</sup> hold their hydration shells more tightly than Na<sup>+</sup> or K<sup>+</sup>.",
-    "Acid solutions are drawn with H<sub>3</sub>O<sup>+</sup> (hydronium), not bare H<sup>+</sup>, when the question asks for the species present.",
+    "Draw relative ion sizes sensibly: a cation is smaller than its neutral atom and an anion larger, so Cl<sup>−</sup> is drawn larger than Na<sup>+</sup>, and K<sup>+</sup> larger than Na<sup>+</sup>. A key should say which circle is which.",
+    "In an acid solution the hydrated proton may be written H<sub>3</sub>O<sup>+</sup> or H<sup>+</sup>(aq); both are accepted on the AP exam, but drawings usually show H<sub>3</sub>O<sup>+</sup> because a bare proton never exists on its own in water.",
     "Strong acids to know as strong electrolytes: HCl, HBr, HI, HNO<sub>3</sub>, H<sub>2</sub>SO<sub>4</sub> (first ionization), HClO<sub>4</sub>; the rest of the common acids, such as HF and CH<sub>3</sub>COOH, are weak.",
     "In a weak-acid drawing, the number of H<sub>3</sub>O<sup>+</sup> equals the number of conjugate-base anions (one of each forms per molecule that reacts).",
     "A hydrogen bond is drawn as a dashed line from an H (bonded to N, O or F) to a lone pair on an N, O or F of a neighboring molecule, roughly collinear with the covalent bond to the H.",
@@ -396,12 +1127,16 @@
     },
     {
       "q": "<p>A box representing 100 mL of a 0.30 M solution contains 9 solute particles. Water is added until the total volume is 300 mL. How many solute particles are in a box representing 100 mL of the new solution?</p>",
-      "choices": ["9", "3", "27"],
+      "choices": [
+        "9",
+        "3",
+        "27"
+      ],
       "answer": 1,
       "rationales": [
         "The whole solution still has the same number of solute particles, but they are spread through three times the volume, so each 100 mL holds fewer.",
         "Correct. The volume tripled with no new solute, so the concentration fell to 0.10 M and each 100 mL holds 9 ÷ 3 = 3 particles.",
-        "Adding water does not add solute. 27 is the total in the original box times three, the reverse of a dilution."
+        "Adding water does not add solute. 27 comes from multiplying by the dilution factor (9 × 3) instead of dividing: more volume means fewer particles per 100 mL, not more."
       ]
     },
     {
@@ -416,6 +1151,22 @@
         "Methanol is a molecular nonelectrolyte: dissolving overcomes intermolecular forces, not the covalent C–O bond, so no ions form.",
         "Correct. Methanol dissolves as whole molecules spread evenly; its O–H hydrogen bonds to water's O, and water's H bonds to methanol's O lone pairs.",
         "Methanol has an O–H group, so it forms hydrogen bonds with water (much stronger than dispersion alone), and a solution is uniform, not clustered."
+      ]
+    },
+    {
+      "q": "<p>A box representing 50 mL of 0.20 M KCl(aq) shows 4 K<sup>+</sup> and 4 Cl<sup>−</sup>. It is mixed with 50 mL of 0.20 M NaCl(aq), and no reaction occurs. Which drawing correctly represents 50 mL of the mixture?</p>",
+      "choices": [
+        "4 K<sup>+</sup>, 4 Na<sup>+</sup> and 8 Cl<sup>−</sup>",
+        "2 K<sup>+</sup>, 2 Na<sup>+</sup> and 2 Cl<sup>−</sup>",
+        "2 K<sup>+</sup>, 2 Na<sup>+</sup> and 4 Cl<sup>−</sup>",
+        "4 K<sup>+</sup>, 4 Na<sup>+</sup> and 4 Cl<sup>−</sup>"
+      ],
+      "answer": 2,
+      "rationales": [
+        "These are all the ions in the whole 100 mL mixture. A box showing only 50 mL holds half of them, because each solution has diluted the other.",
+        "Charge is not balanced (+4 against −2). Chloride comes from both solutions, so there are as many Cl<sup>−</sup> as K<sup>+</sup> and Na<sup>+</sup> combined.",
+        "Correct. The mixture holds 4 K<sup>+</sup>, 4 Na<sup>+</sup> and 8 Cl<sup>−</sup> in 100 mL, so any 50 mL holds half: 2 K<sup>+</sup>, 2 Na<sup>+</sup> and 4 Cl<sup>−</sup> (+4 and −4). [Cl<sup>−</sup>] stays 0.20 M, while each cation is diluted to 0.10 M.",
+        "Charge is not balanced (+8 against −4), and the counts ignore that the mixture fills twice the volume of the box."
       ]
     }
   ],

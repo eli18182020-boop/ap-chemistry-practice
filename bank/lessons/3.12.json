@@ -1,1717 +1,1734 @@
 {
-  "kind": "lesson",
-  "topic": "3.12",
-  "minutes": 35,
-  "hook": "A dim violet flashlight can make a glow-in-the-dark sticker shine, but the brightest red lamp cannot. Why does the color of light, and not its brightness, decide what light can do to atoms and molecules?",
-  "goals": [
-    "Calculate the frequency, wavelength and energy of a photon from any one of them using c = λν and E = hν",
-    "Convert between the energy of one photon (J) and the energy of a mole of photons (kJ/mol)",
-    "Explain that an atom or molecule that absorbs (or emits) a photon gains (or loses) exactly the photon's energy",
-    "Calculate the wavelength of light absorbed or emitted in a transition between two given energy levels",
-    "Explain the photoelectric effect by comparing photon energy with the binding energy of an electron",
-    "Justify why brightness changes the number of photons but not the energy of each photon"
-  ],
-  "builds": [
-    "1.6",
-    "3.11"
-  ],
-  "sections": [
+ "kind": "lesson",
+ "topic": "3.12",
+ "minutes": 35,
+ "hook": "A dim violet flashlight can make a glow-in-the-dark sticker shine, but the brightest red lamp cannot. Why does the color of light, and not its brightness, decide what light can do to atoms and molecules?",
+ "goals": [
+  "Calculate the frequency, wavelength and energy of a photon from any one of them using c = λν and E = hν",
+  "Convert between the energy of one photon (J) and the energy of a mole of photons (kJ/mol)",
+  "Explain that an atom or molecule that absorbs (or emits) a photon gains (or loses) exactly the photon's energy",
+  "Calculate the wavelength of light absorbed or emitted in a transition between two given energy levels",
+  "Explain the photoelectric effect by comparing photon energy with the binding energy of an electron",
+  "Justify why brightness changes the number of photons but not the energy of each photon"
+ ],
+ "builds": [
+  "1.6",
+  "3.11"
+ ],
+ "sections": [
+  {
+   "heading": "Light as a wave: wavelength, frequency and one fixed speed",
+   "body": "<p>Start with what you can picture. Light is an <b>electromagnetic wave</b>: an electric field (and a magnetic field with it) that rises and falls in a repeating pattern as it travels. Every repeating wave has two numbers that describe it:</p><ul><li>The <b>wavelength</b>, λ (lambda): the distance from one crest to the next, in meters. Visible light has wavelengths of about 400 to 700 nm (1 nm = 10<sup>−9</sup> m).</li><li>The <b>frequency</b>, ν (nu): how many crests pass a fixed point each second, in s<sup>−1</sup> (also called hertz, Hz).</li></ul><p>In a vacuum all light, of every color and every region of the spectrum, travels at the same speed: c = 2.998 × 10<sup>8</sup> m/s. That single fact links the two numbers. Picture a train of crests sliding past you at a fixed speed. If the crests are spaced far apart (long λ), only a few reach you each second (low ν). If they are packed close together (short λ), many reach you each second (high ν). In the graph both waves move at the same speed, but violet light fits 3.5 full wavelengths into the distance where red light fits only 2, so violet light has the higher frequency.</p><p>Put numbers on it: each crest that passes carries the wave forward by one wavelength, and ν crests pass per second, so in one second the wave moves λ × ν meters. That distance per second is the speed of light: <b>c = λν</b>. Because c is a constant, λ and ν are <b>inversely proportional</b>: double one and the other halves.</p>",
+   "figures": [
     {
-      "heading": "Light as a wave: wavelength, frequency and one fixed speed",
-      "body": "<p>Start with what you can picture. Light is an <b>electromagnetic wave</b>: an electric field (and a magnetic field with it) that rises and falls in a repeating pattern as it travels. Every repeating wave has two numbers that describe it:</p><ul><li>The <b>wavelength</b>, λ (lambda): the distance from one crest to the next, in meters. Visible light has wavelengths of about 400 to 700 nm (1 nm = 10<sup>−9</sup> m).</li><li>The <b>frequency</b>, ν (nu): how many crests pass a fixed point each second, in s<sup>−1</sup> (also called hertz, Hz).</li></ul><p>In a vacuum all light, of every color and every region of the spectrum, travels at the same speed: c = 2.998 × 10<sup>8</sup> m/s. That single fact links the two numbers. Picture a train of crests sliding past you at a fixed speed. If the crests are spaced far apart (long λ), only a few reach you each second (low ν). If they are packed close together (short λ), many reach you each second (high ν). In the graph both waves move at the same speed, but violet light fits 3.5 crests into the distance where red light fits 2, so violet light has the higher frequency.</p><p>Put numbers on it: each crest that passes carries the wave forward by one wavelength, and ν crests pass per second, so in one second the wave moves λ × ν meters. That distance per second is the speed of light: <b>c = λν</b>. Because c is a constant, λ and ν are <b>inversely proportional</b>: double one and the other halves.</p>",
-      "figures": [
-        {
-          "type": "xy",
-          "alt": "Two light waves drawn over the same 1400 nm distance. The upper wave is red light with wavelength 700 nm: it completes 2 full cycles, with crests at 175 nm and 875 nm. The lower wave is violet light with wavelength 400 nm: it completes 3.5 cycles, with crests at 100, 500, 900 and 1300 nm. Both travel at the same speed, so more violet crests pass a point each second: violet light has the higher frequency.",
-          "xLabel": "Distance along the beam (nm)",
-          "yLabel": "Electric field (sketch)",
-          "x": {
-            "min": 0,
-            "max": 1400,
-            "ticks": [
-              0,
-              200,
-              400,
-              600,
-              800,
-              1000,
-              1200,
-              1400
-            ]
-          },
-          "y": {
-            "min": -1.6,
-            "max": 4.8,
-            "ticks": "none"
-          },
-          "series": [
-            {
-              "name": "Red light, λ = 700 nm",
-              "pts": [
-                [
-                  0,
-                  3.0
-                ],
-                [
-                  25,
-                  3.223
-                ],
-                [
-                  50,
-                  3.434
-                ],
-                [
-                  75,
-                  3.623
-                ],
-                [
-                  100,
-                  3.782
-                ],
-                [
-                  125,
-                  3.901
-                ],
-                [
-                  150,
-                  3.975
-                ],
-                [
-                  175,
-                  4.0
-                ],
-                [
-                  200,
-                  3.975
-                ],
-                [
-                  225,
-                  3.901
-                ],
-                [
-                  250,
-                  3.782
-                ],
-                [
-                  275,
-                  3.623
-                ],
-                [
-                  300,
-                  3.434
-                ],
-                [
-                  325,
-                  3.223
-                ],
-                [
-                  350,
-                  3.0
-                ],
-                [
-                  375,
-                  2.777
-                ],
-                [
-                  400,
-                  2.566
-                ],
-                [
-                  425,
-                  2.377
-                ],
-                [
-                  450,
-                  2.218
-                ],
-                [
-                  475,
-                  2.099
-                ],
-                [
-                  500,
-                  2.025
-                ],
-                [
-                  525,
-                  2.0
-                ],
-                [
-                  550,
-                  2.025
-                ],
-                [
-                  575,
-                  2.099
-                ],
-                [
-                  600,
-                  2.218
-                ],
-                [
-                  625,
-                  2.377
-                ],
-                [
-                  650,
-                  2.566
-                ],
-                [
-                  675,
-                  2.777
-                ],
-                [
-                  700,
-                  3.0
-                ],
-                [
-                  725,
-                  3.223
-                ],
-                [
-                  750,
-                  3.434
-                ],
-                [
-                  775,
-                  3.623
-                ],
-                [
-                  800,
-                  3.782
-                ],
-                [
-                  825,
-                  3.901
-                ],
-                [
-                  850,
-                  3.975
-                ],
-                [
-                  875,
-                  4.0
-                ],
-                [
-                  900,
-                  3.975
-                ],
-                [
-                  925,
-                  3.901
-                ],
-                [
-                  950,
-                  3.782
-                ],
-                [
-                  975,
-                  3.623
-                ],
-                [
-                  1000,
-                  3.434
-                ],
-                [
-                  1025,
-                  3.223
-                ],
-                [
-                  1050,
-                  3.0
-                ],
-                [
-                  1075,
-                  2.777
-                ],
-                [
-                  1100,
-                  2.566
-                ],
-                [
-                  1125,
-                  2.377
-                ],
-                [
-                  1150,
-                  2.218
-                ],
-                [
-                  1175,
-                  2.099
-                ],
-                [
-                  1200,
-                  2.025
-                ],
-                [
-                  1225,
-                  2.0
-                ],
-                [
-                  1250,
-                  2.025
-                ],
-                [
-                  1275,
-                  2.099
-                ],
-                [
-                  1300,
-                  2.218
-                ],
-                [
-                  1325,
-                  2.377
-                ],
-                [
-                  1350,
-                  2.566
-                ],
-                [
-                  1375,
-                  2.777
-                ],
-                [
-                  1400,
-                  3.0
-                ]
-              ],
-              "mode": "curve"
-            },
-            {
-              "name": "Violet light, λ = 400 nm",
-              "pts": [
-                [
-                  0,
-                  0.0
-                ],
-                [
-                  25,
-                  0.383
-                ],
-                [
-                  50,
-                  0.707
-                ],
-                [
-                  75,
-                  0.924
-                ],
-                [
-                  100,
-                  1.0
-                ],
-                [
-                  125,
-                  0.924
-                ],
-                [
-                  150,
-                  0.707
-                ],
-                [
-                  175,
-                  0.383
-                ],
-                [
-                  200,
-                  0.0
-                ],
-                [
-                  225,
-                  -0.383
-                ],
-                [
-                  250,
-                  -0.707
-                ],
-                [
-                  275,
-                  -0.924
-                ],
-                [
-                  300,
-                  -1.0
-                ],
-                [
-                  325,
-                  -0.924
-                ],
-                [
-                  350,
-                  -0.707
-                ],
-                [
-                  375,
-                  -0.383
-                ],
-                [
-                  400,
-                  -0.0
-                ],
-                [
-                  425,
-                  0.383
-                ],
-                [
-                  450,
-                  0.707
-                ],
-                [
-                  475,
-                  0.924
-                ],
-                [
-                  500,
-                  1.0
-                ],
-                [
-                  525,
-                  0.924
-                ],
-                [
-                  550,
-                  0.707
-                ],
-                [
-                  575,
-                  0.383
-                ],
-                [
-                  600,
-                  0.0
-                ],
-                [
-                  625,
-                  -0.383
-                ],
-                [
-                  650,
-                  -0.707
-                ],
-                [
-                  675,
-                  -0.924
-                ],
-                [
-                  700,
-                  -1.0
-                ],
-                [
-                  725,
-                  -0.924
-                ],
-                [
-                  750,
-                  -0.707
-                ],
-                [
-                  775,
-                  -0.383
-                ],
-                [
-                  800,
-                  -0.0
-                ],
-                [
-                  825,
-                  0.383
-                ],
-                [
-                  850,
-                  0.707
-                ],
-                [
-                  875,
-                  0.924
-                ],
-                [
-                  900,
-                  1.0
-                ],
-                [
-                  925,
-                  0.924
-                ],
-                [
-                  950,
-                  0.707
-                ],
-                [
-                  975,
-                  0.383
-                ],
-                [
-                  1000,
-                  0.0
-                ],
-                [
-                  1025,
-                  -0.383
-                ],
-                [
-                  1050,
-                  -0.707
-                ],
-                [
-                  1075,
-                  -0.924
-                ],
-                [
-                  1100,
-                  -1.0
-                ],
-                [
-                  1125,
-                  -0.924
-                ],
-                [
-                  1150,
-                  -0.707
-                ],
-                [
-                  1175,
-                  -0.383
-                ],
-                [
-                  1200,
-                  -0.0
-                ],
-                [
-                  1225,
-                  0.383
-                ],
-                [
-                  1250,
-                  0.707
-                ],
-                [
-                  1275,
-                  0.924
-                ],
-                [
-                  1300,
-                  1.0
-                ],
-                [
-                  1325,
-                  0.924
-                ],
-                [
-                  1350,
-                  0.707
-                ],
-                [
-                  1375,
-                  0.383
-                ],
-                [
-                  1400,
-                  0.0
-                ]
-              ],
-              "mode": "curve",
-              "dash": true
-            }
-          ],
-          "marks": [
-            {
-              "x": 175,
-              "y": 4,
-              "text": "crest"
-            },
-            {
-              "x": 875,
-              "y": 4,
-              "text": "next crest (700 nm on)"
-            },
-            {
-              "x": 100,
-              "y": 1,
-              "text": "crest"
-            },
-            {
-              "x": 500,
-              "y": 1,
-              "text": "next crest (400 nm on)"
-            }
-          ],
-          "grid": false
-        }
-      ],
-      "callout": {
-        "kind": "key",
-        "text": "c = λν with c fixed: long wavelength means low frequency, short wavelength means high frequency."
-      },
-      "covers": [
-        "3.12.A.2"
+     "type": "xy",
+     "alt": "Two light waves drawn over the same 1400 nm distance. The upper wave is red light with wavelength 700 nm: it completes 2 full cycles, with crests at 175 nm and 875 nm. The lower wave is violet light with wavelength 400 nm: it completes 3.5 cycles, with crests at 100, 500, 900 and 1300 nm. Both travel at the same speed, so more violet crests pass a point each second: violet light has the higher frequency.",
+     "xLabel": "Distance along the beam (nm)",
+     "yLabel": "Electric field (sketch)",
+     "x": {
+      "min": 0,
+      "max": 1400,
+      "ticks": [
+       0,
+       200,
+       400,
+       600,
+       800,
+       1000,
+       1200,
+       1400
       ]
-    },
-    {
-      "heading": "Light as particles: photons and E = hν",
-      "body": "<p>The wave picture explains color and wavelength, but it cannot explain how light hands over its energy. Experiments (the photoelectric effect below is the famous one) show that light is absorbed and emitted in separate packets called <b>photons</b>. A beam of light is a stream of photons, and an atom or molecule always takes or gives energy one whole photon at a time.</p><p>How much energy does one photon carry? It depends on only one thing, the frequency of the light: <b>E = hν</b>. The proportionality constant h is <b>Planck's constant</b>, 6.626 × 10<sup>−34</sup> J·s. Its units make the equation work: (J·s) × (s<sup>−1</sup>) = J. Because h is so tiny, one photon of visible light carries only about 2.8 to 5.0 × 10<sup>−19</sup> J, which is why we never notice single photons in everyday life.</p><p>Combine the two equations. From c = λν, ν = c/λ; substitute into E = hν to get <b>E = hc/λ</b>. Now the whole spectrum makes sense in one sentence: <b>higher frequency, shorter wavelength, more energy per photon</b>. Violet photons carry more energy than red photons, and ultraviolet photons more than either.</p><p>Two things to keep separate from the start:</p><ul><li><b>Energy per photon</b> is set by the frequency (the color) alone.</li><li><b>Brightness</b> (intensity) is how many photons arrive per second. A brighter red lamp sends more red photons, each with exactly the same energy as before.</li></ul>",
-      "callout": {
-        "kind": "warning",
-        "text": "Brightness never changes the energy of a single photon; only a change in frequency (wavelength) does."
+     },
+     "y": {
+      "min": -1.6,
+      "max": 4.8,
+      "ticks": "none"
+     },
+     "series": [
+      {
+       "name": "Red light, λ = 700 nm",
+       "pts": [
+        [
+         0,
+         3.0
+        ],
+        [
+         25,
+         3.223
+        ],
+        [
+         50,
+         3.434
+        ],
+        [
+         75,
+         3.623
+        ],
+        [
+         100,
+         3.782
+        ],
+        [
+         125,
+         3.901
+        ],
+        [
+         150,
+         3.975
+        ],
+        [
+         175,
+         4.0
+        ],
+        [
+         200,
+         3.975
+        ],
+        [
+         225,
+         3.901
+        ],
+        [
+         250,
+         3.782
+        ],
+        [
+         275,
+         3.623
+        ],
+        [
+         300,
+         3.434
+        ],
+        [
+         325,
+         3.223
+        ],
+        [
+         350,
+         3.0
+        ],
+        [
+         375,
+         2.777
+        ],
+        [
+         400,
+         2.566
+        ],
+        [
+         425,
+         2.377
+        ],
+        [
+         450,
+         2.218
+        ],
+        [
+         475,
+         2.099
+        ],
+        [
+         500,
+         2.025
+        ],
+        [
+         525,
+         2.0
+        ],
+        [
+         550,
+         2.025
+        ],
+        [
+         575,
+         2.099
+        ],
+        [
+         600,
+         2.218
+        ],
+        [
+         625,
+         2.377
+        ],
+        [
+         650,
+         2.566
+        ],
+        [
+         675,
+         2.777
+        ],
+        [
+         700,
+         3.0
+        ],
+        [
+         725,
+         3.223
+        ],
+        [
+         750,
+         3.434
+        ],
+        [
+         775,
+         3.623
+        ],
+        [
+         800,
+         3.782
+        ],
+        [
+         825,
+         3.901
+        ],
+        [
+         850,
+         3.975
+        ],
+        [
+         875,
+         4.0
+        ],
+        [
+         900,
+         3.975
+        ],
+        [
+         925,
+         3.901
+        ],
+        [
+         950,
+         3.782
+        ],
+        [
+         975,
+         3.623
+        ],
+        [
+         1000,
+         3.434
+        ],
+        [
+         1025,
+         3.223
+        ],
+        [
+         1050,
+         3.0
+        ],
+        [
+         1075,
+         2.777
+        ],
+        [
+         1100,
+         2.566
+        ],
+        [
+         1125,
+         2.377
+        ],
+        [
+         1150,
+         2.218
+        ],
+        [
+         1175,
+         2.099
+        ],
+        [
+         1200,
+         2.025
+        ],
+        [
+         1225,
+         2.0
+        ],
+        [
+         1250,
+         2.025
+        ],
+        [
+         1275,
+         2.099
+        ],
+        [
+         1300,
+         2.218
+        ],
+        [
+         1325,
+         2.377
+        ],
+        [
+         1350,
+         2.566
+        ],
+        [
+         1375,
+         2.777
+        ],
+        [
+         1400,
+         3.0
+        ]
+       ],
+       "mode": "curve"
       },
-      "covers": [
-        "3.12.A.2"
-      ]
-    },
-    {
-      "heading": "Absorbing or emitting a photon changes the energy of the atom",
-      "body": "<p>Atoms and molecules can only have certain energies, their <b>allowed energy levels</b>. The lowest is the <b>ground state</b>; any higher one is an <b>excited state</b>. A photon is the way energy moves in or out when the atom jumps from one level to another, and the bookkeeping is simple conservation of energy:</p><ul><li><b>Absorption:</b> the photon disappears and the atom's energy goes <b>up</b> by exactly the photon's energy. E<sub>final</sub> = E<sub>initial</sub> + E<sub>photon</sub>.</li><li><b>Emission:</b> the atom drops to a lower level and its energy goes <b>down</b> by exactly the energy of the photon it releases. E<sub>final</sub> = E<sub>initial</sub> − E<sub>photon</sub>.</li></ul><p>Since the levels are fixed, the gaps between them are fixed, and so are the photons involved: <b>E<sub>photon</sub> = ΔE = E<sub>upper</sub> − E<sub>lower</sub></b>. Then E = hc/λ tells you which wavelength that is: λ = hc/ΔE. A big gap needs a high-energy, short-wavelength photon; a small gap a low-energy, long-wavelength one.</p><p>The diagram shows the first four levels of a hydrogen atom (the energies are negative because zero is chosen as the electron completely removed from the atom). A drop from level 3 to level 2 releases 3.03 × 10<sup>−19</sup> J, which is a 656 nm red photon. The drop from level 4 to level 2 is larger, so its photon has a shorter wavelength (486 nm). The drop from level 2 to level 1 is the largest of all, and its photon (122 nm) is ultraviolet. The same rule works for molecules: their electronic, vibrational and rotational levels (topic 3.11) are all absorbed or emitted this way.</p>",
-      "figures": [
-        {
-          "type": "xy",
-          "alt": "Energy-level diagram for a hydrogen atom, energy in units of 10^−19 J. Horizontal levels at −21.8 (level 1, lowest), −5.45 (level 2), −2.42 (level 3) and −1.36 (level 4). Three vertical lines show drops that emit photons: level 2 to level 1, a large drop of 16.4 × 10^−19 J that emits a 122 nm ultraviolet photon; level 3 to level 2, a drop of 3.03 × 10^−19 J that emits 656 nm red light; level 4 to level 2, a drop of 4.09 × 10^−19 J that emits 486 nm blue-green light. The bigger the drop, the shorter the wavelength.",
-          "xLabel": "Hydrogen atom",
-          "yLabel": "Energy of the atom (× 10<sup>−19</sup> J)",
-          "x": {
-            "min": 0,
-            "max": 10,
-            "ticks": "none"
-          },
-          "y": {
-            "min": -23,
-            "max": 0,
-            "ticks": [
-              -20,
-              -15,
-              -10,
-              -5,
-              0
-            ]
-          },
-          "series": [
-            {
-              "name": "Allowed energy levels",
-              "pts": [
-                [
-                  -4,
-                  -21.8
-                ],
-                [
-                  6,
-                  -21.8
-                ],
-                [
-                  -4,
-                  -21.8
-                ],
-                [
-                  -4,
-                  -5.45
-                ],
-                [
-                  6,
-                  -5.45
-                ],
-                [
-                  -4,
-                  -5.45
-                ],
-                [
-                  -4,
-                  -2.42
-                ],
-                [
-                  6,
-                  -2.42
-                ],
-                [
-                  -4,
-                  -2.42
-                ],
-                [
-                  -4,
-                  -1.36
-                ],
-                [
-                  6,
-                  -1.36
-                ],
-                [
-                  -4,
-                  -1.36
-                ]
-              ],
-              "mode": "line"
-            },
-            {
-              "name": "2 → 1: 122 nm (UV)",
-              "pts": [
-                [
-                  1.2,
-                  -5.45
-                ],
-                [
-                  1.2,
-                  -21.8
-                ]
-              ],
-              "mode": "line",
-              "dash": true
-            },
-            {
-              "name": "3 → 2: 656 nm (red)",
-              "pts": [
-                [
-                  2.8,
-                  -2.42
-                ],
-                [
-                  2.8,
-                  -5.45
-                ]
-              ],
-              "mode": "line",
-              "dash": true
-            },
-            {
-              "name": "4 → 2: 486 nm (blue-green)",
-              "pts": [
-                [
-                  4.4,
-                  -1.36
-                ],
-                [
-                  4.4,
-                  -5.45
-                ]
-              ],
-              "mode": "line",
-              "dash": true
-            }
-          ],
-          "marks": [
-            {
-              "x": 6,
-              "y": -21.8,
-              "text": "level 1"
-            },
-            {
-              "x": 6,
-              "y": -5.45,
-              "text": "level 2"
-            },
-            {
-              "x": 6,
-              "y": -2.42,
-              "text": "level 3"
-            },
-            {
-              "x": 6,
-              "y": -1.36,
-              "text": "level 4"
-            }
-          ]
-        }
-      ],
-      "callout": {
-        "kind": "key",
-        "text": "An atom or molecule that absorbs a photon gains exactly the photon's energy; one that emits a photon loses exactly the photon's energy."
+      {
+       "name": "Violet light, λ = 400 nm",
+       "pts": [
+        [
+         0,
+         0.0
+        ],
+        [
+         25,
+         0.383
+        ],
+        [
+         50,
+         0.707
+        ],
+        [
+         75,
+         0.924
+        ],
+        [
+         100,
+         1.0
+        ],
+        [
+         125,
+         0.924
+        ],
+        [
+         150,
+         0.707
+        ],
+        [
+         175,
+         0.383
+        ],
+        [
+         200,
+         0.0
+        ],
+        [
+         225,
+         -0.383
+        ],
+        [
+         250,
+         -0.707
+        ],
+        [
+         275,
+         -0.924
+        ],
+        [
+         300,
+         -1.0
+        ],
+        [
+         325,
+         -0.924
+        ],
+        [
+         350,
+         -0.707
+        ],
+        [
+         375,
+         -0.383
+        ],
+        [
+         400,
+         -0.0
+        ],
+        [
+         425,
+         0.383
+        ],
+        [
+         450,
+         0.707
+        ],
+        [
+         475,
+         0.924
+        ],
+        [
+         500,
+         1.0
+        ],
+        [
+         525,
+         0.924
+        ],
+        [
+         550,
+         0.707
+        ],
+        [
+         575,
+         0.383
+        ],
+        [
+         600,
+         0.0
+        ],
+        [
+         625,
+         -0.383
+        ],
+        [
+         650,
+         -0.707
+        ],
+        [
+         675,
+         -0.924
+        ],
+        [
+         700,
+         -1.0
+        ],
+        [
+         725,
+         -0.924
+        ],
+        [
+         750,
+         -0.707
+        ],
+        [
+         775,
+         -0.383
+        ],
+        [
+         800,
+         -0.0
+        ],
+        [
+         825,
+         0.383
+        ],
+        [
+         850,
+         0.707
+        ],
+        [
+         875,
+         0.924
+        ],
+        [
+         900,
+         1.0
+        ],
+        [
+         925,
+         0.924
+        ],
+        [
+         950,
+         0.707
+        ],
+        [
+         975,
+         0.383
+        ],
+        [
+         1000,
+         0.0
+        ],
+        [
+         1025,
+         -0.383
+        ],
+        [
+         1050,
+         -0.707
+        ],
+        [
+         1075,
+         -0.924
+        ],
+        [
+         1100,
+         -1.0
+        ],
+        [
+         1125,
+         -0.924
+        ],
+        [
+         1150,
+         -0.707
+        ],
+        [
+         1175,
+         -0.383
+        ],
+        [
+         1200,
+         -0.0
+        ],
+        [
+         1225,
+         0.383
+        ],
+        [
+         1250,
+         0.707
+        ],
+        [
+         1275,
+         0.924
+        ],
+        [
+         1300,
+         1.0
+        ],
+        [
+         1325,
+         0.924
+        ],
+        [
+         1350,
+         0.707
+        ],
+        [
+         1375,
+         0.383
+        ],
+        [
+         1400,
+         0.0
+        ]
+       ],
+       "mode": "curve",
+       "dash": true
+      }
+     ],
+     "marks": [
+      {
+       "x": 175,
+       "y": 4,
+       "text": "crest"
       },
-      "covers": [
-        "3.12.A.1"
-      ]
-    },
-    {
-      "heading": "Line spectra: each line is one energy gap",
-      "body": "<p>Heat hydrogen gas or pass an electric current through it and the excited atoms drop back down, emitting photons. Send that light through a prism and instead of a rainbow you see a few sharp, bright lines: an <b>emission (line) spectrum</b>. Each line is a different drop between two levels, so each line's wavelength gives you one energy gap through ΔE = hc/λ.</p><p>Run the experiment the other way: shine white light (all wavelengths) through cool hydrogen. The atoms remove exactly the same wavelengths, because absorbing a photon of energy ΔE is the reverse of emitting it. The result is an <b>absorption spectrum</b>: dark lines at the same positions as the bright emission lines.</p><p>Every element has its own set of levels, so every element has its own pattern of lines, like a barcode. That is how sodium street lamps get their yellow 589 nm glow, how fireworks get their colors, and how astronomers know which elements are in a star they will never visit.</p>",
-      "figures": [
-        {
-          "type": "table",
-          "alt": "The visible emission lines of hydrogen. Level 3 to 2: energy 3.03 × 10^−19 J, 656 nm, red. Level 4 to 2: 4.09 × 10^−19 J, 486 nm, blue-green. Level 5 to 2: 4.58 × 10^−19 J, 434 nm, violet. Level 6 to 2: 4.84 × 10^−19 J, 410 nm, violet. As the energy drop grows, the wavelength shrinks.",
-          "headers": [
-            "Drop (level → level)",
-            "Energy of photon, ΔE (J)",
-            "Wavelength λ = hc/ΔE (nm)",
-            "Color"
-          ],
-          "rows": [
-            [
-              "3 → 2",
-              "3.03 × 10<sup>−19</sup>",
-              "656",
-              "red"
-            ],
-            [
-              "4 → 2",
-              "4.09 × 10<sup>−19</sup>",
-              "486",
-              "blue-green"
-            ],
-            [
-              "5 → 2",
-              "4.58 × 10<sup>−19</sup>",
-              "434",
-              "violet"
-            ],
-            [
-              "6 → 2",
-              "4.84 × 10<sup>−19</sup>",
-              "410",
-              "violet"
-            ]
-          ],
-          "caption": "Hydrogen's visible line spectrum: four sharp lines, one for each energy gap."
-        }
-      ],
-      "callout": {
-        "kind": "tip",
-        "text": "A shorter-wavelength line always means a bigger energy gap. To rank gaps from a spectrum, rank the wavelengths in the opposite order."
+      {
+       "x": 875,
+       "y": 4,
+       "text": "next crest (700 nm on)"
       },
-      "covers": [
-        "3.12.A.1"
-      ]
-    },
-    {
-      "heading": "The photoelectric effect: one photon, one electron",
-      "body": "<p>Shine light on a clean metal surface and, under the right conditions, electrons fly off. This <b>photoelectric effect</b> is the experiment that proved light comes in photons. Here is what is observed, as a thought experiment with sodium metal (table):</p><ul><li>Below a certain frequency, the <b>threshold frequency</b>, no electrons come off at all, no matter how bright the light or how long you wait.</li><li>Above the threshold, electrons come off immediately, even in very dim light.</li><li>Making the light brighter gives <b>more</b> electrons per second, but each one leaves with the <b>same</b> kinetic energy.</li><li>Raising the frequency makes each electron leave with <b>more</b> kinetic energy.</li></ul><p>A smooth wave spreading its energy evenly cannot explain these facts: given enough time, a bright wave should eventually shake any electron loose. Photons explain all four at once. Each electron is removed by absorbing <b>one</b> photon. To escape, the electron needs at least its <b>binding energy</b> (the energy holding it in the metal). If one photon has less than that, the electron cannot escape, and a thousand more photons do not help because they cannot pool their energy on one electron. If one photon has more, the electron escapes and the extra energy becomes its kinetic energy:</p><p><b>KE<sub>electron</sub> = hν − binding energy</b></p><p>Brighter light means more photons, so more electrons are hit, but each photon is the same, so each electron gets the same leftover energy. This is the same reasoning as photoelectron spectroscopy in topic 1.6, where a high-energy photon knocks electrons out of atoms and the leftover kinetic energy reveals how tightly each electron was held.</p>",
-      "figures": [
-        {
-          "type": "table",
-          "alt": "Thought experiment: light shining on sodium metal, where an electron needs 3.65 × 10^−19 J to escape. Dim red 650 nm light, photon energy 3.06 × 10^−19 J: no electrons. Very bright red 650 nm light, same photon energy: still no electrons. Dim violet 400 nm light, photon energy 4.97 × 10^−19 J: a few electrons per second, each with kinetic energy 1.32 × 10^−19 J. Very bright violet light: many electrons per second, each still with 1.32 × 10^−19 J.",
-          "headers": [
-            "Light on sodium",
-            "Energy of one photon",
-            "Electrons ejected?",
-            "Kinetic energy of each electron"
-          ],
-          "rows": [
-            [
-              "red, 650 nm, dim",
-              "3.06 × 10<sup>−19</sup> J",
-              "no electrons at all",
-              "—"
-            ],
-            [
-              "red, 650 nm, very bright",
-              "3.06 × 10<sup>−19</sup> J",
-              "no electrons at all",
-              "—"
-            ],
-            [
-              "violet, 400 nm, dim",
-              "4.97 × 10<sup>−19</sup> J",
-              "a few electrons per second",
-              "1.32 × 10<sup>−19</sup> J"
-            ],
-            [
-              "violet, 400 nm, very bright",
-              "4.97 × 10<sup>−19</sup> J",
-              "many electrons per second",
-              "1.32 × 10<sup>−19</sup> J"
-            ]
-          ],
-          "caption": "Sodium: an electron needs 3.65 × 10<sup>−19</sup> J to escape. Brightness changes how many electrons, frequency decides whether any escape and how fast."
-        }
-      ],
-      "callout": {
-        "kind": "exam",
-        "text": "To explain why no electrons are ejected, compare the energy of ONE photon (hν or hc/λ) with the binding energy of ONE electron, and say that brightness only changes the number of photons."
+      {
+       "x": 100,
+       "y": 1,
+       "text": "crest"
       },
-      "covers": [
-        "3.12.A.1"
-      ]
-    },
-    {
-      "heading": "Per photon or per mole of photons",
-      "body": "<p>E = hν gives the energy of <b>one</b> photon, a number around 10<sup>−19</sup> J for visible light. Chemists usually think in moles: bond energies, ionization energies and enthalpies are given in kJ/mol. To compare like with like, scale the photon energy up to a <b>mole of photons</b> (6.022 × 10<sup>23</sup> photons, just as a mole of atoms is 6.022 × 10<sup>23</sup> atoms):</p><p><b>E per mole of photons = N<sub>A</sub> × hν = N<sub>A</sub>hc/λ</b></p><p>Then divide by 1000 to go from J/mol to kJ/mol. For 500 nm light: 3.97 × 10<sup>−19</sup> J × 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 2.39 × 10<sup>5</sup> J/mol = 239 kJ/mol.</p><p>Why it matters: one photon absorbed by one molecule can break at most one bond, and only if that single photon carries at least the energy of that one bond. The table compares a range of wavelengths with the Cl–Cl bond (242 kJ/mol). Photons with wavelengths shorter than about 494 nm carry enough energy, so blue, violet and ultraviolet photons absorbed by Cl<sub>2</sub> can split the molecules into atoms, but red photons cannot, however bright the light is. The same comparison decides whether a photon can ionize an atom (compare with the ionization energy) or remove an electron from a metal.</p>",
-      "figures": [
-        {
-          "type": "table",
-          "alt": "Energy of photons per photon and per mole, compared with the 242 kJ/mol needed to break a mole of Cl–Cl bonds. 700 nm: 2.84 × 10^−19 J, 171 kJ/mol, no. 600 nm: 3.31 × 10^−19 J, 199 kJ/mol, no. 500 nm: 3.97 × 10^−19 J, 239 kJ/mol, no. 494 nm: 4.02 × 10^−19 J, 242 kJ/mol, just barely. 400 nm: 4.97 × 10^−19 J, 299 kJ/mol, yes. 300 nm: 6.62 × 10^−19 J, 399 kJ/mol, yes. 200 nm: 9.93 × 10^−19 J, 598 kJ/mol, yes.",
-          "headers": [
-            "λ (nm)",
-            "Energy per photon (J)",
-            "Energy per mole of photons (kJ/mol)",
-            "Enough to break Cl–Cl (242 kJ/mol)?"
-          ],
-          "rows": [
-            [
-              "700",
-              "2.84 × 10<sup>−19</sup>",
-              "171",
-              "no"
-            ],
-            [
-              "600",
-              "3.31 × 10<sup>−19</sup>",
-              "199",
-              "no"
-            ],
-            [
-              "500",
-              "3.97 × 10<sup>−19</sup>",
-              "239",
-              "no"
-            ],
-            [
-              "494",
-              "4.02 × 10<sup>−19</sup>",
-              "242",
-              "just barely (threshold)"
-            ],
-            [
-              "400",
-              "4.97 × 10<sup>−19</sup>",
-              "299",
-              "yes"
-            ],
-            [
-              "300",
-              "6.62 × 10<sup>−19</sup>",
-              "399",
-              "yes"
-            ],
-            [
-              "200",
-              "9.93 × 10<sup>−19</sup>",
-              "598",
-              "yes"
-            ]
-          ],
-          "caption": "Each photon can break at most one bond, so compare per photon with per bond, or per mole of photons with per mole of bonds."
-        }
-      ],
-      "callout": {
-        "kind": "warning",
-        "text": "Never compare a photon energy in J (per photon) with an energy in kJ/mol (per mole). Convert one of them first."
-      },
-      "covers": [
-        "3.12.A.2"
-      ]
-    },
-    {
-      "heading": "A road map for every photon calculation",
-      "body": "<p>Every photon problem on the AP exam is a walk along one chain: <b>wavelength ↔ frequency ↔ energy of one photon ↔ energy of a mole of photons</b>. Before you calculate, ask three questions:</p><ol><li><b>What do I have?</b> A wavelength (in what unit?), a frequency, an energy (per photon or per mole?), or energy levels.</li><li><b>What do I need?</b> Find it on the chain.</li><li><b>Which links connect them?</b> c = λν links λ and ν; E = hν links ν and E; N<sub>A</sub> links one photon and a mole.</li></ol><p>Then convert units <i>before</i> substituting: c is in m/s and h is in J·s, so wavelengths must be in meters and energies in joules. Finally, check the size of your answer against the anchors you know: visible light is 4 to 7 × 10<sup>−7</sup> m, about 4 to 7.5 × 10<sup>14</sup> s<sup>−1</sup>, about 2.8 to 5.0 × 10<sup>−19</sup> J per photon and about 170 to 300 kJ per mole of photons. An answer ten powers of ten away from those usually means a missed nm → m conversion.</p>",
-      "figures": [
-        {
-          "type": "table",
-          "alt": "The conversion chain for photon problems. Wavelength in meters, using c = λν, gives frequency in s^−1. Frequency, using E = hν, gives energy of one photon in J. Energy of one photon times Avogadro's number gives J per mole of photons; divide by 1000 for kJ/mol. Each step can be run backward. Unit conversions: 1 nm = 10^−9 m, 1 μm = 10^−6 m, 1 cm = 10^−2 m, 1 MHz = 10^6 s^−1, 1 GHz = 10^9 s^−1, 1 kJ = 1000 J.",
-          "headers": [
-            "From",
-            "Use",
-            "To",
-            "Units to watch"
-          ],
-          "rows": [
-            [
-              "wavelength λ (m)",
-              "ν = c/λ",
-              "frequency ν (s<sup>−1</sup>)",
-              "convert nm, μm, cm to m first"
-            ],
-            [
-              "frequency ν (s<sup>−1</sup>)",
-              "E = hν",
-              "energy of one photon (J)",
-              "MHz = 10<sup>6</sup> s<sup>−1</sup>, GHz = 10<sup>9</sup> s<sup>−1</sup>"
-            ],
-            [
-              "wavelength λ (m)",
-              "E = hc/λ (shortcut)",
-              "energy of one photon (J)",
-              "hc = 1.986 × 10<sup>−25</sup> J·m"
-            ],
-            [
-              "energy of one photon (J)",
-              "× N<sub>A</sub>, then ÷ 1000",
-              "energy per mole of photons (kJ/mol)",
-              "N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>"
-            ],
-            [
-              "total energy (J)",
-              "÷ energy of one photon",
-              "number of photons",
-              "answer has no unit"
-            ]
-          ],
-          "caption": "Every step can be run backward: divide where the arrow multiplies."
-        }
-      ],
-      "callout": {
-        "kind": "tip",
-        "text": "Write units on every number in the setup. If the units do not cancel to the unit you want, the setup is wrong before you even press a key."
-      },
-      "covers": [
-        "3.12.A.2",
-        "3.12.A.1"
-      ]
+      {
+       "x": 500,
+       "y": 1,
+       "text": "next crest (400 nm on)"
+      }
+     ],
+     "grid": false
     }
-  ],
-  "equations": [
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "c = λν with c fixed: long wavelength means low frequency, short wavelength means high frequency."
+   },
+   "covers": [
+    "3.12.A.2"
+   ]
+  },
+  {
+   "heading": "Light as particles: photons and E = hν",
+   "body": "<p>The wave picture explains color and wavelength, but it cannot explain how light hands over its energy. Experiments (the photoelectric effect below is the famous one) show that light is absorbed and emitted in separate packets called <b>photons</b>. A beam of light is a stream of photons, and an atom or molecule always takes or gives energy one whole photon at a time.</p><p>How much energy does one photon carry? It depends on only one thing, the frequency of the light: <b>E = hν</b>. The proportionality constant h is <b>Planck's constant</b>, 6.626 × 10<sup>−34</sup> J·s. Its units make the equation work: (J·s) × (s<sup>−1</sup>) = J. Because h is so tiny, one photon of visible light carries only about 2.8 to 5.0 × 10<sup>−19</sup> J, which is why we never notice single photons in everyday life.</p><p>Combine the two equations. From c = λν, ν = c/λ; substitute into E = hν to get <b>E = hc/λ</b>. Now the whole spectrum makes sense in one sentence: <b>higher frequency, shorter wavelength, more energy per photon</b>. Violet photons carry more energy than red photons, and ultraviolet photons more than either.</p><p>Two things to keep separate from the start:</p><ul><li><b>Energy per photon</b> is set by the frequency (the color) alone.</li><li><b>Brightness</b> (intensity) is how many photons arrive per second. A brighter red lamp sends more red photons, each with exactly the same energy as before.</li></ul>",
+   "callout": {
+    "kind": "warning",
+    "text": "Brightness never changes the energy of a single photon; only a change in frequency (wavelength) does."
+   },
+   "covers": [
+    "3.12.A.2"
+   ]
+  },
+  {
+   "heading": "Absorbing or emitting a photon changes the energy of the atom",
+   "body": "<p>Atoms and molecules can only have certain energies, their <b>allowed energy levels</b>. The lowest is the <b>ground state</b>; any higher one is an <b>excited state</b>. A photon is the way energy moves in or out when the atom jumps from one level to another, and the bookkeeping is simple conservation of energy:</p><ul><li><b>Absorption:</b> the photon disappears and the atom's energy goes <b>up</b> by exactly the photon's energy. E<sub>final</sub> = E<sub>initial</sub> + E<sub>photon</sub>.</li><li><b>Emission:</b> the atom drops to a lower level and its energy goes <b>down</b> by exactly the energy of the photon it releases. E<sub>final</sub> = E<sub>initial</sub> − E<sub>photon</sub>.</li></ul><p>Since the levels are fixed, the gaps between them are fixed, and so are the photons involved: <b>E<sub>photon</sub> = ΔE = E<sub>upper</sub> − E<sub>lower</sub></b>. Then E = hc/λ tells you which wavelength that is: λ = hc/ΔE. A big gap needs a high-energy, short-wavelength photon; a small gap a low-energy, long-wavelength one.</p><p>The diagram shows the first four levels of a hydrogen atom (the energies are negative because zero is chosen as the electron completely removed from the atom). You will not be asked to calculate these level energies from a formula; an AP question gives them to you. A drop from level 3 to level 2 releases 3.03 × 10<sup>−19</sup> J, which is a 656 nm red photon. The drop from level 4 to level 2 is larger, so its photon has a shorter wavelength (486 nm). The drop from level 2 to level 1 is the largest of all, and its photon (122 nm) is ultraviolet. The same rule works for molecules: their electronic, vibrational and rotational levels (topic 3.11) are all absorbed or emitted this way.</p>",
+   "figures": [
     {
-      "name": "Wavelength and frequency: c = λν",
-      "eq": "c = λν",
-      "meaning": "c = speed of light in a vacuum, 2.998 × 10<sup>8</sup> m/s; λ = wavelength (m); ν = frequency (s<sup>−1</sup>, also written Hz)",
-      "why": "<p>Think about one crest of the wave. While one full cycle passes a point, the wave moves forward by exactly one wavelength, λ. If ν cycles pass each second, the wave moves forward λ × ν meters in one second. Distance per second is speed, and for light that speed is always c. So λν = c.</p><p>Since c never changes, the product λν is fixed: if you double λ, ν must halve; if λ is one-third as long, ν is three times as large. That is an <b>inverse proportion</b>, and its graph (frequency against wavelength) is a curve that falls steeply at short wavelengths and flattens at long ones. A units check confirms it: (m) × (s<sup>−1</sup>) = m/s, a speed.</p>",
-      "figures": [
-        {
-          "type": "xy",
-          "alt": "Frequency of light plotted against wavelength from 300 to 1000 nm. The curve falls: 9.99 × 10^14 per second at 300 nm, 7.50 × 10^14 at 400 nm, 6.00 × 10^14 at 500 nm, 4.28 × 10^14 at 700 nm and 3.00 × 10^14 at 1000 nm. Doubling the wavelength from 400 to 800 nm halves the frequency from 7.50 to 3.75 × 10^14 per second.",
-          "xLabel": "Wavelength, λ (nm)",
-          "yLabel": "Frequency, ν (× 10<sup>14</sup> s<sup>−1</sup>)",
-          "x": {
-            "min": 300,
-            "max": 1000,
-            "ticks": [
-              300,
-              400,
-              500,
-              600,
-              700,
-              800,
-              900,
-              1000
-            ]
-          },
-          "y": {
-            "min": 0,
-            "max": 10,
-            "ticks": [
-              0,
-              2,
-              4,
-              6,
-              8,
-              10
-            ]
-          },
-          "series": [
-            {
-              "name": "ν = c/λ",
-              "pts": [
-                [
-                  300,
-                  9.993
-                ],
-                [
-                  350,
-                  8.566
-                ],
-                [
-                  400,
-                  7.495
-                ],
-                [
-                  450,
-                  6.662
-                ],
-                [
-                  500,
-                  5.996
-                ],
-                [
-                  550,
-                  5.451
-                ],
-                [
-                  600,
-                  4.997
-                ],
-                [
-                  650,
-                  4.612
-                ],
-                [
-                  700,
-                  4.283
-                ],
-                [
-                  750,
-                  3.997
-                ],
-                [
-                  800,
-                  3.747
-                ],
-                [
-                  900,
-                  3.331
-                ],
-                [
-                  1000,
-                  2.998
-                ]
-              ],
-              "mode": "curve"
-            }
-          ],
-          "marks": [
-            {
-              "x": 400,
-              "y": 7.5,
-              "text": "400 nm: 7.50"
-            },
-            {
-              "x": 800,
-              "y": 3.75,
-              "text": "800 nm: 3.75"
-            }
-          ],
-          "grid": true
-        }
-      ],
-      "when": "Applies to all electromagnetic radiation in a vacuum (and, to three significant figures, in air). Use λ in meters so that the units match c; for frequency in MHz or GHz convert to s<sup>−1</sup> first.",
-      "forms": [
-        "ν = c/λ",
-        "λ = c/ν"
-      ],
-      "setups": [
-        {
-          "situation": "<p>Find ν from a wavelength in nm: sodium street lamps glow at 589 nm. What is the frequency of this light?</p>",
-          "setup": "ν = c/λ = (2.998 × 10<sup>8</sup> m/s)/(589 × 10<sup>−9</sup> m)",
-          "result": "ν = 5.09 × 10<sup>14</sup> s<sup>−1</sup>"
-        },
-        {
-          "situation": "<p>Find λ from a frequency in GHz: a microwave oven works at 2.45 GHz. What is the wavelength?</p>",
-          "setup": "λ = c/ν = (2.998 × 10<sup>8</sup> m/s)/(2.45 × 10<sup>9</sup> s<sup>−1</sup>)",
-          "result": "λ = 0.122 m = 12.2 cm (microwave region)"
-        },
-        {
-          "situation": "<p>Answer in nm: light has a frequency of 7.50 × 10<sup>14</sup> s<sup>−1</sup>. What is its wavelength in nanometers, and what color is it?</p>",
-          "setup": "λ = (2.998 × 10<sup>8</sup> m/s)/(7.50 × 10<sup>14</sup> s<sup>−1</sup>) = 4.00 × 10<sup>−7</sup> m; then divide by 10<sup>−9</sup> m/nm",
-          "result": "λ = 400 nm, violet (the short-wavelength edge of visible light)"
-        },
-        {
-          "situation": "<p>Radio, in MHz: an FM station broadcasts at 98.7 MHz. How long are its waves?</p>",
-          "setup": "λ = (2.998 × 10<sup>8</sup> m/s)/(98.7 × 10<sup>6</sup> s<sup>−1</sup>)",
-          "result": "λ = 3.04 m"
-        },
-        {
-          "situation": "<p>Proportional reasoning, no calculator: light X has three times the wavelength of light Y. Compare their frequencies.</p>",
-          "setup": "ν<sub>X</sub>/ν<sub>Y</sub> = (c/λ<sub>X</sub>)/(c/λ<sub>Y</sub>) = λ<sub>Y</sub>/λ<sub>X</sub> = 1/3",
-          "result": "ν<sub>X</sub> is one-third of ν<sub>Y</sub>"
-        }
+     "type": "xy",
+     "alt": "Energy-level diagram for a hydrogen atom, energy in units of 10^−19 J. Horizontal levels at −21.8 (level 1, lowest), −5.45 (level 2), −2.42 (level 3) and −1.36 (level 4). Three vertical lines show drops that emit photons: level 2 to level 1, a large drop of 16.4 × 10^−19 J that emits a 122 nm ultraviolet photon; level 3 to level 2, a drop of 3.03 × 10^−19 J that emits 656 nm red light; level 4 to level 2, a drop of 4.09 × 10^−19 J that emits 486 nm blue-green light. The bigger the drop, the shorter the wavelength.",
+     "xLabel": "Hydrogen atom",
+     "yLabel": "Energy of the atom (× 10<sup>−19</sup> J)",
+     "x": {
+      "min": 0,
+      "max": 10,
+      "ticks": "none"
+     },
+     "y": {
+      "min": -23,
+      "max": 0,
+      "ticks": [
+       -20,
+       -15,
+       -10,
+       -5,
+       0
       ]
-    },
-    {
-      "name": "Planck's equation: E = hν",
-      "eq": "E = hν",
-      "meaning": "E = energy of ONE photon (J); h = Planck's constant, 6.626 × 10<sup>−34</sup> J·s; ν = frequency of the light (s<sup>−1</sup>)",
-      "why": "<p>This relationship comes from experiment, and the photoelectric effect shows it most clearly. If you plot the kinetic energy of the electrons knocked out of a metal against the frequency of the light, you get a straight line that starts at the threshold frequency. Every metal gives a line with <b>the same slope</b>; only the starting point changes (graph). The extra energy each electron receives goes up by the same amount for every step up in frequency, so the energy delivered by one photon must be directly proportional to its frequency: E ∝ ν, or E = hν, where the common slope is h.</p><p>Direct proportion means: double the frequency, double the energy of each photon; a frequency of zero would carry no energy. The units confirm that the slope has the units of h: J divided by s<sup>−1</sup> is J·s. Notice what is <i>not</i> in the equation: brightness. Nothing about how many photons there are changes the energy of each one.</p>",
-      "figures": [
-        {
-          "type": "xy",
-          "alt": "Kinetic energy of electrons ejected from two metals versus the frequency of the light. For sodium (binding energy 3.65 × 10^−19 J) the kinetic energy is zero up to the threshold frequency 5.51 × 10^14 per second, then rises in a straight line to 6.95 × 10^−19 J at 16 × 10^14 per second. For zinc (binding energy 6.89 × 10^−19 J) it is zero up to 10.4 × 10^14 per second, then rises along a parallel line to 3.71 × 10^−19 J at 16 × 10^14 per second. Both lines have the same slope, h.",
-          "xLabel": "Frequency of light (× 10<sup>14</sup> s<sup>−1</sup>)",
-          "yLabel": "KE of ejected electron (× 10<sup>−19</sup> J)",
-          "x": {
-            "min": 0,
-            "max": 16,
-            "ticks": [
-              0,
-              2,
-              4,
-              6,
-              8,
-              10,
-              12,
-              14,
-              16
-            ]
-          },
-          "y": {
-            "min": 0,
-            "max": 8,
-            "ticks": [
-              0,
-              2,
-              4,
-              6,
-              8
-            ]
-          },
-          "series": [
-            {
-              "name": "Sodium",
-              "pts": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  5.51,
-                  0
-                ],
-                [
-                  16,
-                  6.95
-                ]
-              ],
-              "mode": "line"
-            },
-            {
-              "name": "Zinc",
-              "pts": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  10.4,
-                  0
-                ],
-                [
-                  16,
-                  3.71
-                ]
-              ],
-              "mode": "line",
-              "dash": true
-            }
-          ],
-          "marks": [
-            {
-              "x": 5.51,
-              "y": 0,
-              "text": "threshold, Na"
-            },
-            {
-              "x": 10.4,
-              "y": 0,
-              "text": "threshold, Zn"
-            }
-          ],
-          "grid": true
-        }
-      ],
-      "when": "Gives the energy of a single photon of any electromagnetic radiation. For a mole of photons multiply by N<sub>A</sub>. If you are given a wavelength, first find ν = c/λ (or use E = hc/λ).",
-      "forms": [
-        "ν = E/h"
-      ],
-      "setups": [
-        {
-          "situation": "<p>Energy from frequency: find the energy of one photon of light with ν = 6.00 × 10<sup>14</sup> s<sup>−1</sup>.</p>",
-          "setup": "E = (6.626 × 10<sup>−34</sup> J·s)(6.00 × 10<sup>14</sup> s<sup>−1</sup>)",
-          "result": "E = 3.98 × 10<sup>−19</sup> J"
-        },
-        {
-          "situation": "<p>Frequency from energy: a photon carries 5.00 × 10<sup>−19</sup> J. What is its frequency?</p>",
-          "setup": "ν = E/h = (5.00 × 10<sup>−19</sup> J)/(6.626 × 10<sup>−34</sup> J·s)",
-          "result": "ν = 7.55 × 10<sup>14</sup> s<sup>−1</sup>"
-        },
-        {
-          "situation": "<p>Units first: a microwave photon has ν = 2.45 GHz. What is its energy?</p>",
-          "setup": "E = (6.626 × 10<sup>−34</sup> J·s)(2.45 × 10<sup>9</sup> s<sup>−1</sup>)",
-          "result": "E = 1.62 × 10<sup>−24</sup> J, about a million times less than a visible photon"
-        },
-        {
-          "situation": "<p>Ratio: photon P has a frequency 2.5 times that of photon Q. How do their energies compare?</p>",
-          "setup": "E<sub>P</sub>/E<sub>Q</sub> = hν<sub>P</sub>/hν<sub>Q</sub> = 2.5",
-          "result": "P carries 2.5 times the energy of Q"
-        }
-      ]
-    },
-    {
-      "name": "Energy from wavelength: E = hc/λ",
-      "eq": "E = hc/λ",
-      "meaning": "E = energy of one photon (J); h = 6.626 × 10<sup>−34</sup> J·s; c = 2.998 × 10<sup>8</sup> m/s; λ = wavelength (m). The product hc = 1.986 × 10<sup>−25</sup> J·m.",
-      "why": "<p>This is not a new law; it is the two equations you already have, joined. Start from E = hν. You usually know the wavelength rather than the frequency, so use c = λν to write ν = c/λ. Substitute: E = h(c/λ) = hc/λ.</p><p>Now read it: h and c are constants, so E is <b>inversely proportional</b> to λ. Halve the wavelength and the photon carries twice the energy. The graph shows the curve: 700 nm red photons carry 2.84 × 10<sup>−19</sup> J, 350 nm ultraviolet photons (half the wavelength) carry 5.68 × 10<sup>−19</sup> J, exactly twice as much. This is why the short-wavelength end of the spectrum (UV, X-rays) is the dangerous, bond-breaking end.</p>",
-      "figures": [
-        {
-          "type": "xy",
-          "alt": "Energy of one photon versus wavelength from 200 to 1000 nm. The curve falls: 9.93 × 10^−19 J at 200 nm, 5.68 × 10^−19 J at 350 nm, 3.97 × 10^−19 J at 500 nm, 2.84 × 10^−19 J at 700 nm and 1.99 × 10^−19 J at 1000 nm. Halving the wavelength from 700 to 350 nm doubles the energy.",
-          "xLabel": "Wavelength, λ (nm)",
-          "yLabel": "Energy of one photon (× 10<sup>−19</sup> J)",
-          "x": {
-            "min": 200,
-            "max": 1000,
-            "ticks": [
-              200,
-              300,
-              400,
-              500,
-              600,
-              700,
-              800,
-              900,
-              1000
-            ]
-          },
-          "y": {
-            "min": 0,
-            "max": 10,
-            "ticks": [
-              0,
-              2,
-              4,
-              6,
-              8,
-              10
-            ]
-          },
-          "series": [
-            {
-              "name": "E = hc/λ",
-              "pts": [
-                [
-                  200,
-                  9.932
-                ],
-                [
-                  250,
-                  7.946
-                ],
-                [
-                  300,
-                  6.622
-                ],
-                [
-                  350,
-                  5.676
-                ],
-                [
-                  400,
-                  4.966
-                ],
-                [
-                  450,
-                  4.414
-                ],
-                [
-                  500,
-                  3.973
-                ],
-                [
-                  550,
-                  3.612
-                ],
-                [
-                  600,
-                  3.311
-                ],
-                [
-                  650,
-                  3.056
-                ],
-                [
-                  700,
-                  2.838
-                ],
-                [
-                  800,
-                  2.483
-                ],
-                [
-                  900,
-                  2.207
-                ],
-                [
-                  1000,
-                  1.986
-                ]
-              ],
-              "mode": "curve"
-            }
-          ],
-          "marks": [
-            {
-              "x": 350,
-              "y": 5.68,
-              "text": "350 nm: 5.68"
-            },
-            {
-              "x": 700,
-              "y": 2.84,
-              "text": "700 nm: 2.84"
-            }
-          ],
-          "grid": true
-        }
-      ],
-      "when": "Gives the energy of one photon from its wavelength in meters. It is the same physics as E = hν, so use whichever matches the data you are given.",
-      "forms": [
-        "λ = hc/E",
-        "E<sub>1</sub>/E<sub>2</sub> = λ<sub>2</sub>/λ<sub>1</sub>"
-      ],
-      "setups": [
-        {
-          "situation": "<p>Energy from wavelength in nm: a green laser pointer emits 532 nm light. Find the energy of one photon.</p>",
-          "setup": "E = (6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s)/(532 × 10<sup>−9</sup> m)",
-          "result": "E = 3.73 × 10<sup>−19</sup> J"
-        },
-        {
-          "situation": "<p>Wavelength from energy: a photon carries 4.50 × 10<sup>−19</sup> J. What is its wavelength, and what kind of light is it?</p>",
-          "setup": "λ = hc/E = (1.986 × 10<sup>−25</sup> J·m)/(4.50 × 10<sup>−19</sup> J)",
-          "result": "λ = 4.41 × 10<sup>−7</sup> m = 441 nm, visible (blue-violet)"
-        },
-        {
-          "situation": "<p>Very short wavelength: X-rays used to study crystals have λ = 0.154 nm. Find the energy of one photon.</p>",
-          "setup": "E = (1.986 × 10<sup>−25</sup> J·m)/(0.154 × 10<sup>−9</sup> m)",
-          "result": "E = 1.29 × 10<sup>−15</sup> J, thousands of times a visible photon"
-        },
-        {
-          "situation": "<p>Counting photons (combine with a total energy): a laser pulse delivers 1.00 mJ of 532 nm light. How many photons are in the pulse?</p>",
-          "setup": "number of photons = total energy / energy per photon = (1.00 × 10<sup>−3</sup> J)/(3.73 × 10<sup>−19</sup> J)",
-          "result": "number of photons = 2.68 × 10<sup>15</sup>"
-        }
-      ]
-    },
-    {
-      "name": "Energy of a mole of photons",
-      "eq": "E<sub>mol</sub> = N<sub>A</sub>hν = N<sub>A</sub>hc/λ",
-      "meaning": "E<sub>mol</sub> = energy of one mole of photons (J/mol; divide by 1000 for kJ/mol); N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>; h, ν, c, λ as before. Shortcut: N<sub>A</sub>hc = 0.1196 J·m/mol.",
-      "why": "<p>A mole is a counting unit: a mole of anything is 6.022 × 10<sup>23</sup> of it. All the photons of one wavelength are identical, each carrying hν. So the energy of a mole of them is the energy of one times the number in a mole: N<sub>A</sub> × hν. Nothing else changes.</p><p>Why bother? Because the energies photons are compared with (bond energies, ionization energies, the energy gaps of molecules) are tabulated per mole. One photon breaks at most one bond, so a mole of photons can break at most a mole of bonds. Comparing E<sub>mol</sub> with a bond energy in kJ/mol is the same comparison as one photon against one bond, just with both sides multiplied by N<sub>A</sub>. The table in the section above shows the comparison for the Cl–Cl bond.</p>",
-      "when": "Use whenever an energy is given or asked for per mole (kJ/mol). Both sides of any comparison must be on the same basis: per photon with per bond (or per atom), or per mole of photons with per mole of bonds (or atoms).",
-      "forms": [
-        "E per photon = E<sub>mol</sub>/N<sub>A</sub>",
-        "λ = N<sub>A</sub>hc/E<sub>mol</sub>",
-        "moles of photons = total energy / E<sub>mol</sub>"
-      ],
-      "setups": [
-        {
-          "situation": "<p>Per mole from wavelength: find the energy of a mole of 250. nm ultraviolet photons in kJ/mol.</p>",
-          "setup": "E<sub>mol</sub> = (0.1196 J·m/mol)/(2.50 × 10<sup>−7</sup> m), then ÷ 1000",
-          "result": "E<sub>mol</sub> = 479 kJ/mol"
-        },
-        {
-          "situation": "<p>Threshold wavelength for breaking a bond: Cl–Cl bonds need 242 kJ/mol. What is the longest wavelength that can break them?</p>",
-          "setup": "λ = N<sub>A</sub>hc/E<sub>mol</sub> = (0.1196 J·m/mol)/(2.42 × 10<sup>5</sup> J/mol)",
-          "result": "λ = 4.94 × 10<sup>−7</sup> m = 494 nm; any shorter wavelength also works"
-        },
-        {
-          "situation": "<p>Per mole to per atom (and back to λ): sodium's first ionization energy is 496 kJ/mol. What energy must one photon have to ionize one Na atom, and what wavelength is that?</p>",
-          "setup": "E per atom = (4.96 × 10<sup>5</sup> J/mol)/(6.022 × 10<sup>23</sup> mol<sup>−1</sup>);  λ = hc/E",
-          "result": "E = 8.24 × 10<sup>−19</sup> J per atom; λ = 241 nm (ultraviolet)"
-        },
-        {
-          "situation": "<p>Moles of photons: a sample absorbs 15.0 kJ of 400. nm light. How many moles of photons did it absorb?</p>",
-          "setup": "E<sub>mol</sub> = (0.1196 J·m/mol)/(4.00 × 10<sup>−7</sup> m) = 299 kJ/mol;  moles = (15.0 kJ)/(299 kJ/mol)",
-          "result": "0.0502 mol of photons"
-        }
-      ]
-    },
-    {
-      "name": "Photoelectric effect: KE = hν − binding energy",
-      "eq": "KE<sub>electron</sub> = hν − BE",
-      "meaning": "KE = kinetic energy of one ejected electron (J); hν = energy of the one photon that hit it (J); BE = binding energy of that electron (J), the least energy needed to free it (for a metal surface also called the work function). Threshold frequency ν<sub>0</sub> = BE/h.",
-      "why": "<p>Follow the energy of one photon that hits one electron. The photon disappears and gives the electron all of its energy, hν. The electron must spend BE of that to break free. Whatever is left cannot vanish (conservation of energy), so the electron carries it away as motion: hν = BE + KE, which rearranges to KE = hν − BE.</p><p>Three consequences follow from the algebra. If hν &lt; BE, the KE would be negative, which is impossible: the electron stays put. That defines the <b>threshold frequency</b> ν<sub>0</sub> = BE/h. Above it, KE rises in a straight line with slope h (the graph under E = hν). And since the equation is about <i>one</i> photon and <i>one</i> electron, brightness (number of photons) appears nowhere in it; it changes only how many electrons leave.</p>",
-      "when": "Applies when a photon removes an electron completely from a metal surface (or from an atom, as in PES, topic 1.6). It is not the rule for a transition between two bound levels, where the photon must match the gap exactly. Keep all energies in J per electron (or all in kJ/mol).",
-      "forms": [
-        "BE = hν − KE",
-        "ν<sub>0</sub> = BE/h (threshold frequency)",
-        "λ<sub>0</sub> = hc/BE (longest wavelength that works)"
-      ],
-      "setups": [
-        {
-          "situation": "<p>Find the KE: sodium has BE = 3.65 × 10<sup>−19</sup> J. Light of 400. nm shines on it. What is the kinetic energy of each ejected electron?</p>",
-          "setup": "KE = hc/λ − BE = (1.986 × 10<sup>−25</sup> J·m)/(4.00 × 10<sup>−7</sup> m) − 3.65 × 10<sup>−19</sup> J = 4.97 × 10<sup>−19</sup> J − 3.65 × 10<sup>−19</sup> J",
-          "result": "KE = 1.32 × 10<sup>−19</sup> J"
-        },
-        {
-          "situation": "<p>Find the threshold: what is the threshold frequency and the longest wavelength that ejects electrons from sodium?</p>",
-          "setup": "ν<sub>0</sub> = BE/h = (3.65 × 10<sup>−19</sup> J)/(6.626 × 10<sup>−34</sup> J·s);  λ<sub>0</sub> = c/ν<sub>0</sub>",
-          "result": "ν<sub>0</sub> = 5.51 × 10<sup>14</sup> s<sup>−1</sup>; λ<sub>0</sub> = 544 nm (green light)"
-        },
-        {
-          "situation": "<p>Yes or no: will very bright 650 nm light eject electrons from sodium?</p>",
-          "setup": "E<sub>photon</sub> = (1.986 × 10<sup>−25</sup> J·m)/(6.50 × 10<sup>−7</sup> m) = 3.06 × 10<sup>−19</sup> J, compared with BE = 3.65 × 10<sup>−19</sup> J",
-          "result": "No: each photon has less than the binding energy, so no electrons are ejected however bright the light"
-        },
-        {
-          "situation": "<p>Find the binding energy from data: 250. nm light ejects electrons from metal X with KE = 3.02 × 10<sup>−19</sup> J. What is the binding energy?</p>",
-          "setup": "BE = hc/λ − KE = (1.986 × 10<sup>−25</sup> J·m)/(2.50 × 10<sup>−7</sup> m) − 3.02 × 10<sup>−19</sup> J",
-          "result": "BE = 4.93 × 10<sup>−19</sup> J"
-        }
-      ]
-    },
-    {
-      "name": "Energy change of the atom or molecule: ΔE = E<sub>photon</sub>",
-      "eq": "E<sub>final</sub> = E<sub>initial</sub> ± E<sub>photon</sub>, so |ΔE<sub>atom</sub>| = hν = hc/λ",
-      "meaning": "E<sub>initial</sub>, E<sub>final</sub> = energy of the atom or molecule before and after (J); + for absorption, − for emission; E<sub>photon</sub> = hν = hc/λ is the energy of the one photon involved (J)",
-      "why": "<p>Draw a box around the atom and the photon. Before absorption the box holds the atom (energy E<sub>initial</sub>) and a photon (energy hν). After absorption the photon is gone, so all of its energy must now be inside the atom: E<sub>final</sub> = E<sub>initial</sub> + hν. Emission is the same box run backward: the atom ends lower and the photon carries the difference out, E<sub>final</sub> = E<sub>initial</sub> − hν.</p><p>Because the atom's levels are fixed, ΔE between two levels is fixed, so only one photon energy, one frequency and one wavelength fit each transition. That is the reason for line spectra, and it is how a measured wavelength tells you an energy gap (or a known gap predicts a wavelength). The hydrogen diagram in the lesson is this equation drawn as a picture.</p>",
-      "when": "Applies to every single-photon absorption or emission between two energy levels of an atom or molecule (electronic, vibrational or rotational). For a bound-to-bound transition the photon must match the gap exactly; for removing an electron completely, use KE = hν − BE instead.",
-      "forms": [
-        "ΔE = E<sub>upper</sub> − E<sub>lower</sub> = hc/λ",
-        "λ = hc/(E<sub>upper</sub> − E<sub>lower</sub>)",
-        "E<sub>upper</sub> = E<sub>lower</sub> + hc/λ"
-      ],
-      "setups": [
-        {
-          "situation": "<p>Emission wavelength from levels: an atom drops from a level at −2.42 × 10<sup>−19</sup> J to a level at −5.45 × 10<sup>−19</sup> J. What wavelength is emitted?</p>",
-          "setup": "ΔE = (−2.42 × 10<sup>−19</sup> J) − (−5.45 × 10<sup>−19</sup> J) = 3.03 × 10<sup>−19</sup> J;  λ = (1.986 × 10<sup>−25</sup> J·m)/(3.03 × 10<sup>−19</sup> J)",
-          "result": "λ = 6.56 × 10<sup>−7</sup> m = 656 nm (red)"
-        },
-        {
-          "situation": "<p>Final level after absorption: an atom at −5.45 × 10<sup>−19</sup> J absorbs a 486 nm photon. What is its new energy?</p>",
-          "setup": "E<sub>final</sub> = −5.45 × 10<sup>−19</sup> J + (1.986 × 10<sup>−25</sup> J·m)/(4.86 × 10<sup>−7</sup> m) = −5.45 × 10<sup>−19</sup> J + 4.09 × 10<sup>−19</sup> J",
-          "result": "E<sub>final</sub> = −1.36 × 10<sup>−19</sup> J (a higher level; the energy is less negative)"
-        },
-        {
-          "situation": "<p>Energy gained, per molecule and per mole: a molecule absorbs a 300. nm photon. By how much does its energy rise?</p>",
-          "setup": "ΔE = (1.986 × 10<sup>−25</sup> J·m)/(3.00 × 10<sup>−7</sup> m);  per mole: × 6.022 × 10<sup>23</sup> mol<sup>−1</sup>",
-          "result": "ΔE = 6.62 × 10<sup>−19</sup> J per molecule = 399 kJ per mole of molecules"
-        },
-        {
-          "situation": "<p>Gap from a spectral line: hydrogen emits a violet line at 434 nm. What is the energy gap between the two levels?</p>",
-          "setup": "ΔE = hc/λ = (1.986 × 10<sup>−25</sup> J·m)/(4.34 × 10<sup>−7</sup> m)",
-          "result": "ΔE = 4.58 × 10<sup>−19</sup> J; the atom loses this much energy each time it emits the photon"
-        }
-      ]
+     },
+     "series": [
+      {
+       "name": "Allowed energy levels",
+       "pts": [
+        [
+         -4,
+         -21.8
+        ],
+        [
+         6,
+         -21.8
+        ],
+        [
+         -4,
+         -21.8
+        ],
+        [
+         -4,
+         -5.45
+        ],
+        [
+         6,
+         -5.45
+        ],
+        [
+         -4,
+         -5.45
+        ],
+        [
+         -4,
+         -2.42
+        ],
+        [
+         6,
+         -2.42
+        ],
+        [
+         -4,
+         -2.42
+        ],
+        [
+         -4,
+         -1.36
+        ],
+        [
+         6,
+         -1.36
+        ],
+        [
+         -4,
+         -1.36
+        ]
+       ],
+       "mode": "line"
+      },
+      {
+       "name": "2 → 1: 122 nm (UV)",
+       "pts": [
+        [
+         1.2,
+         -5.45
+        ],
+        [
+         1.2,
+         -21.8
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      },
+      {
+       "name": "3 → 2: 656 nm (red)",
+       "pts": [
+        [
+         2.8,
+         -2.42
+        ],
+        [
+         2.8,
+         -5.45
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      },
+      {
+       "name": "4 → 2: 486 nm (blue-green)",
+       "pts": [
+        [
+         4.4,
+         -1.36
+        ],
+        [
+         4.4,
+         -5.45
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      }
+     ],
+     "marks": [
+      {
+       "x": 6,
+       "y": -21.8,
+       "text": "level 1"
+      },
+      {
+       "x": 6,
+       "y": -5.45,
+       "text": "level 2"
+      },
+      {
+       "x": 6,
+       "y": -2.42,
+       "text": "level 3"
+      },
+      {
+       "x": 6,
+       "y": -1.36,
+       "text": "level 4"
+      }
+     ]
     }
-  ],
-  "terms": [
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "An atom or molecule that absorbs a photon gains exactly the photon's energy; one that emits a photon loses exactly the photon's energy."
+   },
+   "covers": [
+    "3.12.A.1"
+   ]
+  },
+  {
+   "heading": "Line spectra: each line is one energy gap",
+   "body": "<p>Heat hydrogen gas or pass an electric current through it and the excited atoms drop back down, emitting photons. Send that light through a prism and instead of a rainbow you see a few sharp, bright lines: an <b>emission (line) spectrum</b>. Each line is a different drop between two levels, so each line's wavelength gives you one energy gap through ΔE = hc/λ.</p><p>Run the experiment the other way: shine white light (all wavelengths) through cool hydrogen. The atoms remove exactly the same wavelengths, because absorbing a photon of energy ΔE is the reverse of emitting it. The result is an <b>absorption spectrum</b>: dark lines at the same positions as the bright emission lines.</p><p>Every element has its own set of levels, so every element has its own pattern of lines, like a barcode. That is how sodium street lamps get their yellow 589 nm glow, how fireworks get their colors, and how astronomers know which elements are in a star they will never visit.</p>",
+   "figures": [
     {
-      "term": "wavelength (λ)",
-      "def": "The distance between neighboring crests of a wave, in meters (often given in nm, μm or cm)."
-    },
-    {
-      "term": "frequency (ν)",
-      "def": "The number of wave cycles passing a point per second, in s<sup>−1</sup> (hertz)."
-    },
-    {
-      "term": "speed of light (c)",
-      "def": "The speed of all electromagnetic radiation in a vacuum, 2.998 × 10<sup>8</sup> m/s; c = λν."
-    },
-    {
-      "term": "photon",
-      "def": "A single packet (quantum) of electromagnetic energy; its energy is E = hν = hc/λ."
-    },
-    {
-      "term": "Planck's constant (h)",
-      "def": "The proportionality constant between photon energy and frequency, 6.626 × 10<sup>−34</sup> J·s."
-    },
-    {
-      "term": "energy level",
-      "def": "One of the allowed energies of an atom or molecule; it can change only by jumping between levels."
-    },
-    {
-      "term": "ground state",
-      "def": "The lowest allowed energy level of an atom or molecule."
-    },
-    {
-      "term": "excited state",
-      "def": "Any allowed energy level above the ground state."
-    },
-    {
-      "term": "emission (line) spectrum",
-      "def": "The set of separate wavelengths emitted by excited atoms; each line corresponds to one energy gap."
-    },
-    {
-      "term": "absorption spectrum",
-      "def": "The wavelengths removed from light passing through a sample; for atoms, dark lines at the same wavelengths as the emission lines."
-    },
-    {
-      "term": "photoelectric effect",
-      "def": "The ejection of electrons from a metal surface by light whose photons each have at least the electrons' binding energy."
-    },
-    {
-      "term": "binding energy (of an electron)",
-      "def": "The least energy needed to remove an electron from an atom or a metal surface; for a metal surface also called the work function."
-    },
-    {
-      "term": "threshold frequency (ν<sub>0</sub>)",
-      "def": "The lowest frequency of light that can eject electrons from a given metal: ν<sub>0</sub> = BE/h."
-    },
-    {
-      "term": "intensity (brightness)",
-      "def": "The number of photons arriving per second (times their energy); it does not change the energy of each photon."
+     "type": "table",
+     "alt": "The visible emission lines of hydrogen. Level 3 to 2: energy 3.03 × 10^−19 J, 656 nm, red. Level 4 to 2: 4.09 × 10^−19 J, 486 nm, blue-green. Level 5 to 2: 4.58 × 10^−19 J, 434 nm, violet. Level 6 to 2: 4.84 × 10^−19 J, 410 nm, violet. As the energy drop grows, the wavelength shrinks.",
+     "headers": [
+      "Drop (level → level)",
+      "Energy of photon, ΔE (J)",
+      "Wavelength λ = hc/ΔE (nm)",
+      "Color"
+     ],
+     "rows": [
+      [
+       "3 → 2",
+       "3.03 × 10<sup>−19</sup>",
+       "656",
+       "red"
+      ],
+      [
+       "4 → 2",
+       "4.09 × 10<sup>−19</sup>",
+       "486",
+       "blue-green"
+      ],
+      [
+       "5 → 2",
+       "4.58 × 10<sup>−19</sup>",
+       "434",
+       "violet"
+      ],
+      [
+       "6 → 2",
+       "4.84 × 10<sup>−19</sup>",
+       "410",
+       "violet"
+      ]
+     ],
+     "caption": "Hydrogen's visible line spectrum: four sharp lines, one for each energy gap."
     }
-  ],
-  "examples": [
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "A shorter-wavelength line always means a bigger energy gap. To rank gaps from a spectrum, rank the wavelengths in the opposite order."
+   },
+   "covers": [
+    "3.12.A.1"
+   ]
+  },
+  {
+   "heading": "The photoelectric effect: one photon, one electron",
+   "body": "<p>Shine light on a clean metal surface and, under the right conditions, electrons fly off. This <b>photoelectric effect</b> is the experiment that proved light comes in photons. Here is what is observed, as a thought experiment with sodium metal (table):</p><ul><li>Below a certain frequency, the <b>threshold frequency</b>, no electrons come off at all, no matter how bright the light or how long you wait.</li><li>Above the threshold, electrons come off immediately, even in very dim light.</li><li>Making the light brighter gives <b>more</b> electrons per second, but each one leaves with the <b>same</b> kinetic energy.</li><li>Raising the frequency makes each electron leave with <b>more</b> kinetic energy.</li></ul><p>A smooth wave spreading its energy evenly cannot explain these facts: given enough time, a bright wave should eventually shake any electron loose. Photons explain all four at once. Each electron is removed by absorbing <b>one</b> photon. To escape, the electron needs at least its <b>binding energy</b> (the energy holding it in the metal). If one photon has less than that, the electron cannot escape, and a thousand more photons do not help because they cannot pool their energy on one electron. If one photon has more, the electron escapes and the extra energy becomes its kinetic energy:</p><p><b>KE<sub>electron</sub> = hν − binding energy</b></p><p>Brighter light means more photons, so more electrons are hit, but each photon is the same, so each electron gets the same leftover energy. This is the same reasoning as photoelectron spectroscopy in topic 1.6, where a high-energy photon knocks electrons out of atoms and the leftover kinetic energy reveals how tightly each electron was held.</p>",
+   "figures": [
     {
-      "title": "From a laser's wavelength to energy per mole",
-      "problem": "<p>A violet laser emits light of wavelength 405 nm. (a) Calculate the frequency of the light. (b) Calculate the energy of one photon. (c) Calculate the energy of one mole of these photons in kJ/mol. (d) The Cl–Cl bond energy is 242 kJ/mol. Can these photons break Cl–Cl bonds?</p>",
-      "steps": [
-        "<p>Plan. I have λ; I need ν, E per photon and E per mole. The chain is λ → ν (c = λν) → E (E = hν) → E<sub>mol</sub> (× N<sub>A</sub>). First convert λ to meters: 405 nm = 4.05 × 10<sup>−7</sup> m.</p>",
-        "<p>(a) ν = c/λ = (2.998 × 10<sup>8</sup> m/s)/(4.05 × 10<sup>−7</sup> m) = 7.40 × 10<sup>14</sup> s<sup>−1</sup>. Check: visible light is 4 to 7.5 × 10<sup>14</sup> s<sup>−1</sup>, and violet sits near the top, so this is sensible.</p>",
-        "<p>(b) E = hν = (6.626 × 10<sup>−34</sup> J·s)(7.40 × 10<sup>14</sup> s<sup>−1</sup>) = 4.90 × 10<sup>−19</sup> J. The s and s<sup>−1</sup> cancel, leaving J.</p>",
-        "<p>(c) Multiply by Avogadro's number: (4.90 × 10<sup>−19</sup> J)(6.022 × 10<sup>23</sup> mol<sup>−1</sup>) = 2.95 × 10<sup>5</sup> J/mol. Divide by 1000: 295 kJ/mol.</p>",
-        "<p>(d) Compare on the same basis (both per mole): 295 kJ/mol of photons is greater than 242 kJ/mol of bonds. Each photon carries more than the energy of one Cl–Cl bond, so yes, one photon absorbed by a Cl<sub>2</sub> molecule can break its bond.</p>"
+     "type": "table",
+     "alt": "Thought experiment: light shining on sodium metal, where an electron needs 3.65 × 10^−19 J to escape. Dim red 650 nm light, photon energy 3.06 × 10^−19 J: no electrons. Very bright red 650 nm light, same photon energy: still no electrons. Dim violet 400 nm light, photon energy 4.97 × 10^−19 J: a few electrons per second, each with kinetic energy 1.32 × 10^−19 J. Very bright violet light: many electrons per second, each still with 1.32 × 10^−19 J.",
+     "headers": [
+      "Light on sodium",
+      "Energy of one photon",
+      "Electrons ejected?",
+      "Kinetic energy of each electron"
+     ],
+     "rows": [
+      [
+       "red, 650 nm, dim",
+       "3.06 × 10<sup>−19</sup> J",
+       "no electrons at all",
+       "—"
       ],
-      "answer": "(a) 7.40 × 10<sup>14</sup> s<sup>−1</sup>; (b) 4.90 × 10<sup>−19</sup> J; (c) 295 kJ/mol; (d) yes, 295 kJ/mol &gt; 242 kJ/mol."
-    },
-    {
-      "title": "Counting photons from a laser pointer",
-      "problem": "<p>A red laser pointer has a power of 5.00 mW (5.00 × 10<sup>−3</sup> J of light energy each second) at a wavelength of 650 nm. How many photons does it emit each second?</p>",
-      "steps": [
-        "<p>Plan. Power tells me the total energy per second. If I know the energy of one photon, the number of photons is total energy ÷ energy per photon. So I need E per photon from λ.</p>",
-        "<p>Energy of one photon: E = hc/λ = (6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s)/(6.50 × 10<sup>−7</sup> m) = 3.06 × 10<sup>−19</sup> J.</p>",
-        "<p>Number of photons per second = (5.00 × 10<sup>−3</sup> J/s)/(3.06 × 10<sup>−19</sup> J/photon) = 1.64 × 10<sup>16</sup> photons/s.</p>",
-        "<p>Interpret: a dim-looking pointer sends about ten million billion photons each second. A brighter pointer of the same color sends more photons, but each one still has the same energy.</p>"
+      [
+       "red, 650 nm, very bright",
+       "3.06 × 10<sup>−19</sup> J",
+       "no electrons at all",
+       "—"
       ],
-      "answer": "1.64 × 10<sup>16</sup> photons per second"
-    },
-    {
-      "title": "Hydrogen's red line from its energy levels",
-      "problem": "<p>In a hydrogen atom, level 3 has energy −2.42 × 10<sup>−19</sup> J and level 2 has energy −5.45 × 10<sup>−19</sup> J. (a) An atom drops from level 3 to level 2. What happens to the energy of the atom, and by how much? (b) Calculate the wavelength of the emitted photon and identify its region of the spectrum. (c) What wavelength would an atom in level 2 need to absorb to reach level 3?</p>",
-      "steps": [
-        "<p>Plan. Energy is conserved: the photon carries away exactly the energy the atom loses, E<sub>photon</sub> = E<sub>upper</sub> − E<sub>lower</sub>. Then λ = hc/E<sub>photon</sub>.</p>",
-        "<p>(a) ΔE = E<sub>final</sub> − E<sub>initial</sub> = (−5.45 × 10<sup>−19</sup> J) − (−2.42 × 10<sup>−19</sup> J) = −3.03 × 10<sup>−19</sup> J. The atom's energy <b>decreases</b> by 3.03 × 10<sup>−19</sup> J (it moves to a more negative, lower level).</p>",
-        "<p>(b) The photon carries that energy: λ = hc/E = (1.986 × 10<sup>−25</sup> J·m)/(3.03 × 10<sup>−19</sup> J) = 6.56 × 10<sup>−7</sup> m = 656 nm. This is between 400 and 700 nm, so it is visible, red light.</p>",
-        "<p>(c) Absorption from level 2 to level 3 needs the same energy gap, so the atom absorbs the same wavelength, 656 nm. Emission and absorption lines of an element sit at the same wavelengths.</p>"
+      [
+       "violet, 400 nm, dim",
+       "4.97 × 10<sup>−19</sup> J",
+       "a few electrons per second",
+       "1.32 × 10<sup>−19</sup> J"
       ],
-      "answer": "(a) Decreases by 3.03 × 10<sup>−19</sup> J; (b) 656 nm, visible (red); (c) 656 nm."
-    },
-    {
-      "title": "Explaining the photoelectric effect the way the exam wants it",
-      "problem": "<p>An electron needs 3.65 × 10<sup>−19</sup> J to escape from the surface of sodium metal. A student shines a very bright 650 nm lamp on sodium and observes no electrons; a dim 400 nm lamp does eject electrons. Explain both observations, using calculations to support your answer.</p>",
-      "steps": [
-        "<p><b>Claim:</b> whether electrons are ejected depends on the energy of each individual photon, not on the brightness of the light.</p>",
-        "<p><b>Evidence (calculation):</b> E = hc/λ. For 650 nm: (1.986 × 10<sup>−25</sup> J·m)/(6.50 × 10<sup>−7</sup> m) = 3.06 × 10<sup>−19</sup> J per photon. For 400 nm: (1.986 × 10<sup>−25</sup> J·m)/(4.00 × 10<sup>−7</sup> m) = 4.97 × 10<sup>−19</sup> J per photon.</p>",
-        "<p><b>Reasoning, red light:</b> each electron is ejected by absorbing one photon. A 650 nm photon carries 3.06 × 10<sup>−19</sup> J, less than the 3.65 × 10<sup>−19</sup> J needed, so it cannot free an electron. A brighter lamp only sends more photons per second; each still has too little energy, and photons cannot combine their energy on one electron, so no electrons are ejected.</p>",
-        "<p><b>Reasoning, violet light:</b> a 400 nm photon carries 4.97 × 10<sup>−19</sup> J, more than 3.65 × 10<sup>−19</sup> J, so each absorbed photon frees one electron, even when the light is dim. The extra 1.32 × 10<sup>−19</sup> J becomes the electron's kinetic energy.</p>"
-      ],
-      "answer": "650 nm photons (3.06 × 10<sup>−19</sup> J) each have less than the 3.65 × 10<sup>−19</sup> J binding energy, so brightness cannot help; 400 nm photons (4.97 × 10<sup>−19</sup> J) each exceed it, so even dim violet light ejects electrons."
+      [
+       "violet, 400 nm, very bright",
+       "4.97 × 10<sup>−19</sup> J",
+       "many electrons per second",
+       "1.32 × 10<sup>−19</sup> J"
+      ]
+     ],
+     "caption": "Sodium: an electron needs 3.65 × 10<sup>−19</sup> J to escape. Brightness changes how many electrons, frequency decides whether any escape and how fast."
     }
-  ],
-  "mistakes": [
+   ],
+   "callout": {
+    "kind": "exam",
+    "text": "To explain why no electrons are ejected, compare the energy of ONE photon (hν or hc/λ) with the binding energy of ONE electron, and say that brightness only changes the number of photons."
+   },
+   "covers": [
+    "3.12.A.1"
+   ]
+  },
+  {
+   "heading": "Per photon or per mole of photons",
+   "body": "<p>E = hν gives the energy of <b>one</b> photon, a number around 10<sup>−19</sup> J for visible light. Chemists usually think in moles: bond energies, ionization energies and enthalpies are given in kJ/mol. To compare like with like, scale the photon energy up to a <b>mole of photons</b> (6.022 × 10<sup>23</sup> photons, just as a mole of atoms is 6.022 × 10<sup>23</sup> atoms):</p><p><b>E per mole of photons = N<sub>A</sub> × hν = N<sub>A</sub>hc/λ</b></p><p>Then divide by 1000 to go from J/mol to kJ/mol. For 500 nm light: 3.97 × 10<sup>−19</sup> J × 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 2.39 × 10<sup>5</sup> J/mol = 239 kJ/mol.</p><p>Why it matters: one photon absorbed by one molecule can break at most one bond, and only if that single photon carries at least the energy of that one bond. The table compares a range of wavelengths with the Cl–Cl bond (242 kJ/mol). Photons with wavelengths shorter than about 494 nm carry enough energy, so blue, violet and ultraviolet photons absorbed by Cl<sub>2</sub> can split the molecules into atoms, but red photons cannot, however bright the light is. The same comparison decides whether a photon can ionize an atom (compare with the ionization energy) or remove an electron from a metal.</p>",
+   "figures": [
     {
-      "wrong": "Substituting the wavelength in nm straight into c = λν or E = hc/λ.",
-      "right": "Convert to meters first (1 nm = 10<sup>−9</sup> m); an answer off by a factor of 10<sup>9</sup> is the signature of this slip."
-    },
-    {
-      "wrong": "Writing E = hλ or E = h/λ.",
-      "right": "E = hν = hc/λ: energy grows with frequency and shrinks with wavelength. Check units: J·s × s<sup>−1</sup> = J."
-    },
-    {
-      "wrong": "Comparing a photon energy of 4 × 10<sup>−19</sup> J with a bond energy of 242 kJ/mol and concluding the photon is far too weak.",
-      "right": "Put both on the same basis: 4 × 10<sup>−19</sup> J × N<sub>A</sub> = 241 kJ/mol, or 242 kJ/mol ÷ N<sub>A</sub> = 4.02 × 10<sup>−19</sup> J per bond."
-    },
-    {
-      "wrong": "Brighter light has more energetic photons.",
-      "right": "Brighter light has more photons per second; the energy of each photon depends only on its frequency."
-    },
-    {
-      "wrong": "When an atom emits light its energy goes up, because it \"produces\" energy.",
-      "right": "Emission lowers the atom's energy by exactly the energy of the emitted photon; absorption raises it by that amount."
-    },
-    {
-      "wrong": "Several weak photons can add up to free one electron in the photoelectric effect.",
-      "right": "Each electron absorbs one photon; if that photon's energy is below the binding energy, the electron stays, however many photons arrive."
-    },
-    {
-      "wrong": "Higher-frequency light travels faster.",
-      "right": "All light travels at c in a vacuum; higher frequency means shorter wavelength, not higher speed."
-    },
-    {
-      "wrong": "Forgetting to convert MHz or GHz, or kJ and J.",
-      "right": "1 MHz = 10<sup>6</sup> s<sup>−1</sup>, 1 GHz = 10<sup>9</sup> s<sup>−1</sup>, 1 kJ = 1000 J. Write the unit on every number."
-    },
-    {
-      "wrong": "In the photoelectric effect, a photon with more energy than the binding energy is not absorbed, since it does not match a gap.",
-      "right": "Exact matching is needed only between two bound levels. Ejecting an electron accepts any photon above the binding energy; the excess becomes kinetic energy."
+     "type": "table",
+     "alt": "Energy of photons per photon and per mole, compared with the 242 kJ/mol needed to break a mole of Cl–Cl bonds. 700 nm: 2.84 × 10^−19 J, 171 kJ/mol, no. 600 nm: 3.31 × 10^−19 J, 199 kJ/mol, no. 500 nm: 3.97 × 10^−19 J, 239 kJ/mol, no. 494 nm: 4.02 × 10^−19 J, 242 kJ/mol, just barely. 400 nm: 4.97 × 10^−19 J, 299 kJ/mol, yes. 300 nm: 6.62 × 10^−19 J, 399 kJ/mol, yes. 200 nm: 9.93 × 10^−19 J, 598 kJ/mol, yes.",
+     "headers": [
+      "λ (nm)",
+      "Energy per photon (J)",
+      "Energy per mole of photons (kJ/mol)",
+      "Enough to break Cl–Cl (242 kJ/mol)?"
+     ],
+     "rows": [
+      [
+       "700",
+       "2.84 × 10<sup>−19</sup>",
+       "171",
+       "no"
+      ],
+      [
+       "600",
+       "3.31 × 10<sup>−19</sup>",
+       "199",
+       "no"
+      ],
+      [
+       "500",
+       "3.97 × 10<sup>−19</sup>",
+       "239",
+       "no"
+      ],
+      [
+       "494",
+       "4.02 × 10<sup>−19</sup>",
+       "242",
+       "just barely (threshold)"
+      ],
+      [
+       "400",
+       "4.97 × 10<sup>−19</sup>",
+       "299",
+       "yes"
+      ],
+      [
+       "300",
+       "6.62 × 10<sup>−19</sup>",
+       "399",
+       "yes"
+      ],
+      [
+       "200",
+       "9.93 × 10<sup>−19</sup>",
+       "598",
+       "yes"
+      ]
+     ],
+     "caption": "Each photon can break at most one bond, so compare per photon with per bond, or per mole of photons with per mole of bonds."
     }
-  ],
-  "details": [
-    "h = 6.626 × 10<sup>−34</sup> J·s and c = 2.998 × 10<sup>8</sup> m/s are given on the AP exam; so is N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>.",
-    "The units of frequency are s<sup>−1</sup>, also written Hz; 1 MHz = 10<sup>6</sup> s<sup>−1</sup> and 1 GHz = 10<sup>9</sup> s<sup>−1</sup>.",
-    "Length conversions: 1 nm = 10<sup>−9</sup> m, 1 μm = 10<sup>−6</sup> m, 1 mm = 10<sup>−3</sup> m, 1 cm = 10<sup>−2</sup> m.",
-    "Useful products: hc = 1.986 × 10<sup>−25</sup> J·m (per photon) and N<sub>A</sub>hc = 0.1196 J·m/mol (per mole of photons).",
-    "Size anchors for visible light (400 to 700 nm): 7.5 to 4.3 × 10<sup>14</sup> s<sup>−1</sup>, 5.0 to 2.8 × 10<sup>−19</sup> J per photon, about 300 to 170 kJ per mole of photons.",
-    "E ∝ ν (direct) and E ∝ 1/λ (inverse): doubling the frequency doubles the photon energy; doubling the wavelength halves it.",
-    "An atom or molecule absorbs or emits a photon whole: never part of one.",
-    "Emission and absorption between the same two levels involve the same wavelength; that is why an element's dark absorption lines sit exactly where its bright emission lines are.",
-    "Power in watts is energy per second (1 W = 1 J/s); number of photons per second = power ÷ energy per photon.",
-    "In the photoelectric effect, brightness above the threshold changes the number of electrons ejected per second, and frequency changes the kinetic energy of each one.",
-    "Energy levels of atoms are often given as negative numbers because zero is defined as the electron completely removed; a higher level is a less negative number.",
-    "Keep three significant figures for photon calculations unless the data have fewer; h and c are given to four."
-  ],
-  "exam": "<p>Multiple-choice questions give a wavelength, frequency or energy and ask for one of the others (often with answer choices that differ by a missed nm → m conversion or by a factor of N<sub>A</sub>), ask how photon energy changes when the wavelength or frequency changes, or ask what happens to an atom's energy when it absorbs or emits light. Photoelectric questions ask why bright low-frequency light ejects no electrons, or what changes when the light is made brighter or bluer. In free response, a typical part says \"calculate the energy of one photon\" or \"calculate the minimum frequency\" (show the equation, the substituted numbers with units, and the answer with units and sensible significant figures), and is often followed by \"explain\": to earn the point compare the energy of one photon with the energy needed for one event (one bond broken, one electron removed, one transition), and state that the atom's energy changes by exactly the photon's energy. Topic 3.12 is frequently linked to 1.6 (PES), 3.11 (which region causes which transition) and 3.13 (the wavelength chosen for a spectrophotometer).</p>",
-  "checks": [
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Never compare a photon energy in J (per photon) with an energy in kJ/mol (per mole). Convert one of them first."
+   },
+   "covers": [
+    "3.12.A.2"
+   ]
+  },
+  {
+   "heading": "A road map for every photon calculation",
+   "body": "<p>Every photon problem on the AP exam is a walk along one chain: <b>wavelength ↔ frequency ↔ energy of one photon ↔ energy of a mole of photons</b>. Before you calculate, ask three questions:</p><ol><li><b>What do I have?</b> A wavelength (in what unit?), a frequency, an energy (per photon or per mole?), or energy levels.</li><li><b>What do I need?</b> Find it on the chain.</li><li><b>Which links connect them?</b> c = λν links λ and ν; E = hν links ν and E; N<sub>A</sub> links one photon and a mole.</li></ol><p>Then convert units <i>before</i> substituting: c is in m/s and h is in J·s, so wavelengths must be in meters and energies in joules. Finally, check the size of your answer against the anchors you know: visible light is 4 to 7 × 10<sup>−7</sup> m, about 4 to 7.5 × 10<sup>14</sup> s<sup>−1</sup>, about 2.8 to 5.0 × 10<sup>−19</sup> J per photon and about 170 to 300 kJ per mole of photons. An answer about 10<sup>9</sup> times too large or too small usually means a missed nm → m conversion.</p>",
+   "figures": [
     {
-      "q": "<p>Light of wavelength 600 nm is replaced by light of wavelength 300 nm. What happens to the energy of each photon?</p>",
-      "choices": [
-        "It doubles.",
-        "It is halved.",
-        "It stays the same, because brightness has not changed."
+     "type": "table",
+     "alt": "The conversion chain for photon problems. Wavelength in meters, using c = λν, gives frequency in s^−1. Frequency, using E = hν, gives energy of one photon in J. Energy of one photon times Avogadro's number gives J per mole of photons; divide by 1000 for kJ/mol. Each step can be run backward. Unit conversions: 1 nm = 10^−9 m, 1 μm = 10^−6 m, 1 cm = 10^−2 m, 1 MHz = 10^6 s^−1, 1 GHz = 10^9 s^−1, 1 kJ = 1000 J.",
+     "headers": [
+      "From",
+      "Use",
+      "To",
+      "Units to watch"
+     ],
+     "rows": [
+      [
+       "wavelength λ (m)",
+       "ν = c/λ",
+       "frequency ν (s<sup>−1</sup>)",
+       "convert nm, μm, cm to m first"
       ],
-      "answer": 0,
-      "rationales": [
-        "Correct. E = hc/λ: halving the wavelength doubles the energy of each photon.",
-        "This treats energy as proportional to wavelength; it is inversely proportional (E = hc/λ).",
-        "Energy per photon depends on wavelength, not on brightness; changing λ changes E."
-      ]
-    },
-    {
-      "q": "<p>An atom emits a photon of wavelength 486 nm (photon energy 4.09 × 10<sup>−19</sup> J). Which statement describes the atom?</p>",
-      "choices": [
-        "Its energy increases by 4.09 × 10<sup>−19</sup> J.",
-        "Its energy decreases by 4.09 × 10<sup>−19</sup> J.",
-        "Its energy decreases by 4.09 × 10<sup>−19</sup> J × 6.022 × 10<sup>23</sup>.",
-        "Its energy does not change; the photon's energy comes from the light around it."
+      [
+       "frequency ν (s<sup>−1</sup>)",
+       "E = hν",
+       "energy of one photon (J)",
+       "MHz = 10<sup>6</sup> s<sup>−1</sup>, GHz = 10<sup>9</sup> s<sup>−1</sup>"
       ],
-      "answer": 1,
-      "rationales": [
-        "An increase in the atom's energy describes absorption of a photon, not emission.",
-        "Correct. The emitted photon carries away exactly the energy the atom loses.",
-        "Multiplying by N<sub>A</sub> gives the energy for a mole of atoms, not for one atom emitting one photon.",
-        "Energy is conserved: the photon's energy must come from the atom, which drops to a lower level."
-      ]
-    },
-    {
-      "q": "<p>Red light does not eject electrons from a metal. The red light is made ten times brighter. What happens?</p>",
-      "choices": [
-        "Electrons are ejected, but with low kinetic energy.",
-        "Still no electrons are ejected.",
-        "Ten times as many photons combine their energy, so electrons are ejected."
+      [
+       "wavelength λ (m)",
+       "E = hc/λ (shortcut)",
+       "energy of one photon (J)",
+       "hc = 1.986 × 10<sup>−25</sup> J·m"
       ],
-      "answer": 1,
-      "rationales": [
-        "Brightness does not raise the energy of any single photon; each is still below the binding energy, so no electron can escape.",
-        "Correct. Each electron needs one photon with at least its binding energy; more photons of too little energy still eject none.",
-        "Photons cannot pool their energy on one electron; one photon is absorbed per electron."
-      ]
-    },
-    {
-      "q": "<p>What is the energy of one mole of photons of wavelength 300. nm? (h = 6.626 × 10<sup>−34</sup> J·s, c = 2.998 × 10<sup>8</sup> m/s, N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>)</p>",
-      "choices": [
-        "3.99 × 10<sup>−7</sup> kJ/mol",
-        "6.62 × 10<sup>−19</sup> kJ/mol",
-        "399 kJ/mol",
-        "3.99 × 10<sup>5</sup> kJ/mol"
+      [
+       "energy of one photon (J)",
+       "× N<sub>A</sub>, then ÷ 1000",
+       "energy per mole of photons (kJ/mol)",
+       "N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>"
       ],
-      "answer": 2,
-      "rationales": [
-        "This comes from substituting 300 instead of 3.00 × 10<sup>−7</sup> m: the nm → m conversion was skipped.",
-        "This is the energy of one photon in J (6.62 × 10<sup>−19</sup> J), mislabeled; it was never multiplied by N<sub>A</sub>.",
-        "Correct. E = hc/λ = 6.62 × 10<sup>−19</sup> J per photon; × 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 3.99 × 10<sup>5</sup> J/mol = 399 kJ/mol.",
-        "This is the value in J/mol labeled as kJ/mol; dividing by 1000 was forgotten."
+      [
+       "total energy (J)",
+       "÷ energy of one photon",
+       "number of photons",
+       "answer has no unit"
       ]
-    },
-    {
-      "q": "<p>Light above the threshold frequency shines on a metal. The frequency is increased while the number of photons per second is kept the same. What happens to the ejected electrons?</p>",
-      "choices": [
-        "Same number per second, each with more kinetic energy.",
-        "More electrons per second, each with the same kinetic energy.",
-        "Fewer electrons per second, each with more kinetic energy."
-      ],
-      "answer": 0,
-      "rationales": [
-        "Correct. KE = hν − BE grows with ν; one photon still ejects one electron, so the number per second is unchanged.",
-        "More electrons per second would need more photons per second (brighter light), which was kept the same.",
-        "Each photon still ejects one electron; raising the frequency does not reduce the number."
-      ]
-    },
-    {
-      "q": "<p>Which pair of quantities is inversely proportional for electromagnetic radiation?</p>",
-      "choices": [
-        "Energy of a photon and frequency",
-        "Wavelength and frequency",
-        "Energy of a photon and speed of light in a vacuum",
-        "Frequency and speed of light in a vacuum"
-      ],
-      "answer": 1,
-      "rationales": [
-        "E = hν: these are directly proportional, not inversely.",
-        "Correct. c = λν with c constant, so when λ doubles ν halves.",
-        "The speed of light in a vacuum is the same for every photon, so it does not vary with photon energy.",
-        "All frequencies travel at the same speed in a vacuum; c is a constant, not a variable."
-      ]
+     ],
+     "caption": "Every step can be run backward: divide where the arrow multiplies."
     }
-  ],
-  "summary": [
-    "Light is a wave with wavelength λ and frequency ν; all light travels at c = 2.998 × 10<sup>8</sup> m/s, so c = λν and λ and ν are inversely proportional.",
-    "Light is absorbed and emitted as photons, each with energy E = hν = hc/λ; shorter wavelength means more energy per photon.",
-    "Brightness is the number of photons, not the energy of each one.",
-    "When an atom or molecule absorbs a photon its energy rises by exactly the photon's energy; when it emits a photon its energy falls by exactly that amount.",
-    "For a transition between two levels, E<sub>photon</sub> = E<sub>upper</sub> − E<sub>lower</sub>, so each line in a spectrum reveals one energy gap.",
-    "For a mole of photons multiply by N<sub>A</sub>; compare photon energies with bond or ionization energies on the same basis.",
-    "In the photoelectric effect one photon frees one electron only if hν is at least the binding energy; the excess becomes kinetic energy, KE = hν − BE."
-  ]
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "Write units on every number in the setup. If the units do not cancel to the unit you want, the setup is wrong before you even press a key."
+   },
+   "covers": [
+    "3.12.A.2",
+    "3.12.A.1"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "Wavelength and frequency: c = λν",
+   "eq": "c = λν",
+   "meaning": "c = speed of light in a vacuum, 2.998 × 10<sup>8</sup> m/s; λ = wavelength (m); ν = frequency (s<sup>−1</sup>, also written Hz)",
+   "why": "<p>Think about one crest of the wave. While one full cycle passes a point, the wave moves forward by exactly one wavelength, λ. If ν cycles pass each second, the wave moves forward λ × ν meters in one second. Distance per second is speed, and for light that speed is always c. So λν = c.</p><p>Since c never changes, the product λν is fixed: if you double λ, ν must halve; if λ is one-third as long, ν is three times as large. That is an <b>inverse proportion</b>, and its graph (frequency against wavelength) is a curve that falls steeply at short wavelengths and flattens at long ones. A units check confirms it: (m) × (s<sup>−1</sup>) = m/s, a speed.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Frequency of light plotted against wavelength from 300 to 1000 nm. The curve falls: 9.99 × 10^14 per second at 300 nm, 7.50 × 10^14 at 400 nm, 6.00 × 10^14 at 500 nm, 4.28 × 10^14 at 700 nm and 3.00 × 10^14 at 1000 nm. Doubling the wavelength from 400 to 800 nm halves the frequency from 7.50 to 3.75 × 10^14 per second.",
+     "xLabel": "Wavelength, λ (nm)",
+     "yLabel": "Frequency, ν (× 10<sup>14</sup> s<sup>−1</sup>)",
+     "x": {
+      "min": 300,
+      "max": 1000,
+      "ticks": [
+       300,
+       400,
+       500,
+       600,
+       700,
+       800,
+       900,
+       1000
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 10,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10
+      ]
+     },
+     "series": [
+      {
+       "name": "ν = c/λ",
+       "pts": [
+        [
+         300,
+         9.993
+        ],
+        [
+         350,
+         8.566
+        ],
+        [
+         400,
+         7.495
+        ],
+        [
+         450,
+         6.662
+        ],
+        [
+         500,
+         5.996
+        ],
+        [
+         550,
+         5.451
+        ],
+        [
+         600,
+         4.997
+        ],
+        [
+         650,
+         4.612
+        ],
+        [
+         700,
+         4.283
+        ],
+        [
+         750,
+         3.997
+        ],
+        [
+         800,
+         3.747
+        ],
+        [
+         900,
+         3.331
+        ],
+        [
+         1000,
+         2.998
+        ]
+       ],
+       "mode": "curve"
+      }
+     ],
+     "marks": [
+      {
+       "x": 400,
+       "y": 7.5,
+       "text": "400 nm: 7.50"
+      },
+      {
+       "x": 800,
+       "y": 3.75,
+       "text": "800 nm: 3.75"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "Applies to all electromagnetic radiation in a vacuum (and, to three significant figures, in air). Use λ in meters so that the units match c; for frequency in MHz or GHz convert to s<sup>−1</sup> first.",
+   "forms": [
+    "ν = c/λ",
+    "λ = c/ν"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Find ν from a wavelength in nm: sodium street lamps glow at 589 nm. What is the frequency of this light?</p>",
+     "setup": "ν = c/λ = (2.998 × 10<sup>8</sup> m/s)/(589 × 10<sup>−9</sup> m)",
+     "result": "ν = 5.09 × 10<sup>14</sup> s<sup>−1</sup>"
+    },
+    {
+     "situation": "<p>Find λ from a frequency in GHz: a microwave oven works at 2.45 GHz. What is the wavelength?</p>",
+     "setup": "λ = c/ν = (2.998 × 10<sup>8</sup> m/s)/(2.45 × 10<sup>9</sup> s<sup>−1</sup>)",
+     "result": "λ = 0.122 m = 12.2 cm (microwave region)"
+    },
+    {
+     "situation": "<p>Answer in nm: light has a frequency of 7.50 × 10<sup>14</sup> s<sup>−1</sup>. What is its wavelength in nanometers, and what color is it?</p>",
+     "setup": "λ = (2.998 × 10<sup>8</sup> m/s)/(7.50 × 10<sup>14</sup> s<sup>−1</sup>) = 4.00 × 10<sup>−7</sup> m; then divide by 10<sup>−9</sup> m/nm",
+     "result": "λ = 400 nm, violet (the short-wavelength edge of visible light)"
+    },
+    {
+     "situation": "<p>Radio, in MHz: an FM station broadcasts at 98.7 MHz. How long are its waves?</p>",
+     "setup": "λ = (2.998 × 10<sup>8</sup> m/s)/(98.7 × 10<sup>6</sup> s<sup>−1</sup>)",
+     "result": "λ = 3.04 m"
+    },
+    {
+     "situation": "<p>Proportional reasoning, no calculator: light X has three times the wavelength of light Y. Compare their frequencies.</p>",
+     "setup": "ν<sub>X</sub>/ν<sub>Y</sub> = (c/λ<sub>X</sub>)/(c/λ<sub>Y</sub>) = λ<sub>Y</sub>/λ<sub>X</sub> = 1/3",
+     "result": "ν<sub>X</sub> is one-third of ν<sub>Y</sub>"
+    }
+   ]
+  },
+  {
+   "name": "Planck's equation: E = hν",
+   "eq": "E = hν",
+   "meaning": "E = energy of ONE photon (J); h = Planck's constant, 6.626 × 10<sup>−34</sup> J·s; ν = frequency of the light (s<sup>−1</sup>)",
+   "why": "<p>This relationship comes from experiment, and the photoelectric effect shows it most clearly. If you plot the kinetic energy of the electrons knocked out of a metal against the frequency of the light, you get a straight line that starts at the threshold frequency. Every metal gives a line with <b>the same slope</b>; only the starting point changes (graph). The extra energy each electron receives goes up by the same amount for every step up in frequency, so the energy delivered by one photon must be directly proportional to its frequency: E ∝ ν, or E = hν, where the common slope is h.</p><p>Direct proportion means: double the frequency, double the energy of each photon; a frequency of zero would carry no energy. The units confirm that the slope has the units of h: J divided by s<sup>−1</sup> is J·s. Notice what is <i>not</i> in the equation: brightness. Nothing about how many photons there are changes the energy of each one.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Kinetic energy of electrons ejected from two metals versus the frequency of the light. For sodium (binding energy 3.65 × 10^−19 J) the kinetic energy is zero up to the threshold frequency 5.51 × 10^14 per second, then rises in a straight line to 6.95 × 10^−19 J at 16 × 10^14 per second. For zinc (binding energy 6.89 × 10^−19 J) it is zero up to 10.4 × 10^14 per second, then rises along a parallel line to 3.71 × 10^−19 J at 16 × 10^14 per second. Both lines have the same slope, h.",
+     "xLabel": "Frequency of light (× 10<sup>14</sup> s<sup>−1</sup>)",
+     "yLabel": "KE of ejected electron (× 10<sup>−19</sup> J)",
+     "x": {
+      "min": 0,
+      "max": 16,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10,
+       12,
+       14,
+       16
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 8,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8
+      ]
+     },
+     "series": [
+      {
+       "name": "Sodium",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         5.51,
+         0
+        ],
+        [
+         16,
+         6.95
+        ]
+       ],
+       "mode": "line"
+      },
+      {
+       "name": "Zinc",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         10.4,
+         0
+        ],
+        [
+         16,
+         3.71
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      }
+     ],
+     "marks": [
+      {
+       "x": 5.51,
+       "y": 0,
+       "text": "threshold, Na"
+      },
+      {
+       "x": 10.4,
+       "y": 0,
+       "text": "threshold, Zn"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "Gives the energy of a single photon of any electromagnetic radiation. For a mole of photons multiply by N<sub>A</sub>. If you are given a wavelength, first find ν = c/λ (or use E = hc/λ).",
+   "forms": [
+    "ν = E/h"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Energy from frequency: find the energy of one photon of light with ν = 6.00 × 10<sup>14</sup> s<sup>−1</sup>.</p>",
+     "setup": "E = (6.626 × 10<sup>−34</sup> J·s)(6.00 × 10<sup>14</sup> s<sup>−1</sup>)",
+     "result": "E = 3.98 × 10<sup>−19</sup> J"
+    },
+    {
+     "situation": "<p>Frequency from energy: a photon carries 5.00 × 10<sup>−19</sup> J. What is its frequency?</p>",
+     "setup": "ν = E/h = (5.00 × 10<sup>−19</sup> J)/(6.626 × 10<sup>−34</sup> J·s)",
+     "result": "ν = 7.55 × 10<sup>14</sup> s<sup>−1</sup>"
+    },
+    {
+     "situation": "<p>Units first: a microwave photon has ν = 2.45 GHz. What is its energy?</p>",
+     "setup": "E = (6.626 × 10<sup>−34</sup> J·s)(2.45 × 10<sup>9</sup> s<sup>−1</sup>)",
+     "result": "E = 1.62 × 10<sup>−24</sup> J, about 250,000 times less than a 500 nm visible photon (3.97 × 10<sup>−19</sup> J)"
+    },
+    {
+     "situation": "<p>Ratio: photon P has a frequency 2.5 times that of photon Q. How do their energies compare?</p>",
+     "setup": "E<sub>P</sub>/E<sub>Q</sub> = hν<sub>P</sub>/hν<sub>Q</sub> = 2.5",
+     "result": "P carries 2.5 times the energy of Q"
+    }
+   ]
+  },
+  {
+   "name": "Energy from wavelength: E = hc/λ",
+   "eq": "E = hc/λ",
+   "meaning": "E = energy of one photon (J); h = 6.626 × 10<sup>−34</sup> J·s; c = 2.998 × 10<sup>8</sup> m/s; λ = wavelength (m). The product hc = 1.986 × 10<sup>−25</sup> J·m.",
+   "why": "<p>This is not a new law; it is the two equations you already have, joined. Start from E = hν. You usually know the wavelength rather than the frequency, so use c = λν to write ν = c/λ. Substitute: E = h(c/λ) = hc/λ.</p><p>Now read it: h and c are constants, so E is <b>inversely proportional</b> to λ. Halve the wavelength and the photon carries twice the energy. The graph shows the curve: 700 nm red photons carry 2.84 × 10<sup>−19</sup> J, 350 nm ultraviolet photons (half the wavelength) carry 5.68 × 10<sup>−19</sup> J, exactly twice as much. This is why the short-wavelength end of the spectrum (UV, X-rays) is the dangerous, bond-breaking end.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Energy of one photon versus wavelength from 200 to 1000 nm. The curve falls: 9.93 × 10^−19 J at 200 nm, 5.68 × 10^−19 J at 350 nm, 3.97 × 10^−19 J at 500 nm, 2.84 × 10^−19 J at 700 nm and 1.99 × 10^−19 J at 1000 nm. Halving the wavelength from 700 to 350 nm doubles the energy.",
+     "xLabel": "Wavelength, λ (nm)",
+     "yLabel": "Energy of one photon (× 10<sup>−19</sup> J)",
+     "x": {
+      "min": 200,
+      "max": 1000,
+      "ticks": [
+       200,
+       300,
+       400,
+       500,
+       600,
+       700,
+       800,
+       900,
+       1000
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 10,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10
+      ]
+     },
+     "series": [
+      {
+       "name": "E = hc/λ",
+       "pts": [
+        [
+         200,
+         9.932
+        ],
+        [
+         250,
+         7.946
+        ],
+        [
+         300,
+         6.622
+        ],
+        [
+         350,
+         5.676
+        ],
+        [
+         400,
+         4.966
+        ],
+        [
+         450,
+         4.414
+        ],
+        [
+         500,
+         3.973
+        ],
+        [
+         550,
+         3.612
+        ],
+        [
+         600,
+         3.311
+        ],
+        [
+         650,
+         3.056
+        ],
+        [
+         700,
+         2.838
+        ],
+        [
+         800,
+         2.483
+        ],
+        [
+         900,
+         2.207
+        ],
+        [
+         1000,
+         1.986
+        ]
+       ],
+       "mode": "curve"
+      }
+     ],
+     "marks": [
+      {
+       "x": 350,
+       "y": 5.68,
+       "text": "350 nm: 5.68"
+      },
+      {
+       "x": 700,
+       "y": 2.84,
+       "text": "700 nm: 2.84"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "Gives the energy of one photon from its wavelength in meters. It is the same physics as E = hν, so use whichever matches the data you are given.",
+   "forms": [
+    "λ = hc/E",
+    "E<sub>1</sub>/E<sub>2</sub> = λ<sub>2</sub>/λ<sub>1</sub>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Energy from wavelength in nm: a green laser pointer emits 532 nm light. Find the energy of one photon.</p>",
+     "setup": "E = (6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s)/(532 × 10<sup>−9</sup> m)",
+     "result": "E = 3.73 × 10<sup>−19</sup> J"
+    },
+    {
+     "situation": "<p>Wavelength from energy: a photon carries 4.50 × 10<sup>−19</sup> J. What is its wavelength, and what kind of light is it?</p>",
+     "setup": "λ = hc/E = (1.986 × 10<sup>−25</sup> J·m)/(4.50 × 10<sup>−19</sup> J)",
+     "result": "λ = 4.41 × 10<sup>−7</sup> m = 441 nm, visible (blue-violet)"
+    },
+    {
+     "situation": "<p>Very short wavelength: X-rays used to study crystals have λ = 0.154 nm. Find the energy of one photon.</p>",
+     "setup": "E = (1.986 × 10<sup>−25</sup> J·m)/(0.154 × 10<sup>−9</sup> m)",
+     "result": "E = 1.29 × 10<sup>−15</sup> J, thousands of times a visible photon"
+    },
+    {
+     "situation": "<p>Counting photons (combine with a total energy): a laser pulse delivers 1.00 mJ of 532 nm light. How many photons are in the pulse?</p>",
+     "setup": "number of photons = total energy / energy per photon = (1.00 × 10<sup>−3</sup> J)/(3.73 × 10<sup>−19</sup> J)",
+     "result": "number of photons = 2.68 × 10<sup>15</sup>"
+    }
+   ]
+  },
+  {
+   "name": "Energy of a mole of photons",
+   "eq": "E<sub>mol</sub> = N<sub>A</sub>hν = N<sub>A</sub>hc/λ",
+   "meaning": "E<sub>mol</sub> = energy of one mole of photons (J/mol; divide by 1000 for kJ/mol); N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>; h, ν, c, λ as before. Shortcut: N<sub>A</sub>hc = 0.1196 J·m/mol.",
+   "why": "<p>A mole is a counting unit: a mole of anything is 6.022 × 10<sup>23</sup> of it. All the photons of one wavelength are identical, each carrying hν. So the energy of a mole of them is the energy of one times the number in a mole: N<sub>A</sub> × hν. Nothing else changes.</p><p>Why bother? Because the energies photons are compared with (bond energies, ionization energies, the energy gaps of molecules) are tabulated per mole. One photon breaks at most one bond, so a mole of photons can break at most a mole of bonds. Comparing E<sub>mol</sub> with a bond energy in kJ/mol is the same comparison as one photon against one bond, just with both sides multiplied by N<sub>A</sub>. The table in the section above shows the comparison for the Cl–Cl bond.</p>",
+   "when": "Use whenever an energy is given or asked for per mole (kJ/mol). Both sides of any comparison must be on the same basis: per photon with per bond (or per atom), or per mole of photons with per mole of bonds (or atoms).",
+   "forms": [
+    "E per photon = E<sub>mol</sub>/N<sub>A</sub>",
+    "λ = N<sub>A</sub>hc/E<sub>mol</sub>",
+    "moles of photons = total energy / E<sub>mol</sub>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Per mole from wavelength: a germicidal lamp emits 254 nm ultraviolet light. Find the energy of a mole of these photons in kJ/mol.</p>",
+     "setup": "E<sub>mol</sub> = (0.1196 J·m/mol)/(2.54 × 10<sup>−7</sup> m), then ÷ 1000",
+     "result": "E<sub>mol</sub> = 471 kJ/mol"
+    },
+    {
+     "situation": "<p>Threshold wavelength for breaking a bond: Cl–Cl bonds need 242 kJ/mol. What is the longest wavelength that can break them?</p>",
+     "setup": "λ = N<sub>A</sub>hc/E<sub>mol</sub> = (0.1196 J·m/mol)/(2.42 × 10<sup>5</sup> J/mol)",
+     "result": "λ = 4.94 × 10<sup>−7</sup> m = 494 nm; any shorter wavelength also works"
+    },
+    {
+     "situation": "<p>Per mole to per atom (and back to λ): sodium's first ionization energy is 496 kJ/mol. What energy must one photon have to ionize one Na atom, and what wavelength is that?</p>",
+     "setup": "E per atom = (4.96 × 10<sup>5</sup> J/mol)/(6.022 × 10<sup>23</sup> mol<sup>−1</sup>);  λ = hc/E",
+     "result": "E = 8.24 × 10<sup>−19</sup> J per atom; λ = 241 nm (ultraviolet)"
+    },
+    {
+     "situation": "<p>Moles of photons: a sample absorbs 15.0 kJ of 400. nm light. How many moles of photons did it absorb?</p>",
+     "setup": "E<sub>mol</sub> = (0.1196 J·m/mol)/(4.00 × 10<sup>−7</sup> m) = 299 kJ/mol;  moles = (15.0 kJ)/(299 kJ/mol)",
+     "result": "0.0502 mol of photons"
+    }
+   ]
+  },
+  {
+   "name": "Photoelectric effect: KE = hν − binding energy",
+   "eq": "KE<sub>electron</sub> = hν − BE",
+   "meaning": "KE = kinetic energy of one ejected electron (J); hν = energy of the one photon that hit it (J); BE = binding energy of that electron (J), the least energy needed to free it (for a metal surface also called the work function). Threshold frequency ν<sub>0</sub> = BE/h.",
+   "why": "<p>Follow the energy of one photon that hits one electron. The photon disappears and gives the electron all of its energy, hν. The electron must spend BE of that to break free. Whatever is left cannot vanish (conservation of energy), so the electron carries it away as motion: hν = BE + KE, which rearranges to KE = hν − BE.</p><p>Three consequences follow from the algebra. If hν &lt; BE, the KE would be negative, which is impossible: the electron stays put. That defines the <b>threshold frequency</b> ν<sub>0</sub> = BE/h. Above it, KE rises in a straight line with slope h (the graph under E = hν). And since the equation is about <i>one</i> photon and <i>one</i> electron, brightness (number of photons) appears nowhere in it; it changes only how many electrons leave.</p>",
+   "when": "Applies when a photon removes an electron completely from a metal surface (or from an atom, as in PES, topic 1.6). It is not the rule for a transition between two bound levels, where the photon must match the gap exactly. Keep all energies in J per electron (or all in kJ/mol).",
+   "forms": [
+    "BE = hν − KE",
+    "ν<sub>0</sub> = BE/h (threshold frequency)",
+    "λ<sub>0</sub> = hc/BE (longest wavelength that works)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Find the KE: sodium has BE = 3.65 × 10<sup>−19</sup> J. Light of 400. nm shines on it. What is the kinetic energy of each ejected electron?</p>",
+     "setup": "KE = hc/λ − BE = (1.986 × 10<sup>−25</sup> J·m)/(4.00 × 10<sup>−7</sup> m) − 3.65 × 10<sup>−19</sup> J = 4.97 × 10<sup>−19</sup> J − 3.65 × 10<sup>−19</sup> J",
+     "result": "KE = 1.32 × 10<sup>−19</sup> J"
+    },
+    {
+     "situation": "<p>Find the threshold: what is the threshold frequency and the longest wavelength that ejects electrons from sodium?</p>",
+     "setup": "ν<sub>0</sub> = BE/h = (3.65 × 10<sup>−19</sup> J)/(6.626 × 10<sup>−34</sup> J·s);  λ<sub>0</sub> = c/ν<sub>0</sub>",
+     "result": "ν<sub>0</sub> = 5.51 × 10<sup>14</sup> s<sup>−1</sup>; λ<sub>0</sub> = 544 nm (green light)"
+    },
+    {
+     "situation": "<p>Yes or no: will very bright 650 nm light eject electrons from sodium?</p>",
+     "setup": "E<sub>photon</sub> = (1.986 × 10<sup>−25</sup> J·m)/(6.50 × 10<sup>−7</sup> m) = 3.06 × 10<sup>−19</sup> J, compared with BE = 3.65 × 10<sup>−19</sup> J",
+     "result": "No: each photon has less than the binding energy, so no electrons are ejected however bright the light"
+    },
+    {
+     "situation": "<p>Find the binding energy from data: 260. nm light ejects electrons from metal X with KE = 3.02 × 10<sup>−19</sup> J. What is the binding energy?</p>",
+     "setup": "BE = hc/λ − KE = (1.986 × 10<sup>−25</sup> J·m)/(2.60 × 10<sup>−7</sup> m) − 3.02 × 10<sup>−19</sup> J = 7.64 × 10<sup>−19</sup> J − 3.02 × 10<sup>−19</sup> J",
+     "result": "BE = 4.62 × 10<sup>−19</sup> J"
+    }
+   ]
+  },
+  {
+   "name": "Energy change of the atom or molecule: ΔE = E<sub>photon</sub>",
+   "eq": "E<sub>final</sub> = E<sub>initial</sub> ± E<sub>photon</sub>, so |ΔE<sub>atom</sub>| = hν = hc/λ",
+   "meaning": "E<sub>initial</sub>, E<sub>final</sub> = energy of the atom or molecule before and after (J); + for absorption, − for emission; E<sub>photon</sub> = hν = hc/λ is the energy of the one photon involved (J)",
+   "why": "<p>Draw a box around the atom and the photon. Before absorption the box holds the atom (energy E<sub>initial</sub>) and a photon (energy hν). After absorption the photon is gone, so all of its energy must now be inside the atom: E<sub>final</sub> = E<sub>initial</sub> + hν. Emission is the same box run backward: the atom ends lower and the photon carries the difference out, E<sub>final</sub> = E<sub>initial</sub> − hν.</p><p>Because the atom's levels are fixed, ΔE between two levels is fixed, so only one photon energy, one frequency and one wavelength fit each transition. That is the reason for line spectra, and it is how a measured wavelength tells you an energy gap (or a known gap predicts a wavelength). The hydrogen diagram in the lesson is this equation drawn as a picture.</p>",
+   "when": "Applies to every single-photon absorption or emission between two energy levels of an atom or molecule (electronic, vibrational or rotational). For a bound-to-bound transition the photon must match the gap exactly; for removing an electron completely, use KE = hν − BE instead.",
+   "forms": [
+    "ΔE = E<sub>upper</sub> − E<sub>lower</sub> = hc/λ",
+    "λ = hc/(E<sub>upper</sub> − E<sub>lower</sub>)",
+    "E<sub>upper</sub> = E<sub>lower</sub> + hc/λ"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Emission wavelength from levels: an atom drops from a level at −2.42 × 10<sup>−19</sup> J to a level at −5.45 × 10<sup>−19</sup> J. What wavelength is emitted?</p>",
+     "setup": "ΔE = (−2.42 × 10<sup>−19</sup> J) − (−5.45 × 10<sup>−19</sup> J) = 3.03 × 10<sup>−19</sup> J;  λ = (1.986 × 10<sup>−25</sup> J·m)/(3.03 × 10<sup>−19</sup> J)",
+     "result": "λ = 6.56 × 10<sup>−7</sup> m = 656 nm (red)"
+    },
+    {
+     "situation": "<p>Final level after absorption: an atom at −5.45 × 10<sup>−19</sup> J absorbs a 486 nm photon. What is its new energy?</p>",
+     "setup": "E<sub>final</sub> = −5.45 × 10<sup>−19</sup> J + (1.986 × 10<sup>−25</sup> J·m)/(4.86 × 10<sup>−7</sup> m) = −5.45 × 10<sup>−19</sup> J + 4.09 × 10<sup>−19</sup> J",
+     "result": "E<sub>final</sub> = −1.36 × 10<sup>−19</sup> J (a higher level; the energy is less negative)"
+    },
+    {
+     "situation": "<p>Energy gained, per molecule and per mole: a molecule absorbs a 300. nm photon. By how much does its energy rise?</p>",
+     "setup": "ΔE = (1.986 × 10<sup>−25</sup> J·m)/(3.00 × 10<sup>−7</sup> m);  per mole: × 6.022 × 10<sup>23</sup> mol<sup>−1</sup>",
+     "result": "ΔE = 6.62 × 10<sup>−19</sup> J per molecule = 399 kJ per mole of molecules"
+    },
+    {
+     "situation": "<p>Gap from a spectral line: hydrogen emits a violet line at 434 nm. What is the energy gap between the two levels?</p>",
+     "setup": "ΔE = hc/λ = (1.986 × 10<sup>−25</sup> J·m)/(4.34 × 10<sup>−7</sup> m)",
+     "result": "ΔE = 4.58 × 10<sup>−19</sup> J; the atom loses this much energy each time it emits the photon"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "wavelength (λ)",
+   "def": "The distance between neighboring crests of a wave, in meters (often given in nm, μm or cm)."
+  },
+  {
+   "term": "frequency (ν)",
+   "def": "The number of wave cycles passing a point per second, in s<sup>−1</sup> (hertz)."
+  },
+  {
+   "term": "speed of light (c)",
+   "def": "The speed of all electromagnetic radiation in a vacuum, 2.998 × 10<sup>8</sup> m/s; c = λν."
+  },
+  {
+   "term": "photon",
+   "def": "A single packet (quantum) of electromagnetic energy; its energy is E = hν = hc/λ."
+  },
+  {
+   "term": "Planck's constant (h)",
+   "def": "The proportionality constant between photon energy and frequency, 6.626 × 10<sup>−34</sup> J·s."
+  },
+  {
+   "term": "energy level",
+   "def": "One of the allowed energies of an atom or molecule; it can change only by jumping between levels."
+  },
+  {
+   "term": "ground state",
+   "def": "The lowest allowed energy level of an atom or molecule."
+  },
+  {
+   "term": "excited state",
+   "def": "Any allowed energy level above the ground state."
+  },
+  {
+   "term": "emission (line) spectrum",
+   "def": "The set of separate wavelengths emitted by excited atoms; each line corresponds to one energy gap."
+  },
+  {
+   "term": "absorption spectrum",
+   "def": "The wavelengths removed from light passing through a sample; for atoms, dark lines at the same wavelengths as the emission lines."
+  },
+  {
+   "term": "photoelectric effect",
+   "def": "The ejection of electrons from a metal surface by light whose photons each have at least the electrons' binding energy."
+  },
+  {
+   "term": "binding energy (of an electron)",
+   "def": "The least energy needed to remove an electron from an atom or a metal surface; for a metal surface also called the work function."
+  },
+  {
+   "term": "threshold frequency (ν<sub>0</sub>)",
+   "def": "The lowest frequency of light that can eject electrons from a given metal: ν<sub>0</sub> = BE/h."
+  },
+  {
+   "term": "intensity (brightness)",
+   "def": "The number of photons arriving per second (times their energy); it does not change the energy of each photon."
+  }
+ ],
+ "examples": [
+  {
+   "title": "From a laser's wavelength to energy per mole",
+   "problem": "<p>A violet laser emits light of wavelength 405 nm. (a) Calculate the frequency of the light. (b) Calculate the energy of one photon. (c) Calculate the energy of one mole of these photons in kJ/mol. (d) The Cl–Cl bond energy is 242 kJ/mol. Can these photons break Cl–Cl bonds?</p>",
+   "steps": [
+    "<p>Plan. I have λ; I need ν, E per photon and E per mole. The chain is λ → ν (c = λν) → E (E = hν) → E<sub>mol</sub> (× N<sub>A</sub>). First convert λ to meters: 405 nm = 4.05 × 10<sup>−7</sup> m.</p>",
+    "<p>(a) ν = c/λ = (2.998 × 10<sup>8</sup> m/s)/(4.05 × 10<sup>−7</sup> m) = 7.40 × 10<sup>14</sup> s<sup>−1</sup>. Check: visible light is 4 to 7.5 × 10<sup>14</sup> s<sup>−1</sup>, and violet sits near the top, so this is sensible.</p>",
+    "<p>(b) E = hν = (6.626 × 10<sup>−34</sup> J·s)(7.40 × 10<sup>14</sup> s<sup>−1</sup>) = 4.90 × 10<sup>−19</sup> J. The s and s<sup>−1</sup> cancel, leaving J.</p>",
+    "<p>(c) Multiply by Avogadro's number: (4.90 × 10<sup>−19</sup> J)(6.022 × 10<sup>23</sup> mol<sup>−1</sup>) = 2.95 × 10<sup>5</sup> J/mol. Divide by 1000: 295 kJ/mol.</p>",
+    "<p>(d) Compare on the same basis (both per mole): 295 kJ/mol of photons is greater than 242 kJ/mol of bonds. Each photon carries more than the energy of one Cl–Cl bond, so yes, one photon absorbed by a Cl<sub>2</sub> molecule can break its bond.</p>"
+   ],
+   "answer": "(a) 7.40 × 10<sup>14</sup> s<sup>−1</sup>; (b) 4.90 × 10<sup>−19</sup> J; (c) 295 kJ/mol; (d) yes, 295 kJ/mol &gt; 242 kJ/mol."
+  },
+  {
+   "title": "Counting photons from a laser pointer",
+   "problem": "<p>A red laser pointer has a power of 5.00 mW (5.00 × 10<sup>−3</sup> J of light energy each second) at a wavelength of 650 nm. How many photons does it emit each second?</p>",
+   "steps": [
+    "<p>Plan. Power tells me the total energy per second. If I know the energy of one photon, the number of photons is total energy ÷ energy per photon. So I need E per photon from λ.</p>",
+    "<p>Energy of one photon: E = hc/λ = (6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s)/(6.50 × 10<sup>−7</sup> m) = 3.056 × 10<sup>−19</sup> J (keep the extra digit until the last step).</p>",
+    "<p>Number of photons per second = (5.00 × 10<sup>−3</sup> J/s)/(3.056 × 10<sup>−19</sup> J/photon) = 1.64 × 10<sup>16</sup> photons/s.</p>",
+    "<p>Interpret: a dim-looking pointer sends about ten million billion photons each second. A brighter pointer of the same color sends more photons, but each one still has the same energy.</p>"
+   ],
+   "answer": "1.64 × 10<sup>16</sup> photons per second"
+  },
+  {
+   "title": "Hydrogen's red line from its energy levels",
+   "problem": "<p>In a hydrogen atom, level 3 has energy −2.42 × 10<sup>−19</sup> J and level 2 has energy −5.45 × 10<sup>−19</sup> J. (a) An atom drops from level 3 to level 2. What happens to the energy of the atom, and by how much? (b) Calculate the wavelength of the emitted photon and identify its region of the spectrum. (c) What wavelength would an atom in level 2 need to absorb to reach level 3?</p>",
+   "steps": [
+    "<p>Plan. Energy is conserved: the photon carries away exactly the energy the atom loses, E<sub>photon</sub> = E<sub>upper</sub> − E<sub>lower</sub>. Then λ = hc/E<sub>photon</sub>.</p>",
+    "<p>(a) ΔE = E<sub>final</sub> − E<sub>initial</sub> = (−5.45 × 10<sup>−19</sup> J) − (−2.42 × 10<sup>−19</sup> J) = −3.03 × 10<sup>−19</sup> J. The atom's energy <b>decreases</b> by 3.03 × 10<sup>−19</sup> J (it moves to a more negative, lower level).</p>",
+    "<p>(b) The photon carries that energy: λ = hc/E = (1.986 × 10<sup>−25</sup> J·m)/(3.03 × 10<sup>−19</sup> J) = 6.56 × 10<sup>−7</sup> m = 656 nm. This is between 400 and 700 nm, so it is visible, red light.</p>",
+    "<p>(c) Absorption from level 2 to level 3 needs the same energy gap, so the atom absorbs the same wavelength, 656 nm. Emission and absorption lines of an element sit at the same wavelengths.</p>"
+   ],
+   "answer": "(a) Decreases by 3.03 × 10<sup>−19</sup> J; (b) 656 nm, visible (red); (c) 656 nm."
+  },
+  {
+   "title": "Explaining the photoelectric effect the way the exam wants it",
+   "problem": "<p>An electron needs 3.65 × 10<sup>−19</sup> J to escape from the surface of sodium metal. A student shines a very bright 650 nm lamp on sodium and observes no electrons; a dim 400 nm lamp does eject electrons. Explain both observations, using calculations to support your answer.</p>",
+   "steps": [
+    "<p><b>Claim:</b> whether electrons are ejected depends on the energy of each individual photon, not on the brightness of the light.</p>",
+    "<p><b>Evidence (calculation):</b> E = hc/λ. For 650 nm: (1.986 × 10<sup>−25</sup> J·m)/(6.50 × 10<sup>−7</sup> m) = 3.06 × 10<sup>−19</sup> J per photon. For 400 nm: (1.986 × 10<sup>−25</sup> J·m)/(4.00 × 10<sup>−7</sup> m) = 4.97 × 10<sup>−19</sup> J per photon.</p>",
+    "<p><b>Reasoning, red light:</b> each electron is ejected by absorbing one photon. A 650 nm photon carries 3.06 × 10<sup>−19</sup> J, less than the 3.65 × 10<sup>−19</sup> J needed, so it cannot free an electron. A brighter lamp only sends more photons per second; each still has too little energy, and photons cannot combine their energy on one electron, so no electrons are ejected.</p>",
+    "<p><b>Reasoning, violet light:</b> a 400 nm photon carries 4.97 × 10<sup>−19</sup> J, more than 3.65 × 10<sup>−19</sup> J, so each absorbed photon frees one electron, even when the light is dim. The extra 1.32 × 10<sup>−19</sup> J becomes the electron's kinetic energy.</p>"
+   ],
+   "answer": "650 nm photons (3.06 × 10<sup>−19</sup> J) each have less than the 3.65 × 10<sup>−19</sup> J binding energy, so brightness cannot help; 400 nm photons (4.97 × 10<sup>−19</sup> J) each exceed it, so even dim violet light ejects electrons."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Substituting the wavelength in nm straight into c = λν or E = hc/λ.",
+   "right": "Convert to meters first (1 nm = 10<sup>−9</sup> m); an answer off by a factor of 10<sup>9</sup> is the signature of this slip."
+  },
+  {
+   "wrong": "Writing E = hλ or E = h/λ.",
+   "right": "E = hν = hc/λ: energy grows with frequency and shrinks with wavelength. Check units: J·s × s<sup>−1</sup> = J."
+  },
+  {
+   "wrong": "Comparing a photon energy of 4 × 10<sup>−19</sup> J with a bond energy of 242 kJ/mol and concluding the photon is far too weak.",
+   "right": "Put both on the same basis: 4 × 10<sup>−19</sup> J × N<sub>A</sub> = 241 kJ/mol, or 242 kJ/mol ÷ N<sub>A</sub> = 4.02 × 10<sup>−19</sup> J per bond."
+  },
+  {
+   "wrong": "Brighter light has more energetic photons.",
+   "right": "Brighter light has more photons per second; the energy of each photon depends only on its frequency."
+  },
+  {
+   "wrong": "When an atom emits light its energy goes up, because it \"produces\" energy.",
+   "right": "Emission lowers the atom's energy by exactly the energy of the emitted photon; absorption raises it by that amount."
+  },
+  {
+   "wrong": "Several weak photons can add up to free one electron in the photoelectric effect.",
+   "right": "Each electron absorbs one photon; if that photon's energy is below the binding energy, the electron stays, however many photons arrive."
+  },
+  {
+   "wrong": "Higher-frequency light travels faster.",
+   "right": "All light travels at c in a vacuum; higher frequency means shorter wavelength, not higher speed."
+  },
+  {
+   "wrong": "Forgetting to convert MHz or GHz, or kJ and J.",
+   "right": "1 MHz = 10<sup>6</sup> s<sup>−1</sup>, 1 GHz = 10<sup>9</sup> s<sup>−1</sup>, 1 kJ = 1000 J. Write the unit on every number."
+  },
+  {
+   "wrong": "In the photoelectric effect, a photon with more energy than the binding energy is not absorbed, since it does not match a gap.",
+   "right": "Exact matching is needed only between two bound levels. Ejecting an electron accepts any photon above the binding energy; the excess becomes kinetic energy."
+  }
+ ],
+ "details": [
+  "h = 6.626 × 10<sup>−34</sup> J·s and c = 2.998 × 10<sup>8</sup> m/s are given on the AP exam; so is N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>.",
+  "The units of frequency are s<sup>−1</sup>, also written Hz; 1 MHz = 10<sup>6</sup> s<sup>−1</sup> and 1 GHz = 10<sup>9</sup> s<sup>−1</sup>.",
+  "Length conversions: 1 nm = 10<sup>−9</sup> m, 1 μm = 10<sup>−6</sup> m, 1 mm = 10<sup>−3</sup> m, 1 cm = 10<sup>−2</sup> m.",
+  "Useful products: hc = 1.986 × 10<sup>−25</sup> J·m (per photon) and N<sub>A</sub>hc = 0.1196 J·m/mol (per mole of photons).",
+  "Size anchors for visible light (400 to 700 nm): 7.5 to 4.3 × 10<sup>14</sup> s<sup>−1</sup>, 5.0 to 2.8 × 10<sup>−19</sup> J per photon, about 300 to 170 kJ per mole of photons.",
+  "E ∝ ν (direct) and E ∝ 1/λ (inverse): doubling the frequency doubles the photon energy; doubling the wavelength halves it.",
+  "An atom or molecule absorbs or emits a photon whole: never part of one.",
+  "Emission and absorption between the same two levels involve the same wavelength; that is why an element's dark absorption lines sit exactly where its bright emission lines are.",
+  "Power in watts is energy per second (1 W = 1 J/s); number of photons per second = power ÷ energy per photon.",
+  "In the photoelectric effect, brightness above the threshold changes the number of electrons ejected per second, and frequency changes the kinetic energy of each one.",
+  "Energy levels of atoms are often given as negative numbers because zero is defined as the electron completely removed; a higher level is a less negative number.",
+  "Keep three significant figures for photon calculations unless the data have fewer; h and c are given to four.",
+  "Strictly, KE = hν − BE gives the kinetic energy of the most loosely held electrons (the maximum KE); electrons held more tightly leave with less. AP questions use the simple one-photon, one-electron form."
+ ],
+ "exam": "<p>Multiple-choice questions give a wavelength, frequency or energy and ask for one of the others (often with answer choices that differ by a missed nm → m conversion or by a factor of N<sub>A</sub>), ask how photon energy changes when the wavelength or frequency changes, or ask what happens to an atom's energy when it absorbs or emits light. Photoelectric questions ask why bright low-frequency light ejects no electrons, or what changes when the light is made brighter or bluer. In free response, a typical part says \"calculate the energy of one photon\" or \"calculate the minimum frequency\" (show the equation, the substituted numbers with units, and the answer with units and sensible significant figures), and is often followed by \"explain\": to earn the point compare the energy of one photon with the energy needed for one event (one bond broken, one electron removed, one transition), and state that the atom's energy changes by exactly the photon's energy. Topic 3.12 is frequently linked to 1.6 (PES), 3.11 (which region causes which transition) and 3.13 (the wavelength chosen for a spectrophotometer).</p>",
+ "checks": [
+  {
+   "q": "<p>Light of wavelength 600 nm is replaced by light of wavelength 300 nm. What happens to the energy of each photon?</p>",
+   "choices": [
+    "It doubles.",
+    "It is halved.",
+    "It stays the same, because brightness has not changed."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. E = hc/λ: halving the wavelength doubles the energy of each photon.",
+    "This treats energy as proportional to wavelength; it is inversely proportional (E = hc/λ).",
+    "Energy per photon depends on wavelength, not on brightness; changing λ changes E."
+   ]
+  },
+  {
+   "q": "<p>An atom emits a photon of wavelength 486 nm (photon energy 4.09 × 10<sup>−19</sup> J). Which statement describes the atom?</p>",
+   "choices": [
+    "Its energy increases by 4.09 × 10<sup>−19</sup> J.",
+    "Its energy decreases by 4.09 × 10<sup>−19</sup> J.",
+    "Its energy decreases by 4.09 × 10<sup>−19</sup> J × 6.022 × 10<sup>23</sup>.",
+    "Its energy does not change; the photon's energy comes from the light around it."
+   ],
+   "answer": 1,
+   "rationales": [
+    "An increase in the atom's energy describes absorption of a photon, not emission.",
+    "Correct. The emitted photon carries away exactly the energy the atom loses.",
+    "Multiplying by N<sub>A</sub> gives the energy for a mole of atoms, not for one atom emitting one photon.",
+    "Energy is conserved: the photon's energy must come from the atom, which drops to a lower level."
+   ]
+  },
+  {
+   "q": "<p>Hydrogen levels: level 1 = −21.8, level 2 = −5.45, level 3 = −2.42 and level 4 = −1.36 (all × 10<sup>−19</sup> J). Which drop emits the photon of LONGEST wavelength?</p>",
+   "choices": [
+    "level 2 → level 1",
+    "level 4 → level 2",
+    "level 3 → level 2",
+    "level 4 → level 1"
+   ],
+   "answer": 2,
+   "rationales": [
+    "This is a very large drop (16.4 × 10<sup>−19</sup> J), so it gives a very short wavelength (122 nm, ultraviolet). A big gap means a short wavelength, not a long one.",
+    "This drop (4.09 × 10<sup>−19</sup> J, 486 nm) is larger than the 3 → 2 drop, so its wavelength is shorter.",
+    "Correct. The 3 → 2 drop is the smallest gap, 3.03 × 10<sup>−19</sup> J, and λ = hc/ΔE is largest for the smallest ΔE: 656 nm.",
+    "This is the largest drop (20.4 × 10<sup>−19</sup> J), so it gives the shortest wavelength (97 nm); it confuses a large energy with a long wavelength."
+   ]
+  },
+  {
+   "q": "<p>Red light does not eject electrons from a metal. The red light is made ten times brighter. What happens?</p>",
+   "choices": [
+    "Electrons are ejected, but with low kinetic energy.",
+    "Still no electrons are ejected.",
+    "Ten times as many photons combine their energy, so electrons are ejected."
+   ],
+   "answer": 1,
+   "rationales": [
+    "Brightness does not raise the energy of any single photon; each is still below the binding energy, so no electron can escape.",
+    "Correct. Each electron needs one photon with at least its binding energy; more photons of too little energy still eject none.",
+    "Photons cannot pool their energy on one electron; one photon is absorbed per electron."
+   ]
+  },
+  {
+   "q": "<p>What is the energy of one mole of photons of wavelength 300. nm? (h = 6.626 × 10<sup>−34</sup> J·s, c = 2.998 × 10<sup>8</sup> m/s, N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>)</p>",
+   "choices": [
+    "3.99 × 10<sup>−7</sup> kJ/mol",
+    "6.62 × 10<sup>−19</sup> kJ/mol",
+    "399 kJ/mol",
+    "3.99 × 10<sup>5</sup> kJ/mol"
+   ],
+   "answer": 2,
+   "rationales": [
+    "This comes from substituting 300 instead of 3.00 × 10<sup>−7</sup> m: the nm → m conversion was skipped.",
+    "This is the energy of one photon in J (6.62 × 10<sup>−19</sup> J), mislabeled; it was never multiplied by N<sub>A</sub>.",
+    "Correct. E = hc/λ = 6.62 × 10<sup>−19</sup> J per photon; × 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 3.99 × 10<sup>5</sup> J/mol = 399 kJ/mol.",
+    "This is the value in J/mol labeled as kJ/mol; dividing by 1000 was forgotten."
+   ]
+  },
+  {
+   "q": "<p>Light above the threshold frequency shines on a metal. The frequency is increased while the number of photons per second is kept the same. What happens to the ejected electrons?</p>",
+   "choices": [
+    "Same number per second, each with more kinetic energy.",
+    "More electrons per second, each with the same kinetic energy.",
+    "Fewer electrons per second, each with more kinetic energy."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. KE = hν − BE grows with ν; one photon still ejects one electron, so the number per second is unchanged.",
+    "More electrons per second would need more photons per second (brighter light), which was kept the same.",
+    "Each photon still ejects one electron; raising the frequency does not reduce the number."
+   ]
+  },
+  {
+   "q": "<p>Which pair of quantities is inversely proportional for electromagnetic radiation?</p>",
+   "choices": [
+    "Energy of a photon and frequency",
+    "Wavelength and frequency",
+    "Energy of a photon and speed of light in a vacuum",
+    "Frequency and speed of light in a vacuum"
+   ],
+   "answer": 1,
+   "rationales": [
+    "E = hν: these are directly proportional, not inversely.",
+    "Correct. c = λν with c constant, so when λ doubles ν halves.",
+    "The speed of light in a vacuum is the same for every photon, so it does not vary with photon energy.",
+    "All frequencies travel at the same speed in a vacuum; c is a constant, not a variable."
+   ]
+  }
+ ],
+ "summary": [
+  "Light is a wave with wavelength λ and frequency ν; all light travels at c = 2.998 × 10<sup>8</sup> m/s, so c = λν and λ and ν are inversely proportional.",
+  "Light is absorbed and emitted as photons, each with energy E = hν = hc/λ; shorter wavelength means more energy per photon.",
+  "Brightness is the number of photons, not the energy of each one.",
+  "Energy is conserved photon by photon: absorbing one photon raises the energy of the atom or molecule by hν, and emitting one lowers it by hν.",
+  "For a transition between two levels, E<sub>photon</sub> = E<sub>upper</sub> − E<sub>lower</sub>, so each line in a spectrum reveals one energy gap.",
+  "For a mole of photons multiply by N<sub>A</sub>; compare photon energies with bond or ionization energies on the same basis.",
+  "In the photoelectric effect one photon frees one electron only if hν is at least the binding energy; the excess becomes kinetic energy, KE = hν − BE."
+ ]
 }

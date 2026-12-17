@@ -4,7 +4,7 @@
   "minutes": 30,
   "hook": "Draw a line with a black water-soluble marker on a strip of paper towel, dip the end in water, and the black splits into blue, pink and yellow bands creeping up the paper. Salt water, on the other hand, goes straight through a filter unchanged. Why can some mixtures be pulled apart so easily, and others not at all by a filter?",
   "goals": [
-    "Explain why the components of a solution cannot be separated by filtration, and choose filtration, evaporation, distillation or chromatography for a given mixture",
+    "Explain why filtering a solution leaves its composition unchanged, and choose filtration, evaporation, distillation or chromatography for a given mixture",
     "Explain the results of paper, thin-layer and column chromatography in terms of the intermolecular interactions of each component with the stationary and mobile phases",
     "Calculate and use R<sub>f</sub> values to compare components and identify unknowns",
     "Infer the relative polarities of components from a chromatogram",
@@ -18,7 +18,7 @@
   "sections": [
     {
       "heading": "Why a filter cannot separate a solution",
-      "body": "<p>A filter separates by <b>size</b>: anything bigger than the holes stays on the paper, anything smaller goes through. In a heterogeneous mixture such as sand in water, each grain of sand is a chunk containing trillions of particles, far larger than the pores of filter paper, so the sand is caught and the water passes.</p><p>In a solution (topic 3.7) the solute is dispersed as individual ions or molecules. A Na<sup>+</sup> ion or a sugar molecule is around a nanometer across or less, while the pores of ordinary filter paper are thousands of times wider. The dissolved particles slip through with the solvent, so the liquid that comes through (the <b>filtrate</b>) has exactly the same composition as the solution you poured in. That is the whole reason: <b>the components of a solution cannot be separated by filtration.</b></p><p>Instead, separating a solution means taking advantage of something that <i>does</i> differ between its components. The particles in a solution are all mixed together, but they are not identical: they attract each other, the solvent and other surfaces with different strengths. Every method in this topic is a way of turning a difference in intermolecular interactions into a difference in where the components end up:</p><ul><li><b>Evaporation</b> separates a dissolved nonvolatile solid (salt) from a volatile solvent (water): the water escapes as vapor, the salt stays behind. The solvent is lost.</li><li><b>Distillation</b> separates components by how easily they vaporize; the vapor is condensed and collected, so the volatile component is kept.</li><li><b>Chromatography</b> separates components by how strongly each one is attracted to a moving solvent compared with a stationary surface.</li></ul>",
+      "body": "<p>A filter separates by <b>size</b>: anything bigger than the holes stays on the paper, anything smaller goes through. In a heterogeneous mixture such as sand in water, each grain of sand is a chunk containing trillions of particles, far larger than the pores of filter paper, so the sand is caught and the water passes.</p><p>In a solution (topic 3.7) the solute is dispersed as individual ions or molecules. A Na<sup>+</sup> ion or a sugar molecule is around a nanometer across or less, while the pores of ordinary filter paper are thousands of times wider. The dissolved particles slip through with the solvent, so the liquid that comes through (the <b>filtrate</b>) has exactly the same composition as the solution you poured in. That is the whole reason: <b>a filter cannot pull a solution apart, because every dissolved particle is small enough to slip through it.</b></p><p>Instead, separating a solution means taking advantage of something that <i>does</i> differ between its components. The particles in a solution are all mixed together, but they are not identical: they attract each other, the solvent and other surfaces with different strengths. Every method in this topic is a way of turning a difference in intermolecular interactions into a difference in where the components end up:</p><ul><li><b>Evaporation</b> separates a dissolved nonvolatile solid (salt) from a volatile solvent (water): the water escapes as vapor, the salt stays behind. The solvent is lost.</li><li><b>Distillation</b> separates components by how easily they vaporize; the vapor is condensed and collected, so the volatile component is kept.</li><li><b>Chromatography</b> separates components by how strongly each one is attracted to a moving solvent compared with a stationary surface.</li></ul>",
       "callout": {
         "kind": "key",
         "text": "Filtration separates by size, so it only removes undissolved solid. Dissolved particles pass through; separating them requires a method based on differences in intermolecular interactions."
@@ -207,8 +207,156 @@
     },
     {
       "heading": "Distillation: separating by volatility",
-      "body": "<p>Distillation separates liquids (or a liquid from a dissolved solid) using differences in how easily each component escapes into the vapor. Build the logic from topic 3.1:</p><ol><li>The weaker the intermolecular forces in a liquid, the more easily its molecules escape from the surface, so the higher its <b>vapor pressure</b> at a given temperature and the lower its boiling point. Such a liquid is called more <b>volatile</b>.</li><li>When a mixture of two liquids is heated, both evaporate, but the more volatile component contributes a larger share of the vapor. The vapor is therefore <b>richer in the component with the weaker intermolecular forces</b> than the liquid it came from.</li><li>Lead that vapor away, cool it in a condenser, and the liquid you collect (the <b>distillate</b>) is enriched in the more volatile component. The less volatile component is concentrated in the flask.</li></ol><p><b>The apparatus</b> (described in words): a distilling flask with the mixture and boiling chips over a heat source; a thermometer with its bulb at the opening of the side arm, so it reads the temperature of the vapor that is leaving; a condenser, a tube surrounded by a jacket of cold running water (entering at the bottom, leaving at the top); and a receiving flask for the distillate.</p><p>One vaporization–condensation cycle (simple distillation) gives only partial separation when the boiling points are close. <b>Fractional distillation</b> adds a packed column between the flask and the condenser; the vapor condenses and re-vaporizes many times as it rises, each time getting richer in the more volatile component, which gives a much cleaner separation. The graph shows an idealized fractional distillation of acetone (bp 56°C) and water (bp 100°C): the vapor temperature sits near 56°C while acetone distills, rises quickly once the acetone is gone, and levels off at 100°C while water distills.</p><p>Distillation is also how a solution of a solid is separated when you want to <b>keep</b> the solvent: boiling salt water and condensing the steam gives pure water, while the salt stays in the flask.</p>",
+      "body": "<p>Distillation separates liquids (or a liquid from a dissolved solid) using differences in how easily each component escapes into the vapor. Build the logic from topic 3.1:</p><ol><li>The weaker the intermolecular forces in a liquid, the more easily its molecules escape from the surface, so the higher its <b>vapor pressure</b> at a given temperature and the lower its boiling point. Such a liquid is called more <b>volatile</b>. The first graph shows this for acetone and water: at every temperature acetone has the higher vapor pressure, and a liquid boils when its vapor pressure reaches the pressure above it (760 torr at 1 atm), which acetone reaches at 56°C and water only at 100°C.</li><li>When a mixture of two liquids is heated, both evaporate, but the more volatile component contributes a larger share of the vapor. The vapor is therefore <b>richer in the component with the weaker intermolecular forces</b> than the liquid it came from.</li><li>Lead that vapor away, cool it in a condenser, and the liquid you collect (the <b>distillate</b>) is enriched in the more volatile component. The less volatile component is concentrated in the flask.</li></ol><p><b>The apparatus</b> (described in words): a distilling flask with the mixture and boiling chips over a heat source; a thermometer with its bulb at the opening of the side arm, so it reads the temperature of the vapor that is leaving; a condenser, a tube surrounded by a jacket of cold running water (entering at the bottom, leaving at the top); and a receiving flask for the distillate.</p><p>One vaporization–condensation cycle (simple distillation) gives only partial separation when the boiling points are close. <b>Fractional distillation</b> adds a packed column between the flask and the condenser; the vapor condenses and re-vaporizes many times as it rises, each time getting richer in the more volatile component, which gives a much cleaner separation. The second graph shows an idealized fractional distillation of acetone (bp 56°C) and water (bp 100°C): the vapor temperature sits near 56°C while acetone distills, rises quickly once the acetone is gone, and levels off at 100°C while water distills.</p><p>Distillation is also how a solution of a solid is separated when you want to <b>keep</b> the solvent: boiling salt water and condensing the steam gives pure water, while the salt stays in the flask.</p>",
       "figures": [
+        {
+          "type": "xy",
+          "alt": "Vapor pressure versus temperature for acetone and water. Both curves rise ever more steeply as temperature increases. Acetone: about 70 torr at 0 °C, 185 torr at 20 °C, 424 torr at 40 °C and 760 torr at 56 °C. Water: about 5 torr at 0 °C, 18 torr at 20 °C, 55 torr at 40 °C, 149 torr at 60 °C, 355 torr at 80 °C and 760 torr at 100 °C. A dashed horizontal line at 760 torr (1 atm) crosses the acetone curve at its boiling point, 56 °C, and the water curve at 100 °C. At every temperature acetone's vapor pressure is far higher than water's.",
+          "xLabel": "Temperature (°C)",
+          "yLabel": "Vapor pressure (torr)",
+          "x": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1000,
+            "ticks": [
+              0,
+              200,
+              400,
+              600,
+              800,
+              1000
+            ]
+          },
+          "series": [
+            {
+              "name": "acetone (dipole–dipole, dispersion)",
+              "pts": [
+                [
+                  0,
+                  70
+                ],
+                [
+                  10,
+                  116
+                ],
+                [
+                  20,
+                  185
+                ],
+                [
+                  30,
+                  285
+                ],
+                [
+                  40,
+                  424
+                ],
+                [
+                  50,
+                  614
+                ],
+                [
+                  56,
+                  757
+                ],
+                [
+                  60,
+                  867
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "water (hydrogen bonds)",
+              "pts": [
+                [
+                  0,
+                  4.5
+                ],
+                [
+                  10,
+                  9.2
+                ],
+                [
+                  20,
+                  17.5
+                ],
+                [
+                  30,
+                  31.7
+                ],
+                [
+                  40,
+                  55.2
+                ],
+                [
+                  50,
+                  92.3
+                ],
+                [
+                  60,
+                  149
+                ],
+                [
+                  70,
+                  233
+                ],
+                [
+                  80,
+                  355
+                ],
+                [
+                  90,
+                  525
+                ],
+                [
+                  100,
+                  760
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "1 atm = 760 torr",
+              "pts": [
+                [
+                  0,
+                  760
+                ],
+                [
+                  100,
+                  760
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 56,
+              "y": 760,
+              "text": "acetone boils, 56 °C"
+            },
+            {
+              "x": 100,
+              "y": 760,
+              "text": "water boils, 100 °C"
+            }
+          ],
+          "grid": true
+        },
         {
           "type": "xy",
           "alt": "Idealized fractional distillation of 50 mL of acetone mixed with 50 mL of water. Vapor temperature versus volume of distillate collected. The temperature stays at about 56 to 59 degrees Celsius for the first 40 mL, rises steeply between about 45 and 52 mL, and levels off at 100 degrees Celsius from about 55 mL onward. The first plateau is acetone distilling; the second is water.",
@@ -620,6 +768,7 @@
     "Colorless spots are located under ultraviolet light or with a chemical stain.",
     "In column chromatography the component least attracted to the stationary phase comes out first; a short retention time corresponds to a large R<sub>f</sub>.",
     "In distillation the thermometer bulb sits at the side arm, so it measures the temperature of the vapor that is being collected, not of the boiling liquid.",
+    "A liquid boils when its vapor pressure equals the external pressure (760 torr at 1 atm); the liquid with the higher vapor pressure at a given temperature therefore has the lower boiling point.",
     "Cooling water enters the condenser at the bottom and leaves at the top so the jacket stays completely full of cold water.",
     "Boiling chips are added before heating to give smooth boiling.",
     "A nonvolatile dissolved solid (such as an ionic compound) stays in the distilling flask; this is how pure water is made from salt water.",
@@ -714,7 +863,7 @@
   ],
   "summary": [
     "Filtration separates by size, so it removes only undissolved solids; the components of a solution pass through a filter together.",
-    "Solutions are separated by methods that exploit differences in intermolecular interactions: chromatography, distillation and evaporation.",
+    "To pull a solution apart you need a method that turns a difference in intermolecular attractions into a difference in where each component ends up: chromatography, distillation or evaporation.",
     "In chromatography, a component more attracted to the mobile phase travels farther; one more attracted to the stationary phase travels less.",
     "With a polar stationary phase (paper, silica) and a less polar solvent, more polar components travel less; changing the solvent can change the order.",
     "R<sub>f</sub> = distance of the spot ÷ distance of the solvent front, both from the origin line; unknowns are identified by matching R<sub>f</sub> with standards run under the same conditions.",

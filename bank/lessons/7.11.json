@@ -136,7 +136,7 @@
     },
     {
      "type": "table",
-     "alt": "Ksp in terms of molar solubility s for each formula type in pure water. AB (AgCl, BaSO4): ions s and s, Ksp = s squared, s = square root of Ksp. AB2 or A2B (CaF2, PbI2, Ag2CrO4): ions s and 2s, Ksp = 4 s cubed, s = cube root of Ksp over 4. AB3 or A3B (Fe(OH)3, Ag3PO4): ions s and 3s, Ksp = 27 s to the fourth. A3B2 (Ca3(PO4)2): ions 3s and 2s, Ksp = 108 s to the fifth.",
+     "alt": "Ksp in terms of molar solubility s for each formula type in pure water. AB (AgCl, BaSO4, CaCO3): ions s and s, Ksp = s squared, s = square root of Ksp. AB2 or A2B (CaF2, PbI2, Ag2CrO4): ions s and 2s, Ksp = 4 s cubed, s = cube root of Ksp over 4. AB3 or A3B (Ag3PO4): ions s and 3s, Ksp = 27 s to the fourth. A3B2 (Ca3(PO4)2): ions 3s and 2s, Ksp = 108 s to the fifth.",
      "headers": [
       "Type",
       "Examples",
@@ -258,11 +258,11 @@
   },
   {
    "heading": "Will a precipitate form? Compare Q with K<sub>sp</sub>",
-   "body": "<p>K<sub>sp</sub> describes only a <i>saturated</i> solution. For any solution, calculate the reaction quotient Q (sometimes called the ion product) with the same expression and the actual ion concentrations, then compare (topic 7.10):</p><ul><li><b>Q &lt; K<sub>sp</sub></b>: unsaturated. No precipitate forms; more solid could dissolve.</li><li><b>Q = K<sub>sp</sub></b>: saturated, at equilibrium.</li><li><b>Q &gt; K<sub>sp</sub></b>: more ions are dissolved than equilibrium allows. Net reverse reaction occurs: solid precipitates until Q falls to K<sub>sp</sub>.</li></ul><p>The graph makes this visible for AgCl. Every point on the curve satisfies [Ag<sup>+</sup>][Cl<sup>−</sup>] = K<sub>sp</sub>: these are all the possible saturated solutions (not only the one with equal ion concentrations). Below the curve, Q &lt; K<sub>sp</sub>; above it, Q &gt; K<sub>sp</sub> and AgCl precipitates. Point P (1.0 × 10<sup>−5</sup> M of each ion) is unsaturated, S is the saturated solution made from AgCl in pure water, and R (2.0 × 10<sup>−5</sup> M Cl<sup>−</sup>, 3.0 × 10<sup>−5</sup> M Ag<sup>+</sup>, Q = 6.0 × 10<sup>−10</sup>) will precipitate.</p><p><b>The dilution trap.</b> When two solutions are mixed, each one dilutes the other. Before calculating Q, find each ion’s concentration in the <i>total</i> volume: [ion] = (M × V of its own solution)/(V<sub>total</sub>). Mixing equal volumes halves both concentrations.</p>",
+   "body": "<p>K<sub>sp</sub> describes only a <i>saturated</i> solution. For any solution, calculate the reaction quotient Q (sometimes called the ion product) with the same expression and the actual ion concentrations, then compare (topic 7.10):</p><ul><li><b>Q &lt; K<sub>sp</sub></b>: unsaturated. No precipitate forms; more solid could dissolve.</li><li><b>Q = K<sub>sp</sub></b>: saturated, at equilibrium.</li><li><b>Q &gt; K<sub>sp</sub></b>: more ions are dissolved than equilibrium allows. Net reverse reaction occurs: solid precipitates until Q falls to K<sub>sp</sub>.</li></ul><p>The graph makes this visible for AgCl. Every point on the curve satisfies [Ag<sup>+</sup>][Cl<sup>−</sup>] = K<sub>sp</sub>: these are all the possible saturated solutions (not only the one with equal ion concentrations). Below the curve, Q &lt; K<sub>sp</sub>; above it, Q &gt; K<sub>sp</sub> and AgCl precipitates. Point P (3.0 × 10<sup>−5</sup> M Cl<sup>−</sup>, 0.30 × 10<sup>−5</sup> M Ag<sup>+</sup>, Q = 9.0 × 10<sup>−11</sup>) is unsaturated even though it has more Cl<sup>−</sup> than the saturated solution S, which is the one made from AgCl in pure water ([Ag<sup>+</sup>] = [Cl<sup>−</sup>] = 1.34 × 10<sup>−5</sup> M); and R (2.0 × 10<sup>−5</sup> M Cl<sup>−</sup>, 3.0 × 10<sup>−5</sup> M Ag<sup>+</sup>, Q = 6.0 × 10<sup>−10</sup>) will precipitate.</p><p><b>The dilution trap.</b> When two solutions are mixed, each one dilutes the other. Before calculating Q, find each ion’s concentration in the <i>total</i> volume: [ion] = (M × V of its own solution)/(V<sub>total</sub>). Mixing equal volumes halves both concentrations.</p>",
    "figures": [
     {
      "type": "xy",
-     "alt": "Graph of Ag+ concentration versus Cl− concentration, both in units of 10^−5 M. A curve shows all saturated AgCl solutions, where the product equals Ksp = 1.8 × 10^−10. Point P at (1.0, 1.0) lies below the curve: unsaturated. Point S at (1.34, 1.34) lies on the curve: saturated. Point R at (2.0, 3.0) lies above the curve: a precipitate forms.",
+     "alt": "Graph of Ag+ concentration versus Cl− concentration, both in units of 10^−5 M. A curve shows all saturated AgCl solutions, where the product equals Ksp = 1.8 × 10^−10. Point P at (3.0, 0.30) lies below the curve: unsaturated. Point S at (1.34, 1.34) lies on the curve: saturated. Point R at (2.0, 3.0) lies above the curve: a precipitate forms.",
      "xLabel": "[Cl<sup>−</sup>] (10<sup>−5</sup> M)",
      "yLabel": "[Ag<sup>+</sup>] (10<sup>−5</sup> M)",
      "x": {
@@ -357,8 +357,8 @@
      ],
      "marks": [
       {
-       "x": 1.0,
-       "y": 1.0,
+       "x": 3.0,
+       "y": 0.3,
        "text": "P (Q &lt; K<sub>sp</sub>)"
       },
       {
@@ -765,19 +765,73 @@
    ]
   },
   {
-   "q": "<p>A saturated solution of Mg(OH)<sub>2</sub> in pure water has [Mg<sup>2+</sup>] = 1.0 × 10<sup>−4</sup> M. What is K<sub>sp</sub> of Mg(OH)<sub>2</sub>?</p>",
+   "q": "<p>A saturated solution of Mg(OH)<sub>2</sub> in pure water at 25 °C has [Mg<sup>2+</sup>] = 1.12 × 10<sup>−4</sup> M. What is K<sub>sp</sub> of Mg(OH)<sub>2</sub>?</p>",
    "choices": [
-    "1.0 × 10<sup>−8</sup>",
-    "2.0 × 10<sup>−12</sup>",
-    "4.0 × 10<sup>−12</sup>",
-    "1.0 × 10<sup>−12</sup>"
+    "1.3 × 10<sup>−8</sup>",
+    "2.5 × 10<sup>−8</sup>",
+    "5.6 × 10<sup>−12</sup>",
+    "1.4 × 10<sup>−12</sup>"
    ],
    "answer": 2,
    "rationales": [
-    "This squares one concentration as if the salt were 1:1; Mg(OH)<sub>2</sub> releases two OH<sup>−</sup> per formula unit.",
-    "This doubles [OH<sup>−</sup>] but forgets to square it: (1.0 × 10<sup>−4</sup>)(2.0 × 10<sup>−4</sup>) is not the K<sub>sp</sub> expression.",
-    "Correct. [OH<sup>−</sup>] = 2.0 × 10<sup>−4</sup> M, so K<sub>sp</sub> = (1.0 × 10<sup>−4</sup>)(2.0 × 10<sup>−4</sup>)<sup>2</sup> = 4.0 × 10<sup>−12</sup>.",
-    "This uses [OH<sup>−</sup>] = [Mg<sup>2+</sup>]; in fact [OH<sup>−</sup>] is twice [Mg<sup>2+</sup>]."
+    "This is (1.12 × 10<sup>−4</sup>)<sup>2</sup>, which treats Mg(OH)<sub>2</sub> as a 1:1 salt; it releases two OH<sup>−</sup> per formula unit, and [OH<sup>−</sup>] must be squared.",
+    "This doubles [OH<sup>−</sup>] but forgets to square it: (1.12 × 10<sup>−4</sup>)(2.24 × 10<sup>−4</sup>) is not the K<sub>sp</sub> expression.",
+    "Correct. [OH<sup>−</sup>] = 2 × 1.12 × 10<sup>−4</sup> = 2.24 × 10<sup>−4</sup> M, so K<sub>sp</sub> = (1.12 × 10<sup>−4</sup>)(2.24 × 10<sup>−4</sup>)<sup>2</sup> = 4s<sup>3</sup> = 5.6 × 10<sup>−12</sup>.",
+    "This is (1.12 × 10<sup>−4</sup>)<sup>3</sup>: it squares [OH<sup>−</sup>] but takes [OH<sup>−</sup>] = [Mg<sup>2+</sup>]; in fact [OH<sup>−</sup>] is twice [Mg<sup>2+</sup>]."
+   ]
+  },
+  {
+   "q": "<p>The box shows the dissolved ions in a saturated solution of a salt with the formula MX<sub>2</sub>, in contact with the undissolved solid (water molecules and the solid are not drawn). Each ion drawn represents a concentration of 1.0 × 10<sup>−3</sup> M. What is K<sub>sp</sub> of MX<sub>2</sub>?</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "A saturated solution of MX2 with water not drawn: 2 M2+ ions and 4 X− ions. Each ion represents 1.0 × 10^−3 M.",
+     "atoms": {
+      "M": {
+       "label": "M<sup>2+</sup>",
+       "size": 1.0,
+       "tone": 2
+      },
+      "X": {
+       "label": "X<sup>−</sup>",
+       "size": 0.8,
+       "tone": 4
+      }
+     },
+     "boxes": [
+      {
+       "title": "Saturated MX<sub>2</sub>(aq)",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "M"
+         ],
+         "n": 2
+        },
+        {
+         "mol": [
+          "X"
+         ],
+         "n": 4
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "choices": [
+    "8.0 × 10<sup>−6</sup>",
+    "4.0 × 10<sup>−6</sup>",
+    "3.2 × 10<sup>−8</sup>",
+    "1.3 × 10<sup>−7</sup>"
+   ],
+   "answer": 2,
+   "rationales": [
+    "This is (2.0 × 10<sup>−3</sup>)(4.0 × 10<sup>−3</sup>): the concentrations are read correctly, but [X<sup>−</sup>] is not raised to its coefficient, 2.",
+    "This is (2.0 × 10<sup>−3</sup>)<sup>2</sup>, the 1:1 formula K<sub>sp</sub> = s<sup>2</sup>; MX<sub>2</sub> is a 1:2 salt.",
+    "Correct. Counting gives [M<sup>2+</sup>] = 2 × (1.0 × 10<sup>−3</sup>) = 2.0 × 10<sup>−3</sup> M and [X<sup>−</sup>] = 4.0 × 10<sup>−3</sup> M, so K<sub>sp</sub> = (2.0 × 10<sup>−3</sup>)(4.0 × 10<sup>−3</sup>)<sup>2</sup> = 3.2 × 10<sup>−8</sup> (the same as 4s<sup>3</sup> with s = 2.0 × 10<sup>−3</sup> M).",
+    "This doubles the X<sup>−</sup> count a second time, using [X<sup>−</sup>] = 8.0 × 10<sup>−3</sup> M. The diagram already shows every X<sup>−</sup> ion, so its count gives [X<sup>−</sup>] directly; the factor 2 is needed only when you start from s."
    ]
   }
  ],

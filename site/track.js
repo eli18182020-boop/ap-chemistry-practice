@@ -270,7 +270,7 @@
   function unitCard(u, open) {
     var body = h('div', { class: 'trk-unit-body' }), filled = false
     // the count is beside the bar, so the line under the name keeps the rest of the reason
-    var sub = u.why.replace(/^\d+ of \d+ topics? learned( · )?/, '') || (u.status === 'learned' ? 'At least 80% of its topics learned' : u.why)
+    var sub = u.why.replace(/^\d+ of \d+ topics? learned( · )?/, '') || (u.status === 'learned' ? (u.learned === u.topics ? 'Every topic learned' : 'At least 80% of its topics learned') : u.why)
     function fill() {
       if (filled) return
       filled = true

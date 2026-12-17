@@ -1,0 +1,17 @@
+{
+ "topic": "7.12",
+ "fixes": [
+  "Section 3 claimed that with C ≥ 10^−3 M and Ksp < 10^−8 'the approximation almost always passes by a wide margin'. That is false for 1:2 salts: PbI2 in 10^−3 M KI gives s ≈ 10^−2 M, an error of about 2000%. Replaced it with a correct criterion: the check is guaranteed to pass if C is more than 20× the pure-water solubility (40× when the salt adds 2s). Added the AgCl threshold (≈3 × 10^−4 M) and a PbCl2/0.010 M NaCl counterexample.",
+  "The small-x check equation's 'why' made the same overgeneralization ('fails only when C is comparable to the pure-water solubility') → rewritten with the guaranteed-pass argument, the fairly-soluble-salt failure case, and the 'answer larger than s0 is impossible' warning sign.",
+  "Section 2 said C = 1 × 10^−4 M lies 'beyond the right edge of the graph', but the x-axis ends exactly at 10 × 10^−5 M → 'at the right edge'.",
+  "The 'common-ion effect' definition and the hook closely followed the CED 7.12.A.1 sentence → reworded; the definition now also says Ksp is unchanged.",
+  "Hydroxide note pointed vaguely to 'Unit 8' → now 'topic 8.11' (pH and Solubility, per TOPICS.md)."
+ ],
+ "added": [
+  "Section 5: a three-box particle demonstration of adding NaCl to saturated PbCl2. Counts 4 Pb2+/8 Cl− → 4/22/14 Na+ → 1/16/14 Na+; n(Pb)·n(Cl)^2 goes 256 → 1936 → 256, charges balance in every box. A paragraph walks through it, showing Q > Ksp, precipitation of 3 PbCl2, Pb2+ falling and Cl− ending between its original and its just-added value.",
+  "Equation 'Common ion with subscript 2': setup 5 calculates Ksp from a solubility measured in a common-ion solution (Ag2CrO4 in 0.010 M AgNO3, s = 1.1 × 10^−8 M → Ksp = 1.1 × 10^−12), and shows that 4s^3 would give 5.3 × 10^−24. The LO 7.12.A asks for Ksp from common-ion data, but only one 1:1 setup taught it.",
+  "Small-x check equation: setup 4, where the approximation fails (PbCl2 in 0.010 M NaCl: approximate s = 0.17 M, 3400% error, larger than s0 = 0.016 M; exact 0.013 M).",
+  "Quick check 6: Ksp from a measured solubility of CaF2 in 0.050 M NaF (4.0 × 10^−11). Distractors: doubling C, not squaring C, and using the pure-water 4s^3."
+ ],
+ "concerns": []
+}

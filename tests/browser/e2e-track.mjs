@@ -123,6 +123,7 @@ await step('course tracker view', async () => {
   ok((await t34.getAttribute('data-status')) === 'learned' && (await t34.locator('.trk-why').innerText()) === 'Lesson done, quick checks 2 of 2 · 2 of 2 right', F1 + ' is learned by its lesson and 2 right answers: ' + await t34.locator('.trk-why').innerText())
   // keyboard: a unit opens with Enter
   await page.locator('.trk-unit[data-unit="4"] > summary').focus(); await page.keyboard.press('Enter')
+  await page.locator('.trk-unit[data-unit="4"] .trk-topic').first().waitFor({ timeout: 4000 }) // topics are drawn on the toggle event
   ok(await page.locator('.trk-unit[data-unit="4"]').evaluate(d => d.open) && await page.locator('.trk-unit[data-unit="4"] .trk-topic').count() === info.units[3].n, 'a unit opens from the keyboard and lists every topic')
   await page.screenshot({ path: SHOTS + 'track-1200-light.png', fullPage: true })
 })

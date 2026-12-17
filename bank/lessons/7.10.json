@@ -4,7 +4,7 @@
  "minutes": 35,
  "hook": "Pump extra Cl<sub>2</sub> into a flask where PCl<sub>5</sub>, PCl<sub>3</sub> and Cl<sub>2</sub> are at equilibrium and some PCl<sub>5</sub> re-forms. Heat the same flask instead and more PCl<sub>5</sub> falls apart. Both are Le Châtelier shifts, but for different reasons: the first changes Q, the second changes K. Knowing which one moved is what turns a guess into a justification.",
  "goals": [
-  "Explain how a disturbance makes Q differ from K and how the system responds until Q = K again",
+  "Explain why a stress pushes Q away from K and why net reaction then runs until Q equals K again",
   "Calculate Q immediately after a change in concentration, volume or dilution and use it to predict the direction of net reaction",
   "Distinguish the stresses that change Q (concentration, volume, dilution) from the one that changes K (temperature)",
   "Predict how K changes with temperature from the sign of ΔH°, and deduce the sign of ΔH° from K values at two temperatures",
@@ -679,7 +679,7 @@
    "figures": [
     {
      "type": "xy",
-     "alt": "Kp of N2O4 forming 2 NO2 versus temperature from 270 K to 380 K. The curve rises slowly at first and then steeply, from about 0.01 at 270 K to about 21 at 380 K, showing that K of an endothermic reaction increases with temperature.",
+     "alt": "Kp of N2O4 forming 2 NO2 versus temperature from 270 K to 380 K. The curve rises slowly at first and then steeply, from about 0.01 at 270 K to about 22 at 380 K, showing that K of an endothermic reaction increases with temperature.",
      "xLabel": "Temperature (K)",
      "yLabel": "K<sub>p</sub>",
      "x": {
@@ -764,7 +764,7 @@
      "grid": true
     }
    ],
-   "when": "Holds for every reaction; it is the only way K changes for a given reaction as written. It gives the direction of the change in K, not its size. A temperature change leaves Q unchanged at the first instant (no amounts have changed), so the shift is decided by comparing that Q with the new K. (Strictly, heating a rigid container raises every partial pressure a little, so Q<sub>p</sub> moves slightly, but far less than K does; AP questions treat Q as unchanged.)",
+   "when": "Holds for every reaction whose ΔH° is not zero; temperature is the only thing that changes K for a given reaction as written. It gives the direction of the change in K, not its size. A temperature change leaves Q unchanged at the first instant (no amounts have changed), so the shift is decided by comparing that Q with the new K. (Strictly, heating a rigid container raises every partial pressure a little, so Q<sub>p</sub> moves slightly, but far less than K does; AP questions treat Q as unchanged.)",
    "forms": [
     "K larger at higher T → reaction is endothermic (ΔH° &gt; 0)",
     "K smaller at higher T → reaction is exothermic (ΔH° &lt; 0)"
@@ -910,6 +910,7 @@
  "details": [
   "Q and K have the same mathematical form; only the concentrations used differ (any moment vs equilibrium).",
   "Net forward reaction always increases Q; net reverse reaction always decreases Q.",
+  "If a mixture contains no product yet, Q = 0, which is less than any K, so net forward reaction must occur; if a reactant is missing, the denominator of Q is zero (Q is infinitely large), so net reverse reaction must occur.",
   "K depends only on temperature for a given reaction as written; concentration, volume, pressure, catalysts and inert gases do not change it.",
   "At the instant of a temperature change the amounts present are unchanged, so Q is unchanged; the comparison is between that Q and the new K.",
   "Endothermic reaction: K increases with temperature. Exothermic reaction: K decreases with temperature.",
@@ -1008,12 +1009,96 @@
     "K depends only on temperature; a catalyst speeds up the forward and reverse reactions equally and leaves K unchanged.",
     "Correct. Q still equals K, so there is no net reaction; a catalyst only shortens the time needed to reach equilibrium."
    ]
+  },
+  {
+   "q": "<p>The boxes show X(g) + Y(g) ⇌ XY(g) in a 1.0 L container at constant temperature. Each particle represents 0.10 mol. Box 1 is at equilibrium. Box 2 shows the mixture immediately after some X is injected. Which statement describes box 2?</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Two boxes for X + Y forming XY in 1.0 L, each particle 0.10 mol. Box 1, at equilibrium: 2 X atoms, 2 Y atoms and 4 XY molecules. Box 2, just after X is added: 4 X atoms, 2 Y atoms and 4 XY molecules.",
+     "atoms": {
+      "X": {
+       "label": "X",
+       "size": 0.9,
+       "tone": 1
+      },
+      "Y": {
+       "label": "Y",
+       "size": 0.9,
+       "tone": 3
+      }
+     },
+     "boxes": [
+      {
+       "title": "1: Equilibrium",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "X"
+         ],
+         "n": 2
+        },
+        {
+         "mol": [
+          "Y"
+         ],
+         "n": 2
+        },
+        {
+         "mol": [
+          "X",
+          "Y"
+         ],
+         "n": 4
+        }
+       ]
+      },
+      {
+       "title": "2: Just after X is added",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "X"
+         ],
+         "n": 4
+        },
+        {
+         "mol": [
+          "Y"
+         ],
+         "n": 2
+        },
+        {
+         "mol": [
+          "X",
+          "Y"
+         ],
+         "n": 4
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "choices": [
+    "Q = 5.0, which is less than K = 10, so net forward reaction makes more XY.",
+    "Q = 0.20, which is greater than K = 0.10, so net reverse reaction occurs.",
+    "K has decreased to 5.0, so box 2 is a new equilibrium and nothing happens."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Box 1: K = [XY]/([X][Y]) = 0.40/[(0.20)(0.20)] = 10. Box 2: Q = 0.40/[(0.40)(0.20)] = 5.0. Q &lt; K, so the net reaction is forward until Q = K.",
+    "These numbers come from writing reactants over products, [X][Y]/[XY], for both Q and K. Q and K always put products in the numerator; with the correct expression, Q = 5.0 &lt; K = 10.",
+    "Adding X changes Q, not K; K depends only on temperature, which did not change. Because Q ≠ K, the mixture in box 2 is not at equilibrium and must react."
+   ]
   }
  ],
  "summary": [
   "Q has the same form as K but uses the concentrations or partial pressures present at any moment.",
   "Net forward reaction raises Q and net reverse reaction lowers Q, so a system with Q &lt; K reacts forward and one with Q &gt; K reacts in reverse, until Q = K.",
-  "A disturbance makes Q ≠ K; the system responds until Q = K again, reaching a new equilibrium.",
+  "A stress such as adding a substance or compressing a gas mixture leaves Q unequal to K; net reaction then runs until the two match again, and that is the new equilibrium.",
   "Concentration, volume and dilution changes change Q only; K stays the same and the new equilibrium fits the old K.",
   "A temperature change changes K only (Q is unchanged at that instant): K increases with T for endothermic reactions and decreases with T for exothermic ones.",
   "A volume change multiplies Q by (V<sub>old</sub>/V<sub>new</sub>)<sup>Δn</sup>; with equal moles of gas, Q and the equilibrium are unaffected.",
