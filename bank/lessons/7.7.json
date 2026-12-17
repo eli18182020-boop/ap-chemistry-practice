@@ -26,7 +26,7 @@
     },
     {
       "heading": "Step 1: Q versus K tells you which way the reaction goes",
-      "body": "<p>K is the value Q must reach. If a mixture's Q is not equal to K, the mixture is not at equilibrium, and it will change in whatever direction moves Q toward K. Because products are on top of Q:</p><ul><li><b>Q &lt; K</b>: the mixture has too little product compared with equilibrium. Making product (and using up reactant) raises Q, so there is a <b>net consumption of reactants and net formation of products</b>. In rate language, the forward rate is larger than the reverse rate until Q reaches K.</li><li><b>Q &gt; K</b>: too much product. Only converting products back into reactants lowers Q, so there is a <b>net consumption of products and net formation of reactants</b>; the reverse rate is larger.</li><li><b>Q = K</b>: the system is already at equilibrium. Both reactions still happen, at the same rate, so the proportions of reactants and products stay constant. This is the dynamic equilibrium of topic 7.1.</li></ul><p>Two quick cases need no arithmetic. If no product is present, Q = 0, which is less than any K, so the reaction must go forward. If a reactant that appears in the expression is absent, Q has zero in its denominator (it is effectively infinite), so the reaction must go in reverse.</p><p>The graph follows Q over time for two mixtures of the same reaction with K = 50. One starts at Q = 4 and rises; the other starts at Q = 100 and falls. Both level off at Q = K = 50 and stay there. K never moves (at constant temperature); only Q does.</p>",
+      "body": "<p>K is the value Q must reach. If a mixture's Q is not equal to K, the mixture is not at equilibrium, and it will change in whatever direction moves Q toward K. Because products are on top of Q:</p><ul><li><b>Q &lt; K</b>: the mixture has too little product compared with equilibrium. Making product (and using up reactant) raises Q, so there is a <b>net consumption of reactants and net formation of products</b>. In rate language, the forward rate is larger than the reverse rate until Q reaches K.</li><li><b>Q &gt; K</b>: too much product. Only converting products back into reactants lowers Q, so there is a <b>net consumption of products and net formation of reactants</b>; the reverse rate is larger.</li><li><b>Q = K</b>: the system is already at equilibrium. Both reactions still happen, at the same rate, so the proportions of reactants and products stay constant. This is the dynamic equilibrium of topic 7.1.</li></ul><p>Two quick cases need no arithmetic. If no product is present, Q = 0, which is less than any K, so the reaction must go forward. If a reactant that appears in the expression is absent (and the products are present), Q has zero in its denominator (it is effectively infinite), so the reaction must go in reverse.</p><p>The graph follows Q over time for two mixtures of the same reaction with K = 50. One starts at Q = 4 and rises; the other starts at Q = 100 and falls. Both level off at Q = K = 50 and stay there. K never moves (at constant temperature); only Q does.</p>",
       "figures": [
         {
           "type": "xy",
@@ -306,13 +306,156 @@
     },
     {
       "heading": "Step 3a: solving exactly when the expression is a perfect square",
-      "body": "<p>The expression above looks like a quadratic, but it has a special shape: the top is a square, (0.200 + 2x)<sup>2</sup>, and the bottom is (0.100 − x)(0.100 − x) = (0.100 − x)<sup>2</sup>, also a square. When both sides are squares, take the square root of both sides instead of expanding:</p><p>(0.200 + 2x)/(0.100 − x) = √50.0 = 7.07</p><p>That is a linear equation. Multiply out: 0.200 + 2x = 0.707 − 7.07x, so 9.07x = 0.507 and x = 0.0559 M.</p><p>Now use x to fill in the equilibrium row:</p><ul><li>[H<sub>2</sub>] = [I<sub>2</sub>] = 0.100 − 0.0559 = 0.044 M</li><li>[HI] = 0.200 + 2(0.0559) = 0.312 M</li></ul><p><b>Check:</b> (0.312)<sup>2</sup>/(0.044)<sup>2</sup> = 50, which equals K. The equilibrium mixture is mostly HI, as you would expect from K = 50 (topic 7.5).</p><p>When does a perfect square happen? When the total exponent is the same on the top and the bottom (here 2 = 1 + 1) and the two reactants start at equal concentrations (or there is only one reactant with exponent 2). The AP exam builds problems this way on purpose, so look for it before reaching for anything harder. Take the positive square root: concentrations are positive, so the ratio inside is positive.</p>",
+      "body": "<p>The expression above looks like a quadratic, but it has a special shape: the top is a square, (0.200 + 2x)<sup>2</sup>, and the bottom is (0.100 − x)(0.100 − x) = (0.100 − x)<sup>2</sup>, also a square. When both sides are squares, take the square root of both sides instead of expanding:</p><p>(0.200 + 2x)/(0.100 − x) = √50.0 = 7.07</p><p>That is a linear equation. Multiply out: 0.200 + 2x = 0.707 − 7.07x, so 9.07x = 0.507 and x = 0.0559 M.</p><p>Now use x to fill in the equilibrium row:</p><ul><li>[H<sub>2</sub>] = [I<sub>2</sub>] = 0.100 − 0.0559 = 0.044 M</li><li>[HI] = 0.200 + 2(0.0559) = 0.312 M</li></ul><p><b>Check:</b> (0.312)<sup>2</sup>/(0.044)<sup>2</sup> = 50, which equals K. The equilibrium mixture is mostly HI, as you would expect from K = 50 (topic 7.5). The graph shows the same result as it happens in the flask: HI climbs by 2x = 0.112 M while H<sub>2</sub> falls by x = 0.056 M, and both level off together.</p><p>When does a perfect square happen? When the total exponent is the same on the top and the bottom (here 2 = 1 + 1) and the two reactants start at equal concentrations (or there is only one reactant with exponent 2). Exam problems are often built this way on purpose, so look for it before reaching for anything harder. Take the positive square root: concentrations are positive, so the ratio inside is positive.</p>",
       "callout": {
         "kind": "warning",
         "text": "x is not the answer. After solving, go back to the equilibrium row: here [HI] = 0.200 + 2x = 0.312 M, not 0.0559 M."
       },
       "covers": [
         "7.7.A.1"
+      ],
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Concentration versus time for H2 plus I2 forming 2 HI starting from 0.100 M H2, 0.100 M I2 and 0.200 M HI. The H2 (and I2) curve falls from 0.100 M and levels off at 0.044 M; the HI curve rises from 0.200 M and levels off at 0.312 M. The rise of HI is twice the fall of H2, and both curves become flat at the same time, when equilibrium is reached.",
+          "xLabel": "Time",
+          "yLabel": "Concentration (M)",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 0.35,
+            "ticks": [
+              0,
+              0.05,
+              0.1,
+              0.15,
+              0.2,
+              0.25,
+              0.3,
+              0.35
+            ]
+          },
+          "series": [
+            {
+              "name": "[HI]",
+              "pts": [
+                [
+                  0,
+                  0.2
+                ],
+                [
+                  0.5,
+                  0.2317
+                ],
+                [
+                  1,
+                  0.2544
+                ],
+                [
+                  1.5,
+                  0.2707
+                ],
+                [
+                  2,
+                  0.2823
+                ],
+                [
+                  3,
+                  0.2967
+                ],
+                [
+                  4,
+                  0.304
+                ],
+                [
+                  5,
+                  0.3078
+                ],
+                [
+                  6,
+                  0.3098
+                ],
+                [
+                  8,
+                  0.3113
+                ],
+                [
+                  10,
+                  0.3117
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "[H<sub>2</sub>] = [I<sub>2</sub>]",
+              "pts": [
+                [
+                  0,
+                  0.1
+                ],
+                [
+                  0.5,
+                  0.0842
+                ],
+                [
+                  1,
+                  0.0728
+                ],
+                [
+                  1.5,
+                  0.0647
+                ],
+                [
+                  2,
+                  0.0588
+                ],
+                [
+                  3,
+                  0.0517
+                ],
+                [
+                  4,
+                  0.048
+                ],
+                [
+                  5,
+                  0.0461
+                ],
+                [
+                  6,
+                  0.0451
+                ],
+                [
+                  8,
+                  0.0444
+                ],
+                [
+                  10,
+                  0.0442
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 10,
+              "y": 0.312,
+              "text": "0.312 M"
+            },
+            {
+              "x": 10,
+              "y": 0.044,
+              "text": "0.044 M"
+            }
+          ],
+          "grid": true
+        }
       ]
     },
     {
@@ -508,7 +651,7 @@
     },
     {
       "heading": "Checking the approximation: the 5% test",
-      "body": "<p>An approximation must be checked. After finding x, compare it with the number it was dropped from:</p><p>percent = (x / initial value) × 100%</p><p>If the result is less than about <b>5%</b>, the approximation is acceptable: the error it causes is smaller than the uncertainty of typical data. For phosgene, (7.4 × 10<sup>−6</sup>/0.250) × 100% = 0.0030%, far below 5%, so the answer stands: [CO] = [Cl<sub>2</sub>] = 7.4 × 10<sup>−6</sup> M and [COCl<sub>2</sub>] = 0.250 M.</p><p>If the result is more than 5%, the approximation fails, and the equation must be solved exactly (by the quadratic formula). For example, with K = 1.0 × 10<sup>−2</sup> and 0.10 M, the approximation gives x = 0.032 M, which is 32% of 0.10: too large. The exact answer is 0.027 M. AP questions are set up so that you do not need the quadratic formula: either a perfect square works or the 5% test passes. But you must still <b>state</b> the check, because it is the justification for the approximation, and a free-response answer earns credit for it.</p><p>You can predict success before solving. For a reaction of the form A ⇌ B + C started from pure A, x ≈ √(KC), so x/C = √(K/C). That is below 0.05 when C/K is greater than about 400. As a quick guide: the smaller K is compared with the starting concentration, the better the approximation.</p>",
+      "body": "<p>An approximation must be checked. After finding x, compare it with the number it was dropped from:</p><p>percent = (x / initial value) × 100%</p><p>If the result is less than about <b>5%</b>, the approximation is acceptable: the error it causes is smaller than the uncertainty of typical data. For phosgene, (7.4 × 10<sup>−6</sup>/0.250) × 100% = 0.0030%, far below 5%, so the answer stands: [CO] = [Cl<sub>2</sub>] = 7.4 × 10<sup>−6</sup> M and [COCl<sub>2</sub>] = 0.250 M.</p><p>If the result is more than 5%, the approximation fails, and the equation must be solved exactly (by the quadratic formula). For example, with K = 1.0 × 10<sup>−2</sup> and 0.10 M, the approximation gives x = 0.032 M, which is 32% of 0.10: too large. The exact answer is 0.027 M. AP equilibrium questions are normally designed so that a perfect square or a valid small-x approximation does the job (every problem in this course is built that way), so if your setup seems to need the quadratic formula, first look again for one of those. But you must still <b>state</b> the check, because it is the justification for the approximation, and a free-response answer earns credit for it.</p><p>You can predict success before solving. For a reaction of the form A ⇌ B + C started from pure A, x ≈ √(KC), so x/C = √(K/C). That is below 0.05 when C/K is greater than about 400. As a quick guide: the smaller K is compared with the starting concentration, the better the approximation.</p>",
       "callout": {
         "kind": "exam",
         "text": "Write the check as a sentence: “x = 7.4 × 10<sup>−6</sup> M is 0.0030% of 0.250 M, less than 5%, so the approximation is valid.”"
@@ -600,9 +743,9 @@
           "result": "x = 0.010 M: [NO] = 0.020 M, [Cl<sub>2</sub>] = 0.010 M, [NOCl] ≈ 0.48 M (2x is 4% of 0.50, just under 5%)"
         },
         {
-          "situation": "<p>For the same reaction, a flask starts with 0.40 M NO and 0.20 M Cl<sub>2</sub> and no NOCl. Write the E row and the K expression.</p>",
-          "setup": "Q is infinite (no NOCl), so reverse: NOCl +2x, NO −2x, Cl<sub>2</sub> −x. E: 2x, 0.40 − 2x, 0.20 − x",
-          "result": "1.6 × 10<sup>−5</sup> = (0.40 − 2x)<sup>2</sup>(0.20 − x)/(2x)<sup>2</sup> (here x is NOT small: K is small, so almost all the NO and Cl<sub>2</sub> react; use the “go to completion first” method)"
+          "situation": "<p>For the same reaction, a flask starts with 0.40 M NO and 0.20 M Cl<sub>2</sub> and no NOCl. Write the E row and the K expression, then find [Cl<sub>2</sub>] at equilibrium.</p>",
+          "setup": "Q is infinite (no NOCl), so reverse: NOCl +2x, NO −2x, Cl<sub>2</sub> −x. E: 2x, 0.40 − 2x, 0.20 − x, so 1.6 × 10<sup>−5</sup> = (0.40 − 2x)<sup>2</sup>(0.20 − x)/(2x)<sup>2</sup>. Here x is NOT small (K is small, so almost all the NO and Cl<sub>2</sub> react). Go to completion first: 0.40 M NOCl, 0 NO, 0 Cl<sub>2</sub>; then let 2y NOCl come back: 1.6 × 10<sup>−5</sup> = (2y)<sup>2</sup>(y)/(0.40 − 2y)<sup>2</sup> ≈ 4y<sup>3</sup>/(0.40)<sup>2</sup>, so y<sup>3</sup> = 6.4 × 10<sup>−7</sup>",
+          "result": "y = 8.6 × 10<sup>−3</sup> M: [Cl<sub>2</sub>] = 8.6 × 10<sup>−3</sup> M, [NO] = 0.017 M, [NOCl] ≈ 0.38 M (2y is 4.3% of 0.40 M, under 5%)"
         },
         {
           "situation": "<p>At a certain temperature, PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g) has K<sub>p</sub> = 2.0 × 10<sup>−4</sup>. A rigid vessel starts with PCl<sub>5</sub> at 1.50 atm. Set up and solve for the equilibrium pressure of Cl<sub>2</sub>.</p>",
@@ -991,7 +1134,7 @@
     },
     {
       "term": "ICE table",
-      "def": "A table of Initial amounts, Changes (multiples of x set by the coefficients, with signs set by the direction) and Equilibrium amounts (Initial + Change) for each species in K."
+      "def": "A table of Initial amounts, Changes (multiples of x set by the coefficients, with signs set by the direction) and Equilibrium amounts (Initial + Change) for each species in K. Some teachers add a top row for the balanced Reaction and call it a RICE table."
     },
     {
       "term": "x",
@@ -1114,7 +1257,7 @@
     "Take the positive square root; a negative concentration is impossible, and a value of x larger than the initial amount of a reactant is impossible too.",
     "The small-x approximation needs a small K relative to the initial concentration; as a guide, C/K &gt; 400 for one product pair.",
     "Apply the 5% test to the smallest value x was dropped from; when the change is 2x, test 2x.",
-    "AP questions are built so that the quadratic formula is not needed; if your setup seems to need it, recheck for a perfect square or for a valid approximation.",
+    "AP questions are normally built so that a perfect square or a valid small-x approximation works; if your setup seems to need the quadratic formula, recheck for one of those first.",
     "For a very large K, go to completion first with limiting-reactant stoichiometry, then let a small amount come back.",
     "Check every answer by substituting the equilibrium values into K; the result should equal K to within rounding.",
     "Equilibrium is reached from either side: starting from products, reactants or a mixture with the same atoms at the same temperature gives the same equilibrium mixture.",

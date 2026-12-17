@@ -167,8 +167,10 @@ sodium, potassium, ammonium and nitrate salts are soluble. Any other solubility 
 **4.8 Introduction to Acid-Base Reactions.** Assessed: Brønsted–Lowry acids (proton donors) and bases (proton acceptors); conjugate
 acid–base pairs; water as an amphoteric species; neutralization. Not assessed: Lewis acid–base theory.
 
-**4.9 Oxidation-Reduction (Redox) Reactions.** Assessed: oxidation numbers; identifying what is oxidized/reduced and the oxidizing/
-reducing agents; number of electrons transferred; balanced half-reactions (mass and charge), combining half-reactions.
+**4.9 Oxidation-Reduction (Redox) Reactions.** Assessed: oxidation numbers; identifying which species is oxidized and which is
+reduced; number of electrons transferred; balanced half-reactions (mass and charge), combining half-reactions.
+Not assessed: the meaning of the terms "oxidizing agent" and "reducing agent" (CED exclusion; the terms may appear in a stem
+or a lesson, but no AP-style item may ask for or grade them).
 
 ---
 
