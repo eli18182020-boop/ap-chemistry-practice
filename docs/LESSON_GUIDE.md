@@ -71,7 +71,9 @@ picture* (what the atoms, ions, molecules or electrons are doing) → the *math 
 - `mistakes`: specific point-losing errors, each as `wrong` (what students write or think) and `right` (the fix).
 - `details`: the little things — short, exact facts that AP questions quietly rely on (exceptions, units, sign conventions,
   "a single bond is one σ bond", "K has no units on the AP exam", "the salt bridge's anions move toward the anode").
-  These are as important as the big ideas: be thorough.
+  These are as important as the big ideas: be thorough. The Study guide shows the first three under the topic, so put the
+  most important ones first. (It also lists every `terms` entry in the unit's glossary, and each equation's `name` beside
+  the matching review-card equation, with a link to its "Why it works".)
 - `exam`: how this topic shows up on the AP exam — typical multiple-choice setups and free-response tasks, the task verbs used,
   and what an answer must contain to earn the point.
 - `checks`: 3–6 quick multiple-choice questions that test understanding (not trivia), with instant feedback. Every choice has

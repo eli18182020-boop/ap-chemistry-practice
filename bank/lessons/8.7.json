@@ -390,7 +390,7 @@
       "body": "<p>A weak base B and its conjugate acid BH<sup>+</sup> are also a conjugate pair, so the same rule works. The only care needed is to use the <b>pK<sub>a</sub> of the acid form, BH<sup>+</sup></b>, not the pK<sub>b</sub> of the base. If you are given K<sub>b</sub>, convert first (at 25 °C):</p><p>pK<sub>a</sub>(BH<sup>+</sup>) = 14.00 − pK<sub>b</sub>(B)&nbsp;&nbsp;or&nbsp;&nbsp;K<sub>a</sub> = K<sub>w</sub>/K<sub>b</sub></p><p>Then:</p><ul><li><b>pH &lt; pK<sub>a</sub>(BH<sup>+</sup>)</b>: the protonated form BH<sup>+</sup> predominates;</li><li><b>pH &gt; pK<sub>a</sub>(BH<sup>+</sup>)</b>: the neutral base B predominates.</li></ul><p><b>Ammonia.</b> K<sub>b</sub> = 1.8 × 10<sup>−5</sup>, so K<sub>a</sub> of NH<sub>4</sub><sup>+</sup> = 5.6 × 10<sup>−10</sup> and pK<sub>a</sub> = 9.25. In blood at pH 7.40, almost two units below 9.25, nearly all of it is NH<sub>4</sub><sup>+</sup>: the ratio [NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>] = 10<sup>(7.40 − 9.25)</sup> ≈ 0.014, about 1 NH<sub>3</sub> for every 70 NH<sub>4</sub><sup>+</sup>.</p><p><b>Molecules with both groups.</b> The rule is applied to each acidic or basic group separately, using that group's pK<sub>a</sub>. An amino acid such as glycine has a –COOH group (pK<sub>a</sub> about 2.3) and an –NH<sub>2</sub> group whose conjugate acid –NH<sub>3</sub><sup>+</sup> has pK<sub>a</sub> about 9.6. At pH 7.4 the pH is far above 2.3, so the carboxyl group is in its base form, –COO<sup>−</sup>; the pH is far below 9.6, so the amino group is in its acid form, –NH<sub>3</sub><sup>+</sup>. The molecule carries both a negative and a positive charge at the same time.</p>",
       "callout": {
         "kind": "warning",
-        "text": "Never compare a pH with a pK<sub>b</sub>. Ammonia's pK<sub>b</sub> is 4.74, and pH 7.40 is above 4.74, but NH<sub>3</sub> does <i>not</i> predominate at pH 7.40. Convert to pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 9.25 first; pH 7.40 is below it, so NH<sub>4</sub><sup>+</sup> predominates."
+        "text": "Never compare a pH with a pK<sub>b</sub>. Ammonia's pK<sub>b</sub> is 4.74, and pH 7.40 is above 4.74, but NH<sub>3</sub> does <i>not</i> predominate at pH 7.40. Convert first: pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 14.00 − 4.74 = 9.26 (9.25 if you start from K<sub>a</sub> = 5.6 × 10<sup>−10</sup>; the difference is rounding); pH 7.40 is below it, so NH<sub>4</sub><sup>+</sup> predominates."
       },
       "covers": [
         "8.7.A.1"
@@ -1480,7 +1480,7 @@
     },
     {
       "heading": "Choosing the indicator for a titration",
-      "body": "<p>In a titration you want the <b>equivalence point</b>: the volume at which the moles of titrant added equal the moles of analyte. What you actually see is the <b>end point</b>: the volume at which the indicator changes color. The titration is accurate only if the two coincide.</p><p>On a titration curve, the pH jumps steeply at the equivalence point: a fraction of a drop of titrant moves the pH by several units. If the indicator's color-change range lies inside that steep jump, the color changes within a drop of the equivalence point. So the rule is:</p><p><b>Choose an indicator whose pK<sub>a</sub> is close to the pH at the equivalence point.</b></p><p>The graph shows what happens when the rule is ignored. In the titration of 0.100 M acetic acid with 0.100 M NaOH, the equivalence point is at 25.0 mL and pH 8.72.</p><ul><li><b>Phenolphthalein</b> (pK<sub>a</sub> 9.4, dashed line at P) changes color at 25.0 mL, in the steep jump. The end point matches the equivalence point.</li><li><b>Methyl orange</b> (pK<sub>a</sub> 3.7, dashed line at M) reaches its midpoint after only about 2.0 mL, in the early part of the curve, long before equivalence. A student who stopped there would think the acid was only about one twelfth as concentrated as it really is.</li><li>Bromothymol blue (pK<sub>a</sub> 7.1) would reach its midpoint at about 24.9 mL, on the lower part of the jump, a couple of drops early: usable, but phenolphthalein is the better match.</li></ul><p>So first decide where the equivalence point is (topic 8.5), then pick:</p><ul><li><b>strong acid + strong base:</b> equivalence pH 7.00 and a very long jump (about pH 4 to 10 for 0.1 M solutions), so bromothymol blue or phenolphthalein both work;</li><li><b>weak acid + strong base:</b> equivalence pH above 7 (the conjugate base A<sup>−</sup> is present), so phenolphthalein;</li><li><b>weak base + strong acid:</b> equivalence pH below 7 (the conjugate acid BH<sup>+</sup> is present), so methyl red, for example.</li></ul>",
+      "body": "<p>In a titration you want the <b>equivalence point</b>: the volume at which the moles of titrant added equal the moles of analyte. What you actually see is the <b>end point</b>: the volume at which the indicator changes color. The titration is accurate only if the two coincide.</p><p>On a titration curve, the pH jumps steeply at the equivalence point: a fraction of a drop of titrant moves the pH by several units. If the indicator's color-change range lies inside that steep jump, the color changes within a drop of the equivalence point. So the rule is:</p><p><b>Pick the indicator whose pK<sub>a</sub> lies nearest the equivalence-point pH, so that its color-change range falls inside the steep jump.</b></p><p>The graph shows what happens when the rule is ignored. In the titration of 0.100 M acetic acid with 0.100 M NaOH, the equivalence point is at 25.0 mL and pH 8.72.</p><ul><li><b>Phenolphthalein</b> (pK<sub>a</sub> 9.4, dashed line at P) changes color at 25.0 mL, in the steep jump. The end point matches the equivalence point.</li><li><b>Methyl orange</b> (pK<sub>a</sub> 3.7, dashed line at M) reaches its midpoint after only about 2.0 mL, in the early part of the curve, long before equivalence. A student who stopped there would think the acid was only about one twelfth as concentrated as it really is.</li><li>Bromothymol blue (pK<sub>a</sub> 7.1) would reach its midpoint at about 24.9 mL, on the lower part of the jump, a couple of drops early: usable, but phenolphthalein is the better match.</li></ul><p>So first decide where the equivalence point is (topic 8.5), then pick:</p><ul><li><b>strong acid + strong base:</b> equivalence pH 7.00 and a very long jump (about pH 4 to 10 for 0.1 M solutions), so bromothymol blue or phenolphthalein both work;</li><li><b>weak acid + strong base:</b> equivalence pH above 7 (the conjugate base A<sup>−</sup> is present), so phenolphthalein;</li><li><b>weak base + strong acid:</b> equivalence pH below 7 (the conjugate acid BH<sup>+</sup> is present), so methyl red, for example.</li></ul>",
       "figures": [
         {
           "type": "xy",
@@ -2155,7 +2155,9 @@
     "Phenolphthalein is a one-color indicator: its acid form is colorless and its base form pink. Bromothymol blue looks green at pH ≈ pK<sub>a</sub>, where yellow HIn and blue In<sup>−</sup> are mixed equally.",
     "Universal indicator and pH paper are mixtures of indicators with different pK<sub>a</sub> values, giving a different color at each pH.",
     "Indicator pK<sub>a</sub> values and ranges are not on the AP equation sheet; a question that needs them gives them.",
-    "Strong acids have no useful pK<sub>a</sub> for this rule: in dilute solution they are completely ionized at any pH."
+    "Strong acids have no useful pK<sub>a</sub> for this rule: in dilute solution they are completely ionized at any pH.",
+    "With phenolphthalein, the end point of an acid titrated by a base is the first faint pink that stays after swirling; a deep pink means the end point was overshot.",
+    "For a strong acid–strong base titration at about 0.1 M the jump runs from about pH 4 to 10, so methyl red, bromothymol blue and phenolphthalein all give an end point within a drop of equivalence; for weak acids or weak bases the jump is shorter and the choice matters."
   ],
   "exam": "<p>Multiple-choice questions give a pK<sub>a</sub> (or K<sub>a</sub>, or a K<sub>b</sub> to convert) and a pH and ask which species is present in the larger amount, or show a particle diagram and ask which pH it matches (more HA than A<sup>−</sup> means pH &lt; pK<sub>a</sub>). Others show a titration curve and ask for the major species at a marked point, or give a list of indicators with their pK<sub>a</sub> values or ranges and ask which suits a titration. The traps are reversing the rule, comparing pH with pK<sub>b</sub>, and matching the indicator to the analyte's pK<sub>a</sub> instead of the equivalence-point pH.</p><p>In free-response questions you may be asked to <b>explain</b> which form of an acid predominates at a given pH, to <b>calculate</b> the ratio of the two forms, or to <b>justify</b> an indicator choice. A complete justification compares numbers explicitly: “the pH (7.40) is greater than the pK<sub>a</sub> (4.74), so A<sup>−</sup> is the predominant form”; or “the equivalence-point pH is about 8.7 because the acetate ion is a weak base, and phenolphthalein's pK<sub>a</sub> (9.4) is closest to it, so its color changes in the steep part of the curve at the equivalence point.” Saying only “because the indicator matches” does not earn the point.</p>",
   "checks": [
@@ -2190,17 +2192,77 @@
       ]
     },
     {
+      "q": "<p>A weak acid HA has pK<sub>a</sub> = 6.0. A small amount of it is added to a solution whose pH is held constant. The diagram shows a sample of the result (water molecules and the few H<sub>3</sub>O<sup>+</sup> ions are not drawn). Which pH is the solution held at?</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "One solution box containing 1 HA molecule and 10 A− ions; water molecules and H3O+ ions are not drawn.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 1.0,
+              "tone": 2
+            },
+            "Am": {
+              "label": "A<sup>−</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            }
+          },
+          "boxes": [
+            {
+              "title": "Sample",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 1
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 10
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "choices": [
+        "pH 5.0",
+        "pH 6.0",
+        "pH 7.0",
+        "pH 8.0"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This reverses the rule. At pH 5.0, one unit below pK<sub>a</sub>, there would be 10 HA for every A<sup>−</sup>; the diagram shows the opposite.",
+        "At pH = pK<sub>a</sub> the two forms are equal. The diagram shows ten times more A<sup>−</sup> than HA, so the pH must be above pK<sub>a</sub>.",
+        "Correct. Count: 10 A<sup>−</sup> to 1 HA, a ratio of 10 = 10<sup>1</sup>, so pH − pK<sub>a</sub> = 1 and pH = 6.0 + 1 = 7.0.",
+        "At pH 8.0, two units above pK<sub>a</sub>, the ratio would be 10<sup>2</sup> = 100 A<sup>−</sup> per HA. Each pH unit is one factor of 10, not a step of one particle."
+      ]
+    },
+    {
       "q": "<p>Ammonia has K<sub>b</sub> = 1.8 × 10<sup>−5</sup> (pK<sub>b</sub> = 4.74). In a solution buffered at pH 8.00, which species predominates?</p>",
       "choices": [
         "NH<sub>3</sub>, because pH 8.00 is greater than pK<sub>b</sub> 4.74",
-        "NH<sub>4</sub><sup>+</sup>, because pH 8.00 is less than pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup>, 9.25",
+        "NH<sub>4</sub><sup>+</sup>, because pH 8.00 is less than pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup>, 9.26",
         "NH<sub>3</sub> and NH<sub>4</sub><sup>+</sup> are present in equal amounts"
       ],
       "answer": 1,
       "rationales": [
         "This compares the pH with pK<sub>b</sub>, which is not the right comparison. The rule uses the pK<sub>a</sub> of the acid form, NH<sub>4</sub><sup>+</sup>.",
-        "Correct. pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 14.00 − 4.74 ≈ 9.25; pH 8.00 is below it, so the protonated form predominates ([NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>] = 10<sup>−1.25</sup> ≈ 0.06).",
-        "Equal amounts occur only at pH = pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup>, 9.25, not at 8.00."
+        "Correct. pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 14.00 − 4.74 = 9.26; pH 8.00 is below it, so the protonated form predominates ([NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>] = 10<sup>(8.00 − 9.26)</sup> = 10<sup>−1.26</sup> ≈ 0.055, about 1 NH<sub>3</sub> per 18 NH<sub>4</sub><sup>+</sup>).",
+        "Equal amounts occur only at pH = pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup>, 9.26, not at 8.00."
       ]
     },
     {
