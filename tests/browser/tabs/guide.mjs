@@ -125,7 +125,7 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     })
     ok(s.withLesson > 0 && s.linksOk && s.idx, 'every topic with a lesson has one “Learn this topic” link to #learn-<topic> (' + s.withLesson + ' topics)')
     ok(s.noBroken, 'a topic without a lesson yet has no Learn link (' + (s.without.join(', ') || 'none missing now') + ')')
-    ok(JSON.stringify(s.order) === JSON.stringify(['Learn this topic', 'Practise this topic', 'Review card']), 'the topic links read: Learn this topic, Practise this topic, Review card')
+    ok(JSON.stringify(s.order) === JSON.stringify(['Learn this topic', 'Practise this topic', 'Review card', 'Recap', 'Review']), 'the topic links read: Learn this topic, Practise this topic, Review card, Recap, Review (the Daily review): ' + s.order.join(', '))
     ok(s.units.every(u => u.got === u.want), 'each unit’s glossary has every distinct key term of its lessons, once (' + s.units.map(u => 'U' + u.unit + ' ' + u.got).join(', ') + ')')
     ok(s.units.every(u => u.none === !u.sheet) && s.units.filter(u => u.sheet).length >= 7 && s.units.find(u => u.unit === 8).sheet >= 8 && s.units.find(u => u.unit === 5).sheet === 4,
       'each unit shows its lines of the AP equation sheet, or says none of it is printed there (' + s.units.map(u => 'U' + u.unit + ' ' + u.sheet).join(', ') + ')')

@@ -320,33 +320,16 @@
       ]
     },
     {
-      "id": "r5.1-6",
-      "topic": "5.1",
-      "type": "why",
-      "q": "<p>Explain at the particle level why the rate of most reactions is greatest at the start and then decreases as the reaction proceeds.</p>",
-      "a": "<p>The rate depends on how many reactant collisions happen per second. At the start the reactant concentration is highest, so reactant particles collide most often. As reactant is used up there are fewer reactant particles per liter, so collisions between them become less frequent and the rate falls. That is why a concentration–time curve is steepest at t = 0 and then flattens. (A zeroth-order reaction is the exception: its rate stays constant until the reactant runs out.)</p>",
-      "points": [
-        "reactant concentration decreases as it is used up",
-        "fewer particles per volume → fewer collisions per second",
-        "curve steepest at the start, then flattens",
-        "zeroth order is the exception"
-      ],
-      "covers": [
-        "5.1.A.1",
-        "5.1.A.3"
-      ]
-    },
-    {
       "id": "r5.1-7",
       "topic": "5.1",
       "type": "recall",
       "q": "<p>Name four factors that increase the rate of a reaction, and for each give the particle-level reason in a few words.</p>",
-      "a": "<p>(1) Higher reactant concentration (or partial pressure of a gas): more particles per volume, so more collisions per second. (2) Higher temperature: a much larger fraction of collisions have energy ≥ E<sub>a</sub>, and collisions are slightly more frequent. (3) Greater surface area of a solid (powder instead of a lump): more particles exposed, so more collisions per second. (4) A catalyst: a different pathway with a lower activation energy, so a larger fraction of collisions succeed.</p>",
+      "a": "<p>(1) Raise the reactant concentration (or a gas's partial pressure): the particles are packed more closely, so they meet more often. (2) Raise the temperature: many more collisions carry at least E<sub>a</sub> (the main effect), and they also happen a little more often. (3) Break a solid into smaller pieces: particles that were buried inside become exposed and can be hit. (4) Add a catalyst: it opens a route with a lower activation energy, so more of the same collisions are energetic enough.</p>",
       "points": [
-        "concentration → more collisions per second",
-        "temperature → larger fraction with E ≥ E<sub>a</sub>",
-        "surface area → more exposed particles to collide",
-        "catalyst → pathway with lower E<sub>a</sub>"
+        "concentration → more frequent collisions",
+        "temperature → many more collisions with E ≥ E<sub>a</sub>",
+        "surface area → more particles exposed to collisions",
+        "catalyst → route with a lower E<sub>a</sub>"
       ],
       "covers": [
         "5.1.A.3"
@@ -356,30 +339,96 @@
       "id": "r5.1-8",
       "topic": "5.1",
       "type": "why",
-      "q": "<p>Raising the concentration and raising the temperature both speed up a reaction. Why are the two effects different in kind, and which of them changes the rate constant k?</p>",
-      "a": "<p>Concentration changes only how often particles collide: more particles per liter means more collisions per second, but each collision has the same chance of success. Temperature changes the energy of the particles: the fraction of collisions with energy ≥ E<sub>a</sub> rises sharply (and collisions become slightly more frequent). Because k contains the fraction of collisions that succeed, temperature changes k; concentration does not, since it appears separately in the rate law.</p>",
+      "q": "<p>A reaction has rate = k[A]. On a graph of rate against [A], explain why adding more A moves the reaction along the same straight line, while heating it puts the reaction on a steeper line.</p>",
+      "a": "<p>The slope of the line is k. Adding A only raises [A]: more A particles are available to react each second, but each one has the same chance of success, so the point moves up along the same line (P to Q in the figure). Heating changes that chance: a larger fraction of collisions has energy ≥ E<sub>a</sub>, so k itself increases and the same [A] now gives a higher rate, a steeper line (P to R). Concentration changes how often; temperature changes how successful, and only temperature changes k.</p>",
       "points": [
-        "concentration: more collisions per second, same success fraction",
-        "temperature: larger fraction of collisions with E ≥ E<sub>a</sub>",
-        "only temperature (or a catalyst) changes k",
-        "concentration appears separately in the rate law"
+        "slope of rate vs [A] is k",
+        "more A: more reacting particles per second, same k, same line",
+        "higher T: larger fraction with E ≥ E<sub>a</sub> → larger k",
+        "larger k → steeper line"
       ],
       "covers": [
         "5.1.A.3"
+      ],
+      "answerFigures": [
+        {
+          "type": "xy",
+          "alt": "Qualitative sketch of rate against [A] with no numbers. Two straight lines start at the origin: a lower line labeled T1 and a steeper line labeled T2 (higher temperature). Point P lies on the T1 line; point Q lies further up the same T1 line at twice the [A]; point R lies on the T2 line directly above P, at the same [A].",
+          "xLabel": "[A]",
+          "yLabel": "Rate",
+          "x": {
+            "min": 0,
+            "max": 1,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 1,
+            "ticks": "none"
+          },
+          "series": [
+            {
+              "name": "T<sub>1</sub>",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0.45
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "T<sub>2</sub> (higher)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0.9
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.4,
+              "y": 0.18,
+              "text": "P"
+            },
+            {
+              "x": 0.8,
+              "y": 0.36,
+              "text": "Q"
+            },
+            {
+              "x": 0.4,
+              "y": 0.36,
+              "text": "R"
+            }
+          ]
+        }
       ]
     },
     {
       "id": "r5.1-9",
       "topic": "5.1",
       "type": "picture",
-      "q": "<p>Equal masses of CaCO<sub>3</sub>, one a single lump and one a powder, are each added to excess HCl(aq) at the same temperature. Sketch the volume of CO<sub>2</sub> collected against time for both, and explain the shapes.</p>",
-      "a": "<p>The powder curve rises much more steeply at the start, but both curves level off at the same final volume. The powder exposes far more CaCO<sub>3</sub> at its surface, so more acid particles hit the solid each second and the rate is greater. The total CO<sub>2</sub> is fixed by the limiting reactant (the CaCO<sub>3</sub>, the same mass in both), so surface area changes how fast the gas forms, not how much forms.</p>",
+      "q": "<p>Equal masses of zinc, one as a few large granules and one as a fine powder, are each added to excess HCl(aq) at the same temperature. Sketch the volume of H<sub>2</sub> collected against time for both, and explain the shapes.</p>",
+      "a": "<p>The powder curve is much steeper at the start, but both curves level off at the same final volume. Powdering the zinc exposes far more Zn atoms at its surface, so H<sup>+</sup> ions strike the metal more often each second and H<sub>2</sub> forms faster. The total H<sub>2</sub> is fixed by the limiting reactant, the zinc (the acid is in excess and the masses are equal), so surface area changes how fast the gas forms, not how much.</p>",
       "answerFigures": [
         {
           "type": "xy",
-          "alt": "Volume of CO2 collected against time from 0 to 400 s. The powder curve rises steeply and is nearly at 120 mL by about 80 s, then stays flat. The lump curve rises more gradually and approaches the same 120 mL plateau by about 400 s.",
+          "alt": "Volume of H2 collected against time from 0 to 400 s. The powder curve rises steeply and is nearly at 120 mL by about 80 s, then stays flat. The granules curve rises more gradually and approaches the same 120 mL plateau by about 400 s.",
           "xLabel": "Time (s)",
-          "yLabel": "Volume of CO<sub>2</sub> (mL)",
+          "yLabel": "Volume of H<sub>2</sub> (mL)",
           "x": {
             "min": 0,
             "max": 400,
@@ -497,7 +546,7 @@
               "mode": "curve"
             },
             {
-              "name": "Lump",
+              "name": "Granules",
               "pts": [
                 [
                   0,
@@ -595,7 +644,7 @@
         "powder curve steeper at the start",
         "same final volume for both",
         "greater surface area → more collisions per second",
-        "amount of product set by the limiting reactant"
+        "amount of H<sub>2</sub> set by the limiting reactant (zinc)"
       ],
       "covers": [
         "5.1.A.3"
@@ -619,6 +668,23 @@
       ],
       "covers": [
         "5.1.A.1"
+      ]
+    },
+    {
+      "id": "r5.1-11",
+      "topic": "5.1",
+      "type": "why",
+      "q": "<p>Dry crystals of Pb(NO<sub>3</sub>)<sub>2</sub> and KI mixed in a jar turn yellow only slowly, where grains touch. Their solutions turn bright yellow (PbI<sub>2</sub>) the instant they are poured together. Explain the difference at the particle level.</p>",
+      "a": "<p>In the solids the ions are locked in their crystal lattices, so Pb<sup>2+</sup> and I<sup>−</sup> can meet only where two grains touch, and only the few ions at those contact points can react. Very few collisions happen per second, so the reaction is slow. Dissolving frees the ions: in solution Pb<sup>2+</sup> and I<sup>−</sup> are spread through the whole volume and move freely, so they collide everywhere at once and PbI<sub>2</sub> forms immediately. Grinding the dry solids together speeds them up for the same reason: more contact.</p>",
+      "points": [
+        "in the solids the ions are fixed and meet only where grains touch",
+        "few collisions per second → slow",
+        "dissolved ions are spread out and mobile, colliding throughout the solution",
+        "many more collisions per second → fast"
+      ],
+      "covers": [
+        "5.1.A.1",
+        "5.1.A.3"
       ]
     },
     {
@@ -774,33 +840,17 @@
       "id": "r5.2-6",
       "topic": "5.2",
       "type": "apply",
-      "q": "<p>A reaction has rate = k[A]<sup>2</sup>[B] and an initial rate of 2.0 × 10<sup>−4</sup> M/s. At the same temperature, [A] is tripled and [B] is halved. Set up and find the new initial rate.</p>",
-      "a": "<p>Multiply the rate by (factor for A)<sup>2</sup> × (factor for B)<sup>1</sup>: (3)<sup>2</sup> × (½)<sup>1</sup> = 9 × 0.5 = 4.5.</p><p>New rate = 4.5 × (2.0 × 10<sup>−4</sup> M/s) = 9.0 × 10<sup>−4</sup> M/s. The value of k does not change, because the temperature is the same; only the concentration terms change.</p>",
+      "q": "<p>A gas-phase reaction has rate = k[A]<sup>2</sup>[B] and an initial rate of 2.0 × 10<sup>−4</sup> M/s. The same mixture is instead compressed to one-third of its volume at the same temperature. Set up and find the new initial rate.</p>",
+      "a": "<p>The same moles in ⅓ of the volume make every concentration 3 times larger (M = mol/L). Multiply the rate by each factor raised to its order: (3)<sup>2</sup> × (3)<sup>1</sup> = 27.</p><p>New rate = 27 × (2.0 × 10<sup>−4</sup> M/s) = 5.4 × 10<sup>−3</sup> M/s. The value of k does not change, because the temperature is the same; only the concentration terms change.</p>",
       "points": [
-        "each concentration factor raised to its order",
-        "3<sup>2</sup> × ½ = 4.5",
-        "new rate = 9.0 × 10<sup>−4</sup> M/s",
+        "⅓ of the volume → each concentration × 3",
+        "each factor raised to its order: 3<sup>2</sup> × 3 = 27",
+        "new rate = 5.4 × 10<sup>−3</sup> M/s",
         "k unchanged at the same temperature"
       ],
       "covers": [
         "5.2.A.2",
         "5.2.A.3"
-      ]
-    },
-    {
-      "id": "r5.2-7",
-      "topic": "5.2",
-      "type": "why",
-      "q": "<p>Why does the rate constant k stay the same when reactant concentrations change, yet increase when the temperature is raised?</p>",
-      "a": "<p>The concentrations are already written separately in the rate law, so their effect (how often particles collide) is carried by the [A]<sup>m</sup>[B]<sup>n</sup> terms. What k holds is everything else, mainly the fraction of collisions with enough energy (≥ E<sub>a</sub>) and the right orientation. That fraction depends on the temperature and the pathway (a catalyst changes it), not on how many particles there are. Raising T increases the fraction of energetic collisions, so k increases.</p>",
-      "points": [
-        "concentration effects are in the [A]<sup>m</sup>[B]<sup>n</sup> terms",
-        "k holds the fraction of collisions that succeed",
-        "higher T → larger fraction with E ≥ E<sub>a</sub> → larger k",
-        "a catalyst also changes k"
-      ],
-      "covers": [
-        "5.2.A.4"
       ]
     },
     {
@@ -956,6 +1006,23 @@
       ]
     },
     {
+      "id": "r5.2-11",
+      "topic": "5.2",
+      "type": "why",
+      "q": "<p>In the method of initial rates, why is each rate measured right at the start of the trial, and why must every trial be run at the same temperature?</p>",
+      "a": "<p>At the start the concentrations are exactly the known values that were mixed, so each measured rate can be matched to a known [A] and [B]. Later, every reactant has been partly used up by amounts not yet known, and products have formed that could react back or interfere. The temperature must be the same because k depends on it: if T changed between trials, part of the change in rate would come from k rather than from the concentration that was varied, and the calculated order would be wrong.</p>",
+      "points": [
+        "at the start the concentrations are the known mixed values",
+        "later, reactants are used up and products build up",
+        "k depends on temperature",
+        "same T, so a rate change comes only from the varied concentration"
+      ],
+      "covers": [
+        "5.2.A.4",
+        "5.2.A.5"
+      ]
+    },
+    {
       "id": "r5.3-1",
       "topic": "5.3",
       "type": "recall",
@@ -1027,7 +1094,7 @@
       "topic": "5.3",
       "type": "apply",
       "q": "<p>Technetium-99m, used in medical imaging, has a half-life of 6.01 h. Set up the rate constant and the mass left from a 10.0 mg sample after 15.0 h.</p>",
-      "a": "<p>Radioactive decay is first order: k = 0.693/t<sub>½</sub> = 0.693/6.01 h = 0.115 h<sup>−1</sup>.</p><p>ln(m<sub>t</sub>/m<sub>0</sub>) = −kt = −(0.1153 h<sup>−1</sup>)(15.0 h) = −1.730, so m<sub>t</sub>/m<sub>0</sub> = e<sup>−1.730</sup> = 0.177.</p><p>m<sub>t</sub> = 0.177 × 10.0 mg = 1.77 mg. Check: 15.0 h is 2.5 half-lives, so the answer must lie between ¼ (2.50 mg) and ⅛ (1.25 mg) of the sample.</p>",
+      "a": "<p>Radioactive decay is first order: k = 0.693/t<sub>½</sub> = 0.693/6.01 h = 0.115 h<sup>−1</sup>.</p><p>ln(m<sub>t</sub>/m<sub>0</sub>) = −kt = −(0.1153 h<sup>−1</sup>)(15.0 h) = −1.730, so m<sub>t</sub>/m<sub>0</sub> = e<sup>−1.730</sup> = 0.177.</p><p>m<sub>t</sub> = 0.177 × 10.0 mg = 1.77 mg. Check: 15.0 h is about 2.5 half-lives, so the answer must lie between ¼ (2.50 mg) and ⅛ (1.25 mg) of the sample.</p>",
       "points": [
         "radioactive decay is first order",
         "k = 0.693/6.01 h = 0.115 h<sup>−1</sup>",
@@ -1169,7 +1236,7 @@
       "topic": "5.3",
       "type": "why",
       "q": "<p>Why is radioactive decay a first-order process, and why does heating a radioactive sample not change its half-life?</p>",
-      "a": "<p>Each unstable nucleus has a fixed chance of decaying in any given second, independent of the other nuclei. So the number of decays per second (the activity) is proportional to the number of undecayed nuclei: rate = kN, a first-order rate law with a constant half-life. Decay happens inside the nucleus and needs no collisions, so it has nothing to do with collision energy: temperature, pressure and chemical form leave k and t<sub>½</sub> essentially unchanged.</p>",
+      "a": "<p>Each unstable nucleus has a fixed chance of decaying in any given second, independent of the other nuclei. So the more undecayed nuclei there are, the more decays occur each second, in direct proportion: rate = kN, a first-order rate law with a constant half-life. Decay happens inside the nucleus and needs no collisions, so collision energy plays no part: temperature, pressure and chemical form leave k and t<sub>½</sub> essentially unchanged.</p>",
       "points": [
         "each nucleus has a fixed chance of decaying per unit time",
         "rate ∝ number of nuclei present (rate = kN)",
@@ -1184,12 +1251,12 @@
       "id": "r5.3-9",
       "topic": "5.3",
       "type": "apply",
-      "q": "<p>Ammonia decomposes on a hot tungsten surface in a zeroth-order reaction with k = 2.50 × 10<sup>−4</sup> M/s. Starting at [NH<sub>3</sub>] = 0.0200 M, set up the time needed for [NH<sub>3</sub>] to fall to 0.00500 M.</p>",
-      "a": "<p>Zeroth order: [A]<sub>t</sub> − [A]<sub>0</sub> = −kt, so t = ([A]<sub>0</sub> − [A]<sub>t</sub>)/k.</p><p>t = (0.0200 M − 0.00500 M)/(2.50 × 10<sup>−4</sup> M/s) = 0.0150 M/(2.50 × 10<sup>−4</sup> M/s) = 60.0 s.</p><p>The concentration falls by the same 2.50 × 10<sup>−4</sup> M every second, so a graph of [NH<sub>3</sub>] vs t is a straight line with slope −k until the ammonia runs out.</p>",
+      "q": "<p>Ammonia decomposes on a hot tungsten surface in a zeroth-order reaction with k = 2.50 × 10<sup>−4</sup> M/s. Starting at [NH<sub>3</sub>] = 0.0200 M, set up [NH<sub>3</sub>] after 30.0 s and the time at which the ammonia is used up.</p>",
+      "a": "<p>Zeroth order: [A]<sub>t</sub> = [A]<sub>0</sub> − kt.</p><p>After 30.0 s: [NH<sub>3</sub>] = 0.0200 M − (2.50 × 10<sup>−4</sup> M/s)(30.0 s) = 0.0200 M − 0.00750 M = 0.0125 M.</p><p>Used up when [A]<sub>t</sub> = 0: t = [A]<sub>0</sub>/k = 0.0200 M ÷ (2.50 × 10<sup>−4</sup> M/s) = 80.0 s. The concentration drops by the same amount every second (a straight line with slope −k) until it reaches zero.</p>",
       "points": [
-        "zeroth order: t = ([A]<sub>0</sub> − [A]<sub>t</sub>)/k",
-        "0.0150 M ÷ (2.50 × 10<sup>−4</sup> M/s)",
-        "t = 60.0 s",
+        "zeroth order: [A]<sub>t</sub> = [A]<sub>0</sub> − kt",
+        "after 30.0 s: 0.0200 − 0.00750 = 0.0125 M",
+        "used up at t = [A]<sub>0</sub>/k = 80.0 s",
         "[A] vs t is a straight line with slope −k"
       ],
       "covers": [
@@ -1223,7 +1290,7 @@
       "topic": "5.4",
       "type": "recall",
       "q": "<p>What is an elementary step, and what are unimolecular, bimolecular and termolecular steps? Give the form of the rate law for each.</p>",
-      "a": "<p>An elementary step is a single event at the particle level, happening exactly as written: one particle breaking apart or rearranging, or particles colliding and reacting. Its molecularity is the number of reactant particles in that event. Unimolecular, A → products: rate = k[A]. Bimolecular, A + B → products: rate = k[A][B], or 2 A → products: rate = k[A]<sup>2</sup>. Termolecular (three particles at once), such as 2 A + B: rate = k[A]<sup>2</sup>[B]; these are rare.</p>",
+      "a": "<p>An elementary step is a single event at the particle level, happening exactly as written: one particle breaking apart or rearranging, or particles colliding and reacting. Its molecularity counts the reactant particles taking part in that one event. Unimolecular, A → products: rate = k[A]. Bimolecular, A + B → products: rate = k[A][B], or 2 A → products: rate = k[A]<sup>2</sup>. Termolecular (three particles at once), such as 2 A + B: rate = k[A]<sup>2</sup>[B]; these are rare.</p>",
       "points": [
         "one particle-level event, exactly as written",
         "molecularity = number of reacting particles",
@@ -1255,13 +1322,13 @@
       "id": "r5.4-3",
       "topic": "5.4",
       "type": "why",
-      "q": "<p>Reactions that seem to need three particles to meet usually happen through a series of two-particle steps instead. Explain why, in terms of the probability of collisions.</p>",
-      "a": "<p>Two particles meeting is common, but in a termolecular step a third particle must arrive during the extremely short time the first two are in contact. The chance of that is tiny compared with a two-particle collision, and the three-body collision must still have enough energy and the right orientation. So reactions that seem to need three particles usually go through two bimolecular steps instead, and steps with four or more particles essentially never happen.</p>",
+      "q": "<p>Two colliding gas molecules stay in contact for only roughly 10<sup>−13</sup> s. Use this to explain why an elementary step that needs three particles to meet is far rarer than one that needs two.</p>",
+      "a": "<p>For a three-particle step, a third particle must strike the pair during that tiny contact window. Two-particle collisions happen constantly, but the chance that a third particle arrives within about 10<sup>−13</sup> s of one of them is very small, so three-body collisions are only a minute share of all collisions. Even then, all three must bring enough energy and line up correctly. So termolecular steps are rare, and reactions normally proceed through a sequence of uni- and bimolecular steps.</p>",
       "points": [
-        "a third particle must arrive at the same instant",
+        "a third particle must arrive within the brief contact time",
         "far less probable than a two-particle collision",
         "it still needs enough energy and the correct orientation",
-        "reactions go through bimolecular steps instead"
+        "reactions go through uni- and bimolecular steps instead"
       ],
       "covers": [
         "5.4.A.2"
@@ -1374,28 +1441,11 @@
       ]
     },
     {
-      "id": "r5.4-6",
-      "topic": "5.4",
-      "type": "recall",
-      "q": "<p>The equation 2 X + Y → X<sub>2</sub>Y is given with no other information. What can you say about its rate law, and what would change if you were told it is an elementary step?</p>",
-      "a": "<p>With no other information, nothing: the orders of an overall reaction must come from experiment. If it is stated to be an elementary step, the coefficients give the orders directly: rate = k[X]<sup>2</sup>[Y], third order overall. It would then be a termolecular step, which is possible but rare, so the reaction more likely occurs in several steps.</p>",
-      "points": [
-        "overall equation: orders only from experiment",
-        "if elementary: rate = k[X]<sup>2</sup>[Y]",
-        "molecularity 3 → termolecular",
-        "termolecular steps are rare"
-      ],
-      "covers": [
-        "5.4.A.1",
-        "5.4.A.2"
-      ]
-    },
-    {
       "id": "r5.4-7",
       "topic": "5.4",
       "type": "connect",
       "q": "<p>The overall reaction 4 HBr(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g) + 2 Br<sub>2</sub>(g) has five reactant molecules. Why is it almost certainly not a single elementary step, and what does that imply about how it occurs?</p>",
-      "a": "<p>As one step it would need five molecules to collide at the same instant with enough energy and the right orientation, which is so improbable that it effectively never happens. So the reaction must occur by a mechanism: a series of uni- or bimolecular elementary steps that add up to the overall equation. Its rate law is then set by the slowest step and must be found by experiment, not read from the overall coefficients.</p>",
+      "a": "<p>A single step would require five molecules to hit one another simultaneously, correctly lined up and with enough combined energy; the chance of that is so small that it effectively never happens. So the reaction must occur by a mechanism: a series of uni- or bimolecular elementary steps that add up to the overall equation. Its rate law is then set by the slowest step and must be found by experiment, not read from the overall coefficients.</p>",
       "points": [
         "a five-particle collision is essentially impossible",
         "occurs as a series of uni- or bimolecular steps",
@@ -1409,6 +1459,25 @@
       ],
       "covers": [
         "5.4.A.2"
+      ]
+    },
+    {
+      "id": "r5.4-8",
+      "topic": "5.4",
+      "type": "connect",
+      "q": "<p>Methyl isocyanide rearranges in the unimolecular step CH<sub>3</sub>NC(g) → CH<sub>3</sub>CN(g). Explain why its rate law is first order, and connect this to why radioactive decay is also first order.</p>",
+      "a": "<p>A unimolecular step is one molecule rearranging on its own. At a given temperature, each CH<sub>3</sub>NC molecule has the same small chance per second of having enough energy (gained in earlier collisions) and rearranging. The number that react each second is therefore proportional to the number present: rate = k[CH<sub>3</sub>NC]. Radioactive decay follows the same logic: each nucleus has a fixed chance of decaying per second, independent of the others. Both lose the same fraction per unit time and have a constant half-life.</p>",
+      "points": [
+        "one molecule reacts on its own",
+        "each molecule has the same chance per second of reacting",
+        "number reacting per second ∝ number present: rate = k[CH<sub>3</sub>NC]",
+        "same logic as radioactive decay: constant fraction lost, constant half-life"
+      ],
+      "links": [
+        "5.3"
+      ],
+      "covers": [
+        "5.4.A.1"
       ]
     },
     {
@@ -1666,29 +1735,29 @@
       "figures": [
         {
           "type": "profile",
-          "alt": "Energy profile with a numbered potential-energy axis in kJ/mol. Reactants at 40 kJ/mol, a single peak at 130 kJ/mol, products at 10 kJ/mol.",
+          "alt": "Energy profile with a numbered potential-energy axis in kJ/mol. Reactants at 60 kJ/mol, a single peak at 140 kJ/mol, products at 20 kJ/mol.",
           "yLabel": "Potential energy (kJ/mol)",
           "showValues": true,
           "path": [
             {
-              "e": 40,
+              "e": 60,
               "label": "Reactants"
             },
             {
-              "ts": 130
+              "ts": 140
             },
             {
-              "e": 10,
+              "e": 20,
               "label": "Products"
             }
           ]
         }
       ],
-      "a": "<p>E<sub>a</sub>(forward) = E(transition state) − E(reactants) = 130 − 40 = 90 kJ/mol.</p><p>ΔH = E(products) − E(reactants) = 10 − 40 = −30 kJ/mol (exothermic).</p><p>E<sub>a</sub>(reverse) = E(transition state) − E(products) = 130 − 10 = 120 kJ/mol. Check: E<sub>a</sub>(forward) − E<sub>a</sub>(reverse) = 90 − 120 = −30 kJ/mol = ΔH.</p>",
+      "a": "<p>E<sub>a</sub>(forward) = E(transition state) − E(reactants) = 140 − 60 = 80 kJ/mol.</p><p>ΔH = E(products) − E(reactants) = 20 − 60 = −40 kJ/mol (exothermic).</p><p>E<sub>a</sub>(reverse) = E(transition state) − E(products) = 140 − 20 = 120 kJ/mol. Check: E<sub>a</sub>(forward) − E<sub>a</sub>(reverse) = 80 − 120 = −40 kJ/mol = ΔH.</p>",
       "points": [
-        "E<sub>a</sub>(fwd) = 130 − 40 = 90 kJ/mol",
-        "ΔH = 10 − 40 = −30 kJ/mol",
-        "E<sub>a</sub>(rev) = 130 − 10 = 120 kJ/mol",
+        "E<sub>a</sub>(fwd) = 140 − 60 = 80 kJ/mol",
+        "ΔH = 20 − 60 = −40 kJ/mol",
+        "E<sub>a</sub>(rev) = 140 − 20 = 120 kJ/mol",
         "ΔH = E<sub>a</sub>(fwd) − E<sub>a</sub>(rev)"
       ],
       "covers": [
@@ -1729,22 +1798,6 @@
       ]
     },
     {
-      "id": "r5.6-7",
-      "topic": "5.6",
-      "type": "recall",
-      "q": "<p>When the temperature of a reaction is raised, which of these change: the rate constant k, the activation energy, ΔH, the shape of the energy profile? Explain briefly.</p>",
-      "a": "<p>Only k changes (it increases). E<sub>a</sub>, ΔH and the energy profile describe the pathway, the energies of the reactants, transition state and products, and stay essentially the same. What temperature changes is the particles: more of them have enough energy to reach the transition state. (A catalyst, by contrast, changes the pathway and so lowers E<sub>a</sub>.)</p>",
-      "points": [
-        "k increases",
-        "E<sub>a</sub> and ΔH essentially unchanged",
-        "the profile is a property of the pathway",
-        "more particles can reach the transition state"
-      ],
-      "covers": [
-        "5.6.A.4"
-      ]
-    },
-    {
       "id": "r5.6-8",
       "topic": "5.6",
       "type": "connect",
@@ -1759,6 +1812,23 @@
       "links": [
         "9.4",
         "6.2"
+      ],
+      "covers": [
+        "5.6.A.1",
+        "5.6.A.3"
+      ]
+    },
+    {
+      "id": "r5.6-9",
+      "topic": "5.6",
+      "type": "why",
+      "q": "<p>Breaking an H–H bond takes 436 kJ/mol, yet the elementary step H + H<sub>2</sub> → H<sub>2</sub> + H has an activation energy of only about 40 kJ/mol. Explain why E<sub>a</sub> can be so much smaller than the bond enthalpy.</p>",
+      "a": "<p>The step does not break the old bond first and then form the new one. As the incoming H atom approaches, the new H–H bond starts to form while the old one stretches, so the energy released by the forming bond pays back most of the cost of weakening the old one at the same moment. The transition state, H···H···H, has both bonds partly made and lies only a little above the reactants. E<sub>a</sub> is the cost of reaching that arrangement, not of breaking a bond completely.</p>",
+      "points": [
+        "bond breaking and bond making happen together",
+        "the forming bond pays back much of the breaking bond's energy",
+        "transition state H···H···H: both bonds partial",
+        "E<sub>a</sub> = energy to reach the transition state, not to break a bond fully"
       ],
       "covers": [
         "5.6.A.1",
@@ -1786,13 +1856,13 @@
       "id": "r5.7-2",
       "topic": "5.7",
       "type": "apply",
-      "q": "<p>A proposed mechanism for ozone destruction in the stratosphere is Step 1: Cl + O<sub>3</sub> → ClO + O<sub>2</sub>; Step 2: ClO + O → Cl + O<sub>2</sub>. Write the overall equation and identify any intermediate and any catalyst.</p>",
-      "a": "<p>Add the steps and cancel species that appear on both sides: Cl + O<sub>3</sub> + ClO + O → ClO + O<sub>2</sub> + Cl + O<sub>2</sub>. Cl and ClO cancel, leaving O<sub>3</sub> + O → 2 O<sub>2</sub>.</p><p>ClO is an intermediate: made in step 1, used in step 2. Cl is a catalyst: used in step 1, regenerated in step 2. That is why one Cl atom can destroy many O<sub>3</sub> molecules.</p>",
+      "q": "<p>A proposed mechanism is Step 1: SO<sub>2</sub>(g) + NO<sub>2</sub>(g) → SO<sub>3</sub>(g) + NO(g); Step 2: NO(g) + O<sub>3</sub>(g) → NO<sub>2</sub>(g) + O<sub>2</sub>(g). Write the overall equation and identify any intermediate and any catalyst, with reasons.</p>",
+      "a": "<p>Add the steps and cancel what appears on both sides: SO<sub>2</sub> + NO<sub>2</sub> + NO + O<sub>3</sub> → SO<sub>3</sub> + NO + NO<sub>2</sub> + O<sub>2</sub>. NO and NO<sub>2</sub> cancel, leaving SO<sub>2</sub> + O<sub>3</sub> → SO<sub>3</sub> + O<sub>2</sub>.</p><p>NO is an intermediate: formed in step 1, used up in step 2. NO<sub>2</sub> is a catalyst: used in step 1, given back in step 2, so a little NO<sub>2</sub> can convert a large amount of SO<sub>2</sub>. Which comes first, being formed or being used, decides between the two.</p>",
       "points": [
         "add the steps and cancel species on both sides",
-        "overall: O<sub>3</sub> + O → 2 O<sub>2</sub>",
-        "ClO = intermediate (made, then used)",
-        "Cl = catalyst (used, then regenerated)"
+        "overall: SO<sub>2</sub> + O<sub>3</sub> → SO<sub>3</sub> + O<sub>2</sub>",
+        "NO = intermediate (formed, then used)",
+        "NO<sub>2</sub> = catalyst (used, then regenerated)"
       ],
       "covers": [
         "5.7.A.1",
@@ -1804,16 +1874,17 @@
       "id": "r5.7-3",
       "topic": "5.7",
       "type": "apply",
-      "q": "<p>Overall: 2 NO(g) + 2 H<sub>2</sub>(g) → N<sub>2</sub>(g) + 2 H<sub>2</sub>O(g). Step 1: 2 NO → N<sub>2</sub>O<sub>2</sub>. Step 2: N<sub>2</sub>O<sub>2</sub> + H<sub>2</sub> → N<sub>2</sub>O + H<sub>2</sub>O. Write a third elementary step that completes the mechanism.</p>",
-      "a": "<p>Step 3 must use up the intermediate N<sub>2</sub>O and the second H<sub>2</sub>, and make the remaining products: N<sub>2</sub>O + H<sub>2</sub> → N<sub>2</sub> + H<sub>2</sub>O.</p><p>Check by adding all three: 2 NO + N<sub>2</sub>O<sub>2</sub> + H<sub>2</sub> + N<sub>2</sub>O + H<sub>2</sub> → N<sub>2</sub>O<sub>2</sub> + N<sub>2</sub>O + H<sub>2</sub>O + N<sub>2</sub> + H<sub>2</sub>O. Cancelling N<sub>2</sub>O<sub>2</sub> and N<sub>2</sub>O leaves 2 NO + 2 H<sub>2</sub> → N<sub>2</sub> + 2 H<sub>2</sub>O, the overall equation. Step 3 is bimolecular, a reasonable elementary step.</p>",
+      "q": "<p>Overall: CHCl<sub>3</sub>(g) + Cl<sub>2</sub>(g) → CCl<sub>4</sub>(g) + HCl(g). Step 1: Cl<sub>2</sub> → 2 Cl. Step 2: Cl + CHCl<sub>3</sub> → HCl + CCl<sub>3</sub>. Each step occurs once. Write the third elementary step that completes the mechanism.</p>",
+      "a": "<p>Find what steps 1 and 2 leave over: step 1 makes two Cl atoms but step 2 uses only one, and CCl<sub>3</sub> has been made but not used, while CCl<sub>4</sub> has not formed yet. Step 3 must combine them: Cl + CCl<sub>3</sub> → CCl<sub>4</sub>.</p><p>Check: Cl<sub>2</sub> + Cl + CHCl<sub>3</sub> + Cl + CCl<sub>3</sub> → 2 Cl + HCl + CCl<sub>3</sub> + CCl<sub>4</sub>. Cancelling 2 Cl and CCl<sub>3</sub> leaves CHCl<sub>3</sub> + Cl<sub>2</sub> → CCl<sub>4</sub> + HCl. Cl and CCl<sub>3</sub> are intermediates, and step 3 is bimolecular, a reasonable elementary step.</p>",
       "points": [
-        "the missing step must consume N<sub>2</sub>O",
-        "N<sub>2</sub>O + H<sub>2</sub> → N<sub>2</sub> + H<sub>2</sub>O",
-        "the steps add up to the overall equation",
-        "intermediates N<sub>2</sub>O<sub>2</sub> and N<sub>2</sub>O cancel"
+        "step 1 makes two Cl atoms; step 2 uses only one",
+        "step 3 must use the leftover Cl and the CCl<sub>3</sub>",
+        "Cl + CCl<sub>3</sub> → CCl<sub>4</sub>",
+        "the steps add up to the overall equation"
       ],
       "covers": [
-        "5.7.A.2"
+        "5.7.A.2",
+        "5.7.A.3"
       ]
     },
     {
@@ -1836,7 +1907,7 @@
       "id": "r5.7-5",
       "topic": "5.7",
       "type": "why",
-      "q": "<p>Why can experiments support a proposed mechanism but never prove it, and why is detecting a particular intermediate strong evidence for one mechanism over another?</p>",
+      "q": "<p>Why can experiments support a proposed mechanism but never prove it, and why does spotting a short-lived species during the reaction help decide between two candidate mechanisms?</p>",
       "a": "<p>Individual steps cannot be watched, so a mechanism is a model. It is acceptable if its steps add up to the overall equation, each step is reasonable (uni- or bimolecular), and it predicts the observed rate law, but a different mechanism might pass the same tests. Detecting an intermediate is strong evidence because a species seen only during the reaction must come from some step: a mechanism that includes it is supported, and one with no way to form it is ruled out.</p>",
       "points": [
         "a mechanism is a model of steps that cannot be seen",
@@ -2306,12 +2377,12 @@
       "topic": "5.8",
       "type": "why",
       "q": "<p>A catalyst does not appear in the overall equation, yet it often appears in the experimental rate law. Explain how this can happen.</p>",
-      "a": "<p>The rate law reflects the slow step, not the overall equation. If the catalyst is a reactant in the slow step, its concentration controls how often that step's collisions happen, so it appears in the rate law. Because it is regenerated in a later step, it cancels from the overall equation. For example, with Step 1 (slow): A + X → AX and Step 2 (fast): AX + B → AB + X, the overall equation is A + B → AB, but rate = k[A][X].</p>",
+      "a": "<p>The rate law reflects the slow step, not the overall equation. If the catalyst is a reactant in the slow step, its concentration controls how often that step's collisions happen, so it appears in the rate law. Because a later step gives it back, it cancels when the steps are added. For example, with Step 1 (slow): SO<sub>2</sub> + NO<sub>2</sub> → SO<sub>3</sub> + NO and Step 2 (fast): NO + O<sub>3</sub> → NO<sub>2</sub> + O<sub>2</sub>, the overall equation is SO<sub>2</sub> + O<sub>3</sub> → SO<sub>3</sub> + O<sub>2</sub>, but rate = k[SO<sub>2</sub>][NO<sub>2</sub>].</p>",
       "points": [
         "the rate law comes from the slow step",
         "the catalyst is a reactant in the slow step",
-        "regenerated later, so it cancels from the overall equation",
-        "e.g. rate = k[A][X] for A + B → AB"
+        "it is regenerated later, so it cancels from the overall equation",
+        "more catalyst → more slow-step collisions → faster"
       ],
       "covers": [
         "5.8.A.1"
@@ -2362,20 +2433,20 @@
       ]
     },
     {
-      "id": "r5.8-7",
+      "id": "r5.8-8",
       "topic": "5.8",
       "type": "connect",
-      "q": "<p>Two different mechanisms for the same reaction both add up to the overall equation and both predict the rate law measured from initial rates. What does this show about what a rate law can and cannot reveal?</p>",
-      "a": "<p>A rate law found from initial-rate experiments reveals only which species, and how many of each, react up to and including the slow step. It cannot reveal how those particles are split among separate steps, or what happens after the slow step. That is why two mechanisms can both fit, and why agreement makes a mechanism consistent, not proven, while disagreement rules one out. Other evidence, such as detecting a predicted intermediate, is needed to choose between them.</p>",
+      "q": "<p>For (CH<sub>3</sub>)<sub>3</sub>CBr + OH<sup>−</sup> → (CH<sub>3</sub>)<sub>3</sub>COH + Br<sup>−</sup>, initial-rate experiments give rate = k[(CH<sub>3</sub>)<sub>3</sub>CBr]. What does this tell you about the slow step? Propose a two-step mechanism consistent with it.</p>",
+      "a": "<p>The rate law shows what takes part up to and including the slow step. First order in (CH<sub>3</sub>)<sub>3</sub>CBr and zeroth order in OH<sup>−</sup> mean the slow step involves one (CH<sub>3</sub>)<sub>3</sub>CBr and no OH<sup>−</sup>: it is unimolecular, and OH<sup>−</sup> must react in a later, fast step. A consistent mechanism: Step 1 (slow): (CH<sub>3</sub>)<sub>3</sub>CBr → (CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup> + Br<sup>−</sup>; Step 2 (fast): (CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup> + OH<sup>−</sup> → (CH<sub>3</sub>)<sub>3</sub>COH. The steps add up to the overall equation, with (CH<sub>3</sub>)<sub>3</sub>C<sup>+</sup> as the intermediate.</p>",
       "points": [
-        "a rate law shows what reacts up to the slow step",
-        "it cannot show how the steps are divided or what follows",
-        "agreement = consistent, not proven; disagreement rules out",
-        "detecting an intermediate can decide"
+        "zeroth order in OH<sup>−</sup> → OH<sup>−</sup> reacts after the slow step",
+        "slow step: one (CH<sub>3</sub>)<sub>3</sub>CBr alone (unimolecular)",
+        "e.g. slow loss of Br<sup>−</sup>, then fast reaction of the intermediate with OH<sup>−</sup>",
+        "the steps must add up to the overall equation"
       ],
       "links": [
         "5.2",
-        "5.7"
+        "5.4"
       ],
       "covers": [
         "5.8.A.1"
@@ -2401,13 +2472,13 @@
       "id": "r5.9-2",
       "topic": "5.9",
       "type": "why",
-      "q": "<p>Why is it reasonable to treat a fast, reversible first step as being at equilibrium when the step after it is slow?</p>",
-      "a": "<p>The intermediate forms and falls back to reactants many times faster than the slow step removes it. Only a tiny share of the intermediate leaks away through the slow step, so the forward and reverse rates of the fast step stay almost exactly equal. Equal forward and reverse rates are what equilibrium means, so [intermediate] stays at the value set by the step's equilibrium constant, K<sub>1</sub> = k<sub>1</sub>/k<sub>−1</sub>.</p>",
+      "q": "<p>In a mechanism, step 1 (A + B ⇌ I) runs forward and back about a million times for every I that goes on through the slow step 2. What does this mean for the forward and reverse rates of step 1, and for [I]?</p>",
+      "a": "<p>Almost every I that forms falls back to A + B; only about one in a million leaks away through step 2. So the forward and reverse rates of step 1 are almost exactly equal, which is the condition for equilibrium. [I] therefore stays at the value that step 1's equilibrium sets: k<sub>1</sub>[A][B] = k<sub>−1</sub>[I], so [I] = K<sub>1</sub>[A][B] with K<sub>1</sub> = k<sub>1</sub>/k<sub>−1</sub>. The slow drain through step 2 is too small to upset this balance noticeably.</p>",
       "points": [
-        "forward and reverse of step 1 are much faster than step 2",
-        "the slow step removes only a tiny share of the intermediate",
-        "forward rate ≈ reverse rate: equilibrium",
-        "[intermediate] fixed by K<sub>1</sub>"
+        "almost every I reverts; only a tiny share goes on through step 2",
+        "forward rate ≈ reverse rate for step 1: equilibrium",
+        "k<sub>1</sub>[A][B] = k<sub>−1</sub>[I]",
+        "[I] = K<sub>1</sub>[A][B]"
       ],
       "covers": [
         "5.9.A.1"
@@ -2417,13 +2488,13 @@
       "id": "r5.9-3",
       "topic": "5.9",
       "type": "apply",
-      "q": "<p>For 2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g): Step 1 (fast, reversible): 2 NO ⇌ N<sub>2</sub>O<sub>2</sub>; Step 2 (slow): N<sub>2</sub>O<sub>2</sub> + O<sub>2</sub> → 2 NO<sub>2</sub>. Derive the rate law in terms of reactants only.</p>",
-      "a": "<p>Slow step: rate = k<sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>], but N<sub>2</sub>O<sub>2</sub> is an intermediate.</p><p>Fast equilibrium: k<sub>1</sub>[NO]<sup>2</sup> = k<sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>], so [N<sub>2</sub>O<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>.</p><p>Substitute: rate = (k<sub>2</sub>k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>[O<sub>2</sub>] = k[NO]<sup>2</sup>[O<sub>2</sub>]: second order in NO, first order in O<sub>2</sub>, third order overall.</p>",
+      "q": "<p>For CH<sub>3</sub>OH + H<sup>+</sup> + Br<sup>−</sup> → CH<sub>3</sub>Br + H<sub>2</sub>O: Step 1 (fast, reversible): CH<sub>3</sub>OH + H<sup>+</sup> ⇌ CH<sub>3</sub>OH<sub>2</sub><sup>+</sup>; Step 2 (slow): CH<sub>3</sub>OH<sub>2</sub><sup>+</sup> + Br<sup>−</sup> → CH<sub>3</sub>Br + H<sub>2</sub>O. Derive the rate law in terms of reactants only.</p>",
+      "a": "<p>Slow step: rate = k<sub>2</sub>[CH<sub>3</sub>OH<sub>2</sub><sup>+</sup>][Br<sup>−</sup>], but CH<sub>3</sub>OH<sub>2</sub><sup>+</sup> is an intermediate.</p><p>Fast equilibrium: k<sub>1</sub>[CH<sub>3</sub>OH][H<sup>+</sup>] = k<sub>−1</sub>[CH<sub>3</sub>OH<sub>2</sub><sup>+</sup>], so [CH<sub>3</sub>OH<sub>2</sub><sup>+</sup>] = (k<sub>1</sub>/k<sub>−1</sub>)[CH<sub>3</sub>OH][H<sup>+</sup>].</p><p>Substitute: rate = (k<sub>2</sub>k<sub>1</sub>/k<sub>−1</sub>)[CH<sub>3</sub>OH][H<sup>+</sup>][Br<sup>−</sup>] = k[CH<sub>3</sub>OH][H<sup>+</sup>][Br<sup>−</sup>]: first order in each reactant, third order overall.</p>",
       "points": [
-        "slow step: rate = k<sub>2</sub>[N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>]",
-        "k<sub>1</sub>[NO]<sup>2</sup> = k<sub>−1</sub>[N<sub>2</sub>O<sub>2</sub>]",
-        "substitute [N<sub>2</sub>O<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO]<sup>2</sup>",
-        "rate = k[NO]<sup>2</sup>[O<sub>2</sub>]"
+        "slow step: rate = k<sub>2</sub>[CH<sub>3</sub>OH<sub>2</sub><sup>+</sup>][Br<sup>−</sup>]",
+        "k<sub>1</sub>[CH<sub>3</sub>OH][H<sup>+</sup>] = k<sub>−1</sub>[CH<sub>3</sub>OH<sub>2</sub><sup>+</sup>]",
+        "substitute for the intermediate",
+        "rate = k[CH<sub>3</sub>OH][H<sup>+</sup>][Br<sup>−</sup>]"
       ],
       "covers": [
         "5.9.A.1"
@@ -2433,13 +2504,13 @@
       "id": "r5.9-4",
       "topic": "5.9",
       "type": "apply",
-      "q": "<p>For 2 NO(g) + Br<sub>2</sub>(g) → 2 NOBr(g): Step 1 (fast, reversible): NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub>; Step 2 (slow): NOBr<sub>2</sub> + NO → 2 NOBr. Find the rate law, and the factor by which the rate changes if [NO] is doubled.</p>",
-      "a": "<p>Slow step: rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO]. Fast equilibrium: k<sub>1</sub>[NO][Br<sub>2</sub>] = k<sub>−1</sub>[NOBr<sub>2</sub>], so [NOBr<sub>2</sub>] = K<sub>1</sub>[NO][Br<sub>2</sub>], with K<sub>1</sub> = k<sub>1</sub>/k<sub>−1</sub>.</p><p>Rate = k<sub>2</sub>K<sub>1</sub>[NO][Br<sub>2</sub>][NO] = k[NO]<sup>2</sup>[Br<sub>2</sub>]. Doubling [NO] multiplies the rate by 2<sup>2</sup> = 4, because NO enters once in step 1 and once in step 2.</p>",
+      "q": "<p>For 2 N<sub>2</sub>O<sub>5</sub>(g) → 4 NO<sub>2</sub>(g) + O<sub>2</sub>(g): Step 1 (fast, reversible, occurs twice): N<sub>2</sub>O<sub>5</sub> ⇌ NO<sub>2</sub> + NO<sub>3</sub>; Step 2 (slow): NO<sub>2</sub> + NO<sub>3</sub> → NO + NO<sub>2</sub> + O<sub>2</sub>; Step 3 (fast): NO + NO<sub>3</sub> → 2 NO<sub>2</sub>. Derive the rate law, and the factor by which the rate changes when [N<sub>2</sub>O<sub>5</sub>] is tripled.</p>",
+      "a": "<p>Slow step: rate = k<sub>2</sub>[NO<sub>2</sub>][NO<sub>3</sub>]. NO<sub>3</sub> is an intermediate, so use the fast equilibrium: k<sub>1</sub>[N<sub>2</sub>O<sub>5</sub>] = k<sub>−1</sub>[NO<sub>2</sub>][NO<sub>3</sub>], so [NO<sub>3</sub>] = K<sub>1</sub>[N<sub>2</sub>O<sub>5</sub>]/[NO<sub>2</sub>].</p><p>Substitute: rate = k<sub>2</sub>[NO<sub>2</sub>] × K<sub>1</sub>[N<sub>2</sub>O<sub>5</sub>]/[NO<sub>2</sub>] = k[N<sub>2</sub>O<sub>5</sub>]. [NO<sub>2</sub>] cancels, so the mechanism predicts first order, as measured, even though N<sub>2</sub>O<sub>5</sub> has a coefficient of 2. Tripling [N<sub>2</sub>O<sub>5</sub>] triples the rate (3<sup>1</sup> = 3).</p>",
       "points": [
-        "slow step: rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO]",
-        "[NOBr<sub>2</sub>] = K<sub>1</sub>[NO][Br<sub>2</sub>]",
-        "rate = k[NO]<sup>2</sup>[Br<sub>2</sub>]",
-        "doubling [NO] → rate × 4"
+        "slow step: rate = k<sub>2</sub>[NO<sub>2</sub>][NO<sub>3</sub>]",
+        "[NO<sub>3</sub>] = K<sub>1</sub>[N<sub>2</sub>O<sub>5</sub>]/[NO<sub>2</sub>]",
+        "[NO<sub>2</sub>] cancels: rate = k[N<sub>2</sub>O<sub>5</sub>]",
+        "tripling [N<sub>2</sub>O<sub>5</sub>] triples the rate"
       ],
       "covers": [
         "5.9.A.1"
@@ -2539,26 +2610,6 @@
       ]
     },
     {
-      "id": "r5.9-8",
-      "topic": "5.9",
-      "type": "connect",
-      "q": "<p>The mechanism for 2 NO + O<sub>2</sub> → 2 NO<sub>2</sub> with a fast pre-equilibrium gives rate = k[NO]<sup>2</sup>[O<sub>2</sub>], the same as a single termolecular step would. Why do chemists still prefer the two-step mechanism?</p>",
-      "a": "<p>A rate law cannot tell the two apart: both predict second order in NO and first order in O<sub>2</sub>. But a termolecular step needs three molecules to meet at the same instant, which is very improbable, while the two-step mechanism uses only bimolecular steps. The rate law shows which species react up to and including the slow step (here 2 NO + O<sub>2</sub> in total), not how many separate collisions that takes, so plausibility and other evidence decide.</p>",
-      "points": [
-        "both give rate = k[NO]<sup>2</sup>[O<sub>2</sub>]",
-        "the rate law cannot distinguish them",
-        "termolecular collisions are improbable",
-        "a rate law shows what reacts up to the slow step, not how many collisions"
-      ],
-      "links": [
-        "5.4",
-        "5.8"
-      ],
-      "covers": [
-        "5.9.A.1"
-      ]
-    },
-    {
       "id": "r5.10-1",
       "topic": "5.10",
       "type": "picture",
@@ -2612,11 +2663,11 @@
       "topic": "5.10",
       "type": "recall",
       "q": "<p>When reading a multistep reaction energy profile, what do the peaks, the valleys between them, and the difference between the first and last levels each represent?</p>",
-      "a": "<p>Each peak is the transition state of one elementary step, so the number of peaks equals the number of steps. Each valley between two peaks is an intermediate. A step's activation energy is the climb from the level just before its peak (the reactants or a valley). The overall ΔE (or ΔH) is the energy of the products minus that of the reactants, whatever happens in between.</p>",
+      "a": "<p>Read it left to right. Every peak is a transition state, the top of one elementary step's barrier, so counting peaks counts steps. Every dip between two peaks is an intermediate, a species made by one step and used by the next. Each step's activation energy is the rise from the level just before its peak (the reactants or a dip). The overall ΔE (or ΔH) compares only the two ends: final level minus starting level, whatever happens in between.</p>",
       "points": [
-        "peak = transition state of one step",
+        "each peak = transition state of one step",
         "number of peaks = number of steps",
-        "valley between peaks = intermediate",
+        "each dip between peaks = an intermediate",
         "overall ΔE = products − reactants"
       ],
       "covers": [
@@ -2858,13 +2909,13 @@
       "id": "r5.11-6",
       "topic": "5.11",
       "type": "recall",
-      "q": "<p>Describe how a solid metal catalyst such as nickel speeds up the addition of H<sub>2</sub> to C<sub>2</sub>H<sub>4</sub>.</p>",
-      "a": "<p>H<sub>2</sub> and C<sub>2</sub>H<sub>4</sub> molecules adsorb on the metal surface, forming bonds to surface atoms. The H–H bond is weakened and breaks, leaving H atoms bound to the surface: new surface-bound intermediates. These H atoms add one at a time to the bound C<sub>2</sub>H<sub>4</sub>, and the product C<sub>2</sub>H<sub>6</sub> leaves the surface, freeing the sites. Each step has a lower barrier than the direct gas-phase reaction, and the surface is unchanged at the end.</p>",
+      "q": "<p>In the Haber process, N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g) runs over a solid iron catalyst. Describe at the particle level how the iron surface speeds up the reaction.</p>",
+      "a": "<p>N<sub>2</sub> and H<sub>2</sub> adsorb on the iron, forming bonds to surface atoms. As those bonds form, the very strong N≡N bond and the H–H bond weaken and break, leaving N and H atoms bound to the surface: new surface-bound intermediates. The bound atoms then combine step by step (NH, NH<sub>2</sub>, NH<sub>3</sub>), and NH<sub>3</sub> leaves the surface, freeing the sites. Each of these steps has a far lower barrier than breaking N≡N in a gas-phase collision, and the iron is unchanged at the end.</p>",
       "points": [
-        "reactants adsorb (bond) to the surface",
-        "the H–H bond breaks: H atoms bound to the surface",
-        "new surface-bound intermediates and steps",
-        "the product leaves; the surface is regenerated"
+        "N<sub>2</sub> and H<sub>2</sub> adsorb (bond) to the iron surface",
+        "N≡N and H–H bonds break: N and H atoms bound to the surface",
+        "bound atoms combine step by step into NH<sub>3</sub>, which leaves",
+        "lower-barrier steps; the surface is regenerated"
       ],
       "covers": [
         "5.11.A.5"
@@ -2904,24 +2955,24 @@
       ]
     },
     {
-      "id": "r5.11-9",
+      "id": "r5.11-10",
       "topic": "5.11",
       "type": "connect",
-      "q": "<p>A reaction has K much smaller than 1. Could a better catalyst give a much larger equilibrium yield of product? Connect kinetics to equilibrium and thermodynamics in your answer.</p>",
-      "a": "<p>No. K (and ΔG°) depend only on the energies of the reactants and products, which a catalyst does not change. A catalyst speeds the forward and reverse reactions by the same factor, so the system reaches the same equilibrium mixture, just faster. What a catalyst can do is make a thermodynamically favored reaction that is too slow to observe (kinetic control, high E<sub>a</sub>) happen at a useful rate. To raise the yield, change the conditions, such as concentration or temperature.</p>",
+      "q": "<p>An acid-catalyzed reaction S → P has the rate law rate = k[S][H<sub>3</sub>O<sup>+</sup>]. By what factor does the initial rate change if the pH is lowered from 4.0 to 2.0 at the same [S]? Why does H<sub>3</sub>O<sup>+</sup> appear in the rate law but not in the overall equation?</p>",
+      "a": "<p>[H<sub>3</sub>O<sup>+</sup>] = 10<sup>−pH</sup>: 10<sup>−4</sup> M at pH 4.0 and 10<sup>−2</sup> M at pH 2.0, 100 times higher. The rate is first order in H<sub>3</sub>O<sup>+</sup>, so it becomes 100 times faster. H<sub>3</sub>O<sup>+</sup> is a catalyst: it gives a proton to S in or before the slow step, forming a protonated intermediate, and a later step releases the proton again. So it cancels from the overall equation, and its concentration (the pH) stays the same throughout the reaction.</p>",
       "points": [
-        "K and ΔG° are set by reactant and product energies",
-        "a catalyst speeds forward and reverse equally",
-        "same equilibrium, reached sooner",
-        "a catalyst only overcomes kinetic control"
+        "pH 4.0 → 2.0: [H<sub>3</sub>O<sup>+</sup>] × 100",
+        "first order in H<sub>3</sub>O<sup>+</sup> → rate × 100",
+        "H<sub>3</sub>O<sup>+</sup> protonates S in or before the slow step and is released later",
+        "cancels from the overall equation; its concentration stays constant"
       ],
       "links": [
-        "7.3",
-        "9.4",
-        "9.5"
+        "8.1",
+        "5.8"
       ],
       "covers": [
-        "5.11.A.1"
+        "5.11.A.2",
+        "5.11.A.4"
       ]
     }
   ]

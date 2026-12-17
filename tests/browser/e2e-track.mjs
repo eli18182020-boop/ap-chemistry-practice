@@ -140,7 +140,7 @@ await step('progress tab section', async () => {
 
 await step('topics view chips', async () => {
   await open(page, 'topics', '.topic')
-  const chips = await page.$$eval('.topic', ds => ds.map(d => ({ id: d.id, chip: (d.querySelector('.trk-chip') || {}).textContent || '', level: d.querySelectorAll('summary .chip:not(.trk-chip)').length })))
+  const chips = await page.$$eval('.topic', ds => ds.map(d => ({ id: d.id, chip: (d.querySelector('.trk-chip') || {}).textContent || '', level: d.querySelectorAll('summary > .chip:not(.trk-chip)').length })))
   ok(chips.length === info.topics && chips.every(c => c.chip), 'every topic has a tracker chip (' + chips.length + ')')
   ok(chips.every(c => c.level === 1), 'the practice-level chip is still there beside it')
   ok(/Course tracker: Learned$/.test(await page.locator('#topic-1-1 .trk-chip').innerText()) || (await page.locator('#topic-1-1 .trk-chip').getAttribute('title')).indexOf('Course tracker: Learned') === 0, '1.1 shows Learned')
