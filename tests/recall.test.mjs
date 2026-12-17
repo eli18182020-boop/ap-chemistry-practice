@@ -148,6 +148,8 @@ const T0 = C.dayOf(new Date(2026, 11, 17, 10, 0).getTime())
   ok(g2[I.IVL] >= 36 && g2[I.IVL] <= 40, 'reviewed after 15 of 20 days: growth from the 15 days actually elapsed (' + g2[I.IVL] + ')')
   const s3 = [T0 + 9, 10, 250, 3, 0, T0 - 1, 2, 0], h3 = C.schedule(s3, 2, T0, o)
   ok(h3[I.IVL] === 10, 'Hard early: still never shorter than before')
+  const pv = C.preview([T0 + 1, 2, 250, 3, 0, T0 - 1, 2, 0], T0, o)
+  ok(pv[3] > pv[2] && pv[2] >= pv[1], 'early: Easy still waits longer than Good, Good at least as long as Hard (' + pv.join(', ') + ')')
   const a3 = C.schedule(s3, 1, T0, o)
   ok(a3[I.PHASE] === 1 && a3[I.DUE] === T0, 'Again early: a lapse as usual')
 }

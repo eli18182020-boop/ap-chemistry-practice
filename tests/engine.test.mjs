@@ -499,7 +499,7 @@ console.log(`state size after 5 exams: ${(JSON.stringify(state).length / 1024).t
   const small = Engine.buildExam({ kind: 'classmcq', unitMix: { 5: 10, 6: 5 } }, Engine.emptyState(), 3)
   ok(small.items.length === 15 && perUnit(small) === '0/0/0/0/10/5' && strays(small).length === 0, `classmcq unitMix override: ${small.items.length} questions, units ${perUnit(small)}`)
   checkExam(small, { nMcq: 15, units: [5, 6] }, 'classmcq unitMix override')
-  const other = Engine.buildExam({ kind: 'custom', unitMix: { 1: 3, 2: 3, 3: 0, 9: 4 }, nMcq: 99 }, Engine.emptyState(), 3)
+  const other = Engine.buildExam({ kind: 'custom', unitMix: { 1: 3, 2: 3, 3: 0, 12: 4 }, nMcq: 99 }, Engine.emptyState(), 3)
   ok(other.items.length === 6 && perUnit(other) === '3/3/0/0/0/0', `unitMix on another kind of test: ${other.items.length} questions, units ${perUnit(other)}`)
   ok(units.map(u => Engine.CLASS_FINAL_MIX[u]).join('/') === WANT, 'an override leaves Engine.CLASS_FINAL_MIX as it is')
   ok(Engine.buildExam({ kind: 'custom', units, nMcq: 20 }, Engine.emptyState(), 3).items.length === 20, 'tests without a unit mix are built as before')

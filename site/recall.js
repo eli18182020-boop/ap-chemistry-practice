@@ -214,6 +214,7 @@
       else if (grade === 3) raw = Math.max(base + 1, base * ease / 100)
       else { raw = Math.max(base + 1, base * ease / 100 * 1.3); s[EASE] = clamp(ease + 15, EASE_MIN, EASE_MAX) }
       days = Math.max(spread(raw, o.id || '', s[REPS]), early ? ivl : base + 1)
+      if (grade === 4) days = Math.max(days, schedule(st, 3, today, { id: o.id, unit: o.unit, maxIvl: 3650 })[IVL] + 1) // Easy always waits longer than Good
     }
     days = Math.min(days, maxIvl)
     var due = examCap(today + days, today, o.unit || unitOfId(o.id), o.exams)
@@ -699,6 +700,7 @@
   var LETTERS = 'ABCDEFGH'
   var GRADES = [{ g: 1, label: 'Again', hint: 'I did not remember' }, { g: 2, label: 'Hard', hint: 'Remembered with effort or gaps' }, { g: 3, label: 'Good', hint: 'Remembered it' }, { g: 4, label: 'Easy', hint: 'Knew it instantly' }]
   var drawSeq = 0
+  var MAX_AGAIN = 2 // an item answered Again comes back at most twice more in one session; after that it waits for the next session today
   function S() { return App.S || {} }
   function tName(t) { var tp = B() && B().topic[t]; return tp ? tp.id + ' ' + tp.name : t }
   function tTitle(t) { var tp = B() && B().topic[t]; return tp ? tp.name : t }
@@ -844,7 +846,8 @@
   /** A 14-day bar chart of due counts (thin bars on a labelled axis), with the numbers as a table for screen readers and on request. */
   function forecastSection(f, d) {
     var max = Math.max.apply(null, f), top = Math.max(4, Math.ceil(max / 4) * 4), total = f.reduce(function (a, x) { return a + x }, 0)
-    var W = 560, H = 150, L = 34, Bm = 26, T = 10, bw = (W - L - 8) / 14
+    // drawn at about the width it gets, so its labels keep a readable size on a phone
+    var W = Math.round(clamp(((g.innerWidth || 800) - 80), 280, 560)), H = W < 420 ? 140 : 150, L = 30, Bm = 26, T = 10, bw = (W - L - 8) / 14, step = W < 420 ? 3 : 2
     var ns = 'http://www.w3.org/2000/svg'
     function el(name, attrs, parent) { var e = document.createElementNS(ns, name); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e }
     var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'rv-chart', role: 'img', 'aria-labelledby': 'rv-fc-cap' })
@@ -860,7 +863,7 @@
         var p = el('path', { class: 'rv-bar' + (i === 0 ? ' rv-bar-now' : ''), d: 'M' + x + ' ' + y0 + 'V' + (y0 - hh + r) + 'Q' + x + ' ' + (y0 - hh) + ' ' + (x + r) + ' ' + (y0 - hh) + 'H' + (x + w - r) + 'Q' + (x + w) + ' ' + (y0 - hh) + ' ' + (x + w) + ' ' + (y0 - hh + r) + 'V' + y0 + 'Z' }, svg)
         el('title', {}, p).textContent = dayText(d + i, d) + ': ' + plural(n, 'review')
       }
-      if (i === 0 || i % 2 === 0 || i === 13) { var lt = el('text', { x: x + w / 2, y: H - 8, class: 'rv-tick', 'text-anchor': 'middle' }, svg); lt.textContent = i === 0 ? 'Today' : '+' + i }
+      if (i === 0 || i === 13 || (i % step === 0 && 13 - i >= step)) { var lt = el('text', { x: x + w / 2, y: H - 8, class: 'rv-tick', 'text-anchor': 'middle' }, svg); lt.textContent = i === 0 ? 'Today' : '+' + i }
     })
     var table = h('table', { class: 'rv-fc-table' }, h('caption', { class: 'sr-only', text: 'Reviews due on each of the next 14 days' }),
       h('thead', null, h('tr', null, h('th', { scope: 'col', text: 'Day' }), h('th', { scope: 'col', text: 'Reviews due' }))),
@@ -1277,10 +1280,12 @@
     if (first) s.first[it.id] = gr
     if (s.reviewed.indexOf(it.id) < 0) s.reviewed.push(it.id)
     s.seen[it.id] = (s.seen[it.id] || 0) + (gr === 1 ? 1 : 0)
-    if (gr === 1) { // back in a few cards (or right away when nothing else is left)
+    if (gr === 1 && s.seen[it.id] <= MAX_AGAIN) { // back in a few cards (or right away when nothing else is left)
       var gap = againGap(it.id, s.seen[it.id]), at = Math.min(s.items.length, s.pos + 1 + gap)
       s.items.splice(at, 0, it.id)
       say(ctl, 'Again. It comes back in a few cards.')
+    } else if (gr === 1) { // a third miss in one sitting: a break helps more than another try now
+      say(ctl, 'Again. It is due again today, in your next review.')
     } else {
       delete s.seen[it.id]
       say(ctl, GRADES[gr - 1].label + '. Next review ' + (ns[DUE] - today() === 1 ? 'tomorrow' : 'in ' + fmtIvl(ns[DUE] - today())) + '.')

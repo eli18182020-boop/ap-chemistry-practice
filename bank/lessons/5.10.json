@@ -1,0 +1,874 @@
+{
+ "kind": "lesson",
+ "topic": "5.10",
+ "minutes": 25,
+ "hook": "A hiking trail with several passes is not hard because of its highest point on the map; it is hard because of its steepest climb from the valley you are standing in. An energy profile of a multistep reaction is that trail map. How do you read it to find the steps, the intermediates, the slowest step and the overall energy change?",
+ "goals": [
+  "Represent a multistep mechanism with an energy profile that has one peak per elementary step",
+  "Identify the transition states and the intermediates on a multistep energy profile",
+  "Calculate the forward and reverse activation energy of each step and the energy change of each step and of the overall reaction",
+  "Identify the rate-determining step from the activation energies and justify the choice",
+  "Construct an energy profile from information about the steps of a mechanism"
+ ],
+ "builds": [
+  "5.6",
+  "5.7",
+  "5.8",
+  "5.5"
+ ],
+ "sections": [
+  {
+   "heading": "From one step to a whole mechanism",
+   "body": "<p>Start from what topic 5.6 showed for a single elementary step. The reactants sit at one energy. As the particles collide and bonds begin to break and form, the potential energy rises to a maximum, the <b>transition state</b> (activated complex), then falls to the energy of the products. The climb from reactants to the peak is the <b>activation energy</b>, E<sub>a</sub>; the difference between products and reactants is the energy change of the step, ΔE (on the AP exam usually treated as ΔH).</p><p>A mechanism is a chain of such steps, and the products of one step (including any intermediate) are the reactants of the next. So the energy profile of a mechanism is simply the single-step profiles drawn <b>end to end</b>: the level where step 1 ends is the level where step 2 starts. Every step contributes one hump.</p><p>Nothing about the energy of the whole system jumps between steps. The level between two humps represents a real mixture: the intermediate together with any other species present at that stage. That is why knowing the energetics of each step (its activation energy and its energy change) is enough to build the profile of the whole reaction.</p><p>The single-step profile below is the building block. Every multistep profile in this lesson is made of pieces like it.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Single-step energy profile in kJ/mol: reactants at 0 rise to a transition state at 80 and fall to products at −40. Arrow Ea spans 0 to 80; arrow ΔE spans 0 to −40.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 80,
+       "label": "Transition state"
+      },
+      {
+       "e": -40,
+       "label": "Products"
+      }
+     ],
+     "arrows": [
+      {
+       "label": "Ea",
+       "from": 0,
+       "to": 80,
+       "at": 0.2
+      },
+      {
+       "label": "ΔE",
+       "from": 0,
+       "to": -40,
+       "at": 0.85
+      }
+     ]
+    }
+   ],
+   "covers": []
+  },
+  {
+   "heading": "Reading a multistep profile: peaks and valleys",
+   "body": "<p>Look at the two-step profile below and read it from left to right.</p><ul><li><b>Each peak is a transition state</b>, the highest-energy arrangement of one elementary step. Number of peaks = number of elementary steps. Two peaks, two steps.</li><li><b>Each valley between two peaks is an intermediate</b> (with whatever else is present at that stage). It is a local minimum: lower than the transition states on both sides of it. For a simple chain of steps, number of intermediate valleys = number of peaks − 1.</li><li><b>The first level is the reactants and the last level is the products</b> of the overall reaction.</li></ul><p>Intermediates and transition states are easy to confuse, so compare them directly. An <b>intermediate</b> sits in a valley: it is a real species with real bonds, it survives for a short but finite time, it is written in the equations of the steps, and in principle it can be detected. A <b>transition state</b> sits on a peak: it is a fleeting arrangement with partly broken and partly formed bonds, it lasts about as long as one molecular vibration, it is never written as a species in the mechanism, and it cannot be isolated.</p><p>A valley that is shallow (the barriers on both sides are small) means the intermediate quickly reacts or falls back; a deep valley means it is relatively stable and may build up.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Two-step energy profile in kJ/mol: reactants at 0, first peak (transition state of step 1) at 80, intermediate valley at 30, second peak (transition state of step 2) at 60, products at −40.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 80
+      },
+      {
+       "e": 30,
+       "label": "Intermediate"
+      },
+      {
+       "ts": 60
+      },
+      {
+       "e": -40,
+       "label": "Products"
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "Peaks are transition states, one per elementary step; valleys between peaks are intermediates."
+   },
+   "covers": [
+    "5.10.A.1"
+   ]
+  },
+  {
+   "heading": "The activation energy of each step",
+   "body": "<p>Each step has its own activation energy, and the rule for measuring it is the most-tested detail of this topic:</p><p><b>The activation energy of a step is measured from the level where that step starts up to that step's peak.</b></p><ul><li>Step 1 starts at the reactants: E<sub>a</sub>(step 1) = 80 − 0 = 80 kJ/mol.</li><li>Step 2 starts at the intermediate, not at the reactants: E<sub>a</sub>(step 2) = 60 − 30 = 30 kJ/mol.</li></ul><p>Why from the valley? Because the particles that react in step 2 are the intermediate and its partners, and they already have the intermediate's energy. The barrier they must climb is the distance from where they are to the top of their own hump, just as a hiker in a valley faces the climb from that valley, not from the trailhead.</p><p>The <b>reverse activation energy</b> of a step is measured from the level where the step ends up to the same peak: reverse of step 1 = 80 − 30 = 50 kJ/mol; reverse of step 2 = 60 − (−40) = 100 kJ/mol.</p><p>The arrows on the profile show the three distances you will be asked about most often: the barrier of step 1 (E1), the barrier of step 2 (E2) and the overall energy change (ΔE).</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Two-step energy profile in kJ/mol: reactants at 0, first peak (transition state of step 1) at 80, intermediate valley at 30, second peak (transition state of step 2) at 60, products at −40. Arrow E1 spans 0 to 80 (activation energy of step 1). Arrow E2 spans 30 to 60 (activation energy of step 2, measured from the intermediate). Arrow ΔE spans 0 to −40 (overall energy change).",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 80
+      },
+      {
+       "e": 30,
+       "label": "Intermediate"
+      },
+      {
+       "ts": 60
+      },
+      {
+       "e": -40,
+       "label": "Products"
+      }
+     ],
+     "arrows": [
+      {
+       "label": "E1",
+       "from": 0,
+       "to": 80,
+       "at": 0.08
+      },
+      {
+       "label": "E2",
+       "from": 30,
+       "to": 60,
+       "at": 0.55
+      },
+      {
+       "label": "ΔE",
+       "from": 0,
+       "to": -40,
+       "at": 0.97
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Measuring the second barrier from the original reactants (60 kJ/mol instead of 30 kJ/mol) is the classic error. Every barrier starts at the valley immediately before its peak."
+   },
+   "covers": [
+    "5.10.A.1"
+   ]
+  },
+  {
+   "heading": "Which step is slowest?",
+   "body": "<p>From the collision model (topics 5.5 and 5.6): at a given temperature, the larger a step's activation energy, the smaller the fraction of collisions with enough energy to get over it, so the smaller its rate constant. On the AP exam, <b>the step with the largest activation energy is the slowest step, the rate-determining step.</b></p><p>In the profile above, step 1 (80 kJ/mol) has a larger barrier than step 2 (30 kJ/mol), so step 1 is rate determining. That is the profile of a mechanism like the NO<sub>2</sub> + CO mechanism of topic 5.8: a slow first step, then a fast step.</p><p>Now look at the profile below. The first peak (50 kJ/mol) is drawn higher on the page than the second (30 kJ/mol), so it is tempting to call step 1 the slow one. Measure the barriers instead. Step 1: 50 − 0 = 50 kJ/mol. Step 2: 30 − (−40) = 70 kJ/mol. The intermediate has dropped into a deep valley, and climbing out of it is the hardest part of the journey. <b>Step 2 is the rate-determining step.</b> Always compare barriers, each measured from its own starting valley, not the heights of the peaks.</p><p>Profiles also show the pattern of topic 5.9. A <b>fast, reversible first step</b> appears as a small first hump with a small reverse barrier (the intermediate easily falls back), followed by a large second hump: the intermediate goes back and forth over the small hump many times before one crosses the big one.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Two-step energy profile in kJ/mol: reactants at 0, first peak at 50, intermediate at −40 (below the reactants), second peak at 30, products at −90. The first peak is drawn higher on the page, but the second step's barrier from the intermediate (70) is larger than the first step's barrier (50).",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 50
+      },
+      {
+       "e": -40,
+       "label": "Intermediate"
+      },
+      {
+       "ts": 30
+      },
+      {
+       "e": -90,
+       "label": "Products"
+      }
+     ],
+     "arrows": [
+      {
+       "label": "E1",
+       "from": 0,
+       "to": 50,
+       "at": 0.1
+      },
+      {
+       "label": "E2",
+       "from": -40,
+       "to": 30,
+       "at": 0.55
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "exam",
+    "text": "Justify with numbers: “Step 2 is rate determining because its activation energy, 30 − (−40) = 70 kJ/mol, is larger than that of step 1, 50 kJ/mol.”"
+   },
+   "covers": [
+    "5.10.A.1"
+   ]
+  },
+  {
+   "heading": "Energy changes: each step and the whole reaction",
+   "body": "<p>Each step has its own energy change, the level where it ends minus the level where it starts. A step that ends higher than it starts is <b>endothermic</b>; one that ends lower is <b>exothermic</b>. In the first two-step profile, step 1 is endothermic (30 − 0 = +30 kJ/mol) and step 2 is exothermic (−40 − 30 = −70 kJ/mol).</p><p>The overall energy change is <b>the energy of the final products minus the energy of the original reactants</b>: −40 − 0 = −40 kJ/mol, an exothermic reaction. It is also the sum of the step changes, (+30) + (−70) = −40 kJ/mol, because each step starts where the previous one ended and every intermediate level is counted once going up and once going down. This is Hess's law (Unit 6) seen on a graph.</p><p>Two consequences:</p><ul><li><b>ΔE of the overall reaction does not depend on the mechanism.</b> One step or five, high peaks or low ones, the reactants and products are the same substances at the same energies. This is why a catalyst (topic 5.11), which changes the mechanism, cannot change ΔH.</li><li><b>Neither the peaks nor the intermediate levels enter ΔE.</b> Do not add up activation energies, and do not use the intermediate level, to find the overall change.</li></ul><p>The table collects every number of the three-step profile used in the first worked example. Notice the pattern: for each step, forward barrier − reverse barrier = energy change of the step, and the step changes add up to the overall change.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Numbers for the three-step profile, kJ/mol. Step 1: starts 0, peak 45, ends 10, forward Ea 45, reverse Ea 35, ΔE +10. Step 2: starts 10, peak 95, ends −20, forward Ea 85, reverse Ea 115, ΔE −30. Step 3: starts −20, peak 15, ends −60, forward Ea 35, reverse Ea 75, ΔE −40. Overall ΔE −60.",
+     "headers": [
+      "Step",
+      "Starts at",
+      "Peak",
+      "Ends at",
+      "Forward E<sub>a</sub>",
+      "Reverse E<sub>a</sub>",
+      "ΔE of step"
+     ],
+     "rows": [
+      [
+       "1",
+       "0",
+       "45",
+       "10",
+       "45",
+       "35",
+       "+10"
+      ],
+      [
+       "2",
+       "10",
+       "95",
+       "−20",
+       "85",
+       "115",
+       "−30"
+      ],
+      [
+       "3",
+       "−20",
+       "15",
+       "−60",
+       "35",
+       "75",
+       "−40"
+      ],
+      [
+       "Overall",
+       "0",
+       "(highest: 95)",
+       "−60",
+       "—",
+       "—",
+       "−60"
+      ]
+     ],
+     "caption": "All values in kJ/mol. Step 2 has the largest forward activation energy, so it is the rate-determining step."
+    }
+   ],
+   "covers": [
+    "5.10.A.1"
+   ]
+  },
+  {
+   "heading": "Building a profile from a mechanism",
+   "body": "<p>The exam can also go the other way: describe the steps and ask you to draw (or choose) the profile. Work like this:</p><ol><li>Draw one hump for each elementary step, in order.</li><li>Start at the reactant level. For each step, the peak is the starting level plus that step's activation energy; the next level is the starting level plus that step's energy change.</li><li>Make the slow step's hump the biggest climb measured from its own starting level, and make the hump of a fast step small.</li><li>Label the reactants, each intermediate valley and the products, and check that the last level minus the first equals the overall ΔE.</li></ol><p>Example: step 1 has E<sub>a</sub> = 90 kJ/mol and ΔE = +40 kJ/mol; step 2 has E<sub>a</sub> = 25 kJ/mol and ΔE = −100 kJ/mol. Starting at 0: peak 1 at 0 + 90 = 90; intermediate at 0 + 40 = 40; peak 2 at 40 + 25 = 65; products at 40 − 100 = −60. The overall reaction is exothermic by 60 kJ/mol, and step 1 (90 kJ/mol) is the slow step. The profile is drawn below.</p><p>A qualitative sketch must get these features right even without numbers: the right number of peaks, the intermediate valleys below their neighboring peaks, the largest climb for the slow step, and products above or below reactants according to the sign of ΔH.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Profile constructed from step data, kJ/mol: reactants 0, peak 1 at 90, intermediate at 40, peak 2 at 65, products at −60. Arrow E1 spans 0 to 90; arrow E2 spans 40 to 65.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 90
+      },
+      {
+       "e": 40,
+       "label": "Intermediate"
+      },
+      {
+       "ts": 65
+      },
+      {
+       "e": -60,
+       "label": "Products"
+      }
+     ],
+     "arrows": [
+      {
+       "label": "E1",
+       "from": 0,
+       "to": 90,
+       "at": 0.08
+      },
+      {
+       "label": "E2",
+       "from": 40,
+       "to": 65,
+       "at": 0.55
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "Keep a running total: level + E<sub>a</sub> gives the next peak, level + ΔE gives the next valley."
+   },
+   "covers": [
+    "5.10.A.1"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "Activation energy of one step",
+   "eq": "E<sub>a</sub>(step) = E(peak of that step) − E(level just before that step)",
+   "meaning": "E<sub>a</sub> in kJ/mol (per mole of the step as written); E(peak) = energy of the step's transition state; E(level before) = energy of the reactants for step 1, or of the preceding intermediate valley for a later step. Reverse: E<sub>a</sub>(reverse) = E(peak) − E(level just after the step)",
+   "why": "<p>An activation energy is the minimum extra energy that colliding particles must have, beyond what they already have, to reach the transition state. Before step 2 can happen, the system is already sitting at the intermediate level: the intermediate has been made and is waiting. So the extra energy step 2 needs is the height of its peak above that valley. Measuring from the original reactants would count the climb of step 1 a second time, even though that climb was already completed (and partly given back when the system dropped into the valley).</p><p>The reverse barrier follows the same logic run backward: a particle coming back from the products of a step sits at the level after the peak, so its barrier is measured from there.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Two-step energy profile in kJ/mol: reactants at 0, first peak (transition state of step 1) at 80, intermediate valley at 30, second peak (transition state of step 2) at 60, products at −40. Arrow E2 spans 30 to 60, the forward barrier of step 2. Arrow R2 spans −40 to 60, the reverse barrier of step 2.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 80
+      },
+      {
+       "e": 30,
+       "label": "Intermediate"
+      },
+      {
+       "ts": 60
+      },
+      {
+       "e": -40,
+       "label": "Products"
+      }
+     ],
+     "arrows": [
+      {
+       "label": "E2",
+       "from": 30,
+       "to": 60,
+       "at": 0.55
+      },
+      {
+       "label": "R2",
+       "from": -40,
+       "to": 60,
+       "at": 0.92
+      }
+     ]
+    }
+   ],
+   "when": "Applies to every elementary step on any energy profile. The y-axis must be energy per mole; read values from the axis carefully. It does not give the rate directly: a larger barrier means a smaller rate constant (qualitatively), and you will not calculate rates from E<sub>a</sub>.",
+   "forms": [
+    "E(peak) = E(level before) + E<sub>a</sub>",
+    "E(level before) = E(peak) − E<sub>a</sub>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Two-step profile: reactants 0, peak 1 at 80, intermediate at 30, peak 2 at 60, products at −40 kJ/mol. Find E<sub>a</sub> of step 2.</p>",
+     "setup": "<p>E<sub>a</sub>(2) = 60 kJ/mol − 30 kJ/mol</p>",
+     "result": "30 kJ/mol (not 60)"
+    },
+    {
+     "situation": "<p>Three-step profile: I<sub>2</sub> at −20 kJ/mol and peak 3 at 15 kJ/mol. Find E<sub>a</sub> of step 3. (Negative energies.)</p>",
+     "setup": "<p>E<sub>a</sub>(3) = 15 − (−20) = 15 + 20</p>",
+     "result": "35 kJ/mol"
+    },
+    {
+     "situation": "<p>An intermediate sits at −15 kJ/mol and the step that consumes it has E<sub>a</sub> = 55 kJ/mol. At what energy is the transition state of that step? (Unknown: a peak.)</p>",
+     "setup": "<p>E(peak) = −15 kJ/mol + 55 kJ/mol</p>",
+     "result": "40 kJ/mol"
+    },
+    {
+     "situation": "<p>In the two-step profile above, find the activation energy for the reverse of step 1 (intermediate → reactants).</p>",
+     "setup": "<p>E<sub>a</sub>(reverse 1) = E(peak 1) − E(intermediate) = 80 − 30</p>",
+     "result": "50 kJ/mol"
+    },
+    {
+     "situation": "<p>Profile: reactants 0, peak 1 at 60, intermediate at 25, peak 2 at 110, products at 35 kJ/mol. Which step is rate determining? (Compare barriers.)</p>",
+     "setup": "<p>E<sub>a</sub>(1) = 60 − 0 = 60; E<sub>a</sub>(2) = 110 − 25 = 85</p>",
+     "result": "Step 2 (85 kJ/mol &gt; 60 kJ/mol)"
+    }
+   ]
+  },
+  {
+   "name": "Energy change of a step and of the overall reaction",
+   "eq": "ΔE(step) = E(level after) − E(level before);   ΔE(overall) = E(products) − E(reactants) = ΔE<sub>1</sub> + ΔE<sub>2</sub> + …",
+   "meaning": "ΔE in kJ/mol (treated as ΔH on the AP exam); negative = exothermic (ends lower), positive = endothermic (ends higher); ΔE<sub>1</sub>, ΔE<sub>2</sub>, … = energy changes of the individual steps",
+   "why": "<p>Energy is a state function: the change depends only on where you start and where you finish. Walk along the profile and keep a running total. Step 1 takes you from the reactant level to the intermediate level, ΔE<sub>1</sub>. Step 2 takes you from the intermediate level to the next level, ΔE<sub>2</sub>. Add them and the intermediate level cancels: (I − R) + (P − I) = P − R. However many steps there are, every intermediate level is added once and subtracted once, so the total is always the last level minus the first.</p><p>This is the same reasoning as Hess's law in Unit 6: adding the steps' equations gives the overall equation, so adding the steps' energy changes gives the overall energy change. The heights of the peaks never enter, because a peak is passed over and come down from; it changes nothing at the end.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Three-step energy profile in kJ/mol: reactants at 0, peak 1 at 45, intermediate I1 at 10, peak 2 at 95, intermediate I2 at −20, peak 3 at 15, products at −60. Arrow ΔE spans 0 to −60, the overall energy change; arrow Δ2 spans 10 to −20, the energy change of step 2.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 45
+      },
+      {
+       "e": 10,
+       "label": "I<sub>1</sub>"
+      },
+      {
+       "ts": 95
+      },
+      {
+       "e": -20,
+       "label": "I<sub>2</sub>"
+      },
+      {
+       "ts": 15
+      },
+      {
+       "e": -60,
+       "label": "Products"
+      }
+     ],
+     "arrows": [
+      {
+       "label": "ΔE",
+       "from": 0,
+       "to": -60,
+       "at": 0.97
+      },
+      {
+       "label": "Δ2",
+       "from": 10,
+       "to": -20,
+       "at": 0.45
+      }
+     ]
+    }
+   ],
+   "when": "Always valid for the overall change; it does not depend on the mechanism, the number of steps or a catalyst. The sign tells you exothermic (−) or endothermic (+). It says nothing about how fast the reaction is.",
+   "forms": [
+    "E(products) = E(reactants) + ΔE(overall)",
+    "ΔE<sub>2</sub> = ΔE(overall) − ΔE<sub>1</sub> (two-step mechanism)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Two-step profile: reactants 0, intermediate 30, products −40 kJ/mol. Find ΔE of each step and overall.</p>",
+     "setup": "<p>ΔE<sub>1</sub> = 30 − 0 = +30; ΔE<sub>2</sub> = −40 − 30 = −70; overall = −40 − 0 (check: +30 − 70 = −40)</p>",
+     "result": "+30, −70 and −40 kJ/mol; exothermic overall"
+    },
+    {
+     "situation": "<p>For NO<sub>2</sub> + CO → NO + CO<sub>2</sub>, step 1 (2 NO<sub>2</sub> → NO<sub>3</sub> + NO) has ΔH = +95 kJ and step 2 (NO<sub>3</sub> + CO → NO<sub>2</sub> + CO<sub>2</sub>) has ΔH = −321 kJ. Find ΔH of the overall reaction. (Hess's law with a mechanism.)</p>",
+     "setup": "<p>ΔH = (+95 kJ) + (−321 kJ)</p>",
+     "result": "ΔH = −226 kJ per mole of reaction"
+    },
+    {
+     "situation": "<p>A three-step mechanism has step changes +10, −30 and −40 kJ/mol, and the reactants are drawn at 0. At what energy must the products be drawn? (Unknown: a level.)</p>",
+     "setup": "<p>E(products) = 0 + (+10) + (−30) + (−40)</p>",
+     "result": "−60 kJ/mol"
+    },
+    {
+     "situation": "<p>A two-step reaction has ΔE(overall) = −90 kJ/mol and ΔE<sub>1</sub> = −40 kJ/mol. Find ΔE<sub>2</sub>. (Unknown: one step.)</p>",
+     "setup": "<p>ΔE<sub>2</sub> = −90 − (−40)</p>",
+     "result": "ΔE<sub>2</sub> = −50 kJ/mol"
+    },
+    {
+     "situation": "<p>Profile: reactants 0, intermediate 25, products 35 kJ/mol. Is the reaction endothermic or exothermic, and are both steps the same type?</p>",
+     "setup": "<p>overall = 35 − 0 = +35; ΔE<sub>1</sub> = +25; ΔE<sub>2</sub> = 35 − 25 = +10</p>",
+     "result": "Endothermic overall (+35 kJ/mol); both steps endothermic"
+    }
+   ]
+  },
+  {
+   "name": "Forward and reverse barriers of a step",
+   "eq": "E<sub>a</sub>(forward) − E<sub>a</sub>(reverse) = ΔE(step)",
+   "meaning": "All in kJ/mol for one elementary step; E<sub>a</sub>(forward) measured from the step's starting level, E<sub>a</sub>(reverse) from its ending level, ΔE(step) = end − start",
+   "why": "<p>Both barriers reach the same peak. The forward barrier is peak − start; the reverse barrier is peak − end. Subtract them: (peak − start) − (peak − end) = end − start = ΔE. The peak cancels, so you do not even need its value. Picture it on the hump: for an exothermic step the end is lower, so the reverse climb is longer than the forward climb by exactly the energy released.</p><p>Exothermic step (ΔE &lt; 0): reverse barrier larger than forward. Endothermic step (ΔE &gt; 0): reverse barrier smaller. This is why the intermediate of an endothermic first step usually falls back easily, the situation of topic 5.9.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "One exothermic elementary step in kJ/mol: it starts at 40, peaks at 65 and ends at −60. Arrow Ef spans 40 to 65 (forward barrier, 25). Arrow Er spans −60 to 65 (reverse barrier, 125). Arrow ΔE spans 40 to −60 (energy change, −100). The reverse barrier is longer than the forward barrier by exactly 100.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 40,
+       "label": "Start of step"
+      },
+      {
+       "ts": 65
+      },
+      {
+       "e": -60,
+       "label": "End of step"
+      }
+     ],
+     "arrows": [
+      {
+       "label": "Ef",
+       "from": 40,
+       "to": 65,
+       "at": 0.22
+      },
+      {
+       "label": "Er",
+       "from": -60,
+       "to": 65,
+       "at": 0.8
+      },
+      {
+       "label": "ΔE",
+       "from": 40,
+       "to": -60,
+       "at": 0.06
+      }
+     ]
+    }
+   ],
+   "when": "Applies to each elementary step separately, and to a one-step reaction as a whole. For a multistep reaction, do not apply it to the overall reaction using a single barrier: each step has its own pair of barriers.",
+   "forms": [
+    "E<sub>a</sub>(reverse) = E<sub>a</sub>(forward) − ΔE",
+    "ΔE = E<sub>a</sub>(forward) − E<sub>a</sub>(reverse)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>A step has E<sub>a</sub>(forward) = 90 kJ/mol and ΔE = +40 kJ/mol. Find the reverse barrier.</p>",
+     "setup": "<p>E<sub>a</sub>(reverse) = 90 − (+40)</p>",
+     "result": "50 kJ/mol"
+    },
+    {
+     "situation": "<p>A step has E<sub>a</sub>(forward) = 25 kJ/mol and ΔE = −100 kJ/mol. Find the reverse barrier.</p>",
+     "setup": "<p>E<sub>a</sub>(reverse) = 25 − (−100) = 25 + 100</p>",
+     "result": "125 kJ/mol"
+    },
+    {
+     "situation": "<p>A step's forward barrier is 45 kJ/mol and its reverse barrier is 35 kJ/mol. Find ΔE of the step and say whether it is exothermic or endothermic. (Unknown: ΔE.)</p>",
+     "setup": "<p>ΔE = 45 − 35</p>",
+     "result": "+10 kJ/mol, endothermic"
+    },
+    {
+     "situation": "<p>A step's reverse barrier is 115 kJ/mol and its ΔE is −30 kJ/mol. Find its forward barrier. (Unknown: forward E<sub>a</sub>.)</p>",
+     "setup": "<p>E<sub>a</sub>(forward) = ΔE + E<sub>a</sub>(reverse) = −30 + 115</p>",
+     "result": "85 kJ/mol"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "energy profile (reaction coordinate diagram)",
+   "def": "A graph of potential energy versus reaction progress showing the reactants, transition states, intermediates and products of a reaction."
+  },
+  {
+   "term": "transition state (activated complex)",
+   "def": "The highest-energy arrangement of atoms in one elementary step, at a peak of the profile; it has partly broken and partly formed bonds and cannot be isolated."
+  },
+  {
+   "term": "intermediate",
+   "def": "A species formed in one step and consumed in a later step; it sits in a valley (local minimum) between two peaks."
+  },
+  {
+   "term": "activation energy of a step",
+   "def": "The energy difference between the level where a step starts and the peak of that step; the minimum collision energy needed for that step."
+  },
+  {
+   "term": "reverse activation energy",
+   "def": "The energy difference between the level where a step ends and that step's peak; the barrier for the step running backward."
+  },
+  {
+   "term": "rate-determining step",
+   "def": "The slowest step of a mechanism; on an energy profile, the step with the largest activation energy measured from its own starting level."
+  },
+  {
+   "term": "overall energy change (ΔE or ΔH)",
+   "def": "The energy of the final products minus the energy of the original reactants; equal to the sum of the energy changes of the steps."
+  },
+  {
+   "term": "exothermic / endothermic step",
+   "def": "A step that ends lower (exothermic, ΔE &lt; 0) or higher (endothermic, ΔE &gt; 0) than it starts."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Reading every number from a three-step profile",
+   "problem": "<p>Use the energy profile shown. (a) How many elementary steps and how many intermediates does the mechanism have? (b) Find the forward activation energy of each step and identify the rate-determining step. (c) Find the energy change of each step and of the overall reaction.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Three-step energy profile in kJ/mol: reactants at 0, peak 1 at 45, intermediate I1 at 10, peak 2 at 95, intermediate I2 at −20, peak 3 at 15, products at −60.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 45
+      },
+      {
+       "e": 10,
+       "label": "I<sub>1</sub>"
+      },
+      {
+       "ts": 95
+      },
+      {
+       "e": -20,
+       "label": "I<sub>2</sub>"
+      },
+      {
+       "ts": 15
+      },
+      {
+       "e": -60,
+       "label": "Products"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    "<p>(a) Count the peaks: there are 3, so there are 3 elementary steps. Count the valleys between peaks: I<sub>1</sub> and I<sub>2</sub>, so 2 intermediates (3 − 1 = 2).</p>",
+    "<p>(b) For each step, subtract the level where it starts from its peak. Step 1: 45 − 0 = 45 kJ/mol. Step 2: 95 − 10 = 85 kJ/mol. Step 3: 15 − (−20) = 35 kJ/mol.</p>",
+    "<p>The largest barrier is step 2 (85 kJ/mol), so step 2 is the rate-determining step: it has the smallest fraction of collisions with enough energy, hence the smallest rate constant.</p>",
+    "<p>(c) Step changes, end − start: step 1: 10 − 0 = +10 kJ/mol (endothermic); step 2: −20 − 10 = −30 kJ/mol; step 3: −60 − (−20) = −40 kJ/mol.</p>",
+    "<p>Overall: −60 − 0 = −60 kJ/mol, exothermic. Check: (+10) + (−30) + (−40) = −60 kJ/mol.</p>"
+   ],
+   "answer": "3 steps, 2 intermediates; E<sub>a</sub> = 45, 85, 35 kJ/mol, step 2 rate determining; ΔE = +10, −30, −40 kJ/mol, overall −60 kJ/mol."
+  },
+  {
+   "title": "Constructing a profile from step data",
+   "problem": "<p>A reaction occurs in two elementary steps. Step 1 has an activation energy of 90 kJ/mol and an energy change of +40 kJ/mol. Step 2 has an activation energy of 25 kJ/mol and an energy change of −100 kJ/mol. Find the energy of every level and peak (reactants at 0 kJ/mol), the overall ΔE, the reverse barrier of each step, and the rate-determining step. Describe the profile.</p>",
+   "steps": [
+    "<p>What do I know? Each step's E<sub>a</sub> and ΔE. What do I need? Each level and peak. Which relationships? Peak = start + E<sub>a</sub>; next level = start + ΔE.</p>",
+    "<p>Step 1 starts at 0: peak 1 = 0 + 90 = 90 kJ/mol; intermediate = 0 + 40 = 40 kJ/mol.</p>",
+    "<p>Step 2 starts at the intermediate, 40: peak 2 = 40 + 25 = 65 kJ/mol; products = 40 + (−100) = −60 kJ/mol.</p>",
+    "<p>Overall ΔE = −60 − 0 = −60 kJ/mol (also (+40) + (−100) = −60): exothermic.</p>",
+    "<p>Reverse barriers, peak − end: step 1: 90 − 40 = 50 kJ/mol; step 2: 65 − (−60) = 125 kJ/mol.</p>",
+    "<p>Step 1 has the larger forward barrier (90 &gt; 25 kJ/mol), so it is the rate-determining step. The profile: a tall first hump from 0 up to 90, a valley at 40 (above the reactants), a small second hump up to 65, then a long drop to −60, as drawn in the last section.</p>"
+   ],
+   "answer": "Levels 0, 90, 40, 65, −60 kJ/mol; ΔE = −60 kJ/mol; reverse barriers 50 and 125 kJ/mol; step 1 is rate determining."
+  },
+  {
+   "title": "Justifying the rate-determining step from a profile",
+   "problem": "<p>A student looks at the profile shown and claims that step 1 is the rate-determining step because its peak is the highest point on the diagram. Is the claim correct? Justify your answer using the activation energies of the steps.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Two-step energy profile in kJ/mol: reactants at 0, first peak at 50, intermediate at −40 (below the reactants), second peak at 30, products at −90. The first peak is drawn higher on the page, but the second step's barrier from the intermediate (70) is larger than the first step's barrier (50).",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 50
+      },
+      {
+       "e": -40,
+       "label": "Intermediate"
+      },
+      {
+       "ts": 30
+      },
+      {
+       "e": -90,
+       "label": "Products"
+      }
+     ]
+    }
+   ],
+   "steps": [
+    "<p>Claim: no, step 2 is the rate-determining step.</p>",
+    "<p>Evidence: the activation energy of each step is measured from the level where that step starts. Step 1 starts at the reactants (0 kJ/mol) and peaks at 50 kJ/mol, so E<sub>a</sub>(1) = 50 kJ/mol. Step 2 starts at the intermediate (−40 kJ/mol) and peaks at 30 kJ/mol, so E<sub>a</sub>(2) = 30 − (−40) = 70 kJ/mol.</p>",
+    "<p>Reasoning: the step with the larger activation energy has the smaller fraction of collisions with enough energy to react, so it is slower. Step 2 has the larger barrier (70 &gt; 50 kJ/mol), so it is the slowest step and determines the rate. The height of a peak on the page is not the barrier; the intermediate sits in a deep valley, and climbing out of it is the hardest climb.</p>"
+   ],
+   "answer": "Incorrect: E<sub>a</sub>(step 2) = 70 kJ/mol is larger than E<sub>a</sub>(step 1) = 50 kJ/mol, so step 2 is rate determining."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Measuring the barrier of a later step from the original reactants.",
+   "right": "Measure each barrier from the valley immediately before its own peak."
+  },
+  {
+   "wrong": "Counting valleys as steps or peaks as intermediates.",
+   "right": "Peaks are transition states (one per step); valleys between peaks are intermediates."
+  },
+  {
+   "wrong": "Calling the step with the highest peak on the page the slowest step.",
+   "right": "Compare the activation energies of the steps, each measured from its own starting level; the largest is the slowest."
+  },
+  {
+   "wrong": "Finding the overall ΔE by adding the activation energies or by using the intermediate level.",
+   "right": "Overall ΔE = final products − original reactants (equivalently, the sum of the step ΔE values)."
+  },
+  {
+   "wrong": "Calling a transition state an intermediate.",
+   "right": "An intermediate is a species in a valley that is written in the mechanism; a transition state is the arrangement at a peak and is never written as a species."
+  },
+  {
+   "wrong": "Assuming the first step is always the slowest.",
+   "right": "Any step can be rate determining; find it from the barriers (or from the labels slow/fast)."
+  },
+  {
+   "wrong": "Drawing an intermediate valley above one of its neighboring peaks.",
+   "right": "Every valley is a local minimum, below the peaks on both sides."
+  },
+  {
+   "wrong": "Thinking an exothermic reaction must have only exothermic steps.",
+   "right": "Individual steps can be endothermic (step 1 of the two-step example is +30 kJ/mol) as long as the steps add to the overall ΔE."
+  }
+ ],
+ "details": [
+  "Number of peaks = number of elementary steps; for a simple chain of steps, number of intermediate valleys = number of peaks − 1.",
+  "The x-axis is reaction progress (reaction coordinate), not time; the profile does not show how long each step takes.",
+  "The y-axis is potential energy (or enthalpy) per mole; on the AP exam ΔE and ΔH from a profile are treated as the same.",
+  "A step's forward barrier minus its reverse barrier equals the step's energy change.",
+  "An intermediate can lie above or below the reactants; it only has to be below the two peaks around it.",
+  "A shallow valley (small barriers on both sides) means a short-lived intermediate; a deep valley means a more stable intermediate that may accumulate.",
+  "A fast, reversible first step shows as a small first hump with a small reverse barrier, followed by a larger second hump (the pre-equilibrium situation of topic 5.9).",
+  "A slow first step shows as the biggest climb at the start, followed by smaller humps (the situation of topic 5.8).",
+  "Raising the temperature does not change the profile; it gives more collisions enough energy to cross every barrier.",
+  "A catalyzed pathway is drawn as a different path (often with more, lower humps) that starts and ends at the same levels as the uncatalyzed one (topic 5.11).",
+  "Each level on a multistep profile represents everything present at that stage, for example “NO<sub>3</sub> + NO + CO”, not just the intermediate."
+ ],
+ "exam": "<p>Multistep energy profiles appear in multiple-choice questions that show a diagram (often with labeled arrows) and ask how many steps or intermediates there are, which arrow is the activation energy of a given step, which step is rate determining, or what the overall ΔH is. Free-response questions may ask you to draw a profile for a described mechanism (label reactants, intermediates and products; get the number of humps, the relative barrier sizes and the sign of ΔH right), or to identify and justify the rate-determining step. A justification earns the point when it quotes the activation energies of the steps, each measured from its own starting level, and states that the largest barrier gives the slowest step. Connect to the rate law when asked: a slow first step means the rate law is that of step 1 (topic 5.8).</p>",
+ "checks": [
+  {
+   "q": "<p>How many intermediates does the mechanism represented by this profile have?</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Three-step energy profile in kJ/mol: reactants at 0, peak 1 at 45, intermediate a first valley at 10, peak 2 at 95, intermediate a second valley at −20, peak 3 at 15, products at −60.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 45
+      },
+      {
+       "e": 10
+      },
+      {
+       "ts": 95
+      },
+      {
+       "e": -20
+      },
+      {
+       "ts": 15
+      },
+      {
+       "e": -60,
+       "label": "Products"
+      }
+     ]
+    }
+   ],
+   "choices": [
+    "1",
+    "2",
+    "3",
+    "5"
+   ],
+   "answer": 1,
+   "rationales": [
+    "There are two valleys between peaks, not one; three peaks mean three steps linked by two intermediates.",
+    "Correct. Three peaks (three steps) are separated by two valleys, and each valley is an intermediate.",
+    "Three is the number of peaks, which counts elementary steps (transition states), not intermediates.",
+    "This counts every turning point; peaks are transition states, and only the valleys between peaks are intermediates."
+   ]
+  },
+  {
+   "q": "<p>A two-step profile has reactants at 0 kJ/mol, peak 1 at 80 kJ/mol, an intermediate at 30 kJ/mol, peak 2 at 60 kJ/mol and products at −40 kJ/mol. What is the activation energy of step 2?</p>",
+   "choices": [
+    "60 kJ/mol",
+    "30 kJ/mol",
+    "100 kJ/mol",
+    "20 kJ/mol"
+   ],
+   "answer": 1,
+   "rationales": [
+    "This measures from the original reactants; step 2 starts at the intermediate, 30 kJ/mol.",
+    "Correct. Step 2 climbs from the intermediate (30 kJ/mol) to its peak (60 kJ/mol): 60 − 30 = 30 kJ/mol.",
+    "100 kJ/mol is the reverse barrier of step 2, measured from the products (−40) to the peak.",
+    "This subtracts the two peaks (80 − 60); barriers are measured from a level to a peak, not between peaks."
+   ]
+  },
+  {
+   "q": "<p>In a two-step profile, reactants are at 0 kJ/mol, peak 1 at 50 kJ/mol, the intermediate at −40 kJ/mol, peak 2 at 30 kJ/mol and products at −90 kJ/mol. Which step is rate determining?</p>",
+   "choices": [
+    "Step 2, because its activation energy (70 kJ/mol) is larger than that of step 1 (50 kJ/mol)",
+    "Step 1, because its peak is the highest point on the profile",
+    "Step 1, because the first step is always the slowest"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Measured from its own starting level, step 2's barrier is 30 − (−40) = 70 kJ/mol, larger than step 1's 50 kJ/mol, so step 2 is slowest.",
+    "The height of a peak on the page is not the barrier; step 2 starts from a deep valley, so its climb is larger.",
+    "Any step can be rate determining; the barriers decide, not the position in the mechanism."
+   ]
+  },
+  {
+   "q": "<p>For the three-step profile in the first worked example (reactants 0, valleys at 10 and −20, products −60 kJ/mol; peaks 45, 95 and 15 kJ/mol), what is ΔE of the overall reaction?</p>",
+   "choices": [
+    "+165 kJ/mol",
+    "−20 kJ/mol",
+    "+95 kJ/mol",
+    "−60 kJ/mol"
+   ],
+   "answer": 3,
+   "rationales": [
+    "This adds the activation energies (45 + 85 + 35); barriers do not contribute to the overall energy change.",
+    "−20 kJ/mol is the level of the second intermediate, not of the products.",
+    "+95 kJ/mol is the highest peak; peaks never enter ΔE.",
+    "Correct. ΔE = E(products) − E(reactants) = −60 − 0 = −60 kJ/mol, which equals the sum of the step changes, (+10) + (−30) + (−40)."
+   ]
+  },
+  {
+   "q": "<p>Which statement correctly contrasts an intermediate with a transition state?</p>",
+   "choices": [
+    "An intermediate is at a peak and a transition state is in a valley.",
+    "An intermediate is a species in a valley that is written in the mechanism; a transition state is the arrangement at a peak and cannot be isolated.",
+    "Both are written as species in the steps of a mechanism.",
+    "A transition state lasts longer than an intermediate."
+   ],
+   "answer": 1,
+   "rationales": [
+    "This reverses the two: transition states are at peaks (energy maxima), intermediates in valleys (local minima).",
+    "Correct. Intermediates are real species with a finite lifetime at local minima; transition states are momentary arrangements at maxima and are not written as species.",
+    "Only intermediates appear in the equations of the steps; transition states are never written as reactants or products.",
+    "A transition state exists only for about one molecular vibration; an intermediate, at a local minimum, survives longer."
+   ]
+  }
+ ],
+ "summary": [
+  "The energy profile of a mechanism is the single-step profiles of its elementary steps drawn end to end.",
+  "Each peak is the transition state of one step (number of peaks = number of steps); each valley between peaks is an intermediate.",
+  "The activation energy of a step is measured from the level where that step starts to its own peak; the reverse barrier is measured from where it ends.",
+  "The step with the largest activation energy is the slowest, rate-determining step; compare barriers, not peak heights.",
+  "Each step has its own ΔE; the overall ΔE is the final products minus the original reactants, equal to the sum of the step changes and independent of the mechanism.",
+  "For each step, forward barrier − reverse barrier = ΔE of the step.",
+  "To build a profile from step data, add each E<sub>a</sub> to the starting level to get the peak and each ΔE to get the next level."
+ ]
+}

@@ -1,0 +1,829 @@
+{
+  "kind": "lesson",
+  "topic": "4.9",
+  "minutes": 45,
+  "hook": "A copper wire left in silver nitrate solution grows a fuzz of silver crystals while the solution turns blue; a battery runs a phone; purple permanganate turns colorless the instant it meets iron(II). Each is a hand-off of electrons. How do you keep count of electrons you cannot see, and write an equation in which every one of them is accounted for?",
+  "goals": [
+    "Assign oxidation numbers to every atom in a molecule or ion and explain where the rules come from",
+    "Identify the species oxidized and reduced, the oxidizing and reducing agents, and the number of electrons transferred",
+    "Write balanced oxidation and reduction half-reactions, balanced in both atoms and charge",
+    "Balance half-reactions in acidic solution using H<sub>2</sub>O and H<sup>+</sup>",
+    "Combine half-reactions into a balanced overall redox equation and use it for redox stoichiometry"
+  ],
+  "builds": [
+    "2.1",
+    "2.5",
+    "4.2",
+    "4.5",
+    "4.7"
+  ],
+  "sections": [
+    {
+      "heading": "Oxidation and reduction: two halves of one electron transfer",
+      "body": "<p>The word <i>oxidation</i> first meant combining with oxygen (iron rusting), and <i>reduction</i> meant getting a metal back out of its ore, which made the solid lighter (\"reduced\" it). Chemists later realized that what these reactions share is a transfer of electrons, and the modern definitions are about electrons alone:</p><ul><li><b>Oxidation</b> is the loss of electrons by a species. Its oxidation number increases.</li><li><b>Reduction</b> is the gain of electrons by a species. Its oxidation number decreases (it is \"reduced\" in number).</li></ul><p>Watch it happen. Coil a copper wire into colorless silver nitrate solution. Shiny silver crystals grow on the wire and the solution slowly turns blue. Each copper atom gives two electrons to two Ag<sup>+</sup> ions that touch the surface: the copper atom leaves as a blue Cu<sup>2+</sup> ion, and each Ag<sup>+</sup> becomes a silver atom (figure).</p><p>Cu(s) + 2 Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2 Ag(s)</p><p>Notice the 2 in front of Ag<sup>+</sup>. It is not arbitrary: one Cu atom loses <b>two</b> electrons, and each Ag<sup>+</sup> can take only <b>one</b>, so two silver ions are needed for every copper atom. Electrons cannot be destroyed, and they cannot float around loose in water, so <b>every electron lost in oxidation must be gained in reduction</b>. Oxidation never happens without reduction. Getting that electron count right is the main job of this topic.</p><p>Memory aids: <i>OIL RIG</i> (Oxidation Is Loss, Reduction Is Gain) or <i>LEO the lion says GER</i> (Lose Electrons Oxidation, Gain Electrons Reduction).</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Copper wire in silver nitrate solution; water molecules are not drawn. Box 1, the wire before: 5 Cu atoms in a solid. Box 2, the solution before: 6 Ag+ ions and 6 NO3− ions. Box 3, the wire after: 2 Cu atoms left and 6 Ag atoms deposited. Box 4, the solution after: 3 Cu2+ ions and 6 NO3− ions. Three copper atoms lost 6 electrons and six silver ions gained 6 electrons.",
+          "atoms": {
+            "Cu": {
+              "label": "Cu",
+              "size": 0.95,
+              "tone": 5
+            },
+            "Cu2": {
+              "label": "Cu<sup>2+</sup>",
+              "size": 0.85,
+              "tone": 3
+            },
+            "Ag": {
+              "label": "Ag",
+              "size": 1.0,
+              "tone": 1
+            },
+            "Agp": {
+              "label": "Ag<sup>+</sup>",
+              "size": 0.9,
+              "tone": 6
+            },
+            "NO3": {
+              "label": "NO<sub>3</sub><sup>−</sup>",
+              "size": 1.1,
+              "tone": 2
+            }
+          },
+          "boxes": [
+            {
+              "title": "Wire before",
+              "layout": "solid",
+              "items": [
+                {
+                  "mol": [
+                    "Cu"
+                  ],
+                  "n": 5
+                }
+              ]
+            },
+            {
+              "title": "AgNO<sub>3</sub>(aq) before",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Agp"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "NO3"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "Wire after",
+              "layout": "solid",
+              "items": [
+                {
+                  "mol": [
+                    "Cu"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "Ag"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "Solution after",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Cu2"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "NO3"
+                  ],
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Oxidation = loss of electrons (oxidation number up); reduction = gain of electrons (oxidation number down); the two always happen together, with equal numbers of electrons."
+      },
+      "covers": []
+    },
+    {
+      "heading": "Where oxidation numbers come from",
+      "body": "<p>For ions like Cu<sup>2+</sup> you can see the electrons move. In molecules the electrons are shared, so chemists use a bookkeeping device. The <b>oxidation number</b> of an atom is the charge it would have if every bond it forms were completely ionic: <b>each bonding pair is given entirely to the more electronegative atom</b> (a pair between two identical atoms is split evenly), and lone pairs stay where they are. Then compare the electrons the atom \"owns\" with its valence electrons:</p><p>oxidation number = (valence electrons of the free atom) − (electrons assigned to it)</p><p>Apply it to the Lewis structures in the figure.</p><ul><li><b>H<sub>2</sub>O:</b> O is more electronegative than H, so O gets both bonding pairs plus its two lone pairs: 8 electrons. O has 6 valence electrons, so 6 − 8 = −2. Each H gets 0 electrons: 1 − 0 = +1.</li><li><b>H<sub>2</sub>O<sub>2</sub>:</b> each O gets the pair it shares with H, its two lone pairs, and half of the O–O pair (identical atoms split evenly): 2 + 4 + 1 = 7 electrons. 6 − 7 = −1. This is why O is −1 in peroxides.</li><li><b>CO<sub>2</sub>:</b> O is more electronegative, so each O takes both of its double-bond pairs. C keeps none of its 8 bonding electrons: 4 − 0 = +4.</li></ul><p>Every rule in the next section is a shortcut for this procedure. Oxidation numbers are not real charges (the C in CO<sub>2</sub> does not carry a +4 charge), but they track real shifts of electron density, so a change in oxidation number reliably reveals electron transfer.</p>",
+      "figures": [
+        {
+          "type": "lewis",
+          "alt": "Lewis structures used to derive oxidation numbers. H2O: oxygen with two single bonds to H and two lone pairs; O is −2, H is +1. H2O2: two oxygens single-bonded to each other, each bonded to one H and holding two lone pairs; each O is −1. CO2: carbon double-bonded to two oxygens, each oxygen with two lone pairs; C is +4, O is −2.",
+          "structures": [
+            {
+              "label": "H<sub>2</sub>O: O −2, H +1",
+              "atoms": [
+                {
+                  "el": "O",
+                  "x": 0,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": -0.8,
+                  "y": -0.6
+                },
+                {
+                  "el": "H",
+                  "x": 0.8,
+                  "y": -0.6
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "label": "H<sub>2</sub>O<sub>2</sub>: O −1, H +1",
+              "atoms": [
+                {
+                  "el": "O",
+                  "x": -0.5,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "O",
+                  "x": 0.5,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "H",
+                  "x": -1.1,
+                  "y": -0.8
+                },
+                {
+                  "el": "H",
+                  "x": 1.1,
+                  "y": 0.8
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  3,
+                  1
+                ]
+              ]
+            },
+            {
+              "label": "CO<sub>2</sub>: C +4, O −2",
+              "atoms": [
+                {
+                  "el": "C",
+                  "x": 0,
+                  "y": 0
+                },
+                {
+                  "el": "O",
+                  "x": -1.1,
+                  "y": 0,
+                  "lp": 2
+                },
+                {
+                  "el": "O",
+                  "x": 1.1,
+                  "y": 0,
+                  "lp": 2
+                }
+              ],
+              "bonds": [
+                [
+                  0,
+                  1,
+                  2
+                ],
+                [
+                  0,
+                  2,
+                  2
+                ]
+              ]
+            }
+          ]
+        }
+      ],
+      "covers": []
+    },
+    {
+      "heading": "The rules for assigning oxidation numbers",
+      "body": "<p>Use these in order; an earlier rule wins when two seem to conflict.</p><ol><li><b>Elements are 0.</b> Any atom in an uncombined element (Na, Fe, H<sub>2</sub>, O<sub>2</sub>, O<sub>3</sub>, S<sub>8</sub>, P<sub>4</sub>) is 0, because bonds between identical atoms split evenly.</li><li><b>Monatomic ions equal their charge.</b> Na<sup>+</sup> is +1, Ca<sup>2+</sup> is +2, Cl<sup>−</sup> is −1, S<sup>2−</sup> is −2. Group 1 metals are +1 and Group 2 metals +2 in their compounds.</li><li><b>Fluorine is −1</b> in all compounds: it is the most electronegative element, so it always wins its bonding electrons.</li><li><b>Hydrogen is +1</b> when bonded to nonmetals, but <b>−1</b> in metal hydrides such as NaH and CaH<sub>2</sub>, where H is the more electronegative partner.</li><li><b>Oxygen is −2</b> in most compounds, but <b>−1 in peroxides</b> (H<sub>2</sub>O<sub>2</sub>, Na<sub>2</sub>O<sub>2</sub>), where O–O bonds are split evenly, and positive when bonded to fluorine (OF<sub>2</sub>).</li><li><b>The sum rule.</b> The oxidation numbers of all atoms in a species add up to its overall charge: 0 for a neutral compound, the ion's charge for a polyatomic ion. Use it to find the one remaining unknown.</li></ol><p>The sum rule does most of the work. For the dichromate ion, Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>: let each Cr be <i>x</i>; then 2<i>x</i> + 7(−2) = −2, so 2<i>x</i> = 12 and <i>x</i> = +6. Always solve for <b>one</b> atom: the oxidation number of each Cr is +6, not +12.</p><p>Two subtleties. First, the same element can have different oxidation numbers in different compounds (nitrogen ranges from −3 in NH<sub>3</sub> to +5 in HNO<sub>3</sub>; see the table). Second, an oxidation number can come out as a fraction, which is an average over several atoms: in Fe<sub>3</sub>O<sub>4</sub>, 3<i>x</i> + 4(−2) = 0 gives <i>x</i> = +8/3, because the crystal contains Fe<sup>2+</sup> and Fe<sup>3+</sup> ions in a 1 : 2 ratio.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Oxidation number ladder for nitrogen and manganese. Nitrogen: −3 in NH3 and NH4+, 0 in N2, +1 in N2O, +2 in NO, +3 in HNO2 and NO2−, +4 in NO2, +5 in HNO3 and NO3−. Manganese: 0 in Mn, +2 in Mn2+, +4 in MnO2, +7 in MnO4−. Moving up the ladder is oxidation (electrons lost); moving down is reduction (electrons gained).",
+          "headers": [
+            "Oxidation number",
+            "Nitrogen species",
+            "Manganese species"
+          ],
+          "rows": [
+            [
+              "+7",
+              "—",
+              "MnO<sub>4</sub><sup>−</sup>"
+            ],
+            [
+              "+5",
+              "HNO<sub>3</sub>, NO<sub>3</sub><sup>−</sup>",
+              "—"
+            ],
+            [
+              "+4",
+              "NO<sub>2</sub>",
+              "MnO<sub>2</sub>"
+            ],
+            [
+              "+3",
+              "HNO<sub>2</sub>, NO<sub>2</sub><sup>−</sup>",
+              "—"
+            ],
+            [
+              "+2",
+              "NO",
+              "Mn<sup>2+</sup>"
+            ],
+            [
+              "+1",
+              "N<sub>2</sub>O",
+              "—"
+            ],
+            [
+              "0",
+              "N<sub>2</sub>",
+              "Mn"
+            ],
+            [
+              "−3",
+              "NH<sub>3</sub>, NH<sub>4</sub><sup>+</sup>",
+              "—"
+            ]
+          ],
+          "caption": "Moving up the ladder is oxidation (electrons lost); moving down is reduction (electrons gained). Each step of 1 is one electron per atom."
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Oxidation numbers are per atom. In Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> each Cr is +6; and an element such as O<sub>2</sub> or H<sub>2</sub> is 0, never −2 or +1."
+      },
+      "covers": []
+    },
+    {
+      "heading": "Reading a redox equation: oxidized, reduced, agents, electrons",
+      "body": "<p>Given any equation, the procedure is the same:</p><ol><li>Write the oxidation number above every atom on both sides.</li><li>Find the elements whose numbers change. The one that <b>increases</b> is oxidized; the one that <b>decreases</b> is reduced. (If none changes, the reaction is not redox.)</li><li>Name the agents. The <b>oxidizing agent</b> is the reactant that contains the element reduced: by taking electrons, it oxidizes the other reactant. The <b>reducing agent</b> is the reactant that contains the element oxidized. Name the whole species as written (MnO<sub>4</sub><sup>−</sup>, not Mn).</li><li>Count the electrons: (change per atom) × (number of atoms changing). The total lost must equal the total gained.</li></ol><p>Example: 5 Fe<sup>2+</sup> + MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> → 5 Fe<sup>3+</sup> + Mn<sup>2+</sup> + 4 H<sub>2</sub>O.</p><ul><li>Fe: +2 → +3, increase, so Fe<sup>2+</sup> is oxidized and is the reducing agent.</li><li>Mn: +7 (in MnO<sub>4</sub><sup>−</sup>: <i>x</i> + 4(−2) = −1) → +2, decrease, so MnO<sub>4</sub><sup>−</sup> is reduced and is the oxidizing agent.</li><li>H stays +1 and O stays −2: H<sup>+</sup> and H<sub>2</sub>O are needed to balance atoms but are neither oxidized nor reduced.</li><li>Electrons: 5 Fe × 1 = 5 lost; 1 Mn × 5 = 5 gained. Five electrons are transferred per equation as written.</li></ul><p>A note on the agents: the 2024 Course and Exam Description says the meanings of \"oxidizing agent\" and \"reducing agent\" will not themselves be assessed, but the terms are everywhere in textbooks, older exam questions and lab instructions, so learn them. The key phrase: <i>the oxidizing agent gets reduced</i>.</p>",
+      "callout": {
+        "kind": "exam",
+        "text": "When justifying, quote the numbers: \"Fe is oxidized because its oxidation number increases from +2 to +3.\" Saying only \"Fe loses electrons\" without the evidence may not earn the point."
+      },
+      "covers": []
+    },
+    {
+      "heading": "Half-reactions: writing each half of the transfer",
+      "body": "<p>Because oxidation and reduction are two halves of one event, it helps to write them separately as <b>half-reactions</b>, with the electrons shown explicitly:</p><p>Oxidation: Cu(s) → Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup><br>Reduction: Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s)</p><p>In an <b>oxidation half-reaction the electrons are a product</b> (they are lost, so they come out). In a <b>reduction half-reaction the electrons are a reactant</b> (they are gained, so they go in). A half-reaction must be balanced in <b>atoms</b> and in <b>charge</b>, and the electrons are what balance the charge. Check the copper half: left side 0, right side +2 + 2(−1) = 0. Check the silver half: left +1 + (−1) = 0, right 0.</p><p>Why bother splitting a reaction in two? Three reasons.</p><ul><li>The number of electrons in each half-reaction tells you directly how many electrons each species loses or gains, which is exactly what you need to balance the overall equation.</li><li>Complicated reactions in water (permanganate, dichromate, nitrate) are much easier to balance one half at a time.</li><li>In a battery (Unit 9) the two halves really do happen in different places: oxidation at one electrode, reduction at the other, with the electrons travelling through the wire between them. Half-reactions describe that physically.</li></ul>",
+      "callout": {
+        "kind": "tip",
+        "text": "Electrons on the right: oxidation. Electrons on the left: reduction. Check charge on each side of every half-reaction."
+      },
+      "covers": [
+        "4.9.A.1"
+      ]
+    },
+    {
+      "heading": "Balancing half-reactions in acidic solution",
+      "body": "<p>Many important redox reactions involve oxygen-containing ions such as MnO<sub>4</sub><sup>−</sup>, Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> and NO<sub>3</sub><sup>−</sup>. When MnO<sub>4</sub><sup>−</sup> is reduced to Mn<sup>2+</sup> in acidic solution, its four O atoms must go somewhere. Free O<sup>2−</sup> ions cannot exist in water, so the oxygen ends up in water molecules, and the hydrogen for those water molecules comes from the H<sup>+</sup> ions that make the solution acidic. That is why <b>H<sub>2</sub>O and H<sup>+</sup> are the only species you add</b> when balancing in acidic solution: they are the substances that are actually present in large amounts.</p><p>The method, in order (the table shows each step for MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup>):</p><ol><li>Write the skeleton: the species containing the element that changes, on each side.</li><li>Balance every atom other than O and H.</li><li>Balance O by adding H<sub>2</sub>O to the side that needs oxygen.</li><li>Balance H by adding H<sup>+</sup> to the side that needs hydrogen.</li><li>Balance charge by adding electrons to the more positive side.</li><li>Check: atoms balance, charges balance, and the number of electrons equals (change in oxidation number) × (number of atoms changing).</li></ol><p>The last check is powerful. Mn goes from +7 to +2, a gain of 5 electrons, and the charge balancing in step 5 independently gave 5 e<sup>−</sup>. When the two methods agree, the half-reaction is right.</p><p>Questions on the AP exam use acidic solutions. (For a basic solution you would first balance as if acidic, then add OH<sup>−</sup> to both sides to turn every H<sup>+</sup> into H<sub>2</sub>O; you are unlikely to need this.)</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Steps for balancing MnO4− to Mn2+ in acidic solution. Step 1 skeleton: MnO4− gives Mn2+. Step 2 balance Mn: already one on each side. Step 3 balance O with water: MnO4− gives Mn2+ plus 4 H2O. Step 4 balance H with H+: MnO4− plus 8 H+ gives Mn2+ plus 4 H2O. Step 5 balance charge: left side is +7 and right side +2, so add 5 electrons to the left: MnO4− plus 8 H+ plus 5 e− gives Mn2+ plus 4 H2O. Step 6 check: 5 electrons matches the change from +7 to +2.",
+          "headers": [
+            "Step",
+            "Half-reaction so far",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "1. Skeleton",
+              "MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup>",
+              "Mn changes from +7 to +2"
+            ],
+            [
+              "2. Atoms other than O, H",
+              "MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup>",
+              "1 Mn on each side already"
+            ],
+            [
+              "3. O with H<sub>2</sub>O",
+              "MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O",
+              "4 O on the left need 4 H<sub>2</sub>O on the right"
+            ],
+            [
+              "4. H with H<sup>+</sup>",
+              "MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O",
+              "8 H on the right need 8 H<sup>+</sup> on the left"
+            ],
+            [
+              "5. Charge with e<sup>−</sup>",
+              "MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e<sup>−</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O",
+              "left −1 + 8 = +7, right +2: add 5 e<sup>−</sup> to the left"
+            ],
+            [
+              "6. Check",
+              "atoms: Mn 1, O 4, H 8 each side; charge +2 = +2",
+              "5 e<sup>−</sup> = 1 Mn × (7 − 2)"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Acidic solution: balance the main element, then O with H<sub>2</sub>O, then H with H<sup>+</sup>, then charge with electrons, in that order."
+      },
+      "covers": [
+        "4.9.A.1"
+      ]
+    },
+    {
+      "heading": "Combining half-reactions into the overall equation",
+      "body": "<p>An overall redox equation never shows free electrons, because every electron released by the oxidation is taken up by the reduction. To combine two half-reactions:</p><ol><li>Multiply each half-reaction by a whole number so that <b>electrons lost = electrons gained</b> (use the least common multiple of the two electron numbers).</li><li>Add the two half-reactions.</li><li>Cancel the electrons, and cancel any H<sub>2</sub>O, H<sup>+</sup> or other species that appear on both sides.</li><li>Check atoms and total charge on each side.</li></ol><p>Iron(II) with permanganate:</p><p>Oxidation: Fe<sup>2+</sup> → Fe<sup>3+</sup> + e<sup>−</sup>   (×5)<br>Reduction: MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e<sup>−</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O   (×1)</p><p>The oxidation gives 1 electron, the reduction takes 5, so multiply the oxidation by 5. Add and cancel 5 e<sup>−</sup>:</p><p>5 Fe<sup>2+</sup>(aq) + MnO<sub>4</sub><sup>−</sup>(aq) + 8 H<sup>+</sup>(aq) → 5 Fe<sup>3+</sup>(aq) + Mn<sup>2+</sup>(aq) + 4 H<sub>2</sub>O(l)</p><p>Check charge: left 5(+2) + (−1) + 8(+1) = +17; right 5(+3) + (+2) = +17. Check atoms: 5 Fe, 1 Mn, 4 O, 8 H on each side. Balanced.</p><p>Why multiply instead of just adding? Without the factor of 5, the left side would supply 1 electron while the right side demanded 5: the equation would describe electrons vanishing out of nowhere. Balancing the electrons is the same as balancing the charge of the overall equation, which is why an equation like Fe<sup>3+</sup> + Sn<sup>2+</sup> → Fe<sup>2+</sup> + Sn<sup>4+</sup> (atoms fine, but +5 on the left and +6 on the right) is wrong, and 2 Fe<sup>3+</sup> + Sn<sup>2+</sup> → 2 Fe<sup>2+</sup> + Sn<sup>4+</sup> (+8 = +8) is right.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "The final equation must contain no electrons and must balance in total charge as well as atoms."
+      },
+      "covers": [
+        "4.9.A.1"
+      ]
+    },
+    {
+      "heading": "Counting electrons: stoichiometry, titrations and cells",
+      "body": "<p>The balanced equation is a set of mole ratios like any other (topic 4.5), and the electron count adds one more: the <b>number of electrons transferred</b>, <i>n</i>, is the number of electrons cancelled when the half-reactions were added. For 5 Fe<sup>2+</sup> + MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> → …, <i>n</i> = 5 mol of electrons per mole of reaction as written: 5 mol e<sup>−</sup> per mol MnO<sub>4</sub><sup>−</sup>, 1 mol e<sup>−</sup> per mol Fe<sup>2+</sup>.</p><p>This matters in three places.</p><ul><li><b>Redox titrations</b> (topic 4.6). Potassium permanganate is a favorite titrant because it is its own indicator: MnO<sub>4</sub><sup>−</sup> is deep purple while Mn<sup>2+</sup> is nearly colorless, so each drop's purple color vanishes as long as Fe<sup>2+</sup> remains to reduce the permanganate, and the first drop past the equivalence point leaves a lasting pink color. The mole ratio from the balanced equation (5 Fe<sup>2+</sup> : 1 MnO<sub>4</sub><sup>−</sup>) converts the titrant volume into the amount of analyte.</li><li><b>Mass changes in metal displacement.</b> In Cu + 2 Ag<sup>+</sup> → Cu<sup>2+</sup> + 2 Ag, each mole of copper that dissolves deposits two moles of silver, because the electrons must match.</li><li><b>Electrochemistry</b> (Unit 9). The <i>n</i> in ΔG° = −<i>n</i>FE° and in Faraday's-law calculations is exactly this number of electrons transferred, found from the balanced half-reactions.</li></ul><p>The common thread: electrons are conserved, so moles of electrons lost by the reducing agent equal moles of electrons gained by the oxidizing agent. That single idea connects the oxidation numbers, the half-reactions, the coefficients and the calculation.</p>",
+      "covers": [
+        "4.9.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Sum rule for oxidation numbers",
+      "eq": "Σ (number of atoms × oxidation number) = overall charge of the species",
+      "meaning": "the sum runs over every atom in the formula; overall charge = 0 for a neutral molecule or compound, or the ion's charge (for example −2 for SO<sub>4</sub><sup>2−</sup>)",
+      "why": "<p>Imagine actually carrying out the bookkeeping of the previous section: every bonding pair is handed to one atom or split evenly, and every lone pair stays put. No electron is added or removed; they are only assigned. So the sum of the pretend charges of all the atoms must equal the real total charge of the species. For a neutral molecule the assigned electrons exactly match the total valence electrons, and the oxidation numbers add to zero; for an ion with charge −2 there are two extra electrons somewhere, and the oxidation numbers add to −2.</p><p>That makes the sum rule an equation with one unknown whenever you know the oxidation numbers of all the other atoms (usually O = −2 and H = +1). Set it up, solve for one atom, and remember to multiply each known value by the number of atoms of that element.</p>",
+      "when": "Always true. Use it after fixing the atoms covered by the earlier rules (elements 0, F −1, O −2 except peroxides, H +1 except metal hydrides). If two different elements are both unknown, you need more information (a Lewis structure or a known ion charge).",
+      "forms": [
+        "oxidation number of the unknown atom = [overall charge − Σ(known contributions)] ÷ (number of unknown atoms)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Find the oxidation number of S in the sulfate ion, SO<sub>4</sub><sup>2−</sup>.</p>",
+          "setup": "<p><i>x</i> + 4(−2) = −2, so <i>x</i> = −2 + 8</p>",
+          "result": "S = +6"
+        },
+        {
+          "situation": "<p>Find the oxidation number of Mn in the permanganate ion, MnO<sub>4</sub><sup>−</sup>.</p>",
+          "setup": "<p><i>x</i> + 4(−2) = −1, so <i>x</i> = −1 + 8</p>",
+          "result": "Mn = +7"
+        },
+        {
+          "situation": "<p>Find the oxidation number of N in the ammonium ion, NH<sub>4</sub><sup>+</sup>.</p>",
+          "setup": "<p><i>x</i> + 4(+1) = +1, so <i>x</i> = +1 − 4</p>",
+          "result": "N = −3"
+        },
+        {
+          "situation": "<p>Find the oxidation number of C in the oxalate ion, C<sub>2</sub>O<sub>4</sub><sup>2−</sup> (two C atoms).</p>",
+          "setup": "<p>2<i>x</i> + 4(−2) = −2, so 2<i>x</i> = 6</p>",
+          "result": "each C = +3"
+        },
+        {
+          "situation": "<p>Find the oxidation number of O in hydrogen peroxide, H<sub>2</sub>O<sub>2</sub>, from the sum rule (do not assume −2).</p>",
+          "setup": "<p>2(+1) + 2<i>x</i> = 0, so 2<i>x</i> = −2</p>",
+          "result": "O = −1 (a peroxide)"
+        },
+        {
+          "situation": "<p>Find the average oxidation number of Fe in magnetite, Fe<sub>3</sub>O<sub>4</sub>.</p>",
+          "setup": "<p>3<i>x</i> + 4(−2) = 0, so 3<i>x</i> = 8</p>",
+          "result": "Fe = +8/3 (an average of one Fe<sup>2+</sup> and two Fe<sup>3+</sup>)"
+        }
+      ]
+    },
+    {
+      "name": "Electrons in a half-reaction",
+      "eq": "electrons = (change in oxidation number per atom) × (number of atoms that change)",
+      "meaning": "change = |final − initial| oxidation number of the element that is oxidized or reduced; electrons appear on the product side of an oxidation and on the reactant side of a reduction",
+      "why": "<p>An oxidation number counts electrons: one unit up means one electron lost (in the bookkeeping sense), one unit down means one gained. So an atom going from +7 to +2 has gained 5 electrons, and if two atoms make the same change, twice as many electrons are involved. Multiplying the change per atom by the number of atoms gives the electrons in the half-reaction.</p><p>You can find the same number a second way, from charge: once atoms are balanced, the electrons added must make the total charge equal on both sides, so electrons = (charge on the more positive side) − (charge on the other side). Because both methods count the same electrons, they must agree, and that agreement is the best check that a half-reaction is correct. In the permanganate table, the oxidation-number method gives 1 × (7 − 2) = 5 and the charge method gives (+7) − (+2) = 5.</p>",
+      "when": "Use for any half-reaction. Count only the atoms of the element that actually changes oxidation number (not O or H when they stay −2 and +1). Balance the atoms of that element first, so the count of changing atoms is right.",
+      "forms": [
+        "electrons = (total charge of the more positive side) − (total charge of the other side), after atoms are balanced"
+      ],
+      "setups": [
+        {
+          "situation": "<p>How many electrons appear in the half-reaction Fe<sup>2+</sup> → Fe<sup>3+</sup>, and on which side?</p>",
+          "setup": "<p>Fe: +2 → +3, change 1 × 1 atom = 1; increase, so oxidation: electrons on the right.</p>",
+          "result": "Fe<sup>2+</sup> → Fe<sup>3+</sup> + e<sup>−</sup>"
+        },
+        {
+          "situation": "<p>Dichromate is reduced to chromium(III) in acidic solution: Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> → Cr<sup>3+</sup>. How many electrons are gained?</p>",
+          "setup": "<p>Balance Cr first: Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> → 2 Cr<sup>3+</sup>. Cr: +6 → +3, change 3 × 2 atoms = 6. Charge check after adding 7 H<sub>2</sub>O and 14 H<sup>+</sup>: left −2 + 14 = +12, right 2(+3) = +6, difference 6.</p>",
+          "result": "Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14 H<sup>+</sup> + 6 e<sup>−</sup> → 2 Cr<sup>3+</sup> + 7 H<sub>2</sub>O"
+        },
+        {
+          "situation": "<p>Oxalate is oxidized to carbon dioxide: C<sub>2</sub>O<sub>4</sub><sup>2−</sup> → CO<sub>2</sub>. How many electrons are lost?</p>",
+          "setup": "<p>Balance C: C<sub>2</sub>O<sub>4</sub><sup>2−</sup> → 2 CO<sub>2</sub>. C: +3 → +4, change 1 × 2 atoms = 2. Charge: left −2, right 0, so 2 e<sup>−</sup> go on the right.</p>",
+          "result": "C<sub>2</sub>O<sub>4</sub><sup>2−</sup> → 2 CO<sub>2</sub> + 2 e<sup>−</sup>"
+        },
+        {
+          "situation": "<p>Nitrate is reduced to nitrogen monoxide in acidic solution: NO<sub>3</sub><sup>−</sup> → NO. Write the balanced half-reaction.</p>",
+          "setup": "<p>N: +5 → +2, so 3 e<sup>−</sup> gained. O: add 2 H<sub>2</sub>O on the right. H: add 4 H<sup>+</sup> on the left. Charge: left −1 + 4 − 3 = 0, right 0.</p>",
+          "result": "NO<sub>3</sub><sup>−</sup> + 4 H<sup>+</sup> + 3 e<sup>−</sup> → NO + 2 H<sub>2</sub>O"
+        }
+      ]
+    },
+    {
+      "name": "Electron balance when combining half-reactions",
+      "eq": "(electrons per oxidation half) × <i>m</i> = (electrons per reduction half) × <i>r</i> = <i>n</i>",
+      "meaning": "<i>m</i>, <i>r</i> = the smallest whole numbers that multiply the oxidation and reduction half-reactions; <i>n</i> = electrons transferred in the overall equation (the least common multiple of the two electron numbers)",
+      "why": "<p>Free electrons cannot accumulate in a beaker: every electron one species gives up is taken by another at the same moment. So in the overall reaction the total electrons produced by the oxidation half must equal the total consumed by the reduction half. If the oxidation releases 2 electrons per Cu atom and the reduction uses 1 per Ag<sup>+</sup> ion, then two Ag<sup>+</sup> must be reduced for every Cu oxidized. In general, the smallest multipliers that make the two electron totals equal are found from the least common multiple, and that common total is <i>n</i>, the number of electrons transferred.</p><p>Once the electrons match, adding the half-reactions makes them cancel exactly, and the overall equation is automatically balanced in charge as well as atoms. The table shows the multipliers for four reactions.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Multipliers for combining half-reactions. Cu to Cu2+ loses 2 electrons and Ag+ to Ag gains 1: multiply 1 and 2, n equals 2. Al to Al3+ loses 3 and Cu2+ to Cu gains 2: multiply 2 and 3, n equals 6. Fe2+ to Fe3+ loses 1 and MnO4− to Mn2+ gains 5: multiply 5 and 1, n equals 5. Fe2+ to Fe3+ loses 1 and Cr2O7 2− to 2 Cr3+ gains 6: multiply 6 and 1, n equals 6.",
+          "headers": [
+            "Oxidation (e<sup>−</sup> lost)",
+            "Reduction (e<sup>−</sup> gained)",
+            "Multipliers",
+            "<i>n</i>"
+          ],
+          "rows": [
+            [
+              "Cu → Cu<sup>2+</sup> (2)",
+              "Ag<sup>+</sup> → Ag (1)",
+              "×1, ×2",
+              "2"
+            ],
+            [
+              "Al → Al<sup>3+</sup> (3)",
+              "Cu<sup>2+</sup> → Cu (2)",
+              "×2, ×3",
+              "6"
+            ],
+            [
+              "Fe<sup>2+</sup> → Fe<sup>3+</sup> (1)",
+              "MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup> (5)",
+              "×5, ×1",
+              "5"
+            ],
+            [
+              "Fe<sup>2+</sup> → Fe<sup>3+</sup> (1)",
+              "Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> → 2 Cr<sup>3+</sup> (6)",
+              "×6, ×1",
+              "6"
+            ]
+          ]
+        }
+      ],
+      "when": "Use whenever you combine half-reactions. After adding, also cancel species (H<sub>2</sub>O, H<sup>+</sup>) that appear on both sides, and reduce the coefficients only if every one is divisible by a common factor.",
+      "setups": [
+        {
+          "situation": "<p>Combine Al → Al<sup>3+</sup> + 3 e<sup>−</sup> and Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu.</p>",
+          "setup": "<p>LCM of 3 and 2 is 6: oxidation × 2, reduction × 3. 2 Al → 2 Al<sup>3+</sup> + 6 e<sup>−</sup>; 3 Cu<sup>2+</sup> + 6 e<sup>−</sup> → 3 Cu.</p>",
+          "result": "2 Al(s) + 3 Cu<sup>2+</sup>(aq) → 2 Al<sup>3+</sup>(aq) + 3 Cu(s); <i>n</i> = 6; charge +6 = +6"
+        },
+        {
+          "situation": "<p>Dichromate oxidizes iron(II) in acidic solution. Combine Fe<sup>2+</sup> → Fe<sup>3+</sup> + e<sup>−</sup> with Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14 H<sup>+</sup> + 6 e<sup>−</sup> → 2 Cr<sup>3+</sup> + 7 H<sub>2</sub>O.</p>",
+          "setup": "<p>Oxidation × 6, reduction × 1, then add and cancel 6 e<sup>−</sup>. Charge: left 6(+2) − 2 + 14 = +24; right 2(+3) + 6(+3) = +24.</p>",
+          "result": "Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 6 Fe<sup>2+</sup> + 14 H<sup>+</sup> → 2 Cr<sup>3+</sup> + 6 Fe<sup>3+</sup> + 7 H<sub>2</sub>O; <i>n</i> = 6"
+        },
+        {
+          "situation": "<p>Permanganate oxidizes oxalate in acidic solution. Combine C<sub>2</sub>O<sub>4</sub><sup>2−</sup> → 2 CO<sub>2</sub> + 2 e<sup>−</sup> with MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e<sup>−</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O.</p>",
+          "setup": "<p>LCM of 2 and 5 is 10: oxidation × 5, reduction × 2. Charge: left 2(−1) + 5(−2) + 16 = +4; right 2(+2) = +4.</p>",
+          "result": "2 MnO<sub>4</sub><sup>−</sup> + 5 C<sub>2</sub>O<sub>4</sub><sup>2−</sup> + 16 H<sup>+</sup> → 2 Mn<sup>2+</sup> + 10 CO<sub>2</sub> + 8 H<sub>2</sub>O; <i>n</i> = 10"
+        },
+        {
+          "situation": "<p>Copper metal dissolves in nitric acid, producing NO gas. Combine Cu → Cu<sup>2+</sup> + 2 e<sup>−</sup> with NO<sub>3</sub><sup>−</sup> + 4 H<sup>+</sup> + 3 e<sup>−</sup> → NO + 2 H<sub>2</sub>O.</p>",
+          "setup": "<p>LCM of 2 and 3 is 6: oxidation × 3, reduction × 2. Charge: left 2(−1) + 8 = +6; right 3(+2) = +6.</p>",
+          "result": "3 Cu + 2 NO<sub>3</sub><sup>−</sup> + 8 H<sup>+</sup> → 3 Cu<sup>2+</sup> + 2 NO + 4 H<sub>2</sub>O; <i>n</i> = 6"
+        }
+      ]
+    },
+    {
+      "name": "Redox stoichiometry through the electron count",
+      "eq": "mol e<sup>−</sup> lost by the reducing agent = mol e<sup>−</sup> gained by the oxidizing agent",
+      "meaning": "mol e<sup>−</sup> for a species = (mol of the species) × (electrons per formula unit from its half-reaction); equivalently, use the coefficients of the balanced overall equation as mole ratios",
+      "why": "<p>This is electron conservation written in moles. The half-reaction tells you how many electrons one particle of each species gives or takes; multiplying by the moles of that species gives the moles of electrons. Since none are created or lost, the two must be equal, and solving that equality gives the amount of one reactant from the amount of the other.</p><p>It is the same answer you get from the coefficients of the balanced equation (5 Fe<sup>2+</sup> : 1 MnO<sub>4</sub><sup>−</sup> follows from 1 electron per Fe<sup>2+</sup> and 5 per MnO<sub>4</sub><sup>−</sup>), but thinking in electrons lets you go straight from the half-reactions to the ratio without writing the whole equation. It is the basis of redox titrations (topic 4.6) and, with charge, of electrolysis calculations (Unit 9).</p>",
+      "when": "Use for any redox reaction once you know the electrons per formula unit in each half-reaction. Ignore spectator ions such as K<sup>+</sup> in KMnO<sub>4</sub>: count the moles of the species that actually reacts (MnO<sub>4</sub><sup>−</sup>).",
+      "forms": [
+        "mol oxidizing agent = (mol reducing agent × e<sup>−</sup> lost per unit) ÷ (e<sup>−</sup> gained per unit)",
+        "ratio of moles = inverse ratio of electrons per unit"
+      ],
+      "setups": [
+        {
+          "situation": "<p>20.00 mL of 0.0200 M KMnO<sub>4</sub> is needed to oxidize all the Fe<sup>2+</sup> in 25.00 mL of a solution. What is [Fe<sup>2+</sup>]?</p>",
+          "setup": "<p>mol MnO<sub>4</sub><sup>−</sup> = 0.02000 L × 0.0200 M = 4.000 × 10<sup>−4</sup> mol<br>mol e<sup>−</sup> = 5 × 4.000 × 10<sup>−4</sup> = 2.000 × 10<sup>−3</sup> mol = mol Fe<sup>2+</sup> (1 e<sup>−</sup> each)<br>[Fe<sup>2+</sup>] = 2.000 × 10<sup>−3</sup> mol ÷ 0.02500 L</p>",
+          "result": "[Fe<sup>2+</sup>] = 0.0800 M"
+        },
+        {
+          "situation": "<p>2.00 g of aluminum reacts completely with excess Cu<sup>2+</sup>(aq). How many moles of electrons are transferred, and what mass of copper forms?</p>",
+          "setup": "<p>mol Al = 2.00 g ÷ 26.98 g/mol = 0.07413 mol; mol e<sup>−</sup> = 3 × 0.07413 = 0.2224 mol<br>mol Cu = 0.2224 ÷ 2 = 0.1112 mol; mass = 0.1112 mol × 63.55 g/mol</p>",
+          "result": "0.222 mol e<sup>−</sup>; 7.07 g Cu"
+        },
+        {
+          "situation": "<p>What mass of sodium oxalate, Na<sub>2</sub>C<sub>2</sub>O<sub>4</sub> (134.00 g/mol), reacts with 22.50 mL of 0.0200 M KMnO<sub>4</sub> in acidic solution?</p>",
+          "setup": "<p>mol MnO<sub>4</sub><sup>−</sup> = 0.02250 L × 0.0200 M = 4.50 × 10<sup>−4</sup> mol; mol e<sup>−</sup> = 5 × 4.50 × 10<sup>−4</sup> = 2.25 × 10<sup>−3</sup> mol<br>mol C<sub>2</sub>O<sub>4</sub><sup>2−</sup> = 2.25 × 10<sup>−3</sup> ÷ 2 = 1.125 × 10<sup>−3</sup> mol; mass = 1.125 × 10<sup>−3</sup> mol × 134.00 g/mol</p>",
+          "result": "0.151 g Na<sub>2</sub>C<sub>2</sub>O<sub>4</sub>"
+        },
+        {
+          "situation": "<p>A copper wire loses 0.0500 mol of Cu into silver nitrate solution. How many moles of silver are deposited?</p>",
+          "setup": "<p>mol e<sup>−</sup> = 2 × 0.0500 = 0.100 mol; each Ag<sup>+</sup> gains 1 e<sup>−</sup>, so mol Ag = 0.100 ÷ 1</p>",
+          "result": "0.100 mol Ag"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "oxidation",
+      "def": "Loss of electrons by a species, shown by an increase in oxidation number."
+    },
+    {
+      "term": "reduction",
+      "def": "Gain of electrons by a species, shown by a decrease in oxidation number."
+    },
+    {
+      "term": "oxidation number",
+      "def": "The charge an atom would have if every bonding pair were assigned entirely to the more electronegative atom (pairs between identical atoms split evenly); a bookkeeping tool, not a real charge."
+    },
+    {
+      "term": "oxidizing agent",
+      "def": "The reactant that is reduced; it accepts electrons and so causes the other reactant to be oxidized."
+    },
+    {
+      "term": "reducing agent",
+      "def": "The reactant that is oxidized; it donates electrons and so causes the other reactant to be reduced."
+    },
+    {
+      "term": "half-reaction",
+      "def": "An equation showing only the oxidation or only the reduction part of a redox reaction, with electrons written explicitly; balanced in atoms and charge."
+    },
+    {
+      "term": "oxidation half-reaction",
+      "def": "A half-reaction in which electrons appear as a product, such as Zn → Zn<sup>2+</sup> + 2 e<sup>−</sup>."
+    },
+    {
+      "term": "reduction half-reaction",
+      "def": "A half-reaction in which electrons appear as a reactant, such as Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu."
+    },
+    {
+      "term": "electrons transferred (<i>n</i>)",
+      "def": "The number of electrons lost by the oxidized species and gained by the reduced species in the balanced overall equation, equal to the electrons cancelled when the half-reactions are added."
+    },
+    {
+      "term": "peroxide",
+      "def": "A compound containing an O–O single bond, such as H<sub>2</sub>O<sub>2</sub> or Na<sub>2</sub>O<sub>2</sub>, in which oxygen has oxidation number −1."
+    },
+    {
+      "term": "metal hydride",
+      "def": "A compound of a metal with hydrogen, such as NaH, in which hydrogen has oxidation number −1."
+    },
+    {
+      "term": "disproportionation",
+      "def": "A redox reaction in which the same element is both oxidized and reduced, such as 2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub>."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Analyze a redox equation completely",
+      "problem": "<p>For the reaction Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>(aq) + 6 I<sup>−</sup>(aq) + 14 H<sup>+</sup>(aq) → 2 Cr<sup>3+</sup>(aq) + 3 I<sub>2</sub>(aq) + 7 H<sub>2</sub>O(l), identify the species oxidized and reduced, the oxidizing and reducing agents, and the number of electrons transferred. Verify that the equation is balanced.</p>",
+      "steps": [
+        "<p>Assign oxidation numbers. In Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>: 2<i>x</i> + 7(−2) = −2, so Cr = +6. Cr<sup>3+</sup> is +3. I<sup>−</sup> is −1; I in I<sub>2</sub> (an element) is 0. H is +1 and O is −2 throughout.</p>",
+        "<p>Find the changes. I: −1 → 0, an increase, so I<sup>−</sup> is <b>oxidized</b>. Cr: +6 → +3, a decrease, so Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> is <b>reduced</b>.</p>",
+        "<p>Name the agents. The reactant that is reduced, Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>, is the oxidizing agent; the reactant that is oxidized, I<sup>−</sup>, is the reducing agent.</p>",
+        "<p>Count electrons. Lost: 6 I atoms × 1 = 6. Gained: 2 Cr atoms × 3 = 6. They match: <i>n</i> = 6.</p>",
+        "<p>Check atoms: Cr 2 = 2; O 7 = 7; H 14 = 14; I 6 = 6. Check charge: left (−2) + 6(−1) + 14(+1) = +6; right 2(+3) = +6. Balanced.</p>"
+      ],
+      "answer": "I<sup>−</sup> is oxidized (reducing agent), Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> is reduced (oxidizing agent), 6 electrons are transferred, and the equation is balanced (+6 = +6)."
+    },
+    {
+      "title": "Balance copper in nitric acid by half-reactions",
+      "problem": "<p>Copper metal reacts with nitrate ions in acidic solution to form Cu<sup>2+</sup> ions and NO gas. Write the balanced half-reactions and the balanced net ionic equation.</p>",
+      "steps": [
+        "<p>Identify the changes. Cu: 0 → +2 (oxidized). N: +5 in NO<sub>3</sub><sup>−</sup> (<i>x</i> + 3(−2) = −1) → +2 in NO (reduced).</p>",
+        "<p>Oxidation half-reaction: Cu → Cu<sup>2+</sup>. Atoms balance; charge is 0 on the left and +2 on the right, so add 2 e<sup>−</sup> to the right: Cu → Cu<sup>2+</sup> + 2 e<sup>−</sup>.</p>",
+        "<p>Reduction skeleton: NO<sub>3</sub><sup>−</sup> → NO. N is balanced. O: 3 on the left, 1 on the right, so add 2 H<sub>2</sub>O to the right: NO<sub>3</sub><sup>−</sup> → NO + 2 H<sub>2</sub>O.</p>",
+        "<p>H: 4 on the right, so add 4 H<sup>+</sup> to the left: NO<sub>3</sub><sup>−</sup> + 4 H<sup>+</sup> → NO + 2 H<sub>2</sub>O. Charge: left −1 + 4 = +3, right 0, so add 3 e<sup>−</sup> to the left: NO<sub>3</sub><sup>−</sup> + 4 H<sup>+</sup> + 3 e<sup>−</sup> → NO + 2 H<sub>2</sub>O. Check: N +5 → +2 is 3 electrons. ✓</p>",
+        "<p>Match electrons. The LCM of 2 and 3 is 6: multiply the oxidation by 3 and the reduction by 2. 3 Cu → 3 Cu<sup>2+</sup> + 6 e<sup>−</sup>; 2 NO<sub>3</sub><sup>−</sup> + 8 H<sup>+</sup> + 6 e<sup>−</sup> → 2 NO + 4 H<sub>2</sub>O.</p>",
+        "<p>Add and cancel 6 e<sup>−</sup>: 3 Cu(s) + 2 NO<sub>3</sub><sup>−</sup>(aq) + 8 H<sup>+</sup>(aq) → 3 Cu<sup>2+</sup>(aq) + 2 NO(g) + 4 H<sub>2</sub>O(l).</p>",
+        "<p>Final check. Atoms: Cu 3, N 2, O 6, H 8 on each side. Charge: left 2(−1) + 8(+1) = +6; right 3(+2) = +6. ✓</p>"
+      ],
+      "answer": "3 Cu(s) + 2 NO<sub>3</sub><sup>−</sup>(aq) + 8 H<sup>+</sup>(aq) → 3 Cu<sup>2+</sup>(aq) + 2 NO(g) + 4 H<sub>2</sub>O(l), with 6 electrons transferred."
+    },
+    {
+      "title": "Iron in an ore by permanganate titration",
+      "problem": "<p>A 0.2000 g sample of an iron ore is dissolved in acid and all of its iron is converted to Fe<sup>2+</sup>. Titration requires 28.50 mL of 0.0200 M KMnO<sub>4</sub> to reach the pale pink end point. Calculate the mass percent of iron in the ore.</p>",
+      "steps": [
+        "<p>What do I know? Volume and molarity of MnO<sub>4</sub><sup>−</sup>, mass of sample. What do I need? Mass of Fe. Which relationship? The balanced redox equation (or electron balance) links mol MnO<sub>4</sub><sup>−</sup> to mol Fe<sup>2+</sup>; molar mass links mol Fe to grams.</p>",
+        "<p>The balanced equation, from the half-reactions: 5 Fe<sup>2+</sup> + MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> → 5 Fe<sup>3+</sup> + Mn<sup>2+</sup> + 4 H<sub>2</sub>O. Each MnO<sub>4</sub><sup>−</sup> takes 5 electrons and each Fe<sup>2+</sup> gives 1, so the ratio is 5 Fe<sup>2+</sup> : 1 MnO<sub>4</sub><sup>−</sup>.</p>",
+        "<p>mol MnO<sub>4</sub><sup>−</sup> = 0.02850 L × 0.0200 mol/L = 5.70 × 10<sup>−4</sup> mol.</p>",
+        "<p>mol Fe<sup>2+</sup> = 5 × 5.70 × 10<sup>−4</sup> mol = 2.85 × 10<sup>−3</sup> mol.</p>",
+        "<p>mass Fe = 2.85 × 10<sup>−3</sup> mol × 55.85 g/mol = 0.159 g.</p>",
+        "<p>mass percent Fe = (0.159 g ÷ 0.2000 g) × 100 = 79.6%.</p>"
+      ],
+      "answer": "79.6% Fe by mass."
+    },
+    {
+      "title": "An AP-style justification: is this redox equation balanced?",
+      "problem": "<p>A student writes Fe<sup>3+</sup>(aq) + Sn<sup>2+</sup>(aq) → Fe<sup>2+</sup>(aq) + Sn<sup>4+</sup>(aq) and says it is balanced because the atoms balance. Explain why the equation is not correctly balanced, in terms of electrons, and write the correct equation.</p>",
+      "steps": [
+        "<p><b>Claim:</b> the equation is not balanced, because the electrons lost do not equal the electrons gained (equivalently, the charge does not balance).</p>",
+        "<p><b>Evidence:</b> half-reactions: Sn<sup>2+</sup> → Sn<sup>4+</sup> + 2 e<sup>−</sup> (oxidation: Sn +2 → +4) and Fe<sup>3+</sup> + e<sup>−</sup> → Fe<sup>2+</sup> (reduction: Fe +3 → +2). As written, Sn loses 2 electrons but Fe gains only 1. The charges also differ: left +3 + 2 = +5, right +2 + 4 = +6.</p>",
+        "<p><b>Reasoning:</b> electrons are conserved, so the reduction must take up both electrons released by each Sn<sup>2+</sup>. Multiply the iron half-reaction by 2 and add: 2 Fe<sup>3+</sup>(aq) + Sn<sup>2+</sup>(aq) → 2 Fe<sup>2+</sup>(aq) + Sn<sup>4+</sup>(aq). Charge check: +8 = +8.</p>"
+      ],
+      "answer": "Not balanced: Sn<sup>2+</sup> loses 2 e<sup>−</sup> but one Fe<sup>3+</sup> gains only 1 (charge +5 ≠ +6); correct equation 2 Fe<sup>3+</sup> + Sn<sup>2+</sup> → 2 Fe<sup>2+</sup> + Sn<sup>4+</sup>."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Calling the species that is oxidized the oxidizing agent.",
+      "right": "The oxidizing agent causes oxidation of something else, so it is itself reduced; the species oxidized is the reducing agent."
+    },
+    {
+      "wrong": "Balancing atoms but not charge, as in Fe<sup>3+</sup> + Sn<sup>2+</sup> → Fe<sup>2+</sup> + Sn<sup>4+</sup>.",
+      "right": "Equalize the electrons with multipliers; check that total charge is the same on both sides: 2 Fe<sup>3+</sup> + Sn<sup>2+</sup> → 2 Fe<sup>2+</sup> + Sn<sup>4+</sup> (+8 = +8)."
+    },
+    {
+      "wrong": "Giving the total for all atoms as the oxidation number: Cr in Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> is +12.",
+      "right": "Solve for one atom: 2<i>x</i> + 7(−2) = −2 gives <i>x</i> = +6 for each Cr."
+    },
+    {
+      "wrong": "Assigning O = −2 in O<sub>2</sub> or H = +1 in H<sub>2</sub>.",
+      "right": "Any atom in an uncombined element is 0."
+    },
+    {
+      "wrong": "Always assigning O = −2, even in H<sub>2</sub>O<sub>2</sub>.",
+      "right": "In peroxides O is −1; let the sum rule decide when H is +1 and the compound is neutral."
+    },
+    {
+      "wrong": "Putting electrons on the reactant side of an oxidation half-reaction.",
+      "right": "Oxidation releases electrons, so they are products: Zn → Zn<sup>2+</sup> + 2 e<sup>−</sup>. Reduction takes them in: Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu."
+    },
+    {
+      "wrong": "Adding half-reactions without first matching the electrons, or leaving electrons in the final equation.",
+      "right": "Multiply to the least common multiple of the electron numbers, add, then cancel all electrons."
+    },
+    {
+      "wrong": "Balancing O in acidic solution by adding O<sub>2</sub> or O<sup>2−</sup>.",
+      "right": "Use H<sub>2</sub>O to balance O and H<sup>+</sup> to balance H; these are what is actually present in acidic water."
+    },
+    {
+      "wrong": "Saying the reaction transfers 1 electron because each Fe<sup>2+</sup> loses 1, in 5 Fe<sup>2+</sup> + MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> → ….",
+      "right": "<i>n</i> is the total transferred in the equation as written: 5 Fe × 1 = 5 = 1 Mn × 5."
+    }
+  ],
+  "details": [
+    "Electrons are a product in an oxidation half-reaction and a reactant in a reduction half-reaction.",
+    "The final redox equation contains no free electrons and has the same total charge on both sides (often not zero).",
+    "H<sup>+</sup> and H<sub>2</sub>O are added only to balance atoms; their H (+1) and O (−2) are not oxidized or reduced.",
+    "O is −1 in peroxides (H<sub>2</sub>O<sub>2</sub>, Na<sub>2</sub>O<sub>2</sub>); H is −1 in metal hydrides (NaH, CaH<sub>2</sub>); F is always −1 in compounds.",
+    "Oxidation numbers can be fractions (Fe in Fe<sub>3</sub>O<sub>4</sub> is +8/3; S in S<sub>4</sub>O<sub>6</sub><sup>2−</sup> is +5/2): they are averages.",
+    "The same element can be both oxidized and reduced in one reaction (disproportionation): 2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub>.",
+    "Oxidation numbers are written with the sign first (+2, −3); ionic charges are written with the number first (2+, 3−).",
+    "Group 1 metals are +1 and Group 2 metals +2 in all their compounds; aluminum is +3.",
+    "KMnO<sub>4</sub> titrations need no added indicator: purple MnO<sub>4</sub><sup>−</sup> is reduced to nearly colorless Mn<sup>2+</sup>, so the first lasting pink tint marks the end point.",
+    "In KMnO<sub>4</sub> or K<sub>2</sub>Cr<sub>2</sub>O<sub>7</sub> the K<sup>+</sup> ions are spectators; the species reduced is MnO<sub>4</sub><sup>−</sup> or Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>.",
+    "The <i>n</i> in ΔG° = −<i>n</i>FE° (Unit 9) is the number of electrons transferred in the balanced equation as written.",
+    "The 2024 CED says the meanings of \"oxidizing agent\" and \"reducing agent\" will not be assessed, but textbooks and older exams use them: the oxidizing agent is reduced.",
+    "AP redox balancing uses acidic solution (add H<sub>2</sub>O and H<sup>+</sup>); in a basic solution you would add OH<sup>−</sup> to both sides afterward to convert H<sup>+</sup> to H<sub>2</sub>O."
+  ],
+  "exam": "<p>Multiple-choice questions ask you to assign an oxidation number (often in a polyatomic ion such as Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>, MnO<sub>4</sub><sup>−</sup> or S<sub>2</sub>O<sub>3</sub><sup>2−</sup>), to identify the species oxidized or reduced, to give the number of electrons transferred in a balanced equation, or to choose the correctly balanced half-reaction or overall equation; the wrong choices typically balance atoms but not charge, or put electrons on the wrong side.</p><p>Free-response questions frequently give two half-reactions (often from a table of reduction potentials in an electrochemistry question) and ask you to write the balanced overall equation, or ask you to justify which species is oxidized. To earn the points: show the electron multipliers, leave no electrons in the final equation, check atoms and charge, and when justifying, cite the specific oxidation numbers that change (\"the oxidation number of Mn decreases from +7 to +2, so MnO<sub>4</sub><sup>−</sup> is reduced\"). Redox titration data (topic 4.6) and electrolysis questions (Unit 9) rely on the electron ratio from these equations.</p>",
+  "checks": [
+    {
+      "q": "<p>What is the oxidation number of sulfur in the thiosulfate ion, S<sub>2</sub>O<sub>3</sub><sup>2−</sup>?</p>",
+      "choices": [
+        "+2",
+        "+4",
+        "−2",
+        "+6"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. 2<i>x</i> + 3(−2) = −2, so 2<i>x</i> = 4 and each S is +2 (an average over the two S atoms).",
+        "This is the total for both S atoms (2<i>x</i> = 4); the oxidation number is per atom, so divide by 2.",
+        "This assumes S is −2 as in a sulfide ion; in thiosulfate S is bonded to more electronegative oxygen, and the sum rule gives a positive value.",
+        "This would make the sum 2(+6) + 3(−2) = +6, not the ion's charge of −2; the sum must equal the overall charge."
+      ]
+    },
+    {
+      "q": "<p>In the reaction 2 Fe<sup>3+</sup>(aq) + 2 I<sup>−</sup>(aq) → 2 Fe<sup>2+</sup>(aq) + I<sub>2</sub>(aq), which species is the oxidizing agent?</p>",
+      "choices": [
+        "I<sup>−</sup>",
+        "Fe<sup>3+</sup>",
+        "Fe<sup>2+</sup>",
+        "I<sub>2</sub>"
+      ],
+      "answer": 1,
+      "rationales": [
+        "I<sup>−</sup> goes from −1 to 0, so it is oxidized; the species oxidized is the reducing agent, not the oxidizing agent.",
+        "Correct. Fe<sup>3+</sup> goes from +3 to +2, so it is reduced; the reactant that is reduced is the oxidizing agent because it accepts the electrons.",
+        "Fe<sup>2+</sup> is a product; an agent is a reactant. Fe<sup>2+</sup> is what the oxidizing agent becomes.",
+        "I<sub>2</sub> is a product (formed when iodide is oxidized); agents are reactants."
+      ]
+    },
+    {
+      "q": "<p>Which half-reaction is correctly balanced in acidic solution?</p>",
+      "choices": [
+        "Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14 H<sup>+</sup> + 6 e<sup>−</sup> → 2 Cr<sup>3+</sup> + 7 H<sub>2</sub>O",
+        "Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14 H<sup>+</sup> + 3 e<sup>−</sup> → 2 Cr<sup>3+</sup> + 7 H<sub>2</sub>O",
+        "Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup> + 14 H<sup>+</sup> → 2 Cr<sup>3+</sup> + 7 H<sub>2</sub>O + 6 e<sup>−</sup>"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Atoms balance, and charge balances: left −2 + 14 − 6 = +6, right 2(+3) = +6. Two Cr atoms each gain 3 electrons.",
+        "With 3 e<sup>−</sup> the left side is −2 + 14 − 3 = +9, not +6. Each of the two Cr atoms gains 3 electrons, so 6 are needed.",
+        "Cr goes from +6 to +3, which is reduction, so electrons must be reactants; with electrons on the right the charges are +12 and 0."
+      ]
+    },
+    {
+      "q": "<p>When the half-reactions Zn → Zn<sup>2+</sup> + 2 e<sup>−</sup> and Ag<sup>+</sup> + e<sup>−</sup> → Ag are combined, what is the balanced equation?</p>",
+      "choices": [
+        "Zn + Ag<sup>+</sup> → Zn<sup>2+</sup> + Ag",
+        "Zn + 2 Ag<sup>+</sup> → Zn<sup>2+</sup> + 2 Ag",
+        "2 Zn + Ag<sup>+</sup> → 2 Zn<sup>2+</sup> + Ag",
+        "Zn + 2 Ag<sup>+</sup> + 2 e<sup>−</sup> → Zn<sup>2+</sup> + 2 Ag"
+      ],
+      "answer": 1,
+      "rationales": [
+        "Atoms balance but charge does not (+1 versus +2): Zn gives 2 electrons while one Ag<sup>+</sup> accepts only 1.",
+        "Correct. The silver half-reaction is doubled so 2 electrons lost equal 2 gained; charge +2 = +2.",
+        "This multiplies the wrong half-reaction: 2 Zn would release 4 electrons, but one Ag<sup>+</sup> takes 1 (charge +1 versus +4).",
+        "Electrons must cancel when the half-reactions are added; an overall equation never contains free electrons."
+      ]
+    },
+    {
+      "q": "<p>In 2 MnO<sub>4</sub><sup>−</sup> + 5 C<sub>2</sub>O<sub>4</sub><sup>2−</sup> + 16 H<sup>+</sup> → 2 Mn<sup>2+</sup> + 10 CO<sub>2</sub> + 8 H<sub>2</sub>O, how many electrons are transferred in the equation as written?</p>",
+      "choices": [
+        "5",
+        "2",
+        "10"
+      ],
+      "answer": 2,
+      "rationales": [
+        "5 is the number gained by one MnO<sub>4</sub><sup>−</sup>; the equation has two MnO<sub>4</sub><sup>−</sup>, so 2 × 5 electrons are gained.",
+        "2 is the number lost by one oxalate ion; five oxalate ions react, losing 5 × 2 electrons.",
+        "Correct. Mn: 2 atoms × (7 − 2) = 10 gained; C: 10 atoms × (4 − 3) = 10 lost. <i>n</i> = 10."
+      ]
+    }
+  ],
+  "summary": [
+    "Oxidation is loss of electrons (oxidation number increases); reduction is gain of electrons (oxidation number decreases); they always occur together with equal numbers of electrons.",
+    "An oxidation number is the charge an atom would have if every bonding pair went to the more electronegative atom; the numbers in a species add up to its charge.",
+    "The oxidizing agent is the reactant that is reduced; the reducing agent is the reactant that is oxidized.",
+    "Half-reactions show the electrons explicitly: products in oxidation, reactants in reduction, and each half balances in atoms and charge.",
+    "In acidic solution balance the main element, then O with H<sub>2</sub>O, then H with H<sup>+</sup>, then charge with electrons.",
+    "Combine half-reactions by multiplying until electrons lost equal electrons gained, then add and cancel; the result has no electrons and balances in atoms and charge.",
+    "The number of electrons transferred, <i>n</i>, gives mole ratios for redox stoichiometry and titrations and is the <i>n</i> used in Unit 9."
+  ]
+}

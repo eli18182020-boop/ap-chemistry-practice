@@ -1,0 +1,863 @@
+{
+ "kind": "lesson",
+ "topic": "5.11",
+ "minutes": 30,
+ "hook": "A bottle of hydrogen peroxide can sit in a cabinet for months, yet the same liquid foams violently within seconds when it touches a cut (the enzyme catalase) or a pinch of potassium iodide. Nothing is heated and the catalyst is not used up. How can a substance that ends the reaction unchanged make it go thousands of times faster?",
+ "goals": [
+  "Explain, at the particle level, how a catalyst increases the rate of a reaction by providing a new mechanism with a lower activation energy or more effective collisions",
+  "Identify a catalyst in a mechanism and explain why its net concentration stays constant",
+  "Predict when a catalyst appears in the rate law",
+  "Explain how enzymes and other binding catalysts, acid–base catalysts and surface catalysts change the mechanism",
+  "Represent a catalyzed and an uncatalyzed pathway on an energy profile and a Maxwell–Boltzmann diagram, and state what a catalyst does not change"
+ ],
+ "builds": [
+  "5.5",
+  "5.6",
+  "5.7",
+  "5.8",
+  "5.10"
+ ],
+ "sections": [
+  {
+   "heading": "What a catalyst is (and is not)",
+   "body": "<p>A <b>catalyst</b> is a substance that increases the rate of a reaction without being consumed overall. Three features define it:</p><ul><li>It <b>takes part</b> in the reaction. It reacts in one elementary step and is <b>regenerated</b> in a later step, so the same particle can be used over and over.</li><li>It is <b>not in the overall equation</b>, because it cancels when the steps are added (topic 5.7). It is often written over the arrow instead.</li><li>It is present at the end in the same amount as at the start, so a small amount can convert a large amount of reactant.</li></ul><p>Catalysts are sorted by phase. A <b>homogeneous catalyst</b> is in the same phase as the reactants, for example aqueous I<sup>−</sup> or H<sup>+</sup> in an aqueous reaction, or gaseous Cl atoms in the destruction of ozone. A <b>heterogeneous catalyst</b> is in a different phase, almost always a solid surface in contact with gases or liquids, such as the platinum and rhodium in a car's catalytic converter or the iron used to make ammonia. <b>Enzymes</b> are the protein catalysts of living things.</p><p>Equally important is what a catalyst is <i>not</i>. It does not heat the mixture, does not give the particles more kinetic energy and does not change the temperature. It does not supply energy at all. It changes the <b>path</b>: the sequence of elementary steps by which reactants become products. Everything else in this lesson follows from that one idea.</p>",
+   "callout": {
+    "kind": "key",
+    "text": "A catalyst works by changing the mechanism: it opens a different reaction pathway, takes part in it, and is regenerated at the end."
+   },
+   "covers": [
+    "5.11.A.2"
+   ]
+  },
+  {
+   "heading": "Why a new pathway is faster: more effective collisions",
+   "body": "<p>From the collision model (topic 5.5), a collision leads to reaction only if it has at least the activation energy and the correct orientation. The rate depends on the number of such <b>effective collisions</b> per second. A catalyst can increase that number in two ways.</p><ol><li><b>A pathway with a lower activation energy.</b> At a given temperature the particles have the same spread of energies with or without the catalyst; the Maxwell–Boltzmann curve does not change. What changes is the threshold. With a lower E<sub>a</sub>, the dividing line moves to the left, so a much larger fraction of collisions has enough energy to get over the barrier. Compare the shaded areas in the two diagrams below: same curve, more molecules past the line.</li><li><b>Better orientation.</b> A catalyst that holds a reactant in place (on a surface or in an enzyme's active site) makes more of the collisions line up the right atoms, so more of them are effective even when the energy requirement is similar.</li></ol><p>How big is the effect? The decomposition of H<sub>2</sub>O<sub>2</sub> has an activation energy of roughly 75 kJ/mol; with iodide as the catalyst the pathway's barrier is roughly 56 kJ/mol. That reduction of about 19 kJ/mol makes the reaction roughly 2000 times faster at room temperature. You will not be asked to calculate such factors; just remember that a modest drop in E<sub>a</sub> has a large effect, because only the high-energy tail of the distribution can react.</p><p>A full explanation on the exam links all the levels: the catalyst provides a different mechanism, that mechanism has a lower activation energy, so at the same temperature a greater fraction of collisions has enough energy to react, so the rate increases.</p>",
+   "figures": [
+    {
+     "type": "mb",
+     "alt": "Maxwell–Boltzmann distribution of kinetic energies at one temperature without a catalyst. A dashed threshold line at the uncatalyzed activation energy is far out on the right tail; only a small area under the curve to the right of it is shaded.",
+     "xLabel": "Kinetic energy",
+     "yLabel": "Number of molecules",
+     "curves": [
+      {
+       "label": "Same temperature",
+       "peak": 1.0
+      }
+     ],
+     "ea": {
+      "at": 2.4,
+      "label": "E<sub>a</sub> (uncatalyzed)",
+      "shade": true
+     }
+    },
+    {
+     "type": "mb",
+     "alt": "The same Maxwell–Boltzmann curve at the same temperature with a catalyst. The threshold line at the lower catalyzed activation energy is further to the left, so a much larger area to the right of it is shaded.",
+     "xLabel": "Kinetic energy",
+     "yLabel": "Number of molecules",
+     "curves": [
+      {
+       "label": "Same temperature",
+       "peak": 1.0
+      }
+     ],
+     "ea": {
+      "at": 1.4,
+      "label": "E<sub>a</sub> (catalyzed)",
+      "shade": true
+     }
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Do not write that a catalyst gives the molecules more energy or makes them collide more often. The energies and the collision frequency are unchanged; the energy required is lower, so more of the existing collisions succeed."
+   },
+   "covers": [
+    "5.11.A.1"
+   ]
+  },
+  {
+   "heading": "The catalyst inside the mechanism",
+   "body": "<p>Here is the iodide-catalyzed decomposition of hydrogen peroxide, 2 H<sub>2</sub>O<sub>2</sub>(aq) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g):</p><ul><li>Step 1 (slow): H<sub>2</sub>O<sub>2</sub> + I<sup>−</sup> → H<sub>2</sub>O + IO<sup>−</sup></li><li>Step 2 (fast): H<sub>2</sub>O<sub>2</sub> + IO<sup>−</sup> → H<sub>2</sub>O + O<sub>2</sub> + I<sup>−</sup></li></ul><p>Track the iodide. It is <b>consumed in step 1</b> and <b>regenerated in step 2</b>, so it cancels from the overall equation and its total amount at the end equals the amount at the start. IO<sup>−</sup> is the opposite: made in step 1, used in step 2. It is a <b>new intermediate</b> that exists only because the catalyst opened a new pathway. The rule for telling them apart: a catalyst appears first as a reactant, an intermediate first as a product.</p><p>Because each I<sup>−</sup> is regenerated as quickly as the fast step allows, the <b>net concentration of the catalyst stays constant</b> during the reaction, even though individual iodide ions are being used and re-formed all the time.</p><p>Notice also where the catalyst is consumed: <b>in the rate-determining step</b>. This is common, because the catalyst's job is to open a new route around the old bottleneck, so the catalyst usually takes part in the slowest step of the new route. Then, by topic 5.8, it appears in the rate law: rate = k[H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>]. More catalyst means a faster reaction, even though the catalyst is not used up. A catalyst that reacts only in a fast step after the slow step would not appear in the rate law.</p><p>The energy profile shows the two pathways between the same start and end: the uncatalyzed reaction as one tall hump, the catalyzed reaction as two lower humps with the IO<sup>−</sup> intermediate in the valley between them.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Qualitative energy profile for hydrogen peroxide decomposition. The uncatalyzed pathway (solid) is a single tall hump from the reactants down to the lower products. The catalyzed pathway (dashed) starts and ends at the same levels but has two lower humps with a valley between them where the IO− intermediate is.",
+     "yLabel": "Potential energy",
+     "path": [
+      {
+       "e": 0,
+       "label": "2 H<sub>2</sub>O<sub>2</sub>"
+      },
+      {
+       "ts": 75
+      },
+      {
+       "e": -98,
+       "label": "2 H<sub>2</sub>O + O<sub>2</sub>"
+      }
+     ],
+     "path2": [
+      {
+       "e": 0
+      },
+      {
+       "ts": 56
+      },
+      {
+       "e": -25,
+       "label": "IO<sup>−</sup> intermediate"
+      },
+      {
+       "ts": 15
+      },
+      {
+       "e": -98
+      }
+     ],
+     "pathLabel": "Uncatalyzed",
+     "path2Label": "Catalyzed by I<sup>−</sup>"
+    }
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "Catalyst: reactant first, product later (cancels, present at the end). Intermediate: product first, reactant later (cancels, gone at the end)."
+   },
+   "covers": [
+    "5.11.A.2"
+   ]
+  },
+  {
+   "heading": "What a catalyst does not change",
+   "body": "<p>Because a catalyst only changes the path between the same reactants and the same products, everything that depends only on the start and the end stays the same.</p><ul><li><b>ΔH is unchanged.</b> The reactants and products have the same energies with or without the catalyst; on the profile both pathways start and end at the same levels (topic 5.10).</li><li><b>Forward and reverse activation energies drop by the same amount.</b> Lowering the top of the barrier while the two ends stay put shortens the climb from both sides equally, so the catalyst speeds up the reverse reaction as much as the forward reaction (by the same factor).</li><li><b>The equilibrium position and K are unchanged</b> (Unit 7). Since both directions are sped up equally, the catalyst makes the system reach equilibrium sooner but does not shift it. The <b>amount of product</b> obtained at the end is the same; it is just obtained faster.</li><li><b>A catalyst cannot make a thermodynamically unfavorable reaction favorable</b> (Unit 9). It can only speed up a reaction that would already happen on its own, however slowly.</li></ul><p>The table summarizes what changes and what does not.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "What a catalyst changes and does not change. Changes: the mechanism (new elementary steps and intermediates), the activation energy (lower), the rate constant k and the rate (larger), the time to reach equilibrium (shorter). Does not change: the energies of reactants and products, ΔH, the equilibrium constant K and equilibrium amounts, the final amount of product, the temperature and the Maxwell–Boltzmann distribution, the overall balanced equation.",
+     "headers": [
+      "Changed by a catalyst",
+      "Not changed by a catalyst"
+     ],
+     "rows": [
+      [
+       "Mechanism: new elementary steps and new intermediates",
+       "Overall balanced equation"
+      ],
+      [
+       "Activation energy (lower, forward and reverse by the same amount)",
+       "Energies of reactants and products, so ΔH"
+      ],
+      [
+       "Rate constant k and the rate (larger)",
+       "Temperature and the Maxwell–Boltzmann distribution"
+      ],
+      [
+       "Time needed to reach equilibrium (shorter)",
+       "K, the equilibrium amounts and the final amount of product"
+      ]
+     ]
+    }
+   ],
+   "covers": []
+  },
+  {
+   "heading": "Catalysts that bind the reactants: enzymes",
+   "body": "<p>Many catalysts work by <b>binding</b> a reactant. Enzymes are the most important example. An enzyme is a large protein with a pocket, the <b>active site</b>, whose shape and charges fit one particular reactant, called the <b>substrate</b> (S). The mechanism has new steps:</p><ul><li>E + S ⇌ ES (the substrate binds to the enzyme)</li><li>ES → E + P (the bound substrate reacts and the product is released, freeing the enzyme)</li></ul><p>The <b>enzyme–substrate complex</b>, ES, is a <b>new intermediate in which the catalyst is bound to the reactant</b>. The enzyme is consumed in the first step and regenerated in the second, exactly like I<sup>−</sup> with peroxide.</p><p>Why is the bound pathway faster? While S is held in the active site:</p><ul><li>the reacting groups are held in the <b>correct orientation</b> (and, if two substrates bind, close to each other), so nearly every encounter is a good one instead of a lucky one;</li><li>the active site can stretch or polarize particular bonds and <b>stabilize the transition state</b>, so the reaction of the bound substrate has a <b>lower activation energy</b>.</li></ul><p>On the energy profile the enzyme pathway replaces one tall hump with lower humps and a valley for ES. Because each active site fits only certain substrates, enzymes are highly specific, and because their shape depends on weak interactions, they work best in a limited range of temperature and pH. The same binding idea applies to non-biological catalysts, such as metal ions that hold a reactant in place.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Energy profile in kJ/mol comparing an uncatalyzed reaction, one hump from 0 up to 100 and down to −20, with an enzyme-catalyzed pathway (dashed) that rises over a small hump at 30 into a valley at −15 labeled ES complex, then over a second hump at 45 down to the same products at −20.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "E + S"
+      },
+      {
+       "ts": 100
+      },
+      {
+       "e": -20,
+       "label": "E + P"
+      }
+     ],
+     "path2": [
+      {
+       "e": 0
+      },
+      {
+       "ts": 30
+      },
+      {
+       "e": -15,
+       "label": "ES complex"
+      },
+      {
+       "ts": 45
+      },
+      {
+       "e": -20
+      }
+     ],
+     "pathLabel": "Uncatalyzed",
+     "path2Label": "Enzyme-catalyzed"
+    }
+   ],
+   "covers": [
+    "5.11.A.3"
+   ]
+  },
+  {
+   "heading": "Acid–base catalysis: a proton opens a new path",
+   "body": "<p>In <b>acid–base catalysis</b> a reactant (or an intermediate) <b>gains or loses a proton</b>. The proton transfer forms or breaks a covalent bond, which creates a <b>new intermediate</b> and therefore <b>new elementary steps</b>. Acid catalysts donate H<sup>+</sup> (as H<sub>3</sub>O<sup>+</sup> in water); base catalysts remove H<sup>+</sup>.</p><p>Example: concentrated acid catalyzes the decomposition of formic acid into carbon monoxide and water, HCOOH → CO + H<sub>2</sub>O. A proposed mechanism:</p><ol><li>HCOOH + H<sup>+</sup> ⇌ HCOOH<sub>2</sub><sup>+</sup> (fast; the OH oxygen gains a proton)</li><li>HCOOH<sub>2</sub><sup>+</sup> → HCO<sup>+</sup> + H<sub>2</sub>O (slow; the protonated group leaves as a water molecule)</li><li>HCO<sup>+</sup> → CO + H<sup>+</sup> (fast; the proton is released)</li></ol><p>Why does the proton help? Without it, the C–OH bond would have to break to release OH<sup>−</sup>, a poor leaving group, which requires a lot of energy. After protonation, the same bond breaks to release a neutral H<sub>2</sub>O molecule, which is much easier: a lower activation energy. H<sup>+</sup> is consumed in step 1 and regenerated in step 3, so it is the catalyst; HCOOH<sub>2</sub><sup>+</sup> and HCO<sup>+</sup> are the new intermediates.</p><p>Because step 1 is a fast equilibrium before the slow step, the pre-equilibrium method (topic 5.9) predicts rate = k[HCOOH][H<sup>+</sup>]. That is the signature of acid catalysis: <b>the rate depends on [H<sup>+</sup>], and so on pH</b>, although H<sup>+</sup> does not appear in the overall equation. Many reactions of organic molecules in water, and many enzyme steps, are acid- or base-catalyzed in this way.</p>",
+   "callout": {
+    "kind": "exam",
+    "text": "To show a species is a catalyst in a mechanism, point to the step where it is consumed and the later step where it is regenerated; to show how it speeds the reaction, name the new intermediate and the lower activation energy of the new path."
+   },
+   "covers": [
+    "5.11.A.4"
+   ]
+  },
+  {
+   "heading": "Surface catalysis: reactions on a solid",
+   "body": "<p>In <b>surface (heterogeneous) catalysis</b> a reactant or an intermediate <b>binds to the surface</b> of a solid, often a transition metal, or forms a covalent bond with surface atoms. The bound species are new intermediates, and the reaction proceeds by new elementary steps on the surface. The hydrogenation of ethene on nickel or platinum, C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>(g) → C<sub>2</sub>H<sub>6</sub>(g), shows the typical stages in the table.</p><p>The key step is the first one. The H–H bond is strong (about 436 kJ/mol), so breaking it in a gas-phase collision is very difficult. When H<sub>2</sub> lands on the metal, new H–metal bonds form as the H–H bond breaks, so the energy cost is largely paid back at the same moment. The bound H atoms are then ready to react, one at a time, with ethene held flat on the surface nearby: lower barriers and good orientation at once.</p><p>The figure is a top view of the metal surface: the large circles are metal atoms and the small circles are H atoms that came from H<sub>2</sub> molecules and are now bonded to the surface, waiting for an ethene molecule.</p><p>Two practical consequences: a solid catalyst works only at its <b>surface</b>, so finely divided powders or porous materials with a large surface area are used; and substances that bind too strongly to the surface (catalyst “poisons”, such as lead or sulfur compounds for a catalytic converter) block the sites and stop the catalysis. A catalytic converter uses surface catalysis to turn CO and NO into CO<sub>2</sub> and N<sub>2</sub>; the Haber process uses an iron surface to break the N≡N triple bond on the way to NH<sub>3</sub>.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Stages of surface catalysis for the hydrogenation of ethene on a metal. 1 Adsorption: H2 and C2H4 bind to the metal surface. 2 Bond breaking: the H–H bond breaks and each H atom forms a bond to the metal. 3 Reaction on the surface: bound H atoms add one at a time to the bound ethene, forming a bound C2H5 intermediate and then C2H6. 4 Desorption: ethane leaves the surface, freeing the sites for new molecules.",
+     "headers": [
+      "Stage",
+      "What happens",
+      "New bound intermediate"
+     ],
+     "rows": [
+      [
+       "1. Adsorption",
+       "H<sub>2</sub> and C<sub>2</sub>H<sub>4</sub> bind to the metal surface",
+       "H<sub>2</sub>, C<sub>2</sub>H<sub>4</sub> on the surface"
+      ],
+      [
+       "2. Bond breaking",
+       "The H–H bond breaks as two H–metal bonds form",
+       "H atoms bonded to the metal"
+      ],
+      [
+       "3. Reaction on the surface",
+       "Bound H atoms add one at a time to the bound ethene",
+       "C<sub>2</sub>H<sub>5</sub> bonded to the metal"
+      ],
+      [
+       "4. Desorption",
+       "C<sub>2</sub>H<sub>6</sub> leaves; the surface sites are free again",
+       "none (catalyst regenerated)"
+      ]
+     ]
+    },
+    {
+     "type": "lattice",
+     "alt": "Top view of a metal surface: a square grid of 4 rows of 6 large metal atoms (Pt), with 6 small H atoms bonded in the hollows between metal atoms at scattered positions.",
+     "atoms": {
+      "M": {
+       "label": "Pt",
+       "size": 1.0,
+       "tone": 1
+      },
+      "H": {
+       "label": "H",
+       "size": 0.45,
+       "tone": 4
+      }
+     },
+     "rows": [
+      "M M M M M M",
+      "M M M M M M",
+      "M M M M M M",
+      "M M M M M M"
+     ],
+     "interstitial": [
+      {
+       "r": 0.5,
+       "c": 0.5,
+       "a": "H"
+      },
+      {
+       "r": 0.5,
+       "c": 1.5,
+       "a": "H"
+      },
+      {
+       "r": 1.5,
+       "c": 3.5,
+       "a": "H"
+      },
+      {
+       "r": 2.5,
+       "c": 1.5,
+       "a": "H"
+      },
+      {
+       "r": 2.5,
+       "c": 4.5,
+       "a": "H"
+      },
+      {
+       "r": 1.5,
+       "c": 4.5,
+       "a": "H"
+      }
+     ]
+    }
+   ],
+   "covers": [
+    "5.11.A.5"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "A catalyst lowers the forward and reverse barriers equally",
+   "eq": "E<sub>a</sub>(forward) − E<sub>a</sub>(reverse) = ΔH for both pathways, so E<sub>a</sub>(reverse, catalyzed) = E<sub>a</sub>(forward, catalyzed) − ΔH",
+   "meaning": "E<sub>a</sub> in kJ/mol, measured from the reactant level (forward) or the product level (reverse) to the peak of a one-hump pathway; ΔH = E(products) − E(reactants) in kJ/mol, the same with and without the catalyst",
+   "why": "<p>Draw both pathways on one diagram. The catalyst cannot move the reactant level or the product level, because those are the energies of the same substances; it can only lower the peak. Call the drop in the peak X. The forward climb, peak − reactants, becomes X smaller. The reverse climb, peak − products, also becomes X smaller. Both barriers drop by exactly the same amount, and their difference, which is ΔH, does not change.</p><p>That one picture explains three facts the exam uses: ΔH is unchanged, the reverse reaction is catalyzed just as much as the forward one, and therefore the equilibrium is reached faster but not shifted.</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Energy profile in kJ/mol: uncatalyzed path (solid) from reactants at 0 to a peak at 120 to products at −40; catalyzed path (dashed) from 0 to a peak at 70 to −40. Arrow F spans 0 to 120 (uncatalyzed forward barrier); arrow Fc spans 0 to 70 (catalyzed forward barrier); arrow ΔH spans 0 to −40, the same for both.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 120
+      },
+      {
+       "e": -40,
+       "label": "Products"
+      }
+     ],
+     "path2": [
+      {
+       "e": 0
+      },
+      {
+       "ts": 70
+      },
+      {
+       "e": -40
+      }
+     ],
+     "pathLabel": "Uncatalyzed",
+     "path2Label": "Catalyzed",
+     "arrows": [
+      {
+       "label": "F",
+       "from": 0,
+       "to": 120,
+       "at": 0.12
+      },
+      {
+       "label": "Fc",
+       "from": 0,
+       "to": 70,
+       "at": 0.3
+      },
+      {
+       "label": "ΔH",
+       "from": 0,
+       "to": -40,
+       "at": 0.95
+      }
+     ]
+    }
+   ],
+   "when": "Use it to compare a one-hump uncatalyzed pathway with a one-hump catalyzed pathway. If the catalyzed pathway has several humps, treat each step separately (topic 5.10). ΔH is the same for both pathways in every case.",
+   "forms": [
+    "E<sub>a</sub>(reverse) = E<sub>a</sub>(forward) − ΔH",
+    "ΔH = E<sub>a</sub>(forward) − E<sub>a</sub>(reverse)",
+    "drop in E<sub>a</sub>(reverse) = drop in E<sub>a</sub>(forward)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Uncatalyzed: E<sub>a</sub>(forward) = 120 kJ/mol, ΔH = −40 kJ/mol. Find the uncatalyzed reverse barrier. (Unknown: reverse E<sub>a</sub>.)</p>",
+     "setup": "<p>E<sub>a</sub>(reverse) = 120 − (−40) = 120 + 40</p>",
+     "result": "160 kJ/mol"
+    },
+    {
+     "situation": "<p>A catalyst lowers the forward barrier of the same reaction to 70 kJ/mol. Find the catalyzed reverse barrier and the drop in each barrier.</p>",
+     "setup": "<p>E<sub>a</sub>(reverse, cat) = 70 − (−40) = 110 kJ/mol; drops: 120 − 70 and 160 − 110</p>",
+     "result": "110 kJ/mol; both barriers drop by 50 kJ/mol"
+    },
+    {
+     "situation": "<p>An endothermic reaction has ΔH = +30 kJ/mol. With a catalyst, its reverse barrier is 45 kJ/mol. Find the catalyzed forward barrier. (Unknown: forward E<sub>a</sub>.)</p>",
+     "setup": "<p>E<sub>a</sub>(forward) = ΔH + E<sub>a</sub>(reverse) = 30 + 45</p>",
+     "result": "75 kJ/mol"
+    },
+    {
+     "situation": "<p>A reaction has E<sub>a</sub>(forward) = 95 kJ/mol and E<sub>a</sub>(reverse) = 150 kJ/mol without a catalyst. A catalyst lowers the forward barrier by 35 kJ/mol. Find ΔH and both catalyzed barriers.</p>",
+     "setup": "<p>ΔH = 95 − 150 = −55 kJ/mol; forward: 95 − 35; reverse: 150 − 35</p>",
+     "result": "ΔH = −55 kJ/mol (unchanged); catalyzed barriers 60 and 115 kJ/mol"
+    }
+   ]
+  },
+  {
+   "name": "The catalyst in the rate law",
+   "eq": "rate = k[S][catalyst] = k′[S], with k′ = k[catalyst]",
+   "meaning": "Case shown: the catalyst is a reactant of the rate-determining step S + catalyst → …; rate in M/s; [S] = reactant (substrate) concentration (M); [catalyst] in M (constant during the run); k in M<sup>−1</sup>·s<sup>−1</sup>; k′ = effective first-order rate constant (s<sup>−1</sup>)",
+   "why": "<p>Topic 5.8 says the rate law comes from the slow step. If the catalyst is a reactant of that step, it is in the slow step's rate law like any other reactant: the slow step is a collision between S and a catalyst particle, so its rate is proportional to [S] and to [catalyst]. Double the amount of catalyst and there are twice as many catalyst particles for S to meet, so the rate doubles, even though the catalyst is not used up.</p><p>Now combine this with the fact that the <b>net concentration of the catalyst is constant</b>. During one run [catalyst] does not change, so k[catalyst] is a constant too. The reaction then behaves exactly like a first-order reaction in S with the effective rate constant k′ = k[catalyst]. All the first-order tools of topic 5.3 apply, including a constant half-life t<sub>½</sub> = 0.693/k′. The graph shows it: with the catalyst at a higher concentration, the same amount of S disappears faster, and each curve has its own constant half-life.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Concentration of H2O2 versus time for two runs that are first order in H2O2. With [I−] = 0.050 M (k′ = 7.5 × 10^−4 per second), [H2O2] falls from 0.80 M to 0.40 M at 924 s and 0.20 M at 1848 s. With [I−] = 0.100 M (k′ = 1.5 × 10^−3 per second), it falls twice as fast: 0.40 M at 462 s, 0.20 M at 924 s, 0.10 M at 1386 s and 0.05 M at 1848 s.",
+     "xLabel": "Time (s)",
+     "yLabel": "[H<sub>2</sub>O<sub>2</sub>] (M)",
+     "x": {
+      "min": 0,
+      "max": 2000,
+      "ticks": [
+       0,
+       500,
+       1000,
+       1500,
+       2000
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 0.8,
+      "ticks": [
+       0,
+       0.2,
+       0.4,
+       0.6,
+       0.8
+      ]
+     },
+     "series": [
+      {
+       "name": "[I<sup>−</sup>] = 0.050 M",
+       "pts": [
+        [
+         0,
+         0.8
+        ],
+        [
+         231,
+         0.6727
+        ],
+        [
+         462,
+         0.5657
+        ],
+        [
+         693,
+         0.4757
+        ],
+        [
+         924,
+         0.4
+        ],
+        [
+         1155,
+         0.3364
+        ],
+        [
+         1386,
+         0.2828
+        ],
+        [
+         1617,
+         0.2378
+        ],
+        [
+         1848,
+         0.2
+        ],
+        [
+         2000,
+         0.1782
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "[I<sup>−</sup>] = 0.100 M",
+       "pts": [
+        [
+         0,
+         0.8
+        ],
+        [
+         231,
+         0.5657
+        ],
+        [
+         462,
+         0.4
+        ],
+        [
+         693,
+         0.2828
+        ],
+        [
+         924,
+         0.2
+        ],
+        [
+         1155,
+         0.1414
+        ],
+        [
+         1386,
+         0.1
+        ],
+        [
+         1617,
+         0.0707
+        ],
+        [
+         1848,
+         0.05
+        ],
+        [
+         2000,
+         0.0398
+        ]
+       ],
+       "mode": "curve",
+       "dash": true
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "Use when the catalyst is a reactant of the rate-determining step (or of a fast equilibrium before it, topic 5.9). A catalyst that reacts only after the slow step does not appear. A catalyst that acts on a surface or as a saturated enzyme can follow other patterns; the exam gives you the data or the mechanism.",
+   "forms": [
+    "k′ = k[catalyst]",
+    "k = rate/([S][catalyst])",
+    "t<sub>½</sub> = 0.693/k′ = 0.693/(k[catalyst])"
+   ],
+   "setups": [
+    {
+     "situation": "<p>For iodide-catalyzed peroxide decomposition, rate = k[H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>] with k = 1.5 × 10<sup>−2</sup> M<sup>−1</sup>·s<sup>−1</sup> at a certain temperature. Find the rate when [H<sub>2</sub>O<sub>2</sub>] = 0.40 M and [I<sup>−</sup>] = 0.010 M. (Unknown: the rate.)</p>",
+     "setup": "<p>rate = (1.5 × 10<sup>−2</sup> M<sup>−1</sup>·s<sup>−1</sup>)(0.40 M)(0.010 M)</p>",
+     "result": "6.0 × 10<sup>−5</sup> M/s"
+    },
+    {
+     "situation": "<p>In two trials with [H<sub>2</sub>O<sub>2</sub>] = 0.40 M, the rate is 6.0 × 10<sup>−5</sup> M/s with [I<sup>−</sup>] = 0.010 M and 1.2 × 10<sup>−4</sup> M/s with [I<sup>−</sup>] = 0.020 M. Find the order in the catalyst. (Method of initial rates.)</p>",
+     "setup": "<p>(1.2 × 10<sup>−4</sup>)/(6.0 × 10<sup>−5</sup>) = 2.0 = 2<sup>n</sup></p>",
+     "result": "n = 1: first order in I<sup>−</sup>, as the slow step predicts"
+    },
+    {
+     "situation": "<p>With [I<sup>−</sup>] held at 0.050 M, find the effective rate constant k′ and the half-life of H<sub>2</sub>O<sub>2</sub>. (Combine with t<sub>½</sub> = 0.693/k from topic 5.3.)</p>",
+     "setup": "<p>k′ = (1.5 × 10<sup>−2</sup> M<sup>−1</sup>·s<sup>−1</sup>)(0.050 M) = 7.5 × 10<sup>−4</sup> s<sup>−1</sup>; t<sub>½</sub> = 0.693/(7.5 × 10<sup>−4</sup> s<sup>−1</sup>)</p>",
+     "result": "t<sub>½</sub> = 924 s ≈ 9.2 × 10<sup>2</sup> s (about 15 minutes)"
+    },
+    {
+     "situation": "<p>The iodide concentration is doubled to 0.100 M. What is the new half-life? (Proportional reasoning.)</p>",
+     "setup": "<p>k′ doubles to 1.5 × 10<sup>−3</sup> s<sup>−1</sup>; t<sub>½</sub> = 0.693/(1.5 × 10<sup>−3</sup> s<sup>−1</sup>)</p>",
+     "result": "462 s ≈ 4.6 × 10<sup>2</sup> s: half as long"
+    },
+    {
+     "situation": "<p>An acid-catalyzed reaction has rate = k[S][H<sup>+</sup>]. The pH of the solution is lowered from 3.0 to 2.0 with [S] unchanged. By what factor does the rate change? (Combine with pH = −log[H<sup>+</sup>].)</p>",
+     "setup": "<p>[H<sup>+</sup>] goes from 1.0 × 10<sup>−3</sup> M to 1.0 × 10<sup>−2</sup> M; factor = (1.0 × 10<sup>−2</sup>)/(1.0 × 10<sup>−3</sup>)</p>",
+     "result": "The rate becomes 10 times larger"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "catalyst",
+   "def": "A substance that increases the rate of a reaction by providing a different mechanism; it is consumed in one step and regenerated in a later one, so it is not used up overall."
+  },
+  {
+   "term": "homogeneous catalyst",
+   "def": "A catalyst in the same phase as the reactants (for example, I<sup>−</sup>(aq) in an aqueous reaction)."
+  },
+  {
+   "term": "heterogeneous catalyst",
+   "def": "A catalyst in a different phase from the reactants, usually a solid surface in contact with gases or liquids."
+  },
+  {
+   "term": "effective collision",
+   "def": "A collision with at least the activation energy and a suitable orientation, so that it leads to reaction."
+  },
+  {
+   "term": "enzyme",
+   "def": "A protein that catalyzes a specific reaction in living things by binding its substrate in an active site."
+  },
+  {
+   "term": "active site",
+   "def": "The region of an enzyme (or a catalyst surface) where the reactant binds and reacts."
+  },
+  {
+   "term": "substrate",
+   "def": "The reactant that binds to an enzyme's active site."
+  },
+  {
+   "term": "enzyme–substrate complex (ES)",
+   "def": "The intermediate in which the substrate is bound to the enzyme; it reacts to give products and regenerate the enzyme."
+  },
+  {
+   "term": "acid–base catalysis",
+   "def": "Catalysis in which a reactant or intermediate gains or loses a proton, forming a new intermediate and new elementary steps."
+  },
+  {
+   "term": "surface catalysis",
+   "def": "Catalysis in which a reactant or intermediate binds to, or bonds covalently with, a solid surface, so the reaction proceeds through new surface-bound intermediates."
+  },
+  {
+   "term": "adsorption / desorption",
+   "def": "The binding of a molecule to a surface / its release from the surface."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Explaining a catalyst the way the exam wants it",
+   "problem": "<p>When a small amount of KI is added to hydrogen peroxide at room temperature, O<sub>2</sub> is produced much faster. The mechanism is step 1 (slow): H<sub>2</sub>O<sub>2</sub> + I<sup>−</sup> → H<sub>2</sub>O + IO<sup>−</sup>; step 2 (fast): H<sub>2</sub>O<sub>2</sub> + IO<sup>−</sup> → H<sub>2</sub>O + O<sub>2</sub> + I<sup>−</sup>. (a) Explain why I<sup>−</sup> is a catalyst and not an intermediate. (b) Explain at the particle level why adding I<sup>−</sup> increases the rate. (c) Does adding I<sup>−</sup> change the amount of O<sub>2</sub> that 1.0 mol of H<sub>2</sub>O<sub>2</sub> eventually produces? Justify.</p>",
+   "steps": [
+    "<p>(a) Evidence from the mechanism: I<sup>−</sup> is a reactant in step 1 and a product in step 2, so it is consumed and then regenerated and is present at the end. An intermediate is the reverse (made first, used later); here that is IO<sup>−</sup>.</p>",
+    "<p>(b) Claim: I<sup>−</sup> provides a different pathway (the two steps above) with a lower activation energy than the uncatalyzed decomposition.</p>",
+    "<p>Reasoning, connecting particles to rate: the temperature is unchanged, so the distribution of collision energies is unchanged. With a lower activation energy, a greater fraction of collisions has enough energy to react, so there are more effective collisions per second and the rate is greater.</p>",
+    "<p>(c) No. A catalyst changes only the path, not the reactants, products or ΔH, and it is not used up. The stoichiometry 2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub> still gives 0.50 mol O<sub>2</sub> from 1.0 mol H<sub>2</sub>O<sub>2</sub>; it is produced sooner.</p>"
+   ],
+   "answer": "(a) Consumed in step 1, regenerated in step 2; (b) new mechanism with lower E<sub>a</sub>, so a greater fraction of collisions are effective at the same T; (c) no, still 0.50 mol O<sub>2</sub>, just faster."
+  },
+  {
+   "title": "Numbers from a catalyzed energy profile",
+   "problem": "<p>The profile shows a reaction without a catalyst (solid) and with a catalyst (dashed). (a) Find the activation energy of the uncatalyzed reaction and of each step of the catalyzed pathway. (b) Which step of the catalyzed pathway is rate determining? (c) Find ΔH with and without the catalyst. (d) If the catalyst is a reactant in step 1 of its pathway, will it appear in the rate law?</p>",
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Energy profile in kJ/mol. Uncatalyzed (solid): reactants at 0, a single peak at 120, products at −40. Catalyzed (dashed): reactants at 0, first peak at 70, an intermediate at 20, second peak at 55, products at −40.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 0,
+       "label": "Reactants"
+      },
+      {
+       "ts": 120
+      },
+      {
+       "e": -40,
+       "label": "Products"
+      }
+     ],
+     "path2": [
+      {
+       "e": 0
+      },
+      {
+       "ts": 70
+      },
+      {
+       "e": 20,
+       "label": "Intermediate"
+      },
+      {
+       "ts": 55
+      },
+      {
+       "e": -40
+      }
+     ],
+     "pathLabel": "Uncatalyzed",
+     "path2Label": "Catalyzed"
+    }
+   ],
+   "steps": [
+    "<p>(a) Uncatalyzed: one step, peak − reactants = 120 − 0 = 120 kJ/mol.</p>",
+    "<p>Catalyzed, step by step (each barrier from its own starting level, topic 5.10): step 1: 70 − 0 = 70 kJ/mol; step 2: 55 − 20 = 35 kJ/mol. Both are far below 120 kJ/mol.</p>",
+    "<p>(b) Step 1 has the larger barrier (70 &gt; 35 kJ/mol), so it is the rate-determining step of the catalyzed pathway.</p>",
+    "<p>(c) ΔH = E(products) − E(reactants) = −40 − 0 = −40 kJ/mol for both pathways: they start and end at the same levels.</p>",
+    "<p>(d) Yes. The catalyst is a reactant of the rate-determining step, so it appears in the rate law (topic 5.8), and the rate is proportional to the catalyst's concentration.</p>"
+   ],
+   "answer": "(a) 120 kJ/mol uncatalyzed; 70 and 35 kJ/mol catalyzed; (b) step 1; (c) −40 kJ/mol for both; (d) yes."
+  },
+  {
+   "title": "How a metal surface speeds up a gas reaction",
+   "problem": "<p>Ethene and hydrogen gases react very slowly when mixed at room temperature, but quickly when passed over finely powdered nickel: C<sub>2</sub>H<sub>4</sub>(g) + H<sub>2</sub>(g) → C<sub>2</sub>H<sub>6</sub>(g). (a) Explain how the nickel speeds up the reaction. (b) Explain why powdered nickel works better than a nickel block of the same mass.</p>",
+   "steps": [
+    "<p>(a) Start with the slow uncatalyzed reaction: it requires breaking the strong H–H bond in a gas-phase collision with ethene in just the right orientation, a pathway with a high activation energy.</p>",
+    "<p>On nickel, H<sub>2</sub> and C<sub>2</sub>H<sub>4</sub> bind (adsorb) to the surface. The H–H bond breaks as H–Ni bonds form, giving H atoms bound to the surface: new surface-bound intermediates and new elementary steps.</p>",
+    "<p>The bound H atoms add one at a time to the bound ethene, which is held flat and close by, so the orientation is favorable and each step has a low activation energy. Ethane then leaves (desorbs), and the nickel is regenerated.</p>",
+    "<p>Conclusion: the surface provides a different mechanism with a lower activation energy, so at the same temperature a greater fraction of collisions is effective, and the rate increases.</p>",
+    "<p>(b) The reaction happens only at the surface. A powder has far more surface area, so more surface atoms are available as binding sites at once, so more molecules react per second.</p>"
+   ],
+   "answer": "(a) Reactants bind to Ni, H–H breaks as H–Ni bonds form, and bound species react by low-barrier steps; (b) more surface area means more binding sites."
+  },
+  {
+   "title": "Finding the catalyst and the intermediates in an acid-catalyzed mechanism",
+   "problem": "<p>For HCOOH → CO + H<sub>2</sub>O in acid, the proposed mechanism is step 1 (fast, reversible): HCOOH + H<sup>+</sup> ⇌ HCOOH<sub>2</sub><sup>+</sup>; step 2 (slow): HCOOH<sub>2</sub><sup>+</sup> → HCO<sup>+</sup> + H<sub>2</sub>O; step 3 (fast): HCO<sup>+</sup> → CO + H<sup>+</sup>. Identify the catalyst and the intermediates, show that the steps add up, and predict the rate law.</p>",
+   "steps": [
+    "<p>Track each species. H<sup>+</sup> is a reactant in step 1 and a product in step 3: consumed, then regenerated, so it is the catalyst. HCOOH<sub>2</sub><sup>+</sup> (made in 1, used in 2) and HCO<sup>+</sup> (made in 2, used in 3) are intermediates.</p>",
+    "<p>Add the steps: HCOOH + H<sup>+</sup> + HCOOH<sub>2</sub><sup>+</sup> + HCO<sup>+</sup> → HCOOH<sub>2</sub><sup>+</sup> + HCO<sup>+</sup> + H<sub>2</sub>O + CO + H<sup>+</sup>. Cancel H<sup>+</sup>, HCOOH<sub>2</sub><sup>+</sup> and HCO<sup>+</sup>: HCOOH → CO + H<sub>2</sub>O.</p>",
+    "<p>Rate law: the slow step gives rate = k<sub>2</sub>[HCOOH<sub>2</sub><sup>+</sup>], which contains an intermediate. The fast equilibrium gives k<sub>1</sub>[HCOOH][H<sup>+</sup>] = k<sub>−1</sub>[HCOOH<sub>2</sub><sup>+</sup>], so [HCOOH<sub>2</sub><sup>+</sup>] = (k<sub>1</sub>/k<sub>−1</sub>)[HCOOH][H<sup>+</sup>].</p>",
+    "<p>Substitute: rate = (k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>)[HCOOH][H<sup>+</sup>] = k[HCOOH][H<sup>+</sup>]. The catalyst appears in the rate law, so the rate increases as the pH decreases.</p>"
+   ],
+   "answer": "Catalyst H<sup>+</sup>; intermediates HCOOH<sub>2</sub><sup>+</sup> and HCO<sup>+</sup>; rate = k[HCOOH][H<sup>+</sup>]."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "A catalyst gives the particles more energy (or raises the temperature, or makes them collide more often).",
+   "right": "The particles' energies and collision frequency are unchanged; the catalyst lowers the energy required, so a greater fraction of collisions is effective."
+  },
+  {
+   "wrong": "A catalyst does not take part in the reaction.",
+   "right": "It reacts in one step and is regenerated in a later step; it is not consumed overall."
+  },
+  {
+   "wrong": "Drawing the catalyzed profile so that it ends at a different energy, or saying the catalyst changes ΔH.",
+   "right": "Both pathways start and end at the same levels; only the peaks are lower (and there are often more of them)."
+  },
+  {
+   "wrong": "A catalyst increases the amount of product or shifts the equilibrium toward products.",
+   "right": "It speeds the forward and reverse reactions equally; equilibrium is reached sooner, with the same K and the same amounts."
+  },
+  {
+   "wrong": "Stopping at “the catalyst lowers the activation energy” when asked to explain the rate increase.",
+   "right": "Say it provides a different mechanism with a lower E<sub>a</sub>, so at the same temperature a greater fraction of collisions has enough energy to react."
+  },
+  {
+   "wrong": "Confusing the catalyst with an intermediate in a mechanism.",
+   "right": "Catalyst: reactant first, product later. Intermediate: product first, reactant later."
+  },
+  {
+   "wrong": "A catalyst cannot appear in the rate law because it is not consumed.",
+   "right": "If it is a reactant in (or before) the rate-determining step, its concentration is in the rate law."
+  },
+  {
+   "wrong": "On a Maxwell–Boltzmann diagram, a catalyst shifts the curve to the right like a higher temperature.",
+   "right": "The curve stays the same; the E<sub>a</sub> threshold moves to the left, so more area lies beyond it."
+  },
+  {
+   "wrong": "A catalyst can make a thermodynamically unfavorable reaction happen.",
+   "right": "A catalyst only speeds up a reaction that is already favorable; it does not change ΔH, ΔG or K."
+  }
+ ],
+ "details": [
+  "A catalyst is often written above the arrow of the overall equation, because it is not a reactant or product of the overall reaction.",
+  "The catalyzed pathway usually has more elementary steps (more humps) than the uncatalyzed one, each with a lower barrier.",
+  "A catalyst lowers the forward and reverse activation energies by the same amount, so it speeds up both directions by the same factor.",
+  "The net concentration of a catalyst is constant during the reaction even though individual catalyst particles are consumed and regenerated many times.",
+  "A catalyst is frequently consumed in the rate-determining step and therefore often appears in the rate law (rate = k[H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>]).",
+  "A catalyst does not change the temperature, so it does not change the Maxwell–Boltzmann distribution; only the E<sub>a</sub> line moves.",
+  "Homogeneous catalysts are in the same phase as the reactants; heterogeneous catalysts are in a different phase (usually solids with gases or liquids).",
+  "A solid catalyst works only at its surface, so a larger surface area (powder, porous solid) gives a faster reaction.",
+  "In surface catalysis the first step (adsorption) often breaks a strong bond, such as H–H or N≡N, while new bonds to the surface form.",
+  "In acid–base catalysis the rate depends on [H<sup>+</sup>] or [OH<sup>−</sup>], so it depends on pH, even though the acid or base is not in the overall equation.",
+  "Enzymes are proteins; their active sites bind specific substrates, which is why each enzyme catalyzes one particular reaction or type of reaction.",
+  "In the enzyme mechanism E + S ⇌ ES → E + P, the ES complex is an intermediate and E is the catalyst.",
+  "Catalyst poisons are substances that bind strongly to a catalyst's active sites and block them.",
+  "Increasing temperature and adding a catalyst both increase k, but by different means: temperature raises the fraction of molecules with high energy; a catalyst lowers the energy needed."
+ ],
+ "exam": "<p>Catalysis appears in multiple-choice and free-response questions in a few standard forms. You may be given a mechanism and asked to identify the catalyst (consumed then regenerated) and the intermediate, or to say whether the catalyst appears in the rate law. You may be shown an energy profile with two pathways and asked which is catalyzed, how many steps it has, or what stays the same (ΔH); or a Maxwell–Boltzmann diagram and asked how a catalyst changes the fraction of molecules with enough energy (curve unchanged, threshold moved left). Free-response questions often ask you to explain why a catalyst increases the rate: the full answer says that the catalyst provides an alternative mechanism with a lower activation energy, so at the same temperature a greater fraction of collisions is effective. Questions on surface, enzyme or acid–base catalysis expect you to name the new intermediate (bound to the surface, the ES complex, or the protonated species). Trap answers say the catalyst adds energy, increases collision frequency, changes ΔH or K, or makes more product.</p>",
+ "checks": [
+  {
+   "q": "<p>Which statement best explains why a catalyst increases the rate of a reaction at constant temperature?</p>",
+   "choices": [
+    "It provides a different reaction pathway with a lower activation energy, so a greater fraction of collisions has enough energy to react.",
+    "It increases the average kinetic energy of the reactant molecules.",
+    "It makes the reaction more exothermic, so it proceeds faster.",
+    "It increases the concentration of the reactants."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. The new mechanism has a lower barrier; with the same energy distribution, more collisions now exceed it and are effective.",
+    "Average kinetic energy depends only on temperature, which is unchanged; a catalyst does not supply energy.",
+    "A catalyst does not change ΔH, and how exothermic a reaction is does not determine its rate.",
+    "A catalyst does not add reactant; it changes the pathway, not the amounts present."
+   ]
+  },
+  {
+   "q": "<p>A catalyst is added to an exothermic reaction. What happens to ΔH and to the activation energy of the reverse reaction?</p>",
+   "choices": [
+    "ΔH becomes more negative; the reverse activation energy increases.",
+    "ΔH is unchanged; the reverse activation energy decreases.",
+    "ΔH is unchanged; the reverse activation energy is unchanged."
+   ],
+   "answer": 1,
+   "rationales": [
+    "The reactant and product energies do not change, so ΔH cannot change, and lowering the peak cannot make the reverse barrier larger.",
+    "Correct. The catalyst lowers the peak while the reactant and product levels stay put, so both barriers drop by the same amount and ΔH stays the same.",
+    "The reverse barrier is measured to the same lowered peak, so it decreases too; the catalyst speeds up the reverse reaction as well."
+   ]
+  },
+  {
+   "q": "<p>Chlorine atoms destroy ozone by the mechanism step 1: Cl + O<sub>3</sub> → ClO + O<sub>2</sub>; step 2: ClO + O → Cl + O<sub>2</sub>. Which identifies the catalyst and the intermediate?</p>",
+   "choices": [
+    "Catalyst ClO; intermediate Cl",
+    "Catalyst O<sub>3</sub>; intermediate O",
+    "Catalyst O<sub>2</sub>; intermediate ClO",
+    "Catalyst Cl; intermediate ClO"
+   ],
+   "answer": 3,
+   "rationales": [
+    "This reverses them: ClO is made first and used later (an intermediate); Cl is used first and regenerated (the catalyst).",
+    "O<sub>3</sub> and O are consumed and not regenerated, so they are reactants of the overall reaction O<sub>3</sub> + O → 2 O<sub>2</sub>.",
+    "O<sub>2</sub> is a product that is never consumed, so it is neither a catalyst nor an intermediate.",
+    "Correct. Cl is consumed in step 1 and regenerated in step 2 (catalyst); ClO is formed in step 1 and consumed in step 2 (intermediate)."
+   ]
+  },
+  {
+   "q": "<p>How does adding a catalyst change a Maxwell–Boltzmann diagram of the reacting molecules at constant temperature?</p>",
+   "choices": [
+    "The curve shifts to the right and flattens.",
+    "The curve is unchanged, and the activation-energy line moves to the left.",
+    "The curve is unchanged, and the activation-energy line moves to the right."
+   ],
+   "answer": 1,
+   "rationales": [
+    "That is the effect of raising the temperature; a catalyst does not change the distribution of energies.",
+    "Correct. The temperature, and so the curve, is unchanged; the lower activation energy moves the threshold left, so more molecules lie beyond it.",
+    "Moving the threshold right would mean a higher activation energy and a slower reaction, the opposite of catalysis."
+   ]
+  },
+  {
+   "q": "<p>An enzyme speeds up the reaction of its substrate S. Which description of the enzyme's action is most accurate?</p>",
+   "choices": [
+    "The enzyme binds S to form an enzyme–substrate complex, a new intermediate in which S is held in a favorable orientation and reacts with a lower activation energy.",
+    "The enzyme is converted into product along with S, so more enzyme gives more product.",
+    "The enzyme heats the substrate so that more molecules exceed the activation energy.",
+    "The enzyme shifts the equilibrium toward products."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Binding forms the ES intermediate; in the active site the substrate is oriented correctly and the transition state is stabilized, lowering E<sub>a</sub>; the enzyme is then released unchanged.",
+    "An enzyme is a catalyst: it is regenerated when the product is released, so it is not consumed and does not change how much product forms.",
+    "Enzymes do not supply heat; they lower the energy needed for the reaction.",
+    "Like every catalyst, an enzyme speeds the forward and reverse reactions equally and does not change the equilibrium."
+   ]
+  },
+  {
+   "q": "<p>The same mass of platinum is used as a single block and as a fine powder to catalyze a gas-phase reaction. Which is faster, and why?</p>",
+   "choices": [
+    "The block, because it holds more platinum atoms in contact with each other.",
+    "Both are equally fast, because the mass of catalyst is the same.",
+    "The powder, because the reaction occurs on the surface and the powder exposes far more surface atoms as binding sites."
+   ],
+   "answer": 2,
+   "rationales": [
+    "Atoms inside the block cannot bind gas molecules; only surface atoms take part in surface catalysis.",
+    "In surface catalysis what matters is the number of surface sites, not the total mass of catalyst.",
+    "Correct. Reactants must bind to the surface, so more surface area means more binding sites and more molecules reacting per second."
+   ]
+  }
+ ],
+ "summary": [
+  "A catalyst speeds up a reaction by providing a different mechanism with a lower activation energy (and sometimes better orientation), so at the same temperature more collisions are effective.",
+  "A catalyst is consumed in one step and regenerated in a later step; its net concentration is constant and it is not in the overall equation.",
+  "A catalyst is often consumed in the rate-determining step, so it often appears in the rate law.",
+  "A catalyst does not change ΔH, K, the equilibrium amounts or the amount of product; it lowers the forward and reverse barriers equally and only makes the reaction reach its end sooner.",
+  "Enzymes and other binding catalysts form a new intermediate (such as the ES complex) in which the reactant is oriented favorably and reacts with a lower activation energy.",
+  "In acid–base catalysis a proton is gained or lost, creating new intermediates and steps; the rate then depends on pH.",
+  "In surface catalysis reactants bind to a solid surface, forming new bound intermediates; more surface area gives a faster reaction."
+ ]
+}
