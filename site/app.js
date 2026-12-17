@@ -232,10 +232,14 @@
   /** Turns a hash (without '#') into { name, arg }. Sub-routes: unit-<n> → topics {unit}; frq-<id> → frq {id};
       adaptive-<topic> → adaptive {topic}; adaptive-u<n> → adaptive {unit}; guide-u<n> → guide {unit}; guide-<topic> → guide {topic};
       learn-u<n> → learn {unit}; learn-<topic> → learn {topic} (the Learn tab, learn.js);
-      ask-<item> → ask {id} or {uid, id}; teacher-<item> → teacher {id} or {uid, id} (see App.Cloud.parseItem for the item forms).
+      ask-<item> → ask {id} or {uid, id}; teacher-<item> → teacher {id} or {uid, id} (see App.Cloud.parseItem for the item forms);
+      review, review-go, review-go-u<n>, review-go-<topic>, review-u<n>, review-<topic> → review {…} and recap-<topic> → recap {topic}
+      (the Daily review, recall.js: App.Recall.parseRoute).
       An id the bank does not have gives arg.unknown = the text after the dash (the view shows its main page and may say so). */
   function parseHash(hash) {
     var name = hash || 'home', arg = {}, m = /^unit-(\d{1,2})$/.exec(name), B = S.B || { frq: {}, topic: {} }
+    var rv = App.Recall && typeof App.Recall.parseRoute === 'function' && /^(review|recap)(-|$)/.test(name) ? App.Recall.parseRoute(name) : null
+    if (rv) return rv
     if (m && unitOk(+m[1])) return { name: 'topics', arg: { unit: +m[1] } }
     m = /^(ask|teacher)-(.+)$/.exec(name)
     if (m) {
@@ -263,8 +267,9 @@
     if (name === 'exam' && !S.session) name = S.last ? 'results' : 'home'
     show(name, arg)
   }
-  /** Which top-nav link is marked current for each view (views not listed mark the link with their own name). */
-  App.NAV_OF = { build: 'home', results: 'overview' }
+  /** Which top-nav link is marked current for each view (views not listed mark the link with their own name). The Daily review's
+      routes (#review-go, #review-<topic>, #review-u<n>) are the view 'review' itself; its recap pages (#recap-<topic>) mark it too. */
+  App.NAV_OF = { build: 'home', results: 'overview', recap: 'review' }
   function revealNav(a) {
     var nav = a && a.parentNode
     if (!nav || nav.scrollWidth <= nav.clientWidth + 1) return
@@ -440,6 +445,8 @@
         UI.btn('Discard', { kind: 'ghost', onclick: function () { UI.confirm('Discard this test?', 'Your answers in “' + s.title + '” will be deleted.', 'Discard', true).then(function (yes) { if (yes) { S.session = null; Store.save('session', null); App.rerender() } }) } }),
         UI.btn('Resume', { kind: 'primary', iconEnd: 'right', onclick: function () { App.go('exam') } })))
     }
+    // the Daily review: reviews due or new items waiting (an invitation while nothing is added; hidden when all caught up)
+    if (App.Recall && typeof App.Recall.homeCard === 'function') page.appendChild(App.Recall.homeCard())
 
     // start a test
     var modeBlurb = h('p', { text: MODES[mode].blurb })
@@ -694,7 +701,8 @@
     var page = h('div', { class: 'page fade-in' })
     page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Review' }), h('h1', { text: 'Topics and review cards' }),
       h('p', { class: 'lede', text: 'Every topic from ' + App.unitsText(Engine.allUnits()) + '. Open one for what you must know, the formulas, and the mistakes that cost points, then practice it.' }),
-      App.Track ? h('p', { class: 'fine trk-legend' }, 'Each topic shows how your answers are going (Strong, Getting there, Needs work) and, with an icon, its ', h('a', { href: '#tracker', text: 'course tracker' }), ' status (Learned, Practising, Lesson read, Not started).') : null))
+      App.Track ? h('p', { class: 'fine trk-legend' }, 'Each topic shows how your answers are going (Strong, Getting there, Needs work) and, with an icon, its ', h('a', { href: '#tracker', text: 'course tracker' }), ' status (Learned, Practising, Lesson read, Not started)' + (App.Recall ? '; a topic in your ' : '.'),
+        App.Recall ? h('a', { href: '#review', text: 'Daily review' }) : null, App.Recall ? ' also shows its memory strength (Review: Strong, Okay or Fading) and when it comes back.' : null) : null))
     an.units.forEach(function (u) {
       var sec = h('section', { class: 'section', id: 'unit-sec-' + u.unit, 'aria-labelledby': 'h-unit-' + u.unit })
       // a unit whose questions are still being written: its topics and cards are listed, and the quiz waits for questions
@@ -709,13 +717,16 @@
         var st = stats[t.id], body = h('div'), filled = false
         var d = h('details', { class: 'topic', id: 'topic-' + t.id.replace('.', '-'), ontoggle: function () { if (d.open && !filled) { filled = true; body.appendChild(App.noteCard(t.id)) } } },
           h('summary', null, h('span', { class: 'tid', text: t.id }), h('span', { class: 'tn', text: t.name }),
-            st.a ? h('span', { class: 'fine num', text: st.c + '/' + st.a + ' right' }) : null, App.levelChip(st.level), trackChip(t.id)), body)
+            st.a ? h('span', { class: 'fine num', text: st.c + '/' + st.a + ' right' }) : null, App.levelChip(st.level), trackChip(t.id),
+            App.Recall ? App.Recall.memSlot(t.id) : null), body)
         sec.appendChild(d)
       })
       page.appendChild(sec)
     })
     page.appendChild(App.footer())
     el.appendChild(page)
+    // memory strength and the next review of the topics in the Daily review (filled once the review has loaded)
+    if (App.Recall) App.Recall.fillMemory(page)
     // the lessons count once their progress is read (usually it already is): then the tracker chips are drawn again
     if (App.Track && !App.Track.lessonsLoaded()) App.Track.load().then(function () {
       Array.prototype.forEach.call(page.querySelectorAll('.trk-chip-topics'), function (c) { var n = trackChip(c.getAttribute('data-topic')); if (n) c.parentNode.replaceChild(n, c) })
@@ -741,18 +752,29 @@
         h('div', { class: 'card' }, App.unitBars(an.units.map(function (u) { return { label: 'Unit ' + u.unit, sub: u.name, frac: u.mastery, text: u.mastery === null ? 'not tried' : Math.round(u.mastery * 100) + '%', note: u.a ? u.c + '/' + u.a : '' } })))))
       page.appendChild(h('section', { class: 'section' }, h('div', { class: 'section-head' }, h('h2', { text: 'Finished tests' })), App.historyList(st.history.slice().reverse())))
       page.appendChild(h('section', { class: 'section' }, h('div', { class: 'section-head' }, h('h2', { text: 'Start over' })),
-        h('div', { class: 'card row' }, h('p', { class: 'muted', style: { flex: '1 1 260px' }, text: 'Erase your results and question history so every question counts as new again.' }),
+        h('div', { class: 'card row' }, h('p', { class: 'muted', style: { flex: '1 1 260px' }, text: 'Erase your results and question history so every question counts as new again.' + (App.Recall ? ' Your Daily review history is kept unless you choose to erase it too.' : '') }),
           UI.btn('Reset progress', { kind: 'danger', icon: 'trash', onclick: resetAll }))))
     } else {
       page.appendChild(h('div', { class: 'section' }, h('a', { class: 'btn btn-primary', href: '#home' }, h('span', { text: 'Start a test' }), UI.icon('right'))))
     }
+    // a copy the student keeps of every saved document (backup.js)
+    if (App.Backup && App.Backup.section) page.appendChild(App.Backup.section())
     page.appendChild(App.footer())
     el.appendChild(page)
   }
-  /** Asks, then erases results, mastery, seen questions, adaptive progress, free-response work and kept attempts (preferences stay). */
+  /** Asks, then erases results, mastery, seen questions, adaptive progress, free-response work, kept attempts and Learn progress
+      (learn.js listens to 'reset'); preferences stay. The Daily review history is kept by default, because it is what brings learned
+      ideas back for months; a box in the dialog erases it too (App.Recall.clearAll). */
   function resetAll() {
-    UI.confirm('Reset all progress?', 'This erases your results, your mastery levels and the record of which questions you have seen. It cannot be undone.', 'Reset', true).then(function (yes) {
-      if (!yes) return
+    var also = h('input', { type: 'checkbox', id: 'reset-review' })
+    var body = h('div', { class: 'stack reset-body' },
+      h('p', { class: 'dlg-msg', text: 'This erases your results and finished tests, your mastery levels, the record of which questions you have seen, your Adaptive progress, your free-response work and your Learn progress (lessons done and quick-check answers). Your settings stay. It cannot be undone.' }),
+      App.Recall ? h('p', { class: 'dlg-msg', text: 'Your Daily review history is kept: the topics you review, when each item comes back and your streak. To erase it as well, tick the box.' }) : null,
+      App.Recall ? h('label', { class: 'check', for: 'reset-review' }, also, h('span', { text: 'Also erase my Daily review history' })) : null,
+      App.Backup ? h('p', { class: 'fine', text: 'To keep a copy first, cancel and use “Back up my progress” on the Progress page.' }) : null)
+    UI.dialog({ title: 'Reset all progress?', body: body, actions: [{ label: 'Cancel', value: false }, { label: 'Reset', kind: 'danger', value: true }] }).then(function (yes) {
+      if (yes !== true) return
+      var clearReview = !!(App.Recall && also.checked)
       ;(S.state.kept || []).forEach(function (id) { Store.save('att-' + id, null) })
       Object.keys(S.B.frq).concat(Object.keys(S.state.frqDraft || {})).forEach(function (id, i, all) { if (all.indexOf(id) === i) Store.save(App.frqWork.PREFIX + id, null) })
       var prefs = S.state.prefs
@@ -761,8 +783,8 @@
       S.last = null
       Store.save('state', S.state)
       App.emit('reset')
-      UI.toast('Progress reset.')
-      App.rerender()
+      if (clearReview) App.Recall.clearAll().then(function (ok) { UI.toast(ok ? 'Progress and Daily review history reset.' : 'Progress reset. The Daily review history could not be read just now, so it was not erased.'); App.rerender() })
+      else { UI.toast(App.Recall ? 'Progress reset. Your Daily review history is kept.' : 'Progress reset.'); App.rerender() }
     })
   }
   App.resetAll = resetAll

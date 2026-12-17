@@ -173,6 +173,15 @@
 .rv-home .grow { flex: 1 1 240px; }
 .rv-home p { margin-top: 4px; }
 
+/* memory slots on other tabs' rows (Learn, Topics, the course tracker): the chip says the strength in words, the line says when */
+.rv-mem[hidden] { display: none !important; }
+.rv-mem { display: inline-flex; min-width: 0; }
+.rv-mem-in { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: 0; }
+.rv-mem-when, .rv-mem-none { color: var(--ink-2); }
+.rv-status-chip { white-space: nowrap; }
+.topics-page summary .rv-mem, details.topic > summary .rv-mem { margin-left: 2px; }
+details.topic > summary .rv-mem-when { display: none; } /* the Topics rows keep one line: the chip only (the topic's page has the date) */
+
 /* ---------- recap ---------- */
 .recap .rv-recap-body, .rv-recap-dlg .rv-recap-body { display: grid; gap: 22px; }
 .rv-recap-dlg { display: grid; gap: 16px; }

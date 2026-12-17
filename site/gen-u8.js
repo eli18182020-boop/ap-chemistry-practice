@@ -39,6 +39,8 @@
     return s + (/^\d{3}$/.test(s) && /0$/.test(s) ? '.' : '') + ' mL'
   }
   function K2(h, x) { return h.sig(x, 2, 'sci') }
+  /** "a" or "an" before a printed number: an 8.00…, an 11.2…, an 18.0…, an 80.0…; a 1.50…, a 110… */
+  function aN(s, capital) { var an = /^(8|11(?![\d])|18(?![\d]))/.test(String(s)); return (capital ? (an ? 'An' : 'A') : (an ? 'an' : 'a')) + ' ' + s }
   var H3O = 'H<sub>3</sub>O<sup>+</sup>', OH = 'OH<sup>−</sup>', KA = '<i>K</i><sub>a</sub>', KB = '<i>K</i><sub>b</sub>', KW = '<i>K</i><sub>w</sub>'
   var PKA = 'p<i>K</i><sub>a</sub>', PKB = 'p<i>K</i><sub>b</sub>'
 
@@ -84,13 +86,13 @@
       var where = ' at 25°C'
       if (mode === 'molar') {
         C = pickC(base ? -3 : -4); if (!C) return null
-        stem = '<p>What is the ' + ask + ' of a ' + h.sig(C, 3) + ' M ' + F + '(aq) solution' + where + '?</p>'
+        stem = '<p>What is the ' + ask + ' of ' + aN(h.sig(C, 3)) + ' M ' + F + '(aq) solution' + where + '?</p>'
       } else if (mode === 'mass') {
         V = h.pick([100, 250, 500, 1000]); M = h.mm(sp.f)
         var Ct = pickC(-3); if (!Ct) return null
         mass = h.roundSig(Ct * V / 1000 * M, 3); if (mass < 0.0100) return null
         mol = mass / M; C = mol / (V / 1000); if (C > top) return null
-        stem = '<p>A ' + h.sig(mass, 3) + ' g sample of ' + F + (base ? '(s)' : sp.st) + ' is dissolved in enough water to make ' + vol(h, V) + ' of solution' + where + '. What is the ' + ask + ' of the solution?</p>'
+        stem = '<p>' + aN(h.sig(mass, 3), true) + ' g sample of ' + F + (base ? '(s)' : sp.st) + ' is dissolved in enough water to make ' + vol(h, V) + ' of solution' + where + '. What is the ' + ask + ' of the solution?</p>'
         pre = '<p>Moles of ' + F + ' = ' + h.sig(mass, 3) + ' g ÷ ' + h.sig(M, 4) + ' g/mol = ' + h.sig(mol, 3) + ' mol. Concentration = ' + h.sig(mol, 3) + ' mol ÷ ' + h.sig(V / 1000, 3) + ' L = ' + h.sig(C, 3) + ' M.</p>'
       } else {
         var stocks = base && n === 2 ? [0.0100, 0.0200, 0.0250, 0.0500, 0.100] : [0.0500, 0.100, 0.200, 0.250, 0.500, 1.00]
@@ -118,6 +120,8 @@
       // adding 14 instead of subtracting
       if (!base && ask === 'pOH') add(14 + pH, 'This adds the pH to 14.00 instead of subtracting it. Because pH + pOH = 14.00, the pOH is 14.00 − ' + PH + '; no pOH can be larger than 14 here.')
       if (base && ask === 'pH') add(14 + pOH, 'This adds the pOH to 14.00 instead of subtracting it. Because pH + pOH = 14.00, the pH is 14.00 − ' + POH + '; a value above 14 is impossible for this solution.')
+      // dropping the minus sign of −log (only where the p-value comes straight from the ion concentration)
+      if (base === (ask === 'pOH') && cv > 0.3) pool.push({ text: h.fix(-cv, 2), v: p2(h, -cv), why: 'This drops the minus sign and reports log(' + CS + ') = ' + h.fix(-cv, 2) + '. The ' + ask + ' is defined as −log' + ion + ', so it is −log(' + CS + ') = ' + CV + ', a positive number for any concentration below 1 M.' })
       // natural logarithm
       var pLn = base ? 14 + Math.log(conc) : -Math.log(conc)
       add(ask === 'pH' ? pLn : 14 - pLn, 'This uses the natural logarithm, −ln(' + CS + ') = ' + h.fix(-Math.log(conc), 2) + ', in place of the base-10 logarithm. pH and pOH are defined with log, so the p-value is −log(' + CS + ') = ' + h.fix(-lg(conc), 2) + '.')
@@ -339,7 +343,7 @@
       var pool = []
       function add(v, why) { pool.push({ text: h.fix(v, 2), v: p2(h, v), why: why }) }
       var netM = A.n * Ca - B.n * Cb
-      add(pHof(netM, 1), 'This subtracts the molarities, ' + h.sig(A.n * Ca, 3) + ' M − ' + h.sig(B.n * Cb, 3) + ' M, as if equal volumes were mixed. Different volumes hold different amounts, so the moles must be compared: ' + MH + ' mol H<sup>+</sup> and ' + MOH + ' mol ' + OH + '.')
+      if (Math.abs(netM) > 1e-9) add(pHof(netM, 1), 'This subtracts the molarities, ' + h.sig(A.n * Ca, 3) + ' M − ' + h.sig(B.n * Cb, 3) + ' M, and takes the log of the difference. Molarities cannot be subtracted when different volumes are mixed: compare moles, ' + MH + ' mol H<sup>+</sup> and ' + MOH + ' mol ' + OH + ', then divide the excess by the total volume.')
       add(pHof(net, 1), 'This uses the excess amount, ' + EX + ' mol of ' + ion + ', as if it were a molarity. The excess must be divided by the total volume of the mixture, ' + VTL + ' L.')
       add(pHof(net, Vx / 1000), 'This divides the excess ' + ion + ' by the volume of the ' + (acidX ? 'acid' : 'base') + ' solution alone, ' + vol(h, Vx) + '. After mixing, the ions are spread through the total volume, ' + vol(h, Va) + ' + ' + vol(h, Vb) + ' = ' + VT + '.')
       add(14 - pH, acidX ? 'This is the pOH, 14.00 − ' + PH + '. The excess ion is ' + H3O + ', so −log(' + CX + ') is already the pH.' : 'This is the pOH, −log(' + CX + '). The excess ion is ' + OH + ', so the pH is 14.00 − ' + POH + '.')
@@ -415,6 +419,8 @@
         }
         // mode 'conc': analyte concentration from the equivalence volume
         V = h.roundSig(k * Ca * Va / Cb, 3); var Cc = Cb * V / (k * Va), nT = Cb * V / 1000, NT = h.sig(nT, 3)
+        // The solution prints rounded moles; halving or dividing them must give the printed values.
+        if (h.sig(h.roundSig(nT, 3) / k, 3) !== h.sig(nT / k, 3) || h.sig(h.roundSig(nT / k, 3) / (Va / 1000), 3) !== h.sig(Cc, 3)) return null
         pool.push({ text: h.sig(Cb * Va / (k * V), 3) + ' M', v: Cb * Va / (k * V), why: 'This inverts the volume ratio, ' + h.sig(Cb, 3) + ' M × (' + mL(Va) + ' ÷ ' + mL(V) + ')' + (k === 2 ? ' ÷ 2' : '') + '. The moles of ' + titr + ' come from the titrant volume, ' + mL(V) + '; dividing by the sample volume, ' + mL(Va) + ', gives the concentration.' })
         if (kind === 'di' && k === 2) pool.push({ text: h.sig(Cb * V / Va, 3) + ' M', v: Cb * V / Va, why: 'This forgets that ' + F + ' gives up two protons by the second equivalence point. The ' + NT + ' mol of ' + OH + ' neutralized ' + h.sig(nT / 2, 3) + ' mol of ' + F + ', not ' + NT + ' mol.' })
         if (kind === 'di' && k === 1) pool.push({ text: h.sig(Cb * V / (2 * Va), 3) + ' M', v: Cb * V / (2 * Va), why: 'This divides by 2 for the two protons of ' + F + '. At the first equivalence point only one proton per ' + F + ' has reacted, so moles of ' + F + ' = moles of ' + OH + ' = ' + NT + ' mol.' })
@@ -555,7 +561,8 @@
         pKa = p2(h, -lg(bp.Ka)); kTxt = 'the ' + PKA + ' of ' + HA + ' is ' + h.fix(pKa, 2); kSol = ''
       }
       var PK = h.fix(pKa, 2), pool = []
-      function addp(v, why) { pool.push({ text: h.fix(v, 2), v: p2(h, v), why: why }) }
+      // A buffer pH outside 0–14 (e.g. from a natural-log pKa of a very weak acid) is not a believable choice.
+      function addp(v, why) { if (v > 0 && v < 14) pool.push({ text: h.fix(v, 2), v: p2(h, v), why: why }) }
       function lr(r) { return (r >= 1 ? '+ ' : '− ') + h.fix(Math.abs(lg(r)), 2) }
       // ratio r = [A−]/[HA]; the key must not depend on rounding pKa or log r to two decimals.
       /** Henderson–Hasselbalch is valid when [H3O+] and [OH−] are small next to both buffer concentrations (at most 5%). */
@@ -574,7 +581,7 @@
           }
           r = nb / na
           if (r < 0.2 || r > 5 || Math.abs(lg(r)) < 0.15 || !stable(r)) continue
-          if (sub === 'mol') vt = h.pick([0.500, 1.00, 2.00])
+          if (sub === 'mol') { vt = h.pick([0.500, 1.00, 2.00]); if (Math.max(na, nb) / vt > 0.8) continue }   // stays well within the salts' solubility
           if (!hhOK(na / (sub === 'mol' ? vt : (Va + Vb) / 1000), nb / (sub === 'mol' ? vt : (Va + Vb) / 1000))) continue
           if (sub === 'mix' && Math.abs(lg(Cb / Ca) - lg(r)) < 0.1) continue
           ok = true
@@ -617,11 +624,18 @@
       }
 
       // mode 'design': moles of the base member to add for a target pH
-      var Vd = h.pick([0.250, 0.500, 1.00, 2.00]), Cd = h.pick([0.100, 0.150, 0.200, 0.250, 0.300, 0.500]), nHA = Vd * Cd
-      var d = (h.chance(0.5) ? 1 : -1) * h.step(0.15, 0.80, 0.01), P = p2(h, p2(h, pKa) + d), dd = P - pKa
-      if (Math.abs(dd) < 0.12 || P < 1 || P > 13 || !hhOK(Cd, Cd * Math.pow(10, dd))) return null
-      var nB = nHA * Math.pow(10, dd), NH = h.sig(nHA, 3), Ps = h.fix(P, 2)
-      if (h.sig(nHA * Math.pow(10, p2(h, dd)), 3) !== h.sig(nB, 3)) return null
+      var Vd, Cd, nHA, d, P, dd, nB, NH, Ps, okD = false
+      for (var td = 0; td < 40 && !okD; td++) {
+        Vd = h.pick([0.250, 0.500, 1.00, 2.00]); Cd = h.pick([0.100, 0.150, 0.200, 0.250, 0.300, 0.500]); nHA = Vd * Cd
+        d = (h.chance(0.5) ? 1 : -1) * h.step(0.15, 0.80, 0.01); P = p2(h, p2(h, pKa) + d); dd = P - pKa
+        if (Math.abs(dd) < 0.12 || P < 1 || P > 13 || !hhOK(Cd, Cd * Math.pow(10, dd))) continue
+        nB = nHA * Math.pow(10, dd)
+        if (nB / Vd > 0.8) continue   // a salt concentration that can really be dissolved (NaF, Na2HPO4 are about 1 M at most)
+        if (h.sig(nHA * Math.pow(10, p2(h, dd)), 3) !== h.sig(nB, 3)) continue
+        okD = true
+      }
+      if (!okD) return null
+      NH = h.sig(nHA, 3); Ps = h.fix(P, 2)
       var ratio = Math.pow(10, dd), RS = h.sig(ratio, 3)
       function addm(v, why) { pool.push({ text: h.sig(v, 3) + ' mol', v: v, why: why }) }
       addm(nHA / ratio, 'This inverts the ratio, taking [' + HA + ']/[' + A + '] = 10<sup>' + h.fix(dd, 2) + '</sup>. Henderson–Hasselbalch gives log([' + A + ']/[' + HA + ']) = pH − ' + PKA + ' = ' + h.fix(dd, 2) + ', so the base member is ' + RS + ' times the acid.')

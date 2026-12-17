@@ -287,6 +287,13 @@ const T0 = C.dayOf(new Date(2026, 11, 17, 10, 0).getTime())
   ok(mg.s.x[I.LAST] === T0 && mg.s.y[I.LAST] === T0 && mg.s.z, 'merging unit documents keeps the later answer of each item and items only one side has')
   const mm = C.mergeDocs('recall', { updated: 1, topics: { '1.1': { at: 1 } }, log: { 5: [1, 1, 0] } }, { updated: 2, topics: { '2.1': { at: 2 } }, log: { 5: [3, 0, 1] }, removed: {} })
   ok(mm.topics['1.1'] && mm.topics['2.1'] && mm.log[5].join() === '3,1,1', 'merging the main document joins topics and takes the larger daily counts')
+  // review answers kept for the course tracker: repaired, capped at the latest ANS_CAP, merged from both sides in time order
+  const an = C.normAns({ '7.3': [[300, 1, 12], [100, 0, 9999], ['x'], [200, 'yes', -4]], junk: [[1, 1, 1]], '1.1': 'no' })
+  eq(an, { '7.3': [[100, 0, 3600], [200, 1, 0], [300, 1, 12]] }, 'review answers are repaired and sorted by time')
+  ok(C.normMain(null).ans && Object.keys(C.normMain(null).ans).length === 0 && C.emptyMain().ans, 'a new main document has no review answers')
+  ok(C.normAns({ '1.1': Array.from({ length: 20 }, (_, i) => [i + 1, 1, 5]) })['1.1'].length === C.ANS_CAP, 'only the latest ' + C.ANS_CAP + ' are kept')
+  const ma = C.mergeDocs('recall', { updated: 1, ans: { '1.1': [[10, 1, 5], [30, 0, 5]] } }, { updated: 2, ans: { '1.1': [[20, 1, 5], [30, 0, 5]], '2.1': [[5, 1, 1]] } })
+  eq(ma.ans, { '1.1': [[10, 1, 5], [20, 1, 5], [30, 0, 5]], '2.1': [[5, 1, 1]] }, 'merging joins the review answers of both sides, each once, in time order')
   // 3,000 items over every topic of the course
   const states = {}
   let n = 0

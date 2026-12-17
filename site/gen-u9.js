@@ -121,13 +121,13 @@
       var elems = rx.r.concat(rx.p).filter(function (t) { return ELEM[t[1]] }).map(function (t) { return t[1] })
       var anyCoef = rx.r.concat(rx.p).some(function (t) { return t[0] > 1 })
       var pool = []
-      if (anyCoef) pool.push({ v: dS({ coef: 'none' }), why: 'This ignores the coefficients and uses one S° value per substance: ' + setup({ coef: 'none' }) + '. S° is an entropy per mole, so each value must be multiplied by the number of moles in the balanced equation.' })
+      if (anyCoef) pool.push({ v: dS({ coef: 'none' }), why: 'This ignores the coefficients and uses one S° value per substance: ' + setup({ coef: 'none' }) + '. S° is per mole, so each value must be multiplied by its coefficient.' })
       pool.push({ v: -cv, why: 'This subtracts the products from the reactants, ΣS°(reactants) − ΣS°(products), which gives the entropy change of the reverse reaction. ΔS° = ΣS°(products) − ΣS°(reactants), so the sign must be reversed.' })
       if (elems.length) {
         var names = elems.map(spText), list = names.length > 1 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1] : names[0]
-        pool.push({ v: dS({ zero: true }), why: 'This takes the entropy of ' + list + ' as zero, as is done for ΔH°<sub>f</sub> of an element: ' + setup({ zero: true }) + '. Absolute entropies of elements are not zero; ' + elems.map(function (e) { return spText(e) + ' has S° = ' + h.fix(S0[e], 1) + U }).join(' and ') + '.' })
+        pool.push({ v: dS({ zero: true }), why: 'This takes S° of ' + list + ' as zero, as for ΔH°<sub>f</sub> of an element: ' + setup({ zero: true }) + '. Absolute entropies of elements are not zero (' + spText(elems[0]) + ': ' + h.fix(S0[elems[0]], 1) + U + ').' })
       }
-      if (water) pool.push({ v: dS({ swap: true }), why: 'This uses S° of ' + E(other) + ' (' + h.fix(S0[other], 1) + U + ') in place of ' + E(water[1]) + ' (' + h.fix(S0[water[1]], 1) + U + '): ' + setup({ swap: true }) + '. The equation shows ' + E(water[1]) + ', and a gas has a much higher entropy than the liquid.' })
+      if (water) pool.push({ v: dS({ swap: true }), why: 'This uses S° of ' + E(other) + ' (' + h.fix(S0[other], 1) + U + ') in place of ' + E(water[1]) + ' (' + h.fix(S0[water[1]], 1) + U + '): ' + setup({ swap: true }) + '. The equation shows ' + E(water[1]) + ', and a gas has a much higher entropy than a liquid.' })
       if (rx.p.some(function (t) { return t[0] > 1 })) pool.push({ v: dS({ coef: 'react' }), why: 'This multiplies the reactant entropies by their coefficients but not the product entropies: ' + setup({ coef: 'react' }) + '. Every S° value, on both sides, must be multiplied by its coefficient.' })
       if (rx.r.some(function (t) { return t[0] > 1 })) pool.push({ v: dS({ coef: 'prod' }), why: 'This multiplies the product entropies by their coefficients but not the reactant entropies: ' + setup({ coef: 'prod' }) + '. Every S° value, on both sides, must be multiplied by its coefficient.' })
       var wrong = apart(cv, pool, 0.04, 1.5).map(function (w) { return { text: ch(w.v), v: w.v, why: w.why } })
@@ -273,7 +273,8 @@
     make: function (h) {
       var mode = h.pick(['K', 'K', 'G', 'G', 'qual']), R = 8.314
       if (mode === 'qual') {
-        var q = h.chance(0.6) ? h.pick(GK_Q) : { eq: h.pick(['A(g) ⇌ B(g)', 'A(g) + B(g) ⇌ C(g)', '2 X(g) ⇌ Y(g)', 'X(aq) + Y(aq) ⇌ Z(aq)']), G: (h.chance(0.5) ? 1 : -1) * h.step(2.0, 95.0, 0.1) }
+        // |ΔG°| ≥ 5 kJ/mol, so that K is clearly different from 1 and "reactants (or products) favored" is unambiguous.
+        var q = h.chance(0.6) ? h.pick(GK_Q.filter(function (x) { return Math.abs(x.G) >= 5 })) : { eq: h.pick(['A(g) ⇌ B(g)', 'A(g) + B(g) ⇌ C(g)', '2 X(g) ⇌ Y(g)', 'X(aq) + Y(aq) ⇌ Z(aq)']), G: (h.chance(0.5) ? 1 : -1) * h.step(5.0, 95.0, 0.1) }
         var pos = q.G > 0, GS = sgn(q.G, 1) + ' kJ/mol', lnK = -q.G * 1000 / (R * 298)
         var Kq = Math.exp(lnK), Kword = Math.abs(lnK) < 690 ? kTxt(h, Kq) : '10<sup>' + Math.round(lnK / Math.LN10) + '</sup>'
         var right = pos ? '<i>K</i> &lt; 1; at equilibrium the reactants are favored over the products' : '<i>K</i> &gt; 1; at equilibrium the products are favored over the reactants'
@@ -343,7 +344,7 @@
         stem: '<p>' + E(kx.eq) + '</p><p>For the reaction represented by the equation, ' + kx.sym + ' = ' + KS + ' at ' + TS + '. What is ΔG° for the reaction at ' + TS + '?</p>',
         correct: { text: gl(Gk), v: Gk, why: 'ΔG° = −<i>RT</i> ln <i>K</i> = −(8.314 J/(mol·K))(' + T + ' K)(' + h.fix(lk, 2) + ') = ' + h.sig(Gk * 1000, 3) + ' J/mol, which is ' + gl(Gk) + '.' },
         wrong: wrong2,
-        solution: '<p>Use ΔG° = −<i>RT</i> ln <i>K</i> with <i>R</i> = 8.314 J/(mol·K)' + (tC !== null ? ' and <i>T</i> = ' + tC + ' + 273 = ' + T + ' K' : ' and <i>T</i> = ' + T + ' K') + '. ln(' + KS + ') = ' + h.fix(lk, 2) + '.</p><p>ΔG° = −(8.314)(' + T + ')(' + h.fix(lk, 2) + ') = ' + h.sig(Gk * 1000, 3) + ' J/mol = ' + gl(Gk) + '. ' + (lk < 0 ? '<i>K</i> &lt; 1, so ΔG° is positive, as expected.' : '<i>K</i> &gt; 1, so ΔG° is negative, as expected.') + '</p>',
+        solution: '<p>Use ΔG° = −<i>RT</i> ln <i>K</i>, with the natural logarithm and <i>R</i> = 8.314 J/(mol·K), so that the result is in joules' + (tC !== null ? ' and <i>T</i> = ' + tC + ' + 273 = ' + T + ' K' : ' and <i>T</i> = ' + T + ' K') + '. ln(' + KS + ') = ' + h.fix(lk, 2) + '.</p><p>ΔG° = −(8.314)(' + T + ')(' + h.fix(lk, 2) + ') = ' + h.sig(Gk * 1000, 3) + ' J/mol = ' + gl(Gk) + '. ' + (lk < 0 ? '<i>K</i> &lt; 1, so ΔG° is positive, as expected.' : '<i>K</i> &gt; 1, so ΔG° is negative, as expected.') + '</p>',
         takeaway: 'ΔG° = −RT ln K gives joules when R = 8.314 J/(mol·K); use the natural log, kelvins, and divide by 1000 for kJ/mol.'
       }
     }
@@ -451,7 +452,7 @@
       var pool2 = [
         { v: G * 1000, why: 'This is ΔG° in joules per mole, ' + h.sig(G * 1000, 3) + ' J/mol, labeled as kJ/mol. With F in C/mol e<sup>−</sup> and E° in V (J/C), −<i>nFE</i>° comes out in joules and must be divided by 1000.' },
         { v: -G, why: 'This leaves out the minus sign in ΔG° = −<i>nFE</i>°. A positive cell potential means the reaction is thermodynamically favored, so ΔG° must be negative.' },
-        { v: -(c.n + a.n) * F * Ecell / 1000, why: 'This uses <i>n</i> = ' + c.n + ' + ' + a.n + ' = ' + (c.n + a.n) + ', the sum of the electrons in the two half-reactions as written. <i>n</i> is the number of electrons transferred in the balanced equation: ' + L + ' electrons are lost by the anode and the same ' + L + ' are gained at the cathode.' },
+        { v: -(c.n + a.n) * F * Ecell / 1000, why: 'This uses <i>n</i> = ' + c.n + ' + ' + a.n + ' = ' + (c.n + a.n) + ', the sum of the electrons in the two half-reactions as written. <i>n</i> counts the electrons transferred in the balanced equation: ' + L + ' are lost at the anode and the same ' + L + ' gained at the cathode.' },
         { v: -L * F * (Ec + Ea) / 1000, why: 'This uses the sum of the two reduction potentials, (' + EcS + ') + (' + EaS + '), as E°. The anode potential is subtracted: ' + sub + '.' }
       ]
       var nOne = c.n !== L ? c.n : a.n !== L ? a.n : 1
@@ -500,6 +501,7 @@
         var pool = [
           { v: mass / (inH ? 3600 : 60), why: 'This uses the time in ' + (inH ? 'hours' : 'minutes') + ', ' + h.sig(tv, 3) + ', as if it were in seconds. One ampere is one coulomb per second, so <i>q</i> = <i>It</i> needs ' + tconv + '.' },
           { v: mass * Ms / M, why: 'This uses the molar mass of ' + salt + ', ' + MSS + ' g/mol, instead of the molar mass of ' + sym + ', ' + MS + ' g/mol. Only the metal is deposited at the cathode, so the moles of ' + sym + ' are converted with ' + MS + ' g/mol.' },
+          { v: q / n * M, why: 'This skips the Faraday constant and treats ' + h.sig(q, 3) + ' C as if it were ' + h.sig(q, 3) + ' mol of electrons. Coulombs become moles of electrons only after dividing by 96,485 C/mol e<sup>−</sup>: ' + h.sig(mole, 3) + ' mol e<sup>−</sup>.' },
           { v: molM / M, why: 'This divides the moles of ' + sym + ' by the molar mass instead of multiplying: mass = ' + h.sig(molM, 3) + ' mol × ' + MS + ' g/mol, not ' + h.sig(molM, 3) + ' mol ÷ ' + MS + ' g/mol.' }
         ]
         if (n > 1) {
@@ -507,7 +509,10 @@
           pool.push({ v: mass * n * n, why: 'This multiplies the moles of electrons by ' + n + ' instead of dividing. Every ' + sym + ' atom takes ' + n + ' electrons, so there are fewer moles of ' + sym + ' than moles of electrons: ' + h.sig(mole, 3) + ' ÷ ' + n + ' = ' + h.sig(molM, 3) + ' mol.' })
         }
         if (inH) pool.push({ v: mass / 60, why: 'This converts hours only to minutes, ' + TV + ' × 60 = ' + h.sig(tv * 60, 3) + ' min, and uses that number as seconds. The charge in coulombs needs the time in seconds: ' + tconv + '.' })
-        else pool.push({ v: mass * 60, why: 'This multiplies the minutes by 3600 s, the number of seconds in an hour. Each minute is 60 s, so ' + tconv + '.' })
+        else {
+          pool.push({ v: mass * 60, why: 'This multiplies the minutes by 3600 s, the number of seconds in an hour. Each minute is 60 s, so ' + tconv + '.' })
+          pool.push({ v: mass / 3600, why: 'This divides the minutes by 60, which converts them to hours (' + h.sig(tv / 60, 3) + ' h), and then uses that number as seconds. Minutes are converted to seconds by multiplying: ' + tconv + '.' })
+        }
         var wrong = apart(mass, pool, 0.04).map(function (w) { return { text: g(w.v), v: w.v, why: w.why } })
         return {
           stem: '<p>' + intro('A constant current of ' + IS + ' is passed through the cell for ' + TV + '. What mass of ' + sym + ' is ' + (m.molten ? 'produced' : 'deposited') + '? ' + FS) + '</p>',
@@ -528,6 +533,7 @@
           { v: tS, why: 'This is the time in seconds, ' + h.sig(tS, 3) + ' s. The question asks for ' + UN + ', so divide by ' + div + ' s per ' + (U === 'h' ? 'hour' : 'minute') + '.' },
           { v: tA * M / Ms, why: 'This uses the molar mass of ' + salt + ', ' + MSS + ' g/mol, instead of the molar mass of ' + sym + ', ' + MS + ' g/mol. Only the metal is deposited, so ' + MG + ' corresponds to ' + h.sig(massG / M, 3) + ' mol ' + sym + '.' }
         ]
+        pool2.push({ v: tA * M * M, why: 'This multiplies the mass by the molar mass instead of dividing, ' + MG + ' × ' + MS + ' g/mol, which is not a number of moles. Moles of ' + sym + ' = ' + MG + ' ÷ ' + MS + ' g/mol = ' + h.sig(massG / M, 3) + ' mol.' })
         if (U === 'min') pool2.push({ v: tS / 3600, why: 'This divides the seconds by 3600, which gives hours, and labels the result in minutes. Each minute is 60 s: ' + h.sig(tS, 3) + ' s ÷ 60 = ' + tt(tA) + '.' })
         else pool2.push({ v: tS / 60, why: 'This divides the seconds by 60, which gives minutes, not hours. An hour is 3600 s: ' + h.sig(tS, 3) + ' s ÷ 3600 = ' + tt(tA) + '.' })
         if (n > 1) {
@@ -551,6 +557,7 @@
         { v: Ic * M / Ms, why: 'This uses the molar mass of ' + salt + ', ' + MSS + ' g/mol, instead of the molar mass of ' + sym + ', ' + MS + ' g/mol. Only the metal is deposited, so ' + MG + ' corresponds to ' + h.sig(massG / M, 3) + ' mol ' + sym + '.' },
         { v: mole2 / ts, why: 'This divides the moles of electrons, ' + h.sig(mole2, 3) + ' mol, by the time without converting them to coulombs. The charge is ' + h.sig(mole2, 3) + ' mol × 96,485 C/mol = ' + h.sig(q2, 3) + ' C.' }
       ]
+      pool3.push({ v: Ic * M * M, why: 'This multiplies the mass by the molar mass instead of dividing, ' + MG + ' × ' + MS + ' g/mol, which is not a number of moles. Moles of ' + sym + ' = ' + MG + ' ÷ ' + MS + ' g/mol = ' + h.sig(massG / M, 3) + ' mol.' })
       if (inH) pool3.push({ v: Ic * 60, why: 'This converts hours only to minutes, ' + TV + ' × 60 = ' + h.sig(tv * 60, 3) + ' min, and divides by that number. An ampere is a coulomb per second: ' + tconv + '.' })
       else pool3.push({ v: Ic / 60, why: 'This multiplies the minutes by 3600 s, the number of seconds in an hour. Each minute is 60 s, so ' + tconv + '.' })
       if (n > 1) {
@@ -574,31 +581,31 @@
   // Why each wrong outcome is wrong when the signs are known: FAV_WHY[correct][wrong].
   var FAV_WHY = {
     high: {
-      low: 'This reverses the temperature dependence. With ΔS° &gt; 0 the term −<i>T</i>ΔS° is negative and grows with <i>T</i>, so it outweighs the positive ΔH° only when <i>T</i> is large.',
+      low: 'This reverses the temperature dependence. With ΔS° &gt; 0, −<i>T</i>ΔS° is negative and grows with <i>T</i>, so it outweighs the positive ΔH° only at high <i>T</i>.',
       all: 'This looks only at the positive ΔS°. The positive ΔH° opposes the change, so at low temperatures, where <i>T</i>ΔS° is small, ΔG° = ΔH° − <i>T</i>ΔS° is positive.',
       never: 'This looks only at the positive ΔH°. An endothermic process is still favored when <i>T</i>ΔS° is larger than ΔH°, which happens at high temperatures.'
     },
     low: {
-      high: 'This reverses the temperature dependence. With ΔS° &lt; 0 the term −<i>T</i>ΔS° is positive and grows with <i>T</i>, so ΔG° stays negative only while <i>T</i> is small enough for the negative ΔH° to dominate.',
+      high: 'This reverses the temperature dependence. With ΔS° &lt; 0, −<i>T</i>ΔS° is positive and grows with <i>T</i>, so ΔG° stays negative only at low <i>T</i>, where ΔH° dominates.',
       all: 'This looks only at the negative ΔH°. Because ΔS° &lt; 0, the term −<i>T</i>ΔS° is positive, and at high temperatures it is larger than |ΔH°|, which makes ΔG° positive.',
       never: 'This looks only at the negative ΔS°. At low temperatures −<i>T</i>ΔS° is small, so the negative ΔH° makes ΔG° = ΔH° − <i>T</i>ΔS° negative.'
     },
     all: {
-      high: 'This assumes a positive ΔS° always needs a high temperature. That is true only when ΔH° is positive; here ΔH° &lt; 0 and −<i>T</i>ΔS° &lt; 0, so ΔG° is negative at every temperature.',
+      high: 'This assumes a positive ΔS° always needs a high temperature. That holds only when ΔH° &gt; 0; here ΔH° and −<i>T</i>ΔS° are both negative, so ΔG° &lt; 0 at every temperature.',
       low: 'This assumes an exothermic process is favored only at low temperatures. That is true only when ΔS° is negative; here −<i>T</i>ΔS° is negative, so raising <i>T</i> makes ΔG° even more negative.',
-      never: 'This reverses the meaning of the signs. Releasing energy (ΔH° &lt; 0) and increasing entropy (ΔS° &gt; 0) both favor a process, so ΔG° = ΔH° − <i>T</i>ΔS° is negative at every temperature.'
+      never: 'This reverses the meaning of the signs. Releasing energy (ΔH° &lt; 0) and increasing entropy (ΔS° &gt; 0) both favor a process, so ΔG° &lt; 0 at every temperature.'
     },
     never: {
-      all: 'This reverses the meaning of the signs. Absorbing energy (ΔH° &gt; 0) and decreasing entropy (ΔS° &lt; 0) both oppose a process: ΔH° and −<i>T</i>ΔS° are both positive, so ΔG° &gt; 0 at every temperature.',
+      all: 'This reverses the meaning of the signs. Absorbing energy (ΔH° &gt; 0) and decreasing entropy (ΔS° &lt; 0) both oppose a process, so ΔG° &gt; 0 at every temperature.',
       high: 'This assumes heating always helps an endothermic process. With ΔS° &lt; 0, raising <i>T</i> makes −<i>T</i>ΔS° more positive, so ΔG° only gets larger.',
-      low: 'This assumes cooling helps. At low temperatures ΔG° approaches ΔH°, which is positive, so the process is still not favored; with ΔS° &lt; 0 there is no temperature at which ΔG° &lt; 0.'
+      low: 'This assumes cooling helps. At low temperatures ΔG° approaches the positive ΔH°, and with ΔS° &lt; 0 there is no temperature at which ΔG° &lt; 0.'
     }
   }
   var FAV_PHRASE = { all: 'is favored at all temperatures', never: 'is not favored at any temperature', high: 'is favored only at high temperatures', low: 'is favored only at low temperatures' }
   var CAT_WHY = 'This confuses thermodynamic favorability with rate. A catalyst lowers the activation energy and speeds up both directions, but it does not change ΔH°, ΔS° or ΔG°, so it cannot make a process favored.'
   // Processes whose ΔS° sign follows from the moles of gas or the phases. H: ΔH° in kJ/mol; s: sign of ΔS°; r: the reason.
   var FAV_RX = [
-    { eq: '2 H2O2(l) → 2 H2O(l) + O2(g)', H: -196.0, s: 1, r: 'a gas forms from liquids (0 mol of gas become 1 mol)' },
+    { eq: '2 H2O2(l) → 2 H2O(l) + O2(g)', H: -196.0, s: 1, r: 'a gas forms from liquids' },
     { eq: 'N2(g) + 3 H2(g) → 2 NH3(g)', H: -91.8, s: -1, r: '4 mol of gas become 2 mol of gas' },
     { eq: 'CaCO3(s) → CaO(s) + CO2(g)', H: 178.3, s: 1, r: 'a gas forms from a solid' },
     { eq: 'H2O(l) → H2O(g)', H: 44.0, s: 1, r: 'a liquid becomes a gas' },
@@ -621,7 +628,7 @@
     { eq: 'I2(s) → I2(g)', H: 62.4, s: 1, r: 'a solid becomes a gas' },
     { eq: 'H2O(g) → H2O(l)', H: -44.0, s: -1, r: 'a gas becomes a liquid' }
   ]
-  var FAV_CTX = ['a certain chemical reaction', 'a reaction carried out in aqueous solution', 'a gas-phase reaction', 'a proposed industrial process', 'the reaction of two compounds, X and Y,', 'the decomposition of a compound Z']
+  var FAV_CTX = ['a certain chemical reaction', 'a reaction carried out in aqueous solution', 'a gas-phase reaction', 'a proposed industrial process', 'the reaction of two compounds, X and Y', 'the decomposition of a compound Z']
 
   Gen.define({
     id: 'u9-favorability', topic: '9.3', also: ['9.1', '9.4'], skill: 'concept', difficulty: 1, title: 'When is a process favored? Signs of ΔH° and ΔS° (given or predicted) and the four cases',
@@ -652,12 +659,174 @@
         high: 'ΔH° &gt; 0 opposes the process and −<i>T</i>ΔS° &lt; 0 favors it; the entropy term wins only when <i>T</i> is large enough that <i>T</i>ΔS° &gt; ΔH°.',
         low: 'ΔH° &lt; 0 favors the process and −<i>T</i>ΔS° &gt; 0 opposes it; the enthalpy term wins only when <i>T</i> is small enough that |<i>T</i>ΔS°| &lt; |ΔH°|.'
       }[right]
+      var short = {
+        all: 'both ΔH° and −<i>T</i>ΔS° are negative, so ΔG° &lt; 0 at every temperature.',
+        never: 'both ΔH° and −<i>T</i>ΔS° are positive, so ΔG° &gt; 0 at every temperature.',
+        high: 'ΔG° = ΔH° − <i>T</i>ΔS° becomes negative only when <i>T</i> is high enough that <i>T</i>ΔS° &gt; ΔH°.',
+        low: 'ΔG° = ΔH° − <i>T</i>ΔS° stays negative only while <i>T</i> is low enough that |<i>T</i>ΔS°| &lt; |ΔH°|.'
+      }[right]
       return {
         stem: stem,
-        correct: { text: FAV_TEXT[right], why: (predict ? sReason : '') + 'With ΔH° ' + hWord + ' and ΔS° ' + sWord + ' in ΔG° = ΔH° − <i>T</i>ΔS°: ' + rule },
+        correct: { text: FAV_TEXT[right], why: (predict ? 'ΔS° is ' + sWord + ' because ' + rx.r + ', and ΔH° is ' + hWord : 'ΔH° is ' + hWord + ' and ΔS° is ' + sWord) + ': ' + short },
         wrong: wrong,
         solution: '<p>A process is thermodynamically favored when ΔG° = ΔH° − <i>T</i>ΔS° &lt; 0.' + (predict ? ' First predict the sign of ΔS°: ' + rx.r + ', so ΔS° is ' + sWord + '. ΔH° is given as ' + hWord + '.' : ' Here ΔH° is ' + hWord + ' and ΔS° is ' + sWord + '.') + '</p><p>' + rule + ' The process ' + FAV_PHRASE[right] + '. Favorability says nothing about speed: a catalyst changes the rate, not ΔG°.</p>',
         takeaway: 'ΔH° < 0, ΔS° > 0: always; ΔH° > 0, ΔS° < 0: never; both positive: high T only; both negative: low T only.'.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      }
+    }
+  })
+  // ---- 9.10 cell potential under nonstandard conditions ----
+  // Metal | metal-ion half-cells with a soluble salt of each ion; E° from docs/AUTHOR_GUIDE.md section 10.
+  var NS = [
+    { sym: 'Ag', n: 1, E: 0.80, salt: 'AgNO3', name: 'silver' }, { sym: 'Cu', n: 2, E: 0.34, salt: 'Cu(NO3)2', name: 'copper' },
+    { sym: 'Pb', n: 2, E: -0.13, salt: 'Pb(NO3)2', name: 'lead' }, { sym: 'Ni', n: 2, E: -0.25, salt: 'Ni(NO3)2', name: 'nickel' },
+    { sym: 'Cd', n: 2, E: -0.40, salt: 'Cd(NO3)2', name: 'cadmium' }, { sym: 'Fe', n: 2, E: -0.44, salt: 'FeSO4', name: 'iron' },
+    { sym: 'Zn', n: 2, E: -0.76, salt: 'Zn(NO3)2', name: 'zinc' }, { sym: 'Cr', n: 3, E: -0.74, salt: 'Cr(NO3)3', name: 'chromium' }
+  ]
+  var NS_LOW = [0.0010, 0.010, 0.050, 0.10, 0.20, 0.50], NS_ALL = NS_LOW.concat([1.0, 1.5, 2.0])
+  function nsIon(x) { return E(x.sym + '^' + (x.n > 1 ? x.n : '') + '+') }
+  function br(x, p) { return '[' + nsIon(x) + ']' + (p > 1 ? '<sup>' + p + '</sup>' : '') }
+  function pw(v, p) { return '(' + Gen.util.sig(v, 2) + ')' + (p > 1 ? '<sup>' + p + '</sup>' : '') }
+  function qTxt(q) { return Math.abs(q - 1) < 1e-9 ? '1' : Gen.util.sig(q, 2) }
+  function same1(q) { return Math.abs(q - 1) < 1e-9 }
+  /** A galvanic cell from two metal half-cells: cathode c (higher E°), anode a; Q = [anode ion]^fa / [cathode ion]^fc. */
+  function nsCell(h) {
+    var a = h.pick(NS), cats = NS.filter(function (x) { return h2(x.E - a.E) >= 0.15 })
+    if (!cats.length) return null
+    var c = h.pick(cats), L = lcm(c.n, a.n), fa = L / a.n, fc = L / c.n
+    var eq = term(fa, a.sym + '(s)') + ' + ' + term(fc, c.sym + '^' + (c.n > 1 ? c.n : '') + '+(aq)') + ' → ' + term(fa, a.sym + '^' + (a.n > 1 ? a.n : '') + '+(aq)') + ' + ' + term(fc, c.sym + '(s)')
+    return { a: a, c: c, fa: fa, fc: fc, n: L, eq: eq, E0: h2(c.E - a.E), Qexpr: br(a, fa) + '/' + br(c, fc) }
+  }
+  function nsSol(h, x, conc) { return h.sig(conc, 2) + ' M ' + E(x.salt) }
+  function nsFig(h, cl, ca, cc, conc) {
+    var A = { electrode: cl.a.sym, solution: nsSol(h, cl.a, ca), m: cl.a }, C = { electrode: cl.c.sym, solution: nsSol(h, cl.c, cc), m: cl.c }
+    var lr = h.chance(0.5) ? [A, C] : [C, A]
+    function d(s) { return (/^[aeiou]/.test(s.m.name) ? 'an ' : 'a ') + s.m.name + ' electrode in ' + plainTxt(s.solution) }
+    var alt = 'A galvanic cell with ' + d(lr[0]) + ' in the left beaker and ' + d(lr[1]) + ' in the right beaker, joined by a KNO3 salt bridge and connected through a voltmeter. The anode and cathode are not labeled.'
+    lr.forEach(function (s) { delete s.m })
+    return { type: 'cell', mode: 'galvanic', alt: alt,
+      left: lr[0], right: lr[1], bridge: 'KNO<sub>3</sub>(aq)', device: 'voltmeter' }
+  }
+  var NERNST = '<i>E</i> = <i>E</i>° − (<i>RT</i>/<i>nF</i>) ln <i>Q</i>'
+
+  Gen.define({
+    id: 'u9-nonstandard', topic: '9.10', also: ['9.8'], skill: 'concept', difficulty: 2, title: 'Cell potential under nonstandard conditions: E versus E° from Q, a change to one half-cell, and concentration cells',
+    make: function (h) {
+      var mode = h.pick(['compare', 'compare', 'change', 'change', 'conc'])
+      if (mode === 'conc') {
+        var m = h.pick(NS.filter(function (x) { return x.sym !== 'Cr' })), dil = h.pick([0.0010, 0.010, 0.050, 0.10]), con = h.pick([0.50, 1.0, 1.5, 2.0])
+        var cl = { a: m, c: m }, ion = nsIon(m), D = nsSol(h, m, dil), C = nsSol(h, m, con), Qc = dil / con, QS = qTxt(Qc), QI = qTxt(1 / Qc)
+        var half = ion + '(aq) + ' + (m.n > 1 ? m.n + ' ' : '') + 'e<sup>−</sup> → ' + m.sym + '(s)'
+        var rxn = m.sym + '(s) + ' + ion + '(' + h.sig(con, 2) + ' M) → ' + ion + '(' + h.sig(dil, 2) + ' M) + ' + m.sym + '(s)'
+        var wrongC = [
+          { text: 'The electrode in ' + C + ' is the anode, and <i>E</i> is greater than 0 V', why: 'This reverses the direction. Oxidation in the concentrated beaker would make that solution even more concentrated; for that direction <i>Q</i> = ' + h.sig(con, 2) + '/' + h.sig(dil, 2) + ' = ' + QI + ' &gt; 1, so <i>E</i> would be negative and the process is not favored.' },
+          { text: 'Neither electrode is the anode, because <i>E</i> = <i>E</i>° = 0 V when both half-cells have the same half-reaction', why: 'E° is 0 V for a concentration cell, but <i>E</i> is not. The concentrations differ, so <i>Q</i> = ' + QS + ' ≠ 1 and ' + NERNST + ' gives a positive potential until the concentrations become equal.' },
+          { text: 'The electrode in ' + D + ' is the anode, and <i>E</i>° for the cell is greater than 0 V because the concentrations differ', why: 'This puts the concentration effect into E°. The standard potential refers to 1 M solutions on both sides, so <i>E</i>° = ' + sgn(m.E, 2) + ' − (' + sgn(m.E, 2) + ') = 0 V; only <i>E</i>, through <i>Q</i>, depends on the concentrations.' }
+        ]
+        wrongC.push({ text: 'The electrode in ' + D + ' is the anode, and <i>E</i> is less than 0 V', why: 'The anode is right, but the sign is not. For the favored reaction <i>Q</i> = ' + QS + ' &lt; 1, so ln <i>Q</i> &lt; 0 and <i>E</i> = 0 − (<i>RT</i>/<i>nF</i>) ln <i>Q</i> is positive.' })
+        if (m.E > 0) wrongC.push({ text: 'The electrode in ' + D + ' is the anode, and <i>E</i> equals ' + sgn(m.E, 2) + ' V, the E° of the half-reaction', why: 'This takes the tabulated reduction potential as the cell potential. Both electrodes have the same half-reaction, so <i>E</i>° for the cell is ' + sgn(m.E, 2) + ' − (' + sgn(m.E, 2) + ') = 0 V, and the voltage comes only from <i>Q</i> = ' + QS + '.' })
+        return {
+          stem: '<p>A student builds the concentration cell shown below at 25°C. Both electrodes are ' + m.name + ', one in ' + D + ' and the other in ' + C + '. The half-reaction in each beaker is ' + half + ' (<i>E</i>° = ' + sgn(m.E, 2) + ' V).</p>',
+          figures: [nsFig(h, cl, dil, con, true)],
+          ask: '<p>Which of the following correctly describes the cell as it operates?</p>',
+          correct: { text: 'The electrode in ' + D + ' is the anode, and <i>E</i> is greater than 0 V', why: 'With oxidation in the dilute beaker and reduction in the concentrated beaker, <i>Q</i> = ' + h.sig(dil, 2) + '/' + h.sig(con, 2) + ' = ' + QS + ' &lt; 1, so <i>E</i> = 0 − (<i>RT</i>/<i>nF</i>) ln <i>Q</i> is positive.' },
+          wrong: wrongC,
+          solution: '<p>Both half-cells have the same half-reaction, so <i>E</i>° = ' + sgn(m.E, 2) + ' − (' + sgn(m.E, 2) + ') = 0 V. The voltage comes from the difference in concentration: ' + NERNST + '.</p><p>The favored direction evens out the concentrations: ' + E(rxn) + '. ' + cap(m.name) + ' is oxidized in the dilute beaker (the anode) and ' + ion + ' is reduced in the concentrated beaker. For this reaction <i>Q</i> = ' + h.sig(dil, 2) + '/' + h.sig(con, 2) + ' = ' + QS + ' &lt; 1, so ln <i>Q</i> &lt; 0 and <i>E</i> &gt; 0. <i>E</i> falls to 0 when the two concentrations become equal.</p>',
+          takeaway: 'A concentration cell has E° = 0 but a positive E while the concentrations differ; the electrode in the more dilute solution is the anode.'
+        }
+      }
+      var cl = nsCell(h)
+      if (!cl) return null
+      var a = cl.a, c = cl.c, fa = cl.fa, fc = cl.fc, ionA = nsIon(a), ionC = nsIon(c), E0S = sgn(cl.E0, 2) + ' V'
+      var head = '<p>' + E(cl.eq) + '      <i>E</i>° = ' + E0S + '</p>'
+      var Qdef = '<i>Q</i> = ' + cl.Qexpr
+      if (mode === 'compare') {
+        var ca, cc
+        if (fa === fc && h.chance(0.2)) { ca = cc = h.pick([0.010, 0.050, 0.10, 0.50, 2.0]) }
+        else { ca = h.pick(NS_ALL); cc = h.pick(NS_ALL) }
+        if (ca === 1 && cc === 1) return null
+        var Q = Math.pow(ca, fa) / Math.pow(cc, fc), k = same1(Q) ? 'eq' : Q < 1 ? 'gt' : 'lt'
+        if (k !== 'eq' && Math.abs(Math.log10(Q)) < 0.9) return null
+        var QS2 = qTxt(Q), sub = Qdef + ' = ' + pw(ca, fa) + '/' + pw(cc, fc) + ' = ' + QS2
+        var CL = { gt: 'Greater than <i>E</i>°', lt: 'Less than <i>E</i>°', eq: 'Equal to <i>E</i>°' }
+        function qr(q) { return ', because <i>Q</i> = ' + qTxt(q) + (same1(q) ? '' : ', which is ' + (q < 1 ? 'less' : 'greater') + ' than 1') }
+        var opp = k === 'gt' ? 'lt' : 'gt', pool = []
+        if (k !== 'eq') {
+          pool.push({ text: CL[opp] + qr(Q), why: 'The value of <i>Q</i> is right, but the direction is reversed. In ' + NERNST + ', ' + (Q < 1 ? 'ln <i>Q</i> &lt; 0 when <i>Q</i> &lt; 1, so subtracting it makes <i>E</i> larger than' : 'ln <i>Q</i> &gt; 0 when <i>Q</i> &gt; 1, so subtracting it makes <i>E</i> smaller than') + ' <i>E</i>°.' })
+          pool.push({ text: CL[opp] + qr(1 / Q), why: 'This writes <i>Q</i> upside down, with the reactant ion ' + ionC + ' in the numerator. <i>Q</i> has products over reactants: ' + sub + ', which is ' + (Q < 1 ? 'less' : 'greater') + ' than 1.' })
+          pool.push({ text: CL.eq + ', because the cell potential depends only on the identities of the two half-reactions', why: 'That describes <i>E</i>°, which is fixed for a given pair of half-reactions. The measured potential <i>E</i> also depends on the concentrations through <i>Q</i>, and here <i>Q</i> = ' + QS2 + ', not 1.' })
+          pool.push({ text: CL[k] + ', because the value of <i>E</i>° changes when the concentrations are not 1 M', why: 'The comparison is right but the reason is not. <i>E</i>° is defined for 1 M solutions and never changes with concentration; the measured <i>E</i> differs from it because <i>Q</i> = ' + QS2 + ' ≠ 1.' })
+        } else {
+          var below = ca < 1, dirW = below ? 'lower' : 'higher', also = ca === cc ? ' is also at ' : ' is at '
+          pool.push({ text: (below ? CL.lt : CL.gt) + ', because the ' + dirW + ' concentration of the reactant ion ' + ionC + ' shifts the cell reaction toward the ' + (below ? 'reactants' : 'products'), why: 'This looks at only one half-cell, in the style of Le Châtelier’s principle. The product ion ' + ionA + also + h.sig(ca, 2) + ' M, and the two effects cancel: ' + sub + '.' })
+          pool.push({ must: true, text: (below ? CL.gt : CL.lt) + ', because the ' + dirW + ' concentration of the product ion ' + ionA + ' shifts the cell reaction toward the ' + (below ? 'products' : 'reactants'), why: 'This looks at only one half-cell, in the style of Le Châtelier’s principle. The reactant ion ' + ionC + also + h.sig(cc, 2) + ' M, and the two effects cancel: ' + sub + '.' })
+          pool.push({ text: (below ? CL.lt : CL.gt) + ', because <i>E</i>° ' + (below ? 'decreases when the solutions are diluted' : 'increases when the solutions are more concentrated'), why: '<i>E</i>° is defined for 1 M solutions and does not change with concentration. The measured <i>E</i> depends on concentrations only through <i>Q</i>, and here ' + sub + ', so <i>E</i> = <i>E</i>°.' })
+          if (below) pool.push({ text: CL.lt + ', because fewer ions are available to carry the current', why: 'This confuses potential with current. Fewer ions can limit how much current flows or how long the cell lasts, but the potential depends on <i>Q</i>, and ' + sub + '.' })
+        }
+        if (fa !== fc) {
+          var Qn = ca / cc, kn = same1(Qn) ? 'eq' : Qn < 1 ? 'gt' : 'lt'
+          if (kn !== k) pool.push({ text: CL[kn] + qr(Qn), why: 'This leaves out the exponents in <i>Q</i>. The balanced equation has ' + fa + ' ' + ionA + ' and ' + fc + ' ' + ionC + ', so ' + sub + '.' })
+        }
+        var rightTxt = k === 'eq' ? CL.eq + qr(Q) : CL[k] + qr(Q)
+        return {
+          difficulty: fa !== fc ? 3 : 2,
+          stem: head + '<p>A galvanic cell based on the reaction represented by the equation is built at 25°C with the concentrations shown below.</p>',
+          figures: [nsFig(h, cl, ca, cc)],
+          ask: '<p>How does the initial cell potential, <i>E</i>, compare with <i>E</i>°?</p>',
+          correct: { text: rightTxt, why: (k === 'eq' ? 'The concentrations are not 1 M, but ' + sub + ', so ln <i>Q</i> = 0 and <i>E</i> = <i>E</i>°.' : sub + '; ' + (k === 'gt' ? 'ln <i>Q</i> &lt; 0, so <i>E</i> = <i>E</i>° − (<i>RT</i>/<i>nF</i>) ln <i>Q</i> is greater than <i>E</i>°.' : 'ln <i>Q</i> &gt; 0, so <i>E</i> = <i>E</i>° − (<i>RT</i>/<i>nF</i>) ln <i>Q</i> is less than <i>E</i>°.')) },
+          wrong: pool,
+          solution: '<p>Compare the reaction quotient with 1. Solids are left out of <i>Q</i>, so with the concentrations shown, ' + sub + '.</p><p>' + NERNST + ' (here <i>n</i> = ' + cl.n + '). ' + (k === 'eq' ? 'Because <i>Q</i> = 1, ln <i>Q</i> = 0 and <i>E</i> = <i>E</i>° = ' + E0S + ', even though neither solution is 1 M.' : k === 'gt' ? 'Because <i>Q</i> &lt; 1, ln <i>Q</i> is negative and <i>E</i> &gt; <i>E</i>° = ' + E0S + '. The mixture is further from equilibrium than at standard conditions, so the driving force is larger.' : 'Because <i>Q</i> &gt; 1, ln <i>Q</i> is positive and <i>E</i> &lt; <i>E</i>° = ' + E0S + '. The mixture is closer to equilibrium than at standard conditions, so the driving force is smaller.') + ' <i>E</i>° itself does not change.</p>',
+          takeaway: 'Compare Q for the cell reaction with 1: Q < 1 gives E > E°, Q > 1 gives E < E°, and Q = 1 gives E = E°.'.replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        }
+      }
+      // mode 'change': the cell starts with 1.0 M solutions and one change is made to one half-cell.
+      var kinds = ['conc', 'conc', 'conc', 'electrode']
+      if (c.sym === 'Ag') kinds.push('ppt')
+      var kind = h.pick(kinds), side = h.pick(['a', 'c']), X = side === 'a' ? a : c, ionX = nsIon(X), act, Qn2 = null, kk
+      var halfName = 'the ' + X.name + ' half-cell'
+      if (kind === 'conc') {
+        var up = h.chance(0.35), nc = up ? h.pick([1.5, 2.0]) : h.pick([0.0010, 0.010, 0.050, 0.10, 0.50])
+        if (up) act = 'Enough solid ' + E(X.salt) + ' is dissolved in ' + halfName + ' to raise [' + ionX + '] to ' + h.sig(nc, 2) + ' M.'
+        else if (nc >= 0.1 && h.chance(0.5)) act = 'Water is added to ' + halfName + ' until [' + ionX + '] is ' + h.sig(nc, 2) + ' M.'
+        else act = 'The 1.0 M ' + E(X.salt) + ' in ' + halfName + ' is replaced with ' + h.sig(nc, 2) + ' M ' + E(X.salt) + '.'
+        Qn2 = side === 'a' ? Math.pow(nc, fa) : 1 / Math.pow(nc, fc)
+        var Qsub = side === 'a' ? pw(nc, fa) + '/' + pw(1, fc) : pw(1, fa) + '/' + pw(nc, fc)
+        kk = Qn2 < 1 ? 'up' : 'down'
+      } else if (kind === 'ppt') {
+        side = 'c'; X = c; ionX = nsIon(c)
+        act = 'Solid NaCl is added to the silver half-cell, and AgCl(s) precipitates. (AgCl is only slightly soluble; <i>K</i><sub>sp</sub> = 1.8 × 10<sup>−10</sup>.)'
+        kk = 'down'
+      } else {
+        act = 'The ' + X.name + ' electrode is replaced with a much larger ' + X.name + ' electrode.'
+        kk = 'same'
+      }
+      var CW = { up: 'It increases', down: 'It decreases', same: 'It stays the same' }
+      var qWord = kk === 'up' ? 'less' : 'greater'
+      var qNow = Qn2 !== null ? ', because <i>Q</i> becomes ' + qTxt(Qn2) + ', which is ' + qWord + ' than 1' : ', because <i>Q</i> becomes ' + qWord + ' than 1'
+      var qInv = Qn2 !== null ? ', because <i>Q</i> becomes ' + qTxt(1 / Qn2) + ', which is ' + (kk === 'up' ? 'greater' : 'less') + ' than 1' : ', because <i>Q</i> becomes ' + (kk === 'up' ? 'greater' : 'less') + ' than 1'
+      var effect = kind === 'ppt' ? 'Precipitating AgCl lowers [Ag<sup>+</sup>], a reactant ion, below 1 M, so ' + Qdef + ' becomes greater than 1.'
+        : kind === 'conc' ? 'Only [' + ionX + '] changes, so ' + Qdef + ' = ' + Qsub + ' = ' + qTxt(Qn2) + '.' : ''
+      var pool2 = []
+      if (kk !== 'same') {
+        var ow = kk === 'up' ? 'down' : 'up'
+        pool2.push({ text: CW[ow] + qNow, why: 'The change in <i>Q</i> is right, but the effect is reversed. In ' + NERNST + ', ' + (kk === 'up' ? 'a <i>Q</i> below 1 makes ln <i>Q</i> negative, so <i>E</i> rises above <i>E</i>°.' : 'a <i>Q</i> above 1 makes ln <i>Q</i> positive, so <i>E</i> falls below <i>E</i>°.') })
+        pool2.push({ text: CW[ow] + qInv, why: 'This writes <i>Q</i> upside down, with the reactant ion ' + ionC + ' in the numerator. <i>Q</i> has products over reactants, ' + Qdef + ', so the change makes <i>Q</i> ' + qWord + ' than 1.' })
+        pool2.push({ text: CW.same + ', because the cell potential depends only on the identities of the two half-reactions', why: 'That describes <i>E</i>°, which is fixed. The measured potential <i>E</i> also depends on the concentrations through <i>Q</i>, and the change moves <i>Q</i> away from 1.' })
+        pool2.push({ text: CW.same + ', because the cell reaction shifts to restore 1.0 M ' + ionX, why: 'This applies Le Châtelier’s principle as if the cell were at equilibrium and could undo the change. A running cell is not at equilibrium; the new concentration changes <i>Q</i>, and that changes <i>E</i>.' })
+        pool2.push({ text: CW[kk] + ', because <i>E</i>° for the cell ' + (kk === 'up' ? 'increases' : 'decreases'), why: 'The direction is right but the reason is not. <i>E</i>° = ' + E0S + ' is defined for 1 M solutions and does not change; <i>E</i> changes because <i>Q</i> is no longer 1.' })
+      } else {
+        var reactant = side === 'a'
+        pool2.push({ text: (reactant ? CW.up + ', because adding more of a reactant shifts the cell reaction toward the products' : CW.down + ', because adding more of a product shifts the cell reaction toward the reactants'), why: 'This applies Le Châtelier’s principle to a solid. A pure solid does not appear in <i>Q</i> (or <i>K</i>), so the amount of ' + X.sym + '(s) has no effect on <i>Q</i> = ' + cl.Qexpr + ' or on <i>E</i>.' })
+        pool2.push({ text: CW.up + ', because the larger electrode can supply or accept more electrons', why: 'This confuses the potential with the amount of charge. More metal can let the cell run longer, but the potential, energy per coulomb, depends only on E° and <i>Q</i>.' })
+        pool2.push({ text: (reactant ? CW.up : CW.down) + ', because more ' + X.sym + '(s) makes <i>Q</i> ' + (reactant ? 'smaller' : 'larger') + ' than 1', why: 'This puts the solid metal into <i>Q</i>. Pure solids are left out of reaction quotients, so <i>Q</i> = ' + cl.Qexpr + ' is still 1 and <i>E</i> stays at <i>E</i>°.' })
+        pool2.push({ text: CW.same + ', because the cell potential never depends on how much of any substance is present', why: 'The claim is right but the reason is not: the potential does depend on the concentrations of the ions through <i>Q</i>. It is unchanged here only because a solid does not appear in <i>Q</i>.' })
+      }
+      var rightC = kk === 'same' ? CW.same + ', because the solid metal does not appear in <i>Q</i>, so <i>Q</i> is still 1' : CW[kk] + qNow
+      return {
+        stem: head + '<p>A galvanic cell based on the reaction represented by the equation is built at 25°C with a ' + a.name + ' electrode in 1.0 M ' + E(a.salt) + ' and a ' + c.name + ' electrode in 1.0 M ' + E(c.salt) + ', connected by a salt bridge. Then one change is made:</p><p>' + act + '</p><p>Immediately after the change, how does the cell potential compare with its value before the change?</p>',
+        correct: { text: rightC, why: kk === 'same' ? 'Pure solids are left out of <i>Q</i> = ' + cl.Qexpr + ', so a larger electrode leaves <i>Q</i> = 1 and <i>E</i> = <i>E</i>° = ' + E0S + '.' : effect + ' Then ' + NERNST + ' is ' + (kk === 'up' ? 'greater' : 'less') + ' than <i>E</i>°.' },
+        wrong: pool2,
+        solution: '<p>Before the change all ions are at 1.0 M, so ' + Qdef + ' = 1 and <i>E</i> = <i>E</i>° = ' + E0S + '. Solids are left out of <i>Q</i>.</p><p>' + (kk === 'same' ? 'A larger ' + X.name + ' electrode changes the amount of solid, which does not appear in <i>Q</i>. <i>Q</i> stays 1, so the initial potential stays ' + E0S + '; more metal only lets the cell run longer.' : effect + ' By ' + NERNST + ', ' + (kk === 'up' ? '<i>Q</i> &lt; 1 makes ln <i>Q</i> negative, so <i>E</i> increases above ' + E0S : '<i>Q</i> &gt; 1 makes ln <i>Q</i> positive, so <i>E</i> decreases below ' + E0S) + '. <i>E</i>° itself does not change.') + '</p>',
+        takeaway: 'Decide how the change moves Q for the cell reaction: lowering Q raises E, raising Q lowers E, and solids or electrode size do not enter Q.'
       }
     }
   })

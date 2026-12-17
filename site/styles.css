@@ -174,11 +174,15 @@ claude-header, .app-head { display: flex; align-items: center; gap: 6px 14px; fl
 .top-nav a { flex: none; white-space: nowrap; }
 .top-nav a[aria-current="page"] { box-shadow: inset 0 -2px 0 var(--accent); }
 .top-nav a[aria-current="page"]:focus-visible { box-shadow: inset 0 -2px 0 var(--accent), var(--ring); }
+/* The Daily review link carries a small count of reviews due (its aria-label says it to screen readers: "Daily review, 12 due"). */
+.top-nav .nav-review { display: inline-flex; align-items: center; gap: 6px; }
+.nav-badge { min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: var(--accent); color: var(--accent-ink); font-size: .74rem; font-weight: 600; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.nav-badge[hidden] { display: none; }
 /* Below the width where brand, links and theme button fit on one line, the links get their own row that scrolls sideways inside itself.
-   Measured: brand + ten links (Learn added) + theme button need 1118 px in IBM Plex Sans and 1157 px in a wider fallback font
-   (Inter, close to the system fonts used when the web font does not load). The breakpoint sits above both, leaving room for a
-   desktop scrollbar (about 17 px). Re-measure when a link is added or renamed. */
-@media (max-width: 1190px) {
+   Measured: brand + eleven links (Daily review added, with a three-character due count "99+") + theme button need 1264 px in IBM
+   Plex Sans and 1307 px in a wider fallback font (used when the web font does not load). The breakpoint sits above both, leaving
+   room for a desktop scrollbar (about 17 px). Re-measure when a link is added or renamed. */
+@media (max-width: 1340px) {
   .top-nav { order: 3; flex: 1 1 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; padding: 4px; margin: 0 -4px; }
   /* A soft shadow appears at whichever end has more links out of view (the surface-coloured covers scroll with the links and hide it at the ends). */
   .top-nav {
@@ -189,6 +193,17 @@ claude-header, .app-head { display: flex; align-items: center; gap: 6px 14px; fl
       radial-gradient(farthest-side at 100% 50%, var(--edge), transparent) right center / 12px 100% no-repeat scroll;
   }
 }
+
+/* ---------- backups (backup.js, the Progress tab) ---------- */
+.bk-card { display: grid; gap: 12px; }
+.bk-acts { gap: 10px; }
+.bk-out, .bk-in { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
+.bk-out[hidden], .bk-in[hidden], .bk-err[hidden] { display: none; }
+.bk-code { width: 100%; min-width: 0; font-family: var(--font-mono, ui-monospace, monospace); font-size: .8rem; line-height: 1.35; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2); color: var(--ink); resize: vertical; word-break: break-all; }
+.bk-code:focus-visible { outline: none; box-shadow: var(--ring); }
+.bk-file { max-width: 100%; font: inherit; font-size: .9rem; }
+.bk-status:empty { display: none; }
+.reset-body .check { margin-top: 4px; }
 
 /* ---------- layout ---------- */
 main { display: block; }

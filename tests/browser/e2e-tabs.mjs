@@ -32,17 +32,18 @@ async function open(p, hash) { await p.evaluate(h => { location.hash = h }, hash
 const current = p => p.evaluate(() => [...document.querySelectorAll('.top-nav a[aria-current="page"]')].map(a => a.getAttribute('href')))
 const overflow = p => p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)
 
-const NAV = [['#home', 'Practice'], ['#learn', 'Learn'], ['#adaptive', 'Adaptive'], ['#frq', 'FRQs'], ['#guide', 'Study guide'], ['#overview', 'Results'], ['#ask', 'Ask Claude'], ['#teacher', 'Teacher format'], ['#topics', 'Topics'], ['#history', 'Progress']]
-const VIEW_CLASS = { '#learn': 'learn', '#adaptive': 'adaptive', '#frq': 'frqs', '#guide': 'guide', '#overview': 'overview', '#ask': 'ask', '#teacher': 'teacher' }
-const BREAK = 1190 // styles.css: at this width and below, the links get their own sideways-scrolling row
+const NAV = [['#home', 'Practice'], ['#learn', 'Learn'], ['#review', 'Daily review'], ['#adaptive', 'Adaptive'], ['#frq', 'FRQs'], ['#guide', 'Study guide'], ['#overview', 'Results'], ['#ask', 'Ask Claude'], ['#teacher', 'Teacher format'], ['#topics', 'Topics'], ['#history', 'Progress']]
+const VIEW_CLASS = { '#learn': 'learn', '#review': 'review', '#adaptive': 'adaptive', '#frq': 'frqs', '#guide': 'guide', '#overview': 'overview', '#ask': 'ask', '#teacher': 'teacher' }
+const BREAK = 1340 // styles.css: at this width and below, the links get their own sideways-scrolling row
 
 await page.goto(URL + '#home')
 await ready(page)
 await page.waitForSelector('.preset')
 
 await step('header links', async () => {
-  const links = await page.$$eval('.top-nav a', as => as.map(a => [a.getAttribute('href'), a.textContent.trim()]))
-  ok(JSON.stringify(links) === JSON.stringify(NAV), 'the header has the ten sections in order: ' + links.map(l => l[1]).join(', '))
+  // a link's name is its label (the Daily review link also carries a due count, checked in e2e-review)
+  const links = await page.$$eval('.top-nav a', as => as.map(a => [a.getAttribute('href'), (a.querySelector('.nav-label') || a).textContent.trim()]))
+  ok(JSON.stringify(links) === JSON.stringify(NAV), 'the header has the eleven sections in order: ' + links.map(l => l[1]).join(', '))
   ok(JSON.stringify(await current(page)) === '["#home"]', 'Practice is marked current on the home page')
 })
 
@@ -144,7 +145,7 @@ await step('course scope and the Full AP exam', async () => {
 })
 
 await step('wide and narrow headers', async () => {
-  for (const w of [1280, 1100, BREAK + 1, BREAK, 1024, 961, 960, 900, 768, 640, 390, 375, 320]) {
+  for (const w of [1440, 1366, BREAK + 1, BREAK, 1280, 1200, 1100, 1024, 961, 960, 900, 768, 640, 390, 375, 320]) {
     const p = await fresh({ width: w, height: 800, tag: 'w' + w })
     await p.goto(URL + '#history'); await ready(p); await p.waitForTimeout(200)
     const m = await p.evaluate(() => {

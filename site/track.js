@@ -15,6 +15,10 @@
      "Show me the answer" counts as a miss, as everywhere else in the app.
    - The lessons (App.Learn.lessonState): opened, finished ("Mark lesson as done", or every quick check answered) and the quick
      checks right out of the lesson's total.
+   - The Daily review (recall.js): its practice questions are recorded by App.recordOne like any practice answer (above); the lesson
+     quick checks answered there are kept by the review (App.Recall.answers(): the latest 8 per topic, with their times) and count
+     here as practice answers: added to the answered and right counts, and placed among the latest 8 by time (before or after the
+     topic's last other answer). Self-graded review cards do not count (the student grades those, nothing checks them).
 
    Rules (RULES below holds the numbers; the "How this is worked out" note in the tracker view says the same in words)
    - A topic is learned when its practice is strong: at least 4 answers and at least 80% of the latest (up to 8) right; or when its
@@ -43,7 +47,11 @@
      App.Track.compute(state, bank, lessonStates) is the pure core (tests/track.test.mjs).
    UI: App.Track.chip(status), App.Track.rulesNote(), the Course tracker view (#tracker, App.views.tracker), App.Track.card() for the
    top of the Progress tab, App.Track.gainNote(gains) for the results page, and the status slot of the Learn tab's topic rows
-   (App.Learn.extraStatus). Styles: track.css. */
+   (App.Learn.extraStatus). The tracker view also shows each topic's and unit's memory in the Daily review (strength and next review,
+   App.Recall.memSlot / unitMemSlot). Styles: track.css.
+   Daily review wiring: App.Recall.learnedSource returns the learned topic ids (the review's "Add every topic I have finished"), and a
+   topic that becomes learned after an answer, a test or a lesson is added to the review (App.Recall.autoAdd, which honours the
+   review's "Add topics automatically" setting and never adds a topic removed by hand). */
 (function (g) {
   'use strict'
   var UI = g.UI, h = UI && UI.h, Engine = g.Engine
@@ -61,8 +69,22 @@
   function pctText(x) { return Math.round(x * 100) + '%' }
 
   // ---------- the evidence of one topic ----------
-  /** Practice answers of a topic record: { answered, correct, tk (latest up to 8), lastSeen }. */
-  function practice(ts) {
+  /** Practice answers of a topic record: { answered, correct, tk (latest up to 8), lastSeen, review }. rv: the topic's answers to quick
+      checks in the Daily review ([[time in s, 1|0, seconds]], oldest first) or nothing; they count like the others (see Evidence). */
+  function practice(ts, rv) {
+    var p = practiceOf(ts)
+    rv = Array.isArray(rv) ? rv.filter(function (x) { return Array.isArray(x) && +x[0] > 0 }) : []
+    p.review = rv.length
+    if (!rv.length) return p
+    var last = p.lastSeen || 0, before = [], after = []
+    rv.forEach(function (x) { (x[0] * 1000 <= last ? before : after).push(x[1] ? 1 : 0) })
+    p.tk = before.concat(p.tk, after).slice(-RULES.window)
+    p.answered += rv.length
+    p.correct += rv.filter(function (x) { return x[1] }).length
+    p.lastSeen = Math.max(last, rv[rv.length - 1][0] * 1000)
+    return p
+  }
+  function practiceOf(ts) {
     ts = ts || {}
     var tk, answered, correct
     if (Array.isArray(ts.tk)) { tk = ts.tk.slice(-RULES.window); answered = Math.max(+ts.tn || 0, tk.length); correct = Math.min(answered, +ts.tc || 0) }
@@ -81,8 +103,8 @@
     return s + ' of ' + (last ? 'the last ' + n : n) + ' right'
   }
   /** The status of one topic from its practice record and its lesson state (App.Learn.lessonState, or null). */
-  function topicFrom(t, ts, ls) {
-    var p = practice(ts), n = p.tk.length, recent = n ? sum(p.tk) / n : null
+  function topicFrom(t, ts, ls, rv) {
+    var p = practice(ts, rv), n = p.tk.length, recent = n ? sum(p.tk) / n : null
     ls = ls || {}
     var c = ls.checks || { right: 0, total: 0, answered: 0 }, total = +c.total || 0, answeredChecks = +c.answered || 0, right = +c.right || 0
     var lessonDone = !!ls.done, checksDone = total > 0 && answeredChecks >= total, checksOk = total ? right / total >= RULES.lessonChecks : true
@@ -92,17 +114,18 @@
     var status = byPractice || byLesson ? 'learned' : p.answered > 0 ? 'practising' : lessonDone || checksDone ? 'studied' : 'new'
     var lessonBit = lessonDone ? 'Lesson done' + (answeredChecks ? ', quick checks ' + right + ' of ' + total : '') : checksDone ? 'Quick checks ' + right + ' of ' + total : ''
     var why
-    if (status === 'learned') why = [lessonBit, recentText(p.tk, p.answered)]
+    var rvBit = p.review ? 'counts ' + plural(p.review, 'Daily review answer') : ''
+    if (status === 'learned') why = [lessonBit, recentText(p.tk, p.answered), rvBit]
     else if (status === 'practising') {
       // what is still missing, by the rule that is closer: the lesson route when the lesson is ready, else practice alone
       var needN = lessonReady ? RULES.lessonAnswers : RULES.minAnswers, needP = lessonReady ? RULES.lessonRecentOk : RULES.recentOk
       var hint = p.answered < needN ? plural(needN - p.answered, 'more answer') + ' needed' : 'needs ' + pctText(needP) + ' of the latest right'
-      why = [lessonBit, recentText(p.tk, p.answered), hint]
+      why = [lessonBit, recentText(p.tk, p.answered), rvBit, hint]
     } else if (status === 'studied') why = [lessonBit, 'no practice yet']
     else why = [ls.opened ? 'Lesson opened, not finished' : 'No lesson or practice yet']
     return { id: t.id, unit: t.unit, name: t.name, status: status, lessonOpened: !!ls.opened, lessonDone: lessonDone, hasLesson: !!ls.hasLesson,
       checks: answeredChecks ? { right: right, total: total, answered: answeredChecks } : null,
-      answered: p.answered, correct: p.correct, recent: recent, recentN: n, lastSeen: p.lastSeen, why: why.filter(Boolean).join(' · ') }
+      answered: p.answered, correct: p.correct, recent: recent, recentN: n, lastSeen: p.lastSeen, review: p.review, why: why.filter(Boolean).join(' · ') }
   }
 
   // ---------- tests and quizzes of a unit ----------
@@ -136,12 +159,14 @@
 
   // ---------- the pure core ----------
   /** The whole tracker from saved data. state: the app's saved state; bank: Engine.bank() (units and topics); lessons: { topicId:
-      App.Learn.lessonState } or null. Returns the course object (see the API at the top) plus byTopic: { id: topic object }. */
-  function compute(state, bank, lessons) {
+      App.Learn.lessonState } or null; review: App.Recall.answers() or nothing. Returns the course object (see the API at the top) plus
+      byTopic: { id: topic object }. */
+  function compute(state, bank, lessons, review) {
     state = state || {}
     var tops = state.topics || {}, hist = fromHistory(state.history), byTopic = {}, units = []
     lessons = lessons || {}
-    ;(bank.topics || []).forEach(function (t) { byTopic[t.id] = topicFrom(t, tops[t.id], lessons[t.id]) })
+    review = review || {}
+    ;(bank.topics || []).forEach(function (t) { byTopic[t.id] = topicFrom(t, tops[t.id], lessons[t.id], review[t.id]) })
     ;(bank.units || []).forEach(function (u) { units.push(unitFrom(u, bank, byTopic, hist)) })
     var c = { units: units, learnedUnits: [], learnedTopics: 0, totalTopics: 0, practisingTopics: 0, studiedTopics: 0, lessonsDone: 0, byTopic: byTopic }
     units.forEach(function (u) {
@@ -182,20 +207,23 @@
   // ---------- reading the app's data ----------
   function bank() { return (App.S && App.S.B) || (Engine && Engine.bank && Engine.bank()) || { units: [], topics: [], topic: {} } }
   function state() { return (App.S && App.S.state) || {} }
-  function lessonsLoaded() { return !!(App.Learn && typeof App.Learn.progress === 'function' && App.Learn.progress()) }
+  /** True once everything the tracker reads is in: the lesson progress, and the Daily review's answers (loaded, or its read failed). */
+  function lessonsLoaded() { return !!(App.Learn && typeof App.Learn.progress === 'function' && App.Learn.progress()) && reviewSettled() }
+  function reviewSettled() { return !App.Recall || typeof App.Recall.settled !== 'function' || App.Recall.settled() }
+  function reviewAnswers() { try { return App.Recall && typeof App.Recall.answers === 'function' ? App.Recall.answers() : {} } catch (e) { return {} } }
   function lessonOf(id) { return App.Learn && typeof App.Learn.lessonState === 'function' ? App.Learn.lessonState(id) : null }
   function allLessons() { return App.Learn && typeof App.Learn.allLessonStates === 'function' ? App.Learn.allLessonStates() : {} }
-  function course() { return compute(state(), bank(), allLessons()) }
+  function course() { return compute(state(), bank(), allLessons(), reviewAnswers()) }
   function topic(id) {
     var B = bank(), t = B.topic && B.topic[id]
     if (!t) return null
-    return topicFrom(t, (state().topics || {})[id], lessonOf(id))
+    return topicFrom(t, (state().topics || {})[id], lessonOf(id), reviewAnswers()[id])
   }
   function unit(n) {
     var B = bank(), u = (B.units || []).filter(function (x) { return x.unit === +n })[0]
     if (!u) return null
-    var byTopic = {}, ls = {}
-    B.topics.forEach(function (t) { if (t.unit === u.unit) { ls[t.id] = lessonOf(t.id); byTopic[t.id] = topicFrom(t, (state().topics || {})[t.id], ls[t.id]) } })
+    var byTopic = {}, ls = {}, rv = reviewAnswers()
+    B.topics.forEach(function (t) { if (t.unit === u.unit) { ls[t.id] = lessonOf(t.id); byTopic[t.id] = topicFrom(t, (state().topics || {})[t.id], ls[t.id], rv[t.id]) } })
     return unitFrom(u, B, byTopic, fromHistory(state().history))
   }
   /** What is learned now: { topics: { id: 1 }, units: { n: 1 } }. */
@@ -213,15 +241,22 @@
       units: Object.keys(now.units).map(Number).filter(function (u) { return !before.units[u] }).sort(function (a, b) { return a - b }) }
   }
   var loading = null
-  /** Resolves once the lesson progress is read (the lessons then count). Never rejects. */
+  /** Resolves once the lesson progress and the Daily review's answers are read (they then count). Never rejects. */
   function load() {
-    if (lessonsLoaded() || !App.Learn || typeof App.Learn.load !== 'function') return Promise.resolve(true)
-    if (!loading) loading = App.Learn.load().then(function () { loading = null; return true }, function () { loading = null; return false })
+    if (lessonsLoaded()) return Promise.resolve(true)
+    if (!loading) {
+      var parts = []
+      if (App.Learn && typeof App.Learn.load === 'function') parts.push(App.Learn.load())
+      if (App.Recall && typeof App.Recall.load === 'function' && !reviewSettled()) parts.push(App.Recall.load())
+      loading = Promise.all(parts).then(function () { loading = null; return true }, function () { loading = null; return false })
+    }
     return loading
   }
+  /** The ids of the topics learned now (for the Daily review). */
+  function learnedIds() { var c = course(); return Object.keys(c.byTopic).filter(function (id) { return c.byTopic[id].status === 'learned' }) }
 
   App.Track = { topic: topic, unit: unit, course: course, LABELS: LABELS, RULES: RULES, compute: compute, topicFrom: topicFrom, practice: practice,
-    focusUnit: focusUnit, fromHistory: fromHistory, snapshot: snapshot, gains: gains, load: load, lessonsLoaded: lessonsLoaded }
+    focusUnit: focusUnit, fromHistory: fromHistory, snapshot: snapshot, gains: gains, load: load, lessonsLoaded: lessonsLoaded, learnedIds: learnedIds }
 
   if (!h) return // loaded without a document (the logic tests)
 
@@ -240,6 +275,7 @@
         h('li', null, h('b', { text: 'Lesson read: ' }), 'you finished its lesson (or answered all its quick checks) and have not practised it yet.'),
         h('li', null, h('b', { text: 'Learned unit: ' }), 'at least 80% of its topics are learned. A unit is in progress once you have done anything in it.'),
         h('li', null, h('b', { text: 'What counts: ' }), 'every question you answer anywhere in the app: practice tests, unit quizzes, class-style tests, Adaptive practice, fix-it and retry quizzes, fresh-numbers questions and scored free-response parts, plus the lessons you read. Questions left blank do not count. Retries count like any answer, and only your latest 8 answers on a topic decide, so old mistakes fade as you get it right.'),
+        App.Recall ? h('li', null, h('b', { text: 'Daily review: ' }), 'its practice questions count like any other answer, and so do the lesson quick checks you answer there (the latest 8 of each topic). Cards you grade yourself do not count. A topic that becomes learned joins your Daily review by itself when “Add topics automatically” is on. Its memory strength (Strong, Okay or Fading) estimates how much of the topic you would remember today; it does not change whether the topic is learned.') : null,
         h('li', null, 'This is a record of what you have learned. “What to work on” on the Results tab still lists the topics that cost you points.'))))
   }
   function bar(done, total, label) {
@@ -261,9 +297,11 @@
     return h('li', { class: 'trk-topic', 'data-topic': t.id, 'data-status': t.status },
       h('div', { class: 'trk-topic-head' }, h('span', { class: 'tid', text: t.id }), h('span', { class: 'trk-tname', text: t.name }), chip(t.status)),
       h('p', { class: 'fine trk-why', text: t.why }),
+      App.Recall ? h('p', { class: 'trk-mem' }, App.Recall.memSlot(t.id, true)) : null,
       h('div', { class: 'trk-acts' },
         sr(h('a', { class: 'btn btn-sm', href: '#learn-' + t.id }, UI.icon('bulb'), h('span', { text: 'Learn it' }))),
         sr(h('a', { class: 'btn btn-sm', href: '#adaptive-' + t.id }, UI.icon('target'), h('span', { text: 'Practise it' }))),
+        App.Recall ? sr(h('a', { class: 'btn btn-sm', href: '#review-' + t.id }, UI.icon('refresh'), h('span', { text: 'Review it' }))) : null,
         B.notes && B.notes[t.id] ? sr(UI.btn('Review card', { cls: 'btn-sm', icon: 'book', onclick: function () { App.openNote(t.id) } })) : null))
   }
   /** One unit of the tracker: a fold-out card whose topics are drawn when it opens. */
@@ -276,11 +314,12 @@
       filled = true
       body.appendChild(h('ul', { class: 'trk-facts' }, unitFacts(u).map(function (x) { return h('li', { class: 'fine', text: x }) })))
       body.appendChild(h('ol', { class: 'trk-topics', 'aria-label': 'Unit ' + u.unit + ' topics' }, u.topicList.map(topicRow)))
+      if (App.Recall) App.Recall.fillMemory(body)
     }
     var d = h('details', { class: 'card trk-unit', id: 'trk-u' + u.unit, 'data-unit': u.unit, 'data-status': u.status, ontoggle: function () { if (d.open) fill() } },
       h('summary', { class: 'trk-unit-sum' },
         h('span', { class: 'unit-sym', text: (App.UNIT_SYM && App.UNIT_SYM[u.unit]) || String(u.unit), 'aria-hidden': 'true' }),
-        h('span', { class: 'trk-unit-title' }, h('b', { text: 'Unit ' + u.unit + ': ' + u.name }), h('span', { class: 'fine trk-why', text: sub })),
+        h('span', { class: 'trk-unit-title' }, h('b', { text: 'Unit ' + u.unit + ': ' + u.name }), h('span', { class: 'fine trk-why', text: sub }), App.Recall ? App.Recall.unitMemSlot(u.unit) : null),
         h('span', { class: 'trk-unit-prog' }, chip(u.status), bar(u.learned, u.topics, 'Unit ' + u.unit + ' topics learned'), h('span', { class: 'fine num trk-count', text: u.learned + ' of ' + u.topics + ' learned' }))),
       body)
     if (open) { d.open = true; fill() }
@@ -335,6 +374,7 @@
       var open = arg && arg.unit ? arg.unit : 0
       body.appendChild(h('section', { class: 'section', 'aria-labelledby': 'h-trk-units' }, h('div', { class: 'section-head' }, h('h2', { id: 'h-trk-units', text: 'Units' }), h('p', { text: 'Open a unit for its topics.' })),
         h('div', { class: 'trk-units' }, c.units.map(function (u) { return unitCard(u, u.unit === open) }))))
+      if (App.Recall) App.Recall.fillMemory(body)
       body.appendChild(h('div', { class: 'row', style: { 'margin-top': '22px' } }, h('a', { class: 'btn', href: '#history' }, UI.icon('left'), h('span', { text: 'Your progress' })), h('a', { class: 'btn btn-ghost', href: '#learn', text: 'Learn tab' })))
     }
     function stat(k, v, of, unitWord) {
@@ -355,4 +395,22 @@
   if (App.Learn) App.Learn.extraStatus = function (topicId) { var t = topic(topicId); return t ? chip(t.status, 'trk-chip-sm') : null }
   // Lesson progress is read soon after the app is ready, so a test finished before the Learn tab was opened still counts it.
   if (App.on) App.on('ready', function () { setTimeout(load, 0) })
+
+  // ---------- the Daily review (recall.js, loaded after this file) ----------
+  // A topic that becomes learned joins the review: the learned set is noted once everything is read, and after each answer, test,
+  // lesson change or review answer the topics learned since then are added (autoAdd honours the review's automatic-adding setting).
+  var learnedBefore = null
+  function addNewlyLearned() {
+    if (!App.Recall || typeof App.Recall.autoAdd !== 'function' || !App.S || !App.S.ready || learnedBefore === null) return
+    var now = learnedIds(), fresh = now.filter(function (id) { return learnedBefore.indexOf(id) < 0 })
+    learnedBefore = now
+    if (fresh.length) App.Recall.autoAdd(fresh)
+  }
+  if (App.on) {
+    App.on('ready', function () {
+      if (App.Recall) App.Recall.learnedSource = learnedIds
+      load().then(function () { learnedBefore = learnedIds() })
+    })
+    ;['record', 'finish', 'learn', 'track', 'reset'].forEach(function (ev) { App.on(ev, function () { setTimeout(addNewlyLearned, 0) }) })
+  }
 })(typeof window !== 'undefined' ? window : globalThis)

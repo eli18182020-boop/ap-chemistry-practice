@@ -225,6 +225,9 @@ await step('mark lesson as done and continue', async () => {
 await step('links out of a lesson', async () => {
   ok(await page.locator('.ln-end a[href="#adaptive-' + F1 + '"]').count() === 1, '“Practise this topic” links to #adaptive-' + F1)
   ok(await page.locator('.ln-end a[href="#guide-' + F1 + '"]').count() === 1, '“Study guide” links to #guide-' + F1)
+  ok(await page.locator('.ln-end a[href="#recap-' + F1 + '"]').count() === 1 && /Recap \(2 min\)/.test(await page.locator('.ln-end a[href="#recap-' + F1 + '"]').innerText()), '“Recap (2 min)” links to #recap-' + F1)
+  ok(await page.locator('.ln-end a[href="#review-' + F1 + '"]').count() === 1, '“Review this topic” links to #review-' + F1)
+  ok(await page.locator('.ln-end .ln-rv-end').count() === 1, 'the end card has a line about the Daily review')
   if (info.note1) {
     await page.locator('.ln-end').getByRole('button', { name: /Review card/ }).click()
     await page.waitForSelector('.dlg')
@@ -248,6 +251,7 @@ await step('routes for a topic without a lesson and unknown ids', async () => {
   await open(page, 'learn-' + SOON, '.ln-soon')
   ok((await text(page, 'main h1')).indexOf(SOON) === 0 && (await text(page, '#ln-soon-h')) === 'Lesson coming soon', 'a topic without a lesson opens with its name and “Lesson coming soon”')
   ok(await page.locator('.ln-soon a[href="#adaptive-' + SOON + '"]').count() === 1 && await page.locator('.ln-soon a[href="#guide-' + SOON + '"]').count() === 1, 'it links to practice and the study guide')
+  ok(await page.locator('.ln-soon a[href="#review-' + SOON + '"]').count() === 1, 'and to the topic in the Daily review')
   ok(!info.noteSoon || await page.locator('.ln-soon').getByRole('button', { name: /Review card/ }).count() === 1, 'and to its review card')
   ok(await page.locator('.ln-pager-lesson a[rel="prev"]').count() === 1, 'and to the lessons around it')
   ok(JSON.stringify(await page.$$eval('.top-nav a[aria-current="page"]', as => as.map(a => a.getAttribute('href')))) === '["#learn"]', 'Learn stays the current link')

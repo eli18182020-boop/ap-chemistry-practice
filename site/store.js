@@ -193,9 +193,21 @@
     })
   }
 
+  /** Resolves once no save is waiting or being written (true), or after ms (default 10 s) with saves still busy (false). Call
+      flushAll() first: a delayed save counts as waiting. Used before a reload that must not lose a write (restoring a backup). */
+  function idle(ms) {
+    var until = Date.now() + (ms || 10000)
+    return new Promise(function (res) {
+      (function check() {
+        var busy = Object.keys(pending).length > 0 || Object.keys(writing).some(function (n) { return writing[n] })
+        if (!busy || Date.now() > until) res(!busy); else setTimeout(check, 80)
+      })()
+    })
+  }
+
   /** mode(): 'loading' | 'db' | 'local' | 'memory'. readOnly(): true when this visit saves in the browser because the viewer may
       not write to the database. canWrite(): what the platform said about writing (true | false | null = not told; false after a refusal).
       onChange(fn): fn(mode, lastError) after the mode changes or a save fails. */
-  g.Store = { open: open, save: save, read: read, load: load, flushAll: flushAll, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) },
+  g.Store = { open: open, save: save, read: read, load: load, flushAll: flushAll, idle: idle, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) },
     readOnly: function () { return readOnly }, canWrite: function () { return canWrite } }
 })(typeof window !== 'undefined' ? window : globalThis)

@@ -45,6 +45,8 @@
    is asked for, never before the app's store has opened. Documents (all { v: 1, … }):
      "recall"      { v, settings, topics: { topicId: { at: day added, src, p: 1 when paused } }, removed: { topicId: day },
                     log: { day: [answers, remembered, new items started] } (400 days at most), used: { topicId: [question ids] },
+                    ans: { topicId: [[time in s, 1 right / 0 wrong, seconds spent]] } (the latest 8 answers to lesson quick checks
+                    given here, read by the course tracker as practice; practice questions go through App.recordOne instead),
                     gseq (generator seed counter), updated }
      "recall-u<n>" { v, unit, s: { itemId: [due day, interval, ease × 100, repetitions, lapses, last day, phase, fails] }, updated }
                     phase 1 = learning or relearning, 2 = in review. One document per unit keeps each small (about 60 bytes an
@@ -61,7 +63,13 @@
      #review-go-<topic>    review { go, topic, early } "Review this topic now": every item of the topic, early reviews included
      #review-<topic>       review { topic }           the topic page
      #recap-<topic>        recap { topic }            the two-minute recap of the lesson (printable)
-   An id the bank does not have gives arg.unknown. Styles are in recall.css (class prefix rv-; never the class "topic"). */
+   An id the bank does not have gives arg.unknown. Styles are in recall.css (class prefix rv-; never the class "topic").
+
+   Wiring with the rest of the app: learn.js calls autoAdd when a lesson is finished (and says so); track.js sets learnedSource and
+   calls autoAdd for topics it newly counts as learned, and reads answers() as practice evidence; every practice answer reaches
+   noteAnswer through the app's 'record' and 'finish' events (below the routes). Other tabs show memory with memSlot / unitMemSlot
+   + fillMemory, the home page shows homeCard(), and the header's "Daily review" link carries the due count (paintNav). The app's
+   Reset progress keeps the review unless the student ticks "also erase" (then clearAll); backup.js saves and restores its documents. */
 (function (g) {
   'use strict'
   var UI = g.UI, h = UI && UI.h, Fig = g.Fig, Store = g.Store, Rich = g.Rich
@@ -76,6 +84,9 @@
   var EXAMS = [{ key: 'semester', label: 'Semester final', units: [1, 2, 3, 4, 5, 6], unitsText: 'Units 1–6' }, { key: 'ap', label: 'AP exam', units: [1, 2, 3, 4, 5, 6, 7, 8, 9], unitsText: 'every unit' }]
   var DEFAULTS = { newPerDay: 15, sessionSize: 20, maxIvl: 180, auto: true, bankQs: true, exams: { semester: '', ap: '' } }
   var LOG_DAYS = 400, USED_CAP = 10, TRICKY = 4
+  // Answers to auto-graded lesson quick checks kept per topic for the course tracker (track.js counts them as practice): the latest 8,
+  // the same window the tracker decides on. Practice questions are not kept here: App.recordOne already records them with the others.
+  var ANS_CAP = 8
   // The format of the saved documents. A document with a higher number was written by a newer version of this page: this one
   // neither reads nor saves it (it could only drop what it does not understand), and asks for a reload instead.
   var VERSION = 1
@@ -354,7 +365,7 @@
       maxIvl: clamp(int(s.maxIvl, DEFAULTS.maxIvl), 7, 3650), auto: s.auto === undefined ? DEFAULTS.auto : !!s.auto, bankQs: s.bankQs === undefined ? DEFAULTS.bankQs : !!s.bankQs,
       exams: { semester: dayFromISO(ex.semester) !== null ? ex.semester : '', ap: dayFromISO(ex.ap) !== null ? ex.ap : '' } }
   }
-  function emptyMain() { return { v: VERSION, settings: normSettings(null), topics: {}, removed: {}, log: {}, used: {}, gseq: 1, updated: 0 } }
+  function emptyMain() { return { v: VERSION, settings: normSettings(null), topics: {}, removed: {}, log: {}, used: {}, ans: {}, gseq: 1, updated: 0 } }
   /** Repairs the main document (anything damaged becomes empty; topic entries and log days that are not well formed are dropped). */
   function normMain(d) {
     if (!isObj(d)) d = emptyMain()
@@ -372,9 +383,22 @@
     var us = isObj(d.used) ? d.used : {}
     d.used = {}
     Object.keys(us).forEach(function (t) { var l = arr(us[t]).filter(function (x) { return typeof x === 'string' }).slice(-USED_CAP); if (l.length) d.used[t] = l })
+    d.ans = normAns(d.ans)
     d.gseq = Math.max(1, int(d.gseq, 1))
     d.updated = +d.updated || 0
     return d
+  }
+  /** Review answers kept for the tracker: { topicId: [[time in seconds, 1 right / 0 wrong, seconds spent], …] }, oldest first, at most ANS_CAP. */
+  function normAns(a) {
+    var out = {}
+    if (!isObj(a)) return out
+    Object.keys(a).forEach(function (t) {
+      if (!unitOfTopic(t)) return
+      var l = arr(a[t]).filter(function (x) { return Array.isArray(x) && int(x[0], 0) > 0 }).map(function (x) { return [int(x[0], 0), x[1] ? 1 : 0, clamp(int(x[2], 0), 0, 3600)] })
+      l.sort(function (x, y) { return x[0] - y[0] })
+      if (l.length) out[t] = l.slice(-ANS_CAP)
+    })
+    return out
   }
   function normUnit(d, unit) {
     var s = isObj(d) && isObj(d.s) ? d.s : {}, out = {}
@@ -401,6 +425,10 @@
     Object.keys(older.topics).forEach(function (t) { if (!newer.topics[t] && !newer.removed[t]) newer.topics[t] = older.topics[t] })
     Object.keys(older.log).forEach(function (d) { var x = newer.log[d], y = older.log[d]; newer.log[d] = x ? [Math.max(x[0], y[0]), Math.max(x[1], y[1]), Math.max(x[2], y[2])] : y })
     Object.keys(older.used).forEach(function (t) { if (!newer.used[t]) newer.used[t] = older.used[t] })
+    Object.keys(older.ans).forEach(function (t) { // review answers: both sides, each once, in time order
+      var seen = {}, l = arr(newer.ans[t]).concat(older.ans[t]).filter(function (x) { var k = x[0] + ':' + x[1]; if (seen[k]) return false; seen[k] = 1; return true })
+      newer.ans[t] = l.sort(function (x, y) { return x[0] - y[0] }).slice(-ANS_CAP)
+    })
     newer.gseq = Math.max(p.gseq, q.gseq)
     return newer
   }
@@ -421,7 +449,7 @@
     schedule: schedule, preview: preview, fmtIvl: fmtIvl, retention: retention, strength: strength, strengthLabel: strengthLabel, isTricky: isTricky,
     suggestGrade: suggestGrade, autoGrade: autoGrade, dueItems: dueItems, interleave: interleave, pickNew: pickNew, buildSession: buildSession, againGap: againGap,
     estimateMinutes: estimateMinutes, pickQuestion: pickQuestion, noteUsed: noteUsed, streak: streak, lastDays: lastDays, forecast: forecast, trimLog: trimLog,
-    normSettings: normSettings, emptyMain: emptyMain, normMain: normMain, normUnit: normUnit, mergeDocs: mergeDocs, splitUnits: splitUnits, isNewer: isNewer, VERSION: VERSION,
+    normSettings: normSettings, emptyMain: emptyMain, normMain: normMain, normAns: normAns, ANS_CAP: ANS_CAP, normUnit: normUnit, mergeDocs: mergeDocs, splitUnits: splitUnits, isNewer: isNewer, VERSION: VERSION,
     IDX: { DUE: DUE, IVL: IVL, EASE: EASE, REPS: REPS, LAPSES: LAPSES, LAST: LAST, PHASE: PHASE, FAILS: FAILS } }
 
   // =====================================================================================================================
@@ -556,6 +584,17 @@
     return ns
   }
 
+  /** Keeps the answer to an auto-graded lesson quick check for the course tracker (time, right or wrong, seconds spent). Practice
+      questions are not kept here: App.recordOne records them in the app's state like every other practice answer. */
+  function noteReview(it, ok, secs) {
+    if (!R.loaded || !it || !it.topic) return
+    var l = arr(R.main.ans[it.topic]).slice()
+    l.push([Math.round(now() / 1000), ok ? 1 : 0, clamp(int(secs, 0), 0, 3600)])
+    R.main.ans[it.topic] = l.slice(-ANS_CAP)
+    saveMain()
+    if (typeof App.emit === 'function') App.emit('track', { topic: it.topic, source: 'review' })
+  }
+
   // ---------- public helpers for other tabs ----------
   function addTopic(t, src) {
     var b = B()
@@ -649,6 +688,9 @@
     if (key === 'bankQs') R.items = {}
     saveMain(500)
   }
+  /** Erases every review document (Reset progress with "also erase Daily review"): reads them first, so it works before the review
+      was opened. Resolves true when erased, false when the review could not be read (then nothing is changed). */
+  function clearAll() { return loadDocs().then(function (ok) { if (ok) resetAll(); return !!ok }) }
   function resetAll() {
     if (!R.loaded) return
     R.states = {}; R.home = {}; R.session = null
@@ -685,7 +727,15 @@
     ready: ready, summary: summary, topicInfo: topicInfo, unitInfo: unitInfo, noteAnswer: noteAnswer,
     addTopic: addTopic, removeTopic: removeTopic, pauseTopic: pauseTopic, autoAdd: autoAdd, finishedTopics: finishedTopics,
     itemsOf: function (t) { return R.loaded ? itemsOf(t) : [] }, loadTopic: function (t) { return ready().then(function () { return loadUnitData(unitOfTopic(t)) }) },
-    settings: function () { return R.main ? R.main.settings : normSettings(null) }, setSetting: setSetting, resetAll: resetAll,
+    settings: function () { return R.main ? R.main.settings : normSettings(null) }, setSetting: setSetting, resetAll: resetAll, clearAll: clearAll,
+    /** Reads the review documents (not the lesson data). Resolves true when they are loaded. */
+    load: loadDocs,
+    /** True once the review documents are loaded; settled(): loaded, or a read failed (nothing more will arrive this visit without a retry). */
+    loaded: function () { return R.loaded }, settled: function () { return R.loaded || !!R.failed },
+    /** Answers to auto-graded quick checks given in the review, for the course tracker: { topicId: [[time s, 1|0, seconds spent], …] }
+        oldest first ({} until loaded). */
+    answers: function () { return R.loaded ? R.main.ans : {} },
+    /** Set by the course tracker (track.js): a function returning the ids of the topics it counts as learned. */
     learnedSource: null,
     /** For tests: replace the clock (a function returning ms) and drop everything loaded. */
     _setClock: function (fn) { clock = fn || function () { return Date.now() } },
@@ -708,6 +758,23 @@
     return null
   }
   if (App.NAV_OF) App.NAV_OF.recap = 'review'
+
+  // ---------- practice answers from every tab, in one place ----------
+  // A missed question on an added topic brings that topic's practice item forward (noteAnswer). Two events cover every source:
+  if (typeof App.on === 'function') {
+    // practice outside a test (Adaptive, fix-it practice in Results and the Study guide, generated questions, the review's own
+    // practice questions): App.recordOne and App.adaptRecord announce each answer as 'record' { topic, ok }
+    App.on('record', function (r) { if (r && r.topic && typeof r.ok === 'boolean') noteAnswer(r.topic, r.ok) })
+    // a finished test (practice tests, unit quizzes, class-style tests and finals, fix-it, deep-dive and retry quizzes): one call per
+    // topic, a miss when any answered question of the topic was missed (a blank says nothing about what the student knows)
+    App.on('finish', function (s) {
+      var E = g.Engine, res = null, by = {}
+      if (!s || !Array.isArray(s.items) || !E || typeof E.score !== 'function') return
+      try { res = E.score(s) } catch (e) { return }
+      s.items.forEach(function (it, i) { var p = res && res.per && res.per[i]; if (!it || !it.topic || !p || p.blank) return; by[it.topic] = by[it.topic] !== false && !!p.ok })
+      Object.keys(by).forEach(function (t) { noteAnswer(t, by[t]) })
+    })
+  }
 
   // =====================================================================================================================
   // views
@@ -1383,6 +1450,7 @@
       c.chk = p
       c.secs = Math.round((now() - (c.shownAt || now())) / 1000)
       if (onCheck) onCheck(p)
+      if (it.kind === 'check') noteReview(it, p === it.data.answer, c.secs) // practice evidence for the course tracker
       drawStepRefresh(ctl, 'fb')
       var ok = it.kind === 'question' ? c.ok : p === it.data.answer
       say(ctl, ok ? 'Correct.' : 'Not quite.')
@@ -1449,12 +1517,15 @@
   }
 
   // ---------- home card ----------
-  /** A compact "N reviews due" card for the home page; it fills itself once the review has loaded (hidden if it cannot load). */
+  /** A compact card for the home page: "N reviews due" or new items waiting, or a short invitation while nothing is added yet. It
+      fills itself once the review has loaded and stays hidden when it cannot load or when everything is caught up (the header's
+      Daily review link is always there). */
   function homeCard() {
     var box = h('section', { class: 'card rv-home', 'aria-labelledby': 'rv-home-h', hidden: true })
     ready().then(function (r) {
       if (!r.ok) return
       var sm = summary()
+      if (sm.addedTopics && !sm.due && !sm.newToday) return
       UI.clear(box)
       box.hidden = false
       var title = !sm.addedTopics ? 'Daily review' : sm.due ? plural(sm.due, 'review') + ' due' : 'Daily review: all caught up'
@@ -1472,6 +1543,54 @@
     if (i.paused) return h('span', { class: 'chip rv-status-chip', text: 'Review paused' })
     return i.label ? strengthChip(i.label, 'Review') : h('span', { class: 'chip rv-status-chip', text: 'In review' })
   }
+
+  // ---------- memory strength beside other tabs' topic and unit rows ----------
+  /** One topic's memory for a row elsewhere (Learn, Topics, the course tracker): "Review: Strong" and when it comes back, in words. */
+  function memNode(t, showEmpty) {
+    var i = topicInfo(t)
+    if (!i.added) return showEmpty ? h('span', { class: 'fine rv-mem-none', text: 'Not in Daily review yet' }) : null
+    var d = today(), next = i.nextDue === null ? null : dayOf(i.nextDue)
+    var when = i.paused ? '' : i.due ? plural(i.due, 'review') + ' due now' : next !== null ? 'next review ' + dayText(next, d) : 'its items join a few a day'
+    return h('span', { class: 'rv-mem-in' }, statusChip(t), when ? h('span', { class: 'fine rv-mem-when', text: when }) : null)
+  }
+  function unitMemNode(u) {
+    var i = unitInfo(u)
+    if (!i.added) return h('span', { class: 'fine rv-mem-none', text: 'Daily review: no topics added yet' })
+    return h('span', { class: 'rv-mem-in' }, i.label ? strengthChip(i.label, 'Review') : h('span', { class: 'chip rv-status-chip', text: 'In review' }),
+      h('span', { class: 'fine rv-mem-when', text: i.added + ' of ' + plural(i.topics, 'topic') + ' in Daily review' + (i.due ? ' · ' + i.due + ' due now' : '') }))
+  }
+  /** An empty slot for a topic's memory (filled by fillMemory). showEmpty: say "Not in Daily review yet" for a topic not added. */
+  function memSlot(t, showEmpty) { return h('span', { class: 'rv-mem', 'data-rv-topic': t, 'data-rv-empty': showEmpty ? '1' : null, hidden: true }) }
+  function unitMemSlot(u) { return h('span', { class: 'rv-mem rv-mem-unit', 'data-rv-unit': String(u), hidden: true }) }
+  /** Fills every memory slot inside root once the review has loaded (slots stay hidden when it cannot load). */
+  function fillMemory(root) {
+    if (!root) return Promise.resolve(false)
+    return ready().then(function (r) {
+      if (!r.ok) return false
+      Array.prototype.forEach.call(root.querySelectorAll('[data-rv-topic]'), function (el) {
+        var n = memNode(el.getAttribute('data-rv-topic'), el.hasAttribute('data-rv-empty'))
+        UI.clear(el); if (n) el.appendChild(n); el.hidden = !n
+      })
+      Array.prototype.forEach.call(root.querySelectorAll('[data-rv-unit]'), function (el) {
+        UI.clear(el); el.appendChild(unitMemNode(+el.getAttribute('data-rv-unit'))); el.hidden = false
+      })
+      return true
+    })
+  }
+
+  // ---------- the header link's due count ----------
+  /** "Daily review" in the header with a small count of reviews due; screen readers hear "Daily review, 12 due". */
+  function paintNav() {
+    var a = document.querySelector('.top-nav a[href="#review"]')
+    if (!a) return
+    var badge = a.querySelector('.nav-badge'), n = R.loaded ? summary().due : 0
+    if (badge) { badge.textContent = n > 99 ? '99+' : String(n); badge.hidden = !n }
+    // the link's name, said once (the badge itself is hidden from screen readers)
+    if (n) a.setAttribute('aria-label', 'Daily review, ' + n + ' due'); else a.removeAttribute('aria-label')
+    a.setAttribute('title', n ? 'Daily review: ' + plural(n, 'review') + ' due' : 'Daily review')
+  }
+  var navTimer = null
+  function paintNavSoon() { clearTimeout(navTimer); navTimer = setTimeout(paintNav, 60) }
 
   // ---------- registration ----------
   function viewReview(el, arg) {
@@ -1491,10 +1610,18 @@
   api.views = { review: viewReview, recap: viewRecap }
   api.homeCard = homeCard
   api.statusChip = statusChip
+  api.memSlot = memSlot
+  api.unitMemSlot = unitMemSlot
+  api.fillMemory = fillMemory
+  api.paintNav = paintNav
   api.openRecap = openRecapDialog
   api.recapBody = function (t) { return recapBody(t) }
-  if (typeof App.on === 'function') App.on('learn', function (e) { // a lesson marked learned joins the review (when automatic adding is on)
-    if (!e || !e.topic || !App.Learn || typeof App.Learn.lessonState !== 'function') return
-    try { if (App.Learn.lessonState(e.topic).done) autoAdd([e.topic]) } catch (x) {}
-  })
+  // Finished lessons join the review through learn.js, which calls autoAdd itself (so it can say "Added to your Daily review"),
+  // and topics the course tracker newly counts as learned through track.js: one path each, no listener here.
+  if (typeof App.on === 'function') {
+    // The header's count: read soon after start (after the question bank and the first page), then kept current.
+    App.on('ready', function () { setTimeout(function () { ready().then(paintNav) }, 1200) })
+    App.on('recall', paintNavSoon)
+  }
+  if (g.document && g.document.addEventListener) g.document.addEventListener('visibilitychange', function () { if (!g.document.hidden && R.loaded) paintNavSoon() }) // a new day may have started
 })(typeof window !== 'undefined' ? window : globalThis)

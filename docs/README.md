@@ -9,10 +9,19 @@ should be built to these files, so that it looks and behaves the same way.
 | `AUTHOR_GUIDE.md` | How a question is written: AP style, four choices, one named mistake behind every wrong choice, a worked solution, a one-line takeaway, figures, free-response parts with point-by-point scoring guidelines, review cards. |
 | `LESSON_GUIDE.md`, `ced-codes.json` | How a Learn-tab lesson is written: one detailed lesson per topic (explanation sections, figures, worked examples step by step, common mistakes, the little details, quick checks with every choice explained) and one overview per unit; every College Board Essential Knowledge code of the topic must be taught (`ced-codes.json` lists the codes, not the text). |
 | `RECALL_GUIDE.md` | How a Daily-review recall card is written: 6–10 short prompts per topic that make the student produce an idea from memory (why, apply with an equation setup, picture, connect, recall), each with a model answer and a self-check list of key points; one file per unit in `bank/recall/`. |
+
 | `GEN_GUIDE.md` | How "fresh numbers" questions are written: a generator makes a new version of a calculation question every time. |
 | `CLASS_STYLE.md` | The student's teacher's format (from a class test and worksheets): question forms, packet mix, the class-style test in the app, and the rule not to target the supplied questions. |
 | `examples/` | One complete multiple-choice packet and one free-response question in the exact file format, plus format-only summaries of the class examples (`class-test-unit5.md`, `class-worksheets-unit6.md`, `class-frq-final.md`, `class-mcq-final.md`). |
 | `INTAKE.md` | How Claude applies the photos and notes friends send in the app's Teacher format tab, once the student has approved them and asks: format notes only, then new questions through the normal checks. |
+
+## Remembering it long term
+
+The app's **Daily review** (`#review`) schedules short reviews of every topic the student has added (a finished lesson joins by
+itself) so each idea comes back just before it would be forgotten; its items come from the lessons, the recall cards above and the
+question bank, so new lessons and cards feed it with no extra format. Each topic's printable two-minute **Recap** (`#recap-<topic>`)
+is for coming back to a topic later, and the Progress tab's **Back up my progress** keeps a copy of all saved progress, the review
+history included.
 
 ## The two shared tabs in the app
 

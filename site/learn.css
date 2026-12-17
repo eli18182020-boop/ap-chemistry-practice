@@ -290,3 +290,14 @@
   .learn .fade-in, .learn.fade-in { animation: none; }
   .learn .ln-eq-big-wrap, .learn .ln-su-math { overflow: visible; }
 }
+
+/* ---------- the Daily review on Learn pages (recall.js) ---------- */
+.learn .ln-due { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; flex-basis: 100%; margin-top: 4px; }
+.learn .ln-due[hidden] { display: none; }
+.learn .ln-rv-line { margin-top: 2px; }
+.learn .ln-rv-line:has(.rv-mem[hidden]) { display: none; }
+.learn .ln-rv-unit { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.learn .ln-rv-end { margin-top: 8px; }
+.learn .ln-rv-end[hidden] { display: none; }
+.learn .ln-rv-end .fine { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+@media print { .learn .ln-due, .learn .ln-rv-end { display: none !important; } }

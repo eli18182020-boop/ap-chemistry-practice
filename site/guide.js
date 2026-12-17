@@ -8,7 +8,8 @@
      equations (worked examples stay in the review card). Each equation the topic's lesson explains carries that lesson equation's
      name (its one-line meaning) and a "Why it works" link that opens the lesson at that equation (the student learns from why an
      equation works); then the lesson's first three "little things" (fold-out), and "Learn this topic" (#learn-<topic>, only when
-     the lesson exists), "Practise this topic" (#adaptive-<topic>) and "Review card" (App.openNote);
+     the lesson exists), "Practise this topic" (#adaptive-<topic>), "Review card" (App.openNote), and with the Daily review (recall.js)
+     "Recap" (#recap-<topic>, the two-minute recap) and "Review" (#review-<topic>); each unit also has "Review this unit" (#review-go-u<unit>);
    - one common mistake per topic, deduplicated, in the unit's traps box, and the unit's key terms as a glossary (fold-out).
    The lesson parts come from data/guide.json, a small extract of the lessons written by tools/build.mjs (terms, the first three
    details, equation names and forms per topic), read once when the guide first opens. If it cannot be read (an older build), the
@@ -399,7 +400,10 @@
         var b = UI.btn('Review card', { cls: 'btn-sm', icon: 'book', onclick: function () { App.openNote(t.id) } })
         b.appendChild(h('span', { class: 'sr-only', text: ': ' + full }))
         return b
-      })() : null)
+      })() : null,
+      // the Daily review (recall.js): the two-minute recap to come back to later, and the topic's review page
+      App.Recall ? h('a', { class: 'btn btn-sm gd-recap', href: '#recap-' + t.id }, UI.icon('book'), h('span', { text: 'Recap' }), h('span', { class: 'sr-only', text: ': ' + full })) : null,
+      App.Recall ? h('a', { class: 'btn btn-sm gd-review', href: '#review-' + t.id }, UI.icon('refresh'), h('span', { text: 'Review' }), h('span', { class: 'sr-only', text: ': ' + full })) : null)
     return h('article', { class: 'gd-entry' + (weak ? ' gd-weak' : ''), id: 'gd-' + s, 'data-topic': t.id, 'aria-labelledby': 'gd-h-' + s },
       h('div', { class: 'gd-entry-head' },
         h('h3', { id: 'gd-h-' + s }, h('span', { class: 'gd-tid', text: t.id }), ' ', h('span', { text: t.name })),
@@ -495,7 +499,9 @@
           h('p', { class: 'fine gd-unit-meta' }, h('span', { text: [u.weight ? 'AP exam weight ' + u.weight : '', topics.length + ' topics', nWeak ? nWeak + ' marked weak' : ''].filter(Boolean).join(' · ') }),
             h('span', { class: 'gd-unit-learned' })),
           h('div', { class: 'meter good gd-unit-meter', role: 'progressbar', 'aria-label': 'Unit ' + u.unit + ' topics learned', 'aria-valuemin': '0', 'aria-valuemax': String(topics.length), 'aria-valuenow': '0' }, h('i', { style: { width: '0%' } }))),
-        h('a', { class: 'btn btn-sm gd-unit-practise', href: '#adaptive-u' + u.unit }, UI.icon('target'), h('span', { text: 'Practise Unit ' + u.unit }))),
+        h('div', { class: 'gd-unit-acts' },
+          h('a', { class: 'btn btn-sm gd-unit-practise', href: '#adaptive-u' + u.unit }, UI.icon('target'), h('span', { text: 'Practise Unit ' + u.unit })),
+          App.Recall ? h('a', { class: 'btn btn-sm gd-unit-review', href: '#review-go-u' + u.unit }, UI.icon('refresh'), h('span', { text: 'Review this unit' }), h('span', { class: 'sr-only', text: ': Unit ' + u.unit + ' in Daily review' })) : null)),
       h('div', { class: 'card gd-card' },
         OVERVIEW[u.unit] ? h('p', { class: 'gd-overview', rich: OVERVIEW[u.unit] }) : null,
         topics.length ? sheetBox(u.unit) : null,

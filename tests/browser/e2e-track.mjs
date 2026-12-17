@@ -108,6 +108,9 @@ await step('course tracker view', async () => {
   ok((await t21.locator('.trk-why').innerText()) === '2 of 2 right · 2 more answers needed', '2.1 says why: ' + await t21.locator('.trk-why').innerText())
   ok((await page.locator('.trk-topic[data-topic="2.2"] .trk-why').innerText()) === 'Lesson opened, not finished', 'an opened lesson shows in the why line')
   ok(await t21.locator('a[href="#learn-2.1"]').count() === 1 && await t21.locator('a[href="#adaptive-2.1"]').count() === 1, 'Learn it and Practise it links')
+  ok(await t21.locator('a[href="#review-2.1"]').count() === 1, 'Review it links to the topic in the Daily review')
+  await t21.locator('.rv-mem:not([hidden])').waitFor({ timeout: 5000 })
+  ok(/Daily review|Review:|In review/.test(await t21.locator('.rv-mem').innerText()), 'the row says where the topic stands in the Daily review (' + await t21.locator('.rv-mem').innerText() + ')')
   const facts = await page.locator('.trk-unit[data-unit="2"] .trk-facts').innerText()
   ok(/Lessons finished: 0 of/.test(facts) && /Unit quizzes: none yet/.test(facts) && /Practice tests: no questions yet/.test(facts), 'unit facts: lessons, quizzes, practice tests')
   if (await page.locator('.trk-topic[data-topic="2.1"] button').count()) {

@@ -238,6 +238,28 @@ ok(J(T.LABELS) === J({ new: 'Not started', studied: 'Lesson read', practising: '
   ok(T.course().learnedTopics === 0, 'after a reset (a fresh state) nothing is learned')
 }
 
+// 11b. answers to lesson quick checks given in the Daily review (App.Recall.answers()) count as practice, placed by time
+{
+  const t = B.topics.find(x => pool[x.id]).id, other = B.topics.filter(x => pool[x.id])[1].id, now = Date.now()
+  const rv = (n, ok, t0) => Array.from({ length: n }, (_, i) => [Math.round((t0 + i * 1000) / 1000), ok ? 1 : 0, 20])
+  let c = T.compute(fresh(), B, null, { [t]: rv(4, true, now) })
+  ok(c.byTopic[t].status === 'learned' && c.byTopic[t].answered === 4 && c.byTopic[t].review === 4, 'four right review answers alone make a topic learned (' + c.byTopic[t].why + ')')
+  ok(/Daily review/.test(c.byTopic[t].why), 'the reason says Daily review answers count')
+  ok(c.byTopic[other].status === 'new' && c.byTopic[other].review === 0, 'other topics are not touched')
+  c = T.compute(fresh(), B, null, { [t]: rv(3, true, now) })
+  ok(c.byTopic[t].status === 'practising', 'three review answers are not enough on their own')
+  // older review answers come before the practice answers, later ones after: the latest 8 decide
+  const st = fresh()
+  for (let i = 0; i < 8; i++) answer(st, t, true)
+  const last = st.topics[t].at
+  c = T.compute(st, B, null, { [t]: rv(8, false, last + 60000) })
+  ok(c.byTopic[t].status === 'practising' && c.byTopic[t].recent === 0 && c.byTopic[t].answered === 16, 'eight later misses in the review outweigh eight earlier right answers (' + c.byTopic[t].why + ')')
+  c = T.compute(st, B, null, { [t]: rv(8, false, last - 3600000) })
+  ok(c.byTopic[t].status === 'learned' && c.byTopic[t].recent === 1, 'eight earlier review misses fade behind eight later right answers')
+  ok(T.compute(fresh(), B, null, { [t]: [['x'], null, [0, 1, 0]] }).byTopic[t].answered === 0, 'malformed review answers are ignored')
+  App.S.state = fresh()
+}
+
 // 12. fast enough for every page view: 91 topics, a long history
 {
   const st = fresh()

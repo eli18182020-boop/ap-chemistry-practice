@@ -1,0 +1,20 @@
+{
+ "checked": 84,
+ "mismatches": [],
+ "fixes": [
+  "u8-strong-ph: article error in stems ('of a 8.00 × 10^−4 M HI', 'A 8.94 g sample'); added aN() helper so numbers starting with 8, 11 or 18 take 'an' (about 1.2% of seeds).",
+  "u8-strong-ph: for pH of a strong acid from molarity (and pOH of a group 1 hydroxide) the only wrong value below the key was 'doubled', so the key was always the second choice (157/157 in 1000 seeds). Added the dropped-minus-sign mistake (log c instead of −log c); positions are now split between the second and third choices.",
+  "u8-mix-ph: the 'subtracted the molarities' why said 'as if equal volumes were mixed', which is wrong (with equal volumes the difference must still be halved). Reworded, and the distractor is skipped when the molarity difference is zero, where it duplicated the 'mixing always gives pH 7' choice.",
+  "u8-titration (conc mode, second equivalence point): the solution could print rounded moles that do not halve to the printed value (for example '0.00401 ÷ 2 = 0.00200'). Seeds whose printed intermediate moles do not reproduce the printed results are now rejected.",
+  "u8-buffer-hh: pH distractors outside 0–14 (for example 23.41 from a natural-log pKa of HCO3−) are now dropped.",
+  "u8-buffer-hh: salt concentrations up to about 3 M (over the solubility of NaF and Na2HPO4) were possible in design and mol modes. Capped at 0.8 M. Design mode now samples in a retry loop, so it still makes up about 14% of questions (it had been about 10%)."
+ ],
+ "concerns": [
+  "u8-ka-kb: few stems (91 per 300 seeds; repeated stems inside one 12-sample packet). In the Ka↔Kb mode the key is never the fourth choice because only K×Kw (and K itself when K < 1e−7) fall below the key. This is chemically hard to avoid, and the overall spread is 78/95/77/50.",
+  "u8-weak-ph: in about 30% of pH-mode seeds the quadratic gives a pH 0.01 different from the small-x key (ionization up to 5%). The nearest choice is still the key because the choices are at least 0.1 apart.",
+  "u8-predominant (indicator mode): the pyridine titration with HCl (Kb 1.7e−9) and HOCl with NaOH (Ka 3.0e−8) have very weak equivalence breaks (K·C around 1e−10 to 1e−9). The chemistry is consistent, but these are not titrations that work well in practice.",
+  "u8-predominant: the initial pH for 0.150 M hydrazine is printed from the quadratic (10.64), while small-x gives 10.645. It is given data, so it does not affect the key.",
+  "Ca(OH)2 stocks up to 0.0100 M in u8-strong-ph are close to saturation (about 0.01–0.02 M). They are acceptable but near the limit.",
+  "u8-mix-ph covers only strong acid + strong base. Weak acid + strong base mixing (8.4) is covered only by the react mode of u8-buffer-hh."
+ ]
+}

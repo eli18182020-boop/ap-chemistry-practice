@@ -21,7 +21,7 @@ H.configure({ url: URL, errors })
 const browser = await chromium.launch()
 const openAs = (role, opts) => H.openAs(browser, role, opts)
 const J = x => JSON.stringify(x)
-const NAV = [['#home', 'Practice'], ['#learn', 'Learn'], ['#adaptive', 'Adaptive'], ['#frq', 'FRQs'], ['#guide', 'Study guide'], ['#overview', 'Results'], ['#ask', 'Ask Claude'], ['#teacher', 'Teacher format'], ['#topics', 'Topics'], ['#history', 'Progress']]
+const NAV = [['#home', 'Practice'], ['#learn', 'Learn'], ['#review', 'Daily review'], ['#adaptive', 'Adaptive'], ['#frq', 'FRQs'], ['#guide', 'Study guide'], ['#overview', 'Results'], ['#ask', 'Ask Claude'], ['#teacher', 'Teacher format'], ['#topics', 'Topics'], ['#history', 'Progress']]
 const info = page => page.evaluate(async () => {
   const i = await App.Cloud.ready()
   return { uid: i.uid, isOwner: i.isOwner, canEdit: i.canEdit, canWrite: i.canWrite, canUpload: i.canUpload, images: i.images, signedIn: i.signedIn, reason: i.reason,
@@ -108,8 +108,8 @@ await step('view-only friends keep progress in this browser (store.js)', async (
 await step('navigation and routes for the two new tabs', async () => {
   const a = await openAs('none', { hash: 'home' })
   const p = a.page
-  const links = await p.$$eval('.top-nav a', as => as.map(x => [x.getAttribute('href'), x.textContent.trim()]))
-  ok(J(links) === J(NAV), 'ten links in order: ' + links.map(l => l[1]).join(', '))
+  const links = await p.$$eval('.top-nav a', as => as.map(x => [x.getAttribute('href'), (x.querySelector('.nav-label') || x).textContent.trim()]))
+  ok(J(links) === J(NAV), 'eleven links in order: ' + links.map(l => l[1]).join(', '))
   const id = await p.evaluate(() => App.Cloud.newId()), uid = 'u_kP2M2vA50EH4PBg58voGpQ'
   const hex = await p.evaluate(x => App.Cloud.itemHash('ask', x.id, x.uid), { id, uid })
   const cases = [['ask', '#ask', {}], ['ask-' + id, '#ask', { id }], [hex, '#ask', { id, uid }], ['ask-' + uid + '~' + id, '#ask', { id, uid }], ['ask-a.b', '#ask', { unknown: 'a.b' }],

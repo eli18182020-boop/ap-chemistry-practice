@@ -24,6 +24,11 @@
    App.Learn.lessonState(topicId) → { opened, done, openedAt, doneAt, hasLesson, checks: { right, total, answered } } and
    App.Learn.allLessonStates() → { topicId: that state } for every topic. Topic rows on the map and unit pages have one status slot
    (.ln-status); App.Learn.extraStatus(topicId), when another tab sets it, returns a node added to that slot.
+   Daily review (recall.js, when loaded): finishing a lesson ("Mark lesson as done" or the last quick check) adds its topic to the
+   review through App.Recall.autoAdd (only when the review's "Add topics automatically" setting is on) and the end card says so;
+   this is the only path that adds finished lessons, so nothing is added twice. Each lesson links its two-minute Recap (#recap-<topic>)
+   and its review page (#review-<topic>) and shows the topic's memory strength; unit pages show it per topic, and the course map
+   shows "N reviews due" beside "Continue where you left off".
    The DOM-free helpers are App.Learn.* (tested by tests/learn.test.mjs); the view is App.views.learn. Styles (screen, phone, dark and
    print) are in learn.css. Class name note: never use the class "topic" here (the Topics view's tests count .topic elements). */
 (function (g) {
@@ -332,6 +337,9 @@
     t.scrollIntoView({ block: 'start' })
   }
   function practiseLink(id) { return srName(link('#adaptive-' + id, 'Practise this topic', 'btn btn-sm', 'target'), topicName(id)) }
+  // the Daily review's two pages for a topic: the two-minute recap and the topic's review page (only when recall.js is loaded)
+  function recapLink(id) { return App.Recall ? srName(link('#recap-' + id, 'Recap (2 min)', 'btn btn-sm ln-recap', 'book'), topicName(id)) : null }
+  function reviewLink(id) { return App.Recall ? srName(link('#review-' + id, 'Review this topic', 'btn btn-sm ln-review', 'refresh'), topicName(id)) : null }
   function guideLink(id) { return srName(link('#guide-' + id, 'Study guide', 'btn btn-sm', 'list'), topicName(id)) }
   function noteBtn(id) {
     if (!B().notes[id]) return null
@@ -360,6 +368,18 @@
       cont.appendChild(link('#adaptive', 'Adaptive practice', 'btn', 'target'))
     }
     body.appendChild(cont)
+    // reviews due in the Daily review, beside "Continue": learning new lessons and keeping the old ones go together
+    if (App.Recall) {
+      var due = h('p', { class: 'ln-due', hidden: true })
+      cont.appendChild(due)
+      App.Recall.ready().then(function (r) {
+        var sm = r.ok ? App.Recall.summary() : null
+        if (!sm || !due.isConnected || !(sm.due || sm.newToday)) return
+        due.appendChild(link('#review-go', sm.due ? plural(sm.due, 'review') + ' due' : plural(sm.newToday, 'new review item') + ' ready', 'btn ln-due-btn', 'refresh'))
+        due.appendChild(h('span', { class: 'fine', text: sm.due ? ' in your Daily review · about ' + UI.fmtMins(sm.minutes) : ' in your Daily review' }))
+        due.hidden = false
+      })
+    }
 
     // learned topics and units are the course tracker's (track.js: lessons, quick checks and practice together)
     var doneAll = topics.filter(function (t) { return prog.done[t.id] }).length, course = App.Track ? App.Track.course() : null
@@ -406,6 +426,7 @@
       h('span', { class: 'chip ln-done-count', text: p.done + ' of ' + p.topics + ' lessons done' })))
     body.appendChild(h('div', { class: 'ln-unit-prog ln-unit-prog-top' }, progressBar(learned, p.topics, 'Unit ' + unit + ' topics learned', 'topics learned')))
     if (tu) body.appendChild(h('p', { class: 'fine ln-track-why' }, 'Course tracker: ' + tu.why + ' · ', h('a', { href: '#tracker', text: 'how this is worked out' })))
+    if (App.Recall) body.appendChild(h('p', { class: 'fine ln-rv-unit' }, App.Recall.unitMemSlot(unit), ' ', h('a', { href: '#review-u' + unit, text: 'Unit ' + unit + ' in Daily review' })))
 
     var about = h('section', { class: 'card ln-about', 'aria-labelledby': 'ln-about-h' }, h('h2', { id: 'ln-about-h', text: 'About this unit' }))
     if (ov) {
@@ -426,6 +447,7 @@
           l ? h('span', { class: 'chip', text: l.minutes + ' min' }) : h('span', { class: 'chip ln-soon-chip', text: 'Lesson coming soon' }),
           done ? h('span', { class: 'chip chip-good', text: 'Lesson done' }) : null),
         byId[t.id] ? h('p', { class: 'fine ln-track-why', text: 'Course tracker: ' + byId[t.id].why }) : null,
+        App.Recall ? h('p', { class: 'ln-rv-line' }, App.Recall.memSlot(t.id)) : null,
         l ? h('p', { class: 'ln-hook-sm', rich: l.hook }) : h('p', { class: 'muted ln-hook-sm', text: 'The lesson for this topic is being written. Until it arrives, read the review card and practise the topic.' }),
         l && l.goals.length ? h('div', { class: 'ln-goals-sm' }, h('p', { class: 'ln-label', text: 'By the end you can' }), h('ul', null, l.goals.map(function (x) { return h('li', { rich: x }) }))) : null,
         h('div', { class: 'ln-acts' },
@@ -435,6 +457,7 @@
     })
     sec.appendChild(ol)
     body.appendChild(sec)
+    if (App.Recall) App.Recall.fillMemory(body)
 
     // the units before and after
     var units = B().units, i = units.indexOf(u), prev = units[i - 1], next = units[i + 1]
@@ -613,6 +636,8 @@
     if (L.checks && L.checks.length) hero.meta.appendChild(h('span', { class: 'chip', text: plural(L.checks.length, 'quick check') }))
     hero.meta.appendChild(learnedChip)
     var paintTrack = trackHero(hero, topicId)
+    var rvSlot = App.Recall ? App.Recall.memSlot(topicId) : null
+    if (rvSlot) { hero.meta.appendChild(rvSlot); App.Recall.fillMemory(hero.meta) }
     if (L.builds && L.builds.length) {
       var bl = L.builds.filter(function (x) { return B().topic[x] })
       if (bl.length) hero.el.appendChild(h('p', { class: 'ln-builds' }, h('span', { class: 'ln-label-inline', text: 'Builds on' }),
@@ -683,6 +708,36 @@
       saveProg(0, topicId)
       paintDone()
       paintTrack()
+      if (on) addToReview()
+    }
+    // A finished lesson joins the Daily review (when its automatic adding is on), so its ideas come back before they fade.
+    function addToReview() {
+      if (!App.Recall) return
+      App.Recall.autoAdd([topicId]).then(function (added) {
+        if (!added || !added.length) return paintRv()
+        UI.toast('Added to your Daily review.')
+        paintRv(true)
+      })
+    }
+    // The end card's line about the Daily review: in it (with its memory), just added, or not yet (with an Add button).
+    var rvLine = h('div', { class: 'ln-rv-end', role: 'status', 'aria-live': 'polite', hidden: true })
+    function paintRv(justAdded) {
+      if (!App.Recall) return
+      App.Recall.ready().then(function (r) {
+        if (!r.ok || !rvLine.isConnected) return
+        var i = App.Recall.topicInfo(topicId)
+        UI.clear(rvLine)
+        rvLine.hidden = false
+        if (i.added) {
+          rvLine.appendChild(h('p', { class: 'fine' }, h('b', { text: justAdded ? 'Added to your Daily review. ' : 'In your Daily review. ' }),
+            justAdded ? 'Its ideas come back a few at a time, just before you would forget them. ' : '', App.Recall.memSlot(topicId), ' ', h('a', { href: '#review', text: 'Open Daily review' })))
+          App.Recall.fillMemory(rvLine)
+          if (rvSlot) App.Recall.fillMemory(hero.meta)
+        } else {
+          rvLine.appendChild(h('p', { class: 'fine' }, 'Not in your Daily review yet. ',
+            srName(UI.btn('Add to Daily review', { cls: 'btn-sm', icon: 'check', onclick: function () { if (App.Recall.addTopic(topicId, 'manual')) { UI.toast('Added to your Daily review.'); paintRv(true) } } }), topicName(topicId))))
+        }
+      })
     }
     function paintDone() {
       var on = !!prog.done[topicId]
@@ -696,9 +751,10 @@
     parts.push(['ln-end', 'Next steps'])
     main.appendChild(h('section', { class: 'card ln-end', id: 'ln-end', 'aria-labelledby': 'ln-end-h' },
       h('h2', { id: 'ln-end-h', text: 'Next steps' }),
-      h('div', { class: 'ln-acts' }, markBtn, practiseLink(topicId), noteBtn(topicId), guideLink(topicId)),
-      endNote))
+      h('div', { class: 'ln-acts' }, markBtn, practiseLink(topicId), recapLink(topicId), reviewLink(topicId), noteBtn(topicId), guideLink(topicId)),
+      endNote, rvLine))
     paintDone()
+    paintRv()
     main.appendChild(pager(nb, u))
 
     // "On this page": a sticky column on wide screens, a fold-out list above the lesson on narrow ones
@@ -753,7 +809,7 @@
       h('p', { text: failed ? 'Check your connection and try again. Meanwhile, the review card and practice questions for this topic are ready.'
         : 'The full lesson for ' + t.id + ' ' + t.name + ' is being written. Until it arrives, its review card has what you must know, and practice questions are ready.' }),
       h('div', { class: 'ln-acts' }, failed ? UI.btn('Try again', { kind: 'primary', cls: 'btn-sm', icon: 'refresh', onclick: function () { App.rerender() } }) : null,
-        noteBtn(topicId), practiseLink(topicId), guideLink(topicId)),
+        noteBtn(topicId), practiseLink(topicId), reviewLink(topicId), guideLink(topicId)),
       B().notes[topicId] ? null : h('p', { class: 'fine', text: 'The review card for this topic is on its way too.' })))
     body.appendChild(pager(neighbours(B().topics, idx, topicId), u))
   }
