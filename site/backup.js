@@ -11,12 +11,15 @@
      learn           Learn progress: lessons opened and done, quick-check answers
      recall, recall-u<1–9>  the Daily review: added topics, settings, log and every item's schedule
    Not included: Ask Claude questions and Teacher format photos (the page's shared database keeps those; they are not progress).
+   A backup is made only when every document could be read for certain (Store.readSure): one left out because its read failed
+   would be erased by a restore, so such a backup is refused and the student is asked to try again.
 
    Format: { kind: 'apchem-backup', v: 1, at: ms, docs: { name: document } }. Restoring checks the format first (validate: the kind,
    a version this page reads, a usable "state", known document names only, Daily review documents this page can read), shows what
    the backup holds and asks before overwriting. It then saves every document of the backup, erases the ones the backup does not
-   have (so the result is exactly the backup: no stray attempt or answer from before), waits for the saves to finish and reloads
-   the page, so every tab reads the restored progress from the start. A view that cannot save (Store mode 'memory') cannot restore.
+   have (so the result is exactly the backup: no stray attempt or answer from before), waits for the saves to finish (never reloading
+   while a write is still on its way) and reloads the page, so every tab reads the restored progress from the start. A view that
+   cannot save (Store mode 'memory') cannot restore.
    The DOM-free part (names, validate, summary) is tested by tests/backup.test.mjs. */
 (function (g) {
   'use strict'
@@ -89,12 +92,20 @@
       var v = null
       if (n === 'state') v = st
       else if (n === 'session') v = S().session || null
-      else if (n === 'learn' && App.Learn && App.Learn.progress && App.Learn.progress()) v = App.Learn.progress()
-      else if (n.indexOf(FRQW) === 0 && App.frqWork && App.frqWork.get(n.slice(FRQW.length))) v = App.frqWork.get(n.slice(FRQW.length))
-      if (v || n === 'session') return Promise.resolve(v)
-      return Store.read(n).catch(function () { return null })
+      // free-response work being typed is newest in memory, but only when its document was read for certain (else what is in
+      // memory is this visit's typing alone); Learn progress is read through Store, whose copy is the object Learn keeps
+      // (Store.readSure re-reads a document whose earlier read was not certain)
+      else if (n.indexOf(FRQW) === 0 && App.frqWork && App.frqWork.get(n.slice(FRQW.length)) && App.frqWork.sure(n.slice(FRQW.length))) v = App.frqWork.get(n.slice(FRQW.length))
+      if (v || n === 'session') return Promise.resolve({ value: v, sure: true })
+      // A document whose read failed must not be left out silently: restoring the backup erases what it does not hold, so a
+      // missing Daily review or Learn document would be wiped. Such a backup is refused instead (the student tries again).
+      // (Learn progress that was never saved, e.g. nothing done yet, is taken from Learn once the read is certain)
+      if (Store.readSure) return Store.readSure(n).then(function (r) { return n === 'learn' && r.sure && !isObj(r.value) && App.Learn && App.Learn.progress && App.Learn.progress() ? { value: App.Learn.progress(), sure: true } : r })
+      return Store.read(n).then(function (x) { return { value: x, sure: true } }, function () { return { value: null, sure: false } })
     })).then(function (vals) {
-      names.forEach(function (n, i) { if (isObj(vals[i])) docs[n] = vals[i] })
+      var unread = names.filter(function (n, i) { return !vals[i] || !vals[i].sure })
+      if (unread.length) { var e = new Error('could not read ' + unread.join(', ')); e.unread = unread; throw e }
+      names.forEach(function (n, i) { if (isObj(vals[i].value)) docs[n] = vals[i].value })
       return JSON.parse(JSON.stringify({ kind: KIND, v: V, at: Date.now(), docs: docs }))
     })
   }
@@ -150,7 +161,10 @@
         outBox.hidden = false
         say('Backup ready: ' + describe(summary(b, b.docs)) + '.')
         return copyText(text, code).then(function (ok) { if (ok) say('Backup ready and copied: ' + describe(summary(b, b.docs)) + '. Paste it somewhere safe, or download it as a file.') })
-      }).catch(function (e) { if (g.console) console.error(e); say('The backup could not be made just now. Try again.') }).then(function () { backBtn.disabled = false })
+      }).catch(function (e) {
+        if (g.console) console.error(e)
+        say(e && e.unread ? 'Part of your saved progress could not be read just now, so no backup was made (it would have been incomplete). Check your connection and try again.' : 'The backup could not be made just now. Try again.')
+      }).then(function () { backBtn.disabled = false })
     } })
 
     // restore
@@ -179,8 +193,15 @@
         if (yes !== true) return
         say('Restoring…')
         restoreBtn.disabled = true
+        // Reload only once every save has finished: a reload while a write is still on its way would drop it, and the page would
+        // then read a mix of the old progress and the backup. A slow connection gets one more, longer wait before the student is asked.
         apply(res).then(function (done) {
-          UI.toast(done ? 'Progress restored. Reloading…' : 'Progress restored on this device; it may take a moment to reach your account. Reloading…')
+          if (done) return true
+          say('Still saving the restored progress… Keep this page open.')
+          return Store.idle(60000)
+        }).then(function (done) {
+          if (!done) { say('The restored progress is still being saved. Keep this page open for a minute, then reload it.'); restoreBtn.disabled = false; return }
+          UI.toast('Progress restored. Reloading…')
           setTimeout(function () { try { g.location.reload() } catch (e) {} }, 700)
         })
       })

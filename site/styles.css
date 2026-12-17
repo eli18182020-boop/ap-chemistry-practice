@@ -291,6 +291,9 @@ details > summary { cursor: pointer; }
 @media (max-width: 1020px) { .cards-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cards-5 > *, .cards-5 > :nth-child(-n+2) { grid-column: auto; } .cards-5 > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 540px) { .cards-5 { grid-template-columns: minmax(0, 1fr); } .cards-5 > :last-child:nth-child(odd) { grid-column: auto; } }
 .scope-row .label { font-weight: 600; font-size: .92rem; }
+/* On a phone the two scope labels do not fit on one line: two equal halves whose labels wrap read better than one button
+   wrapping under the other. */
+@media (max-width: 540px) { #course-scope { display: grid; grid-template-columns: 1fr 1fr; width: 100%; } #course-scope .seg-b { padding: 7px 8px; line-height: 1.25; } }
 .tile-empty { opacity: .78; }
 .cards-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .cards-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }

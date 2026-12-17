@@ -69,7 +69,8 @@
    calls autoAdd for topics it newly counts as learned, and reads answers() as practice evidence; every practice answer reaches
    noteAnswer through the app's 'record' and 'finish' events (below the routes). Other tabs show memory with memSlot / unitMemSlot
    + fillMemory, the home page shows homeCard(), and the header's "Daily review" link carries the due count (paintNav). The app's
-   Reset progress keeps the review unless the student ticks "also erase" (then clearAll); backup.js saves and restores its documents. */
+   Reset progress keeps the review unless the student ticks "also erase" (then clearAll); either way the quick-check answers kept for
+   the tracker (ans) are erased with the other practice answers. backup.js saves and restores its documents. */
 (function (g) {
   'use strict'
   var UI = g.UI, h = UI && UI.h, Fig = g.Fig, Store = g.Store, Rich = g.Rich
@@ -765,6 +766,17 @@
     // practice outside a test (Adaptive, fix-it practice in Results and the Study guide, generated questions, the review's own
     // practice questions): App.recordOne and App.adaptRecord announce each answer as 'record' { topic, ok }
     App.on('record', function (r) { if (r && r.topic && typeof r.ok === 'boolean') noteAnswer(r.topic, r.ok) })
+    // Reset progress erases every practice answer, and the quick-check answers kept here (ans) are practice answers to the course
+    // tracker: they go too, or a reset would leave topics "practising" or "learned". The schedule, topics, log and streak stay
+    // (the reset keeps the review's history unless "also erase" is ticked, which calls clearAll).
+    App.on('reset', function () {
+      loadDocs().then(function (ok) {
+        if (!ok || !R.main || !Object.keys(R.main.ans).length) return
+        R.main.ans = {}
+        saveMain(0)
+        if (typeof App.emit === 'function') App.emit('track', { topic: null, source: 'review' })
+      })
+    })
     // a finished test (practice tests, unit quizzes, class-style tests and finals, fix-it, deep-dive and retry quizzes): one call per
     // topic, a miss when any answered question of the topic was missed (a blank says nothing about what the student knows)
     App.on('finish', function (s) {
@@ -1528,7 +1540,7 @@
       if (sm.addedTopics && !sm.due && !sm.newToday) return
       UI.clear(box)
       box.hidden = false
-      var title = !sm.addedTopics ? 'Daily review' : sm.due ? plural(sm.due, 'review') + ' due' : 'Daily review: all caught up'
+      var title = !sm.addedTopics ? 'Daily review' : sm.due ? plural(sm.due, 'review') + ' due' : 'Daily review: no reviews due'
       var text = !sm.addedTopics ? 'Add the topics you have learned, and they come back just before you would forget them.' : sm.due ? 'About ' + UI.fmtMins(sm.minutes) + (sm.newToday ? ', plus ' + plural(sm.newToday, 'new item') : '') + (sm.streak ? ' · ' + plural(sm.streak, 'day') + ' streak' : '') + '.'
         : sm.newToday ? plural(sm.newToday, 'new item') + ' ready.' : sm.nextDueDay !== null ? 'Next review ' + dayText(sm.nextDueDay) + '.' : 'Add more topics as you learn them.'
       box.appendChild(h('div', { class: 'grow' }, h('h3', { id: 'rv-home-h', text: title }), h('p', { class: 'muted', text: text })))

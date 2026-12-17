@@ -254,6 +254,27 @@ for (const who of [{ isOwner: true, canEdit: true }, { isOwner: false, canEdit: 
   S.save('state', big); await tick(5)
   ok(S.mode() === 'db' && !S.readOnly() && S.error() && S.error().code === 'invalid_argument', 'a refused body that is over the limit in stored bytes is reported, without switching modes')
 }
+// 12. readSure(): like read(), but says whether a missing value is certain (a backup must not leave out a document it could not read)
+{
+  const data = { 'data/users/u1/learn': { json: JSON.stringify({ done: { '1.1': 5 } }), at: 1 } }, beh = {}
+  const ls = fakeLs(), f = fakeDb(data, beh), S = load(ls, f.claude)
+  await S.open(['state'])
+  let r = await S.readSure('learn')
+  ok(r.sure && r.value.done['1.1'] === 5, 'readSure: a stored document is read for certain')
+  r = await S.readSure('recall-u3')
+  ok(r.sure && r.value === null, 'readSure: a document the database certainly does not have is null and sure')
+  S.save('state', { a: 1 }); await tick(5)
+  r = await S.readSure('state')
+  ok(r.sure && r.value.a === 1, 'readSure: a document saved this visit comes from memory')
+  beh.failGets = true
+  r = await S.readSure('recall')
+  ok(!r.sure && r.value === null, 'readSure: a failed read is not sure (read() would answer a plain null)')
+  ok((await S.read('recall')) === null, 'read() still answers null for a failed read, as before')
+  const ls2 = fakeLs({ 'apchem-final.learn': JSON.stringify({ v: 1 }) }), S2 = load(ls2)
+  await S2.open(['state'])
+  r = await S2.readSure('learn')
+  ok(r.sure && r.value.v === 1, 'readSure in local mode reads this browser, for certain')
+}
 // 8. a database that never answers falls back after the timeout (slow test)
 if (process.argv.includes('--slow')) {
   const ls = fakeLs({ 'apchem-final.state': JSON.stringify({ keep: 1 }) }), f = fakeDb({}, { hang: true }), S = load(ls, f.claude)

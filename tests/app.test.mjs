@@ -27,6 +27,10 @@ const J = x => JSON.stringify(x)
   const bad = App.normalizeState({ asked: { '6.4': { n: '2', last: 7 }, nope: { n: 1 }, '1.1': 5 } })
   ok(J(bad.asked) === J({ '6.4': { n: 2, last: 7 } }), 'a damaged asked record is repaired: ' + J(bad.asked))
   ok(J(App.normalizeState(null).asked) === '{}' && J(App.normalizeState({ asked: [1] }).asked) === '{}', 'no state or a wrong type gives an empty asked record')
+  // a damaged save (e.g. an edited or cut backup that was restored) must not stop the pages from drawing
+  const dmg = App.normalizeState({ seen: { a: null, b: { n: 1 } }, frqSeen: { f: 5 }, topics: { '3.1': 'x', '3.10': { a: 1 } }, history: [null, 7, { id: 'h', at: 1, units: 'x' }, { id: 'k', at: 2, units: [[3, 1, 2], null] }] })
+  ok(J(Object.keys(dmg.seen)) === '["b"]' && !Object.keys(dmg.frqSeen).length && J(Object.keys(dmg.topics)) === '["3.10"]', 'damaged seen, frqSeen and topic entries are dropped, good ones kept')
+  ok(dmg.history.length === 2 && J(dmg.history[0].units) === '[]' && J(dmg.history[1].units) === '[[3,1,2]]', 'damaged history entries are dropped and a damaged units list is repaired')
 }
 // 2. mergeDoc: the asked record merges by the larger count and the later time; other keys merge as before
 {

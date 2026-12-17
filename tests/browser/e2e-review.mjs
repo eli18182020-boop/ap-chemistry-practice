@@ -448,12 +448,16 @@ await step('Reset progress keeps the review unless asked', async () => {
   await p.goto(URL + '#history'); await ready(p)
   await p.evaluate(() => App.Recall.ready())
   const added = await p.evaluate(() => App.Recall.summary().addedTopics)
+  // a quick-check answer given in the review counts as practice in the course tracker, so a reset must erase it with the rest
+  await p.evaluate(() => { const R = App.Recall._state(); R.main.ans['3.4'] = [[Math.round(Date.now() / 1000), 1, 20]] })
+  ok(await p.evaluate(() => App.Track.topic('3.4').review) === 1, 'a review quick-check answer counts in the tracker before the reset')
   await p.evaluate(() => App.resetAll()); await p.waitForSelector('.dlg')
   const msg = await text(p, '.dlg')
   ok(/Learn progress/.test(msg) && /Daily review history is kept/.test(msg) && await p.locator('.dlg input#reset-review').count() === 1 && !(await p.locator('#reset-review').isChecked()), 'the dialog says what it erases, that the Daily review is kept, and offers to erase it too (unticked)')
   await p.locator('.dlg').getByRole('button', { name: 'Reset' }).click(); await p.waitForTimeout(600)
   ok(added > 0 && await p.evaluate(() => App.Recall.summary().addedTopics) === added && await p.evaluate(() => App.S.state.history.length) === 0, 'Reset keeps the Daily review (' + added + ' topics) and erases the rest')
   ok(await p.locator('#toasts', { hasText: 'Daily review history is kept' }).count() === 1, 'the toast says the review was kept')
+  ok(await p.evaluate(() => App.Track.topic('3.4').review === 0 && !Object.keys(App.Recall.answers()).length), 'the review quick-check answers (practice for the tracker) are erased with the other practice answers')
   await p.evaluate(() => App.resetAll()); await p.waitForSelector('.dlg')
   await p.locator('.dlg label[for="reset-review"]').click()
   await p.locator('.dlg').getByRole('button', { name: 'Reset' }).click()
@@ -477,6 +481,13 @@ await step('backup and restore', async () => {
   ok(/Backup ready.*finished test.*Daily review/.test(await text(src, '.bk-status')), 'a status line says it is ready and what it holds (' + await text(src, '.bk-status') + ')')
   const [dl] = await Promise.all([src.waitForEvent('download', { timeout: 5000 }), src.getByRole('button', { name: 'Download as a file' }).click()])
   ok(/^apchem-progress-\d{4}-\d{2}-\d{2}\.json$/.test(dl.suggestedFilename()), 'Download as a file gives ' + dl.suggestedFilename())
+  // a document whose read fails must not be left out silently (restoring would erase it): the backup is refused instead
+  const refused = await src.evaluate(() => {
+    const keep = Store.readSure
+    Store.readSure = n => n === 'recall-u5' ? Promise.resolve({ value: null, sure: false }) : keep(n)
+    return App.Backup.collect().then(() => 'made', e => (e && e.unread || []).join()).then(r => { Store.readSure = keep; return r })
+  })
+  ok(refused === 'recall-u5', 'a backup with a document that could not be read is refused, naming it (' + refused + ')')
   const want = await src.evaluate(() => ({ topics: Object.keys(App.Recall._state().main.topics).sort(), states: Object.keys(App.Recall._state().states).length, ans: JSON.stringify(App.Recall.answers()), seen: Object.keys(App.S.state.seen).length }))
   await src.context().close()
 

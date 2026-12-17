@@ -23,6 +23,12 @@
     ;['seen', 'frqSeen', 'topics', 'prefs', 'frqLog', 'frqDraft'].forEach(function (k) { if (!st[k] || typeof st[k] !== 'object' || Array.isArray(st[k])) st[k] = {} })
     if (!Array.isArray(st.history)) st.history = []
     if (!Array.isArray(st.kept)) st.kept = []
+    // Entries every tab reads without checking: a damaged one (a restored backup that was edited or cut, an old bug) is dropped
+    // rather than stopping the Practice, Progress and Results pages from drawing.
+    function isRec(x) { return !!x && typeof x === 'object' && !Array.isArray(x) }
+    ;['seen', 'frqSeen', 'topics'].forEach(function (k) { Object.keys(st[k]).forEach(function (id) { if (!isRec(st[k][id])) delete st[k][id] }) })
+    st.history = st.history.filter(isRec)
+    st.history.forEach(function (e) { if (!Array.isArray(e.units)) e.units = []; else e.units = e.units.filter(Array.isArray) })
     st.seq = st.seq || 1
     st.v = 1
     // added with the Adaptive, FRQ, Study guide and Results tabs; older saves do not have them

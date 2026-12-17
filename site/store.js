@@ -166,6 +166,19 @@
     if (mode !== 'db' || !col) return Promise.resolve(null)
     return withTimeout(col.doc(name).get(), 10000).then(function (snap) { return snap.exists ? parse(snap) : lsGet(name) }).catch(function () { return lsGet(name) })
   }
+  /** Like read(), but says whether the answer is certain: { value, sure }. sure is false when the database could not be read
+      (an error, a timeout, or "not found" from a cache only): then a missing value does not mean the document is absent.
+      A backup needs this: a document left out of it because its read failed would be erased when the backup is restored.
+      Never rejects; changes nothing. */
+  function readSure(name) {
+    if (name in mem && mem[name] !== null && !unsure[name]) return Promise.resolve({ value: mem[name], sure: true })
+    if (mode === 'local') return Promise.resolve({ value: lsGet(name), sure: true })
+    if (mode === 'memory') return Promise.resolve({ value: name in mem ? mem[name] : null, sure: true })
+    if (mode !== 'db' || !col) return Promise.resolve({ value: null, sure: false })
+    return withTimeout(getSure(col.doc(name), 2), 10000).then(function (snap) {
+      return { value: snap.exists ? parse(snap) : lsGet(name), sure: true }
+    }, function () { return { value: name in mem && mem[name] !== null ? mem[name] : lsGet(name), sure: false } })
+  }
   /** Opens one more document on demand that the page will keep saving (free-response work), with the same rules as open():
       a database read is trusted only when it answers for certain; a copy left in this browser by a failed write or an earlier
       uncertain read is merged in with opts.merge(name, stored, local) and synced. When the read is not certain, later saves of
@@ -208,6 +221,6 @@
   /** mode(): 'loading' | 'db' | 'local' | 'memory'. readOnly(): true when this visit saves in the browser because the viewer may
       not write to the database. canWrite(): what the platform said about writing (true | false | null = not told; false after a refusal).
       onChange(fn): fn(mode, lastError) after the mode changes or a save fails. */
-  g.Store = { open: open, save: save, read: read, load: load, flushAll: flushAll, idle: idle, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) },
+  g.Store = { open: open, save: save, read: read, readSure: readSure, load: load, flushAll: flushAll, idle: idle, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) },
     readOnly: function () { return readOnly }, canWrite: function () { return canWrite } }
 })(typeof window !== 'undefined' ? window : globalThis)
