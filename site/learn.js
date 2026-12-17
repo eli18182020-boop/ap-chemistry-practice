@@ -1,12 +1,12 @@
 /* Learn tab (#learn): a full lesson for every topic of the course (Units 1–9), written to docs/LESSON_GUIDE.md.
    Three pages:
-   - #learn            the course map: the nine units with their exam weight and how many lessons are learned, and a
+   - #learn            the course map: the nine units with their exam weight, their course-tracker status and how many topics are learned, and a
                        "Continue where you left off" button (the last lesson opened while it is unfinished, else the next unfinished one);
    - #learn-u<unit>    a unit page: the unit overview (overview, big ideas, path), then every topic with its minutes, hook and goals;
    - #learn-<topicId>  a lesson: hook, goals, the teaching sections with figures and callouts, "Equations, explained" (each equation with
                        its symbols, why it works, when it applies, its rearranged forms and setups to try first), key terms, worked
                        examples revealed one step at a time, common mistakes, the little things, the exam, quick checks with instant
-                       feedback, the summary, then "Mark as learned", practice, the review card, the study guide and the previous / next lesson.
+                       feedback, the summary, then "Mark lesson as done", practice, the review card, the study guide and the previous / next lesson.
    The student learns best from why an equation works and from many setups of it, so the equation cards put "Why it works" first
    and every setup is hidden until asked for (try it first, then check).
    An id the bank does not have arrives as arg.unknown (the course map opens and says so).
@@ -16,7 +16,9 @@
    Progress is its own document, "learn", saved through Store like every other document (the person's database record, else this
    browser): { v: 1, opened: { topicId: ms of the latest visit }, done: { topicId: ms }, last: { topic, at } | null,
    checks: { topicId: { a: [chosen choice or null per quick check], r: [true / false / null: was it right], at } }, updated }.
-   A lesson counts as learned when the student presses "Mark as learned" or has answered every quick check.
+   A lesson counts as done (finished) when the student presses "Mark lesson as done" or has answered every quick check. Whether the
+   topic is learned is the course tracker's call (track.js: the lesson, its quick checks and practice together); the Learn tab shows
+   the tracker's status of each unit and topic, and says "Lesson done" for the lesson itself so the two are never confused.
    Reset progress (App.emit('reset')) deletes it. Every change emits App.emit('learn', { topic }).
    For other tabs (the course tracker): App.Learn.load() resolves once the index and progress are read; then
    App.Learn.lessonState(topicId) → { opened, done, openedAt, doneAt, hasLesson, checks: { right, total, answered } } and
@@ -298,21 +300,21 @@
     return a
   }
   function srName(el, name) { el.appendChild(h('span', { class: 'sr-only', text: ': ' + name })); return el }
-  /** "Learned" or "Not learned yet" as an icon with words (colour is never the only sign). */
+  /** "Lesson done" or "Lesson not done yet" as an icon with words (colour is never the only sign). */
   function doneMark(done) {
-    return h('span', { class: 'ln-mark' + (done ? ' is-done' : '') , title: done ? 'Learned' : 'Not learned yet' },
+    return h('span', { class: 'ln-mark' + (done ? ' is-done' : '') , title: done ? 'Lesson done' : 'Lesson not done yet' },
       done ? UI.icon('check', 16) : h('span', { class: 'ln-dot', 'aria-hidden': 'true' }),
-      h('span', { class: 'sr-only', text: done ? 'Learned' : 'Not learned yet' }))
+      h('span', { class: 'sr-only', text: done ? 'Lesson done' : 'Lesson not done yet' }))
   }
-  /** The status slot of a topic row: the learned mark, then whatever another tab adds (App.Learn.extraStatus, e.g. the course tracker). */
+  /** The status slot of a topic row: the lesson-done mark, then whatever another tab adds (App.Learn.extraStatus: the course tracker's chip). */
   function statusSlot(topicId, done) {
     var slot = h('span', { class: 'ln-status', 'data-topic': topicId }, doneMark(done))
     if (typeof App.Learn.extraStatus === 'function') { try { var x = App.Learn.extraStatus(topicId); if (x) slot.appendChild(x) } catch (e) { if (g.console) console.error(e) } }
     return slot
   }
-  function progressBar(done, total, label) {
+  function progressBar(done, total, label, what) {
     var frac = total ? done / total : 0
-    return h('div', { class: 'ln-bar', role: 'progressbar', 'aria-label': label, 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(done), 'aria-valuetext': done + ' of ' + total + ' learned' },
+    return h('div', { class: 'ln-bar', role: 'progressbar', 'aria-label': label, 'aria-valuemin': '0', 'aria-valuemax': String(total), 'aria-valuenow': String(done), 'aria-valuetext': done + ' of ' + total + ' ' + (what || 'learned') },
       h('i', { style: { width: (done ? Math.max(4, Math.round(frac * 100)) : 0) + '%' } }))
   }
   function crumbs(parts) {
@@ -353,18 +355,21 @@
       cont.appendChild(link('#learn-' + next, prog.last ? 'Continue' : 'Start', 'btn btn-primary ln-cont-btn', 'play'))
     } else {
       cont.appendChild(h('div', { class: 'ln-cont-text' },
-        h('h2', { id: 'ln-cont-h', text: idx.lessons.length ? 'Every lesson so far is learned' : 'Lessons are on their way' }),
+        h('h2', { id: 'ln-cont-h', text: idx.lessons.length ? 'Every lesson so far is done' : 'Lessons are on their way' }),
         h('p', { class: 'muted', text: idx.lessons.length ? 'New lessons appear here as they are written. Meanwhile, practise your weak topics or reread a lesson.' : 'The lessons are being written topic by topic. Until they arrive, every topic has a review card and practice questions.' })))
       cont.appendChild(link('#adaptive', 'Adaptive practice', 'btn', 'target'))
     }
     body.appendChild(cont)
 
-    var doneAll = topics.filter(function (t) { return prog.done[t.id] }).length
-    body.appendChild(h('p', { class: 'fine ln-overall', text: doneAll + ' of ' + topics.length + ' topics learned · ' + idx.lessons.length + ' of ' + topics.length + ' lessons written so far' }))
+    // learned topics and units are the course tracker's (track.js: lessons, quick checks and practice together)
+    var doneAll = topics.filter(function (t) { return prog.done[t.id] }).length, course = App.Track ? App.Track.course() : null
+    body.appendChild(h('p', { class: 'fine ln-overall' }, (course ? course.text + ' ' : ''), doneAll + ' of ' + topics.length + ' lessons done · ' + idx.lessons.length + ' of ' + topics.length + ' lessons written so far · ',
+      h('a', { href: '#tracker', text: 'Course tracker' })))
 
     var list = h('ol', { class: 'ln-units', 'aria-label': 'Units' })
     B().units.forEach(function (u) {
       var p = unitProgress(topics, idx, prog, u.unit), id = 'ln-u' + u.unit + '-h'
+      var tu = course ? course.units.filter(function (x) { return x.unit === u.unit })[0] : null, learned = tu ? tu.learned : p.done
       var tl = h('ul', { class: 'ln-unit-topics' }, topics.filter(function (t) { return t.unit === u.unit }).map(function (t) {
         var l = have[t.id]
         return h('li', { 'data-topic': t.id }, statusSlot(t.id, !!prog.done[t.id]),
@@ -376,8 +381,9 @@
           h('span', { class: 'unit-sym', text: sym(u.unit), 'aria-hidden': 'true' }),
           h('div', { class: 'ln-unit-title' },
             h('h2', { id: id }, h('a', { href: '#learn-u' + u.unit, text: 'Unit ' + u.unit + ': ' + u.name })),
-            h('p', { class: 'fine', text: [u.weight ? 'AP exam weight ' + u.weight : '', plural(p.topics, 'topic'), p.lessons < p.topics ? plural(p.lessons, 'lesson') + ' written' : ''].filter(Boolean).join(' · ') }))),
-        h('div', { class: 'ln-unit-prog' }, progressBar(p.done, p.topics, 'Unit ' + u.unit + ' lessons learned'), h('span', { class: 'fine num', text: p.done + ' of ' + p.topics + ' learned' })),
+            h('p', { class: 'fine', text: [u.weight ? 'AP exam weight ' + u.weight : '', plural(p.topics, 'topic'), p.lessons < p.topics ? plural(p.lessons, 'lesson') + ' written' : '', p.done ? plural(p.done, 'lesson') + ' done' : ''].filter(Boolean).join(' · ') }))),
+        h('div', { class: 'ln-unit-prog' }, tu ? App.Track.chip(tu.status, 'ln-unit-status') : null, progressBar(learned, p.topics, 'Unit ' + u.unit + ' topics learned', 'topics learned'),
+          h('span', { class: 'fine num ln-unit-count', text: learned + ' of ' + p.topics + ' topics learned' })),
         h('div', { class: 'ln-unit-acts' },
           h('details', { class: 'disclose ln-unit-more' }, h('summary', null, h('span', { text: 'Show the ' + p.topics + ' topics' })), h('div', { class: 'disclose-body' }, tl)),
           srName(link('#learn-u' + u.unit, 'Open Unit ' + u.unit, 'btn btn-sm ln-unit-open', 'right'), u.name))))
@@ -388,13 +394,18 @@
   // ---------- a unit page ----------
   function drawUnit(page, body, idx, prog, unit) {
     var u = unitOf(unit), topics = B().topics.filter(function (t) { return t.unit === unit }), have = lessonMap(idx), ov = overviewOf(idx, unit)
-    var p = unitProgress(B().topics, idx, prog, unit)
+    var p = unitProgress(B().topics, idx, prog, unit), tu = App.Track ? App.Track.unit(unit) : null, learned = tu ? tu.learned : p.done
+    var byId = {}
+    if (tu) tu.topicList.forEach(function (x) { byId[x.id] = x })
     body.appendChild(h('div', { class: 'ln-meta' },
+      tu ? App.Track.chip(tu.status) : null,
       u.weight ? h('span', { class: 'chip', text: 'AP exam weight ' + u.weight }) : null,
       h('span', { class: 'chip', text: plural(p.topics, 'topic') }),
       p.minutes ? h('span', { class: 'chip', text: 'about ' + UI.fmtMins(p.minutes) + ' of lessons' }) : null,
-      h('span', { class: 'chip' + (p.done === p.topics && p.topics ? ' chip-good' : ''), text: p.done + ' of ' + p.topics + ' learned' })))
-    body.appendChild(h('div', { class: 'ln-unit-prog ln-unit-prog-top' }, progressBar(p.done, p.topics, 'Unit ' + unit + ' lessons learned')))
+      h('span', { class: 'chip ln-learned-count' + (learned === p.topics && p.topics ? ' chip-good' : ''), text: learned + ' of ' + p.topics + ' topics learned' }),
+      h('span', { class: 'chip ln-done-count', text: p.done + ' of ' + p.topics + ' lessons done' })))
+    body.appendChild(h('div', { class: 'ln-unit-prog ln-unit-prog-top' }, progressBar(learned, p.topics, 'Unit ' + unit + ' topics learned', 'topics learned')))
+    if (tu) body.appendChild(h('p', { class: 'fine ln-track-why' }, 'Course tracker: ' + tu.why + ' · ', h('a', { href: '#tracker', text: 'how this is worked out' })))
 
     var about = h('section', { class: 'card ln-about', 'aria-labelledby': 'ln-about-h' }, h('h2', { id: 'ln-about-h', text: 'About this unit' }))
     if (ov) {
@@ -413,7 +424,8 @@
         h('div', { class: 'ln-tcard-head' }, statusSlot(t.id, done),
           h('h3', { id: hid }, h('a', { href: '#learn-' + t.id }, h('span', { class: 'ln-tid', text: t.id }), ' ', h('span', { text: t.name }))),
           l ? h('span', { class: 'chip', text: l.minutes + ' min' }) : h('span', { class: 'chip ln-soon-chip', text: 'Lesson coming soon' }),
-          done ? h('span', { class: 'chip chip-good', text: 'Learned' }) : null),
+          done ? h('span', { class: 'chip chip-good', text: 'Lesson done' }) : null),
+        byId[t.id] ? h('p', { class: 'fine ln-track-why', text: 'Course tracker: ' + byId[t.id].why }) : null,
         l ? h('p', { class: 'ln-hook-sm', rich: l.hook }) : h('p', { class: 'muted ln-hook-sm', text: 'The lesson for this topic is being written. Until it arrives, read the review card and practise the topic.' }),
         l && l.goals.length ? h('div', { class: 'ln-goals-sm' }, h('p', { class: 'ln-label', text: 'By the end you can' }), h('ul', null, l.goals.map(function (x) { return h('li', { rich: x }) }))) : null,
         h('div', { class: 'ln-acts' },
@@ -531,7 +543,7 @@
     }
     reveal(0)
     return h('article', { class: 'ln-ex', id: id, 'aria-labelledby': id + '-h' },
-      h('h3', { id: id + '-h' }, h('span', { class: 'ln-ex-n', text: (n > 1 ? 'Example ' + k : 'Example') + ': ' }), h('span', { text: ex.title })),
+      h('h3', { id: id + '-h' }, h('span', { class: 'ln-ex-n', text: (n > 1 ? 'Example ' + k : 'Example') + ': ' }), h('span', { rich: ex.title })),
       h('div', { class: 'ln-body ln-problem', rich: ex.problem }),
       figs(ex.figures),
       h('p', { class: 'ln-try' }, UI.icon('edit', 16), h('span', null, h('b', { text: 'Try it first. ' }), 'Work it out on paper, then check your work one step at a time.')),
@@ -595,11 +607,12 @@
     var t = B().topic[topicId], u = unitOf(t.unit), nb = neighbours(B().topics, idx, topicId)
     var parts = [] // [id, label] for "On this page"
     var main = h('div', { class: 'ln-main' })
-    var learnedChip = h('span', { class: 'chip chip-good ln-learned-chip', hidden: !prog.done[topicId] }, UI.icon('check', 14), h('span', { text: 'Learned' }))
+    var learnedChip = h('span', { class: 'chip chip-good ln-learned-chip', hidden: !prog.done[topicId] }, UI.icon('check', 14), h('span', { text: 'Lesson done' }))
 
     hero.meta.appendChild(h('span', { class: 'chip', text: 'about ' + L.minutes + ' min' }))
     if (L.checks && L.checks.length) hero.meta.appendChild(h('span', { class: 'chip', text: plural(L.checks.length, 'quick check') }))
     hero.meta.appendChild(learnedChip)
+    var paintTrack = trackHero(hero, topicId)
     if (L.builds && L.builds.length) {
       var bl = L.builds.filter(function (x) { return B().topic[x] })
       if (bl.length) hero.el.appendChild(h('p', { class: 'ln-builds' }, h('span', { class: 'ln-label-inline', text: 'Builds on' }),
@@ -607,9 +620,11 @@
     }
     hero.el.appendChild(h('p', { class: 'lede ln-hook', rich: L.hook }))
 
+    // Titles are label fields: section headings may carry <sub>, <sup>, <i> or <b> ("K<sub>a</sub> from a measured pH"), so they are
+    // drawn as rich text here and in "On this page".
     function part(id, title, children, cls) {
       parts.push([id, title])
-      return h('section', { class: 'ln-part ' + (cls || ''), id: id, 'aria-labelledby': id + '-h' }, h('h2', { id: id + '-h', text: title }), children)
+      return h('section', { class: 'ln-part ' + (cls || ''), id: id, 'aria-labelledby': id + '-h' }, h('h2', { id: id + '-h', rich: title }), children)
     }
     if (L.goals && L.goals.length) main.appendChild(part('ln-goals', 'By the end you can', h('ul', { class: 'ln-list ln-goal-list' }, L.goals.map(function (x) { return h('li', { rich: x }) })), 'card ln-goals'))
     ;(L.sections || []).forEach(function (s, i) {
@@ -638,7 +653,7 @@
     var again = UI.btn('Try the checks again', { cls: 'btn-sm', kind: 'ghost', icon: 'refresh', onclick: function () {
       delete prog.checks[topicId]
       saveProg(0, topicId)
-      App.rerender(true) // draws the lesson again with every check open; the learned mark stays
+      App.rerender(true) // draws the lesson again with every check open; the lesson-done mark stays
       setTimeout(function () { var q = document.getElementById('ln-checks'); if (q) { q.scrollIntoView({ block: 'start' }); var first = q.querySelector('.choice'); if (first) first.focus() } }, 0)
     } })
     function paintScore() {
@@ -651,21 +666,23 @@
       prog.checks[topicId] = { a: answers.slice(), r: answers.map(function (x, k) { return x === null || x === undefined ? null : x === checks[k].answer }), at: Date.now() }
       var s = checkScore(L, answers)
       paintScore()
-      if (s.answered === s.total && !prog.done[topicId]) { setDone(true); UI.toast('Every quick check answered: lesson marked as learned.') } else saveProg(undefined, topicId)
+      if (s.answered === s.total && !prog.done[topicId]) { setDone(true); UI.toast('Every quick check answered: lesson marked as done.') } else saveProg(undefined, topicId)
+      paintTrack()
     }
     if (checks.length) {
-      main.appendChild(part('ln-checks', 'Quick checks', [h('p', { class: 'fine ln-checks-note', text: 'Choose an answer to see at once whether it is right and why. Answering them all marks the lesson as learned.' }),
+      main.appendChild(part('ln-checks', 'Quick checks', [h('p', { class: 'fine ln-checks-note', text: 'Choose an answer to see at once whether it is right and why. Answering them all marks the lesson as done.' }),
         checks.map(function (c, i) { return quickCheck(c, i, checks.length, answers, onAnswer) }), h('div', { class: 'ln-score-row' }, score, again)]))
       paintScore()
     }
     if (L.summary && L.summary.length) main.appendChild(part('ln-summary', 'Summary', h('ul', { class: 'ln-list ln-summary' }, L.summary.map(function (x) { return h('li', { rich: x }) })), 'card ln-summary-card'))
 
-    // the end of the lesson: learned, practice, review card, guide, previous and next
-    var markBtn = UI.btn('Mark as learned', { kind: 'primary', icon: 'check', onclick: function () { setDone(!prog.done[topicId]); UI.toast(prog.done[topicId] ? 'Lesson marked as learned.' : 'Lesson no longer marked as learned.') } })
+    // the end of the lesson: done, practice, review card, guide, previous and next
+    var markBtn = UI.btn('Mark lesson as done', { kind: 'primary', icon: 'check', onclick: function () { setDone(!prog.done[topicId]); UI.toast(prog.done[topicId] ? 'Lesson marked as done.' : 'Lesson no longer marked as done.') } })
     function setDone(on) {
       if (on) prog.done[topicId] = Date.now(); else delete prog.done[topicId]
       saveProg(0, topicId)
       paintDone()
+      paintTrack()
     }
     function paintDone() {
       var on = !!prog.done[topicId]
@@ -673,7 +690,7 @@
       markBtn.classList.toggle('btn-primary', !on)
       markBtn.classList.toggle('btn-on', on)
       learnedChip.hidden = !on
-      endNote.textContent = on ? 'You marked this lesson as learned. It shows with a check mark on the course map.' : 'When you can do everything in “By the end you can”, mark the lesson as learned.'
+      endNote.textContent = on ? 'You marked this lesson as done. It shows with a check mark on the course map; the course tracker counts the topic as learned once your quick checks and practice show it too.' : 'When you can do everything in “By the end you can”, mark the lesson as done.'
     }
     var endNote = h('p', { class: 'fine ln-end-note' })
     parts.push(['ln-end', 'Next steps'])
@@ -687,7 +704,7 @@
     // "On this page": a sticky column on wide screens, a fold-out list above the lesson on narrow ones
     var toc = h('details', { class: 'ln-toc' }, h('summary', { text: 'On this page' }),
       h('ol', null, parts.map(function (p) {
-        return h('li', null, h('a', { href: '#learn-' + topicId, 'data-target': p[0], text: p[1], onclick: function (ev) { ev.preventDefault(); if (wide && !wide.matches) toc.open = false; jumpTo(p[0]) } }))
+        return h('li', null, h('a', { href: '#learn-' + topicId, 'data-target': p[0], rich: p[1], onclick: function (ev) { ev.preventDefault(); if (wide && !wide.matches) toc.open = false; jumpTo(p[0]) } }))
       })))
     var wide = g.matchMedia ? g.matchMedia('(min-width: 1180px)') : null
     function syncToc() { toc.open = !!(wide && wide.matches) }
@@ -707,6 +724,26 @@
     return h('nav', { class: 'ln-pager ln-pager-lesson', 'aria-label': 'Previous and next lessons' }, side(nb.prev, 'prev'),
       h('a', { href: '#learn-u' + u.unit, class: 'ln-pg ln-pg-up' }, h('span', { class: 'ln-pg-dir', text: 'Unit ' + u.unit }), h('span', { class: 'ln-pg-name', text: 'All topics' })),
       side(nb.next, 'next'))
+  }
+  /** The course tracker's status of the topic beside the lesson title (a chip in the meta row, the reason on the line below).
+      Returns the function that paints it again (after a quick check or "Mark lesson as done"). */
+  function trackHero(hero, topicId) {
+    var box = h('span', { class: 'ln-track' }), why = h('p', { class: 'fine ln-track-why' })
+    hero.meta.appendChild(box)
+    hero.meta.parentNode.insertBefore(why, hero.meta.nextSibling)
+    function paint() {
+      var t = App.Track ? App.Track.topic(topicId) : null
+      UI.clear(box)
+      why.hidden = !t
+      if (!t) return
+      var c = App.Track.chip(t.status)
+      c.setAttribute('title', 'Course tracker: ' + App.Track.LABELS[t.status])
+      c.insertBefore(h('span', { class: 'sr-only', text: 'Course tracker: ' }), c.firstChild)
+      box.appendChild(c)
+      why.textContent = 'Course tracker: ' + t.why
+    }
+    paint()
+    return paint
   }
   /** A topic whose lesson is not written yet: what there is instead. */
   function drawSoon(page, body, idx, topicId, failed) {
@@ -760,7 +797,7 @@
         if (L) prog.opened[topicId] = Date.now()
         saveProg(undefined, topicId)
         if (L) drawLesson(page, body, idx, prog, L, topicId, hero)
-        else drawSoon(page, body, idx, topicId, !!(lessons && lessons.failed) || (!!lessonMap(idx)[topicId] && !L))
+        else { trackHero(hero, topicId); drawSoon(page, body, idx, topicId, !!(lessons && lessons.failed) || (!!lessonMap(idx)[topicId] && !L)) }
       } else if (unit) drawUnit(page, body, idx, prog, unit)
       else drawMap(page, body, idx, prog, arg)
     }).catch(function (e) {

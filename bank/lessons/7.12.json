@@ -1,0 +1,824 @@
+{
+ "kind": "lesson",
+ "topic": "7.12",
+ "minutes": 30,
+ "hook": "Rinse a freshly made AgCl precipitate with pure water and a little of it dissolves and washes away; rinse it with dilute NaCl solution instead and almost none is lost. Analytical chemists use this trick every day. It is the common-ion effect: a salt dissolves far less in a solution that already contains one of its own ions.",
+ "goals": [
+  "Explain, with Le Châtelier’s principle and with Q and K<sub>sp</sub>, why a salt is less soluble when one of its ions is already present",
+  "Determine the concentration of the common ion from the formula and concentration of its source",
+  "Calculate the molar solubility of a salt in a solution containing a common ion, using the small-x approximation, and check the approximation",
+  "Calculate K<sub>sp</sub> from a solubility measured in a common-ion solution",
+  "Predict how adding a common ion, or changing a procedure, alters the solubility and the measured results"
+ ],
+ "builds": [
+  "7.7",
+  "7.9",
+  "7.10",
+  "7.11"
+ ],
+ "sections": [
+  {
+   "heading": "What a common ion is",
+   "body": "<p>A <b>common ion</b> is an ion that a dissolving salt shares with something already in the solution. For AgCl, a solution of NaCl supplies the common ion Cl<sup>−</sup>; a solution of AgNO<sub>3</sub> supplies the common ion Ag<sup>+</sup>. For CaF<sub>2</sub>, NaF supplies F<sup>−</sup> and Ca(NO<sub>3</sub>)<sub>2</sub> supplies Ca<sup>2+</sup>.</p><p>Only ions that appear in the K<sub>sp</sub> expression count. In NaCl the Na<sup>+</sup> is not a common ion for AgCl, and in Ca(NO<sub>3</sub>)<sub>2</sub> the NO<sub>3</sub><sup>−</sup> is not a common ion for CaF<sub>2</sub>; they are spectators.</p><p>The concentration of the common ion comes from the <b>formula of its source</b>. Soluble salts dissociate completely, so:</p><ul><li>0.10 M NaCl gives [Cl<sup>−</sup>] = 0.10 M;</li><li>0.10 M CaCl<sub>2</sub> gives [Cl<sup>−</sup>] = 0.20 M (two Cl<sup>−</sup> per formula unit);</li><li>0.10 M Na<sub>2</sub>SO<sub>4</sub> gives [SO<sub>4</sub><sup>2−</sup>] = 0.10 M (and 0.20 M Na<sup>+</sup>, a spectator).</li></ul><p>The particle diagram compares two saturated AgCl solutions of the same volume (water molecules are not drawn). In pure water, 3 Ag<sup>+</sup> and 3 Cl<sup>−</sup> are dissolved. In NaCl solution, the 8 Cl<sup>−</sup> from NaCl are already there, and only 1 AgCl unit has dissolved, giving 1 Ag<sup>+</sup> and 9 Cl<sup>−</sup>. In both boxes the product of the ion counts is the same (3 × 3 = 9 and 1 × 9 = 9) because K<sub>sp</sub> is the same; only the solubility differs.</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Two saturated AgCl solutions of equal volume, water not drawn. Left, in pure water: 3 Ag+ and 3 Cl−. Right, in sodium chloride solution: 1 Ag+, 9 Cl− and 8 Na+. The product of Ag+ and Cl− counts is 9 in both boxes, but only one third as much AgCl has dissolved on the right.",
+     "atoms": {
+      "A": {
+       "label": "Ag<sup>+</sup>",
+       "size": 0.9,
+       "tone": 1
+      },
+      "C": {
+       "label": "Cl<sup>−</sup>",
+       "size": 1.1,
+       "tone": 3
+      },
+      "N": {
+       "label": "Na<sup>+</sup>",
+       "size": 0.8,
+       "tone": 5
+      }
+     },
+     "boxes": [
+      {
+       "title": "AgCl saturated in pure water",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "A"
+         ],
+         "n": 3
+        },
+        {
+         "mol": [
+          "C"
+         ],
+         "n": 3
+        }
+       ]
+      },
+      {
+       "title": "AgCl saturated in NaCl(aq)",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "A"
+         ],
+         "n": 1
+        },
+        {
+         "mol": [
+          "C"
+         ],
+         "n": 9
+        },
+        {
+         "mol": [
+          "N"
+         ],
+         "n": 8
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Read the source’s formula: 0.10 M CaCl<sub>2</sub> supplies 0.20 M Cl<sup>−</sup>, not 0.10 M."
+   },
+   "covers": [
+    "7.12.A.1"
+   ]
+  },
+  {
+   "heading": "Why the salt dissolves less: Le Châtelier’s picture",
+   "body": "<p>Write the dissolution equilibrium: AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq). The ions are the <i>products</i>. A solution that already contains Cl<sup>−</sup> is like an equilibrium to which product has been added (topic 7.9): the system responds by shifting to the left, toward the solid. Less AgCl can dissolve before equilibrium is reached.</p><p>At the particle level, think of the two rates. Precipitation needs an Ag<sup>+</sup> and a Cl<sup>−</sup> to meet the crystal surface; with Cl<sup>−</sup> everywhere, every Ag<sup>+</sup> that leaves the crystal is much more likely to be recaptured. Dissolving still happens at its usual rate, but precipitation keeps pace at a much lower [Ag<sup>+</sup>]. Equilibrium is reached when only a tiny amount of AgCl has dissolved.</p><p>The same logic works with the other ion: added Ag<sup>+</sup> (from AgNO<sub>3</sub>) also shifts the equilibrium left and lowers the solubility of AgCl. It does not matter which of the salt’s ions is already present; either one is a product of the dissolution.</p>",
+   "callout": {
+    "kind": "key",
+    "text": "A common ion is an added product of the dissolution equilibrium, so the equilibrium shifts toward the solid and the molar solubility decreases."
+   },
+   "covers": [
+    "7.12.A.1"
+   ]
+  },
+  {
+   "heading": "Why the salt dissolves less: Q and K<sub>sp</sub>",
+   "body": "<p>The Q-and-K version (topic 7.10) is more precise and is what free-response justifications use. For AgCl, Q = [Ag<sup>+</sup>][Cl<sup>−</sup>] and K<sub>sp</sub> = 1.8 × 10<sup>−10</sup> at 25 °C.</p><ul><li>In pure water, Q starts at 0. AgCl must dissolve until [Ag<sup>+</sup>][Cl<sup>−</sup>] reaches 1.8 × 10<sup>−10</sup>, which takes s = 1.3 × 10<sup>−5</sup> M.</li><li>In 0.10 M NaCl, [Cl<sup>−</sup>] is already 0.10 M. Q climbs to K<sub>sp</sub> after only a minute amount of Ag<sup>+</sup> appears: [Ag<sup>+</sup>] needs to reach only 1.8 × 10<sup>−10</sup>/0.10 = 1.8 × 10<sup>−9</sup> M. The solubility is about 7500 times smaller.</li></ul><p><b>K<sub>sp</sub> does not change.</b> It depends only on temperature. What changes is how the fixed product is shared between the two ions: when one ion is plentiful, the other must be scarce. On the saturation curve of topic 7.11, the common ion moves the solution far along the curve, to a point with lots of Cl<sup>−</sup> and very little Ag<sup>+</sup>.</p><p>The graph shows the exact molar solubility of AgCl as the concentration of added Cl<sup>−</sup> rises. Even a common-ion concentration of only 1 × 10<sup>−4</sup> M, beyond the right edge of the graph, cuts the solubility to roughly one-eighth of its value in pure water (1.8 × 10<sup>−6</sup> M instead of 1.3 × 10<sup>−5</sup> M).</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Molar solubility of AgCl versus the concentration of added chloride, both in units of 10^−5 M. Solubility is 1.34 at zero added chloride and falls steadily: 0.93 at 1, 0.67 at 2, 0.41 at 4, 0.29 at 6 and 0.18 at 10.",
+     "xLabel": "Added [Cl<sup>−</sup>] (10<sup>−5</sup> M)",
+     "yLabel": "Solubility of AgCl (10<sup>−5</sup> M)",
+     "x": {
+      "min": 0,
+      "max": 10,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 1.5,
+      "ticks": [
+       0,
+       0.5,
+       1.0,
+       1.5
+      ]
+     },
+     "series": [
+      {
+       "name": "Exact solubility",
+       "pts": [
+        [
+         0,
+         1.342
+        ],
+        [
+         0.25,
+         1.222
+        ],
+        [
+         0.5,
+         1.115
+        ],
+        [
+         0.75,
+         1.018
+        ],
+        [
+         1,
+         0.932
+        ],
+        [
+         1.5,
+         0.787
+        ],
+        [
+         2,
+         0.673
+        ],
+        [
+         2.5,
+         0.584
+        ],
+        [
+         3,
+         0.512
+        ],
+        [
+         4,
+         0.408
+        ],
+        [
+         5,
+         0.337
+        ],
+        [
+         6,
+         0.286
+        ],
+        [
+         7,
+         0.248
+        ],
+        [
+         8,
+         0.219
+        ],
+        [
+         9,
+         0.196
+        ],
+        [
+         10,
+         0.177
+        ]
+       ],
+       "mode": "curve"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "“The common ion decreases K<sub>sp</sub>” is wrong. K<sub>sp</sub> is constant at a given temperature; the solubility decreases."
+   },
+   "covers": [
+    "7.12.A.1"
+   ]
+  },
+  {
+   "heading": "Calculating solubility with a common ion",
+   "body": "<p>Use an ICE table in which the common ion has a non-zero initial concentration. For AgCl in 0.10 M NaCl:</p><p>Read the ICE table below row by row: the solid gets no entry; Ag<sup>+</sup> starts at 0; Cl<sup>−</sup> starts at 0.10 M from the NaCl; dissolving s mol/L adds s to each ion. Then K<sub>sp</sub> = (s)(0.10 + s) = 1.8 × 10<sup>−10</sup>.</p><p>This is a quadratic, but you do not need the quadratic formula. Without any common ion, s would be only 1.3 × 10<sup>−5</sup> M, and the common ion makes it smaller still, so s is tiny compared with 0.10. Adding it to 0.10 changes nothing that matters: 0.10 + s ≈ 0.10. This is the <b>small-x approximation</b> of topic 7.7. Then</p><p>s(0.10) = 1.8 × 10<sup>−10</sup>  →  s = 1.8 × 10<sup>−9</sup> M</p><p><b>Check the approximation:</b> is s less than 5% of the common-ion concentration? (1.8 × 10<sup>−9</sup>/0.10) × 100% = 1.8 × 10<sup>−6</sup> %. Easily. With common-ion concentrations of 10<sup>−3</sup> M or more and K<sub>sp</sub> values below 10<sup>−8</sup>, the approximation almost always passes by a wide margin. It fails only when the common ion is about as dilute as the salt’s own solubility (see the fourth equation).</p><p><b>A built-in check:</b> the answer must be smaller than the solubility in pure water. If it is not, something went wrong.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "ICE table for AgCl dissolving in 0.10 M NaCl. Initial: Ag+ 0, Cl− 0.10 M. Change: Ag+ plus s, Cl− plus s. Equilibrium: Ag+ s, Cl− 0.10 + s, approximately 0.10. The solid AgCl has no entries.",
+     "headers": [
+      "Row",
+      "AgCl(s)",
+      "⇌ Ag<sup>+</sup>(aq)",
+      "+ Cl<sup>−</sup>(aq)"
+     ],
+     "rows": [
+      [
+       "Initial (M)",
+       "—",
+       "0",
+       "0.10"
+      ],
+      [
+       "Change (M)",
+       "—",
+       "+s",
+       "+s"
+      ],
+      [
+       "Equilibrium (M)",
+       "—",
+       "s",
+       "0.10 + s ≈ 0.10"
+      ]
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "Recipe: (1) common-ion concentration from its source formula, (2) ICE row with that concentration plus s or 2s, (3) drop the small term, (4) solve, (5) check: under 5% of C and below the pure-water solubility."
+   },
+   "covers": [
+    "7.12.A.1"
+   ]
+  },
+  {
+   "heading": "Salts that are not 1:1: which ion is common matters",
+   "body": "<p>For an AB<sub>2</sub> salt such as CaF<sub>2</sub>, there are two different setups, depending on which ion is already present. Write the ICE row carefully and the right expression follows.</p><ul><li><b>The common ion is the one with subscript 2</b> (CaF<sub>2</sub> in NaF, concentration C): [Ca<sup>2+</sup>] = s and [F<sup>−</sup>] = C + 2s ≈ C. So K<sub>sp</sub> ≈ s·C<sup>2</sup>. The 2 in “2s” multiplies only the tiny amount from CaF<sub>2</sub>, which is then dropped, so it disappears. Do <i>not</i> double C: in 0.10 M NaF, [F<sup>−</sup>] = 0.10 M, and you square 0.10, not 0.20.</li><li><b>The common ion is the one with subscript 1</b> (CaF<sub>2</sub> in Ca(NO<sub>3</sub>)<sub>2</sub>, concentration C): [Ca<sup>2+</sup>] = C + s ≈ C and [F<sup>−</sup>] = 2s. So K<sub>sp</sub> ≈ C(2s)<sup>2</sup> = 4Cs<sup>2</sup>. Here the 2s stays, because it is the only source of F<sup>−</sup>.</li></ul><p>The table compares the results for CaF<sub>2</sub> (K<sub>sp</sub> = 3.9 × 10<sup>−11</sup>). Both common ions lower the solubility, but by very different amounts: the squared ion has the bigger effect, because its concentration is squared in K<sub>sp</sub>.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Solubility of CaF2, Ksp 3.9 × 10^−11, in three solutions. Pure water: Ksp = 4 s cubed, s = 2.1 × 10^−4 M. In 0.10 M NaF (common F−): Ksp ≈ s times 0.10 squared, s = 3.9 × 10^−9 M. In 0.10 M Ca(NO3)2 (common Ca2+): Ksp ≈ 0.10 times (2s) squared, s = 9.9 × 10^−6 M.",
+     "headers": [
+      "Solution",
+      "Ion concentrations",
+      "K<sub>sp</sub> setup",
+      "s (M)"
+     ],
+     "rows": [
+      [
+       "Pure water",
+       "[Ca<sup>2+</sup>] = s, [F<sup>−</sup>] = 2s",
+       "4s<sup>3</sup> = 3.9 × 10<sup>−11</sup>",
+       "2.1 × 10<sup>−4</sup>"
+      ],
+      [
+       "0.10 M NaF",
+       "[Ca<sup>2+</sup>] = s, [F<sup>−</sup>] = 0.10 + 2s ≈ 0.10",
+       "s(0.10)<sup>2</sup> = 3.9 × 10<sup>−11</sup>",
+       "3.9 × 10<sup>−9</sup>"
+      ],
+      [
+       "0.10 M Ca(NO<sub>3</sub>)<sub>2</sub>",
+       "[Ca<sup>2+</sup>] = 0.10 + s ≈ 0.10, [F<sup>−</sup>] = 2s",
+       "(0.10)(2s)<sup>2</sup> = 3.9 × 10<sup>−11</sup>",
+       "9.9 × 10<sup>−6</sup>"
+      ]
+     ]
+    }
+   ],
+   "covers": [
+    "7.12.A.1"
+   ]
+  },
+  {
+   "heading": "Adding a common ion to a saturated solution",
+   "body": "<p>So far the common ion was present before the salt dissolved. The same effect works in reverse on a solution that is already saturated. Take a clear saturated solution of PbCl<sub>2</sub> (with some solid at the bottom) and stir in solid NaCl:</p><ol><li>The added Cl<sup>−</sup> raises Q = [Pb<sup>2+</sup>][Cl<sup>−</sup>]<sup>2</sup> above K<sub>sp</sub> at once (and Cl<sup>−</sup> is squared, so the effect is large).</li><li>Q &gt; K<sub>sp</sub>, so the net reaction is the reverse of dissolving: Pb<sup>2+</sup> and Cl<sup>−</sup> leave the solution as more white PbCl<sub>2</sub>(s).</li><li>Precipitation continues until Q = K<sub>sp</sub> again. At the new equilibrium [Pb<sup>2+</sup>] is lower than before, and [Cl<sup>−</sup>] is higher than before (the system used up only part of the added Cl<sup>−</sup>).</li></ol><p>This is how the common-ion effect is used to make a precipitation <b>more complete</b>: adding an excess of the precipitating reagent drives the concentration of the ion you want to remove to very low values. To remove Ag<sup>+</sup> from a solution as AgCl, add more Cl<sup>−</sup> than the stoichiometric amount; the leftover Cl<sup>−</sup> acts as a common ion and leaves almost no Ag<sup>+</sup> in solution.</p><p>Hydroxide is a common ion too. Metal hydroxides such as Mg(OH)<sub>2</sub> are less soluble in basic solutions, where [OH<sup>−</sup>] is high; the effect of pH on solubility is developed further in Unit 8.</p>",
+   "callout": {
+    "kind": "exam",
+    "text": "When asked what you would observe, say it: “more white precipitate forms”, then justify with Q &gt; K<sub>sp</sub>."
+   },
+   "covers": [
+    "7.12.A.1"
+   ]
+  },
+  {
+   "heading": "The common-ion effect in lab procedures",
+   "body": "<p>Questions on this topic often ask how a change in procedure alters a result. Three situations come up again and again.</p><ul><li><b>Washing a precipitate</b> (gravimetric analysis). Some of the solid dissolves in every rinse. Rinsing with water dissolves the most; rinsing with a dilute solution containing a common ion dissolves far less, so less product is lost and the measured mass is closer to the true value. A student who rinses with large amounts of pure water gets a mass that is too low.</li><li><b>Measuring K<sub>sp</sub></b>. K<sub>sp</sub> is calculated from a measured solubility assuming the salt dissolved in pure water. If the water already contained a common ion (contaminated glassware, tap water, the wrong solvent), the measured solubility is lower than in pure water, and a K<sub>sp</sub> calculated with the pure-water relationship (s<sup>2</sup> or 4s<sup>3</sup>) comes out too small. Correctly including the common ion in the ICE table gives the right K<sub>sp</sub>.</li><li><b>Making a precipitation complete</b>. Adding the precipitating reagent in excess lowers the remaining concentration of the target ion, as in the previous section.</li></ul><p>An ion that is <i>not</i> common does not have this effect. Adding NaNO<sub>3</sub> to a saturated AgCl solution adds neither Ag<sup>+</sup> nor Cl<sup>−</sup>, so it does not lower the solubility of AgCl in this way.</p>",
+   "covers": [
+    "7.12.A.1"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "1:1 salt with a common ion: K<sub>sp</sub> = s(C + s) ≈ sC",
+   "eq": "K<sub>sp</sub> = (s)(C + s) ≈ s·C   →   s ≈ K<sub>sp</sub>/C",
+   "meaning": "s molar solubility of the AB salt in the solution (mol/L); C concentration of the common ion already present (M); K<sub>sp</sub> solubility-product constant (unchanged by the common ion)",
+   "why": "<p>Start with the ICE table. The common ion starts at C and the other ion at 0. Dissolving s mol/L of AB adds s to each, so at equilibrium one ion is s and the common ion is C + s. Substituting into K<sub>sp</sub> = [A][B] gives s(C + s), exactly.</p><p>Now the logic of the approximation. Even in pure water s would be only √K<sub>sp</sub>, and the common ion can only make it smaller. When C is much larger than √K<sub>sp</sub>, s is negligible next to C, so C + s ≈ C and s ≈ K<sub>sp</sub>/C. This also shows the trend directly: s is inversely proportional to C, so doubling the common-ion concentration halves the solubility. The graph compares the exact solubility of AgCl with the approximation K<sub>sp</sub>/C: once C is several times larger than the pure-water solubility (1.34 × 10<sup>−5</sup> M), the two curves merge. Real problems use C values thousands of times larger, where the approximation is essentially exact.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Solubility of AgCl versus added chloride concentration, both in units of 10^−5 M. The exact curve and the approximation Ksp/C are both drawn. At C = 1 the approximation gives 1.8, nearly double the exact 0.93; at C = 3 it gives 0.60 versus 0.51; at C = 10 the two agree closely, 0.18 versus 0.177.",
+     "xLabel": "Common-ion concentration C (10<sup>−5</sup> M)",
+     "yLabel": "s (10<sup>−5</sup> M)",
+     "x": {
+      "min": 0,
+      "max": 10,
+      "ticks": [
+       0,
+       2,
+       4,
+       6,
+       8,
+       10
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 2,
+      "ticks": [
+       0,
+       0.5,
+       1.0,
+       1.5,
+       2.0
+      ]
+     },
+     "series": [
+      {
+       "name": "Exact: s(C + s) = K<sub>sp</sub>",
+       "pts": [
+        [
+         0,
+         1.342
+        ],
+        [
+         0.25,
+         1.222
+        ],
+        [
+         0.5,
+         1.115
+        ],
+        [
+         0.75,
+         1.018
+        ],
+        [
+         1,
+         0.932
+        ],
+        [
+         1.5,
+         0.787
+        ],
+        [
+         2,
+         0.673
+        ],
+        [
+         2.5,
+         0.584
+        ],
+        [
+         3,
+         0.512
+        ],
+        [
+         4,
+         0.408
+        ],
+        [
+         5,
+         0.337
+        ],
+        [
+         6,
+         0.286
+        ],
+        [
+         7,
+         0.248
+        ],
+        [
+         8,
+         0.219
+        ],
+        [
+         9,
+         0.196
+        ],
+        [
+         10,
+         0.177
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "Approximation: s = K<sub>sp</sub>/C",
+       "pts": [
+        [
+         1,
+         1.8
+        ],
+        [
+         1.25,
+         1.44
+        ],
+        [
+         1.5,
+         1.2
+        ],
+        [
+         2,
+         0.9
+        ],
+        [
+         2.5,
+         0.72
+        ],
+        [
+         3,
+         0.6
+        ],
+        [
+         4,
+         0.45
+        ],
+        [
+         5,
+         0.36
+        ],
+        [
+         6,
+         0.3
+        ],
+        [
+         7,
+         0.257
+        ],
+        [
+         8,
+         0.225
+        ],
+        [
+         9,
+         0.2
+        ],
+        [
+         10,
+         0.18
+        ]
+       ],
+       "mode": "curve",
+       "dash": true
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "For a 1:1 salt in a solution that contains one of its ions at concentration C, when s is less than about 5% of C (check after solving). If C is comparable to the pure-water solubility, the approximation fails and the full expression s(C + s) is needed (not required on the AP exam).",
+   "forms": [
+    "s ≈ K<sub>sp</sub>/C",
+    "C needed for a target s: C ≈ K<sub>sp</sub>/s",
+    "K<sub>sp</sub> from a measured s: K<sub>sp</sub> = s(C + s) ≈ sC"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Molar solubility of AgCl (K<sub>sp</sub> = 1.8 × 10<sup>−10</sup>) in 0.10 M NaCl.</p>",
+     "setup": "s(0.10 + s) ≈ s(0.10) = 1.8 × 10<sup>−10</sup>",
+     "result": "s = 1.8 × 10<sup>−9</sup> M (pure water: 1.3 × 10<sup>−5</sup> M)"
+    },
+    {
+     "situation": "<p>Molar solubility of AgCl in 0.020 M CaCl<sub>2</sub>.</p>",
+     "setup": "C = [Cl<sup>−</sup>] = 2 × 0.020 = 0.040 M; s = (1.8 × 10<sup>−10</sup>)/(0.040)",
+     "result": "s = 4.5 × 10<sup>−9</sup> M"
+    },
+    {
+     "situation": "<p>Molar solubility of BaSO<sub>4</sub> (K<sub>sp</sub> = 1.1 × 10<sup>−10</sup>) in 0.020 M Na<sub>2</sub>SO<sub>4</sub>.</p>",
+     "setup": "C = [SO<sub>4</sub><sup>2−</sup>] = 0.020 M; s = (1.1 × 10<sup>−10</sup>)/(0.020)",
+     "result": "s = 5.5 × 10<sup>−9</sup> M"
+    },
+    {
+     "situation": "<p>What concentration of Cl<sup>−</sup> lowers the solubility of AgCl to 1.0 × 10<sup>−8</sup> M?</p>",
+     "setup": "C = K<sub>sp</sub>/s = (1.8 × 10<sup>−10</sup>)/(1.0 × 10<sup>−8</sup>)",
+     "result": "C = 0.018 M"
+    },
+    {
+     "situation": "<p>The solubility of AgBr in 0.010 M NaBr is measured as 5.0 × 10<sup>−11</sup> M. Find K<sub>sp</sub> of AgBr.</p>",
+     "setup": "[Ag<sup>+</sup>] = s = 5.0 × 10<sup>−11</sup> M, [Br<sup>−</sup>] = 0.010 + s ≈ 0.010 M; K<sub>sp</sub> = (5.0 × 10<sup>−11</sup>)(0.010)",
+     "result": "K<sub>sp</sub> = 5.0 × 10<sup>−13</sup>"
+    }
+   ]
+  },
+  {
+   "name": "Common ion with subscript 2: K<sub>sp</sub> ≈ s·C<sup>2</sup>",
+   "eq": "AB<sub>2</sub> with common B (or A<sub>2</sub>B with common A):  K<sub>sp</sub> = (s)(C + 2s)<sup>2</sup> ≈ s·C<sup>2</sup>   →   s ≈ K<sub>sp</sub>/C<sup>2</sup>",
+   "meaning": "s molar solubility of the salt (mol/L); C concentration of the common ion already present, the ion that has subscript 2 in the salt (M); K<sub>sp</sub> solubility-product constant",
+   "why": "<p>For CaF<sub>2</sub> in NaF: the ICE row starts with [Ca<sup>2+</sup>] = 0 and [F<sup>−</sup>] = C. Dissolving s mol/L adds s Ca<sup>2+</sup> and 2s F<sup>−</sup>, so at equilibrium [Ca<sup>2+</sup>] = s and [F<sup>−</sup>] = C + 2s. The K<sub>sp</sub> expression squares [F<sup>−</sup>]: K<sub>sp</sub> = s(C + 2s)<sup>2</sup>.</p><p>Since 2s is tiny next to C, (C + 2s)<sup>2</sup> ≈ C<sup>2</sup>, and s ≈ K<sub>sp</sub>/C<sup>2</sup>. The factor 2 that mattered in pure water (giving 4s<sup>3</sup>) is gone, because it multiplied only the negligible amount contributed by the salt; the common ion’s concentration is set by its source. Because C is squared, the solubility drops with the <i>square</i> of the common-ion concentration: doubling C cuts s by a factor of 4.</p>",
+   "when": "Salt of type AB<sub>2</sub> or A<sub>2</sub>B in a solution of the ion that has subscript 2, with 2s less than about 5% of C. Find C from the source formula first (0.10 M NaF gives C = 0.10 M).",
+   "forms": [
+    "s ≈ K<sub>sp</sub>/C<sup>2</sup>",
+    "check: 2s/C × 100% &lt; 5%"
+   ],
+   "setups": [
+    {
+     "situation": "<p>CaF<sub>2</sub> (K<sub>sp</sub> = 3.9 × 10<sup>−11</sup>) in 0.10 M NaF.</p>",
+     "setup": "s(0.10)<sup>2</sup> = 3.9 × 10<sup>−11</sup> → s = (3.9 × 10<sup>−11</sup>)/(0.010)",
+     "result": "s = 3.9 × 10<sup>−9</sup> M, about 55,000 times less than in pure water"
+    },
+    {
+     "situation": "<p>PbI<sub>2</sub> (K<sub>sp</sub> = 9.8 × 10<sup>−9</sup>) in 0.10 M KI.</p>",
+     "setup": "s(0.10)<sup>2</sup> = 9.8 × 10<sup>−9</sup>",
+     "result": "s = 9.8 × 10<sup>−7</sup> M (check: 2s/C = 0.002%)"
+    },
+    {
+     "situation": "<p>Ag<sub>2</sub>CrO<sub>4</sub> (K<sub>sp</sub> = 1.1 × 10<sup>−12</sup>) in 0.10 M AgNO<sub>3</sub>.</p>",
+     "setup": "[Ag<sup>+</sup>] = 0.10 + 2s ≈ 0.10, [CrO<sub>4</sub><sup>2−</sup>] = s; (0.10)<sup>2</sup>s = 1.1 × 10<sup>−12</sup>",
+     "result": "s = 1.1 × 10<sup>−10</sup> M"
+    },
+    {
+     "situation": "<p>Mg(OH)<sub>2</sub> (K<sub>sp</sub> = 5.6 × 10<sup>−12</sup>) in a solution buffered at [OH<sup>−</sup>] = 0.010 M (pH 12.00 at 25 °C).</p>",
+     "setup": "s(0.010)<sup>2</sup> = 5.6 × 10<sup>−12</sup> → s = (5.6 × 10<sup>−12</sup>)/(1.0 × 10<sup>−4</sup>)",
+     "result": "s = 5.6 × 10<sup>−8</sup> M (pure water: 1.1 × 10<sup>−4</sup> M)"
+    }
+   ]
+  },
+  {
+   "name": "Common ion with subscript 1 in a 1:2 salt: K<sub>sp</sub> ≈ 4C·s<sup>2</sup>",
+   "eq": "AB<sub>2</sub> with common A:  K<sub>sp</sub> = (C + s)(2s)<sup>2</sup> ≈ 4C·s<sup>2</sup>   →   s ≈ √(K<sub>sp</sub>/(4C))",
+   "meaning": "s molar solubility of the salt (mol/L); C concentration of the common ion already present, the ion with subscript 1 (M); 2s concentration of the other ion, which comes only from the salt (M)",
+   "why": "<p>For CaF<sub>2</sub> in Ca(NO<sub>3</sub>)<sub>2</sub>: [Ca<sup>2+</sup>] starts at C and [F<sup>−</sup>] at 0. Dissolving s mol/L gives [Ca<sup>2+</sup>] = C + s and [F<sup>−</sup>] = 2s. So K<sub>sp</sub> = (C + s)(2s)<sup>2</sup>.</p><p>Only the term added to C is negligible: C + s ≈ C. The 2s cannot be dropped, because it is not added to anything; it is the entire F<sup>−</sup> concentration. So K<sub>sp</sub> ≈ C(4s<sup>2</sup>), and s = √(K<sub>sp</sub>/4C). The rule for which terms you may drop is always the same: drop a small number only when it is <i>added to or subtracted from</i> a much larger one, never when it stands alone.</p>",
+   "when": "Salt of type AB<sub>2</sub> (or A<sub>2</sub>B) in a solution of the ion with subscript 1, with s less than about 5% of C.",
+   "forms": [
+    "s ≈ √(K<sub>sp</sub>/(4C))",
+    "For A<sub>2</sub>B with common B: K<sub>sp</sub> = (2s)<sup>2</sup>(C + s) ≈ 4Cs<sup>2</sup>, the same form"
+   ],
+   "setups": [
+    {
+     "situation": "<p>CaF<sub>2</sub> (K<sub>sp</sub> = 3.9 × 10<sup>−11</sup>) in 0.10 M Ca(NO<sub>3</sub>)<sub>2</sub>.</p>",
+     "setup": "(0.10)(2s)<sup>2</sup> = 3.9 × 10<sup>−11</sup> → s = √(3.9 × 10<sup>−11</sup>/0.40)",
+     "result": "s = 9.9 × 10<sup>−6</sup> M (check: 0.01% of C)"
+    },
+    {
+     "situation": "<p>PbI<sub>2</sub> (K<sub>sp</sub> = 9.8 × 10<sup>−9</sup>) in 0.050 M Pb(NO<sub>3</sub>)<sub>2</sub>.</p>",
+     "setup": "(0.050)(2s)<sup>2</sup> = 9.8 × 10<sup>−9</sup> → s = √(9.8 × 10<sup>−9</sup>/0.20)",
+     "result": "s = 2.2 × 10<sup>−4</sup> M (check: 0.44% of C, valid)"
+    },
+    {
+     "situation": "<p>Ag<sub>2</sub>CrO<sub>4</sub> (K<sub>sp</sub> = 1.1 × 10<sup>−12</sup>) in 0.10 M K<sub>2</sub>CrO<sub>4</sub>.</p>",
+     "setup": "[Ag<sup>+</sup>] = 2s, [CrO<sub>4</sub><sup>2−</sup>] = 0.10 + s ≈ 0.10; (2s)<sup>2</sup>(0.10) = 1.1 × 10<sup>−12</sup>",
+     "result": "s = 1.7 × 10<sup>−6</sup> M"
+    }
+   ]
+  },
+  {
+   "name": "Checking the small-x approximation",
+   "eq": "% = (amount the salt adds to the common ion ÷ C) × 100%  &lt; 5%",
+   "meaning": "C initial concentration of the common ion (M); the amount the salt adds is s (or 2s if the common ion has subscript 2) (M); 5% is the usual cutoff for an acceptable approximation",
+   "why": "<p>Dropping s from C + s introduces an error equal to s/C as a fraction. If s is under 5% of C, the answer is off by under about 5%, which is within the precision of the two- or three-significant-figure data used. The check has to be done <i>after</i> solving, because only then do you know s.</p><p>Why does it nearly always pass? s in a common-ion solution is smaller than the pure-water solubility, which for slightly soluble salts is usually below 10<sup>−3</sup> M, while common-ion concentrations in problems are typically 0.010–1.0 M. The check fails only when C is comparable to the pure-water solubility, for example 10<sup>−5</sup> M Cl<sup>−</sup> with AgCl, as the graph in the first equation shows.</p>",
+   "when": "After every common-ion calculation that dropped a term. If the check fails, the approximation is not valid and the exact expression must be solved; AP questions are written so that the approximation is valid.",
+   "setups": [
+    {
+     "situation": "<p>Check AgCl in 0.10 M NaCl, where s = 1.8 × 10<sup>−9</sup> M.</p>",
+     "setup": "(1.8 × 10<sup>−9</sup>/0.10) × 100%",
+     "result": "1.8 × 10<sup>−6</sup> %, valid"
+    },
+    {
+     "situation": "<p>Check CaF<sub>2</sub> in 0.10 M NaF, where s = 3.9 × 10<sup>−9</sup> M (the salt adds 2s of F<sup>−</sup>).</p>",
+     "setup": "(2 × 3.9 × 10<sup>−9</sup>/0.10) × 100%",
+     "result": "7.8 × 10<sup>−6</sup> %, valid"
+    },
+    {
+     "situation": "<p>A student uses the approximation for AgCl in 1.0 × 10<sup>−5</sup> M NaCl and gets s = 1.8 × 10<sup>−5</sup> M. Check it.</p>",
+     "setup": "(1.8 × 10<sup>−5</sup>/1.0 × 10<sup>−5</sup>) × 100%",
+     "result": "180%: invalid (s is even larger than in pure water, which is impossible); the exact value is 9.3 × 10<sup>−6</sup> M"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "common ion",
+   "def": "An ion that a dissolving salt shares with a substance already in the solution; only ions that appear in the salt’s K<sub>sp</sub> expression are common ions."
+  },
+  {
+   "term": "common-ion effect",
+   "def": "The decrease in the solubility of a salt in a solution that already contains one of its ions."
+  },
+  {
+   "term": "molar solubility (s)",
+   "def": "Moles of a salt that dissolve per liter of saturated solution; it is lowered by a common ion, while K<sub>sp</sub> is not."
+  },
+  {
+   "term": "small-x approximation",
+   "def": "Dropping a small change that is added to or subtracted from a much larger concentration (for example C + s ≈ C), valid when the change is under about 5% of that concentration."
+  },
+  {
+   "term": "spectator ion",
+   "def": "An ion present in solution that does not appear in the equilibrium expression, such as Na<sup>+</sup> or NO<sub>3</sub><sup>−</sup> for AgCl; it does not cause a common-ion effect."
+  },
+  {
+   "term": "gravimetric analysis",
+   "def": "A method of measuring the amount of a substance by precipitating it as a solid of known formula and weighing the dried precipitate."
+  }
+ ],
+ "examples": [
+  {
+   "title": "AgCl in pure water and in CaCl<sub>2</sub> solution",
+   "problem": "<p>K<sub>sp</sub> of AgCl is 1.8 × 10<sup>−10</sup> at 25 °C. Calculate the molar solubility of AgCl (a) in pure water and (b) in 0.020 M CaCl<sub>2</sub>. (c) By what factor does the CaCl<sub>2</sub> lower the solubility?</p>",
+   "steps": [
+    "<p>(a) Pure water: AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq), with [Ag<sup>+</sup>] = [Cl<sup>−</sup>] = s. K<sub>sp</sub> = s<sup>2</sup>, so s = √(1.8 × 10<sup>−10</sup>) = 1.34 × 10<sup>−5</sup> M.</p>",
+    "<p>(b) Find the common ion from the source formula: CaCl<sub>2</sub> → Ca<sup>2+</sup> + 2 Cl<sup>−</sup>, so [Cl<sup>−</sup>] = 2 × 0.020 M = 0.040 M. (Ca<sup>2+</sup> is a spectator for AgCl.)</p>",
+    "<p>(b) ICE: [Ag<sup>+</sup>] = s, [Cl<sup>−</sup>] = 0.040 + s. K<sub>sp</sub> = s(0.040 + s).</p>",
+    "<p>(b) s is far smaller than 0.040 (it is below 1.34 × 10<sup>−5</sup> even without the common ion), so 0.040 + s ≈ 0.040: s = (1.8 × 10<sup>−10</sup>)/(0.040) = 4.5 × 10<sup>−9</sup> M.</p>",
+    "<p>(b) Check: (4.5 × 10<sup>−9</sup>/0.040) × 100% ≈ 1 × 10<sup>−5</sup> %, far below 5%; and 4.5 × 10<sup>−9</sup> M is smaller than the pure-water value, as it must be.</p>",
+    "<p>(c) Ratio: (1.34 × 10<sup>−5</sup>)/(4.5 × 10<sup>−9</sup>) ≈ 3.0 × 10<sup>3</sup>.</p>"
+   ],
+   "answer": "(a) 1.3 × 10<sup>−5</sup> M; (b) 4.5 × 10<sup>−9</sup> M; (c) about 3000 times lower."
+  },
+  {
+   "title": "CaF<sub>2</sub> in NaF: moles and grams",
+   "problem": "<p>How many grams of CaF<sub>2</sub> (K<sub>sp</sub> = 3.9 × 10<sup>−11</sup>, molar mass 78.08 g/mol) can dissolve in 250. mL of 0.050 M NaF?</p>",
+   "steps": [
+    "<p>What do I need? A mass, so I need moles, so I need s in this solution. Which setup? The common ion is F<sup>−</sup>, which has subscript 2 in CaF<sub>2</sub>.</p>",
+    "<p>ICE: [Ca<sup>2+</sup>] = s, [F<sup>−</sup>] = 0.050 + 2s ≈ 0.050 M (NaF gives one F<sup>−</sup> per formula unit).</p>",
+    "<p>K<sub>sp</sub> = [Ca<sup>2+</sup>][F<sup>−</sup>]<sup>2</sup> ≈ s(0.050)<sup>2</sup> = 3.9 × 10<sup>−11</sup>, so s = (3.9 × 10<sup>−11</sup>)/(2.5 × 10<sup>−3</sup>) = 1.56 × 10<sup>−8</sup> M.</p>",
+    "<p>Check: 2s/C = (3.1 × 10<sup>−8</sup>/0.050) × 100% ≈ 6 × 10<sup>−5</sup> %, valid.</p>",
+    "<p>Moles in 0.250 L: (1.56 × 10<sup>−8</sup> mol/L)(0.250 L) = 3.9 × 10<sup>−9</sup> mol. Mass: (3.9 × 10<sup>−9</sup> mol)(78.08 g/mol) = 3.0 × 10<sup>−7</sup> g.</p>"
+   ],
+   "answer": "s = 1.6 × 10<sup>−8</sup> M; about 3.0 × 10<sup>−7</sup> g dissolves in 250. mL."
+  },
+  {
+   "title": "Adding NaCl to saturated AgCl (free-response style)",
+   "problem": "<p>A beaker contains a saturated solution of AgCl in contact with some solid AgCl at 25 °C. Solid NaCl is dissolved in it. (a) Predict what is observed. (b) Justify your prediction in terms of Q and K<sub>sp</sub>. (c) Does the value of K<sub>sp</sub> change? Explain.</p>",
+   "steps": [
+    "<p>(a) NaCl dissolves completely, adding Cl<sup>−</sup>, an ion common to AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq). Prediction: more white AgCl precipitate forms, and [Ag<sup>+</sup>] in solution decreases.</p>",
+    "<p>(b) Before the addition Q = [Ag<sup>+</sup>][Cl<sup>−</sup>] = K<sub>sp</sub>. Adding Cl<sup>−</sup> increases [Cl<sup>−</sup>], so Q increases while K<sub>sp</sub> stays the same: Q &gt; K<sub>sp</sub>.</p>",
+    "<p>(b) When Q &gt; K<sub>sp</sub> the net reaction is the reverse of dissolution, Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) → AgCl(s), which continues until Q = K<sub>sp</sub> again.</p>",
+    "<p>(c) No. K<sub>sp</sub> depends only on temperature, which did not change. Adding NaCl changed Q, not K<sub>sp</sub>; the solubility of AgCl is lower, but the product [Ag<sup>+</sup>][Cl<sup>−</sup>] at equilibrium is the same 1.8 × 10<sup>−10</sup>.</p>"
+   ],
+   "answer": "More AgCl precipitates because added Cl<sup>−</sup> makes Q &gt; K<sub>sp</sub>; K<sub>sp</sub> is unchanged because the temperature is unchanged."
+  },
+  {
+   "title": "How the rinse liquid changes a gravimetric result",
+   "problem": "<p>A student precipitates sulfate as BaSO<sub>4</sub> (K<sub>sp</sub> = 1.1 × 10<sup>−10</sup>, molar mass 233.39 g/mol) and rinses the solid with a total of 100. mL of liquid before drying and weighing it. Assume each rinse becomes saturated. Compare the mass of BaSO<sub>4</sub> lost if the rinse liquid is (a) pure water and (b) 0.010 M Na<sub>2</sub>SO<sub>4</sub>. (c) How does rinsing with pure water affect the calculated amount of sulfate?</p>",
+   "steps": [
+    "<p>(a) In pure water: s = √(1.1 × 10<sup>−10</sup>) = 1.05 × 10<sup>−5</sup> M. Lost: (1.05 × 10<sup>−5</sup> mol/L)(0.100 L)(233.39 g/mol) = 2.4 × 10<sup>−4</sup> g.</p>",
+    "<p>(b) In 0.010 M Na<sub>2</sub>SO<sub>4</sub>, [SO<sub>4</sub><sup>2−</sup>] = 0.010 M is a common ion: s ≈ (1.1 × 10<sup>−10</sup>)/(0.010) = 1.1 × 10<sup>−8</sup> M. Lost: (1.1 × 10<sup>−8</sup> mol/L)(0.100 L)(233.39 g/mol) = 2.6 × 10<sup>−7</sup> g, about 1000 times less.</p>",
+    "<p>(c) Rinsing with pure water dissolves some precipitate, so the measured mass of BaSO<sub>4</sub> is too low and the calculated amount of sulfate is too low. (In practice the rinse must also not leave other solids behind when the precipitate is dried, so chemists choose a dilute or easily removed source of the common ion; the principle is the same.)</p>"
+   ],
+   "answer": "(a) 2.4 × 10<sup>−4</sup> g lost; (b) 2.6 × 10<sup>−7</sup> g lost; (c) pure-water rinsing makes the mass, and the calculated sulfate, too low."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Adding a common ion decreases K<sub>sp</sub>.",
+   "right": "K<sub>sp</sub> depends only on temperature; the common ion lowers the molar solubility, not K<sub>sp</sub>."
+  },
+  {
+   "wrong": "For CaF<sub>2</sub> in 0.10 M NaF, using [F<sup>−</sup>] = 2 × 0.10 = 0.20 M.",
+   "right": "NaF supplies one F<sup>−</sup> per formula unit, so [F<sup>−</sup>] = 0.10 M; only the tiny amount from CaF<sub>2</sub> is doubled, and it is negligible."
+  },
+  {
+   "wrong": "For AgCl in 0.10 M CaCl<sub>2</sub>, using [Cl<sup>−</sup>] = 0.10 M.",
+   "right": "CaCl<sub>2</sub> supplies two Cl<sup>−</sup> per formula unit: [Cl<sup>−</sup>] = 0.20 M."
+  },
+  {
+   "wrong": "For CaF<sub>2</sub> in Ca(NO<sub>3</sub>)<sub>2</sub>, dropping the 2s as well: K<sub>sp</sub> ≈ (C)(s)<sup>2</sup>.",
+   "right": "Only terms added to C may be dropped; [F<sup>−</sup>] = 2s is the whole fluoride concentration, so K<sub>sp</sub> ≈ C(2s)<sup>2</sup> = 4Cs<sup>2</sup>."
+  },
+  {
+   "wrong": "Using the pure-water formula s = √K<sub>sp</sub> for a salt dissolving in a solution that contains one of its ions.",
+   "right": "With a common ion the two ion concentrations are not equal; set up the ICE table with the common ion’s initial concentration."
+  },
+  {
+   "wrong": "Adding NaNO<sub>3</sub> lowers the solubility of AgCl because it adds ions.",
+   "right": "Neither Na<sup>+</sup> nor NO<sub>3</sub><sup>−</sup> appears in K<sub>sp</sub> for AgCl, so they are not common ions."
+  },
+  {
+   "wrong": "Getting a common-ion solubility larger than the pure-water solubility and accepting it.",
+   "right": "A common ion always lowers the solubility; a larger answer signals a setup error or a failed approximation."
+  },
+  {
+   "wrong": "Skipping the 5% check after dropping s from C + s.",
+   "right": "Divide the amount added by the salt (s or 2s) by C; under 5% confirms the approximation."
+  }
+ ],
+ "details": [
+  "A common ion is an ion that appears in the K<sub>sp</sub> expression of the dissolving salt; other ions are spectators.",
+  "The common-ion concentration comes from the source formula: 0.10 M CaCl<sub>2</sub> gives 0.20 M Cl<sup>−</sup>; 0.10 M Na<sub>2</sub>SO<sub>4</sub> gives 0.10 M SO<sub>4</sub><sup>2−</sup>.",
+  "K<sub>sp</sub> is unchanged by a common ion; at a given temperature it is the same number in pure water and in any solution.",
+  "For an AB salt with common-ion concentration C, s ≈ K<sub>sp</sub>/C: doubling C halves s.",
+  "For an AB<sub>2</sub> salt with the doubled ion common, s ≈ K<sub>sp</sub>/C<sup>2</sup>: doubling C cuts s to one-fourth.",
+  "For an AB<sub>2</sub> salt with the single ion common, s ≈ √(K<sub>sp</sub>/4C).",
+  "The answer with a common ion must be smaller than the solubility in pure water.",
+  "The approximation is valid when s (or 2s) is less than about 5% of the common-ion concentration; on AP questions it almost always is.",
+  "Adding a common ion to a saturated solution in contact with its solid makes Q &gt; K<sub>sp</sub>, so more solid precipitates.",
+  "Either ion of the salt can be the common ion; both lower the solubility, but by different amounts for salts that are not 1:1.",
+  "An excess of precipitating reagent acts as a common ion and makes a precipitation more complete.",
+  "OH<sup>−</sup> is a common ion for metal hydroxides: Mg(OH)<sub>2</sub> is less soluble at high pH.",
+  "Rinsing a precipitate with pure water dissolves more of it than rinsing with a solution containing a common ion; the lost solid makes a gravimetric result too low."
+ ],
+ "exam": "<p>Multiple-choice questions ask how the solubility of a salt in a given solution compares with its solubility in pure water, which added substance lowers the solubility (watch for spectator ions), what happens to K<sub>sp</sub> (nothing), or which expression gives s in a common-ion solution (s·C, s·C<sup>2</sup> or 4C·s<sup>2</sup>). Particulate diagrams may show a saturated solution with and without a common ion.</p><p>Free-response questions combine this topic with lab work: calculate the molar solubility in a solution of known common-ion concentration (show the ICE setup, the approximation and the result), explain an observation such as a precipitate forming when a soluble salt is added (Q &gt; K<sub>sp</sub>, net precipitation until Q = K<sub>sp</sub>), or explain how a change in procedure (rinsing with water versus a common-ion solution, contaminated water) changes a measured value. Always state that K<sub>sp</sub> is unchanged when the question invites you to think it changes.</p>",
+ "checks": [
+  {
+   "q": "<p>In which liquid is AgCl least soluble?</p>",
+   "choices": [
+    "Pure water",
+    "0.10 M NaNO<sub>3</sub>",
+    "0.10 M NaCl",
+    "0.10 M CaCl<sub>2</sub>"
+   ],
+   "answer": 3,
+   "rationales": [
+    "Pure water has no common ion, so AgCl is more soluble here than in either chloride solution.",
+    "Na<sup>+</sup> and NO<sub>3</sub><sup>−</sup> do not appear in K<sub>sp</sub> = [Ag<sup>+</sup>][Cl<sup>−</sup>], so they are not common ions.",
+    "NaCl supplies a common ion, but only 0.10 M Cl<sup>−</sup>.",
+    "Correct. CaCl<sub>2</sub> supplies 0.20 M Cl<sup>−</sup>, the largest common-ion concentration, so s = K<sub>sp</sub>/0.20 is the smallest."
+   ]
+  },
+  {
+   "q": "<p>Solid NaCl is dissolved in a saturated solution of AgCl that is in contact with solid AgCl, at constant temperature. What happens to K<sub>sp</sub> of AgCl and to the amount of solid AgCl?</p>",
+   "choices": [
+    "K<sub>sp</sub> decreases; the amount of solid increases.",
+    "K<sub>sp</sub> stays the same; the amount of solid increases.",
+    "K<sub>sp</sub> stays the same; the amount of solid stays the same."
+   ],
+   "answer": 1,
+   "rationales": [
+    "K<sub>sp</sub> depends only on temperature; adding Cl<sup>−</sup> changes Q, not K<sub>sp</sub>.",
+    "Correct. Added Cl<sup>−</sup> makes Q &gt; K<sub>sp</sub>, so AgCl precipitates until Q = K<sub>sp</sub>; K<sub>sp</sub> is unchanged at constant temperature.",
+    "The added Cl<sup>−</sup> raises Q above K<sub>sp</sub>, so the system does respond: more AgCl(s) forms."
+   ]
+  },
+  {
+   "q": "<p>Which expression gives the molar solubility s of CaF<sub>2</sub> (K<sub>sp</sub>) in a 0.10 M NaF solution, using the small-x approximation?</p>",
+   "choices": [
+    "s = K<sub>sp</sub>/(0.10)<sup>2</sup>",
+    "s = K<sub>sp</sub>/(0.20)<sup>2</sup>",
+    "s = √(K<sub>sp</sub>/0.40)",
+    "s = ∛(K<sub>sp</sub>/4)"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. [Ca<sup>2+</sup>] = s and [F<sup>−</sup>] = 0.10 + 2s ≈ 0.10, so K<sub>sp</sub> ≈ s(0.10)<sup>2</sup>.",
+    "This doubles the common-ion concentration; NaF supplies only one F<sup>−</sup> per formula unit, so [F<sup>−</sup>] = 0.10 M.",
+    "This is the setup for a common Ca<sup>2+</sup> ion at 0.10 M (K<sub>sp</sub> ≈ 0.10 × (2s)<sup>2</sup>), not for a common F<sup>−</sup> ion.",
+    "This is the pure-water formula; it ignores the F<sup>−</sup> already present."
+   ]
+  },
+  {
+   "q": "<p>The molar solubility of a salt MX (K<sub>sp</sub> = 1.0 × 10<sup>−10</sup>) is measured in a solution with [X<sup>−</sup>] = 0.010 M. Compared with its solubility in pure water, the solubility in this solution is</p>",
+   "choices": [
+    "100 times larger",
+    "the same",
+    "1000 times smaller",
+    "10 times smaller"
+   ],
+   "answer": 2,
+   "rationales": [
+    "A common ion can only lower the solubility; it shifts the dissolution equilibrium toward the solid.",
+    "The X<sup>−</sup> already present is a common ion, so the solubility must change; only K<sub>sp</sub> stays the same.",
+    "Correct. Pure water: s = √(1.0 × 10<sup>−10</sup>) = 1.0 × 10<sup>−5</sup> M. With 0.010 M X<sup>−</sup>: s = (1.0 × 10<sup>−10</sup>)/(0.010) = 1.0 × 10<sup>−8</sup> M, 1000 times smaller.",
+    "This underestimates the effect; dividing K<sub>sp</sub> by C = 0.010 gives 1.0 × 10<sup>−8</sup> M, three powers of ten below the pure-water value."
+   ]
+  },
+  {
+   "q": "<p>A student determines K<sub>sp</sub> of PbCl<sub>2</sub> by measuring [Pb<sup>2+</sup>] in a saturated solution and using K<sub>sp</sub> = 4s<sup>3</sup>. Unknown to the student, the water used already contained some NaCl. How does the calculated K<sub>sp</sub> compare with the true value?</p>",
+   "choices": [
+    "Too high",
+    "Too low",
+    "Unaffected"
+   ],
+   "answer": 1,
+   "rationales": [
+    "The common ion lowers the measured [Pb<sup>2+</sup>], and a smaller s makes 4s<sup>3</sup> smaller, not larger.",
+    "Correct. Cl<sup>−</sup> from NaCl is a common ion, so less PbCl<sub>2</sub> dissolves; the measured s is low, and 4s<sup>3</sup> (which assumes [Cl<sup>−</sup>] = 2s) underestimates K<sub>sp</sub>.",
+    "The true K<sub>sp</sub> is unaffected, but the calculation assumes pure water; using a low s in 4s<sup>3</sup> gives a value that is too small."
+   ]
+  }
+ ],
+ "summary": [
+  "A common ion is an ion of the dissolving salt that is already present in the solution; its concentration follows from the formula of its source.",
+  "A common ion lowers a salt’s molar solubility: it is an added product, so the dissolution equilibrium shifts toward the solid (Le Châtelier), and Q reaches K<sub>sp</sub> after less salt dissolves.",
+  "K<sub>sp</sub> does not change; it depends only on temperature.",
+  "To calculate the solubility, put the common ion in the initial row of an ICE table, drop the small amount the salt adds to it, solve, and check that it is under 5% of C.",
+  "For AB salts s ≈ K<sub>sp</sub>/C; for AB<sub>2</sub> salts s ≈ K<sub>sp</sub>/C<sup>2</sup> when the doubled ion is common and s ≈ √(K<sub>sp</sub>/4C) when the single ion is common.",
+  "Adding a common ion to a saturated solution makes Q &gt; K<sub>sp</sub>, so more solid precipitates until Q = K<sub>sp</sub>.",
+  "In the lab, a common ion reduces losses when rinsing precipitates, and an unnoticed common ion makes a measured solubility and calculated K<sub>sp</sub> too low."
+ ]
+}

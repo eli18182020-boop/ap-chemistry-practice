@@ -117,8 +117,12 @@
     page.appendChild(list)
     page.appendChild(h('div', { class: 'card row', style: { 'margin-top': '18px', position: 'sticky', bottom: '10px' } }, h('span', { class: 'spacer' }),
       UI.btn('Save and return to results', { kind: 'primary', cls: 'btn-lg', onclick: function () {
-        var res = Engine.score(s)
+        var res = Engine.score(s), before = App.Track ? App.Track.snapshot() : null
         Engine.foldFrq(App.S.state, s, res)
+        if (before) { // free-response points scored now can make more topics learned: added to the attempt's tracker note
+          var gn = App.Track.gains(before), was = s.track || { topics: [], units: [] }
+          s.track = { topics: was.topics.concat(gn.topics.filter(function (t) { return was.topics.indexOf(t) < 0 })), units: was.units.concat(gn.units.filter(function (u) { return was.units.indexOf(u) < 0 })) }
+        }
         App.saveAttempt(s)
         App.S.arg = {}
         App.rerender()
@@ -161,6 +165,10 @@
     // a Full AP exam whose units did not all have enough questions yet (Units 7–9 while they are being written)
     if (s.fill && s.fill.short && s.fill.short.length) page.appendChild(h('p', { class: 'note fill-note', style: { 'margin-top': '10px' }, text: fillText(s.fill) }))
     if (apEligible(res, s) && res.ap) page.appendChild(h('p', { class: 'fine', style: { 'margin-top': '8px' }, text: 'The estimate weights the two sections equally and uses cut-offs typical of released exams (about 72% for a 5, 58% for a 4, 42% for a 3). Real cut-offs change every year, and self-scored free response is only as strict as you were.' }))
+
+    // the course tracker: topics (and units) this attempt made learned (worked out when it was finished, App.finish)
+    var gain = App.Track && s.track ? App.Track.gainNote(s.track) : null
+    if (gain) page.appendChild(gain)
 
     // actions
     var missedIds = []

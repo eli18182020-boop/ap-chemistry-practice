@@ -1,0 +1,1208 @@
+{
+  "kind": "lesson",
+  "topic": "7.7",
+  "minutes": 40,
+  "hook": "Phosgene, COCl<sub>2</sub>, a toxic gas used to make plastics, slowly falls apart into carbon monoxide and chlorine. If you seal some in a flask, how much CO will there be once nothing changes any more? Knowing K and what you put in is enough to answer, and this lesson shows how.",
+  "goals": [
+    "Predict the direction of net reaction by comparing Q with K, and explain the prediction in terms of the forward and reverse rates",
+    "Set up an ICE table from the balanced equation, the initial amounts and the direction of change, with the correct coefficients and signs",
+    "Calculate equilibrium concentrations or partial pressures from K and initial conditions, using a perfect square or the small-x approximation",
+    "Justify the small-x approximation and check it with the 5% test",
+    "Check an answer by substituting the equilibrium values back into the K expression"
+  ],
+  "builds": [
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6"
+  ],
+  "sections": [
+    {
+      "heading": "Running the ICE table backward",
+      "body": "<p>In topic 7.4 you measured equilibrium amounts and calculated K. This topic asks the opposite question: <b>given K and the starting amounts, what will the equilibrium amounts be?</b> This is how chemists predict the yield of an industrial reaction, the pH of an acid (Unit 8) or how much of a salt will dissolve (topic 7.11).</p><p>The tools are the ones you already have. K is fixed at a given temperature. The ICE table describes how every concentration changes, using one unknown, x, because atoms are conserved and the changes must follow the coefficients. Putting the equilibrium row into the K expression gives one equation with one unknown. Solve it, and you have every concentration.</p><p>Every problem follows the same four steps:</p><ol><li><b>Direction.</b> Calculate Q from the initial amounts and compare it with K, to decide whether the net reaction goes forward or in reverse.</li><li><b>ICE table.</b> Initial concentrations (or pressures), Change written as multiples of x with signs from step 1, Equilibrium = Initial + Change.</li><li><b>Solve.</b> Substitute the equilibrium row into the K expression and solve for x: exactly when the equation is a perfect square, or with the small-x approximation when K is small.</li><li><b>Finish and check.</b> Calculate the concentration the question asks for (often not x itself), check any approximation, and substitute back into K.</li></ol><p>The sections below take the steps one at a time.</p>",
+      "covers": [
+        "7.7.A.1"
+      ]
+    },
+    {
+      "heading": "Step 1: Q versus K tells you which way the reaction goes",
+      "body": "<p>K is the value Q must reach. If a mixture's Q is not equal to K, the mixture is not at equilibrium, and it will change in whatever direction moves Q toward K. Because products are on top of Q:</p><ul><li><b>Q &lt; K</b>: the mixture has too little product compared with equilibrium. Making product (and using up reactant) raises Q, so there is a <b>net consumption of reactants and net formation of products</b>. In rate language, the forward rate is larger than the reverse rate until Q reaches K.</li><li><b>Q &gt; K</b>: too much product. Only converting products back into reactants lowers Q, so there is a <b>net consumption of products and net formation of reactants</b>; the reverse rate is larger.</li><li><b>Q = K</b>: the system is already at equilibrium. Both reactions still happen, at the same rate, so the proportions of reactants and products stay constant. This is the dynamic equilibrium of topic 7.1.</li></ul><p>Two quick cases need no arithmetic. If no product is present, Q = 0, which is less than any K, so the reaction must go forward. If a reactant that appears in the expression is absent, Q has zero in its denominator (it is effectively infinite), so the reaction must go in reverse.</p><p>The graph follows Q over time for two mixtures of the same reaction with K = 50. One starts at Q = 4 and rises; the other starts at Q = 100 and falls. Both level off at Q = K = 50 and stay there. K never moves (at constant temperature); only Q does.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Reaction quotient Q versus time for two mixtures of the same reaction, with K = 50 shown as a horizontal dashed line. Mixture 1 starts at Q = 4 and rises toward 50 (net forward reaction). Mixture 2 starts at Q = 100 and falls toward 50 (net reverse reaction). Both curves become flat at Q = 50.",
+          "xLabel": "Time",
+          "yLabel": "Q",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "y": {
+            "min": 0,
+            "max": 110,
+            "ticks": [
+              0,
+              20,
+              40,
+              50,
+              60,
+              80,
+              100
+            ]
+          },
+          "series": [
+            {
+              "name": "Mixture 1: Q &lt; K, net forward",
+              "pts": [
+                [
+                  0.0,
+                  4.0
+                ],
+                [
+                  0.5,
+                  16.346
+                ],
+                [
+                  1.0,
+                  25.378
+                ],
+                [
+                  1.5,
+                  31.986
+                ],
+                [
+                  2.0,
+                  36.821
+                ],
+                [
+                  2.5,
+                  40.358
+                ],
+                [
+                  3.0,
+                  42.946
+                ],
+                [
+                  3.5,
+                  44.839
+                ],
+                [
+                  4.0,
+                  46.224
+                ],
+                [
+                  4.5,
+                  47.237
+                ],
+                [
+                  5.0,
+                  47.979
+                ],
+                [
+                  5.5,
+                  48.521
+                ],
+                [
+                  6.0,
+                  48.918
+                ],
+                [
+                  6.5,
+                  49.209
+                ],
+                [
+                  7.0,
+                  49.421
+                ],
+                [
+                  7.5,
+                  49.576
+                ],
+                [
+                  8.0,
+                  49.69
+                ],
+                [
+                  8.5,
+                  49.773
+                ],
+                [
+                  9.0,
+                  49.834
+                ],
+                [
+                  9.5,
+                  49.879
+                ],
+                [
+                  10.0,
+                  49.911
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Mixture 2: Q &gt; K, net reverse",
+              "pts": [
+                [
+                  0.0,
+                  100.0
+                ],
+                [
+                  0.5,
+                  86.581
+                ],
+                [
+                  1.0,
+                  76.763
+                ],
+                [
+                  1.5,
+                  69.58
+                ],
+                [
+                  2.0,
+                  64.325
+                ],
+                [
+                  2.5,
+                  60.481
+                ],
+                [
+                  3.0,
+                  57.668
+                ],
+                [
+                  3.5,
+                  55.61
+                ],
+                [
+                  4.0,
+                  54.104
+                ],
+                [
+                  4.5,
+                  53.003
+                ],
+                [
+                  5.0,
+                  52.197
+                ],
+                [
+                  5.5,
+                  51.607
+                ],
+                [
+                  6.0,
+                  51.176
+                ],
+                [
+                  6.5,
+                  50.86
+                ],
+                [
+                  7.0,
+                  50.629
+                ],
+                [
+                  7.5,
+                  50.46
+                ],
+                [
+                  8.0,
+                  50.337
+                ],
+                [
+                  8.5,
+                  50.246
+                ],
+                [
+                  9.0,
+                  50.18
+                ],
+                [
+                  9.5,
+                  50.132
+                ],
+                [
+                  10.0,
+                  50.097
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "K = 50",
+              "pts": [
+                [
+                  0,
+                  50
+                ],
+                [
+                  10,
+                  50
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Q always moves toward K: Q &lt; K, net forward; Q &gt; K, net reverse; Q = K, equal rates and no net change."
+      },
+      "covers": [
+        "7.7.A.2"
+      ]
+    },
+    {
+      "heading": "Step 2: setting up the ICE table",
+      "body": "<p>Take the running example: H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g), K<sub>c</sub> = 50.0 at about 450 °C. A 2.00 L flask is filled with 0.200 mol H<sub>2</sub>, 0.200 mol I<sub>2</sub> and 0.400 mol HI.</p><ul><li><b>Convert to molarity first</b> (K<sub>c</sub> uses mol/L): 0.200 mol / 2.00 L = 0.100 M for H<sub>2</sub> and I<sub>2</sub>; 0.400 mol / 2.00 L = 0.200 M for HI.</li><li><b>Direction:</b> Q = (0.200)<sup>2</sup>/((0.100)(0.100)) = 4.0, which is less than 50.0, so the net reaction goes forward. H<sub>2</sub> and I<sub>2</sub> decrease; HI increases.</li><li><b>Change row from the coefficients:</b> if x mol/L of H<sub>2</sub> reacts, x of I<sub>2</sub> reacts with it and 2x of HI forms. The signs come from the direction; the multipliers come from the coefficients.</li><li><b>Equilibrium row = Initial + Change</b> for every species.</li></ul><p>Notice that the initial amounts are whatever was put in the flask (they are not in the coefficient ratio), while the changes are always in the coefficient ratio. Only the equilibrium row goes into the K expression:</p><p>K<sub>c</sub> = [HI]<sup>2</sup>/([H<sub>2</sub>][I<sub>2</sub>]) = (0.200 + 2x)<sup>2</sup>/((0.100 − x)(0.100 − x)) = 50.0</p><p>Solid and pure liquid species get no column, or a column you leave blank, because they never appear in K.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "ICE table for H2 plus I2 forming 2 HI in molarity. Initial: H2 0.100, I2 0.100, HI 0.200. Change: minus x, minus x, plus 2x. Equilibrium: 0.100 minus x, 0.100 minus x, 0.200 plus 2x.",
+          "headers": [
+            "Row",
+            "H<sub>2</sub>(g)",
+            "I<sub>2</sub>(g)",
+            "2 HI(g)"
+          ],
+          "rows": [
+            [
+              "I (M)",
+              "0.100",
+              "0.100",
+              "0.200"
+            ],
+            [
+              "C (M)",
+              "−x",
+              "−x",
+              "+2x"
+            ],
+            [
+              "E (M)",
+              "0.100 − x",
+              "0.100 − x",
+              "0.200 + 2x"
+            ]
+          ],
+          "caption": "Q = 4.0 &lt; K = 50.0, so the reactants carry −x and the product +2x."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Write the change row from the coefficients before you look at any numbers, then put in the signs from the Q-versus-K test."
+      },
+      "covers": [
+        "7.7.A.1",
+        "7.7.A.2"
+      ]
+    },
+    {
+      "heading": "Step 3a: solving exactly when the expression is a perfect square",
+      "body": "<p>The expression above looks like a quadratic, but it has a special shape: the top is a square, (0.200 + 2x)<sup>2</sup>, and the bottom is (0.100 − x)(0.100 − x) = (0.100 − x)<sup>2</sup>, also a square. When both sides are squares, take the square root of both sides instead of expanding:</p><p>(0.200 + 2x)/(0.100 − x) = √50.0 = 7.07</p><p>That is a linear equation. Multiply out: 0.200 + 2x = 0.707 − 7.07x, so 9.07x = 0.507 and x = 0.0559 M.</p><p>Now use x to fill in the equilibrium row:</p><ul><li>[H<sub>2</sub>] = [I<sub>2</sub>] = 0.100 − 0.0559 = 0.044 M</li><li>[HI] = 0.200 + 2(0.0559) = 0.312 M</li></ul><p><b>Check:</b> (0.312)<sup>2</sup>/(0.044)<sup>2</sup> = 50, which equals K. The equilibrium mixture is mostly HI, as you would expect from K = 50 (topic 7.5).</p><p>When does a perfect square happen? When the total exponent is the same on the top and the bottom (here 2 = 1 + 1) and the two reactants start at equal concentrations (or there is only one reactant with exponent 2). The AP exam builds problems this way on purpose, so look for it before reaching for anything harder. Take the positive square root: concentrations are positive, so the ratio inside is positive.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "x is not the answer. After solving, go back to the equilibrium row: here [HI] = 0.200 + 2x = 0.312 M, not 0.0559 M."
+      },
+      "covers": [
+        "7.7.A.1"
+      ]
+    },
+    {
+      "heading": "Step 3b: the small-x approximation",
+      "body": "<p>Most problems are not perfect squares. Phosgene decomposes: COCl<sub>2</sub>(g) ⇌ CO(g) + Cl<sub>2</sub>(g), K<sub>c</sub> = 2.2 × 10<sup>−10</sup> at 100 °C. Start with 0.250 M COCl<sub>2</sub> and no products (Q = 0, so forward). The ICE table gives 0.250 − x, x and x, and</p><p>2.2 × 10<sup>−10</sup> = x<sup>2</sup>/(0.250 − x)</p><p>Think about what the size of K says. K is tiny, so at equilibrium the mixture is almost all COCl<sub>2</sub>: hardly any reacts, so x must be tiny compared with 0.250. Subtracting a tiny number from 0.250 leaves 0.250 to within the precision of the data. So replace 0.250 − x with 0.250:</p><p>2.2 × 10<sup>−10</sup> ≈ x<sup>2</sup>/0.250, so x<sup>2</sup> = (2.2 × 10<sup>−10</sup>)(0.250) and x = 7.4 × 10<sup>−6</sup> M.</p><p>The approximation is only allowed where x is <i>subtracted from or added to</i> a much larger number. The x that stands alone on top (x<sup>2</sup>) must stay: it is the very quantity you are finding, and replacing it with zero would give nonsense.</p><p>The graph shows why this works. It plots the exact right-hand side, x<sup>2</sup>/(0.10 − x), and the approximate one, x<sup>2</sup>/0.10, for a 0.10 M starting concentration. For small x the two curves lie on top of each other, so solving with either gives the same x. They separate only when x becomes a sizable fraction of 0.10, which happens only when K is large.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Two curves plotted against x from 0 to 0.040 M for a starting concentration of 0.10 M. The exact expression x squared over (0.10 minus x) and the approximation x squared over 0.10 lie on top of each other for x below about 0.005 M and separate as x grows; at x = 0.040 the exact value is 26.7 times 10 to the minus 3 and the approximate value is 16.0 times 10 to the minus 3.",
+          "xLabel": "x (M)",
+          "yLabel": "Value of the expression (× 10<sup>−3</sup>)",
+          "x": {
+            "min": 0,
+            "max": 0.04,
+            "ticks": [
+              0,
+              0.01,
+              0.02,
+              0.03,
+              0.04
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 30,
+            "ticks": [
+              0,
+              5,
+              10,
+              15,
+              20,
+              25,
+              30
+            ]
+          },
+          "series": [
+            {
+              "name": "exact: x<sup>2</sup>/(0.10 − x)",
+              "pts": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0025,
+                  0.0641
+                ],
+                [
+                  0.005,
+                  0.2632
+                ],
+                [
+                  0.0075,
+                  0.6081
+                ],
+                [
+                  0.01,
+                  1.1111
+                ],
+                [
+                  0.0125,
+                  1.7857
+                ],
+                [
+                  0.015,
+                  2.6471
+                ],
+                [
+                  0.0175,
+                  3.7121
+                ],
+                [
+                  0.02,
+                  5.0
+                ],
+                [
+                  0.0225,
+                  6.5323
+                ],
+                [
+                  0.025,
+                  8.3333
+                ],
+                [
+                  0.0275,
+                  10.431
+                ],
+                [
+                  0.03,
+                  12.8571
+                ],
+                [
+                  0.0325,
+                  15.6481
+                ],
+                [
+                  0.035,
+                  18.8462
+                ],
+                [
+                  0.0375,
+                  22.5
+                ],
+                [
+                  0.04,
+                  26.6667
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "approximate: x<sup>2</sup>/0.10",
+              "pts": [
+                [
+                  0.0,
+                  0.0
+                ],
+                [
+                  0.0025,
+                  0.0625
+                ],
+                [
+                  0.005,
+                  0.25
+                ],
+                [
+                  0.0075,
+                  0.5625
+                ],
+                [
+                  0.01,
+                  1.0
+                ],
+                [
+                  0.0125,
+                  1.5625
+                ],
+                [
+                  0.015,
+                  2.25
+                ],
+                [
+                  0.0175,
+                  3.0625
+                ],
+                [
+                  0.02,
+                  4.0
+                ],
+                [
+                  0.0225,
+                  5.0625
+                ],
+                [
+                  0.025,
+                  6.25
+                ],
+                [
+                  0.0275,
+                  7.5625
+                ],
+                [
+                  0.03,
+                  9.0
+                ],
+                [
+                  0.0325,
+                  10.5625
+                ],
+                [
+                  0.035,
+                  12.25
+                ],
+                [
+                  0.0375,
+                  14.0625
+                ],
+                [
+                  0.04,
+                  16.0
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "covers": [
+        "7.7.A.1"
+      ]
+    },
+    {
+      "heading": "Checking the approximation: the 5% test",
+      "body": "<p>An approximation must be checked. After finding x, compare it with the number it was dropped from:</p><p>percent = (x / initial value) × 100%</p><p>If the result is less than about <b>5%</b>, the approximation is acceptable: the error it causes is smaller than the uncertainty of typical data. For phosgene, (7.4 × 10<sup>−6</sup>/0.250) × 100% = 0.0030%, far below 5%, so the answer stands: [CO] = [Cl<sub>2</sub>] = 7.4 × 10<sup>−6</sup> M and [COCl<sub>2</sub>] = 0.250 M.</p><p>If the result is more than 5%, the approximation fails, and the equation must be solved exactly (by the quadratic formula). For example, with K = 1.0 × 10<sup>−2</sup> and 0.10 M, the approximation gives x = 0.032 M, which is 32% of 0.10: too large. The exact answer is 0.027 M. AP questions are set up so that you do not need the quadratic formula: either a perfect square works or the 5% test passes. But you must still <b>state</b> the check, because it is the justification for the approximation, and a free-response answer earns credit for it.</p><p>You can predict success before solving. For a reaction of the form A ⇌ B + C started from pure A, x ≈ √(KC), so x/C = √(K/C). That is below 0.05 when C/K is greater than about 400. As a quick guide: the smaller K is compared with the starting concentration, the better the approximation.</p>",
+      "callout": {
+        "kind": "exam",
+        "text": "Write the check as a sentence: “x = 7.4 × 10<sup>−6</sup> M is 0.0030% of 0.250 M, less than 5%, so the approximation is valid.”"
+      },
+      "covers": [
+        "7.7.A.1"
+      ]
+    },
+    {
+      "heading": "Starting from the product side or from a mixture",
+      "body": "<p>When products are present at the start, do not assume the reaction goes forward. Calculate Q.</p><p>Suppose a flask holds only HI at 0.200 M, with no H<sub>2</sub> or I<sub>2</sub>. For H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI, the denominator of Q is zero, so Q is effectively infinite and greater than K: the net reaction goes in reverse. The signs in the change row flip: HI changes by −2x, while H<sub>2</sub> and I<sub>2</sub> each change by +x.</p><ul><li>E row: [H<sub>2</sub>] = [I<sub>2</sub>] = x, [HI] = 0.200 − 2x</li><li>K expression (for the equation as written): 50.0 = (0.200 − 2x)<sup>2</sup>/x<sup>2</sup>, a perfect square</li><li>√50.0 = 7.07 = (0.200 − 2x)/x, so x = 0.200/9.07 = 0.0221 M</li><li>[H<sub>2</sub>] = [I<sub>2</sub>] = 0.022 M; [HI] = 0.156 M</li></ul><p>Notice that the equilibrium mixture again has much more HI than H<sub>2</sub> or I<sub>2</sub>, the same ratio as before: equilibrium can be approached from either side, and K controls where it ends up.</p><p>You could equally write the equation in the direction of change, 2 HI ⇌ H<sub>2</sub> + I<sub>2</sub>, with K′ = 1/50.0 = 0.020 (topic 7.6). Then the change row has the usual “reactant −, product +” signs. Both ways give the same answer; what matters is that the K you use belongs to the equation whose expression you write.</p><p>If the mixture contains some of everything, Q decides. With Q &gt; K, the species on the right side of the equation get −(coefficient)x and those on the left get +(coefficient)x.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "A mixture that contains products can go either way. Skipping the Q test and assuming “forward” is a classic way to get every sign wrong."
+      },
+      "covers": [
+        "7.7.A.2",
+        "7.7.A.1"
+      ]
+    },
+    {
+      "heading": "Partial pressures, and very large K",
+      "body": "<p><b>K<sub>p</sub> problems</b> work exactly the same way with partial pressures in atm instead of molarities. In a rigid container at constant temperature, the partial pressure of a gas is proportional to its moles (P = nRT/V), so pressure changes follow the coefficients just as concentration changes do. Write the ICE table in atm and substitute into the K<sub>p</sub> expression. Use K<sub>c</sub> with concentrations and K<sub>p</sub> with pressures; never mix them in one table. (Converting between K<sub>c</sub> and K<sub>p</sub> is not tested.)</p><p><b>Very large K.</b> The small-x approximation assumes that little reacts, which is true when K is small. When K is very large, the opposite is true: almost everything reacts. Then the trick is to let the reaction go to completion first (ordinary limiting-reactant stoichiometry), and then let a small amount, y, come back. Now y is small compared with the amounts present, and the approximation works on y.</p><p>For example, X(g) + Y(g) ⇌ Z(g) with K<sub>c</sub> = 2.0 × 10<sup>8</sup>, starting with 0.050 M X and 0.050 M Y. Going to completion gives 0.050 M Z. Letting y come back: [Z] = 0.050 − y ≈ 0.050 and [X] = [Y] = y, so 2.0 × 10<sup>8</sup> = 0.050/y<sup>2</sup> and y = 1.6 × 10<sup>−5</sup> M. The check: 1.6 × 10<sup>−5</sup> is 0.032% of 0.050, so the approximation holds. This is the same reasoning as the “trace left over” of topic 7.5.</p>",
+      "covers": [
+        "7.7.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Q versus K predicts the direction",
+      "eq": "Q &lt; K: net forward;  Q &gt; K: net reverse;  Q = K: at equilibrium",
+      "meaning": "Q = reaction quotient from the present (initial) concentrations or partial pressures; K = equilibrium constant for the same equation and temperature, with the same kind of quantity (Q<sub>c</sub> with K<sub>c</sub>, Q<sub>p</sub> with K<sub>p</sub>). No units.",
+      "why": "<p>At a fixed temperature K cannot change, and every closed system moves to equilibrium, where Q = K. So Q must travel to K. Q has products on top. Net forward reaction increases the top and decreases the bottom, so it raises Q; net reverse reaction lowers Q. If Q starts below K, only net forward reaction can bring it up to K; if Q starts above K, only net reverse reaction can bring it down.</p><p>The same conclusion follows from rates (topic 7.2). Q &lt; K means there are relatively more reactant molecules than at equilibrium, so the forward rate exceeds the reverse rate. As products build up, the reverse rate rises and the forward rate falls until they are equal, which is exactly when Q reaches K. The graph in the Step 1 section shows Q climbing or falling to K and then staying flat.</p>",
+      "when": "Use it as the first step of every equilibrium problem in which products are present at the start, and whenever a question asks which way a mixture shifts or whether it is at equilibrium. Q and K must be written for the same equation, at the same temperature. The comparison gives the direction, not the speed.",
+      "forms": [
+        "Q/K &lt; 1: forward",
+        "Q/K &gt; 1: reverse",
+        "Q = 0 (no product): forward",
+        "a reactant in the expression absent: reverse"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A flask contains only COCl<sub>2</sub>(g). For COCl<sub>2</sub>(g) ⇌ CO(g) + Cl<sub>2</sub>(g), K<sub>c</sub> = 2.2 × 10<sup>−10</sup>. Which way does it go?</p>",
+          "setup": "Q = [CO][Cl<sub>2</sub>]/[COCl<sub>2</sub>] = (0)(0)/[COCl<sub>2</sub>] = 0",
+          "result": "Q = 0 &lt; K: net forward (some COCl<sub>2</sub> decomposes)"
+        },
+        {
+          "situation": "<p>A flask contains only NO(g) and Cl<sub>2</sub>(g). For 2 NOCl(g) ⇌ 2 NO(g) + Cl<sub>2</sub>(g), which way does it go?</p>",
+          "setup": "Q = [NO]<sup>2</sup>[Cl<sub>2</sub>]/[NOCl]<sup>2</sup> with [NOCl] = 0 in the denominator",
+          "result": "Q is effectively infinite, Q &gt; K: net reverse (NOCl forms)"
+        },
+        {
+          "situation": "<p>At a certain temperature, N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g) has K<sub>c</sub> = 0.50. A 5.00 L flask contains 0.50 mol N<sub>2</sub>, 1.50 mol H<sub>2</sub> and 0.40 mol NH<sub>3</sub>. Which way does it go?</p>",
+          "setup": "[N<sub>2</sub>] = 0.10 M, [H<sub>2</sub>] = 0.30 M, [NH<sub>3</sub>] = 0.080 M; Q = (0.080)<sup>2</sup>/((0.10)(0.30)<sup>3</sup>)",
+          "result": "Q = 2.4 &gt; K = 0.50: net reverse; NH<sub>3</sub> decomposes, N<sub>2</sub> and H<sub>2</sub> increase"
+        },
+        {
+          "situation": "<p>At a certain temperature, 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g) has K<sub>p</sub> = 3.4. A rigid vessel has P<sub>SO<sub>2</sub></sub> = 0.40 atm, P<sub>O<sub>2</sub></sub> = 0.20 atm and P<sub>SO<sub>3</sub></sub> = 0.20 atm. Which way does it go?</p>",
+          "setup": "Q<sub>p</sub> = (0.20)<sup>2</sup>/((0.40)<sup>2</sup>(0.20))",
+          "result": "Q<sub>p</sub> = 1.25 &lt; K<sub>p</sub> = 3.4: net forward; P<sub>SO<sub>3</sub></sub> rises"
+        },
+        {
+          "situation": "<p>For H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI, K<sub>c</sub> = 50.0. A mixture has [H<sub>2</sub>] = [I<sub>2</sub>] = 0.044 M and [HI] = 0.312 M. What is happening?</p>",
+          "setup": "Q = (0.312)<sup>2</sup>/((0.044)(0.044))",
+          "result": "Q = 50 = K: at equilibrium; both reactions continue at equal rates, so the concentrations stay constant"
+        }
+      ]
+    },
+    {
+      "name": "The ICE table turns K into one equation in x",
+      "eq": "K = (expression in the E row), where E = I ± (coefficient)x for every species",
+      "meaning": "I = initial concentration (M) or partial pressure (atm); x = amount of net reaction per liter (M) or in atm; coefficient = the species' coefficient in the balanced equation; sign: − for the side being used up, + for the side being formed (from the Q-versus-K test).",
+      "why": "<p>Atoms are conserved, so the species cannot change independently. If the net reaction runs x mol/L forward, each reactant drops by its coefficient times x and each product rises by its coefficient times x. That reduces every unknown equilibrium concentration to one unknown, x. Substituting the equilibrium row into the K expression gives one equation in one unknown, which is why a single K value plus the initial amounts is enough to find every equilibrium concentration.</p><p>The coefficient appears twice, and both times matter: once as the multiplier in the change row (+2x for 2 HI) and again as the exponent in K ((0.200 + 2x)<sup>2</sup>). Forgetting either one is the most common setup error.</p>",
+      "when": "Any equilibrium problem where the initial amounts and K are known and nothing is added or removed during the approach. Use molarity (moles ÷ volume) for K<sub>c</sub> and partial pressures for K<sub>p</sub>; leave out solids and pure liquids. Only the E row goes into K.",
+      "forms": [
+        "[X]<sub>eq</sub> = [X]<sub>0</sub> − (coefficient)x (side used up)",
+        "[X]<sub>eq</sub> = [X]<sub>0</sub> + (coefficient)x (side formed)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>0.500 mol COCl<sub>2</sub> is sealed in a 2.00 L flask: COCl<sub>2</sub>(g) ⇌ CO(g) + Cl<sub>2</sub>(g), K<sub>c</sub> = 2.2 × 10<sup>−10</sup>. Write the equation for x.</p>",
+          "setup": "I: 0.250, 0, 0 M (0.500 mol ÷ 2.00 L). C: −x, +x, +x. E: 0.250 − x, x, x. 2.2 × 10<sup>−10</sup> = x<sup>2</sup>/(0.250 − x)",
+          "result": "Solved in the small-x section: x = 7.4 × 10<sup>−6</sup> M"
+        },
+        {
+          "situation": "<p>At a certain temperature, 2 NOCl(g) ⇌ 2 NO(g) + Cl<sub>2</sub>(g) has K<sub>c</sub> = 1.6 × 10<sup>−5</sup>. A flask starts with 0.50 M NOCl. Write the equation for x and solve it.</p>",
+          "setup": "C: −2x, +2x, +x. E: 0.50 − 2x, 2x, x. K = (2x)<sup>2</sup>(x)/(0.50 − 2x)<sup>2</sup> ≈ 4x<sup>3</sup>/(0.50)<sup>2</sup> = 1.6 × 10<sup>−5</sup>, so x<sup>3</sup> = 1.0 × 10<sup>−6</sup>",
+          "result": "x = 0.010 M: [NO] = 0.020 M, [Cl<sub>2</sub>] = 0.010 M, [NOCl] ≈ 0.48 M (2x is 4% of 0.50, just under 5%)"
+        },
+        {
+          "situation": "<p>For the same reaction, a flask starts with 0.40 M NO and 0.20 M Cl<sub>2</sub> and no NOCl. Write the E row and the K expression.</p>",
+          "setup": "Q is infinite (no NOCl), so reverse: NOCl +2x, NO −2x, Cl<sub>2</sub> −x. E: 2x, 0.40 − 2x, 0.20 − x",
+          "result": "1.6 × 10<sup>−5</sup> = (0.40 − 2x)<sup>2</sup>(0.20 − x)/(2x)<sup>2</sup> (here x is NOT small: K is small, so almost all the NO and Cl<sub>2</sub> react; use the “go to completion first” method)"
+        },
+        {
+          "situation": "<p>At a certain temperature, PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g) has K<sub>p</sub> = 2.0 × 10<sup>−4</sup>. A rigid vessel starts with PCl<sub>5</sub> at 1.50 atm. Set up and solve for the equilibrium pressure of Cl<sub>2</sub>.</p>",
+          "setup": "E (atm): 1.50 − x, x, x. 2.0 × 10<sup>−4</sup> = x<sup>2</sup>/(1.50 − x) ≈ x<sup>2</sup>/1.50; x = √(3.0 × 10<sup>−4</sup>)",
+          "result": "P<sub>Cl<sub>2</sub></sub> = 0.017 atm (1.2% of 1.50 atm, so the approximation holds)"
+        }
+      ]
+    },
+    {
+      "name": "Perfect squares: take the square root of both sides",
+      "eq": "If K = (top)<sup>2</sup>/(bottom)<sup>2</sup>, then √K = top/bottom",
+      "meaning": "K = equilibrium constant; top and bottom = the equilibrium-row expressions in x (for example 2x and 0.20 − x). Use the positive root, since concentrations are positive.",
+      "why": "<p>If two positive numbers are equal, their square roots are equal too. When the K expression is a perfect square on both sides, taking the square root turns a quadratic equation into a linear one that you can solve in two lines, with no approximation at all. That makes it exact for any size of K, large or small.</p><p>A perfect square appears when the total exponent of the products equals the total exponent of the reactants (so there is no leftover power), and the species start in a way that makes the terms on each side identical: for A + B ⇌ 2 C or H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI, equal starting amounts of the two reactants (or only the product present), or for CO + H<sub>2</sub>O ⇌ CO<sub>2</sub> + H<sub>2</sub>, equal amounts of the two reactants and of the two products.</p>",
+      "when": "Only when both the numerator and the denominator of the substituted expression are squares of the same kind of term. If the starting amounts of two reactants differ, the bottom is (a − x)(b − x), not a square; this method does not apply.",
+      "forms": [
+        "For A + B ⇌ 2 C from [A]<sub>0</sub> = [B]<sub>0</sub> = C<sub>0</sub>: 2x/(C<sub>0</sub> − x) = √K, so x = √K·C<sub>0</sub>/(2 + √K)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A(g) + B(g) ⇌ 2 C(g), K<sub>c</sub> = 64, starting with [A] = [B] = 0.20 M and no C. Find all equilibrium concentrations.</p>",
+          "setup": "(2x)<sup>2</sup>/(0.20 − x)<sup>2</sup> = 64, so 2x/(0.20 − x) = 8; 2x = 1.6 − 8x; 10x = 1.6",
+          "result": "x = 0.16 M: [C] = 0.32 M, [A] = [B] = 0.040 M"
+        },
+        {
+          "situation": "<p>A flask starts with 0.200 M HI only. For H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI, K<sub>c</sub> = 50.0. Find [H<sub>2</sub>] at equilibrium.</p>",
+          "setup": "Reverse: E row x, x, 0.200 − 2x; (0.200 − 2x)/x = √50.0 = 7.07; x = 0.200/9.07",
+          "result": "[H<sub>2</sub>] = [I<sub>2</sub>] = 0.022 M; [HI] = 0.156 M"
+        },
+        {
+          "situation": "<p>At a certain temperature, CO(g) + H<sub>2</sub>O(g) ⇌ CO<sub>2</sub>(g) + H<sub>2</sub>(g) has K<sub>c</sub> = 4.0. A 2.00 L vessel starts with 0.600 mol CO and 0.600 mol H<sub>2</sub>O. Find [CO<sub>2</sub>] at equilibrium.</p>",
+          "setup": "I: 0.300 M each (0.600 mol ÷ 2.00 L). x<sup>2</sup>/(0.300 − x)<sup>2</sup> = 4.0, so x/(0.300 − x) = 2.0; x = 0.600 − 2.0x",
+          "result": "x = 0.200 M: [CO<sub>2</sub>] = [H<sub>2</sub>] = 0.200 M, [CO] = [H<sub>2</sub>O] = 0.100 M"
+        },
+        {
+          "situation": "<p>At a high temperature, N<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 NO(g) has K<sub>p</sub> = 4.0 × 10<sup>−4</sup>. A rigid vessel starts with P<sub>N<sub>2</sub></sub> = P<sub>O<sub>2</sub></sub> = 0.50 atm. Find P<sub>NO</sub>.</p>",
+          "setup": "(2x)<sup>2</sup>/(0.50 − x)<sup>2</sup> = 4.0 × 10<sup>−4</sup>, so 2x/(0.50 − x) = 0.020; 2x = 0.010 − 0.020x; x = 0.010/2.02",
+          "result": "x = 0.0050 atm, so P<sub>NO</sub> = 2x = 0.0099 atm (exact; no approximation needed even though K is small)"
+        }
+      ]
+    },
+    {
+      "name": "The small-x approximation",
+      "eq": "If K is small, C − x ≈ C; e.g., for A ⇌ B + C from pure A: K ≈ x<sup>2</sup>/C, so x ≈ √(K·C)",
+      "meaning": "C = initial concentration (M) or pressure (atm) of the reactant; x = amount that reacts (M or atm); K = equilibrium constant (small compared with C).",
+      "why": "<p>A small K means the equilibrium mixture is mostly reactant (topic 7.5), so only a tiny amount reacts: x ≪ C. Subtracting a tiny amount from C changes C by less than the precision of the data, so C − x can be replaced by C. That removes x from every place where it is added or subtracted, and what remains is a simple power of x that you can solve directly: x<sup>2</sup> = KC for one product pair, or 4x<sup>3</sup> = KC<sup>2</sup> for 2 A ⇌ 2 B + C.</p><p>The figure in the small-x section shows the two sides agreeing for small x. A second way to see it: the graph here plots the percent of A that reacts, exactly and with the approximation, against log K for C = 0.10 M. For log K below about −4, the two curves coincide. As K grows, they separate, and the approximate curve crosses the 5% line at about K = 2.5 × 10<sup>−4</sup>, which is where the approximation stops being trustworthy at this concentration.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Percent of A reacted versus log K for A forming B + C starting at 0.10 M. The exact curve and the small-x approximation coincide below log K of about −4 (both 1.0% at log K = −5, 3.1 and 3.2% at log K = −4) and separate above it (exact 27%, approximate 32% at log K = −2; exact 62%, approximate 100% at log K = −1). A dashed horizontal line marks 5%.",
+          "xLabel": "log K",
+          "yLabel": "% of A reacted",
+          "x": {
+            "min": -7,
+            "max": -1,
+            "ticks": [
+              -7,
+              -6,
+              -5,
+              -4,
+              -3,
+              -2,
+              -1
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              5,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "series": [
+            {
+              "name": "exact",
+              "pts": [
+                [
+                  -7.0,
+                  0.1
+                ],
+                [
+                  -6.75,
+                  0.133
+                ],
+                [
+                  -6.5,
+                  0.178
+                ],
+                [
+                  -6.25,
+                  0.237
+                ],
+                [
+                  -6.0,
+                  0.316
+                ],
+                [
+                  -5.75,
+                  0.421
+                ],
+                [
+                  -5.5,
+                  0.561
+                ],
+                [
+                  -5.25,
+                  0.747
+                ],
+                [
+                  -5.0,
+                  0.995
+                ],
+                [
+                  -4.75,
+                  1.325
+                ],
+                [
+                  -4.5,
+                  1.763
+                ],
+                [
+                  -4.25,
+                  2.343
+                ],
+                [
+                  -4.0,
+                  3.113
+                ],
+                [
+                  -3.75,
+                  4.129
+                ],
+                [
+                  -3.5,
+                  5.468
+                ],
+                [
+                  -3.25,
+                  7.223
+                ],
+                [
+                  -3.0,
+                  9.512
+                ],
+                [
+                  -2.75,
+                  12.476
+                ],
+                [
+                  -2.5,
+                  16.272
+                ],
+                [
+                  -2.25,
+                  21.068
+                ],
+                [
+                  -2.0,
+                  27.016
+                ],
+                [
+                  -1.75,
+                  34.205
+                ],
+                [
+                  -1.5,
+                  42.603
+                ],
+                [
+                  -1.25,
+                  51.97
+                ],
+                [
+                  -1.0,
+                  61.803
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "small-x approximation",
+              "pts": [
+                [
+                  -7.0,
+                  0.1
+                ],
+                [
+                  -6.75,
+                  0.133
+                ],
+                [
+                  -6.5,
+                  0.178
+                ],
+                [
+                  -6.25,
+                  0.237
+                ],
+                [
+                  -6.0,
+                  0.316
+                ],
+                [
+                  -5.75,
+                  0.422
+                ],
+                [
+                  -5.5,
+                  0.562
+                ],
+                [
+                  -5.25,
+                  0.75
+                ],
+                [
+                  -5.0,
+                  1.0
+                ],
+                [
+                  -4.75,
+                  1.334
+                ],
+                [
+                  -4.5,
+                  1.778
+                ],
+                [
+                  -4.25,
+                  2.371
+                ],
+                [
+                  -4.0,
+                  3.162
+                ],
+                [
+                  -3.75,
+                  4.217
+                ],
+                [
+                  -3.5,
+                  5.623
+                ],
+                [
+                  -3.25,
+                  7.499
+                ],
+                [
+                  -3.0,
+                  10.0
+                ],
+                [
+                  -2.75,
+                  13.335
+                ],
+                [
+                  -2.5,
+                  17.783
+                ],
+                [
+                  -2.25,
+                  23.714
+                ],
+                [
+                  -2.0,
+                  31.623
+                ],
+                [
+                  -1.75,
+                  42.17
+                ],
+                [
+                  -1.5,
+                  56.234
+                ],
+                [
+                  -1.25,
+                  74.989
+                ],
+                [
+                  -1.0,
+                  100.0
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            },
+            {
+              "name": "5% limit",
+              "pts": [
+                [
+                  -7,
+                  5
+                ],
+                [
+                  -1,
+                  5
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it when K is small compared with the initial concentration (as a guide, C/K &gt; 400 for one product pair), drop x only where it is added to or subtracted from a larger number, and always check afterward that x (times its coefficient) is less than 5% of the value it was dropped from. Do not use it for large K or when the 5% test fails.",
+      "forms": [
+        "x = √(K·C) for x<sup>2</sup>/C = K",
+        "x = ∛(KC<sup>2</sup>/4) for (2x)<sup>2</sup>x/C<sup>2</sup> = K",
+        "K = x<sup>2</sup>/C (to find K from a measured small x)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>X(g) ⇌ Y(g) + Z(g), K<sub>c</sub> = 1.6 × 10<sup>−5</sup>, starting with 0.10 M X. Find [Y].</p>",
+          "setup": "x<sup>2</sup>/(0.10 − x) ≈ x<sup>2</sup>/0.10 = 1.6 × 10<sup>−5</sup>; x = √((1.6 × 10<sup>−5</sup>)(0.10))",
+          "result": "[Y] = [Z] = 1.3 × 10<sup>−3</sup> M (1.3% of 0.10 M: valid)"
+        },
+        {
+          "situation": "<p>A preview of Unit 8: acetic acid, CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l) ⇌ H<sub>3</sub>O<sup>+</sup>(aq) + CH<sub>3</sub>COO<sup>−</sup>(aq), K<sub>a</sub> = 1.8 × 10<sup>−5</sup>, 0.10 M. Find [H<sub>3</sub>O<sup>+</sup>].</p>",
+          "setup": "Water is the solvent (left out). x<sup>2</sup>/(0.10 − x) ≈ x<sup>2</sup>/0.10 = 1.8 × 10<sup>−5</sup>; x = √((1.8 × 10<sup>−5</sup>)(0.10))",
+          "result": "[H<sub>3</sub>O<sup>+</sup>] = 1.3 × 10<sup>−3</sup> M (1.3%: valid)"
+        },
+        {
+          "situation": "<p>2 H<sub>2</sub>S(g) ⇌ 2 H<sub>2</sub>(g) + S<sub>2</sub>(g), K<sub>c</sub> = 1.67 × 10<sup>−7</sup> at a high temperature, starting with 0.0100 M H<sub>2</sub>S. Find [S<sub>2</sub>] and [H<sub>2</sub>].</p>",
+          "setup": "E: 0.0100 − 2x, 2x, x. (2x)<sup>2</sup>x/(0.0100)<sup>2</sup> ≈ 1.67 × 10<sup>−7</sup>; 4x<sup>3</sup> = (1.67 × 10<sup>−7</sup>)(1.00 × 10<sup>−4</sup>); x = ∛(4.18 × 10<sup>−12</sup>)",
+          "result": "[S<sub>2</sub>] = x = 1.6 × 10<sup>−4</sup> M, [H<sub>2</sub>] = 2x = 3.2 × 10<sup>−4</sup> M (2x is 3.2% of 0.0100 M: valid)"
+        },
+        {
+          "situation": "<p>At a high temperature, N<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 NO(g) has K<sub>p</sub> = 4.0 × 10<sup>−4</sup>. Hot air starts with P<sub>N<sub>2</sub></sub> = 0.79 atm and P<sub>O<sub>2</sub></sub> = 0.21 atm (not equal, so not a perfect square). Find P<sub>NO</sub>.</p>",
+          "setup": "(2x)<sup>2</sup>/((0.79 − x)(0.21 − x)) ≈ 4x<sup>2</sup>/((0.79)(0.21)) = 4.0 × 10<sup>−4</sup>; x<sup>2</sup> = (4.0 × 10<sup>−4</sup>)(0.79)(0.21)/4",
+          "result": "x = 4.1 × 10<sup>−3</sup> atm, P<sub>NO</sub> = 8.1 × 10<sup>−3</sup> atm (x is 1.9% of 0.21 atm: valid)"
+        },
+        {
+          "situation": "<p>X ⇌ Y + Z with K = 1.0 × 10<sup>−2</sup> and 0.10 M X. Try the approximation and test it.</p>",
+          "setup": "x ≈ √((1.0 × 10<sup>−2</sup>)(0.10)) = 0.032 M; (0.032/0.10) × 100% = 32%",
+          "result": "32% &gt; 5%: the approximation fails (the exact answer is 0.027 M); C/K = 10 is far below 400"
+        }
+      ]
+    },
+    {
+      "name": "The 5% test",
+      "eq": "% = (x / initial value) × 100% &lt; 5% (use the actual change, e.g., 2x, when the coefficient is 2)",
+      "meaning": "x (or the coefficient times x) = the amount that was neglected; initial value = the concentration or pressure it was dropped from. Below about 5%, the approximation is accepted.",
+      "why": "<p>Every approximation introduces an error; it is acceptable only if the error is smaller than the uncertainty already in the data. Equilibrium constants and concentrations in problems usually carry two or three significant figures, so an error of a few percent is invisible in the answer. The 5% cutoff is the conventional line.</p><p>For A ⇌ B + C from pure A, the approximation gives x = √(KC). The percent is then 100√(KC)/C = 100√(K/C). Setting this equal to 5 gives K/C = 0.0025, or C/K = 400. So for this kind of reaction you can predict success in advance: if the starting concentration is more than about 400 times K, the approximation will pass. Either way, check after solving.</p>",
+      "when": "After every use of the small-x approximation. Compare with the value the x was dropped from. If several terms were approximated, check the one where x is the largest fraction (the smallest initial value).",
+      "forms": [
+        "Predict for A ⇌ B + C: valid when C/K &gt; about 400"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Phosgene: x = 7.4 × 10<sup>−6</sup> M from 0.250 M COCl<sub>2</sub>. Is the approximation valid?</p>",
+          "setup": "(7.4 × 10<sup>−6</sup>/0.250) × 100%",
+          "result": "0.0030% &lt; 5%: valid"
+        },
+        {
+          "situation": "<p>A student finds x = 0.0063 M from an initial 0.050 M. Is the approximation valid?</p>",
+          "setup": "(0.0063/0.050) × 100%",
+          "result": "12.6% &gt; 5%: not valid; the equation must be solved exactly"
+        },
+        {
+          "situation": "<p>Before solving: X ⇌ Y + Z with K = 1.6 × 10<sup>−5</sup> and C = 0.10 M. Will the approximation work?</p>",
+          "setup": "C/K = 0.10/(1.6 × 10<sup>−5</sup>)",
+          "result": "6.3 × 10<sup>3</sup> &gt; 400: yes (the actual percent is 1.3%)"
+        },
+        {
+          "situation": "<p>Hot air: x = 4.1 × 10<sup>−3</sup> atm was dropped from both 0.79 atm and 0.21 atm. Which check matters, and does it pass?</p>",
+          "setup": "Check the smaller one: (4.1 × 10<sup>−3</sup>/0.21) × 100%",
+          "result": "1.9% &lt; 5%: valid (against 0.79 atm it is only 0.5%)"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "reaction quotient (Q)",
+      "def": "The value of the equilibrium expression calculated from the concentrations or partial pressures present at any moment."
+    },
+    {
+      "term": "direction of net reaction",
+      "def": "Whether reactants are being converted into products (net forward, Q &lt; K) or products into reactants (net reverse, Q &gt; K)."
+    },
+    {
+      "term": "ICE table",
+      "def": "A table of Initial amounts, Changes (multiples of x set by the coefficients, with signs set by the direction) and Equilibrium amounts (Initial + Change) for each species in K."
+    },
+    {
+      "term": "x",
+      "def": "The unknown amount of net reaction per liter (or in atm); each species changes by its coefficient times x. It is not itself the concentration of any particular species unless that species has coefficient 1 and started at zero."
+    },
+    {
+      "term": "perfect square",
+      "def": "A K expression in which both the numerator and the denominator are squares, so taking the square root of both sides gives a linear equation in x."
+    },
+    {
+      "term": "small-x approximation",
+      "def": "Replacing C − x (or C + x) by C when K is small, because so little reacts that x is negligible compared with C."
+    },
+    {
+      "term": "5% test",
+      "def": "The check that the neglected amount is less than about 5% of the value it was dropped from; it justifies the small-x approximation."
+    },
+    {
+      "term": "dynamic equilibrium",
+      "def": "The state with Q = K, in which the forward and reverse reactions continue at equal rates so the amounts stay constant."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Small K: how much phosgene decomposes?",
+      "problem": "<p>0.500 mol of COCl<sub>2</sub>(g) is sealed in an empty 2.00 L flask at 100 °C. For COCl<sub>2</sub>(g) ⇌ CO(g) + Cl<sub>2</sub>(g), K<sub>c</sub> = 2.2 × 10<sup>−10</sup> at 100 °C. Calculate the equilibrium concentrations of all three gases.</p>",
+      "steps": [
+        "<p><b>What do I know, what do I need?</b> I know K<sub>c</sub> and the initial amount of one reactant; I need three equilibrium concentrations. K plus initial amounts means an ICE table with one unknown.</p>",
+        "<p><b>Convert to molarity</b> because K<sub>c</sub> uses mol/L: [COCl<sub>2</sub>]<sub>0</sub> = 0.500 mol / 2.00 L = 0.250 M.</p>",
+        "<p><b>Direction:</b> no products, so Q = 0 &lt; K. Net forward.</p>",
+        "<p><b>ICE table:</b> I: 0.250, 0, 0. C: −x, +x, +x (all coefficients are 1). E: 0.250 − x, x, x.</p>",
+        "<p><b>Substitute:</b> 2.2 × 10<sup>−10</sup> = (x)(x)/(0.250 − x).</p>",
+        "<p><b>Approximate, and say why:</b> K is extremely small, so very little COCl<sub>2</sub> decomposes and 0.250 − x ≈ 0.250. Then x<sup>2</sup> = (2.2 × 10<sup>−10</sup>)(0.250) = 5.5 × 10<sup>−11</sup>, and x = 7.4 × 10<sup>−6</sup> M.</p>",
+        "<p><b>Check the approximation:</b> (7.4 × 10<sup>−6</sup>/0.250) × 100% = 0.0030%, far below 5%. Valid.</p>",
+        "<p><b>Answer and check in K:</b> [CO] = [Cl<sub>2</sub>] = 7.4 × 10<sup>−6</sup> M; [COCl<sub>2</sub>] = 0.250 M. (7.4 × 10<sup>−6</sup>)<sup>2</sup>/0.250 = 2.2 × 10<sup>−10</sup> = K. ✓</p>"
+      ],
+      "answer": "[COCl<sub>2</sub>] = 0.250 M; [CO] = [Cl<sub>2</sub>] = 7.4 × 10<sup>−6</sup> M."
+    },
+    {
+      "title": "A starting mixture and a perfect square",
+      "problem": "<p>For H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g), K<sub>c</sub> = 50.0 at about 450 °C. A 2.00 L flask at this temperature initially contains 0.200 mol H<sub>2</sub>, 0.200 mol I<sub>2</sub> and 0.400 mol HI. (a) Predict the direction of the reaction. (b) Calculate the equilibrium concentrations.</p>",
+      "steps": [
+        "<p><b>Molarities:</b> [H<sub>2</sub>]<sub>0</sub> = [I<sub>2</sub>]<sub>0</sub> = 0.200/2.00 = 0.100 M; [HI]<sub>0</sub> = 0.400/2.00 = 0.200 M.</p>",
+        "<p><b>(a) Q:</b> Q = (0.200)<sup>2</sup>/((0.100)(0.100)) = 4.0. Q &lt; K (4.0 &lt; 50.0), so the forward rate exceeds the reverse rate: net formation of HI, net consumption of H<sub>2</sub> and I<sub>2</sub>.</p>",
+        "<p><b>ICE:</b> E row: [H<sub>2</sub>] = [I<sub>2</sub>] = 0.100 − x; [HI] = 0.200 + 2x.</p>",
+        "<p><b>Spot the perfect square:</b> 50.0 = (0.200 + 2x)<sup>2</sup>/(0.100 − x)<sup>2</sup>. The small-x approximation would be wrong here (K is not small), but both sides are squares, so take square roots: (0.200 + 2x)/(0.100 − x) = 7.07.</p>",
+        "<p><b>Solve:</b> 0.200 + 2x = 0.707 − 7.07x; 9.07x = 0.507; x = 0.0559 M.</p>",
+        "<p><b>Equilibrium row:</b> [H<sub>2</sub>] = [I<sub>2</sub>] = 0.100 − 0.0559 = 0.044 M; [HI] = 0.200 + 0.112 = 0.312 M.</p>",
+        "<p><b>Check:</b> (0.312)<sup>2</sup>/(0.044)<sup>2</sup> = 50 ✓, and HI increased as predicted in (a).</p>"
+      ],
+      "answer": "(a) Q = 4.0 &lt; K, net forward. (b) [H<sub>2</sub>] = [I<sub>2</sub>] = 0.044 M, [HI] = 0.312 M."
+    },
+    {
+      "title": "Partial pressures: NO in hot air",
+      "problem": "<p>At a high temperature reached in an engine, N<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 NO(g) has K<sub>p</sub> = 4.0 × 10<sup>−4</sup>. Air with P<sub>N<sub>2</sub></sub> = 0.79 atm and P<sub>O<sub>2</sub></sub> = 0.21 atm (and no NO) is held at this temperature in a rigid container. Calculate the equilibrium partial pressure of NO.</p>",
+      "steps": [
+        "<p><b>Which K and which units?</b> K<sub>p</sub> is given, so work in atm throughout. In a rigid container at constant temperature, pressure changes follow the coefficients.</p>",
+        "<p><b>Direction:</b> no NO, so Q<sub>p</sub> = 0 &lt; K<sub>p</sub>: net forward.</p>",
+        "<p><b>ICE (atm):</b> I: 0.79, 0.21, 0. C: −x, −x, +2x. E: 0.79 − x, 0.21 − x, 2x.</p>",
+        "<p><b>Substitute:</b> 4.0 × 10<sup>−4</sup> = (2x)<sup>2</sup>/((0.79 − x)(0.21 − x)). The bottom is not a square (0.79 ≠ 0.21), so the perfect-square trick does not work.</p>",
+        "<p><b>K is small, so approximate:</b> 4.0 × 10<sup>−4</sup> ≈ 4x<sup>2</sup>/((0.79)(0.21)), so x<sup>2</sup> = (4.0 × 10<sup>−4</sup>)(0.1659)/4 = 1.66 × 10<sup>−5</sup> and x = 4.1 × 10<sup>−3</sup> atm.</p>",
+        "<p><b>Check against the smaller initial value:</b> (4.1 × 10<sup>−3</sup>/0.21) × 100% = 1.9% &lt; 5%. Valid.</p>",
+        "<p><b>Report the quantity asked for:</b> P<sub>NO</sub> = 2x = 8.1 × 10<sup>−3</sup> atm (not x).</p>"
+      ],
+      "answer": "P<sub>NO</sub> = 8.1 × 10<sup>−3</sup> atm."
+    },
+    {
+      "title": "Justifying the direction (free-response style)",
+      "problem": "<p>For COCl<sub>2</sub>(g) ⇌ CO(g) + Cl<sub>2</sub>(g), K<sub>c</sub> = 2.2 × 10<sup>−10</sup> at 100 °C. A flask at 100 °C contains [COCl<sub>2</sub>] = 0.250 M, [CO] = 1.0 × 10<sup>−4</sup> M and [Cl<sub>2</sub>] = 1.0 × 10<sup>−4</sup> M. (a) Determine whether the system is at equilibrium; if not, predict the direction of net reaction. Justify your answer. (b) Explain your prediction in terms of the rates of the forward and reverse reactions. (c) Without solving for x, explain why the equilibrium value of [CO] must be less than 1.0 × 10<sup>−4</sup> M.</p>",
+      "steps": [
+        "<p><b>(a) Calculate Q:</b> Q = [CO][Cl<sub>2</sub>]/[COCl<sub>2</sub>] = (1.0 × 10<sup>−4</sup>)(1.0 × 10<sup>−4</sup>)/0.250 = 4.0 × 10<sup>−8</sup>.</p>",
+        "<p><b>Compare and conclude:</b> Q = 4.0 × 10<sup>−8</sup> &gt; K = 2.2 × 10<sup>−10</sup>, so the system is not at equilibrium. The net reaction proceeds in reverse, consuming CO and Cl<sub>2</sub> and forming COCl<sub>2</sub>, which lowers Q until Q = K.</p>",
+        "<p><b>(b) Rates:</b> relative to the equilibrium mixture, there is an excess of CO and Cl<sub>2</sub>, so the rate of the reverse reaction (CO + Cl<sub>2</sub> → COCl<sub>2</sub>) is greater than the rate of the forward reaction. The reverse reaction slows and the forward reaction speeds up until the two rates are equal, at which point the concentrations stop changing.</p>",
+        "<p><b>(c) Reasoning:</b> because the net reaction is in reverse, CO is consumed on the way to equilibrium, so its concentration falls below its initial value of 1.0 × 10<sup>−4</sup> M. (In fact it falls to about 7.4 × 10<sup>−6</sup> M, the same value found when starting from pure COCl<sub>2</sub>, since [COCl<sub>2</sub>] is essentially 0.250 M in both cases.)</p>"
+      ],
+      "answer": "Q = 4.0 × 10<sup>−8</sup> &gt; K, so net reverse: the reverse rate exceeds the forward rate until they are equal, and CO is consumed, so [CO] ends below 1.0 × 10<sup>−4</sup> M."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Assuming the reaction goes forward when products are present at the start.",
+      "right": "Calculate Q first. If Q &gt; K, the change row has + for reactants and − for products."
+    },
+    {
+      "wrong": "Writing +x for a product with coefficient 2, or writing 2x but not squaring it in K.",
+      "right": "The coefficient is used twice: as the multiplier in the change row (+2x) and as the exponent in K ((2x)<sup>2</sup> = 4x<sup>2</sup>)."
+    },
+    {
+      "wrong": "Putting moles into the ICE table when the flask is not 1.00 L.",
+      "right": "Convert to molarity (moles ÷ liters) before using K<sub>c</sub>; use partial pressures for K<sub>p</sub>."
+    },
+    {
+      "wrong": "Using the small-x approximation when K is large (for example K = 64).",
+      "right": "Small x requires a small K. For a large K, look for a perfect square, or let the reaction go to completion first and then let a small amount come back."
+    },
+    {
+      "wrong": "Making the approximation and never checking it.",
+      "right": "State the 5% test: (x/initial) × 100% must be less than 5%. The check is part of the justification."
+    },
+    {
+      "wrong": "Dropping the x that stands alone (x<sup>2</sup>/(C − x) ≈ 0/C).",
+      "right": "Drop x only where it is added to or subtracted from a much larger number; the x terms in the numerator are what you are solving for."
+    },
+    {
+      "wrong": "Reporting x as the answer.",
+      "right": "Go back to the equilibrium row: the asked-for value may be 2x, or C − x, or C + 2x."
+    },
+    {
+      "wrong": "Putting the initial concentrations, or the change row, into the K expression.",
+      "right": "Only the equilibrium row goes into K."
+    }
+  ],
+  "details": [
+    "Q = 0 when any product in the expression is absent, so the reaction must go forward; Q is effectively infinite when any reactant in the expression is absent, so it must go in reverse.",
+    "Q = K means equilibrium: both reactions continue at equal rates, and the proportions of reactants and products stay constant (not equal).",
+    "The initial row can have any values; only the change row is in the coefficient ratio.",
+    "Solids and pure liquids get no entry in the K expression, so their amounts do not matter (as long as some is present).",
+    "x has the same units as the table: M for K<sub>c</sub>, atm for K<sub>p</sub>.",
+    "Look for a perfect square first: equal total exponents top and bottom, and identical starting terms on each side.",
+    "Take the positive square root; a negative concentration is impossible, and a value of x larger than the initial amount of a reactant is impossible too.",
+    "The small-x approximation needs a small K relative to the initial concentration; as a guide, C/K &gt; 400 for one product pair.",
+    "Apply the 5% test to the smallest value x was dropped from; when the change is 2x, test 2x.",
+    "AP questions are built so that the quadratic formula is not needed; if your setup seems to need it, recheck for a perfect square or for a valid approximation.",
+    "For a very large K, go to completion first with limiting-reactant stoichiometry, then let a small amount come back.",
+    "Check every answer by substituting the equilibrium values into K; the result should equal K to within rounding.",
+    "Equilibrium is reached from either side: starting from products, reactants or a mixture with the same atoms at the same temperature gives the same equilibrium mixture.",
+    "Converting between K<sub>c</sub> and K<sub>p</sub> is not tested; use the one the question gives with the matching quantity."
+  ],
+  "exam": "<p>Multiple-choice questions give K and a mixture and ask which way it shifts (calculate Q and compare), or give the ICE setup and ask which expression is correct (watch the coefficients and the signs), or ask for an equilibrium concentration that works out with a perfect square or the small-x approximation. Some ask which statement about a mixture with Q = K is true: the rates are equal and the concentrations are constant.</p><p>Free-response questions build these steps into a multi-part problem: “Calculate Q and predict the direction”, “Justify your prediction” (state the comparison Q &lt; K or Q &gt; K and what happens to the reactants and products, or which rate is larger), “Calculate the equilibrium concentration of …”. Show each line: the K expression, the ICE table, the substituted expression, the approximation with its justification (K is small; x is less than 5% of the initial value), the value of x, and the final requested concentration. Points are earned for the setup and the reasoning as well as the number, and a correct number with no setup can lose them. Units (M or atm) belong on concentrations and pressures, never on K.</p>",
+  "checks": [
+    {
+      "q": "<p>For a reaction with K<sub>c</sub> = 0.50, a mixture has Q<sub>c</sub> = 2.4. Which statement describes what happens as the mixture approaches equilibrium?</p>",
+      "choices": [
+        "The forward rate exceeds the reverse rate, so products accumulate.",
+        "The reverse rate exceeds the forward rate, so reactants accumulate and Q decreases.",
+        "Nothing happens, because K is a constant."
+      ],
+      "answer": 1,
+      "rationales": [
+        "That would happen when Q &lt; K. Here Q is larger than K: there is too much product.",
+        "Correct. Q &gt; K means too much product compared with equilibrium; the reverse reaction is faster until Q falls to K.",
+        "K is constant, but Q is not equal to it, so the mixture is not at equilibrium and must change until Q = K."
+      ]
+    },
+    {
+      "q": "<p>A flask initially contains 0.40 M SO<sub>3</sub>(g) and nothing else. For 2 SO<sub>3</sub>(g) ⇌ 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g), which expression correctly gives K<sub>c</sub> in terms of x, where x is the equilibrium [O<sub>2</sub>]?</p>",
+      "choices": [
+        "x<sup>2</sup>·x/(0.40 − x)<sup>2</sup>",
+        "(2x)(x)/(0.40 − 2x)",
+        "(2x)<sup>2</sup>(x)/(0.40 − 2x)<sup>2</sup>",
+        "(2x)<sup>2</sup>(x)/(0.40 − x)<sup>2</sup>"
+      ],
+      "answer": 2,
+      "rationales": [
+        "The changes must follow the coefficients: SO<sub>2</sub> forms 2x and SO<sub>3</sub> loses 2x for every x of O<sub>2</sub>.",
+        "The coefficients are also exponents: [SO<sub>2</sub>] and [SO<sub>3</sub>] must be squared.",
+        "Correct. E row: [SO<sub>3</sub>] = 0.40 − 2x, [SO<sub>2</sub>] = 2x, [O<sub>2</sub>] = x; K<sub>c</sub> = [SO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>]/[SO<sub>3</sub>]<sup>2</sup>.",
+        "SO<sub>3</sub> has a coefficient of 2, so it decreases by 2x, not x."
+      ]
+    },
+    {
+      "q": "<p>For X(g) ⇌ Y(g) + Z(g), each choice gives K<sub>c</sub> and the initial [X] (no Y or Z). In which case is the small-x approximation clearly justified?</p>",
+      "choices": [
+        "K<sub>c</sub> = 4.0 × 10<sup>−6</sup>, [X]<sub>0</sub> = 0.50 M",
+        "K<sub>c</sub> = 0.040, [X]<sub>0</sub> = 0.10 M",
+        "K<sub>c</sub> = 50, [X]<sub>0</sub> = 0.10 M"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. x ≈ √((4.0 × 10<sup>−6</sup>)(0.50)) = 1.4 × 10<sup>−3</sup> M, which is 0.28% of 0.50 M, well under 5% (C/K = 1.25 × 10<sup>5</sup>).",
+        "Here the approximation gives x ≈ 0.063 M, which is 63% of 0.10 M: K is not small compared with the concentration.",
+        "With K = 50, products are favored and most of the X reacts; x cannot be small compared with 0.10 M."
+      ]
+    },
+    {
+      "q": "<p>A student uses the small-x approximation, starting from 0.050 M of a reactant, and gets x = 0.0063 M. What should the student conclude?</p>",
+      "choices": [
+        "The approximation is valid because x is a small number.",
+        "The approximation is valid because K must have been less than 1.",
+        "The approximation is not valid, because x is 12.6% of 0.050 M."
+      ],
+      "answer": 2,
+      "rationales": [
+        "“Small” is relative: x must be small compared with the value it was dropped from, not just a small number.",
+        "K &lt; 1 is not enough; K must be small compared with the initial concentration, and the 5% test decides.",
+        "Correct. (0.0063/0.050) × 100% = 12.6% &gt; 5%, so the approximation introduces too much error; the equation must be solved exactly."
+      ]
+    },
+    {
+      "q": "<p>For A(g) + B(g) ⇌ 2 C(g), K<sub>c</sub> = 64. A flask starts with [A] = [B] = 0.20 M and no C. Solving the perfect square gives x = 0.16. What is [C] at equilibrium?</p>",
+      "choices": [
+        "0.16 M",
+        "0.32 M",
+        "0.040 M",
+        "0.026 M"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This is x, not [C]. C has coefficient 2, so [C] = 2x.",
+        "Correct. [C] = 2x = 0.32 M (and [A] = [B] = 0.20 − 0.16 = 0.040 M; check: (0.32)<sup>2</sup>/(0.040)<sup>2</sup> = 64).",
+        "This is [A] (or [B]) at equilibrium, 0.20 − x.",
+        "This comes from squaring x (0.16<sup>2</sup>), which is not a concentration of anything."
+      ]
+    }
+  ],
+  "summary": [
+    "Given K and the initial amounts, the equilibrium amounts follow from one unknown, x, because the changes are tied together by the coefficients.",
+    "First compare Q with K: Q &lt; K, net forward (reactants consumed, products formed); Q &gt; K, net reverse; Q = K, equilibrium with equal forward and reverse rates.",
+    "Build the ICE table in molarity for K<sub>c</sub> (or in atm for K<sub>p</sub>), with changes equal to coefficient × x and signs from the direction; only the E row goes into K.",
+    "If both sides of the K expression are perfect squares, take the square root and solve a linear equation exactly.",
+    "If K is small compared with the initial concentration, replace C − x by C (small-x approximation), solve, and confirm that x is less than 5% of C.",
+    "Finish by calculating the quantity asked for from the E row and checking it by substituting back into K."
+  ]
+}

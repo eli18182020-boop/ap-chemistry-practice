@@ -14,7 +14,7 @@ export function fixtureLesson(topic, opts = {}) {
         figures: [{ type: 'table', alt: 'Pressure and temperature', caption: 'Doubling T doubles P', headers: ['T (K)', 'P (atm)'], rows: [['300', '1.00'], ['600', '2.00']] }],
         callout: { kind: 'key', text: 'Pressure comes from collisions with the walls.' }, covers: [] },
       { heading: 'Counting particles', body: '<p>More particles in the same box means more collisions, so more pressure.</p>', callout: { kind: 'tip', text: 'Always use kelvin.' }, covers: [] },
-      { heading: 'Watch the units', body: '<p>R must match the units of P and V.</p>', callout: { kind: 'warning', text: 'Celsius gives nonsense answers.' }, covers: [] },
+      { heading: 'Watch the units of P<sub>gas</sub>', body: '<p>R must match the units of P and V.</p>', callout: { kind: 'warning', text: 'Celsius gives nonsense answers.' }, covers: [] },
       { heading: 'How the exam asks', body: '<p>Expect a calculation and a particle-level explanation.</p>', callout: { kind: 'exam', text: 'Justify with collisions.' }, covers: [] }
     ],
     equations: [

@@ -36,6 +36,9 @@
 /* strength chips: a dot of the same colour plus the word */
 .rv-str .rv-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
 .rv-str-fading .rv-dot { background: transparent; border: 1.5px solid currentColor; }
+/* the app's green on its pale green is just under 4.5:1 for this small text; mixing in the ink colour darkens it in light mode
+   and lightens it in dark mode, so both pass */
+.rv-str.rv-str-strong { color: color-mix(in srgb, var(--good) 80%, var(--ink)); }
 
 /* the 14-day forecast */
 .rv-fc { padding-bottom: 12px; }
@@ -156,6 +159,14 @@
 .rv-acts-main { margin-top: 0; }
 .rv-end { display: grid; gap: 14px; }
 .rv-end .rv-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0; padding-top: 0; }
+.rv-missed { display: grid; gap: 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+.rv-missed h2 { font-size: 1.05rem; }
+.rv-missed-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.rv-missed-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; }
+.rv-missed-items { margin: 6px 0 0; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: .92rem; }
+.rv-missed-items li { min-width: 0; overflow-wrap: anywhere; }
+.rv-ask { color: var(--ink-2); }
+.rv-points-hint { margin: 0 0 4px; }
 
 /* the home-page card */
 .rv-home { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; border-left: 3px solid var(--accent); }

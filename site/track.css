@@ -1,0 +1,55 @@
+/* The course tracker (track.js): status chips, the Course tracker view (#tracker), its section on the Progress tab, the results
+   note, and the tracker's places in the Learn tab and the Topics view. Colours come from the theme variables, so dark mode follows. */
+.trk-chip { gap: 4px; }
+.trk-chip svg { flex: none; }
+.trk-chip-sm { font-size: .72rem; padding: 1px 7px; }
+.trk-why { color: var(--ink-2); }
+
+/* the Progress tab's section and the view */
+.trk-card { display: grid; gap: 12px; }
+.trk-card > .btn { justify-self: start; }
+.trk-summary { font-weight: 500; }
+.trk-summary-big { font-size: 1.08rem; margin-top: 4px; }
+.trk-learned-units { font-size: .93rem; }
+.trk-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+.trk-rules { margin: 16px 0 4px; }
+.trk-rule-list { display: grid; gap: 8px; padding-left: 18px; font-size: .92rem; }
+.trk-units { display: grid; gap: 10px; }
+.trk-unit { padding: 0; }
+.trk-unit > summary { list-style: none; cursor: pointer; }
+.trk-unit > summary::-webkit-details-marker { display: none; }
+.trk-unit-sum { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(200px, 300px); align-items: center; gap: 8px 14px; padding: 14px 16px; border-radius: var(--radius); }
+.trk-unit-sum:focus-visible { box-shadow: var(--ring); outline: none; }
+.trk-unit-title { display: grid; gap: 2px; min-width: 0; }
+.trk-unit-title b { font-weight: 600; }
+.trk-unit-prog { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; justify-content: flex-end; }
+.trk-unit-prog .trk-count { flex: none; }
+.trk-bar { height: 8px; border-radius: 99px; background: var(--surface-2); border: 1px solid var(--line); overflow: hidden; flex: 1 1 80px; min-width: 60px; }
+.trk-bar > i { display: block; height: 100%; background: var(--good); border-radius: 99px; }
+.trk-unit-body { padding: 0 16px 16px; border-top: 1px solid var(--line); }
+.trk-facts { list-style: none; padding: 10px 0 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.trk-topics { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 8px; }
+.trk-topic { border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; display: grid; gap: 4px; background: var(--surface); }
+.trk-topic-head { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; }
+.trk-topic-head .tid { font-variant-numeric: tabular-nums; color: var(--ink-2); font-size: .86rem; min-width: 2.2em; }
+.trk-tname { font-weight: 500; flex: 1 1 160px; min-width: 0; }
+.trk-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+
+/* the results page and the Learn tab */
+.trk-gain { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.trk-gain p { flex: 1 1 260px; }
+.learn .ln-unit-prog { flex-wrap: wrap; }
+.learn .ln-track { display: inline-flex; }
+.learn .ln-track-why { margin-top: 6px; }
+.learn .ln-tcard .ln-track-why { margin-top: 2px; }
+
+@media (max-width: 640px) {
+  .trk-unit-sum { grid-template-columns: auto minmax(0, 1fr); padding: 12px; }
+  .trk-unit-prog { grid-column: 1 / -1; justify-content: flex-start; }
+  .trk-unit-body { padding: 0 12px 12px; }
+  .trk-unit-sum .unit-sym { width: 40px; height: 40px; font-size: 1rem; }
+}
+@media print {
+  .trk-chip, .trk-bar { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .trk-acts { display: none; }
+}

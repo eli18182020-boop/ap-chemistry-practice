@@ -117,7 +117,8 @@
   // ---------- what the student has done so far ----------
   /** The long-term record. adaptive: the Adaptive tab (see emptyAdaptive); frqLog: { frqId: [attempt] } (see logFrq);
       frqDraft: { frqId: time a draft was started } for free-response work kept in its own "frqw-<id>" document;
-      asked: { topicId: { n (questions asked in the Ask Claude tab that were about this topic), last (ms) } } (see noteAsked). */
+      asked: { topicId: { n (questions asked in the Ask Claude tab that were about this topic), last (ms) } } (see noteAsked);
+      topics: { topicId: { a, c, recent, last (day), lastMiss, fa, fc, and the course tracker's tn, tc, tk, at (see trackInit) } }. */
   function emptyState() { return { v: 1, seen: {}, frqSeen: {}, topics: {}, history: [], seq: 1, prefs: {}, adaptive: emptyAdaptive(), frqLog: {}, frqDraft: {}, asked: {} } }
 
   // ---------- topics the student asked Claude about (the Ask Claude tab targets practice on them) ----------
@@ -649,30 +650,54 @@
   }
 
   // ---------- recording (shared by tests and the practice tabs) ----------
+  /** The course tracker's own answer counts in a topic record (site/track.js reads them; nothing else does). The older fields
+      a, c and recent count a question left blank in a timed test as a miss, which is right for "what to work on" but says nothing
+      about what the student knows, so the tracker keeps its own: tn (answers given, blanks left out; a scored free-response part
+      counts as one answer), tc (of those, right: a part right when it earned every point), tk (the latest up to 8, 1 right,
+      0 wrong, 0.5 a part with some points) and at (ms of the latest answer). A record saved before these existed starts them from
+      a, c and recent (blanks in those cannot be told apart any more). */
+  function trackInit(ts) {
+    if (Array.isArray(ts.tk)) return ts
+    ts.tk = Array.isArray(ts.recent) ? ts.recent.slice(-8) : []
+    ts.tn = Math.max(ts.a || 0, ts.tk.length)
+    ts.tc = Math.min(ts.tn, ts.c || 0)
+    return ts
+  }
+  function trackAnswer(ts, v, now) {
+    trackInit(ts)
+    ts.tn++; if (v === 1) ts.tc++
+    ts.tk.push(v); if (ts.tk.length > 8) ts.tk.shift()
+    if (now) ts.at = now
+  }
   /** One multiple-choice answer into state.seen and the topic statistics. Returns the seen key.
       orig: the chosen choice as an index into the question's own choices (perm-independent), or null/-1 for blank or "show me".
       A bank question answered wrong keeps it as seen[id].la (-1 = blank) until it is answered right, so a results page can say
-      which wrong answer was chosen and why it is wrong (question(…).rationales[la]). */
-  function recordAnswer(state, it, ok, day, orig) {
+      which wrong answer was chosen and why it is wrong (question(…).rationales[la]).
+      blank: the question was left unanswered in a timed test (it still counts as a miss in a, c and recent, but not for the
+      tracker, see trackInit); now: ms of the answer (for the tracker's "last seen"). */
+  function recordAnswer(state, it, ok, day, orig, blank, now) {
     var key = it.gen ? 'g.' + it.gen : it.id, s = state.seen[key] || (state.seen[key] = { n: 0, c: 0 })
     s.n++; if (ok) s.c++; s.last = day; s.lastOk = ok
     if (!it.gen) { if (ok) delete s.la; else s.la = typeof orig === 'number' && orig >= 0 ? orig : -1 }
     var ts = state.topics[it.topic] || (state.topics[it.topic] = { a: 0, c: 0, recent: [] })
     if (!Array.isArray(ts.recent)) ts.recent = []
+    trackInit(ts) // before a and recent change, so an older record starts its tracker counts from what came before
     ts.a++; if (ok) ts.c++; else ts.lastMiss = day
     ts.last = day
     ts.recent.push(ok ? 1 : 0); if (ts.recent.length > 8) ts.recent.shift()
+    if (!blank) trackAnswer(ts, ok ? 1 : 0, now || day * DAY)
     return key
   }
   /** A free-response question was attempted. */
   function markFrqSeen(state, id, day) { var s = state.frqSeen[id] || (state.frqSeen[id] = { n: 0 }); s.n++; s.last = day; return s }
   /** Folds the points of one scored free-response question (fr from frqPoints) into frqSeen and the topic statistics. */
-  function foldFrqScore(state, id, fr, day) {
+  function foldFrqScore(state, id, fr, day, now) {
     var s = state.frqSeen[id] || (state.frqSeen[id] = { n: 1 })
     s.pts = fr.pts; s.max = fr.max
     Object.keys(fr.parts).forEach(function (label) {
       var p = fr.parts[label], ts = state.topics[p.topic] || (state.topics[p.topic] = { a: 0, c: 0, recent: [] })
       if (!Array.isArray(ts.recent)) ts.recent = []
+      trackAnswer(ts, p.pts === p.max ? 1 : p.pts > 0 ? 0.5 : 0, now || day * DAY)
       ts.fa = (ts.fa || 0) + p.max; ts.fc = (ts.fc || 0) + p.pts
       // A free-response part counts toward mastery like one question: right when it earned every point.
       ts.recent.push(p.pts === p.max ? 1 : p.pts > 0 ? 0.5 : 0); if (ts.recent.length > 8) ts.recent.shift()
@@ -699,7 +724,8 @@
     var q = question(item)
     if (!q) return null
     if (ok === undefined || ok === null) ok = pos >= 0 && item.perm[pos] === q.answer
-    var key = recordAnswer(state, item, !!ok, Math.floor((now || Date.now()) / DAY), pos >= 0 ? item.perm[pos] : -1)
+    now = now || Date.now()
+    var key = recordAnswer(state, item, !!ok, Math.floor(now / DAY), pos >= 0 ? item.perm[pos] : -1, false, now)
     return { key: key, ok: !!ok, topic: item.topic, secs: secs || 0 }
   }
   /** Records a free-response question done outside a test (the FRQ tab), the same way a test does: frqSeen (n, last, pts,
@@ -716,24 +742,26 @@
     var full = {}
     f.parts.forEach(function (p) { full[p.label] = p.rubric.map(function (r, k) { return !!(marks[p.label] && marks[p.label][k]) }) })
     var fr = frqPoints(f, full)
-    foldFrqScore(state, id, fr, day)
+    foldFrqScore(state, id, fr, day, now)
     return { entry: logFrq(state, id, fr, now), fr: fr }
   }
 
-  /** Folds a finished session into the long-term record. Returns the history entry. */
+  /** Folds a finished session into the long-term record. Returns the history entry. Its units list is [unit, right, asked,
+      left blank] per unit (the blank count was added for the course tracker; older entries have three numbers). */
   function record(state, session, res, now) {
     now = now || Date.now()
-    var day = Math.floor(now / DAY)
+    var day = Math.floor(now / DAY), blanks = {}
     session.items.forEach(function (it, i) {
       var p = res.per[i]
+      if (p.blank) blanks[it.unit] = (blanks[it.unit] || 0) + 1
       if (p.blank && session.mode !== 'exam') return // an unanswered study question was simply not attempted
-      recordAnswer(state, it, p.ok, day, p.chosen)
+      recordAnswer(state, it, p.ok, day, p.chosen, p.blank, now)
     })
     session.frqs.forEach(function (id) { markFrqSeen(state, id, day) })
     foldFrq(state, session, res, now)
     state.seq = Math.max(state.seq || 1, session.seq || 1) + 1
     var entry = { id: session.id, at: now, kind: session.kind, title: session.title, mode: session.mode, n: res.mcq.n, c: res.mcq.correct, fp: res.frq.pts, fm: res.frq.scoredMax, fn: res.frq.n, pct: res.pct, ap: res.ap, secs: res.secs,
-      units: Object.keys(res.byUnit).map(function (u) { return [+u, res.byUnit[u].c, res.byUnit[u].n] }) }
+      units: Object.keys(res.byUnit).map(function (u) { return [+u, res.byUnit[u].c, res.byUnit[u].n, blanks[u] || 0] }) }
     state.history.push(entry)
     if (state.history.length > 150) state.history.splice(0, state.history.length - 150)
     return entry
@@ -750,7 +778,7 @@
       if (!state.frqSeen[id]) state.frqSeen[id] = { n: 1 }
       if (!fr.scored || session.frqFolded[id]) return
       session.frqFolded[id] = true
-      foldFrqScore(state, id, fr, day)
+      foldFrqScore(state, id, fr, day, now)
       logFrq(state, id, fr, now, session.id) // the per-question attempt log also shows free response scored in a test
     })
     state.history.forEach(function (e) { if (e.id === session.id) { e.fp = res.frq.pts; e.fm = res.frq.scoredMax; e.pct = res.pct; e.ap = res.ap } })

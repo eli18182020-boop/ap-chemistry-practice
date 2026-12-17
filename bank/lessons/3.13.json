@@ -1,0 +1,1192 @@
+{
+  "kind": "lesson",
+  "topic": "3.13",
+  "minutes": 35,
+  "hook": "A sports drink is red because of a dissolved dye, but how much dye is in the bottle? Shine light through the drink and measure how much gets through: the darker the color, the more light is absorbed. The Beer–Lambert law turns that reading into a concentration.",
+  "goals": [
+    "Explain, at the particle level, why absorbance is proportional to concentration and to path length",
+    "Calculate absorbance, molar absorptivity, path length or concentration using A = εbc",
+    "Construct and use a calibration curve to determine the concentration of an unknown solution",
+    "Justify the choice of the wavelength of maximum absorbance for a measurement",
+    "Predict how a laboratory error changes the measured absorbance and the calculated concentration",
+    "Combine Beer–Lambert results with dilution and molar mass to find the amount of a substance in a sample"
+  ],
+  "builds": [
+    "3.7",
+    "3.11",
+    "3.12"
+  ],
+  "sections": [
+    {
+      "heading": "What a spectrophotometer measures",
+      "body": "<p>A colored solution looks colored because its particles absorb some wavelengths of visible light (topic 3.11). A <b>spectrophotometer</b> measures exactly how much. Its parts, in the order the light travels:</p><ol><li>A lamp gives white light.</li><li>A wavelength selector (a prism or grating) lets through just one chosen wavelength.</li><li>That light passes through a small, clear container of the solution, the <b>cuvette</b>. The distance the light travels through the solution is the <b>path length</b>, b, usually 1.00 cm.</li><li>A detector measures how much light comes out the other side.</li></ol><p>The instrument compares the light that comes out with the light that went in and reports the <b>absorbance</b>, A. Absorbance is 0 when no light is absorbed and grows as less light gets through (table). It is a ratio of two light readings, so it has <b>no units</b>.</p><p>Before measuring samples you <b>zero</b> the instrument with a <b>blank</b>: a cuvette filled with the solvent alone (usually distilled water). The cuvette walls and the solvent absorb or reflect a little light too; setting the blank to A = 0 subtracts that, so every later reading comes only from the dissolved species you care about.</p><p>One consequence matters for error questions: the detector cannot tell <i>why</i> light failed to arrive. Light absorbed by the solute, scattered by a fingerprint, or bounced off an air bubble all count the same way, as absorbance.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "How absorbance relates to the fraction of light that gets through. Absorbance 0: 100% transmitted. 0.10: 79%. 0.30: 50%. 0.50: 32%. 1.0: 10%. 2.0: 1%. Each increase of 1 in absorbance cuts the transmitted light by a factor of 10.",
+          "headers": [
+            "Absorbance A",
+            "Light reaching the detector (% transmitted)",
+            "Light absorbed (or lost)"
+          ],
+          "rows": [
+            [
+              "0",
+              "100%",
+              "0%"
+            ],
+            [
+              "0.10",
+              "79%",
+              "21%"
+            ],
+            [
+              "0.30",
+              "50%",
+              "50%"
+            ],
+            [
+              "0.50",
+              "32%",
+              "68%"
+            ],
+            [
+              "1.0",
+              "10%",
+              "90%"
+            ],
+            [
+              "2.0",
+              "1%",
+              "99%"
+            ]
+          ],
+          "caption": "Absorbance grows as less light gets through. You will not need this conversion on the exam; it just shows what an absorbance number means."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Absorbance has no units. Any light that does not reach the detector is counted as absorbed."
+      },
+      "covers": [
+        "3.13.A.1"
+      ]
+    },
+    {
+      "heading": "Why absorbance depends on how many particles the light meets",
+      "body": "<p>Zoom in to the particles. The beam is a stream of photons crossing the cuvette. Each time a photon passes close to an absorbing particle (a dye molecule, a Cu<sup>2+</sup> ion), there is a certain chance that the particle absorbs it. So the amount of light absorbed depends on <b>how many absorbing particles the beam meets</b> on its way through.</p><p>Two things change that number (picture):</p><ul><li><b>Concentration, c.</b> Double the moles of solute per liter and every slice of the solution holds twice as many absorbing particles. The beam meets twice as many, and the absorbance doubles.</li><li><b>Path length, b.</b> Keep the concentration but use a cuvette twice as wide. The beam travels through twice as much solution and again meets twice as many particles: absorbance doubles.</li></ul><p>(The three boxes are drawn the same size; read each one as the particles that lie in the beam's path. In the third box there are twice as many because the path is twice as long.)</p><p>So A is directly proportional to c and directly proportional to b. The solvent's water molecules do not count: they do not absorb at the chosen wavelength, and the blank has already subtracted anything they do.</p><p>A third factor does not depend on how many particles there are, but on what kind they are and on the light: how good each particle is at absorbing photons of that particular wavelength. That is the molar absorptivity, next.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Three boxes, each showing the absorbing particles in the path of the light beam (water molecules not drawn). Box 1, concentration c and path length b: the beam meets 4 dye particles. Box 2, concentration 2c and the same path length: the beam meets 8 dye particles. Box 3, concentration c but path length 2b: the beam travels twice as far and also meets 8 dye particles. Doubling either concentration or path length doubles the absorbers met, and doubles the absorbance.",
+          "atoms": {
+            "D": {
+              "label": "dye",
+              "size": 1.0,
+              "tone": 4
+            }
+          },
+          "boxes": [
+            {
+              "title": "c, path b: meets 4",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "D"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "2c, path b: meets 8",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "D"
+                  ],
+                  "n": 8
+                }
+              ]
+            },
+            {
+              "title": "c, path 2b: meets 8",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "D"
+                  ],
+                  "n": 8
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Concentration and path length both set the number of absorbing particles in the light path; absorbance is proportional to that number."
+      },
+      "covers": [
+        "3.13.A.1"
+      ]
+    },
+    {
+      "heading": "Molar absorptivity: how strongly one kind of particle absorbs",
+      "body": "<p>The <b>molar absorptivity</b>, ε (epsilon), measures how strongly a particular species absorbs light of a particular wavelength. It is a property of the substance and the wavelength, not of the amount: a 1 M solution and a 0.001 M solution of the same dye have the same ε at 504 nm. Its usual units are M<sup>−1</sup>·cm<sup>−1</sup>, chosen so that ε × b (cm) × c (M) comes out with no units, like A.</p><p>Why does ε depend on wavelength? Absorbing a visible photon is an electronic transition (topic 3.11), and a photon is absorbed only when its energy fits the molecule's energy gap. Wavelengths that fit well are absorbed strongly (large ε); wavelengths that fit poorly are hardly absorbed at all (small ε). An intensely colored dye can have ε of tens of thousands of M<sup>−1</sup>·cm<sup>−1</sup> at its best wavelength, while pale blue hydrated Cu<sup>2+</sup> has an ε of only about 12 M<sup>−1</sup>·cm<sup>−1</sup>.</p><p>Plot absorbance against wavelength for one solution and you get its <b>absorption spectrum</b> (graph). Because b and c are the same everywhere on this graph, its shape is the shape of ε versus wavelength. This red dye absorbs most strongly at 504 nm, blue-green light, and transmits red light, which is why it looks red. The peak is the <b>wavelength of maximum absorbance</b>, λ<sub>max</sub>.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Absorption spectrum of a 2.00 × 10^−5 M solution of a red dye in a 1.00 cm cuvette: absorbance versus wavelength from 380 to 700 nm. Absorbance is near zero below 420 nm, rises to a maximum of 0.500 at 504 nm (blue-green light) and falls back to near zero above 600 nm. At 440 nm the absorbance is only about 0.14.",
+          "xLabel": "Wavelength (nm)",
+          "yLabel": "Absorbance",
+          "x": {
+            "min": 380,
+            "max": 700,
+            "ticks": [
+              400,
+              450,
+              500,
+              550,
+              600,
+              650,
+              700
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 0.6,
+            "ticks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6
+            ]
+          },
+          "series": [
+            {
+              "name": "Red dye, 2.00 × 10<sup>−5</sup> M",
+              "pts": [
+                [
+                  380,
+                  0.004
+                ],
+                [
+                  390,
+                  0.009
+                ],
+                [
+                  400,
+                  0.017
+                ],
+                [
+                  410,
+                  0.032
+                ],
+                [
+                  420,
+                  0.055
+                ],
+                [
+                  430,
+                  0.09
+                ],
+                [
+                  440,
+                  0.139
+                ],
+                [
+                  450,
+                  0.201
+                ],
+                [
+                  460,
+                  0.273
+                ],
+                [
+                  470,
+                  0.348
+                ],
+                [
+                  480,
+                  0.418
+                ],
+                [
+                  490,
+                  0.47
+                ],
+                [
+                  500,
+                  0.498
+                ],
+                [
+                  510,
+                  0.494
+                ],
+                [
+                  520,
+                  0.462
+                ],
+                [
+                  530,
+                  0.405
+                ],
+                [
+                  540,
+                  0.333
+                ],
+                [
+                  550,
+                  0.258
+                ],
+                [
+                  560,
+                  0.188
+                ],
+                [
+                  570,
+                  0.128
+                ],
+                [
+                  580,
+                  0.082
+                ],
+                [
+                  590,
+                  0.05
+                ],
+                [
+                  600,
+                  0.028
+                ],
+                [
+                  610,
+                  0.015
+                ],
+                [
+                  620,
+                  0.007
+                ],
+                [
+                  630,
+                  0.004
+                ],
+                [
+                  640,
+                  0.002
+                ],
+                [
+                  650,
+                  0.001
+                ],
+                [
+                  660,
+                  0.0
+                ],
+                [
+                  670,
+                  0.0
+                ],
+                [
+                  680,
+                  0.0
+                ],
+                [
+                  690,
+                  0.0
+                ],
+                [
+                  700,
+                  0.0
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 504,
+              "y": 0.5,
+              "text": "λ<sub>max</sub> = 504 nm"
+            },
+            {
+              "x": 440,
+              "y": 0.139,
+              "text": "440 nm"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "ε depends on the identity of the absorbing species and on the wavelength; it does not depend on concentration or path length."
+      },
+      "covers": [
+        "3.13.A.1"
+      ]
+    },
+    {
+      "heading": "Choosing the wavelength: λ<sub>max</sub> for maximum sensitivity",
+      "body": "<p>In a real experiment you pick one wavelength and one cuvette and keep both the same for every measurement. Then ε and b are constants, and the only thing that can change the absorbance is the concentration: <b>A is proportional to c alone</b>. Which wavelength should you pick? Set the spectrophotometer to <b>λ<sub>max</sub></b>, the wavelength where the species absorbs most strongly.</p><p>The graph shows why. At 504 nm (λ<sub>max</sub>) the absorbance rises steeply with concentration; at 440 nm the same solutions give a much flatter line, about 3.6 times shallower. A steep line means a small change in concentration produces a large, easily measured change in absorbance: the measurement is more <b>sensitive</b>, and the instrument's small reading errors (±0.002 in A, say) translate into smaller errors in c. On the flat line, the same ±0.002 is a much bigger fraction of the signal.</p><p>A second advantage: the top of the peak is nearly flat, so if the instrument's wavelength setting drifts by a nanometer or two, ε barely changes. On the steep side of the peak, a small wavelength drift changes ε, and the readings, noticeably.</p><p>The color rule from topic 3.11 tells you roughly where λ<sub>max</sub> will be: a solution absorbs most strongly the color <i>complementary</i> to the one it shows. A red solution is measured with blue-green light; a blue solution with orange-red light. Measuring a blue solution with blue light would give almost no absorbance.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Calibration lines for the red dye at two wavelengths, absorbance versus concentration from 0 to 2.0 × 10^−5 M in a 1.00 cm cuvette. At 504 nm (the maximum) the line is steep: absorbance 0.500 at 2.0 × 10^−5 M, slope 2.50 × 10^4 per M. At 440 nm the line is much shallower: absorbance 0.139 at 2.0 × 10^−5 M. The same change in concentration produces about 3.6 times as large a change in absorbance at 504 nm.",
+          "xLabel": "Concentration (× 10<sup>−5</sup> M)",
+          "yLabel": "Absorbance",
+          "x": {
+            "min": 0,
+            "max": 2.0,
+            "ticks": [
+              0,
+              0.5,
+              1.0,
+              1.5,
+              2.0
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 0.6,
+            "ticks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6
+            ]
+          },
+          "series": [
+            {
+              "name": "at 504 nm (λ<sub>max</sub>)",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.25
+                ],
+                [
+                  2.0,
+                  0.5
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "at 440 nm",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  1.0,
+                  0.07
+                ],
+                [
+                  2.0,
+                  0.139
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "Justify λmax this way: at the wavelength of maximum absorbance, absorbance changes most for a given change in concentration, so the measurement is most sensitive."
+      },
+      "covers": [
+        "3.13.A.2"
+      ]
+    },
+    {
+      "heading": "The calibration curve: turning absorbance into concentration",
+      "body": "<p>You usually do not know ε ahead of time, and every instrument is a little different. So instead of trusting a textbook value, you let known solutions tell you how this instrument responds. This is a <b>calibration curve</b> (also called a standard curve or Beer's-law plot):</p><ol><li>Find λ<sub>max</sub> from an absorption spectrum and set the instrument to it.</li><li>Zero the instrument with the blank.</li><li>Prepare several <b>standard solutions</b> of accurately known concentration, usually by dilution of a stock solution (M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>, topic 3.7). Rinse the cuvette with each solution before filling it.</li><li>Measure the absorbance of each standard in the same cuvette (or matched cuvettes) at the same wavelength.</li><li>Plot A (y-axis) against c (x-axis) and draw the best-fit straight line. Since A = (εb)c, the line passes through (or very near) the origin and its <b>slope is εb</b>.</li><li>Measure the unknown under the same conditions and find its concentration from the line: c = A/slope, or read it off the graph.</li></ol><p>With the data in the table, the best-fit line is A = (2.492 × 10<sup>4</sup> M<sup>−1</sup>)c + 0.0014, so the unknown's absorbance of 0.441 corresponds to 1.76 × 10<sup>−5</sup> M. Because b = 1.00 cm, the slope also gives ε = 2.49 × 10<sup>4</sup> M<sup>−1</sup>·cm<sup>−1</sup>.</p><p>Two rules keep the answer trustworthy. The unknown must fall <b>within the range of the standards</b>: at high absorbance (often above about 1) very little light reaches the detector and the straight-line relationship is no longer reliable. If the unknown absorbs too strongly, dilute it by a known factor, measure the diluted solution, and multiply the concentration you find by the dilution factor.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Data for the calibration standards and the unknown: concentrations 0.500, 1.00, 1.50, 2.00, 2.50 × 10^−5 M give absorbances 0.127, 0.248, 0.377, 0.500, 0.624; the unknown gives 0.441.",
+          "headers": [
+            "Solution",
+            "Concentration (M)",
+            "Absorbance at 504 nm"
+          ],
+          "rows": [
+            [
+              "blank (water)",
+              "0",
+              "0.000 (set)"
+            ],
+            [
+              "standard 1",
+              "5.00 × 10<sup>−6</sup>",
+              "0.127"
+            ],
+            [
+              "standard 2",
+              "1.00 × 10<sup>−5</sup>",
+              "0.248"
+            ],
+            [
+              "standard 3",
+              "1.50 × 10<sup>−5</sup>",
+              "0.377"
+            ],
+            [
+              "standard 4",
+              "2.00 × 10<sup>−5</sup>",
+              "0.500"
+            ],
+            [
+              "standard 5",
+              "2.50 × 10<sup>−5</sup>",
+              "0.624"
+            ],
+            [
+              "unknown (sports drink)",
+              "?",
+              "0.441"
+            ]
+          ]
+        },
+        {
+          "type": "xy",
+          "alt": "Calibration curve for a red dye at 504 nm in a 1.00 cm cuvette. Five standards: 0.500 × 10^−5 M, A = 0.127; 1.00 × 10^−5 M, A = 0.248; 1.50 × 10^−5 M, A = 0.377; 2.00 × 10^−5 M, A = 0.500; 2.50 × 10^−5 M, A = 0.624. The best-fit line passes almost through the origin with slope 2.49 × 10^4 per M. The unknown, with A = 0.441, is read from the line at a concentration of 1.76 × 10^−5 M.",
+          "xLabel": "Concentration of dye (× 10<sup>−5</sup> M)",
+          "yLabel": "Absorbance at 504 nm",
+          "x": {
+            "min": 0,
+            "max": 3.0,
+            "ticks": [
+              0,
+              0.5,
+              1.0,
+              1.5,
+              2.0,
+              2.5,
+              3.0
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 0.8,
+            "ticks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8
+            ]
+          },
+          "series": [
+            {
+              "name": "Standards",
+              "pts": [
+                [
+                  0.5,
+                  0.127
+                ],
+                [
+                  1.0,
+                  0.248
+                ],
+                [
+                  1.5,
+                  0.377
+                ],
+                [
+                  2.0,
+                  0.5
+                ],
+                [
+                  2.5,
+                  0.624
+                ]
+              ],
+              "mode": "points"
+            },
+            {
+              "name": "Best-fit line",
+              "pts": [
+                [
+                  0,
+                  0.0014
+                ],
+                [
+                  2.8,
+                  0.6992
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "marks": [
+            {
+              "x": 1.764,
+              "y": 0.441,
+              "text": "unknown: A = 0.441"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "The calibration line gives the concentration of the solution in the cuvette. If you diluted the sample first, multiply by the dilution factor to get the original concentration."
+      },
+      "covers": [
+        "3.13.A.2",
+        "3.13.A.1"
+      ]
+    },
+    {
+      "heading": "Lab errors: which way do they push the answer?",
+      "body": "<p>AP questions love to describe a mistake and ask whether the calculated concentration is too high, too low or unaffected. You never need to memorize a list if you follow the same chain every time:</p><ol><li>What does the error do physically: change the <b>number of absorbing particles</b> in the light path (dilution, evaporation, path length), change <b>how well each particle absorbs</b> (wavelength, so ε), or <b>stop light reaching the detector</b> for some other reason (smudges, scratches, bubbles)?</li><li>So is the measured absorbance higher or lower than it should be?</li><li>The concentration is read from the calibration line, c = A/(εb), so c moves in the same direction as A.</li><li>Carry the error through any later calculation (moles, mass, percent).</li></ol><p>For example, water droplets left in a freshly rinsed cuvette dilute the unknown. The beam meets fewer absorbing particles, A is too low, and the concentration read from the calibration curve is too low. A fingerprint does the opposite: it scatters light that never reaches the detector, the instrument counts that light as absorbed, A is too high, and so is c.</p><p>Be careful with the wavelength. If the standards <i>and</i> the unknown are all measured at the same wavelength that is not λ<sub>max</sub>, the calibration line is simply shallower: the concentration is still found correctly, but less precisely (lower sensitivity). The concentration is wrong only if the unknown is measured at a different wavelength from the standards.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Common laboratory errors and their effects. Water droplets left in the cuvette dilute the sample: fewer absorbing particles in the path, absorbance too low, calculated concentration too low. Fingerprints, smudges or scratches on the cuvette scatter light: absorbance too high, concentration too high. An air bubble in the light path scatters light: absorbance too high, concentration too high. Unknown measured at a different wavelength from the standards, away from the maximum: smaller molar absorptivity, absorbance too low, concentration too low. A wider cuvette for the unknown than for the standards: longer path, absorbance too high, concentration too high. Sample left uncovered so some solvent evaporates: more concentrated, absorbance too high, concentration too high.",
+          "headers": [
+            "Error",
+            "What happens to the light or the particles",
+            "Measured A",
+            "Calculated c"
+          ],
+          "rows": [
+            [
+              "Water droplets left in the cuvette before adding the sample",
+              "sample is diluted: fewer absorbing particles in the path",
+              "too low",
+              "too low"
+            ],
+            [
+              "Fingerprints, smudges or scratches on the cuvette",
+              "light is scattered or blocked and counted as absorbed",
+              "too high",
+              "too high"
+            ],
+            [
+              "Air bubble in the light path",
+              "light is scattered away from the detector",
+              "too high",
+              "too high"
+            ],
+            [
+              "Unknown measured at a wavelength other than the one used for the standards (off λ<sub>max</sub>)",
+              "ε is smaller at that wavelength",
+              "too low",
+              "too low"
+            ],
+            [
+              "Wider cuvette used for the unknown than for the standards",
+              "longer path b: more particles met",
+              "too high",
+              "too high"
+            ],
+            [
+              "Uncovered sample loses some solvent by evaporation",
+              "sample becomes more concentrated",
+              "too high",
+              "too high (than the original)"
+            ]
+          ],
+          "caption": "Chain to write every time: error → particles in the path or light reaching the detector → A → c read from the calibration line."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Rinsing the cuvette with a little of the solution you are about to measure (not with water) is the correct technique; it prevents the dilution error."
+      },
+      "covers": [
+        "3.13.A.1",
+        "3.13.A.2"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Beer–Lambert law: A = εbc",
+      "eq": "A = εbc",
+      "meaning": "A = absorbance (no units); ε = molar absorptivity of the species at the chosen wavelength (M<sup>−1</sup>·cm<sup>−1</sup>); b = path length of the light through the solution (cm, usually 1.00 cm); c = molar concentration of the absorbing species (M = mol/L)",
+      "why": "<p>Build it from the particle picture. The light absorbed depends on how many absorbing particles the beam meets. That number is proportional to how crowded the particles are (c) and to how far the light travels through them (b), so A ∝ c and A ∝ b, which together give A ∝ bc. (Two direct proportions multiply: doubling c and doubling b together quadruples the number of particles met.)</p><p>To turn a proportion into an equation you need a constant, and the constant must capture what the proportion leaves out: how good this particular species is at absorbing this particular wavelength. That constant is ε, so A = εbc. Finally, check the units: (M<sup>−1</sup>·cm<sup>−1</sup>)(cm)(M) = no units, matching the unitless A. The graph shows the law as a family of straight lines through the origin: a 2.00 cm cuvette gives a line twice as steep as a 1.00 cm cuvette, because at every concentration the beam meets twice as many particles.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Absorbance versus concentration for a species with ε = 1.50 × 10^4 per M per cm, in two cuvettes. With a 1.00 cm path the line rises from 0 to 0.600 at 4.0 × 10^−5 M. With a 2.00 cm path the line is twice as steep, reaching 0.600 already at 2.0 × 10^−5 M and 1.20 at 4.0 × 10^−5 M. Both lines pass through the origin.",
+          "xLabel": "Concentration (× 10<sup>−5</sup> M)",
+          "yLabel": "Absorbance",
+          "x": {
+            "min": 0,
+            "max": 4,
+            "ticks": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1.2,
+            "ticks": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1.0,
+              1.2
+            ]
+          },
+          "series": [
+            {
+              "name": "b = 1.00 cm",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  1,
+                  0.15
+                ],
+                [
+                  2,
+                  0.3
+                ],
+                [
+                  3,
+                  0.45
+                ],
+                [
+                  4,
+                  0.6
+                ]
+              ],
+              "mode": "line+points"
+            },
+            {
+              "name": "b = 2.00 cm",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  1,
+                  0.3
+                ],
+                [
+                  2,
+                  0.6
+                ],
+                [
+                  3,
+                  0.9
+                ],
+                [
+                  4,
+                  1.2
+                ]
+              ],
+              "mode": "line+points",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Applies to dilute solutions of one absorbing species at one wavelength, measured after zeroing with a blank. It works best for absorbances between about 0.1 and 1; at high concentrations or very high absorbance the plot curves and the law is no longer reliable. If several species absorb at the chosen wavelength, their absorbances add, and A = εbc for one species alone does not apply.",
+      "forms": [
+        "c = A/(εb)",
+        "ε = A/(bc)",
+        "b = A/(εc)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Find c: a solution has A = 0.540 at 630 nm in a 1.00 cm cuvette. The species has ε = 1.20 × 10<sup>4</sup> M<sup>−1</sup>·cm<sup>−1</sup> at this wavelength. What is its concentration?</p>",
+          "setup": "c = A/(εb) = 0.540/[(1.20 × 10<sup>4</sup> M<sup>−1</sup>·cm<sup>−1</sup>)(1.00 cm)]",
+          "result": "c = 4.50 × 10<sup>−5</sup> M"
+        },
+        {
+          "situation": "<p>Find ε: a 3.00 × 10<sup>−4</sup> M solution in a 1.00 cm cuvette has A = 0.375. What is ε?</p>",
+          "setup": "ε = A/(bc) = 0.375/[(1.00 cm)(3.00 × 10<sup>−4</sup> M)]",
+          "result": "ε = 1.25 × 10<sup>3</sup> M<sup>−1</sup>·cm<sup>−1</sup>"
+        },
+        {
+          "situation": "<p>Find A, with a different cuvette: a 0.0500 M Cu<sup>2+</sup> solution (ε = 12.0 M<sup>−1</sup>·cm<sup>−1</sup> at 800 nm) is placed in a 2.00 cm cuvette. What absorbance is expected?</p>",
+          "setup": "A = εbc = (12.0 M<sup>−1</sup>·cm<sup>−1</sup>)(2.00 cm)(0.0500 M)",
+          "result": "A = 1.20"
+        },
+        {
+          "situation": "<p>Find b: a solution with c = 2.00 × 10<sup>−5</sup> M and ε = 2.50 × 10<sup>4</sup> M<sup>−1</sup>·cm<sup>−1</sup> shows A = 0.250. What is the path length?</p>",
+          "setup": "b = A/(εc) = 0.250/[(2.50 × 10<sup>4</sup> M<sup>−1</sup>·cm<sup>−1</sup>)(2.00 × 10<sup>−5</sup> M)]",
+          "result": "b = 0.500 cm"
+        },
+        {
+          "situation": "<p>Concentration to grams: a dye (molar mass 496 g/mol, ε = 1.50 × 10<sup>4</sup> M<sup>−1</sup>·cm<sup>−1</sup>) gives A = 0.360 in a 1.00 cm cuvette. How many milligrams of dye are in 250. mL of this solution?</p>",
+          "setup": "c = 0.360/[(1.50 × 10<sup>4</sup> M<sup>−1</sup>·cm<sup>−1</sup>)(1.00 cm)] = 2.40 × 10<sup>−5</sup> M;  mass = (2.40 × 10<sup>−5</sup> mol/L)(0.250 L)(496 g/mol)",
+          "result": "mass = 2.98 × 10<sup>−3</sup> g = 2.98 mg"
+        },
+        {
+          "situation": "<p>With a dilution (AP style): 5.00 mL of a concentrated Cu<sup>2+</sup> solution is diluted to 25.00 mL. The diluted solution has A = 0.420 in a 1.00 cm cuvette (ε = 12.0 M<sup>−1</sup>·cm<sup>−1</sup>). What was the original concentration?</p>",
+          "setup": "c<sub>diluted</sub> = 0.420/[(12.0 M<sup>−1</sup>·cm<sup>−1</sup>)(1.00 cm)] = 0.0350 M;  M<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>/V<sub>1</sub> = (0.0350 M)(25.00 mL)/(5.00 mL)",
+          "result": "original concentration = 0.175 M"
+        }
+      ]
+    },
+    {
+      "name": "Calibration line: A = (slope) × c, with slope = εb",
+      "eq": "A = (εb)c, so c<sub>unknown</sub> = A<sub>unknown</sub>/slope",
+      "meaning": "slope = εb, the slope of the best-fit line of A (y-axis) against c (x-axis) for the standards (M<sup>−1</sup>); A<sub>unknown</sub> = absorbance of the unknown at the same wavelength in the same cuvette; c<sub>unknown</sub> in M",
+      "why": "<p>In one experiment the wavelength and cuvette never change, so ε and b are fixed numbers. Group them: A = (εb) × c. That has exactly the form y = mx, a straight line through the origin with slope m = εb. So if you plot A against c for your standards, the points fall on a line, and the slope of that line <i>is</i> εb for this species, this wavelength and this cuvette.</p><p>That is why a calibration curve works even when you do not know ε: the standards measure the slope for you. Any unknown measured the same way must sit on the same line, so its concentration is c = A/slope. If the best-fit line has a small intercept (from tiny blank errors), use the full equation of the line, c = (A − intercept)/slope. Dividing the slope by b also gives ε.</p>",
+      "when": "Valid only for unknowns measured at the same wavelength, in the same (or a matched) cuvette, and with the same blank as the standards, and only for absorbances within the range of the standards. Outside that range, dilute and remeasure.",
+      "forms": [
+        "slope = ΔA/Δc = εb",
+        "ε = slope/b",
+        "c = (A − intercept)/slope (best-fit line with an intercept)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Slope from two standards: standards of 1.00 × 10<sup>−4</sup> M and 4.00 × 10<sup>−4</sup> M give A = 0.120 and 0.480 (1.00 cm cuvette). Find the slope and ε.</p>",
+          "setup": "slope = (0.480 − 0.120)/(4.00 × 10<sup>−4</sup> M − 1.00 × 10<sup>−4</sup> M);  ε = slope/(1.00 cm)",
+          "result": "slope = 1.20 × 10<sup>3</sup> M<sup>−1</sup>; ε = 1.20 × 10<sup>3</sup> M<sup>−1</sup>·cm<sup>−1</sup>"
+        },
+        {
+          "situation": "<p>Unknown from the slope: with that slope, an unknown gives A = 0.300. What is its concentration?</p>",
+          "setup": "c = A/slope = 0.300/(1.20 × 10<sup>3</sup> M<sup>−1</sup>)",
+          "result": "c = 2.50 × 10<sup>−4</sup> M"
+        },
+        {
+          "situation": "<p>Best-fit line with an intercept: a calculator gives the line A = (2.492 × 10<sup>4</sup> M<sup>−1</sup>)c + 0.0014. An unknown reads A = 0.441. Find c.</p>",
+          "setup": "c = (0.441 − 0.0014)/(2.492 × 10<sup>4</sup> M<sup>−1</sup>)",
+          "result": "c = 1.76 × 10<sup>−5</sup> M"
+        },
+        {
+          "situation": "<p>Out of range: the highest standard has A = 0.624 but the unknown reads 1.85. The student dilutes 2.00 mL of unknown to 10.00 mL and gets A = 0.372 with the line A = (2.492 × 10<sup>4</sup> M<sup>−1</sup>)c + 0.0014. Find the original concentration.</p>",
+          "setup": "c<sub>diluted</sub> = (0.372 − 0.0014)/(2.492 × 10<sup>4</sup> M<sup>−1</sup>);  c<sub>original</sub> = c<sub>diluted</sub> × (10.00 mL/2.00 mL)",
+          "result": "c<sub>diluted</sub> = 1.49 × 10<sup>−5</sup> M; c<sub>original</sub> = 7.44 × 10<sup>−5</sup> M"
+        }
+      ]
+    },
+    {
+      "name": "Proportion form: A<sub>1</sub>/c<sub>1</sub> = A<sub>2</sub>/c<sub>2</sub>",
+      "eq": "A<sub>1</sub>/A<sub>2</sub> = (b<sub>1</sub>c<sub>1</sub>)/(b<sub>2</sub>c<sub>2</sub>); with the same cuvette, A<sub>1</sub>/A<sub>2</sub> = c<sub>1</sub>/c<sub>2</sub>",
+      "meaning": "subscripts 1 and 2 label two solutions of the same species measured at the same wavelength (same ε); A = absorbance; b = path length (cm); c = concentration (M)",
+      "why": "<p>Write the law for each solution: A<sub>1</sub> = εb<sub>1</sub>c<sub>1</sub> and A<sub>2</sub> = εb<sub>2</sub>c<sub>2</sub>. Divide the first by the second. The ε cancels because it is the same species at the same wavelength, leaving A<sub>1</sub>/A<sub>2</sub> = b<sub>1</sub>c<sub>1</sub>/(b<sub>2</sub>c<sub>2</sub>). In the same cuvette b cancels too: A<sub>1</sub>/A<sub>2</sub> = c<sub>1</sub>/c<sub>2</sub>.</p><p>This is the fastest route when you have one standard and one unknown, and it is the logic behind every \"what happens if\" question: double c, double A; halve b, halve A; a solution with 75% of the absorbance has 75% of the concentration. No ε needed.</p>",
+      "when": "Only for the same absorbing species at the same wavelength (so ε cancels), within the linear range. It cannot compare two different substances, or one substance at two wavelengths.",
+      "forms": [
+        "c<sub>2</sub> = c<sub>1</sub>(A<sub>2</sub>/A<sub>1</sub>) (same cuvette)",
+        "A<sub>2</sub> = A<sub>1</sub>(b<sub>2</sub>/b<sub>1</sub>) (same solution, different cuvette)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>One standard, one unknown: a 0.0200 M standard has A = 0.380; the unknown has A = 0.285 in the same cuvette. Find the unknown's concentration.</p>",
+          "setup": "c<sub>2</sub> = (0.0200 M)(0.285/0.380)",
+          "result": "c<sub>2</sub> = 0.0150 M"
+        },
+        {
+          "situation": "<p>Change the cuvette: a solution reads A = 0.240 in a 1.00 cm cuvette. What will it read in a 0.500 cm cuvette?</p>",
+          "setup": "A<sub>2</sub> = (0.240)(0.500 cm/1.00 cm)",
+          "result": "A<sub>2</sub> = 0.120"
+        },
+        {
+          "situation": "<p>Dilution predicted: a solution with A = 0.660 is diluted with an equal volume of water (concentration halved). Predict the new absorbance.</p>",
+          "setup": "A<sub>2</sub> = (0.660)(c/2)/c",
+          "result": "A<sub>2</sub> = 0.330"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "spectrophotometer",
+      "def": "An instrument that passes light of one selected wavelength through a sample and measures how much is absorbed."
+    },
+    {
+      "term": "absorbance (A)",
+      "def": "A unitless measure of how much light a sample removes from the beam; 0 means none, and it grows as less light reaches the detector."
+    },
+    {
+      "term": "transmittance",
+      "def": "The fraction (or percent) of the light that passes through the sample to the detector."
+    },
+    {
+      "term": "cuvette",
+      "def": "The small, transparent container that holds the solution in the light path of a spectrophotometer."
+    },
+    {
+      "term": "path length (b)",
+      "def": "The distance the light travels through the solution, usually 1.00 cm."
+    },
+    {
+      "term": "molar absorptivity (ε)",
+      "def": "A constant for a given species at a given wavelength that measures how strongly it absorbs; units M<sup>−1</sup>·cm<sup>−1</sup>."
+    },
+    {
+      "term": "blank",
+      "def": "A cuvette of the solvent alone, used to set the absorbance to zero so that readings come only from the solute."
+    },
+    {
+      "term": "absorption spectrum",
+      "def": "A graph of absorbance against wavelength for one solution; its peak is the wavelength of maximum absorbance."
+    },
+    {
+      "term": "wavelength of maximum absorbance (λ<sub>max</sub>)",
+      "def": "The wavelength at which a species absorbs most strongly; measurements are made there for maximum sensitivity."
+    },
+    {
+      "term": "standard solution",
+      "def": "A solution whose concentration is accurately known, used to build a calibration curve."
+    },
+    {
+      "term": "calibration curve",
+      "def": "A graph of absorbance against concentration for standard solutions; its best-fit line (slope εb) converts an unknown's absorbance into concentration."
+    },
+    {
+      "term": "sensitivity",
+      "def": "How much the measured signal changes for a given change in concentration; for Beer–Lambert measurements, the slope εb."
+    }
+  ],
+  "examples": [
+    {
+      "title": "How much dye is in a sports drink?",
+      "problem": "<p>A student measures five red-dye standards and a sports drink at 504 nm in a 1.00 cm cuvette (data in the table in the calibration section). The best-fit line is A = (2.492 × 10<sup>4</sup> M<sup>−1</sup>)c + 0.0014. The drink gives A = 0.441. (a) What is the concentration of dye in the drink? (b) What is ε for the dye at 504 nm? (c) The dye's molar mass is 496 g/mol. What mass of dye, in mg, is in a 500. mL bottle?</p>",
+      "steps": [
+        "<p>Plan. What do I know? The calibration line (slope and intercept) and the unknown's absorbance. What do I need? c, then ε, then mass. Which relationships? c from the line; ε = slope/b; mass = c × V × molar mass.</p>",
+        "<p>(a) Solve the line for c: c = (A − intercept)/slope = (0.441 − 0.0014)/(2.492 × 10<sup>4</sup> M<sup>−1</sup>) = 1.76 × 10<sup>−5</sup> M. Check: 0.441 lies between the standards' 0.377 and 0.500, so the result (between 1.50 and 2.00 × 10<sup>−5</sup> M) is inside the calibrated range.</p>",
+        "<p>(b) The slope is εb, and b = 1.00 cm, so ε = (2.49 × 10<sup>4</sup> M<sup>−1</sup>)/(1.00 cm) = 2.49 × 10<sup>4</sup> M<sup>−1</sup>·cm<sup>−1</sup>.</p>",
+        "<p>(c) Moles of dye in the bottle: (1.76 × 10<sup>−5</sup> mol/L)(0.500 L) = 8.82 × 10<sup>−6</sup> mol. Mass: (8.82 × 10<sup>−6</sup> mol)(496 g/mol) = 4.37 × 10<sup>−3</sup> g = 4.37 mg.</p>"
+      ],
+      "answer": "(a) 1.76 × 10<sup>−5</sup> M; (b) 2.49 × 10<sup>4</sup> M<sup>−1</sup>·cm<sup>−1</sup>; (c) 4.37 mg of dye."
+    },
+    {
+      "title": "Choosing the wavelength and handling a too-concentrated sample",
+      "problem": "<p>A blue solution of Cu<sup>2+</sup> from a dissolved brass sample is to be analyzed. A diluted portion gives the absorption spectrum shown. (a) Which wavelength should be used, and why? (b) Undiluted, the solution's absorbance is far above the highest standard, so the student dilutes 5.00 mL of it to 25.00 mL. The diluted solution has A = 0.420 at the chosen wavelength in a 1.00 cm cuvette, and ε = 12.0 M<sup>−1</sup>·cm<sup>−1</sup> there. Find the Cu<sup>2+</sup> concentration of the original solution.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Absorption spectrum of the diluted copper(II) solution in a 1.00 cm cuvette: absorbance versus wavelength from 450 to 950 nm. Absorbance is near zero below 500 nm, rises to a broad maximum of 0.420 at 800 nm (red and near-infrared light) and falls slightly toward 950 nm.",
+          "xLabel": "Wavelength (nm)",
+          "yLabel": "Absorbance",
+          "x": {
+            "min": 450,
+            "max": 950,
+            "ticks": [
+              450,
+              550,
+              650,
+              750,
+              850,
+              950
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 0.5,
+            "ticks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5
+            ]
+          },
+          "series": [
+            {
+              "name": "Diluted Cu<sup>2+</sup>(aq)",
+              "pts": [
+                [
+                  450,
+                  0.003
+                ],
+                [
+                  475,
+                  0.005
+                ],
+                [
+                  500,
+                  0.01
+                ],
+                [
+                  525,
+                  0.018
+                ],
+                [
+                  550,
+                  0.032
+                ],
+                [
+                  575,
+                  0.052
+                ],
+                [
+                  600,
+                  0.08
+                ],
+                [
+                  625,
+                  0.118
+                ],
+                [
+                  650,
+                  0.166
+                ],
+                [
+                  675,
+                  0.22
+                ],
+                [
+                  700,
+                  0.278
+                ],
+                [
+                  725,
+                  0.333
+                ],
+                [
+                  750,
+                  0.379
+                ],
+                [
+                  775,
+                  0.409
+                ],
+                [
+                  800,
+                  0.42
+                ],
+                [
+                  825,
+                  0.409
+                ],
+                [
+                  850,
+                  0.379
+                ],
+                [
+                  875,
+                  0.333
+                ],
+                [
+                  900,
+                  0.278
+                ],
+                [
+                  925,
+                  0.22
+                ],
+                [
+                  950,
+                  0.166
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 800,
+              "y": 0.42,
+              "text": "maximum, 800 nm"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "steps": [
+        "<p>(a) Read the peak of the spectrum: λ<sub>max</sub> = 800 nm. Justify: at the wavelength of maximum absorbance, ε is largest, so the absorbance changes most for a given change in concentration; the measurement is most sensitive. (It also fits the color rule: a blue solution absorbs orange-red light most strongly.)</p>",
+        "<p>(b) Plan. The Beer–Lambert law gives the concentration <i>in the cuvette</i>, which is the diluted solution. Then undo the dilution with M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>.</p>",
+        "<p>Concentration of the diluted solution: c = A/(εb) = 0.420/[(12.0 M<sup>−1</sup>·cm<sup>−1</sup>)(1.00 cm)] = 0.0350 M.</p>",
+        "<p>Undo the dilution: M<sub>original</sub> = (0.0350 M)(25.00 mL)/(5.00 mL) = 0.175 M. The original is five times as concentrated as the solution measured, as expected for a 5.00 → 25.00 mL dilution.</p>"
+      ],
+      "answer": "(a) 800 nm, the wavelength of maximum absorbance (greatest sensitivity); (b) 0.175 M Cu<sup>2+</sup>."
+    },
+    {
+      "title": "Explaining a lab error the way the exam wants it",
+      "problem": "<p>A student builds a calibration curve correctly. Before measuring the unknown, the student rinses the cuvette with distilled water and, without drying it, fills it with the unknown solution. Water droplets remain inside. Will the calculated concentration of the unknown be too high, too low or unaffected? Justify your answer.</p>",
+      "steps": [
+        "<p><b>Claim:</b> the calculated concentration will be too low.</p>",
+        "<p><b>Physical effect:</b> the leftover water mixes with the unknown and dilutes it, so the solution in the cuvette has a lower concentration than the original unknown. Fewer absorbing particles are in the path of the light.</p>",
+        "<p><b>Effect on the measurement:</b> by A = εbc, with ε and b unchanged, a smaller c in the cuvette gives a smaller absorbance than the true unknown would give.</p>",
+        "<p><b>Effect on the result:</b> the concentration is read from the calibration line, c = A/(εb), so a lower absorbance gives a lower calculated concentration than the true value.</p>",
+        "<p><b>Fix:</b> rinse the cuvette with a small portion of the unknown solution itself before filling it.</p>"
+      ],
+      "answer": "Too low: the water dilutes the sample, so fewer absorbing particles are in the light path, A is lower, and c = A/(εb) read from the calibration line is lower."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Water droplets left in the cuvette make the absorbance higher, because there is more liquid.",
+      "right": "The droplets dilute the sample: fewer absorbing particles in the path, lower A, lower calculated concentration."
+    },
+    {
+      "wrong": "A smudged or scratched cuvette lets less light be absorbed, so A is lower.",
+      "right": "Scattered or blocked light never reaches the detector and is counted as absorbed: A and the calculated concentration are too high."
+    },
+    {
+      "wrong": "Reporting the concentration from the calibration line as the concentration of the original sample after diluting it.",
+      "right": "The line gives the concentration in the cuvette; multiply by the dilution factor (V<sub>final</sub>/V<sub>sample</sub>) to get the original."
+    },
+    {
+      "wrong": "Using the calibration line far beyond the highest standard.",
+      "right": "The line is trusted only within the range of the standards; dilute the unknown by a known factor and measure again."
+    },
+    {
+      "wrong": "Choosing a wavelength the solution transmits strongly, such as blue light for a blue solution.",
+      "right": "Use λ<sub>max</sub>, where the solution absorbs most (the complementary color): the slope εb is largest, so sensitivity is greatest."
+    },
+    {
+      "wrong": "Changing the wavelength changes the concentration of the solution.",
+      "right": "Changing the wavelength changes ε (and so A); the concentration in the cuvette is unchanged."
+    },
+    {
+      "wrong": "ε depends on concentration, since more concentrated solutions absorb more.",
+      "right": "ε is a property of the species at one wavelength; the larger absorbance of a concentrated solution comes from the c in A = εbc."
+    },
+    {
+      "wrong": "Giving absorbance units such as M or cm.",
+      "right": "Absorbance has no units; ε (M<sup>−1</sup>·cm<sup>−1</sup>), b (cm) and c (M) cancel."
+    },
+    {
+      "wrong": "Putting concentration on the y-axis and absorbance on the x-axis, then calling the slope εb.",
+      "right": "Plot A (y) against c (x); then slope = εb. With the axes swapped the slope would be 1/(εb)."
+    }
+  ],
+  "details": [
+    "Absorbance is unitless; ε is in M<sup>−1</sup>·cm<sup>−1</sup>, b in cm and c in mol/L.",
+    "A = εbc is on the AP equation sheet; molar absorptivity values are not, so a question that needs ε gives it or gives standards to find it.",
+    "Zero (blank) the instrument with the solvent in a clean cuvette before measuring standards or samples.",
+    "Hold the cuvette by its frosted or ridged sides and wipe the clear sides; place it in the same orientation every time.",
+    "Rinse the cuvette with the solution to be measured before filling it; rinsing with water and leaving droplets dilutes the sample.",
+    "A Beer's-law plot of A against c for standards is a straight line through (or very near) the origin; its slope is εb.",
+    "The most reliable absorbances are roughly 0.1 to 1; very high absorbances mean almost no light reaches the detector and the line curves.",
+    "A colored solution's λ<sub>max</sub> lies in the color it absorbs, the complement of the color it shows: red solutions absorb blue-green, blue solutions absorb orange-red.",
+    "If the standards and the unknown are all measured at the same non-optimal wavelength, the concentration is still correct but less precise (lower sensitivity).",
+    "Colorless species do not absorb visible light; they can be measured only at a wavelength they do absorb (often ultraviolet), or after reacting them to form a colored product.",
+    "Beer–Lambert measurements are used to follow reactions: absorbance read over time gives concentration over time for rate studies (Unit 5) and equilibrium concentrations (Unit 7).",
+    "Only the absorbing species counts in c: for CuSO<sub>4</sub>(aq), the blue color and the absorbance come from Cu<sup>2+</sup>(aq), so c is the concentration of Cu<sup>2+</sup>."
+  ],
+  "exam": "<p>Multiple-choice questions give A, ε and b (or a calibration graph) and ask for a concentration; ask how A changes when c or b is doubled or halved; show an absorption spectrum and ask which wavelength to use; or describe a mistake (water in the cuvette, a fingerprint, the wrong wavelength, a different cuvette) and ask whether the calculated concentration is too high, too low or unaffected. Free-response questions often build a whole lab around this topic: identify λ<sub>max</sub> from a spectrum and justify it (\"absorbance changes most with concentration, so the measurement is most sensitive\"), use a calibration curve or A = εbc to find a concentration, then carry it into moles, mass or percent by mass with a dilution step, and finally predict the effect of an error. To earn the error point, state the physical effect (diluted sample, scattered light, smaller ε), the direction of the change in absorbance, and the resulting direction of the calculated concentration.</p>",
+  "checks": [
+    {
+      "q": "<p>A solution's concentration is doubled and it is measured in the same cuvette at the same wavelength. What happens to the absorbance?</p>",
+      "choices": [
+        "It doubles.",
+        "It is halved.",
+        "It stays the same, because ε does not change."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. With ε and b fixed, A is proportional to c: twice as many absorbing particles are in the path.",
+        "Absorbance increases with concentration; halving would be expected if c were halved.",
+        "ε is unchanged, but A = εbc also depends on c, which doubled."
+      ]
+    },
+    {
+      "q": "<p>Why is a spectrophotometer set to the wavelength of maximum absorbance of the species being measured?</p>",
+      "choices": [
+        "At that wavelength the solution's concentration is highest.",
+        "At that wavelength the absorbance changes most for a given change in concentration, so the measurement is most sensitive.",
+        "At that wavelength the solvent absorbs most strongly.",
+        "At that wavelength the Beer–Lambert law no longer depends on path length."
+      ],
+      "answer": 1,
+      "rationales": [
+        "The wavelength does not change the concentration of the solution; it changes how strongly each particle absorbs (ε).",
+        "Correct. ε is largest at λ<sub>max</sub>, so the calibration slope εb is steepest and small concentration differences give large absorbance differences.",
+        "The blank removes the solvent's absorbance; the wavelength is chosen for the solute, ideally where the solvent absorbs little.",
+        "A = εbc depends on path length at every wavelength."
+      ]
+    },
+    {
+      "q": "<p>A student leaves water droplets in the cuvette before adding the unknown solution. How does this affect the calculated concentration of the unknown?</p>",
+      "choices": [
+        "Too high",
+        "Too low",
+        "No effect"
+      ],
+      "answer": 1,
+      "rationales": [
+        "A higher value would require more absorbing particles in the path; water dilutes the sample, giving fewer.",
+        "Correct. Dilution lowers the concentration in the cuvette, so A and the concentration read from the calibration line are too low.",
+        "The extra water is in the light path and dilutes the sample, so the reading does change."
+      ]
+    },
+    {
+      "q": "<p>A calibration curve is made with a 1.00 cm cuvette. The unknown is accidentally measured in a 2.00 cm cuvette at the same wavelength. The calculated concentration will be</p>",
+      "choices": [
+        "twice the true value",
+        "half the true value",
+        "equal to the true value"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Doubling b doubles A (the beam meets twice as many particles), and the line built with b = 1.00 cm converts that doubled A into a doubled concentration.",
+        "Half would result from a shorter path, not a longer one.",
+        "The calibration slope εb was built for 1.00 cm; a 2.00 cm path gives a different, larger absorbance for the same concentration."
+      ]
+    },
+    {
+      "q": "<p>A calibration line has slope 1.50 × 10<sup>4</sup> M<sup>−1</sup> and passes through the origin. An unknown gives A = 0.600. What is its concentration?</p>",
+      "choices": [
+        "9.00 × 10<sup>3</sup> M",
+        "4.00 × 10<sup>−5</sup> M",
+        "2.50 × 10<sup>4</sup> M",
+        "4.00 × 10<sup>−3</sup> M"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This multiplies A by the slope instead of dividing: c = A/slope.",
+        "Correct. c = 0.600/(1.50 × 10<sup>4</sup> M<sup>−1</sup>) = 4.00 × 10<sup>−5</sup> M.",
+        "This divides the slope by A, the inverse of the correct operation.",
+        "This misplaces the power of ten: 0.600/15,000 is 4.00 × 10<sup>−5</sup>, not 10<sup>−3</sup>."
+      ]
+    },
+    {
+      "q": "<p>A cuvette with a fingerprint on its clear side is used for the unknown only. The calculated concentration will be</p>",
+      "choices": [
+        "too high, because the fingerprint scatters light that is counted as absorbed",
+        "too low, because the fingerprint blocks the solution from absorbing",
+        "unaffected, because the fingerprint is outside the solution"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Less light reaches the detector, so the measured A is higher than the solute alone would give, and c read from the line is too high.",
+        "The detector cannot distinguish blocked light from absorbed light; blocking raises A, it does not lower it.",
+        "Anything in the light path, inside or outside the solution, affects how much light reaches the detector."
+      ]
+    }
+  ],
+  "summary": [
+    "A spectrophotometer reports absorbance, A (no units): how much light of one wavelength the sample removes, after zeroing with a blank.",
+    "A = εbc: absorbance is proportional to the path length b and the concentration c, because both set how many absorbing particles the light meets.",
+    "ε, the molar absorptivity, depends on the species and the wavelength, not on concentration or path length.",
+    "With the wavelength and cuvette fixed, A is proportional to c alone; a calibration curve of A against c for standards is a line with slope εb.",
+    "Measure at λ<sub>max</sub>, the wavelength of maximum absorbance, because absorbance changes most with concentration there (maximum sensitivity).",
+    "The unknown must lie within the range of the standards; dilute a too-concentrated sample and multiply by the dilution factor.",
+    "For any error, follow the chain: effect on particles in the path or light reaching the detector → A higher or lower → c higher or lower."
+  ]
+}

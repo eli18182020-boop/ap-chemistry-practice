@@ -67,7 +67,7 @@
     },
     {
       "heading": "ΔG°: the test for thermodynamic favorability",
-      "body": "<p>The <b>standard Gibbs free energy change</b>, ΔG°, is the free energy change for a process in which every reactant and product is in its <b>standard state</b>: pure solids and pure liquids, gases at 1 atm (or 1 bar), and solutes at 1 M. Values are usually given at 298 K, but the standard state does not fix the temperature; you can calculate ΔG° at any temperature.</p><p>The sign of ΔG° is the verdict:</p><ul><li><b>ΔG° &lt; 0: thermodynamically favored.</b> Starting with everything in its standard state, the process tends to proceed in the forward direction, forming products.</li><li><b>ΔG° &gt; 0: thermodynamically unfavored</b> as written. The reverse process is the favored one.</li><li><b>ΔG° = 0:</b> neither direction is favored; a mixture with every species in its standard state is already at equilibrium. (Topic 9.5 connects ΔG° to the equilibrium constant K.)</li></ul><p>Older books call a favored process <b>\"spontaneous\"</b>. The AP exam prefers \"thermodynamically favored\" because \"spontaneous\" sounds like \"sudden\" or \"happening without cause\", and neither is implied. ΔG° says nothing about <b>speed</b>. Diamond turning into graphite has ΔG° = −2.9 kJ/mol at 298 K, so it is favored, yet diamonds last for millions of years, because the reaction has an enormous activation energy. How fast a favored process runs is a question for kinetics (Unit 5 and topic 9.4).</p>",
+      "body": "<p>The <b>standard Gibbs free energy change</b>, ΔG°, is the free energy change you would get if every substance in the equation, reactants and products alike, were in its <b>standard state</b>. For a solid or a liquid that means the pure substance; for a gas, a pressure of 1 atm (1 bar is also used); for a dissolved species, a concentration of 1 M. Values are usually given at 298 K, but the standard state does not fix the temperature; you can calculate ΔG° at any temperature.</p><p>The sign of ΔG° is the verdict:</p><ul><li><b>ΔG° &lt; 0: thermodynamically favored.</b> Starting with everything in its standard state, the process tends to proceed in the forward direction, forming products.</li><li><b>ΔG° &gt; 0: thermodynamically unfavored</b> as written. The reverse process is the favored one.</li><li><b>ΔG° = 0:</b> neither direction is favored; a mixture with every species in its standard state is already at equilibrium. (Topic 9.5 connects ΔG° to the equilibrium constant K.)</li></ul><p>Older books call a favored process <b>\"spontaneous\"</b>. The AP exam uses \"thermodynamically favored\" instead, because in everyday speech \"spontaneous\" suggests something that happens all at once, or with no trigger at all, and ΔG° promises neither. ΔG° says nothing about <b>speed</b>. Diamond turning into graphite has ΔG° = −2.9 kJ/mol at 298 K, so it is favored, yet diamonds last for millions of years, because the reaction has an enormous activation energy. How fast a favored process runs is a question for kinetics (Unit 5 and topic 9.4).</p>",
       "callout": {
         "kind": "key",
         "text": "ΔG° &lt; 0 means thermodynamically favored; it tells you the direction a process tends to go, never how fast."
@@ -769,7 +769,7 @@
     },
     {
       "term": "spontaneous",
-      "def": "The older word for thermodynamically favored; avoided because it wrongly suggests \"sudden\" or \"without cause\"."
+      "def": "The older word for thermodynamically favored; avoided now because in everyday speech it suggests a change that happens instantly or with no trigger, which ΔG° does not mean."
     },
     {
       "term": "entropy of the surroundings (ΔS<sub>surr</sub>)",
@@ -793,7 +793,7 @@
     },
     {
       "term": "kinetic control",
-      "def": "When a thermodynamically favored process does not occur at a measurable rate because its activation energy is too high (topic 9.4)."
+      "def": "When a thermodynamically favored process is too slow to observe because its activation energy is too high (topic 9.4)."
     }
   ],
   "examples": [
@@ -1031,6 +1031,85 @@
         "The solution gets colder, so the process is endothermic (ΔH° &gt; 0): enthalpy opposes it rather than drives it.",
         "Correct. A colder solution shows ΔH° &gt; 0; since it dissolves on its own, ΔG° &lt; 0, which requires a positive ΔS° whose TΔS° term outweighs ΔH°.",
         "Endothermic does not mean unfavored: the salt dissolves on its own, so ΔG° &lt; 0, made negative by the entropy term."
+      ]
+    },
+    {
+      "q": "<p>Using ΔG°<sub>f</sub> values (kJ/mol) NO(g) +86.6 and NO<sub>2</sub>(g) +51.3, what is ΔG° at 298 K for 2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g)?</p>",
+      "choices": [
+        "−70.6 kJ/mol",
+        "−35.3 kJ/mol",
+        "+70.6 kJ/mol",
+        "+275.8 kJ/mol"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. ΔG° = 2(+51.3) − [2(+86.6) + 0] = 102.6 − 173.2 = −70.6 kJ/mol; O<sub>2</sub>(g) is an element in its standard state, so its ΔG°<sub>f</sub> is 0. The reaction is favored at 298 K.",
+        "This drops the coefficients (51.3 − 86.6); each ΔG°<sub>f</sub> is per mole and must be multiplied by the moles in the balanced equation.",
+        "This subtracts products from reactants; ΔG° is products minus reactants, so the sign comes out backward.",
+        "This adds the product and reactant totals instead of subtracting them."
+      ]
+    },
+    {
+      "q": "<p>The graph shows ΔG° against temperature for a reaction, assuming ΔH° and ΔS° do not change with temperature. Which statement is correct?</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Straight line of ΔG° in kJ/mol against temperature in K. It starts at −60 kJ/mol at 0 K, rises with a constant positive slope, crosses ΔG° = 0 at 500 K and reaches +60 kJ/mol at 1000 K.",
+          "xLabel": "Temperature (K)",
+          "yLabel": "ΔG° (kJ/mol)",
+          "x": {
+            "min": 0,
+            "max": 1000,
+            "ticks": [
+              0,
+              200,
+              400,
+              600,
+              800,
+              1000
+            ]
+          },
+          "y": {
+            "min": -80,
+            "max": 80,
+            "ticks": [
+              -80,
+              -40,
+              0,
+              40,
+              80
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0,
+                  -60
+                ],
+                [
+                  1000,
+                  60
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "choices": [
+        "ΔH° &lt; 0 and ΔS° &lt; 0; the reaction is favored only below 500 K.",
+        "ΔH° &lt; 0 and ΔS° &gt; 0; the reaction is favored at all temperatures.",
+        "ΔH° &gt; 0 and ΔS° &gt; 0; the reaction is favored only above 500 K.",
+        "ΔH° &lt; 0 and ΔS° &lt; 0; the reaction is favored only above 500 K."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. At T = 0 the line gives ΔH° = −60 kJ/mol. The slope of ΔG° against T is −ΔS°; the slope is +0.12 kJ/K, so ΔS° = −0.12 kJ/K = −120 J/K. ΔG° is negative only to the left of the crossing, below 500 K (check: −60 ÷ −0.120 = 500 K).",
+        "This reads the rising line as a positive ΔS°, but the slope is −ΔS°: a line that rises with T means ΔS° &lt; 0. A reaction favored at all temperatures would stay below zero.",
+        "The line starts below zero, so ΔH° (its value at T = 0) is negative, and it is negative ΔG°, not positive, that means favored; above 500 K this reaction is unfavored.",
+        "The signs are right, but above 500 K the line is above zero, so ΔG° &gt; 0 there. Favored means ΔG° &lt; 0, which happens only below 500 K."
       ]
     }
   ],

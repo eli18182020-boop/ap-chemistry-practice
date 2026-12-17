@@ -1,0 +1,1062 @@
+{
+ "kind": "lesson",
+ "topic": "9.6",
+ "minutes": 30,
+ "hook": "Squeeze an instant cold pack and ammonium nitrate dissolves in water on its own while the pack turns ice-cold: the process soaks up energy, yet it happens. A hot pack of calcium chloride does the opposite, and silver chloride barely dissolves at all. What decides whether a solid dissolves, and why can a process that absorbs energy still be favored?",
+ "goals": [
+  "Explain, at the particle level, the energy absorbed and released in the steps of dissolving an ionic solid in water",
+  "Explain why the entropy change of dissolving is usually positive and why it can be small or negative for small, highly charged ions",
+  "Calculate ΔG°, ΔH° or ΔS° of dissolution and relate the sign of ΔG° to the size of K<sub>sp</sub>",
+  "Justify, with claim, evidence and reasoning, why an endothermic dissolution such as a cold pack is thermodynamically favored",
+  "Explain why the overall free energy of dissolution is hard to predict even when each contribution can be estimated",
+  "Predict how temperature affects the solubility of a salt or a gas from the signs of ΔH° and ΔS° of dissolution"
+ ],
+ "builds": [
+  "3.10",
+  "6.1",
+  "7.11",
+  "9.3",
+  "9.5"
+ ],
+ "sections": [
+  {
+   "heading": "Dissolving is a reaction with its own ΔG°",
+   "body": "<p>When a salt dissolves, the change can be written like any chemical equation. For table salt:</p><p>NaCl(s) → Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)</p><p>Because it is an equation with reactants and products, it has a ΔH°, a ΔS° and therefore a ΔG°, the <b>free energy of dissolution</b> (written ΔG°<sub>soln</sub>). Everything from Topics 9.3 and 9.5 applies:</p><ul><li>ΔG°<sub>soln</sub> = ΔH°<sub>soln</sub> − TΔS°<sub>soln</sub>, with ΔS° converted to kJ and T in kelvins.</li><li>ΔG°<sub>soln</sub> &lt; 0 means dissolving is thermodynamically favored: the equilibrium constant for dissolving (K<sub>sp</sub>, the solubility product of Topic 7.11) is greater than 1, and a lot of solid can dissolve.</li><li>ΔG°<sub>soln</sub> &gt; 0 means K<sub>sp</sub> &lt; 1. Some solid still dissolves, but only a little: the salt is “slightly soluble”.</li></ul><p>The standard state of a dissolved ion is a 1 M solution, so ΔG°<sub>soln</sub> compares the solid with its ions at 1 M. That is why a salt with ΔG°<sub>soln</sub> &gt; 0 can still give a saturated solution far below 1 M: the equilibrium simply lies on the solid side.</p><p>This lesson does something new with that familiar equation. Instead of taking ΔH° and ΔS° from a table, it opens up the dissolving process, looks at what the particles do step by step, and asks where each part of ΔH° and ΔS° comes from. That is what the AP exam means by explaining solubility at the particle level.</p>",
+   "callout": {
+    "kind": "key",
+    "text": "Whether a solute dissolves is decided by ΔG°<sub>soln</sub> = ΔH°<sub>soln</sub> − TΔS°<sub>soln</sub>, exactly like any other process; ΔG°<sub>soln</sub> &lt; 0 goes with K &gt; 1."
+   },
+   "covers": [
+    "9.6.A.1"
+   ]
+  },
+  {
+   "heading": "What the particles do: three changes at once",
+   "body": "<p>Picture a crystal of NaCl dropped into water. In the crystal every Na<sup>+</sup> ion is held by the Cl<sup>−</sup> ions around it (strong ion–ion attractions, Topic 2.3); in the water every molecule is hydrogen bonded to its neighbors. After dissolving, each ion is wrapped in a shell of water molecules that point their oppositely charged ends at it: oxygen (partial negative) toward Na<sup>+</sup>, hydrogen (partial positive) toward Cl<sup>−</sup>. Those are <b>ion–dipole attractions</b> (Topic 3.10).</p><p>Getting from before to after involves three changes, and it helps to imagine them as separate steps even though they happen together:</p><ol><li><b>Separate the solute particles.</b> The ion–ion attractions of the crystal are overcome. Pulling apart particles that attract each other always <i>absorbs</i> energy (ΔH &gt; 0).</li><li><b>Make room in the solvent.</b> Some hydrogen bonds between water molecules are broken to open spaces for the ions. This also <i>absorbs</i> energy (ΔH &gt; 0).</li><li><b>Form solute–solvent attractions.</b> Water molecules cluster around each ion. Forming attractions always <i>releases</i> energy (ΔH &lt; 0). This step is called <b>hydration</b> when the solvent is water.</li></ol><p>Each step also changes how dispersed things are. Step 1 frees the ions from fixed positions and spreads them through the whole solution: a large increase in entropy. Step 3 does the opposite to the water: molecules that were free to tumble and wander are now held in oriented shells around the ions, so the water’s entropy decreases. The table collects the signs.</p><p>The figure shows the before-and-after picture (water molecules are not drawn in the boxes; imagine them filling the space). Every ΔH° and ΔS° of dissolving you will meet is the net result of these competing changes.</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Two boxes. Before: 8 sodium ions and 8 chloride ions packed in an ordered crystal at the bottom of the box. After: the same 8 sodium ions and 8 chloride ions spread randomly through a shaded solution. Water molecules are not drawn.",
+     "atoms": {
+      "Na": {
+       "label": "Na<sup>+</sup>",
+       "size": 0.7,
+       "tone": 1
+      },
+      "Cl": {
+       "label": "Cl<sup>−</sup>",
+       "size": 1.0,
+       "tone": 4
+      }
+     },
+     "boxes": [
+      {
+       "title": "Before: NaCl crystal in water",
+       "layout": "solid",
+       "items": [
+        {
+         "mol": [
+          "Na"
+         ],
+         "n": 8
+        },
+        {
+         "mol": [
+          "Cl"
+         ],
+         "n": 8
+        }
+       ]
+      },
+      {
+       "title": "After: hydrated ions in solution",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "Na"
+         ],
+         "n": 8
+        },
+        {
+         "mol": [
+          "Cl"
+         ],
+         "n": 8
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "table",
+     "alt": "The three changes in dissolving an ionic solid in water. Separating the ions: absorbs energy, ΔH positive; entropy increases because the ions become dispersed. Making room in the water: absorbs energy, ΔH positive; small entropy effect. Forming ion–dipole attractions (hydration): releases energy, ΔH negative; entropy decreases because water molecules become ordered around the ions, most for small, highly charged ions.",
+     "headers": [
+      "Change",
+      "What happens",
+      "ΔH",
+      "Effect on entropy"
+     ],
+     "rows": [
+      [
+       "1. Separate solute particles",
+       "ion–ion attractions overcome",
+       "+ (absorbs energy)",
+       "+ (ions dispersed through the solution)"
+      ],
+      [
+       "2. Make room in the solvent",
+       "some hydrogen bonds between water molecules broken",
+       "+ (absorbs energy)",
+       "small"
+      ],
+      [
+       "3. Solute–solvent attractions form",
+       "ion–dipole attractions; water oriented around each ion",
+       "− (releases energy)",
+       "− (water ordered in shells; largest for small, highly charged ions)"
+      ]
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Breaking attractions never releases energy. Steps 1 and 2 absorb energy; only step 3, forming new attractions, releases it."
+   },
+   "covers": [
+    "9.6.A.1"
+   ]
+  },
+  {
+   "heading": "The enthalpy ledger: two huge numbers that nearly cancel",
+   "body": "<p>How big are these energies? For NaCl, it is convenient to combine steps 2 and 3 into one number, the <b>hydration enthalpy</b>: the energy released when separated gaseous ions are surrounded by water. The figure walks the energy up and back down.</p><ul><li>Separating one mole of NaCl(s) into gaseous Na<sup>+</sup> and Cl<sup>−</sup> ions absorbs about <b>+787 kJ</b> (the lattice enthalpy).</li><li>Hydrating those ions releases about <b>−783 kJ</b>.</li><li>Net: ΔH°<sub>soln</sub> ≈ +787 − 783 = <b>+4 kJ/mol</b> (the measured value is +3.9 kJ/mol). Dissolving salt in water is very slightly endothermic.</li></ul><p>Look at the proportions. Two numbers of nearly 800 kJ almost cancel, and the result is less than 1% of either one. A 5% change in the hydration enthalpy alone would change ΔH°<sub>soln</sub> tenfold. This is why you cannot reliably predict even the <i>sign</i> of ΔH°<sub>soln</sub> by inspection: it depends on a small difference between large, competing terms.</p><p>What you can predict is how each term behaves, using Coulomb’s law (Topic 1.5): the attraction between charges grows with the size of the charges and with how close they can get. Small, highly charged ions are held very strongly in a crystal (large lattice enthalpy) <i>and</i> attract water molecules very strongly (large hydration enthalpy). For MgCl<sub>2</sub>, hydration wins by a wide margin: dissolving releases about 160 kJ/mol and the solution gets hot. For NH<sub>4</sub>NO<sub>3</sub>, with large ions of charge 1+ and 1−, hydration falls short: dissolving absorbs about 26 kJ/mol and the solution gets cold.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Enthalpy path for dissolving one mole of NaCl. The line starts at 0 kJ for NaCl(s) in water, rises to +787 kJ for the separated gaseous ions, then falls to +4 kJ for the hydrated ions in solution, only slightly above the starting level.",
+     "xLabel": "Path of the dissolving process",
+     "yLabel": "Enthalpy relative to NaCl(s) (kJ/mol)",
+     "x": {
+      "min": 0,
+      "max": 5,
+      "ticks": "none"
+     },
+     "y": {
+      "min": -100,
+      "max": 900,
+      "ticks": [
+       -100,
+       0,
+       100,
+       200,
+       300,
+       400,
+       500,
+       600,
+       700,
+       800,
+       900
+      ]
+     },
+     "series": [
+      {
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         787
+        ],
+        [
+         3,
+         787
+        ],
+        [
+         4,
+         4
+        ],
+        [
+         5,
+         4
+        ]
+       ],
+       "mode": "line"
+      }
+     ],
+     "marks": [
+      {
+       "x": 0.5,
+       "y": 0,
+       "text": "NaCl(s)"
+      },
+      {
+       "x": 2.5,
+       "y": 787,
+       "text": "Na<sup>+</sup>(g) + Cl<sup>−</sup>(g)"
+      },
+      {
+       "x": 4.5,
+       "y": 4,
+       "text": "Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "When you explain ΔH°<sub>soln</sub>, always compare both sides: the energy absorbed to separate solute particles and solvent molecules versus the energy released when solute–solvent attractions form."
+   },
+   "covers": [
+    "9.6.A.1"
+   ]
+  },
+  {
+   "heading": "The entropy ledger: dispersal versus ordered water",
+   "body": "<p>Entropy also has two competing parts.</p><p><b>Dispersal of the solute (positive).</b> In the crystal, each ion is fixed in one position. In solution the ions can be anywhere in the whole volume, and their energy can be spread over many more arrangements. This is the main reason ΔS°<sub>soln</sub> is usually positive (Topic 9.1).</p><p><b>Ordering of the solvent (negative).</b> A water molecule next to an ion is not free: it is held in place and turned so that its oppositely charged end faces the ion. The stronger the ion’s pull, the more water molecules it holds and the more rigidly it holds them. Small ions with large charges, such as Mg<sup>2+</sup>, Al<sup>3+</sup> and Ca<sup>2+</sup> (and small anions such as F<sup>−</sup> and OH<sup>−</sup>), organize a lot of water. That loss of freedom can cancel, or even outweigh, the dispersal of the ions. The second figure is a thought experiment: in a sample of 12 water molecules, all 12 are free to tumble and move. Add two Mg<sup>2+</sup> ions and 8 of the 12 are captured in hydration shells, leaving only 4 free (the chloride ions are not drawn, and each shell is drawn with 4 water molecules for simplicity; a real Mg<sup>2+</sup> ion holds 6 in its first shell, so the real effect is even larger).</p><p>The data show the pattern. The table lists standard molar entropies of ions in water. These are measured relative to H<sup>+</sup>(aq), which is assigned S° = 0, so a negative value does not mean “less than zero disorder”; it means the ion leaves its surroundings more ordered than H<sup>+</sup> does. Moving from K<sup>+</sup> to Na<sup>+</sup> to Li<sup>+</sup> (same charge, smaller ion) or to Mg<sup>2+</sup> and Al<sup>3+</sup> (larger charge, small size), S° falls steadily, and the hydration enthalpy grows: the same strong attraction that releases energy also freezes water in place.</p><p>The result for whole salts:</p><ul><li>NH<sub>4</sub>NO<sub>3</sub>: ΔS°<sub>soln</sub> = +108.7 J/(mol·K). Large ions, weak ordering: dispersal wins.</li><li>NaCl: +43.4 J/(mol·K). Still positive.</li><li>MgCl<sub>2</sub>: −114.7 J/(mol·K). The tiny, doubly charged Mg<sup>2+</sup> orders so much water that the overall entropy change is <i>negative</i>.</li></ul>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Ion data in water at 298 K. K+: radius 138 pm, hydration enthalpy about −320 kJ/mol, standard entropy 102.5 J/(mol·K). Na+: 102 pm, about −410, 59.0. Li+: 76 pm, about −520, 13.4. Ca2+: 100 pm, about −1580, −53.1. Mg2+: 72 pm, about −1920, −138.1. Al3+: 54 pm, about −4660, −321.7. Smaller and more highly charged ions have more negative hydration enthalpies and lower entropies.",
+     "headers": [
+      "Ion",
+      "Radius (pm)",
+      "Hydration enthalpy (kJ/mol, approx.)",
+      "S° of ion in water (J/(mol·K))"
+     ],
+     "rows": [
+      [
+       "K<sup>+</sup>",
+       "138",
+       "−320",
+       "+102.5"
+      ],
+      [
+       "Na<sup>+</sup>",
+       "102",
+       "−410",
+       "+59.0"
+      ],
+      [
+       "Li<sup>+</sup>",
+       "76",
+       "−520",
+       "+13.4"
+      ],
+      [
+       "Ca<sup>2+</sup>",
+       "100",
+       "−1580",
+       "−53.1"
+      ],
+      [
+       "Mg<sup>2+</sup>",
+       "72",
+       "−1920",
+       "−138.1"
+      ],
+      [
+       "Al<sup>3+</sup>",
+       "54",
+       "−4660",
+       "−321.7"
+      ]
+     ],
+     "caption": "Smaller and more highly charged ions attract water more strongly (more negative hydration enthalpy) and order it more (lower S°)."
+    },
+    {
+     "type": "particles",
+     "alt": "Demonstration of water ordering in two boxes, each with 12 water molecules. Pure water: 12 water molecules scattered freely. After adding Mg2+: 2 magnesium ions, each held in a shell of 4 water molecules (simplified; a real Mg2+ ion holds 6), leaving only 4 free water molecules. The chloride ions are not drawn.",
+     "atoms": {
+      "W": {
+       "label": "H<sub>2</sub>O",
+       "size": 0.7,
+       "tone": 5
+      },
+      "Mg": {
+       "label": "Mg<sup>2+</sup>",
+       "size": 1.0,
+       "tone": 2
+      }
+     },
+     "boxes": [
+      {
+       "title": "Pure water: 12 free H<sub>2</sub>O",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "W"
+         ],
+         "n": 12
+        }
+       ]
+      },
+      {
+       "title": "With Mg<sup>2+</sup>: 8 H<sub>2</sub>O locked in shells",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "Mg",
+          "W",
+          "W",
+          "W",
+          "W"
+         ],
+         "n": 2,
+         "shape": "tetra"
+        },
+        {
+         "mol": [
+          "W"
+         ],
+         "n": 4
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "“Dissolving always increases entropy” is false. For small, highly charged ions, the ordering of water around them can make ΔS°<sub>soln</sub> small or negative."
+   },
+   "covers": [
+    "9.6.A.1"
+   ]
+  },
+  {
+   "heading": "Putting the ledgers together: ΔG° of dissolving",
+   "body": "<p>Now combine the enthalpy and entropy ledgers with ΔG°<sub>soln</sub> = ΔH°<sub>soln</sub> − TΔS°<sub>soln</sub>. The table gives real data at 298 K for several solutes. Read it by asking which term is doing the work.</p><ul><li><b>Entropy-driven dissolving</b> (ΔH° &gt; 0, ΔS° &gt; 0, ΔG° &lt; 0): NH<sub>4</sub>NO<sub>3</sub>, NH<sub>4</sub>Cl, KCl and NaCl. Energy is absorbed, so the solution cools, but TΔS° is larger than ΔH°. Instant cold packs use the first two, NH<sub>4</sub>NO<sub>3</sub> or NH<sub>4</sub>Cl.</li><li><b>Enthalpy-driven dissolving</b> (ΔH° &lt; 0, ΔS° &lt; 0, ΔG° &lt; 0): CaCl<sub>2</sub> and MgCl<sub>2</sub>. The entropy change works <i>against</i> dissolving, because the small, doubly charged cation orders the water, but the strong ion–dipole attractions release so much energy that ΔG° is still very negative. Hot packs and road de-icers use CaCl<sub>2</sub>.</li><li><b>Not favored</b> (ΔG° &gt; 0): AgCl, where separating the ions costs far more energy than hydration returns, and Ca(OH)<sub>2</sub>, where dissolving is exothermic but the ordering of water around Ca<sup>2+</sup> and OH<sup>−</sup> makes ΔS° so negative that −TΔS° wins. Both are only slightly soluble: K<sub>sp</sub> &lt; 1.</li></ul><p>A gas dissolving in water fits the same pattern. For O<sub>2</sub>(g) → O<sub>2</sub>(aq), ΔS° is strongly negative (a gas becomes confined in a liquid and organizes the water around it), ΔH° is slightly negative, and ΔG° = +16.4 kJ/mol. That is why only about 3 × 10<sup>−4</sup> M of oxygen dissolves from air.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Dissolution data at 298 K. NH4NO3: ΔH +25.7 kJ/mol, ΔS +108.7 J/(mol·K), ΔG −6.7 kJ/mol, entropy-driven, solution cools. NH4Cl: +14.7, +75.3, −7.7, entropy-driven. KCl: +17.2, +76.4, −5.6, entropy-driven. NaCl: +3.9, +43.4, −9.0, entropy-driven. CaCl2: −81.4, −44.7, −68.1, enthalpy-driven, solution warms. MgCl2: −159.9, −114.7, −125.7, enthalpy-driven. Ca(OH)2: −16.7, −158.0, +30.4, not favored, slightly soluble. AgCl: +65.5, +32.9, +55.7, not favored, slightly soluble. O2 gas: −11.7, −94.2, +16.4, not favored.",
+     "headers": [
+      "Solute → ions or molecules in water",
+      "ΔH° (kJ/mol)",
+      "ΔS° (J/(mol·K))",
+      "ΔG° at 298 K (kJ/mol)",
+      "What drives it"
+     ],
+     "rows": [
+      [
+       "NH<sub>4</sub>NO<sub>3</sub>",
+       "+25.7",
+       "+108.7",
+       "−6.7",
+       "entropy (solution cools)"
+      ],
+      [
+       "NH<sub>4</sub>Cl",
+       "+14.7",
+       "+75.3",
+       "−7.7",
+       "entropy"
+      ],
+      [
+       "KCl",
+       "+17.2",
+       "+76.4",
+       "−5.6",
+       "entropy"
+      ],
+      [
+       "NaCl",
+       "+3.9",
+       "+43.4",
+       "−9.0",
+       "entropy"
+      ],
+      [
+       "CaCl<sub>2</sub>",
+       "−81.4",
+       "−44.7",
+       "−68.1",
+       "enthalpy (solution warms)"
+      ],
+      [
+       "MgCl<sub>2</sub>",
+       "−159.9",
+       "−114.7",
+       "−125.7",
+       "enthalpy"
+      ],
+      [
+       "Ca(OH)<sub>2</sub>",
+       "−16.7",
+       "−158.0",
+       "+30.4",
+       "not favored (entropy opposes)"
+      ],
+      [
+       "AgCl",
+       "+65.5",
+       "+32.9",
+       "+55.7",
+       "not favored (enthalpy opposes)"
+      ],
+      [
+       "O<sub>2</sub>(g) → O<sub>2</sub>(aq)",
+       "−11.7",
+       "−94.2",
+       "+16.4",
+       "not favored (entropy opposes)"
+      ]
+     ],
+     "caption": "ΔG° = ΔH° − TΔS° with T = 298 K and ΔS° converted to kJ/(mol·K)."
+    }
+   ],
+   "covers": [
+    "9.6.A.1"
+   ]
+  },
+  {
+   "heading": "Why an endothermic salt can dissolve: the cold pack",
+   "body": "<p>This is the most-tested idea of the topic, so build the argument carefully. In a cold pack, solid NH<sub>4</sub>NO<sub>3</sub> dissolves in water on its own, and the temperature of the water drops.</p><ol><li><b>The temperature drop tells you the sign of ΔH°.</b> The dissolving salt (the system) absorbs energy from the water (the surroundings), so the water cools. Dissolving is endothermic: ΔH°<sub>soln</sub> &gt; 0. In particle terms, more energy is absorbed in separating the NH<sub>4</sub><sup>+</sup> and NO<sub>3</sub><sup>−</sup> ions and opening space in the water than is released when the ions are hydrated.</li><li><b>Dissolving on its own tells you the sign of ΔG°.</b> The process is thermodynamically favored: ΔG°<sub>soln</sub> &lt; 0.</li><li><b>So ΔS° must be positive, and large.</b> In ΔG° = ΔH° − TΔS°, a positive ΔH° can only be overcome by a positive ΔS° with TΔS° &gt; ΔH°. Particle reason: the ions leave their fixed positions in the crystal and become dispersed throughout the solution; NH<sub>4</sub><sup>+</sup> and NO<sub>3</sub><sup>−</sup> are large, singly charged ions that order only a little water, so dispersal dominates.</li></ol><p>With numbers: TΔS° = (298 K)(0.1087 kJ/(mol·K)) = 32.4 kJ/mol, which beats ΔH° = +25.7 kJ/mol, so ΔG° = −6.7 kJ/mol. The figure draws this as a free-energy ledger: the enthalpy term pushes ΔG° up by 25.7 kJ/mol, the entropy term pulls it down by 32.4 kJ/mol, and the result ends below the start.</p><p>Here is the deeper why. Where did the energy to cool the water go? Into separating the ions. The entropy gained by dispersing the ions is greater than the entropy lost by the colder surroundings, so the total entropy of the universe still increases: that is what ΔG° &lt; 0 guarantees (Topic 9.3). Endothermic processes are favored whenever they create enough dispersal; melting ice above 0°C is another one.</p>",
+   "callout": {
+    "kind": "exam",
+    "text": "For a cold-pack question: ΔH° &gt; 0 (temperature drops), ΔG° &lt; 0 (dissolves on its own), therefore ΔS° &gt; 0 with TΔS° &gt; ΔH°; then give the particle reason: the ions become dispersed throughout the solution."
+   },
+   "covers": [
+    "9.6.A.1"
+   ],
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Free-energy ledger for dissolving NH4NO3 at 298 K. Starting at 0 for the solid, the ΔH° term raises the level to +25.7 kJ/mol, then the −TΔS° term lowers it by 32.4 kJ/mol to a final ΔG° of −6.7 kJ/mol, below the start.",
+     "xLabel": "Bookkeeping path",
+     "yLabel": "Free energy relative to NH<sub>4</sub>NO<sub>3</sub>(s) (kJ/mol)",
+     "x": {
+      "min": 0,
+      "max": 6,
+      "ticks": "none"
+     },
+     "y": {
+      "min": -15,
+      "max": 35,
+      "ticks": [
+       -15,
+       -10,
+       -5,
+       0,
+       5,
+       10,
+       15,
+       20,
+       25,
+       30,
+       35
+      ]
+     },
+     "series": [
+      {
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         25.7
+        ],
+        [
+         3,
+         25.7
+        ],
+        [
+         4,
+         -6.7
+        ],
+        [
+         6,
+         -6.7
+        ]
+       ],
+       "mode": "line"
+      }
+     ],
+     "marks": [
+      {
+       "x": 0.5,
+       "y": 0,
+       "text": "start"
+      },
+      {
+       "x": 2.5,
+       "y": 25.7,
+       "text": "+ΔH° = +25.7"
+      },
+      {
+       "x": 5.2,
+       "y": -6.7,
+       "text": "ΔG° = −6.7"
+      }
+     ],
+     "grid": true
+    }
+   ]
+  },
+  {
+   "heading": "Why predicting solubility is hard, and what you can still say",
+   "body": "<p>You now know every ingredient of ΔG°<sub>soln</sub>: pulling the solid apart, rearranging the water around each dissolved particle, and the new attractions between solute and water. Each of these has an enthalpy part and an entropy part, and for each part you can usually say which way it pushes and roughly how hard. So why can’t you simply predict which salts dissolve?</p><p>Because the parts cancel. Strong ions are hard to pull out of the crystal (large +ΔH for step 1) but also attract water strongly (large −ΔH for step 3), and that same strong attraction orders the water (negative ΔS) while dispersal adds positive ΔS. The final ΔG°<sub>soln</sub> is a small number left over after several large ones have been added and subtracted, and a small error in any of them can flip its sign. Compare NaCl and AgCl: same charges, similar sizes, yet one dissolves readily and the other hardly at all. The table shows why no one could have guessed it: for both salts the energy to pull the crystal apart and the energy returned by hydration are each 800–900 kJ/mol, and the difference between them is only a few percent of either.</p><p>What the AP exam expects is the reasoning, not a prediction from first principles:</p><ul><li>Given data or an observation (a temperature change, whether the solid dissolves), deduce the signs of ΔH°, ΔS° and ΔG°.</li><li>Explain each sign with the particle steps: which attractions are broken or formed, and whether particles are being dispersed or water is being ordered.</li><li>Say which term dominates and why.</li></ul><p>The same reasoning explains “like dissolves like” (Topic 3.10) more fully. Oil does not dissolve in water even though mixing would disperse the molecules. Water–oil attractions are weak (London dispersion only), so they barely make up for the hydrogen bonds disrupted in the water, and ΔH° is close to zero. The decisive term is entropy: to keep as many hydrogen bonds as possible, water molecules arrange themselves into ordered cages around each nonpolar molecule, so ΔS° is negative. With ΔH° near zero and ΔS° &lt; 0, ΔG° &gt; 0.</p>",
+   "callout": {
+    "kind": "key",
+    "text": "You can usually say which way each contribution pushes and which is bigger, but the total is what is left after large terms cancel, so the sign of ΔG°<sub>soln</sub> needs data or an observation."
+   },
+   "covers": [
+    "9.6.A.1"
+   ],
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Enthalpy terms for four chlorides, in kJ/mol. NaCl: lattice enthalpy about +787, hydration enthalpy about −783, ΔH soln +3.9, ΔG soln −9.0. KCl: about +717, about −700, +17.2, −5.6. AgCl: about +915, about −850, +65.5, +55.7. MgCl2: about +2526, about −2686, −159.9, −125.7. In every case the overall ΔH is a small difference between two large numbers.",
+     "headers": [
+      "Salt",
+      "Lattice enthalpy (approx.)",
+      "Hydration enthalpy of the ions (approx.)",
+      "ΔH°<sub>soln</sub>",
+      "ΔG°<sub>soln</sub> at 298 K"
+     ],
+     "rows": [
+      [
+       "NaCl",
+       "+787",
+       "−783",
+       "+3.9",
+       "−9.0"
+      ],
+      [
+       "KCl",
+       "+717",
+       "−700",
+       "+17.2",
+       "−5.6"
+      ],
+      [
+       "AgCl",
+       "+915",
+       "−850",
+       "+65.5",
+       "+55.7"
+      ],
+      [
+       "MgCl<sub>2</sub>",
+       "+2526",
+       "−2686",
+       "−159.9",
+       "−125.7"
+      ]
+     ],
+     "caption": "All values in kJ/mol. The overall ΔH°<sub>soln</sub> is a small difference between two large numbers, so a few percent either way changes it completely."
+    }
+   ]
+  },
+  {
+   "heading": "Temperature and solubility",
+   "body": "<p>Because ΔG°<sub>soln</sub> = ΔH°<sub>soln</sub> − TΔS°<sub>soln</sub>, the temperature changes how favored dissolving is. The graph shows two opposite cases.</p><ul><li><b>NH<sub>4</sub>NO<sub>3</sub></b> (ΔH° &gt; 0, ΔS° &gt; 0): the −TΔS° term grows as T rises, so ΔG° becomes more negative. It falls from −4.0 kJ/mol at 273 K to −14.9 kJ/mol at 373 K: the salt becomes more soluble in hot water, as most salts that dissolve endothermically do.</li><li><b>O<sub>2</sub> gas</b> (ΔH° &lt; 0, ΔS° &lt; 0): now −TΔS° is positive and grows with T, so ΔG° rises from +14.0 to +23.4 kJ/mol. Gases are <i>less</i> soluble in warm water. That is why a warm soda goes flat faster and why fish can run short of oxygen in a warm lake.</li></ul><p>For K itself (and so for solubility), the cleanest rule comes from Topic 9.5: ln K = −ΔH°/(RT) + ΔS°/R. Only the ΔH° term depends on T. If dissolving is endothermic, K<sub>sp</sub> increases with temperature; if it is exothermic, K<sub>sp</sub> decreases. This matches Le Châtelier’s principle with heat treated as a reactant or a product. Ca(OH)<sub>2</sub> (ΔH° = −16.7 kJ/mol) is a salt that becomes less soluble on heating.</p><p>One limit: the NH<sub>4</sub>NO<sub>3</sub> line crosses zero only near 236 K, below the freezing point of water, so in liquid water the dissolving is always favored.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "ΔG° of dissolution versus temperature from 273 K to 373 K. For NH4NO3 the line falls from −4.0 kJ/mol at 273 K through −6.7 at 298 K to −14.9 at 373 K. For O2 gas the line rises from +14.0 kJ/mol at 273 K through +16.4 at 298 K to +23.4 at 373 K. A horizontal line at zero separates favored from not favored.",
+     "xLabel": "Temperature (K)",
+     "yLabel": "ΔG°<sub>soln</sub> (kJ/mol)",
+     "x": {
+      "min": 273,
+      "max": 373,
+      "ticks": [
+       273,
+       298,
+       323,
+       348,
+       373
+      ]
+     },
+     "y": {
+      "min": -20,
+      "max": 25,
+      "ticks": [
+       -20,
+       -15,
+       -10,
+       -5,
+       0,
+       5,
+       10,
+       15,
+       20,
+       25
+      ]
+     },
+     "series": [
+      {
+       "name": "NH<sub>4</sub>NO<sub>3</sub>(s) dissolving",
+       "pts": [
+        [
+         273,
+         -3.98
+        ],
+        [
+         298,
+         -6.69
+        ],
+        [
+         323,
+         -9.41
+        ],
+        [
+         348,
+         -12.13
+        ],
+        [
+         373,
+         -14.85
+        ]
+       ],
+       "mode": "line+points"
+      },
+      {
+       "name": "O<sub>2</sub>(g) dissolving",
+       "pts": [
+        [
+         273,
+         14.02
+        ],
+        [
+         298,
+         16.37
+        ],
+        [
+         323,
+         18.73
+        ],
+        [
+         348,
+         21.08
+        ],
+        [
+         373,
+         23.44
+        ]
+       ],
+       "mode": "line+points",
+       "dash": true
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "covers": [
+    "9.6.A.1"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "Free energy of dissolution",
+   "eq": "ΔG°<sub>soln</sub> = ΔH°<sub>soln</sub> − TΔS°<sub>soln</sub>",
+   "meaning": "ΔG°<sub>soln</sub> = standard free-energy change for dissolving one mole of solute (kJ/mol); ΔH°<sub>soln</sub> = enthalpy of solution (kJ/mol); ΔS°<sub>soln</sub> = entropy of solution (J/(mol·K), divide by 1000 for kJ); T = temperature (K)",
+   "why": "<p>This is the Gibbs equation of Topic 9.3 applied to one particular process. The logic is the same: a process is favored if it increases the total entropy of the universe. Dissolving changes the entropy of the system directly (ΔS°<sub>soln</sub>: ions dispersed, water ordered) and changes the entropy of the surroundings through the heat it exchanges: an endothermic dissolution takes heat from the surroundings and lowers their entropy by ΔH°/T; an exothermic one raises it. Requiring ΔS<sub>system</sub> − ΔH°/T &gt; 0 and multiplying by −T gives ΔH° − TΔS° &lt; 0.</p><p>What makes dissolution special is where each term comes from. ΔH°<sub>soln</sub> is the energy absorbed to separate solute particles and make room in the solvent minus the energy released by solute–solvent attractions. ΔS°<sub>soln</sub> is the dispersal of the solute minus the ordering of the solvent. Both are differences of competing contributions, so either can have either sign, which gives all four sign combinations in real salts (see the table in the lesson). The T in front of ΔS° explains the temperature dependence: the larger T is, the more the entropy term counts.</p>",
+   "when": "Use it for any dissolving process (salts, molecular solids, gases) when ΔH° and ΔS° are known or can be found. ΔH° and ΔS° are treated as constant with temperature. It gives the favorability for standard 1 M solutions; it does not say how fast a solid dissolves (stirring and crushing change the rate, not ΔG°).",
+   "forms": [
+    "ΔS°<sub>soln</sub> = (ΔH°<sub>soln</sub> − ΔG°<sub>soln</sub>)/T",
+    "ΔH°<sub>soln</sub> = ΔG°<sub>soln</sub> + TΔS°<sub>soln</sub>",
+    "T = ΔH°<sub>soln</sub>/ΔS°<sub>soln</sub> (where ΔG°<sub>soln</sub> = 0)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Cold pack: NH<sub>4</sub>NO<sub>3</sub>, ΔH°<sub>soln</sub> = +25.7 kJ/mol and ΔS°<sub>soln</sub> = +108.7 J/(mol·K). Find ΔG°<sub>soln</sub> at 298 K.</p>",
+     "setup": "ΔG° = 25.7 kJ/mol − (298 K)(0.1087 kJ/(mol·K)) = 25.7 − 32.4",
+     "result": "ΔG°<sub>soln</sub> = −6.7 kJ/mol: favored although endothermic"
+    },
+    {
+     "situation": "<p>Hot pack chemistry: MgCl<sub>2</sub>, ΔH°<sub>soln</sub> = −159.9 kJ/mol and ΔS°<sub>soln</sub> = −114.7 J/(mol·K). Is dissolving favored at 298 K?</p>",
+     "setup": "ΔG° = −159.9 − (298)(−0.1147) = −159.9 + 34.2",
+     "result": "ΔG°<sub>soln</sub> = −125.7 kJ/mol: strongly favored, driven by enthalpy, against an unfavorable entropy change"
+    },
+    {
+     "situation": "<p>NH<sub>4</sub>Cl dissolves with ΔH°<sub>soln</sub> = +14.7 kJ/mol. What is the smallest ΔS°<sub>soln</sub> that would let it dissolve favorably at 298 K?</p>",
+     "setup": "ΔG° &lt; 0 requires TΔS° &gt; ΔH°: ΔS° &gt; (14.7 kJ/mol)/(298 K) = 0.0493 kJ/(mol·K)",
+     "result": "ΔS° &gt; +49.3 J/(mol·K); the actual value, +75.3 J/(mol·K), gives ΔG° = −7.7 kJ/mol"
+    },
+    {
+     "situation": "<p>Below what temperature would NH<sub>4</sub>NO<sub>3</sub> dissolving (ΔH° = +25.7 kJ/mol, ΔS° = +108.7 J/(mol·K)) stop being favored?</p>",
+     "setup": "ΔG° = 0 at T = ΔH°/ΔS° = (25.7 kJ/mol)/(0.1087 kJ/(mol·K))",
+     "result": "T ≈ 236 K (−37°C), below the freezing point of water, so it is favored in any liquid-water cold pack"
+    },
+    {
+     "situation": "<p>Working backward: KCl has ΔG°<sub>soln</sub> = −5.6 kJ/mol and ΔH°<sub>soln</sub> = +17.2 kJ/mol at 298 K. Find ΔS°<sub>soln</sub>.</p>",
+     "setup": "ΔS° = (ΔH° − ΔG°)/T = [17.2 − (−5.6)] kJ/mol ÷ 298 K = 0.0765 kJ/(mol·K)",
+     "result": "ΔS°<sub>soln</sub> ≈ +76 J/(mol·K)"
+    },
+    {
+     "situation": "<p>Oxygen in a fish’s world: O<sub>2</sub>(g) → O<sub>2</sub>(aq), ΔH° = −11.7 kJ/mol, ΔS° = −94.2 J/(mol·K). Compare ΔG° at 298 K and 310 K.</p>",
+     "setup": "<p>298 K: −11.7 − (298)(−0.0942) = +16.4 kJ/mol</p><p>310 K: −11.7 − (310)(−0.0942) = +17.5 kJ/mol</p>",
+     "result": "ΔG° rises with temperature, so less O<sub>2</sub> dissolves in warmer water"
+    }
+   ]
+  },
+  {
+   "name": "The enthalpy of solution from its steps",
+   "eq": "ΔH°<sub>soln</sub> = ΔH<sub>separate solute</sub> + ΔH<sub>separate solvent</sub> + ΔH<sub>solute–solvent</sub>; for a salt in water, ΔH°<sub>soln</sub> ≈ (lattice enthalpy) + (hydration enthalpy)",
+   "meaning": "ΔH<sub>separate solute</sub> &gt; 0 (overcoming solute–solute attractions; for a salt, the lattice enthalpy, kJ/mol); ΔH<sub>separate solvent</sub> &gt; 0 (breaking some solvent–solvent attractions); ΔH<sub>solute–solvent</sub> &lt; 0 (forming solute–solvent attractions); hydration enthalpy = the last two together for ions entering water (kJ/mol, negative)",
+   "why": "<p>Enthalpy is a state function, so the enthalpy change from “solid + water” to “solution” is the same along any route, including an imaginary one that is easy to think about (Hess’s law, Topic 6.9). Choose the route that separates the causes: first pull the solid apart into isolated particles, then pull the solvent apart enough to make room, then let the particles and the solvent attract each other. The enthalpy changes of the steps add up to the overall ΔH°<sub>soln</sub>.</p><p>The signs follow from one rule about attractions: separating particles that attract each other absorbs energy, and letting particles come together into an attraction releases energy (Topic 6.1 and the potential-energy curves of Topic 2.2). So the first two steps are positive and the last is negative. The sign of the sum depends on which side is bigger, and because the two sides are often both very large and nearly equal (about 787 and 783 kJ/mol for NaCl, see the figure in the lesson), the sum is very sensitive to small changes in either.</p>",
+   "when": "Use it to explain the sign of ΔH°<sub>soln</sub> or to find one term from the others. The AP exam asks for the qualitative version (which attractions are broken and formed, and which is larger); lattice and hydration enthalpies are given in a question when needed. The step values here are approximate.",
+   "forms": [
+    "hydration enthalpy ≈ ΔH°<sub>soln</sub> − lattice enthalpy",
+    "lattice enthalpy ≈ ΔH°<sub>soln</sub> − hydration enthalpy"
+   ],
+   "setups": [
+    {
+     "situation": "<p>NaCl: lattice enthalpy ≈ +787 kJ/mol, hydration enthalpy of Na<sup>+</sup> and Cl<sup>−</sup> together ≈ −783 kJ/mol. Estimate ΔH°<sub>soln</sub>.</p>",
+     "setup": "ΔH°<sub>soln</sub> ≈ (+787) + (−783) kJ/mol",
+     "result": "≈ +4 kJ/mol (measured +3.9): slightly endothermic"
+    },
+    {
+     "situation": "<p>Sensitivity test: if the hydration enthalpy of NaCl were 5% smaller in size, what would ΔH°<sub>soln</sub> be?</p>",
+     "setup": "ΔH°<sub>soln</sub> ≈ 787 − (0.95)(783) = 787 − 744",
+     "result": "≈ +43 kJ/mol, about ten times larger: why the sign is hard to predict"
+    },
+    {
+     "situation": "<p>MgCl<sub>2</sub>: lattice enthalpy ≈ +2526 kJ/mol and ΔH°<sub>soln</sub> = −159.9 kJ/mol. Find the hydration enthalpy of one Mg<sup>2+</sup> and two Cl<sup>−</sup>.</p>",
+     "setup": "hydration ≈ ΔH°<sub>soln</sub> − lattice = −159.9 − 2526",
+     "result": "≈ −2686 kJ/mol: the small 2+ ion attracts water very strongly"
+    },
+    {
+     "situation": "<p>KCl: ΔH°<sub>soln</sub> = +17.2 kJ/mol and lattice enthalpy ≈ +717 kJ/mol. Is the hydration enthalpy larger or smaller in size than the lattice enthalpy, and by how much?</p>",
+     "setup": "hydration ≈ 17.2 − 717",
+     "result": "≈ −700 kJ/mol: about 17 kJ/mol smaller in size than the lattice enthalpy, so dissolving is endothermic"
+    },
+    {
+     "situation": "<p>Combination with calorimetry (q = mcΔT): 10.0 g of NH<sub>4</sub>NO<sub>3</sub> (80.05 g/mol, ΔH°<sub>soln</sub> = +25.7 kJ/mol) dissolves in 100.0 g of water at 25.0°C. Assume 110.0 g of solution with c = 4.18 J/(g·°C) and no heat loss. Find the final temperature.</p>",
+     "setup": "<p>n = 10.0 g ÷ 80.05 g/mol = 0.1249 mol; q absorbed = (0.1249 mol)(25,700 J/mol) = 3210 J</p><p>ΔT = −q/(mc) = −3210 J ÷ [(110.0 g)(4.18 J/(g·°C))] = −6.98°C</p>",
+     "result": "final temperature ≈ 18.0°C"
+    }
+   ]
+  },
+  {
+   "name": "Entropy of solution from standard entropies",
+   "eq": "ΔS°<sub>soln</sub> = ΣS°(dissolved particles) − S°(solute)",
+   "meaning": "S° = standard molar entropy (J/(mol·K)), each multiplied by its coefficient; ions in water have S° values measured relative to H<sup>+</sup>(aq) = 0, so some are negative",
+   "why": "<p>Entropy is a state function, so ΔS° for dissolving is the entropy of the products (the dissolved ions or molecules at 1 M) minus the entropy of the reactant (the pure solid or gas), exactly as in Topic 9.2. The physical meaning hides inside the S° value of each dissolved ion: it already includes the effect of the ion on the water around it. A large, singly charged ion like K<sup>+</sup> disturbs the water little and has a large S° (+102.5 J/(mol·K)); a small, doubly charged ion like Mg<sup>2+</sup> locks water into shells, and its S° is very negative (−138.1 J/(mol·K)).</p><p>Why can an ion’s S° be negative when entropy itself can never be? Because the absolute entropy of a single kind of ion cannot be measured on its own (ions always come with counter-ions), chemists assign S° = 0 to H<sup>+</sup>(aq) and measure every other ion relative to it. The sum for a neutral salt is still meaningful, and so is ΔS°<sub>soln</sub>.</p>",
+   "when": "Use it when standard entropies are given. Count each ion with its coefficient (MgCl<sub>2</sub> gives two Cl<sup>−</sup>). The value describes ideal 1 M solutions at 298 K.",
+   "forms": [
+    "S°(solute) = ΣS°(dissolved particles) − ΔS°<sub>soln</sub>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>NH<sub>4</sub>NO<sub>3</sub>(s) → NH<sub>4</sub><sup>+</sup>(aq) + NO<sub>3</sub><sup>−</sup>(aq). S°: NH<sub>4</sub>NO<sub>3</sub>(s) 151.1, NH<sub>4</sub><sup>+</sup>(aq) 113.4, NO<sub>3</sub><sup>−</sup>(aq) 146.4 J/(mol·K).</p>",
+     "setup": "ΔS° = (113.4 + 146.4) − 151.1",
+     "result": "ΔS°<sub>soln</sub> = +108.7 J/(mol·K)"
+    },
+    {
+     "situation": "<p>MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq). S°: MgCl<sub>2</sub>(s) 89.6, Mg<sup>2+</sup>(aq) −138.1, Cl<sup>−</sup>(aq) 56.5 J/(mol·K).</p>",
+     "setup": "ΔS° = [(−138.1) + 2(56.5)] − 89.6 = −25.1 − 89.6",
+     "result": "ΔS°<sub>soln</sub> = −114.7 J/(mol·K): water ordering around Mg<sup>2+</sup> outweighs dispersal"
+    },
+    {
+     "situation": "<p>NaCl(s) → Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq). S°: NaCl(s) 72.1, Na<sup>+</sup>(aq) 59.0, Cl<sup>−</sup>(aq) 56.5 J/(mol·K).</p>",
+     "setup": "ΔS° = (59.0 + 56.5) − 72.1",
+     "result": "ΔS°<sub>soln</sub> = +43.4 J/(mol·K)"
+    },
+    {
+     "situation": "<p>A gas: O<sub>2</sub>(g) → O<sub>2</sub>(aq). S°: O<sub>2</sub>(g) 205.1, O<sub>2</sub>(aq) 110.9 J/(mol·K).</p>",
+     "setup": "ΔS° = 110.9 − 205.1",
+     "result": "ΔS°<sub>soln</sub> = −94.2 J/(mol·K): a gas loses much of its freedom when it dissolves"
+    },
+    {
+     "situation": "<p>Ca(OH)<sub>2</sub>(s) → Ca<sup>2+</sup>(aq) + 2 OH<sup>−</sup>(aq). S°: Ca(OH)<sub>2</sub>(s) 83.4, Ca<sup>2+</sup>(aq) −53.1, OH<sup>−</sup>(aq) −10.75 J/(mol·K).</p>",
+     "setup": "ΔS° = [(−53.1) + 2(−10.75)] − 83.4",
+     "result": "ΔS°<sub>soln</sub> = −158.0 J/(mol·K)"
+    }
+   ]
+  },
+  {
+   "name": "Free energy of dissolution and K<sub>sp</sub>",
+   "eq": "ΔG°<sub>soln</sub> = −RT ln K<sub>sp</sub>, so K<sub>sp</sub> = e<sup>−ΔG°<sub>soln</sub>/RT</sup>",
+   "meaning": "ΔG°<sub>soln</sub> in J/mol; R = 8.314 J/(mol·K); T in K; K<sub>sp</sub> = equilibrium constant for the dissolving equation (product of ion concentrations raised to their coefficients; no units on the AP exam)",
+   "why": "<p>Topic 9.5 showed that for any reaction ΔG° = −RT ln K, where K is the equilibrium constant for the same equation. Dissolving a salt is a reaction whose equilibrium constant is K<sub>sp</sub> (the solid is left out of the expression). So the same bridge applies. The sign rules follow immediately: ΔG°<sub>soln</sub> &lt; 0 gives K<sub>sp</sub> &gt; 1 (a lot dissolves), and ΔG°<sub>soln</sub> &gt; 0 gives K<sub>sp</sub> &lt; 1 (only a little dissolves, but never nothing, since e to any power is greater than zero). Each 5.7 kJ/mol of ΔG°<sub>soln</sub> at 298 K changes K<sub>sp</sub> by a factor of 10, so a salt with ΔG°<sub>soln</sub> ≈ +57 kJ/mol has K<sub>sp</sub> ≈ 10<sup>−10</sup>.</p>",
+   "when": "Use it for slightly soluble salts (where K<sub>sp</sub> is meaningful) and for gases dissolving (where K is concentration divided by pressure). ΔG° must be in J/mol and match the temperature. For very soluble salts the K from this equation is only a rough guide, because concentrated solutions are far from ideal.",
+   "forms": [
+    "ln K<sub>sp</sub> = −ΔG°<sub>soln</sub>/(RT)",
+    "K<sub>sp</sub> = e<sup>−ΔG°<sub>soln</sub>/RT</sup>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>AgCl: ΔG°<sub>soln</sub> = +55.7 kJ/mol at 298 K. Find K<sub>sp</sub>.</p>",
+     "setup": "K<sub>sp</sub> = e<sup>−(55,700 J/mol)/[(8.314 J/(mol·K))(298 K)]</sup> = e<sup>−22.5</sup>",
+     "result": "K<sub>sp</sub> ≈ 1.7 × 10<sup>−10</sup> (the measured value is 1.8 × 10<sup>−10</sup>)"
+    },
+    {
+     "situation": "<p>Ca(OH)<sub>2</sub>: ΔG°<sub>soln</sub> = +30.4 kJ/mol at 298 K. Find K<sub>sp</sub>.</p>",
+     "setup": "K<sub>sp</sub> = e<sup>−30,400/[(8.314)(298)]</sup> = e<sup>−12.3</sup>",
+     "result": "K<sub>sp</sub> ≈ 4.7 × 10<sup>−6</sup>: slightly soluble"
+    },
+    {
+     "situation": "<p>Working backward: CaF<sub>2</sub> has K<sub>sp</sub> = 3.9 × 10<sup>−11</sup> at 298 K. Find ΔG°<sub>soln</sub>.</p>",
+     "setup": "ΔG° = −(8.314 J/(mol·K))(298 K) ln(3.9 × 10<sup>−11</sup>) = −(2478 J/mol)(−23.97)",
+     "result": "ΔG°<sub>soln</sub> ≈ +59.4 kJ/mol"
+    },
+    {
+     "situation": "<p>A gas: for O<sub>2</sub>(g) ⇌ O<sub>2</sub>(aq), ΔG° = +16.4 kJ/mol, and K = [O<sub>2</sub>]/P<sub>O<sub>2</sub></sub>. Estimate [O<sub>2</sub>] in water in contact with air (P<sub>O<sub>2</sub></sub> = 0.21 atm) at 298 K.</p>",
+     "setup": "<p>K = e<sup>−16,400/[(8.314)(298)]</sup> = 1.3 × 10<sup>−3</sup></p><p>[O<sub>2</sub>] = K × P<sub>O<sub>2</sub></sub> = (1.3 × 10<sup>−3</sup>)(0.21)</p>",
+     "result": "[O<sub>2</sub>] ≈ 2.8 × 10<sup>−4</sup> M"
+    },
+    {
+     "situation": "<p>Estimation without a calculator: a salt has ΔG°<sub>soln</sub> = −9.0 kJ/mol at 298 K (NaCl). Is K greater or less than 1, and roughly how large?</p>",
+     "setup": "ΔG° &lt; 0, so K &gt; 1; 9.0/5.7 ≈ 1.6 powers of ten",
+     "result": "K ≈ 10<sup>1.6</sup> ≈ 40 (e<sup>9000/2478</sup> = 38): very soluble"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "dissolution",
+   "def": "The process in which a solute disperses into a solvent to form a solution; for a salt in water, the separation of the crystal into hydrated ions."
+  },
+  {
+   "term": "free energy of dissolution (ΔG°<sub>soln</sub>)",
+   "def": "The standard free-energy change for dissolving one mole of solute to give a 1 M solution; negative means dissolving is thermodynamically favored (K &gt; 1)."
+  },
+  {
+   "term": "enthalpy of solution (ΔH°<sub>soln</sub>)",
+   "def": "The enthalpy change when one mole of solute dissolves; positive (endothermic) when the solution cools, negative when it warms."
+  },
+  {
+   "term": "lattice enthalpy",
+   "def": "The energy absorbed to separate one mole of an ionic solid into its gaseous ions; larger for smaller, more highly charged ions (Coulomb’s law)."
+  },
+  {
+   "term": "hydration",
+   "def": "The surrounding of a dissolved particle by water molecules held by ion–dipole (or dipole–dipole, hydrogen-bond) attractions; it releases energy and orders the water."
+  },
+  {
+   "term": "hydration enthalpy",
+   "def": "The energy released when one mole of separated gaseous ions is surrounded by water; more negative for smaller, more highly charged ions."
+  },
+  {
+   "term": "ion–dipole attraction",
+   "def": "The attraction between an ion and the oppositely charged end of a polar molecule, such as Na<sup>+</sup> and the oxygen end of water."
+  },
+  {
+   "term": "hydration shell",
+   "def": "The layer of oriented water molecules held around a dissolved ion; its ordering lowers the entropy of the water."
+  },
+  {
+   "term": "entropy-driven process",
+   "def": "A favored process with ΔH° &gt; 0 that occurs because TΔS° is larger than ΔH° (for example, dissolving NH<sub>4</sub>NO<sub>3</sub>)."
+  },
+  {
+   "term": "enthalpy-driven process",
+   "def": "A favored process with ΔS° &lt; 0 that occurs because ΔH° is negative enough to outweigh −TΔS° (for example, dissolving MgCl<sub>2</sub>)."
+  },
+  {
+   "term": "solubility product (K<sub>sp</sub>)",
+   "def": "The equilibrium constant for dissolving a slightly soluble salt; related to the free energy of dissolution by ΔG°<sub>soln</sub> = −RT ln K<sub>sp</sub>."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The cold pack, from measurement to ΔG°",
+   "problem": "<p>A student dissolves 10.0 g of NH<sub>4</sub>NO<sub>3</sub> (80.05 g/mol) in 100.0 g of water in a coffee-cup calorimeter. The temperature falls from 25.00°C to 18.02°C. Assume the solution has a mass of 110.0 g and a specific heat of 4.18 J/(g·°C), and that no heat is exchanged with the cup or the room. (a) Calculate ΔH°<sub>soln</sub> in kJ/mol. (b) Use S° values NH<sub>4</sub>NO<sub>3</sub>(s) 151.1, NH<sub>4</sub><sup>+</sup>(aq) 113.4 and NO<sub>3</sub><sup>−</sup>(aq) 146.4 J/(mol·K) to calculate ΔS°<sub>soln</sub>. (c) Calculate ΔG°<sub>soln</sub> at 298 K and state whether dissolving is thermodynamically favored.</p>",
+   "steps": [
+    "<p>Plan: what do I know? A temperature change, a mass of salt and entropy values. What do I need? ΔH°, ΔS°, then ΔG°. Which relationships? q = mcΔT for the heat, divide by moles for ΔH°; products minus reactants for ΔS°; ΔG° = ΔH° − TΔS° to combine them.</p>",
+    "<p>Heat lost by the solution: q<sub>solution</sub> = mcΔT = (110.0 g)(4.18 J/(g·°C))(18.02 − 25.00)°C = −3209 J. The solution lost 3209 J, so the dissolving process gained it: q<sub>dissolution</sub> = +3209 J.</p>",
+    "<p>Moles of salt: n = 10.0 g ÷ 80.05 g/mol = 0.1249 mol.</p>",
+    "<p>(a) ΔH°<sub>soln</sub> = +3209 J ÷ 0.1249 mol = +25,690 J/mol = +25.7 kJ/mol. Positive, as the cooling showed.</p>",
+    "<p>(b) ΔS°<sub>soln</sub> = [S°(NH<sub>4</sub><sup>+</sup>) + S°(NO<sub>3</sub><sup>−</sup>)] − S°(NH<sub>4</sub>NO<sub>3</sub>) = (113.4 + 146.4) − 151.1 = +108.7 J/(mol·K).</p>",
+    "<p>(c) Convert ΔS° to kJ: +0.1087 kJ/(mol·K). ΔG° = 25.7 kJ/mol − (298 K)(0.1087 kJ/(mol·K)) = 25.7 − 32.4 = −6.7 kJ/mol.</p>",
+    "<p>ΔG°<sub>soln</sub> &lt; 0, so dissolving is thermodynamically favored. It is entropy-driven: the positive ΔH° opposes dissolving, but TΔS° (32.4 kJ/mol) is larger.</p>"
+   ],
+   "answer": "ΔH°<sub>soln</sub> = +25.7 kJ/mol, ΔS°<sub>soln</sub> = +108.7 J/(mol·K), ΔG°<sub>soln</sub> = −6.7 kJ/mol: favored, driven by entropy."
+  },
+  {
+   "title": "Why does dissolving MgCl<sub>2</sub> decrease entropy? (free-response style)",
+   "problem": "<p>For MgCl<sub>2</sub>(s) → Mg<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq), ΔH°<sub>soln</sub> = −159.9 kJ/mol and ΔS°<sub>soln</sub> = −114.7 J/(mol·K), while for KCl(s) → K<sup>+</sup>(aq) + Cl<sup>−</sup>(aq), ΔS°<sub>soln</sub> = +76.4 J/(mol·K). (a) Explain, in terms of particle interactions, why ΔS°<sub>soln</sub> is negative for MgCl<sub>2</sub> but positive for KCl. (b) Explain why dissolving MgCl<sub>2</sub> is strongly exothermic. (c) Is dissolving MgCl<sub>2</sub> thermodynamically favored at 298 K? Justify.</p>",
+   "steps": [
+    "<p>Identify the two entropy effects. Dispersal of ions from the crystal into the solution increases entropy for both salts. Ordering of water molecules around the dissolved ions decreases entropy.</p>",
+    "<p>(a) Compare the cations. Mg<sup>2+</sup> has twice the charge of K<sup>+</sup> and a much smaller radius (72 pm versus 138 pm), so by Coulomb’s law it attracts the partial negative oxygen ends of water molecules much more strongly. It holds more water molecules more rigidly in its hydration shell. For MgCl<sub>2</sub> this loss of freedom of the water is larger than the gain from dispersing the ions, so ΔS° &lt; 0; for KCl the weak ordering around the large K<sup>+</sup> is outweighed by dispersal, so ΔS° &gt; 0.</p>",
+    "<p>(b) Dissolving absorbs energy to separate the ions of the crystal and to break some hydrogen bonds in water, and releases energy when ion–dipole attractions form. The same strong attraction between the small, 2+ Mg<sup>2+</sup> ion and water releases a very large amount of energy on hydration, more than enough to separate the ions, so ΔH° &lt; 0.</p>",
+    "<p>(c) ΔG° = ΔH° − TΔS° = −159.9 kJ/mol − (298 K)(−0.1147 kJ/(mol·K)) = −159.9 + 34.2 = −125.7 kJ/mol.</p>",
+    "<p>Claim: yes, favored. Evidence: ΔG° = −125.7 kJ/mol &lt; 0. Reasoning: the unfavorable entropy change contributes only +34.2 kJ/mol, which is far smaller than the 159.9 kJ/mol released, so the process is enthalpy-driven.</p>"
+   ],
+   "answer": "Water is strongly ordered around the small, 2+ Mg<sup>2+</sup> ion (ΔS° &lt; 0) and the same strong ion–dipole attraction releases much energy (ΔH° &lt; 0); ΔG° = −125.7 kJ/mol, so it is favored."
+  },
+  {
+   "title": "Silver chloride: positive entropy, still not favored",
+   "problem": "<p>For AgCl(s) → Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq), ΔH°<sub>soln</sub> = +65.5 kJ/mol and ΔS°<sub>soln</sub> = +32.9 J/(mol·K). (a) Calculate ΔG°<sub>soln</sub> at 298 K. (b) Calculate K<sub>sp</sub>. (c) A student says, “Since ΔS° is positive, AgCl should dissolve.” Explain what the student overlooks, and whether any AgCl dissolves at all.</p>",
+   "steps": [
+    "<p>What is needed: ΔG° from ΔH° and ΔS°, then K from ΔG° = −RT ln K. Watch the units: kJ in the first equation, J in the second.</p>",
+    "<p>(a) ΔG° = 65.5 kJ/mol − (298 K)(0.0329 kJ/(mol·K)) = 65.5 − 9.8 = +55.7 kJ/mol.</p>",
+    "<p>(b) ln K<sub>sp</sub> = −(55,700 J/mol)/[(8.314 J/(mol·K))(298 K)] = −22.5, so K<sub>sp</sub> = e<sup>−22.5</sup> ≈ 1.7 × 10<sup>−10</sup>.</p>",
+    "<p>(c) A positive ΔS° helps, but favorability depends on ΔG°, which weighs ΔS° against ΔH°. Here TΔS° is only 9.8 kJ/mol, far less than the 65.5 kJ/mol absorbed: separating the ions of the AgCl crystal costs much more energy than hydration returns. So ΔG° &gt; 0.</p>",
+    "<p>Some AgCl does dissolve: ΔG° &gt; 0 means K<sub>sp</sub> &lt; 1, not K<sub>sp</sub> = 0. In pure water it dissolves until [Ag<sup>+</sup>][Cl<sup>−</sup>] = 1.7 × 10<sup>−10</sup>, about 1.3 × 10<sup>−5</sup> M of each ion.</p>"
+   ],
+   "answer": "ΔG°<sub>soln</sub> = +55.7 kJ/mol and K<sub>sp</sub> ≈ 1.7 × 10<sup>−10</sup>; the large positive ΔH° outweighs TΔS°, so only a trace dissolves."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Dissolving is endothermic, so it cannot be thermodynamically favored.",
+   "right": "Endothermic dissolving is favored whenever TΔS° &gt; ΔH°, as for NH<sub>4</sub>NO<sub>3</sub> (ΔG° = −6.7 kJ/mol)."
+  },
+  {
+   "wrong": "Breaking the attractions in the crystal releases energy.",
+   "right": "Separating attracted particles always absorbs energy; energy is released only when the new solute–solvent attractions form."
+  },
+  {
+   "wrong": "Explaining ΔH°<sub>soln</sub> with one step: “energy is needed to break the ionic bonds, so it is endothermic.”",
+   "right": "Compare the energy absorbed (separating ions and making room in the water) with the energy released (ion–dipole attractions); the sign depends on which is larger."
+  },
+  {
+   "wrong": "Dissolving always increases entropy.",
+   "right": "Dispersal of the solute raises entropy, but water ordered around small, highly charged ions lowers it; ΔS° can be negative (MgCl<sub>2</sub>: −114.7 J/(mol·K))."
+  },
+  {
+   "wrong": "ΔG°<sub>soln</sub> &gt; 0 means none of the solid dissolves.",
+   "right": "It means K<sub>sp</sub> &lt; 1: a small amount dissolves until the solution is saturated."
+  },
+  {
+   "wrong": "The solution got cold, so the salt released its energy to the water.",
+   "right": "A temperature drop means the dissolving process absorbed energy from the water: ΔH°<sub>soln</sub> &gt; 0."
+  },
+  {
+   "wrong": "A positive ΔS° guarantees that a salt dissolves.",
+   "right": "ΔG° depends on both terms; AgCl has ΔS° &gt; 0 but a large positive ΔH°, so ΔG° = +55.7 kJ/mol."
+  },
+  {
+   "wrong": "Stirring or crushing the solid makes dissolving more favored.",
+   "right": "Stirring and smaller crystals make dissolving faster; they do not change ΔH°, ΔS°, ΔG° or the solubility at equilibrium."
+  }
+ ],
+ "details": [
+  "ΔS° is given in J/(mol·K) but ΔH° in kJ/mol: divide ΔS° by 1000 before using ΔG° = ΔH° − TΔS°.",
+  "The three contributions to dissolving: separating solute particles (absorbs energy), separating solvent particles to make room (absorbs energy), forming solute–solvent attractions (releases energy).",
+  "For ions in water the solute–solvent attractions are ion–dipole attractions; the water’s oxygen end faces cations and its hydrogen end faces anions.",
+  "A molecular solute such as sugar or ethanol dissolves the same way, but its solute–solute and solute–water attractions are hydrogen bonds, dipole–dipole forces and London forces instead of ion–ion and ion–dipole attractions.",
+  "Smaller and more highly charged ions have larger lattice enthalpies and more negative hydration enthalpies (Coulomb’s law), so the two effects largely cancel.",
+  "Standard molar entropies of aqueous ions are relative to H<sup>+</sup>(aq) = 0, so values such as Mg<sup>2+</sup>(aq) −138.1 J/(mol·K) can be negative; the S° of a solid or a gas is never negative.",
+  "A cold pack (NH<sub>4</sub>NO<sub>3</sub> or NH<sub>4</sub>Cl) is entropy-driven; a hot pack (CaCl<sub>2</sub> or MgSO<sub>4</sub>) is enthalpy-driven.",
+  "When a solution cools as a solid dissolves, the system (the dissolving solute) absorbed the heat that the surroundings (the water) lost.",
+  "Gases dissolve with ΔS° &lt; 0 and usually ΔH° &lt; 0, so they are less soluble in warmer water.",
+  "If ΔH°<sub>soln</sub> &gt; 0, K<sub>sp</sub> increases with temperature; if ΔH°<sub>soln</sub> &lt; 0, it decreases (Ca(OH)<sub>2</sub> is less soluble in hot water).",
+  "Oil and water do not mix mainly for an entropy reason: water forms ordered cages around nonpolar molecules (ΔS° &lt; 0), while weak water–oil attractions leave ΔH° near zero, so ΔG° &gt; 0.",
+  "ΔG°<sub>soln</sub> &lt; 0 ↔ K<sub>sp</sub> &gt; 1 and ΔG°<sub>soln</sub> &gt; 0 ↔ K<sub>sp</sub> &lt; 1; every 5.7 kJ/mol changes K<sub>sp</sub> by a factor of 10 at 298 K.",
+  "Thermodynamics decides how much dissolves at equilibrium, not how fast; stirring, heating and crushing speed up dissolving without changing ΔG°.",
+  "ΔG° of dissolution is a small difference between large terms, so its sign usually cannot be predicted by inspection; the exam asks you to reason from data or observations."
+ ],
+ "exam": "<p>This topic is tested mostly through explanation. Multiple-choice questions describe a solid dissolving with a temperature change (or give ΔH° and ΔS°) and ask for the signs of ΔH°, ΔS° and ΔG°, which term drives the process, or why an endothermic salt dissolves. Others ask which step of dissolving releases energy, or why ΔS° of dissolving a salt with a small, highly charged ion is negative. In free response you may be asked to calculate ΔG°<sub>soln</sub> from ΔH° and ΔS° (convert J to kJ), to connect its sign with K<sub>sp</sub>, or to explain at the particle level. An answer earns the point when it names the interactions (ion–ion attractions overcome, hydrogen bonds in water disrupted, ion–dipole attractions formed), compares the energy absorbed with the energy released, and connects the entropy change to dispersal of ions or ordering of water. A bare “because entropy increases” rarely earns the point.</p>",
+ "checks": [
+  {
+   "q": "<p>When solid KCl dissolves in water at 25°C, it dissolves completely and the temperature of the solution decreases. Which signs are correct for this dissolution?</p>",
+   "choices": [
+    "ΔH° &gt; 0, ΔS° &gt; 0, ΔG° &lt; 0",
+    "ΔH° &lt; 0, ΔS° &lt; 0, ΔG° &lt; 0",
+    "ΔH° &gt; 0, ΔS° &lt; 0, ΔG° &gt; 0",
+    "ΔH° &lt; 0, ΔS° &gt; 0, ΔG° &gt; 0"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Cooling means ΔH° &gt; 0; dissolving on its own means ΔG° &lt; 0; so ΔS° must be positive with TΔS° &gt; ΔH°, as the ions become dispersed.",
+    "A falling temperature means the dissolving absorbed energy from the water, so ΔH° is positive, not negative.",
+    "With ΔH° &gt; 0 and ΔS° &lt; 0, ΔG° would be positive at every temperature, and the salt would not dissolve readily.",
+    "The salt dissolves completely on its own, so ΔG° is negative; and the cooling shows ΔH° is positive."
+   ]
+  },
+  {
+   "q": "<p>Which part of the dissolving of NaCl in water releases energy?</p>",
+   "choices": [
+    "Separating Na<sup>+</sup> and Cl<sup>−</sup> ions from the crystal",
+    "Breaking some hydrogen bonds between water molecules",
+    "Forming ion–dipole attractions between the ions and water molecules"
+   ],
+   "answer": 2,
+   "rationales": [
+    "Separating ions that attract each other absorbs energy; it is the large positive term in the enthalpy ledger.",
+    "Breaking hydrogen bonds also absorbs energy, because water molecules attract one another.",
+    "Correct. Forming new attractions always releases energy; hydration of the ions is the only exothermic part of dissolving."
+   ]
+  },
+  {
+   "q": "<p>ΔS° of dissolution is +76.4 J/(mol·K) for KCl but −114.7 J/(mol·K) for MgCl<sub>2</sub>. Which best explains the difference?</p>",
+   "choices": [
+    "MgCl<sub>2</sub> produces fewer ions in solution than KCl does.",
+    "MgCl<sub>2</sub> dissolves endothermically, so the solution becomes colder and its entropy decreases.",
+    "The ions of MgCl<sub>2</sub> are not dispersed when it dissolves.",
+    "The small, 2+ Mg<sup>2+</sup> ion holds water molecules in ordered hydration shells much more strongly than K<sup>+</sup> does."
+   ],
+   "answer": 3,
+   "rationales": [
+    "MgCl<sub>2</sub> gives three ions per formula unit and KCl only two, so this would favor a larger entropy for MgCl<sub>2</sub>, not a smaller one.",
+    "Dissolving MgCl<sub>2</sub> is strongly exothermic (the solution warms), and ΔS° here describes the system, not a temperature change.",
+    "The ions are dispersed through the solution; the issue is the ordering of the water around them.",
+    "Correct. A small, highly charged ion attracts water strongly and orders it; that loss of freedom of the water outweighs the dispersal of the ions."
+   ]
+  },
+  {
+   "q": "<p>For CO<sub>2</sub>(g) → CO<sub>2</sub>(aq), both ΔH° and ΔS° are negative. What happens to the solubility of CO<sub>2</sub> in water as the temperature is raised?</p>",
+   "choices": [
+    "It increases.",
+    "It decreases.",
+    "It does not change, because ΔH° and ΔS° have the same sign."
+   ],
+   "answer": 1,
+   "rationales": [
+    "Solubility increases with temperature only when dissolving is endothermic; here ΔH° &lt; 0.",
+    "Correct. With ΔS° &lt; 0, the −TΔS° term is positive and grows with T, so dissolving becomes less favored; equivalently, an exothermic dissolution has a K that falls as T rises. Warm soda goes flat.",
+    "When ΔH° and ΔS° have the same sign, temperature matters most, because it decides which term wins."
+   ]
+  },
+  {
+   "q": "<p>For PbI<sub>2</sub>(s) → Pb<sup>2+</sup>(aq) + 2 I<sup>−</sup>(aq) at 298 K, ΔG° = +45.1 kJ/mol. Which statement is correct?</p>",
+   "choices": [
+    "No PbI<sub>2</sub> dissolves in water at 298 K.",
+    "PbI<sub>2</sub> dissolves only slightly, because K<sub>sp</sub> is much less than 1 but greater than 0.",
+    "PbI<sub>2</sub> is very soluble, because the dissolution produces three ions."
+   ],
+   "answer": 1,
+   "rationales": [
+    "A positive ΔG° means K<sub>sp</sub> &lt; 1, not zero; a small amount always dissolves.",
+    "Correct. K<sub>sp</sub> = e<sup>−45,100/(8.314 × 298)</sup> ≈ 1.2 × 10<sup>−8</sup>: much less than 1, but enough to give a saturated solution with a little dissolved PbI<sub>2</sub>.",
+    "The number of ions affects ΔS°, but the decisive quantity is ΔG°, which is positive here."
+   ]
+  },
+  {
+   "q": "<p>For a salt, ΔH°<sub>soln</sub> = +15.0 kJ/mol and ΔS°<sub>soln</sub> = +60.0 J/(mol·K). What is ΔG°<sub>soln</sub> at 25°C, and is dissolving thermodynamically favored?</p>",
+   "choices": [
+    "−2.9 kJ/mol; favored",
+    "+13.5 kJ/mol; not favored",
+    "−17,865 kJ/mol; favored",
+    "+32.9 kJ/mol; not favored"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. T = 298 K and ΔS° = 0.0600 kJ/(mol·K): ΔG° = 15.0 − (298)(0.0600) = 15.0 − 17.9 = −2.9 kJ/mol. TΔS° beats ΔH°, so this endothermic dissolving is favored (entropy-driven).",
+    "This uses T = 25 instead of 298 K: 15.0 − (25)(0.0600) = 13.5. Temperature must be in kelvins.",
+    "This leaves ΔS° in J/(mol·K) while ΔH° is in kJ/mol: 15.0 − (298)(60.0). Divide ΔS° by 1000 first.",
+    "This adds TΔS° instead of subtracting it. In ΔG° = ΔH° − TΔS°, a positive ΔS° makes ΔG° more negative."
+   ]
+  }
+ ],
+ "summary": [
+  "Dissolving is a process with its own ΔH°, ΔS° and ΔG°; ΔG°<sub>soln</sub> &lt; 0 means dissolving is favored (K &gt; 1), and ΔG°<sub>soln</sub> &gt; 0 means K<sub>sp</sub> &lt; 1, so only a little dissolves.",
+  "Separating solute particles and making room in the solvent absorb energy; forming solute–solvent (ion–dipole) attractions releases energy; ΔH°<sub>soln</sub> is the difference.",
+  "Dispersal of the solute increases entropy, but water ordered around dissolved ions decreases it, especially for small, highly charged ions, so ΔS°<sub>soln</sub> can be small or negative.",
+  "An endothermic dissolution such as a cold pack is favored when TΔS° &gt; ΔH°: the dispersal of the ions drives it.",
+  "Enthalpy-driven dissolutions (MgCl<sub>2</sub>, CaCl<sub>2</sub>) are favored despite ΔS° &lt; 0 because strong hydration releases a lot of energy.",
+  "Because the contributions largely cancel, the total ΔG° of dissolution is hard to predict without data; you can still explain the sign of each part.",
+  "Endothermic dissolving becomes more favored at higher temperature; gases, which dissolve with ΔS° &lt; 0 and ΔH° &lt; 0, become less soluble."
+ ]
+}

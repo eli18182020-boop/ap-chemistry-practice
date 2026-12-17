@@ -111,7 +111,7 @@
    ],
    "callout": {
     "kind": "key",
-    "text": "Pure substance: one kind of particle (atom, molecule or formula unit). Mixture: two or more kinds of particle, in proportions that can vary."
+    "text": "Count the kinds of particle: one kind (a single atom, molecule or formula unit) means a pure substance; two or more kinds, mingled in any proportions, means a mixture."
    },
    "covers": [
     "1.4.A.1"
@@ -400,13 +400,13 @@
    "name": "Percent of an element in a mixture",
    "eq": "P<sub>mix</sub> = w<sub>A</sub>P<sub>A</sub> + w<sub>B</sub>P<sub>B</sub>",
    "meaning": "P<sub>mix</sub> = mass percent of an element in the mixture; P<sub>A</sub>, P<sub>B</sub> = mass percents of that element in pure A and pure B (from their formulas); w<sub>A</sub>, w<sub>B</sub> = mass fractions of A and B in the mixture (w<sub>A</sub> + w<sub>B</sub> = 1)",
-   "why": "<p>Follow the element. In 100 g of mixture there are 100w<sub>A</sub> grams of A and 100w<sub>B</sub> grams of B. Pure A is P<sub>A</sub>% element, so the A contributes w<sub>A</sub>P<sub>A</sub> grams of the element; the B contributes w<sub>B</sub>P<sub>B</sub> grams. Their sum is the grams of element in 100 g of mixture, which is the percent P<sub>mix</sub>.</p><p>This is the same weighted average you met for atomic mass in topic 1.2, with mass fractions as the weights. Because w<sub>B</sub> = 1 − w<sub>A</sub>, P<sub>mix</sub> changes along a straight line from P<sub>B</sub> (pure B) to P<sub>A</sub> (pure A), as the graph for NaCl–KCl mixtures shows. Two consequences follow at once: a mixture's percent must lie between its components' percents, and solving the line for w<sub>A</sub> gives the composition: w<sub>A</sub> = (P<sub>mix</sub> − P<sub>B</sub>)/(P<sub>A</sub> − P<sub>B</sub>).</p>",
+   "why": "<p>Follow the element. In 100 g of mixture there are 100w<sub>A</sub> grams of A and 100w<sub>B</sub> grams of B. Pure A is P<sub>A</sub>% element, so the A contributes w<sub>A</sub>P<sub>A</sub> grams of the element; the B contributes w<sub>B</sub>P<sub>B</sub> grams. Their sum is the grams of element in 100 g of mixture, which is the percent P<sub>mix</sub>.</p><p>This is the same weighted average you met for atomic mass in topic 1.2, with mass fractions as the weights. Because w<sub>B</sub> = 1 − w<sub>A</sub>, P<sub>mix</sub> changes along a straight line from P<sub>B</sub> (pure B) to P<sub>A</sub> (pure A), as the graph shows for two cases: NaCl–KCl mixtures, where both components contain chlorine, and CaCO<sub>3</sub> tablets diluted with a calcium-free filler, where P<sub>B</sub> = 0 and the line starts at the origin. Two consequences follow at once: a mixture's percent must lie between its components' percents, and solving the line for w<sub>A</sub> gives the composition: w<sub>A</sub> = (P<sub>mix</sub> − P<sub>B</sub>)/(P<sub>A</sub> − P<sub>B</sub>).</p>",
    "figures": [
     {
      "type": "xy",
-     "alt": "Mass percent of chlorine in NaCl–KCl mixtures against the mass fraction of NaCl: a straight line from 47.55 percent at fraction 0 (pure KCl) to 60.66 percent at fraction 1 (pure NaCl). Point M marks a mixture with 52.00 percent chlorine at fraction 0.339.",
-     "xLabel": "Mass fraction of NaCl (w<sub>A</sub>)",
-     "yLabel": "Mass % Cl in mixture",
+     "alt": "Mass percent of an element in a two-component mixture plotted against the mass fraction of component A. Solid line, chlorine in NaCl–KCl mixtures (A = NaCl): from 47.55 percent at fraction 0 (pure KCl) to 60.66 percent at fraction 1 (pure NaCl); point M marks 52.00 percent at fraction 0.339. Dashed line, calcium in CaCO3 tablets with a calcium-free filler (A = CaCO3): from 0 percent at fraction 0 to 40.04 percent at fraction 1; point T marks 30.0 percent at fraction 0.749.",
+     "xLabel": "Mass fraction of component A (w<sub>A</sub>)",
+     "yLabel": "Mass % of the element in the mixture",
      "x": {
       "min": 0,
       "max": 1,
@@ -420,19 +420,22 @@
       ]
      },
      "y": {
-      "min": 44,
-      "max": 64,
+      "min": 0,
+      "max": 70,
       "ticks": [
-       44,
-       48,
-       52,
-       56,
+       0,
+       10,
+       20,
+       30,
+       40,
+       50,
        60,
-       64
+       70
       ]
      },
      "series": [
       {
+       "name": "Cl in NaCl–KCl (A = NaCl)",
        "pts": [
         [
          0,
@@ -444,6 +447,21 @@
         ]
        ],
        "mode": "line"
+      },
+      {
+       "name": "Ca in CaCO<sub>3</sub> + filler (A = CaCO<sub>3</sub>)",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         40.04
+        ]
+       ],
+       "mode": "line",
+       "dash": true
       }
      ],
      "marks": [
@@ -451,6 +469,11 @@
        "x": 0.339,
        "y": 52.0,
        "text": "M"
+      },
+      {
+       "x": 0.749,
+       "y": 30.0,
+       "text": "T"
       }
      ],
      "grid": true
@@ -470,12 +493,12 @@
     {
      "situation": "<p>Solve for the composition: a mixture of NaCl and KCl is 52.00% Cl by mass. What is the mass percent of NaCl?</p>",
      "setup": "w<sub>NaCl</sub> = (52.00 − 47.55)/(60.66 − 47.55) = 4.45/13.11",
-     "result": "0.339: the mixture is 33.9% NaCl"
+     "result": "0.339: the mixture is 33.9% NaCl (point M on the graph)"
     },
     {
      "situation": "<p>Impurity with none of the element: a calcium carbonate tablet with an inert, calcium-free filler analyzes as 30.0% Ca. Pure CaCO<sub>3</sub> is 40.04% Ca. What is the mass percent of CaCO<sub>3</sub>?</p>",
      "setup": "w = P<sub>mix</sub>/P<sub>A</sub> = 30.0/40.04",
-     "result": "0.749: 74.9% CaCO<sub>3</sub>"
+     "result": "0.749: 74.9% CaCO<sub>3</sub> (point T on the graph)"
     },
     {
      "situation": "<p>Choosing an impurity: a sample sold as pure KCl (47.55% Cl) analyzes as 49.8% Cl. Which possible impurity could explain it: NaCl (60.66% Cl), KNO<sub>3</sub> (0% Cl) or KBr (0% Cl)? If it is NaCl, how much is present?</p>",
@@ -492,7 +515,7 @@
   },
   {
    "term": "mixture",
-   "def": "Matter containing two or more kinds of particle that are not chemically bonded to each other, in proportions that can vary."
+   "def": "Matter made of two or more kinds of particle that are not chemically bonded to each other, mingled in proportions that can change from sample to sample."
   },
   {
    "term": "homogeneous mixture (solution)",
@@ -770,6 +793,20 @@
     "Pure CO would have exactly 1 O per C; 1.40 is far from 1, and having more O than CO is the point.",
     "Rounding 1.40 to 1 would describe CO, not CO<sub>2</sub>, and a ratio this far from a whole number cannot be blamed on measurement error.",
     "Correct. A pure compound must show its formula's ratio (1 : 1 or 1 : 2); 1 : 1.40 lies between them, so both are present (40% of the molecules are CO<sub>2</sub>)."
+   ]
+  },
+  {
+   "q": "<p>A student separates a salt–sand mixture by dissolving the salt, filtering off the sand, drying and weighing the sand, and finding the salt by difference. Some fine sand passes through the filter paper and is lost. How does this affect the calculated mass percent of salt?</p>",
+   "choices": [
+    "It is too high.",
+    "It is too low.",
+    "It is not affected."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. The measured sand mass is too low, so the salt calculated as total − sand is too high, and so is its percent.",
+    "This is the effect of a sand mass that is too high (wet sand, or undissolved salt left with the sand); losing sand makes the sand mass too low.",
+    "The salt is found from the sand mass, so any error in the sand mass carries into the salt, in the opposite direction."
    ]
   }
  ],

@@ -7,7 +7,7 @@
   "Describe a reaction mechanism as a sequence of elementary steps",
   "Combine the elementary steps of a mechanism to obtain the overall balanced equation, including steps that occur more than once",
   "Identify the reactants, products, intermediates and catalysts in a mechanism and justify each identification",
-  "Explain why an intermediate is present only while the reaction is occurring",
+  "Explain why an intermediate exists only during the reaction, absent at the start and at the end",
   "Write the molecularity and rate law of each step of a mechanism",
   "Explain how detecting an intermediate provides evidence for one mechanism over another"
  ],
@@ -19,7 +19,7 @@
  "sections": [
   {
    "heading": "Why reactions happen in steps",
-   "body": "<p>From topic 5.4 you know two facts. Elementary steps involve one, two or (rarely) three particles, because simultaneous collisions of more particles are too improbable. And most overall equations involve more particles than that: 2 NO + 2 H<sub>2</sub> → N<sub>2</sub> + 2 H<sub>2</sub>O has four reactant molecules. Put the facts together and the conclusion is unavoidable: most reactions must happen as a <b>sequence</b> of simple steps.</p><p>That sequence is the <b>reaction mechanism</b>: a series of elementary steps that occur one after another and together convert the reactants into the products. Think of an assembly line. The finished car (the overall equation) tells you what parts went in, but not the stations along the line; each station (an elementary step) does one small job, and some stations make parts that are used at a later station and never leave the factory.</p><p>Every step of a mechanism is elementary, so each step has its own molecularity, its own rate constant and its own rate law written from its coefficients (topic 5.4), and its own energy profile with one hump (topic 5.6). The steps happen at different speeds, and in topic 5.8 you will see that the slowest step controls the rate of the whole reaction.</p>",
+   "body": "<p>From topic 5.4 you know two facts. Elementary steps involve one, two or (rarely) three particles, because simultaneous collisions of more particles are too improbable. And most overall equations involve more particles than that: 2 NO + 2 H<sub>2</sub> → N<sub>2</sub> + 2 H<sub>2</sub>O has four reactant molecules. Put the facts together and the conclusion is unavoidable: most reactions must happen as a <b>sequence</b> of simple steps.</p><p>That route is the <b>reaction mechanism</b>: a chain of elementary steps, each handing its products on to the next, that together turn the reactants into the products. Think of an assembly line. The finished car (the overall equation) tells you what parts went in, but not the stations along the line; each station (an elementary step) does one small job, and some stations make parts that are used at a later station and never leave the factory.</p><p>Every step of a mechanism is elementary, so each step has its own molecularity, its own rate constant and its own rate law written from its coefficients (topic 5.4), and its own energy profile with one hump (topic 5.6). The steps happen at different speeds, and in topic 5.8 you will see that the slowest step controls the rate of the whole reaction.</p>",
    "callout": {
     "kind": "key",
     "text": "A mechanism is a sequence of elementary steps; together they account for the overall balanced equation."
@@ -30,7 +30,7 @@
   },
   {
    "heading": "The four kinds of species in a mechanism",
-   "body": "<p>Every species that appears in a mechanism plays one of four roles:</p><ul><li><b>Reactant</b>: used up overall. It appears in the overall equation on the left.</li><li><b>Product</b>: made overall. It appears in the overall equation on the right.</li><li><b>Intermediate</b>: <b>made in one step and used up in a later step</b>. It first appears on the product side of a step, then on the reactant side of a later step, and cancels out of the overall equation.</li><li><b>Catalyst</b>: <b>used in one step and regenerated in a later step</b>. It first appears on the reactant side of a step, then on the product side of a later step, and also cancels out of the overall equation.</li></ul><p>Intermediates and catalysts both cancel, so the overall equation hides them; you can only find them by reading the steps. The difference is the <b>order</b> in which they appear, and therefore when they are present: a catalyst is there at the start (it was added), is tied up for a while, and is all there again at the end; an intermediate is absent at the start, builds up while the reaction runs, and is gone at the end.</p><p>Do not confuse an intermediate with a transition state. An intermediate is a real species written in the equations of the steps; it sits in a valley of the energy profile and can sometimes be detected. A transition state is the peak of a single step and is never written as a species.</p>",
+   "body": "<p>Every species that appears in a mechanism plays one of four roles:</p><ul><li><b>Reactant</b>: used up overall. It appears in the overall equation on the left.</li><li><b>Product</b>: made overall. It appears in the overall equation on the right.</li><li><b>Intermediate</b>: <b>made in one step and used up in a later step</b>. It first appears on the product side of a step, then on the reactant side of a later step, and cancels out of the overall equation.</li><li><b>Catalyst</b>: <b>used in one step and regenerated in a later step</b>. It first appears on the reactant side of a step, then on the product side of a later step, and also cancels out of the overall equation.</li></ul><p>Intermediates and catalysts both cancel, so the overall equation hides them; you can only find them by reading the steps. The difference is the <b>order</b> in which they appear, and therefore when they are present: a catalyst is there at the start (it was added), is tied up for a while, and is all there again at the end; an intermediate is absent at the start, builds up while the reaction runs, and is gone at the end.</p><p>Do not confuse an intermediate with a transition state. An intermediate is a real species written in the equations of the steps; it sits in a valley of the energy profile and can sometimes be detected. A transition state is the peak of a single step and is never written as a species. The two-step profile shows the difference: each step has its own hump (its own transition state), and the intermediate sits in the valley between them (topic 5.10 develops these diagrams).</p>",
    "figures": [
     {
      "type": "table",
@@ -71,6 +71,33 @@
        "IO<sup>−</sup>, ClO, NO<sub>3</sub>",
        "I<sup>−</sup>, Cl"
       ]
+     ]
+    },
+    {
+     "type": "profile",
+     "alt": "Energy profile of a two-step mechanism. Reactants at 50, first transition state at 110, intermediate in a valley at 70, second transition state at 95, products at 20 (arbitrary energy units). The two peaks are labeled TS 1 and TS 2 and the valley is labeled Intermediate.",
+     "yLabel": "Potential energy",
+     "path": [
+      {
+       "e": 50,
+       "label": "Reactants"
+      },
+      {
+       "ts": 110,
+       "label": "TS 1"
+      },
+      {
+       "e": 70,
+       "label": "Intermediate"
+      },
+      {
+       "ts": 95,
+       "label": "TS 2"
+      },
+      {
+       "e": 20,
+       "label": "Products"
+      }
      ]
     }
    ],
@@ -202,7 +229,7 @@
   },
   {
    "heading": "Intermediates: made, then used",
-   "body": "<p>Because an intermediate is produced by one step and consumed by another, it is <b>present only while the reaction is going on</b>. Picture a simple two-step mechanism, A → I (step 1) then I → P (step 2), starting with pure A:</p><ul><li>At the start there is no I, so step 2 cannot happen; step 1 begins making I.</li><li>As I builds up, step 2 speeds up and starts using I.</li><li>Eventually A runs low, step 1 slows, and step 2 uses up the I that remains.</li><li>At the end there is only P: the intermediate has come and gone.</li></ul><p>The graph shows this rise and fall for a case where step 2 is faster than step 1 (k<sub>1</sub> = 0.25 s<sup>−1</sup>, k<sub>2</sub> = 1.0 s<sup>−1</sup>, [A]<sub>0</sub> = 1.00 M). The intermediate never builds up much, peaking at about 0.16 M after about 2 s, and is almost gone by 16 s. Many intermediates are even shorter-lived and present in tiny amounts, which is why they are hard to detect and why they never appear in the overall equation.</p><p>Notice also the shape of the product curve: P starts forming slowly (an S-shaped start), because P can only form after some I has accumulated. A delay like this in the appearance of a product is a hint that the reaction goes through an intermediate.</p>",
+   "body": "<p>Because an intermediate is produced by one step and consumed by another, it <b>exists only during the reaction</b>: none at the start, none at the end. Picture a simple two-step mechanism, A → I (step 1) then I → P (step 2), starting with pure A:</p><ul><li>At the start there is no I, so step 2 cannot happen; step 1 begins making I.</li><li>As I builds up, step 2 speeds up and starts using I.</li><li>Eventually A runs low, step 1 slows, and step 2 uses up the I that remains.</li><li>At the end there is only P: the intermediate has come and gone.</li></ul><p>The graph shows this rise and fall for a case where step 2 is faster than step 1 (k<sub>1</sub> = 0.25 s<sup>−1</sup>, k<sub>2</sub> = 1.0 s<sup>−1</sup>, [A]<sub>0</sub> = 1.00 M). The intermediate never builds up much, peaking at about 0.16 M after about 2 s, and is almost gone by 16 s. Many intermediates are even shorter-lived and present in tiny amounts, which is why they are hard to detect and why they never appear in the overall equation.</p><p>Notice also the shape of the product curve: P starts forming slowly (an S-shaped start), because P can only form after some I has accumulated. A delay like this in the appearance of a product is a hint that the reaction goes through an intermediate.</p>",
    "figures": [
     {
      "type": "xy",
@@ -654,7 +681,7 @@
   },
   {
    "term": "intermediate",
-   "def": "A species produced in one step and consumed in a later step; it is present only while the reaction is occurring and does not appear in the overall equation."
+   "def": "A species made in one step and used up in a later step; it exists only during the reaction and does not appear in the overall equation."
   },
   {
    "term": "catalyst",
@@ -708,7 +735,7 @@
    "steps": [
     "<p>(a) Catalyst: I<sup>−</sup>. Justification: I<sup>−</sup> is consumed as a reactant in step 1 and regenerated as a product in step 2, so it is present at the start and at the end and does not appear in the overall equation, 2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub>.</p>",
     "<p>Intermediate: IO<sup>−</sup>. Justification: IO<sup>−</sup> is produced in step 1 and consumed in step 2, so it is formed and used up during the reaction and does not appear in the overall equation.</p>",
-    "<p>(b) The mechanism predicts that IO<sup>−</sup> exists only while the reaction is occurring: it is made in step 1 and used up in step 2. Observing IO<sup>−</sup> during O<sub>2</sub> production, but not after the reaction ends, matches that prediction.</p>",
+    "<p>(b) The mechanism predicts that IO<sup>−</sup> exists only during the reaction: it is made in step 1 and used up in step 2. Observing IO<sup>−</sup> during O<sub>2</sub> production, but not after the reaction ends, matches that prediction.</p>",
     "<p>Connect to evidence: a mechanism that did not include IO<sup>−</sup> could not explain its presence, so the observation supports this mechanism over such alternatives (it supports, but does not prove, the mechanism).</p>"
    ],
    "answer": "I<sup>−</sup> is the catalyst (used in step 1, regenerated in step 2); IO<sup>−</sup> is the intermediate (made in step 1, used in step 2); detecting IO<sup>−</sup> only during the reaction is the behavior the mechanism predicts for its intermediate."
@@ -759,7 +786,9 @@
   "A catalyst can appear in the experimental rate law; an intermediate cannot (topics 5.8 and 5.9).",
   "Detecting an intermediate supports a mechanism that contains it and rules against mechanisms that do not; the AP exam does not assess collecting such data.",
   "Two different mechanisms can add up to the same overall equation; that is why other evidence (rate law, detected intermediates) is needed.",
-  "Water or a solvent can be produced or consumed in steps; it is classified by the same net-count rule as any other species."
+  "Water or a solvent can be produced or consumed in steps; it is classified by the same net-count rule as any other species.",
+  "Mechanisms on the exam often label steps \"slow\" or \"fast\" and may write a reversible step with ⇌. These labels matter for the rate law (topics 5.8 and 5.9) but not for adding the steps: add each step once in its forward direction, as written.",
+  "A catalyst does not have to be used in step 1; it can first appear as a reactant in a later step. Whatever step it enters first, it is used there and given back later."
  ],
  "exam": "<p>Mechanism questions are among the most common kinetics questions on the AP exam. Multiple-choice questions give two or three steps and ask for the overall equation, or which species is an intermediate or a catalyst; the classic traps are reversing the two definitions, picking a species that appears on both sides but does not cancel completely (NO<sub>2</sub> in the NO<sub>2</sub> + CO mechanism), and picking a final product that forms early.</p><p>Free-response questions ask you to \"identify\" an intermediate or catalyst and \"justify\" it, to write the overall equation from the steps, to supply a missing step, or to explain whether a proposed mechanism is consistent with the overall equation (and, with topic 5.8, with the rate law). To earn the justification point, describe the sequence explicitly: \"X is produced in step 1 and consumed in step 2, so it is an intermediate\" or \"Y is consumed in step 1 and regenerated in step 2, so it is a catalyst\". Saying only that it \"cancels out\" does not distinguish the two and usually does not earn the point.</p>",
  "checks": [
@@ -834,12 +863,26 @@
     "Evidence supports a mechanism but cannot prove it; another mechanism that also contains X could still fit the data.",
     "Intermediates are absent from the overall equation, but they are present during the reaction; detecting one is exactly how mechanisms are distinguished."
    ]
+  },
+  {
+   "q": "<p>The overall reaction 2 NO<sub>2</sub>Cl(g) → 2 NO<sub>2</sub>(g) + Cl<sub>2</sub>(g) is proposed to occur in two steps, each occurring once. Step 1 is NO<sub>2</sub>Cl → NO<sub>2</sub> + Cl. Which step 2 completes the mechanism?</p>",
+   "choices": [
+    "NO<sub>2</sub>Cl + Cl → NO<sub>2</sub> + Cl<sub>2</sub>",
+    "Cl + Cl → Cl<sub>2</sub>",
+    "NO<sub>2</sub> + Cl → NO<sub>2</sub>Cl"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Adding gives 2 NO<sub>2</sub>Cl + Cl → 2 NO<sub>2</sub> + Cl + Cl<sub>2</sub>; cancelling Cl leaves the overall equation, and Cl is an intermediate (made in step 1, used in step 2).",
+    "With each step once, this gives NO<sub>2</sub>Cl + Cl → NO<sub>2</sub> + Cl<sub>2</sub>, not the overall equation: it would work only if step 1 occurred twice, which the question rules out.",
+    "This is step 1 run backward; adding it to step 1 cancels everything, so no net reaction results."
+   ]
   }
  ],
  "summary": [
   "A reaction mechanism is a sequence of elementary steps; each step has its own molecularity, rate constant and rate law written from its coefficients.",
   "The steps must add up to the overall balanced equation: add left sides and right sides, multiply a step if it must occur more than once, and cancel species one for one.",
-  "An intermediate is produced in one step and consumed in a later step; it is present only while the reaction runs and never appears in the overall equation.",
+  "An intermediate is produced in one step and consumed in a later step; it exists only during the reaction and never appears in the overall equation.",
   "A catalyst is consumed in one step and regenerated in a later step; it is present at the start and the end and also cancels from the overall equation.",
   "For a species that cancels completely, its first appearance decides its role: product side first means intermediate, reactant side first means catalyst.",
   "A mechanism is a proposal; it is supported (not proven) when its steps add up, each step is plausible, it agrees with the rate law, and its intermediates can be detected."

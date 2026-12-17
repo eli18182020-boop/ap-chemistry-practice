@@ -1,0 +1,2257 @@
+{
+  "kind": "lesson",
+  "topic": "8.7",
+  "minutes": 35,
+  "hook": "Drop the same blue-green dye into lemon juice and it turns yellow; drop it into soapy water and it turns blue. Nothing about the dye changed except whether one proton is attached. Which form of an acid is present at a given pH, and how can a chemist use that to see the end of a titration?",
+  "goals": [
+    "Predict whether the acid form HA or the base form A<sup>−</sup> predominates by comparing the pH of a solution with the pK<sub>a</sub> of the acid",
+    "Calculate the ratio [A<sup>−</sup>]/[HA] and the percent of an acid in each form at a given pH",
+    "Identify the predominant species of a weak base or of a polyprotic acid at a given pH",
+    "Explain how an acid–base indicator shows a color change in terms of its HIn and In<sup>−</sup> forms",
+    "Choose an indicator for a titration and justify the choice with the pH at the equivalence point"
+  ],
+  "builds": [
+    "7.9",
+    "8.3",
+    "8.5"
+  ],
+  "sections": [
+    {
+      "heading": "Every weak acid has two forms",
+      "body": "<p>A weak acid in water exists in two forms that are constantly turning into each other: the <b>acid form</b> (protonated, HA) and the <b>base form</b> (deprotonated, A<sup>−</sup>). They are a conjugate pair, the same particle with or without one proton:</p><p>HA(aq) + H<sub>2</sub>O(l) ⇌ H<sub>3</sub>O<sup>+</sup>(aq) + A<sup>−</sup>(aq)</p><p>In topic 8.3 you put a weak acid in pure water and found that only a few percent of it ionizes, so HA was the main form. That was a special case. In many real solutions the pH is <i>set by something else</i>: your blood is held near pH 7.4 by its buffers, a titration flask has the pH that the added base gives it, a pool is adjusted to pH 7.5. Drop a small amount of a weak acid into such a solution and the question becomes: <b>at this pH, which form of the acid is there more of?</b></p><p>Le Châtelier's principle gives the direction at once. H<sub>3</sub>O<sup>+</sup> is a product of the ionization.</p><ul><li><b>Low pH</b> means a high [H<sub>3</sub>O<sup>+</sup>]: the equilibrium is pushed to the left, and the acid keeps its proton. HA predominates.</li><li><b>High pH</b> means a low [H<sub>3</sub>O<sup>+</sup>]: the equilibrium is pulled to the right, and the acid gives its proton away. A<sup>−</sup> predominates.</li></ul><p>Think of the pH as the “proton supply” of the solution. Where protons are plentiful, every weak acid holds on to its own; where they are scarce, it lets go. The rest of this lesson turns this idea into an exact rule, with a dividing line at one special pH: the pK<sub>a</sub> of the acid.</p>",
+      "callout": {
+        "kind": "key",
+        "text": "pK<sub>a</sub> belongs to the acid (it is fixed at a given temperature); pH belongs to the solution. Comparing the two tells you which form of the acid wins."
+      },
+      "covers": []
+    },
+    {
+      "heading": "The rule: compare pH with pK<sub>a</sub>",
+      "body": "<p>Start from the K<sub>a</sub> expression, which is true in every solution that contains the acid at equilibrium, whatever else is in it:</p><p>K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]</p><p>Divide both sides by [H<sub>3</sub>O<sup>+</sup>] to isolate the ratio of the two forms:</p><p><b>[A<sup>−</sup>]/[HA] = K<sub>a</sub>/[H<sub>3</sub>O<sup>+</sup>]</b></p><p>Read it as a comparison of two numbers: K<sub>a</sub>, a property of the acid, and [H<sub>3</sub>O<sup>+</sup>], a property of the solution.</p><ul><li>If [H<sub>3</sub>O<sup>+</sup>] is <b>larger</b> than K<sub>a</sub>, the ratio is less than 1: [HA] &gt; [A<sup>−</sup>].</li><li>If [H<sub>3</sub>O<sup>+</sup>] <b>equals</b> K<sub>a</sub>, the ratio is exactly 1: [HA] = [A<sup>−</sup>].</li><li>If [H<sub>3</sub>O<sup>+</sup>] is <b>smaller</b> than K<sub>a</sub>, the ratio is greater than 1: [A<sup>−</sup>] &gt; [HA].</li></ul><p>Now take −log of each side of each comparison. The minus sign flips every inequality: a larger [H<sub>3</sub>O<sup>+</sup>] means a <i>smaller</i> pH, and a larger K<sub>a</sub> a <i>smaller</i> pK<sub>a</sub>. So “[H<sub>3</sub>O<sup>+</sup>] &gt; K<sub>a</sub>” becomes “pH &lt; pK<sub>a</sub>”, and the rule is:</p><ul><li><b>pH &lt; pK<sub>a</sub>: the acid form HA predominates.</b></li><li><b>pH = pK<sub>a</sub>: [HA] = [A<sup>−</sup>]</b>, half of the acid in each form.</li><li><b>pH &gt; pK<sub>a</sub>: the base form A<sup>−</sup> predominates.</b></li></ul><p>The rule also tells you <i>by how much</i>. Because pH and pK<sub>a</sub> are base-10 logarithms, each pH unit away from pK<sub>a</sub> multiplies the ratio by 10: one unit above pK<sub>a</sub> gives 10 A<sup>−</sup> for every HA, two units give 100 to 1. The table shows the pattern, and the equations section below derives the formula [A<sup>−</sup>]/[HA] = 10<sup>(pH − pK<sub>a</sub>)</sup>.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "How the ratio of base form to acid form depends on pH minus pKa. pH − pKa = −3: ratio 1 to 1000, 0.1% A−, HA predominates. −2: 1 to 100, 1.0% A−. −1: 1 to 10, 9.1% A−. 0: 1 to 1, 50% A−, equal amounts. +1: 10 to 1, 90.9% A−. +2: 100 to 1, 99.0% A−. +3: 1000 to 1, 99.9% A−, A− predominates.",
+          "headers": [
+            "pH − pK<sub>a</sub>",
+            "[A<sup>−</sup>] : [HA]",
+            "% in base form A<sup>−</sup>",
+            "Predominant form"
+          ],
+          "rows": [
+            [
+              "−3",
+              "1 : 1000",
+              "0.1%",
+              "HA"
+            ],
+            [
+              "−2",
+              "1 : 100",
+              "1.0%",
+              "HA"
+            ],
+            [
+              "−1",
+              "1 : 10",
+              "9.1%",
+              "HA"
+            ],
+            [
+              "0",
+              "1 : 1",
+              "50%",
+              "neither (equal)"
+            ],
+            [
+              "+1",
+              "10 : 1",
+              "90.9%",
+              "A<sup>−</sup>"
+            ],
+            [
+              "+2",
+              "100 : 1",
+              "99.0%",
+              "A<sup>−</sup>"
+            ],
+            [
+              "+3",
+              "1000 : 1",
+              "99.9%",
+              "A<sup>−</sup>"
+            ]
+          ],
+          "caption": "Each pH unit above or below pK<sub>a</sub> is another factor of 10 in the ratio. Two units away, the minor form is only about 1%."
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "pH &lt; pK<sub>a</sub> → HA predominates; pH = pK<sub>a</sub> → [HA] = [A<sup>−</sup>]; pH &gt; pK<sub>a</sub> → A<sup>−</sup> predominates. Each pH unit of difference is a factor of 10 in the ratio."
+      },
+      "covers": [
+        "8.7.A.1"
+      ]
+    },
+    {
+      "heading": "Seeing it: the two forms as the pH rises",
+      "body": "<p>Take acetic acid, K<sub>a</sub> = 1.8 × 10<sup>−5</sup>, so pK<sub>a</sub> = 4.74. Imagine placing a little of it in a series of solutions whose pH is held at different values, and counting the molecules in each form.</p><ul><li><b>At pH 3.74</b> (one unit below pK<sub>a</sub>): for every 10 CH<sub>3</sub>COOH molecules there is 1 CH<sub>3</sub>COO<sup>−</sup> ion. The acid form wins, 10 to 1.</li><li><b>At pH 4.74</b> (equal to pK<sub>a</sub>): equal numbers of each.</li><li><b>At pH 5.74</b> (one unit above pK<sub>a</sub>): 10 acetate ions for every acetic acid molecule.</li></ul><p>The particle diagram shows these three snapshots. The graph shows the whole story: the percent of the acid in each form as the pH increases. The two curves are mirror images and cross at 50% exactly at pH = pK<sub>a</sub>. Notice how quickly the switch happens: from about 9% A<sup>−</sup> at pH 3.74 to about 91% at pH 5.74. Two pH units on either side of pK<sub>a</sub> cover almost the entire change; farther out, one form is more than 99% of the total.</p><p>This S-shaped switch is the same for every weak acid. Only its position on the pH axis changes, because the curves are always centered on that acid's own pK<sub>a</sub>. An acid with pK<sub>a</sub> 9 switches near pH 9; an acid with pK<sub>a</sub> 2 switches near pH 2.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Three solution boxes of acetic acid at different pH values; water molecules and the few H3O+ ions are not drawn. pH 3.74, one unit below pKa: 10 HA molecules and 1 A− ion. pH 4.74, equal to pKa: 6 HA molecules and 6 A− ions. pH 5.74, one unit above pKa: 1 HA molecule and 10 A− ions.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 1.0,
+              "tone": 2
+            },
+            "Am": {
+              "label": "A<sup>−</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            }
+          },
+          "boxes": [
+            {
+              "title": "pH 3.74 (pK<sub>a</sub> − 1)",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 10
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "title": "pH 4.74 (= pK<sub>a</sub>)",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "pH 5.74 (pK<sub>a</sub> + 1)",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 1
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 10
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "xy",
+          "alt": "Percent of acetic acid present as CH3COOH and as CH3COO− versus pH, from pH 1 to 8. The CH3COOH curve starts near 100% and falls; the CH3COO− curve starts near 0% and rises. They cross at 50% at pH 4.74, the pKa, marked P. At pH 3.74 about 91% is CH3COOH; at pH 5.74 about 91% is CH3COO−; by pH 7 over 99% is CH3COO−.",
+          "xLabel": "pH",
+          "yLabel": "Percent of the acid in each form (%)",
+          "x": {
+            "min": 1,
+            "max": 8,
+            "ticks": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "series": [
+            {
+              "name": "CH<sub>3</sub>COOH (HA)",
+              "pts": [
+                [
+                  1,
+                  100.0
+                ],
+                [
+                  2,
+                  99.8
+                ],
+                [
+                  2.5,
+                  99.4
+                ],
+                [
+                  3,
+                  98.2
+                ],
+                [
+                  3.5,
+                  94.6
+                ],
+                [
+                  3.74,
+                  90.9
+                ],
+                [
+                  4,
+                  84.6
+                ],
+                [
+                  4.25,
+                  75.6
+                ],
+                [
+                  4.5,
+                  63.5
+                ],
+                [
+                  4.74,
+                  50.0
+                ],
+                [
+                  5,
+                  35.5
+                ],
+                [
+                  5.25,
+                  23.6
+                ],
+                [
+                  5.5,
+                  14.8
+                ],
+                [
+                  5.74,
+                  9.1
+                ],
+                [
+                  6,
+                  5.2
+                ],
+                [
+                  6.5,
+                  1.7
+                ],
+                [
+                  7,
+                  0.5
+                ],
+                [
+                  8,
+                  0.1
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "CH<sub>3</sub>COO<sup>−</sup> (A<sup>−</sup>)",
+              "pts": [
+                [
+                  1,
+                  0.0
+                ],
+                [
+                  2,
+                  0.2
+                ],
+                [
+                  2.5,
+                  0.6
+                ],
+                [
+                  3,
+                  1.8
+                ],
+                [
+                  3.5,
+                  5.4
+                ],
+                [
+                  3.74,
+                  9.1
+                ],
+                [
+                  4,
+                  15.4
+                ],
+                [
+                  4.25,
+                  24.4
+                ],
+                [
+                  4.5,
+                  36.5
+                ],
+                [
+                  4.74,
+                  50.0
+                ],
+                [
+                  5,
+                  64.5
+                ],
+                [
+                  5.25,
+                  76.4
+                ],
+                [
+                  5.5,
+                  85.2
+                ],
+                [
+                  5.74,
+                  90.9
+                ],
+                [
+                  6,
+                  94.8
+                ],
+                [
+                  6.5,
+                  98.3
+                ],
+                [
+                  7,
+                  99.5
+                ],
+                [
+                  8,
+                  99.9
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 4.74,
+              "y": 50,
+              "text": "P"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Within about one pH unit of pK<sub>a</sub>, both forms are present in large amounts (this is where buffers work). Two or more units away, you can treat the minor form as nearly absent."
+      },
+      "covers": [
+        "8.7.A.1"
+      ]
+    },
+    {
+      "heading": "Weak bases: use the pK<sub>a</sub> of the conjugate acid",
+      "body": "<p>A weak base B and its conjugate acid BH<sup>+</sup> are also a conjugate pair, so the same rule works. The only care needed is to use the <b>pK<sub>a</sub> of the acid form, BH<sup>+</sup></b>, not the pK<sub>b</sub> of the base. If you are given K<sub>b</sub>, convert first (at 25 °C):</p><p>pK<sub>a</sub>(BH<sup>+</sup>) = 14.00 − pK<sub>b</sub>(B)&nbsp;&nbsp;or&nbsp;&nbsp;K<sub>a</sub> = K<sub>w</sub>/K<sub>b</sub></p><p>Then:</p><ul><li><b>pH &lt; pK<sub>a</sub>(BH<sup>+</sup>)</b>: the protonated form BH<sup>+</sup> predominates;</li><li><b>pH &gt; pK<sub>a</sub>(BH<sup>+</sup>)</b>: the neutral base B predominates.</li></ul><p><b>Ammonia.</b> K<sub>b</sub> = 1.8 × 10<sup>−5</sup>, so K<sub>a</sub> of NH<sub>4</sub><sup>+</sup> = 5.6 × 10<sup>−10</sup> and pK<sub>a</sub> = 9.25. In blood at pH 7.40, almost two units below 9.25, nearly all of it is NH<sub>4</sub><sup>+</sup>: the ratio [NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>] = 10<sup>(7.40 − 9.25)</sup> ≈ 0.014, about 1 NH<sub>3</sub> for every 70 NH<sub>4</sub><sup>+</sup>.</p><p><b>Molecules with both groups.</b> The rule is applied to each acidic or basic group separately, using that group's pK<sub>a</sub>. An amino acid such as glycine has a –COOH group (pK<sub>a</sub> about 2.3) and an –NH<sub>2</sub> group whose conjugate acid –NH<sub>3</sub><sup>+</sup> has pK<sub>a</sub> about 9.6. At pH 7.4 the pH is far above 2.3, so the carboxyl group is in its base form, –COO<sup>−</sup>; the pH is far below 9.6, so the amino group is in its acid form, –NH<sub>3</sub><sup>+</sup>. The molecule carries both a negative and a positive charge at the same time.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "Never compare a pH with a pK<sub>b</sub>. Ammonia's pK<sub>b</sub> is 4.74, and pH 7.40 is above 4.74, but NH<sub>3</sub> does <i>not</i> predominate at pH 7.40. Convert to pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 9.25 first; pH 7.40 is below it, so NH<sub>4</sub><sup>+</sup> predominates."
+      },
+      "covers": [
+        "8.7.A.1"
+      ]
+    },
+    {
+      "heading": "Polyprotic acids: one dividing line for each pK<sub>a</sub>",
+      "body": "<p>A polyprotic acid loses its protons one at a time, and each step has its own K<sub>a</sub>, so each step has its own dividing line on the pH scale. Phosphoric acid is the standard example:</p><ul><li>H<sub>3</sub>PO<sub>4</sub> ⇌ H<sup>+</sup> + H<sub>2</sub>PO<sub>4</sub><sup>−</sup>&nbsp;&nbsp;pK<sub>a1</sub> = 2.12</li><li>H<sub>2</sub>PO<sub>4</sub><sup>−</sup> ⇌ H<sup>+</sup> + HPO<sub>4</sub><sup>2−</sup>&nbsp;&nbsp;pK<sub>a2</sub> = 7.21</li><li>HPO<sub>4</sub><sup>2−</sup> ⇌ H<sup>+</sup> + PO<sub>4</sub><sup>3−</sup>&nbsp;&nbsp;pK<sub>a3</sub> = 12.38</li></ul><p>Apply the two-form rule to each pair in turn and the pH scale splits into regions:</p><ul><li>below pH 2.12: H<sub>3</sub>PO<sub>4</sub> predominates;</li><li>between 2.12 and 7.21: H<sub>2</sub>PO<sub>4</sub><sup>−</sup> predominates;</li><li>between 7.21 and 12.38: HPO<sub>4</sub><sup>2−</sup> predominates;</li><li>above 12.38: PO<sub>4</sub><sup>3−</sup> predominates.</li></ul><p>At each pK<sub>a</sub> the two neighboring forms are present in equal amounts. Notice that the middle species (H<sub>2</sub>PO<sub>4</sub><sup>−</sup> and HPO<sub>4</sub><sup>2−</sup>) are <b>amphoteric</b>: each can gain a proton or lose one, and each has its own wide pH range where it is the main form. The graph shows the four forms rising and falling as the pH increases. Carbonic acid works the same way with two dividing lines (pK<sub>a1</sub> = 6.37, pK<sub>a2</sub> = 10.32): at pH 8.3, between the two, HCO<sub>3</sub><sup>−</sup> predominates.</p><p>To find the predominant form at a given pH, locate that pH among the pK<sub>a</sub> values. To compare the two main forms more exactly, use only the pK<sub>a</sub> that connects them. You will reason about which species are present in large or small amounts; you will not be asked to calculate the concentration of every species of a polyprotic acid at a given pH.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Percent of phosphate present as each of four forms versus pH from 0 to 14. H3PO4 dominates below pH 2.12; H2PO4− dominates from 2.12 to 7.21; HPO4 2− dominates from 7.21 to 12.38; PO4 3− dominates above 12.38. Neighboring curves cross at 50% at each pKa, marked 1 at pH 2.12, 2 at pH 7.21 and 3 at pH 12.38.",
+          "xLabel": "pH",
+          "yLabel": "Percent of phosphate in each form (%)",
+          "x": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "series": [
+            {
+              "name": "H<sub>3</sub>PO<sub>4</sub>",
+              "pts": [
+                [
+                  0,
+                  99.3
+                ],
+                [
+                  0.5,
+                  97.7
+                ],
+                [
+                  1,
+                  93.0
+                ],
+                [
+                  1.5,
+                  80.8
+                ],
+                [
+                  2,
+                  57.1
+                ],
+                [
+                  2.12,
+                  50.3
+                ],
+                [
+                  2.5,
+                  29.7
+                ],
+                [
+                  3,
+                  11.8
+                ],
+                [
+                  3.5,
+                  4.0
+                ],
+                [
+                  4,
+                  1.3
+                ],
+                [
+                  4.5,
+                  0.4
+                ],
+                [
+                  5,
+                  0.1
+                ],
+                [
+                  5.5,
+                  0.0
+                ],
+                [
+                  6,
+                  0.0
+                ],
+                [
+                  6.5,
+                  0.0
+                ],
+                [
+                  7,
+                  0.0
+                ],
+                [
+                  7.21,
+                  0.0
+                ],
+                [
+                  7.5,
+                  0.0
+                ],
+                [
+                  8,
+                  0.0
+                ],
+                [
+                  8.5,
+                  0.0
+                ],
+                [
+                  9,
+                  0.0
+                ],
+                [
+                  9.5,
+                  0.0
+                ],
+                [
+                  10,
+                  0.0
+                ],
+                [
+                  10.5,
+                  0.0
+                ],
+                [
+                  11,
+                  0.0
+                ],
+                [
+                  11.5,
+                  0.0
+                ],
+                [
+                  12,
+                  0.0
+                ],
+                [
+                  12.38,
+                  0.0
+                ],
+                [
+                  12.5,
+                  0.0
+                ],
+                [
+                  13,
+                  0.0
+                ],
+                [
+                  13.5,
+                  0.0
+                ],
+                [
+                  14,
+                  0.0
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "H<sub>2</sub>PO<sub>4</sub><sup>−</sup>",
+              "pts": [
+                [
+                  0,
+                  0.7
+                ],
+                [
+                  0.5,
+                  2.3
+                ],
+                [
+                  1,
+                  7.0
+                ],
+                [
+                  1.5,
+                  19.2
+                ],
+                [
+                  2,
+                  42.9
+                ],
+                [
+                  2.12,
+                  49.7
+                ],
+                [
+                  2.5,
+                  70.3
+                ],
+                [
+                  3,
+                  88.2
+                ],
+                [
+                  3.5,
+                  95.9
+                ],
+                [
+                  4,
+                  98.6
+                ],
+                [
+                  4.5,
+                  99.4
+                ],
+                [
+                  5,
+                  99.3
+                ],
+                [
+                  5.5,
+                  98.0
+                ],
+                [
+                  6,
+                  94.2
+                ],
+                [
+                  6.5,
+                  83.6
+                ],
+                [
+                  7,
+                  61.7
+                ],
+                [
+                  7.21,
+                  49.9
+                ],
+                [
+                  7.5,
+                  33.8
+                ],
+                [
+                  8,
+                  13.9
+                ],
+                [
+                  8.5,
+                  4.9
+                ],
+                [
+                  9,
+                  1.6
+                ],
+                [
+                  9.5,
+                  0.5
+                ],
+                [
+                  10,
+                  0.2
+                ],
+                [
+                  10.5,
+                  0.1
+                ],
+                [
+                  11,
+                  0.0
+                ],
+                [
+                  11.5,
+                  0.0
+                ],
+                [
+                  12,
+                  0.0
+                ],
+                [
+                  12.38,
+                  0.0
+                ],
+                [
+                  12.5,
+                  0.0
+                ],
+                [
+                  13,
+                  0.0
+                ],
+                [
+                  13.5,
+                  0.0
+                ],
+                [
+                  14,
+                  0.0
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            },
+            {
+              "name": "HPO<sub>4</sub><sup>2−</sup>",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  0.5,
+                  0.0
+                ],
+                [
+                  1,
+                  0.0
+                ],
+                [
+                  1.5,
+                  0.0
+                ],
+                [
+                  2,
+                  0.0
+                ],
+                [
+                  2.12,
+                  0.0
+                ],
+                [
+                  2.5,
+                  0.0
+                ],
+                [
+                  3,
+                  0.0
+                ],
+                [
+                  3.5,
+                  0.0
+                ],
+                [
+                  4,
+                  0.1
+                ],
+                [
+                  4.5,
+                  0.2
+                ],
+                [
+                  5,
+                  0.6
+                ],
+                [
+                  5.5,
+                  1.9
+                ],
+                [
+                  6,
+                  5.8
+                ],
+                [
+                  6.5,
+                  16.4
+                ],
+                [
+                  7,
+                  38.3
+                ],
+                [
+                  7.21,
+                  50.1
+                ],
+                [
+                  7.5,
+                  66.2
+                ],
+                [
+                  8,
+                  86.1
+                ],
+                [
+                  8.5,
+                  95.1
+                ],
+                [
+                  9,
+                  98.4
+                ],
+                [
+                  9.5,
+                  99.4
+                ],
+                [
+                  10,
+                  99.4
+                ],
+                [
+                  10.5,
+                  98.6
+                ],
+                [
+                  11,
+                  96.0
+                ],
+                [
+                  11.5,
+                  88.3
+                ],
+                [
+                  12,
+                  70.4
+                ],
+                [
+                  12.38,
+                  49.8
+                ],
+                [
+                  12.5,
+                  43.0
+                ],
+                [
+                  13,
+                  19.2
+                ],
+                [
+                  13.5,
+                  7.0
+                ],
+                [
+                  14,
+                  2.3
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "PO<sub>4</sub><sup>3−</sup>",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  0.5,
+                  0.0
+                ],
+                [
+                  1,
+                  0.0
+                ],
+                [
+                  1.5,
+                  0.0
+                ],
+                [
+                  2,
+                  0.0
+                ],
+                [
+                  2.12,
+                  0.0
+                ],
+                [
+                  2.5,
+                  0.0
+                ],
+                [
+                  3,
+                  0.0
+                ],
+                [
+                  3.5,
+                  0.0
+                ],
+                [
+                  4,
+                  0.0
+                ],
+                [
+                  4.5,
+                  0.0
+                ],
+                [
+                  5,
+                  0.0
+                ],
+                [
+                  5.5,
+                  0.0
+                ],
+                [
+                  6,
+                  0.0
+                ],
+                [
+                  6.5,
+                  0.0
+                ],
+                [
+                  7,
+                  0.0
+                ],
+                [
+                  7.21,
+                  0.0
+                ],
+                [
+                  7.5,
+                  0.0
+                ],
+                [
+                  8,
+                  0.0
+                ],
+                [
+                  8.5,
+                  0.0
+                ],
+                [
+                  9,
+                  0.0
+                ],
+                [
+                  9.5,
+                  0.1
+                ],
+                [
+                  10,
+                  0.4
+                ],
+                [
+                  10.5,
+                  1.3
+                ],
+                [
+                  11,
+                  4.0
+                ],
+                [
+                  11.5,
+                  11.7
+                ],
+                [
+                  12,
+                  29.6
+                ],
+                [
+                  12.38,
+                  50.2
+                ],
+                [
+                  12.5,
+                  57.0
+                ],
+                [
+                  13,
+                  80.8
+                ],
+                [
+                  13.5,
+                  93.0
+                ],
+                [
+                  14,
+                  97.7
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 2.12,
+              "y": 50,
+              "text": "1"
+            },
+            {
+              "x": 7.21,
+              "y": 50,
+              "text": "2"
+            },
+            {
+              "x": 12.38,
+              "y": 50,
+              "text": "3"
+            }
+          ],
+          "grid": true
+        },
+        {
+          "type": "table",
+          "alt": "Predominant form of phosphoric acid in each pH range. Below pH 2.12: H3PO4. At pH 2.12: H3PO4 and H2PO4− equal. From 2.12 to 7.21: H2PO4−. At 7.21: H2PO4− and HPO4 2− equal. From 7.21 to 12.38: HPO4 2−. At 12.38: HPO4 2− and PO4 3− equal. Above 12.38: PO4 3−.",
+          "headers": [
+            "pH range",
+            "Predominant form"
+          ],
+          "rows": [
+            [
+              "below 2.12",
+              "H<sub>3</sub>PO<sub>4</sub>"
+            ],
+            [
+              "= 2.12 (pK<sub>a1</sub>)",
+              "H<sub>3</sub>PO<sub>4</sub> = H<sub>2</sub>PO<sub>4</sub><sup>−</sup>"
+            ],
+            [
+              "2.12 to 7.21",
+              "H<sub>2</sub>PO<sub>4</sub><sup>−</sup>"
+            ],
+            [
+              "= 7.21 (pK<sub>a2</sub>)",
+              "H<sub>2</sub>PO<sub>4</sub><sup>−</sup> = HPO<sub>4</sub><sup>2−</sup>"
+            ],
+            [
+              "7.21 to 12.38",
+              "HPO<sub>4</sub><sup>2−</sup>"
+            ],
+            [
+              "= 12.38 (pK<sub>a3</sub>)",
+              "HPO<sub>4</sub><sup>2−</sup> = PO<sub>4</sub><sup>3−</sup>"
+            ],
+            [
+              "above 12.38",
+              "PO<sub>4</sub><sup>3−</sup>"
+            ]
+          ]
+        }
+      ],
+      "covers": [
+        "8.7.A.1"
+      ]
+    },
+    {
+      "heading": "The same rule on a titration curve",
+      "body": "<p>A titration of a weak acid with a strong base (topic 8.5) is a walk along the pH axis, so it is also a walk through the two forms of the acid. Each OH<sup>−</sup> added converts one HA into one A<sup>−</sup>, and the pH rule and the mole count always agree.</p><p>Take 25.0 mL of 0.100 M acetic acid (2.50 mmol HA) titrated with 0.100 M NaOH. The table follows the moles and the measured pH:</p><ul><li><b>Before the half-equivalence point</b> (less than 12.5 mL added), there are more moles of HA than of A<sup>−</sup>, and the pH is below 4.74, as the rule demands.</li><li><b>At the half-equivalence point</b> (12.5 mL), half the acid has been converted, so [HA] = [A<sup>−</sup>] and pH = pK<sub>a</sub> = 4.74. This is why pK<sub>a</sub> can be read directly off a titration curve.</li><li><b>After it</b>, A<sup>−</sup> is the larger amount and the pH is above 4.74.</li></ul><p>You can run the logic in either direction. Given a point on a titration curve, compare its pH with the pK<sub>a</sub> to say which form dominates; or, given the moles of base added, say which form dominates and therefore whether the pH is above or below pK<sub>a</sub>.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Titration of 2.50 mmol acetic acid with 0.100 M NaOH. 5.0 mL NaOH: 2.00 mmol HA, 0.50 mmol A−, ratio 0.25, pH 4.14, HA predominates. 12.5 mL: 1.25 mmol each, ratio 1, pH 4.74, equal. 20.0 mL: 0.50 mmol HA, 2.00 mmol A−, ratio 4.0, pH 5.35, A− predominates.",
+          "headers": [
+            "NaOH added",
+            "mmol HA",
+            "mmol A<sup>−</sup>",
+            "[A<sup>−</sup>]/[HA]",
+            "pH",
+            "Predominant form"
+          ],
+          "rows": [
+            [
+              "5.0 mL",
+              "2.00",
+              "0.50",
+              "0.25",
+              "4.14 (&lt; pK<sub>a</sub>)",
+              "HA"
+            ],
+            [
+              "12.5 mL (half-equivalence)",
+              "1.25",
+              "1.25",
+              "1.0",
+              "4.74 (= pK<sub>a</sub>)",
+              "equal"
+            ],
+            [
+              "20.0 mL",
+              "0.50",
+              "2.00",
+              "4.0",
+              "5.35 (&gt; pK<sub>a</sub>)",
+              "A<sup>−</sup>"
+            ]
+          ],
+          "caption": "The pH comparison with pK<sub>a</sub> = 4.74 and the mole count give the same answer at every point."
+        }
+      ],
+      "covers": [
+        "8.7.A.1"
+      ]
+    },
+    {
+      "heading": "Indicators: weak acids with two colors",
+      "body": "<p>An <b>acid–base indicator</b> is a weak acid, written HIn, whose two forms have <b>different colors</b>:</p><p>HIn(aq) + H<sub>2</sub>O(l) ⇌ H<sub>3</sub>O<sup>+</sup>(aq) + In<sup>−</sup>(aq)<br>&nbsp;&nbsp;color 1&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;color 2</p><p>Why two colors? Removing the proton changes how the electrons are spread through the molecule, so the two forms absorb different wavelengths of visible light (Unit 3: the color you see is the light that is not absorbed). Bromothymol blue, for example, is yellow as HIn and blue as In<sup>−</sup>.</p><p>Everything from the start of this lesson applies to HIn:</p><ul><li>In a solution with <b>pH below the indicator's pK<sub>a</sub></b>, HIn predominates, and you see color 1.</li><li>With <b>pH above pK<sub>a</sub></b>, In<sup>−</sup> predominates, and you see color 2.</li><li>Near <b>pH = pK<sub>a</sub></b>, both are present in similar amounts and you see a mixture (bromothymol blue looks green).</li></ul><p>Your eye sees the mixture of colors, and it can pick out one color clearly only when that form outnumbers the other by roughly 10 to 1. From the table in section 2, a 10 : 1 ratio is one pH unit from pK<sub>a</sub>. So an indicator changes color over a range of roughly <b>pK<sub>a</sub> − 1 to pK<sub>a</sub> + 1</b>, about two pH units. Real ranges are measured and are not always centered on pK<sub>a</sub>, because the eye is more sensitive to some colors than others; on the exam the ranges are given to you.</p><p>Only a few drops of indicator are added. It is present in a tiny amount compared with the acid being titrated, so it uses up a negligible amount of titrant and does not change the pH of the solution; it only reports it.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Four common indicators. Methyl orange: pKa 3.7, acid form red, base form yellow, change from pH 3.1 to 4.4. Methyl red: pKa about 5.0, red to yellow, pH 4.4 to 6.2. Bromothymol blue: pKa 7.1, yellow to blue, pH 6.0 to 7.6. Phenolphthalein: pKa 9.4, colorless to pink, pH 8.2 to 10.0.",
+          "headers": [
+            "Indicator",
+            "pK<sub>a</sub>",
+            "Color of HIn (low pH)",
+            "Color of In<sup>−</sup> (high pH)",
+            "Color-change range"
+          ],
+          "rows": [
+            [
+              "methyl orange",
+              "3.7",
+              "red",
+              "yellow",
+              "pH 3.1–4.4"
+            ],
+            [
+              "methyl red",
+              "about 5.0",
+              "red",
+              "yellow",
+              "pH 4.4–6.2"
+            ],
+            [
+              "bromothymol blue",
+              "7.1",
+              "yellow",
+              "blue",
+              "pH 6.0–7.6"
+            ],
+            [
+              "phenolphthalein",
+              "9.4",
+              "colorless",
+              "pink",
+              "pH 8.2–10.0"
+            ]
+          ],
+          "caption": "Each indicator changes color over about two pH units near its own pK<sub>a</sub>."
+        },
+        {
+          "type": "xy",
+          "alt": "Percent of each indicator in its base form In− versus pH, from 0 to 14. Three S-shaped curves: methyl orange switches near pH 3.7, bromothymol blue near pH 7.1, phenolphthalein near pH 9.4. Each curve rises from about 9% to about 91% within one pH unit on either side of its pKa.",
+          "xLabel": "pH",
+          "yLabel": "Percent in base form In<sup>−</sup> (%)",
+          "x": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "series": [
+            {
+              "name": "methyl orange (pK<sub>a</sub> 3.7)",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  1,
+                  0.2
+                ],
+                [
+                  2,
+                  2.0
+                ],
+                [
+                  2.5,
+                  5.9
+                ],
+                [
+                  3,
+                  16.6
+                ],
+                [
+                  3.5,
+                  38.7
+                ],
+                [
+                  4,
+                  66.6
+                ],
+                [
+                  4.5,
+                  86.3
+                ],
+                [
+                  5,
+                  95.2
+                ],
+                [
+                  5.5,
+                  98.4
+                ],
+                [
+                  6,
+                  99.5
+                ],
+                [
+                  6.5,
+                  99.8
+                ],
+                [
+                  7,
+                  99.9
+                ],
+                [
+                  7.5,
+                  100.0
+                ],
+                [
+                  8,
+                  100.0
+                ],
+                [
+                  8.5,
+                  100.0
+                ],
+                [
+                  9,
+                  100.0
+                ],
+                [
+                  9.5,
+                  100.0
+                ],
+                [
+                  10,
+                  100.0
+                ],
+                [
+                  10.5,
+                  100.0
+                ],
+                [
+                  11,
+                  100.0
+                ],
+                [
+                  12,
+                  100.0
+                ],
+                [
+                  13,
+                  100.0
+                ],
+                [
+                  14,
+                  100.0
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "bromothymol blue (pK<sub>a</sub> 7.1)",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  1,
+                  0.0
+                ],
+                [
+                  2,
+                  0.0
+                ],
+                [
+                  2.5,
+                  0.0
+                ],
+                [
+                  3,
+                  0.0
+                ],
+                [
+                  3.5,
+                  0.0
+                ],
+                [
+                  4,
+                  0.1
+                ],
+                [
+                  4.5,
+                  0.3
+                ],
+                [
+                  5,
+                  0.8
+                ],
+                [
+                  5.5,
+                  2.5
+                ],
+                [
+                  6,
+                  7.4
+                ],
+                [
+                  6.5,
+                  20.1
+                ],
+                [
+                  7,
+                  44.3
+                ],
+                [
+                  7.5,
+                  71.5
+                ],
+                [
+                  8,
+                  88.8
+                ],
+                [
+                  8.5,
+                  96.2
+                ],
+                [
+                  9,
+                  98.8
+                ],
+                [
+                  9.5,
+                  99.6
+                ],
+                [
+                  10,
+                  99.9
+                ],
+                [
+                  10.5,
+                  100.0
+                ],
+                [
+                  11,
+                  100.0
+                ],
+                [
+                  12,
+                  100.0
+                ],
+                [
+                  13,
+                  100.0
+                ],
+                [
+                  14,
+                  100.0
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            },
+            {
+              "name": "phenolphthalein (pK<sub>a</sub> 9.4)",
+              "pts": [
+                [
+                  0,
+                  0.0
+                ],
+                [
+                  1,
+                  0.0
+                ],
+                [
+                  2,
+                  0.0
+                ],
+                [
+                  2.5,
+                  0.0
+                ],
+                [
+                  3,
+                  0.0
+                ],
+                [
+                  3.5,
+                  0.0
+                ],
+                [
+                  4,
+                  0.0
+                ],
+                [
+                  4.5,
+                  0.0
+                ],
+                [
+                  5,
+                  0.0
+                ],
+                [
+                  5.5,
+                  0.0
+                ],
+                [
+                  6,
+                  0.0
+                ],
+                [
+                  6.5,
+                  0.1
+                ],
+                [
+                  7,
+                  0.4
+                ],
+                [
+                  7.5,
+                  1.2
+                ],
+                [
+                  8,
+                  3.8
+                ],
+                [
+                  8.5,
+                  11.2
+                ],
+                [
+                  9,
+                  28.5
+                ],
+                [
+                  9.5,
+                  55.7
+                ],
+                [
+                  10,
+                  79.9
+                ],
+                [
+                  10.5,
+                  92.6
+                ],
+                [
+                  11,
+                  97.5
+                ],
+                [
+                  12,
+                  99.7
+                ],
+                [
+                  13,
+                  100.0
+                ],
+                [
+                  14,
+                  100.0
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "An indicator is a weak acid whose HIn and In<sup>−</sup> forms have different colors. Its color tells you whether the pH is below or above the indicator's pK<sub>a</sub>."
+      },
+      "covers": [
+        "8.7.A.2"
+      ]
+    },
+    {
+      "heading": "Choosing the indicator for a titration",
+      "body": "<p>In a titration you want the <b>equivalence point</b>: the volume at which the moles of titrant added equal the moles of analyte. What you actually see is the <b>end point</b>: the volume at which the indicator changes color. The titration is accurate only if the two coincide.</p><p>On a titration curve, the pH jumps steeply at the equivalence point: a fraction of a drop of titrant moves the pH by several units. If the indicator's color-change range lies inside that steep jump, the color changes within a drop of the equivalence point. So the rule is:</p><p><b>Choose an indicator whose pK<sub>a</sub> is close to the pH at the equivalence point.</b></p><p>The graph shows what happens when the rule is ignored. In the titration of 0.100 M acetic acid with 0.100 M NaOH, the equivalence point is at 25.0 mL and pH 8.72.</p><ul><li><b>Phenolphthalein</b> (pK<sub>a</sub> 9.4, dashed line at P) changes color at 25.0 mL, in the steep jump. The end point matches the equivalence point.</li><li><b>Methyl orange</b> (pK<sub>a</sub> 3.7, dashed line at M) reaches its midpoint after only about 2.0 mL, in the early part of the curve, long before equivalence. A student who stopped there would think the acid was only about one twelfth as concentrated as it really is.</li><li>Bromothymol blue (pK<sub>a</sub> 7.1) would reach its midpoint at about 24.9 mL, on the lower part of the jump, a couple of drops early: usable, but phenolphthalein is the better match.</li></ul><p>So first decide where the equivalence point is (topic 8.5), then pick:</p><ul><li><b>strong acid + strong base:</b> equivalence pH 7.00 and a very long jump (about pH 4 to 10 for 0.1 M solutions), so bromothymol blue or phenolphthalein both work;</li><li><b>weak acid + strong base:</b> equivalence pH above 7 (the conjugate base A<sup>−</sup> is present), so phenolphthalein;</li><li><b>weak base + strong acid:</b> equivalence pH below 7 (the conjugate acid BH<sup>+</sup> is present), so methyl red, for example.</li></ul>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Titration curve of 25.0 mL of 0.100 M acetic acid with 0.100 M NaOH, pH from 2.88 at the start to 12.52 at 50 mL, with the jump at 25.0 mL where the equivalence pH is 8.72. A dashed horizontal line at pH 3.7 (methyl orange pKa) meets the curve at point M, at about 2.0 mL, far before the equivalence point. A dashed horizontal line at pH 9.4 (phenolphthalein pKa) meets the curve at point P, at 25.0 mL, inside the steep jump.",
+          "xLabel": "Volume of 0.100 M NaOH added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 50,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "name": "acetic acid titration",
+              "pts": [
+                [
+                  0,
+                  2.88
+                ],
+                [
+                  1,
+                  3.41
+                ],
+                [
+                  2.5,
+                  3.8
+                ],
+                [
+                  5,
+                  4.14
+                ],
+                [
+                  7.5,
+                  4.38
+                ],
+                [
+                  10,
+                  4.57
+                ],
+                [
+                  12.5,
+                  4.75
+                ],
+                [
+                  15,
+                  4.92
+                ],
+                [
+                  17.5,
+                  5.11
+                ],
+                [
+                  20,
+                  5.35
+                ],
+                [
+                  22,
+                  5.61
+                ],
+                [
+                  23,
+                  5.81
+                ],
+                [
+                  24,
+                  6.13
+                ],
+                [
+                  24.5,
+                  6.44
+                ],
+                [
+                  24.9,
+                  7.14
+                ],
+                [
+                  25,
+                  8.72
+                ],
+                [
+                  25.1,
+                  10.3
+                ],
+                [
+                  25.5,
+                  11.0
+                ],
+                [
+                  26,
+                  11.29
+                ],
+                [
+                  27,
+                  11.59
+                ],
+                [
+                  28,
+                  11.75
+                ],
+                [
+                  30,
+                  11.96
+                ],
+                [
+                  35,
+                  12.22
+                ],
+                [
+                  40,
+                  12.36
+                ],
+                [
+                  45,
+                  12.46
+                ],
+                [
+                  50,
+                  12.52
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "methyl orange pK<sub>a</sub> 3.7",
+              "pts": [
+                [
+                  0,
+                  3.7
+                ],
+                [
+                  50,
+                  3.7
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            },
+            {
+              "name": "phenolphthalein pK<sub>a</sub> 9.4",
+              "pts": [
+                [
+                  0,
+                  9.4
+                ],
+                [
+                  50,
+                  9.4
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 2.0,
+              "y": 3.7,
+              "text": "M"
+            },
+            {
+              "x": 25.0,
+              "y": 9.4,
+              "text": "P"
+            }
+          ],
+          "grid": true
+        },
+        {
+          "type": "table",
+          "alt": "Choosing an indicator. Strong acid with strong base: equivalence pH 7.00, bromothymol blue (pKa 7.1) or phenolphthalein. Weak acid with strong base, for example acetic acid with NaOH: equivalence pH above 7, about 8.7 for 0.100 M, phenolphthalein (pKa 9.4). Weak base with strong acid, for example NH3 with HCl: equivalence pH below 7, about 5.3 for 0.100 M, methyl red (pKa about 5.0).",
+          "headers": [
+            "Titration",
+            "Species at equivalence",
+            "Equivalence pH",
+            "Good indicator"
+          ],
+          "rows": [
+            [
+              "strong acid + strong base",
+              "water, spectator ions",
+              "7.00",
+              "bromothymol blue (pK<sub>a</sub> 7.1) or phenolphthalein"
+            ],
+            [
+              "weak acid + strong base (CH<sub>3</sub>COOH + NaOH, 0.100 M)",
+              "A<sup>−</sup>, a weak base",
+              "8.72",
+              "phenolphthalein (pK<sub>a</sub> 9.4)"
+            ],
+            [
+              "weak base + strong acid (NH<sub>3</sub> + HCl, 0.100 M)",
+              "BH<sup>+</sup>, a weak acid",
+              "5.28",
+              "methyl red (pK<sub>a</sub> about 5.0)"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "To justify an indicator choice, state the equivalence-point pH (or whether it is above, at or below 7 and why), then state that the indicator's pK<sub>a</sub> (or range) is close to that pH, so its color changes in the steep part of the curve at the equivalence volume."
+      },
+      "covers": [
+        "8.7.A.3"
+      ]
+    },
+    {
+      "heading": "Reading a pH from indicator colors",
+      "body": "<p>Because each indicator answers one question (“is the pH below or above my range?”), several indicators together can pin down an unknown pH. This is how universal indicator and pH paper work: they are mixtures of indicators with different pK<sub>a</sub> values, so a different combination of colors appears at each pH.</p><p>Suppose samples of the same solution are tested with three indicators:</p><ul><li>methyl orange is <b>yellow</b> (its base color), so the pH is above about 4.4;</li><li>bromothymol blue is <b>yellow</b> (its acid color), so the pH is below about 6.0;</li><li>phenolphthalein is <b>colorless</b>, so the pH is below about 8.2 (this adds nothing new).</li></ul><p>Combined: the pH is between about 4.4 and 6.0. Each indicator's color tells you which of its forms predominates, and that tells you on which side of its pK<sub>a</sub> the pH lies.</p><p>The reasoning runs the other way too. If you know the pH, you can predict each indicator's color: at pH 9.0, bromothymol blue (pK<sub>a</sub> 7.1) is almost two units into its base region, so it is blue.</p>",
+      "callout": {
+        "kind": "tip",
+        "text": "For each indicator write one line: “color = acid color → pH below range; color = base color → pH above range.” Then overlap the lines."
+      },
+      "covers": [
+        "8.7.A.2"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Ratio of the base form to the acid form at a given pH",
+      "eq": "[A<sup>−</sup>]/[HA] = K<sub>a</sub>/[H<sub>3</sub>O<sup>+</sup>] = 10<sup>(pH − pK<sub>a</sub>)</sup>",
+      "meaning": "[A<sup>−</sup>] and [HA] are the equilibrium concentrations of the base form and the acid form (M; only their ratio matters, so moles work too); K<sub>a</sub> is the acid ionization constant (unitless on the AP exam); [H<sub>3</sub>O<sup>+</sup>] in M; pH = −log[H<sub>3</sub>O<sup>+</sup>]; pK<sub>a</sub> = −log K<sub>a</sub>",
+      "why": "<p>Start with the equilibrium expression of the acid, K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]. It holds in any solution where the acid is at equilibrium, no matter what else set the pH. Divide both sides by [H<sub>3</sub>O<sup>+</sup>]: [A<sup>−</sup>]/[HA] = K<sub>a</sub>/[H<sub>3</sub>O<sup>+</sup>]. That is the first form: the ratio of the two forms is the acid's constant divided by the solution's hydronium concentration.</p><p>Now write each quantity as a power of 10. By definition [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−pH</sup> and K<sub>a</sub> = 10<sup>−pK<sub>a</sub></sup>. Dividing powers of 10 subtracts exponents: 10<sup>−pK<sub>a</sub></sup>/10<sup>−pH</sup> = 10<sup>(pH − pK<sub>a</sub>)</sup>. So the ratio depends only on the <i>difference</i> pH − pK<sub>a</sub>: zero difference gives a ratio of 10<sup>0</sup> = 1, a difference of +1 gives 10, −2 gives 0.01.</p><p>Taking log of both sides gives log([A<sup>−</sup>]/[HA]) = pH − pK<sub>a</sub>. The graph shows this as a straight line of slope 1 that crosses zero exactly at pH = pK<sub>a</sub> (for acetic acid, 4.74). Rearranged, this is pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA]), the Henderson–Hasselbalch equation of topic 8.9; here it is used the other way round, to find the ratio from the pH.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of log of the ratio [A−]/[HA] for acetic acid versus pH from 2 to 8. It is a straight line of slope 1, from −2.74 at pH 2 to 3.26 at pH 8, crossing zero at pH 4.74, marked P, where the two forms are equal. Below pH 4.74 the log is negative (HA predominates); above it the log is positive (A− predominates).",
+          "xLabel": "pH",
+          "yLabel": "log([A<sup>−</sup>]/[HA])",
+          "x": {
+            "min": 2,
+            "max": 8,
+            "ticks": [
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "y": {
+            "min": -3,
+            "max": 4,
+            "ticks": [
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "series": [
+            {
+              "name": "acetic acid, pK<sub>a</sub> 4.74",
+              "pts": [
+                [
+                  2,
+                  -2.74
+                ],
+                [
+                  8,
+                  3.26
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "marks": [
+            {
+              "x": 4.74,
+              "y": 0,
+              "text": "P"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "For any weak acid and its conjugate base at equilibrium in a solution of known pH (including a weak base B with its conjugate acid BH<sup>+</sup>, using the pK<sub>a</sub> of BH<sup>+</sup>, and each step of a polyprotic acid, using the pK<sub>a</sub> that links the two forms). It gives a ratio, not amounts; to get amounts, combine it with the total. It does not apply to strong acids, which are completely ionized. K<sub>a</sub> depends on temperature, so use the value for the temperature of the solution.",
+      "forms": [
+        "[HA]/[A<sup>−</sup>] = 10<sup>(pK<sub>a</sub> − pH)</sup>",
+        "pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA])",
+        "pK<sub>a</sub> = pH − log([A<sup>−</sup>]/[HA])",
+        "[H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × [HA]/[A<sup>−</sup>]"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A little acetic acid (K<sub>a</sub> = 1.8 × 10<sup>−5</sup>) is added to a solution held at pH 7.00. Which form predominates, and by what ratio?</p>",
+          "setup": "[A<sup>−</sup>]/[HA] = K<sub>a</sub>/[H<sub>3</sub>O<sup>+</sup>] = (1.8 × 10<sup>−5</sup>)/(1.0 × 10<sup>−7</sup>)",
+          "result": "180: acetate predominates, about 180 CH<sub>3</sub>COO<sup>−</sup> for every CH<sub>3</sub>COOH"
+        },
+        {
+          "situation": "<p>Pool water is kept at pH 7.50. The disinfecting species is HOCl (K<sub>a</sub> = 3.0 × 10<sup>−8</sup>). Find [OCl<sup>−</sup>]/[HOCl].</p>",
+          "setup": "[H<sub>3</sub>O<sup>+</sup>] = 10<sup>−7.50</sup> = 3.16 × 10<sup>−8</sup> M; ratio = (3.0 × 10<sup>−8</sup>)/(3.16 × 10<sup>−8</sup>)",
+          "result": "ratio ≈ 0.95: slightly more HOCl than OCl<sup>−</sup>, almost equal because pH 7.50 is close to pK<sub>a</sub> 7.52"
+        },
+        {
+          "situation": "<p>At what pH is benzoic acid (pK<sub>a</sub> = 4.20) 90.0% in its base form?</p>",
+          "setup": "90.0% A<sup>−</sup> and 10.0% HA → ratio = 90.0/10.0 = 9.0; pH = 4.20 + log(9.0)",
+          "result": "pH = 5.15"
+        },
+        {
+          "situation": "<p>A solution of an unknown weak acid at pH 6.00 is found to contain 3.0 times as much A<sup>−</sup> as HA. Find pK<sub>a</sub> and K<sub>a</sub>.</p>",
+          "setup": "pK<sub>a</sub> = pH − log(ratio) = 6.00 − log(3.0)",
+          "result": "pK<sub>a</sub> = 5.52; K<sub>a</sub> = 10<sup>−5.52</sup> = 3.0 × 10<sup>−6</sup>"
+        },
+        {
+          "situation": "<p>Methylamine, CH<sub>3</sub>NH<sub>2</sub>, has K<sub>b</sub> = 4.4 × 10<sup>−4</sup>. Which form predominates at pH 12.00?</p>",
+          "setup": "pK<sub>a</sub>(CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>) = 14.00 − pK<sub>b</sub> = 14.00 − 3.36 = 10.64; [CH<sub>3</sub>NH<sub>2</sub>]/[CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>] = 10<sup>(12.00 − 10.64)</sup> = 10<sup>1.36</sup>",
+          "result": "ratio ≈ 23: the neutral base CH<sub>3</sub>NH<sub>2</sub> predominates"
+        },
+        {
+          "situation": "<p>Bromothymol blue (pK<sub>a</sub> = 7.1; HIn yellow, In<sup>−</sup> blue) is in a solution of pH 6.1. Find [In<sup>−</sup>]/[HIn] and the color.</p>",
+          "setup": "[In<sup>−</sup>]/[HIn] = 10<sup>(6.1 − 7.1)</sup> = 10<sup>−1.0</sup>",
+          "result": "0.10: ten HIn for every In<sup>−</sup>, so the solution looks yellow"
+        }
+      ]
+    },
+    {
+      "name": "Fraction of the acid in each form",
+      "eq": "fraction in base form = [A<sup>−</sup>]/([HA] + [A<sup>−</sup>]) = 1/(1 + 10<sup>(pK<sub>a</sub> − pH)</sup>)",
+      "meaning": "[HA] + [A<sup>−</sup>] is the total concentration of the acid in both forms (M); the fraction is between 0 and 1 (× 100 for percent); fraction in acid form = 1 − fraction in base form",
+      "why": "<p>The ratio tells you how the two forms compare; often you want the share of the total. The total amount of the acid is fixed (every particle is either HA or A<sup>−</sup>), so the fraction in the base form is [A<sup>−</sup>]/([HA] + [A<sup>−</sup>]).</p><p>Divide the top and bottom by [A<sup>−</sup>]: fraction = 1/(1 + [HA]/[A<sup>−</sup>]). From the ratio equation, [HA]/[A<sup>−</sup>] = 10<sup>(pK<sub>a</sub> − pH)</sup>, so fraction = 1/(1 + 10<sup>(pK<sub>a</sub> − pH)</sup>).</p><p>Check it with the logic of the particle diagram: at pH = pK<sub>a</sub> the power is 10<sup>0</sup> = 1, so the fraction is 1/2, half and half. One unit above pK<sub>a</sub>, the power is 10<sup>−1</sup> = 0.1 and the fraction is 1/1.1 = 0.909, the 10 : 1 snapshot (10 out of 11 particles). One unit below, the power is 10 and the fraction is 1/11 = 0.091. This formula is what draws the S-shaped curves of the distribution graph in section 3.</p><p>A shortcut that avoids the formula: if the ratio is r = [A<sup>−</sup>]/[HA], the fraction in the base form is r/(1 + r).</p>",
+      "when": "For a conjugate pair at equilibrium at a known pH. For a polyprotic acid it gives the split between the two forms linked by one pK<sub>a</sub> and is a good approximation when the pH is far from the other pK<sub>a</sub> values. For a weak acid dissolved in pure water, where the pH is not fixed by something else, use the ICE-table method of topic 8.3 instead (the acid itself sets the pH).",
+      "forms": [
+        "fraction in acid form = 1/(1 + 10<sup>(pH − pK<sub>a</sub>)</sup>)",
+        "fraction in base form = r/(1 + r), with r = [A<sup>−</sup>]/[HA]",
+        "pH = pK<sub>a</sub> + log(f/(1 − f)), with f the fraction in base form"
+      ],
+      "setups": [
+        {
+          "situation": "<p>What percent of acetic acid (pK<sub>a</sub> = 4.74) is in the acetate form in a solution held at pH 4.00?</p>",
+          "setup": "fraction = 1/(1 + 10<sup>(4.74 − 4.00)</sup>) = 1/(1 + 10<sup>0.74</sup>) = 1/(1 + 5.5)",
+          "result": "0.15, so 15% acetate and 85% acetic acid"
+        },
+        {
+          "situation": "<p>Hydrogen cyanide, HCN, has pK<sub>a</sub> = 9.21. What percent is present as CN<sup>−</sup> in blood at pH 7.40?</p>",
+          "setup": "fraction CN<sup>−</sup> = 1/(1 + 10<sup>(9.21 − 7.40)</sup>) = 1/(1 + 10<sup>1.81</sup>) = 1/(1 + 65)",
+          "result": "0.015, so only 1.5% CN<sup>−</sup>; 98.5% is HCN"
+        },
+        {
+          "situation": "<p>Below what pH is HF (pK<sub>a</sub> = 3.17) at least 99% in the acid form?</p>",
+          "setup": "99% HF and 1% F<sup>−</sup> → ratio [F<sup>−</sup>]/[HF] = 1/99; pH = 3.17 + log(1/99) = 3.17 − 2.00",
+          "result": "pH ≈ 1.17 or lower"
+        },
+        {
+          "situation": "<p>In a cell at pH 7.40, what fraction of the H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup> pair is HPO<sub>4</sub><sup>2−</sup>? (K<sub>a2</sub> of H<sub>3</sub>PO<sub>4</sub> = 6.2 × 10<sup>−8</sup>.)</p>",
+          "setup": "r = K<sub>a2</sub>/[H<sub>3</sub>O<sup>+</sup>] = (6.2 × 10<sup>−8</sup>)/(10<sup>−7.40</sup>) = (6.2 × 10<sup>−8</sup>)/(3.98 × 10<sup>−8</sup>) = 1.56; fraction = r/(1 + r) = 1.56/2.56",
+          "result": "0.61: about 61% HPO<sub>4</sub><sup>2−</sup> and 39% H<sub>2</sub>PO<sub>4</sub><sup>−</sup>"
+        },
+        {
+          "situation": "<p>0.020 mol of benzoic acid (K<sub>a</sub> = 6.3 × 10<sup>−5</sup>) is placed in a large volume of a solution held at pH 5.00. How many moles end up as benzoate ion?</p>",
+          "setup": "r = K<sub>a</sub>/[H<sub>3</sub>O<sup>+</sup>] = (6.3 × 10<sup>−5</sup>)/(1.0 × 10<sup>−5</sup>) = 6.3; moles benzoate = 0.020 mol × 6.3/(1 + 6.3)",
+          "result": "0.017 mol benzoate (and 0.003 mol benzoic acid)"
+        }
+      ]
+    },
+    {
+      "name": "Color-change range of an indicator",
+      "eq": "color change over pH ≈ pK<sub>a</sub>(HIn) ± 1",
+      "meaning": "pK<sub>a</sub>(HIn) is the pK<sub>a</sub> of the indicator (unitless); the range is where neither colored form outnumbers the other by more than about 10 to 1",
+      "why": "<p>An indicator is just a weak acid, so the ratio equation applies to it: [In<sup>−</sup>]/[HIn] = 10<sup>(pH − pK<sub>a</sub>)</sup>. A mixture of two colored forms shows a single clear color only when one form outnumbers the other by roughly a factor of 10; between those limits you see a blend.</p><p>Set the ratio to each limit. For a clear acid color, [In<sup>−</sup>]/[HIn] = 1/10, so 10<sup>(pH − pK<sub>a</sub>)</sup> = 10<sup>−1</sup> and pH = pK<sub>a</sub> − 1. For a clear base color, the ratio is 10, so pH = pK<sub>a</sub> + 1. Between them, over about two pH units, the color is changing, and its midpoint (equal amounts, the in-between color) is at pH = pK<sub>a</sub>.</p><p>The graph shows bromothymol blue (pK<sub>a</sub> 7.1): the share of the blue In<sup>−</sup> form goes from about 9% at pH 6.1 to 50% at 7.1 and 91% at 8.1. The ± 1 is an estimate; measured ranges (6.0–7.6 for bromothymol blue) differ a little because the eye notices some colors more easily than others.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Percent of bromothymol blue in its blue base form In− versus pH from 4 to 10. An S-shaped curve: 1% at pH 5.1, 9.1% at pH 6.1 (marked Y, 1 In− to 10 HIn, looks yellow), 50% at pH 7.1 (marked G, equal amounts, looks green), 90.9% at pH 8.1 (marked B, 10 In− to 1 HIn, looks blue), 99% at pH 9.1.",
+          "xLabel": "pH",
+          "yLabel": "Percent in blue form In<sup>−</sup> (%)",
+          "x": {
+            "min": 4,
+            "max": 10,
+            "ticks": [
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "series": [
+            {
+              "name": "bromothymol blue, pK<sub>a</sub> 7.1",
+              "pts": [
+                [
+                  4.1,
+                  0.1
+                ],
+                [
+                  5.1,
+                  1.0
+                ],
+                [
+                  5.6,
+                  3.1
+                ],
+                [
+                  6.1,
+                  9.1
+                ],
+                [
+                  6.6,
+                  24.0
+                ],
+                [
+                  7.1,
+                  50.0
+                ],
+                [
+                  7.6,
+                  76.0
+                ],
+                [
+                  8.1,
+                  90.9
+                ],
+                [
+                  8.6,
+                  96.9
+                ],
+                [
+                  9.1,
+                  99.0
+                ],
+                [
+                  10.1,
+                  99.9
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 6.1,
+              "y": 9.1,
+              "text": "Y"
+            },
+            {
+              "x": 7.1,
+              "y": 50,
+              "text": "G"
+            },
+            {
+              "x": 8.1,
+              "y": 90.9,
+              "text": "B"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "An estimate for any indicator that behaves as a weak acid with two colored forms (for a one-color indicator such as phenolphthalein, the change is from colorless to colored). Use the measured range when it is given. The indicator must be present in a tiny amount so that it does not affect the pH it is reporting.",
+      "forms": [
+        "pK<sub>a</sub>(HIn) ≈ midpoint of the color-change range",
+        "lower limit ≈ pK<sub>a</sub> − 1; upper limit ≈ pK<sub>a</sub> + 1"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Methyl red has pK<sub>a</sub> about 5.0. Estimate its color-change range.</p>",
+          "setup": "pH ≈ 5.0 − 1 to 5.0 + 1",
+          "result": "about pH 4 to 6 (measured: 4.4–6.2)"
+        },
+        {
+          "situation": "<p>A new indicator X changes from red to yellow between pH 4.8 and 6.4. Estimate its pK<sub>a</sub> and K<sub>a</sub>.</p>",
+          "setup": "pK<sub>a</sub> ≈ (4.8 + 6.4)/2; K<sub>a</sub> = 10<sup>−pK<sub>a</sub></sup>",
+          "result": "pK<sub>a</sub> ≈ 5.6; K<sub>a</sub> ≈ 2.5 × 10<sup>−6</sup>"
+        },
+        {
+          "situation": "<p>What color is bromothymol blue (pK<sub>a</sub> 7.1; HIn yellow, In<sup>−</sup> blue) in a solution of pH 9.0?</p>",
+          "setup": "[In<sup>−</sup>]/[HIn] = 10<sup>(9.0 − 7.1)</sup> = 10<sup>1.9</sup>",
+          "result": "about 79 : 1 in favor of In<sup>−</sup>: blue"
+        },
+        {
+          "situation": "<p>The equivalence point of a titration is at pH 8.72. Which indicator has a range that contains it: methyl orange (3.1–4.4), bromothymol blue (6.0–7.6) or phenolphthalein (8.2–10.0)?</p>",
+          "setup": "8.2 &lt; 8.72 &lt; 10.0; |9.4 − 8.72| = 0.68 versus |7.1 − 8.72| = 1.62",
+          "result": "phenolphthalein"
+        },
+        {
+          "situation": "<p>25.0 mL of 0.100 M NH<sub>3</sub> (K<sub>b</sub> = 1.8 × 10<sup>−5</sup>) is titrated with 0.100 M HCl. Find the equivalence-point pH and choose between methyl red (pK<sub>a</sub> about 5.0) and phenolphthalein (9.4).</p>",
+          "setup": "at equivalence: 2.50 mmol NH<sub>4</sub><sup>+</sup> in 50.0 mL → 0.0500 M; K<sub>a</sub> = 5.6 × 10<sup>−10</sup>; [H<sub>3</sub>O<sup>+</sup>] = √((5.6 × 10<sup>−10</sup>)(0.0500)) = 5.3 × 10<sup>−6</sup> M",
+          "result": "pH = 5.28, so methyl red (phenolphthalein would change at about 10 mL, in the buffer region)"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "acid form (protonated form)",
+      "def": "The member of a conjugate pair that carries the extra proton: HA for a weak acid, BH<sup>+</sup> for a weak base, HIn for an indicator."
+    },
+    {
+      "term": "base form (deprotonated form)",
+      "def": "The member of a conjugate pair without that proton: A<sup>−</sup>, B or In<sup>−</sup>."
+    },
+    {
+      "term": "protonation state",
+      "def": "Whether a given acidic or basic group is in its acid form or its base form at the pH of the solution."
+    },
+    {
+      "term": "predominant form (major species)",
+      "def": "The form present at the higher concentration; for a conjugate pair it is HA when pH &lt; pK<sub>a</sub> and A<sup>−</sup> when pH &gt; pK<sub>a</sub>."
+    },
+    {
+      "term": "pK<sub>a</sub>",
+      "def": "−log K<sub>a</sub>; a fixed property of an acid at a given temperature, and the pH at which its acid and base forms are present in equal concentrations."
+    },
+    {
+      "term": "distribution curve",
+      "def": "A graph of the percent of an acid in each of its forms versus pH; for a conjugate pair the two curves cross at 50% at pH = pK<sub>a</sub>."
+    },
+    {
+      "term": "acid–base indicator",
+      "def": "A weak acid (HIn), added in a tiny amount, whose acid form HIn and base form In<sup>−</sup> have different colors, so its color shows whether the pH is below or above its pK<sub>a</sub>."
+    },
+    {
+      "term": "color-change range (transition range)",
+      "def": "The pH interval over which an indicator's color changes, roughly pK<sub>a</sub> − 1 to pK<sub>a</sub> + 1."
+    },
+    {
+      "term": "equivalence point",
+      "def": "The point in a titration at which the moles of titrant added are exactly enough to react with all of the analyte (equal moles for a 1 : 1 reaction)."
+    },
+    {
+      "term": "end point",
+      "def": "The point in a titration at which the indicator changes color; with a well-chosen indicator it coincides with the equivalence point."
+    },
+    {
+      "term": "half-equivalence point",
+      "def": "The point at which half of a weak acid (or base) has been neutralized, so [HA] = [A<sup>−</sup>] and pH = pK<sub>a</sub>."
+    },
+    {
+      "term": "amphoteric species",
+      "def": "A species that can act as either an acid or a base, such as H<sub>2</sub>PO<sub>4</sub><sup>−</sup>, HPO<sub>4</sub><sup>2−</sup> and HCO<sub>3</sub><sup>−</sup>; in a polyprotic system it predominates between two pK<sub>a</sub> values."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Benzoic acid in the stomach and in the intestine",
+      "problem": "<p>Benzoic acid, C<sub>6</sub>H<sub>5</sub>COOH, has K<sub>a</sub> = 6.3 × 10<sup>−5</sup>. Stomach contents have a pH of about 2.00 and the small intestine a pH of about 8.00. In each place, which form predominates, and what is the ratio [C<sub>6</sub>H<sub>5</sub>COO<sup>−</sup>]/[C<sub>6</sub>H<sub>5</sub>COOH]?</p>",
+      "steps": [
+        "<p>What do I know? K<sub>a</sub> of the acid and the pH of each solution. What do I need? Which form wins, and the ratio. Which relationship connects them? The comparison of pH with pK<sub>a</sub>, and [A<sup>−</sup>]/[HA] = 10<sup>(pH − pK<sub>a</sub>)</sup>.</p>",
+        "<p>Convert K<sub>a</sub> to pK<sub>a</sub>: pK<sub>a</sub> = −log(6.3 × 10<sup>−5</sup>) = 4.20.</p>",
+        "<p>Stomach: pH 2.00 &lt; 4.20, so the acid form C<sub>6</sub>H<sub>5</sub>COOH predominates. Ratio = 10<sup>(2.00 − 4.20)</sup> = 10<sup>−2.20</sup> = 0.0063, about 1 benzoate ion per 160 molecules of benzoic acid; 99.4% is in the acid form.</p>",
+        "<p>Intestine: pH 8.00 &gt; 4.20, so the base form C<sub>6</sub>H<sub>5</sub>COO<sup>−</sup> predominates. Ratio = 10<sup>(8.00 − 4.20)</sup> = 10<sup>3.80</sup> ≈ 6.3 × 10<sup>3</sup>: essentially all benzoate.</p>",
+        "<p>Sanity check: both pH values are more than two units from pK<sub>a</sub>, so each answer should be a lopsided ratio (more than 100 to 1). Both are.</p>"
+      ],
+      "answer": "Stomach (pH 2.00): C<sub>6</sub>H<sub>5</sub>COOH predominates, ratio 0.0063; intestine (pH 8.00): C<sub>6</sub>H<sub>5</sub>COO<sup>−</sup> predominates, ratio about 6.3 × 10<sup>3</sup>."
+    },
+    {
+      "title": "Phosphate species at pH 7.40",
+      "problem": "<p>Phosphoric acid has pK<sub>a1</sub> = 2.12, pK<sub>a2</sub> = 7.21 and pK<sub>a3</sub> = 12.38. In a solution at pH 7.40, (a) which two phosphate species are present in the largest amounts, (b) which of these two is larger, and by what ratio, and (c) which species are present only in tiny amounts?</p>",
+      "steps": [
+        "<p>Place the pH among the pK<sub>a</sub> values: 2.12 &lt; 7.21 &lt; <b>7.40</b> &lt; 12.38. The pH is just above pK<sub>a2</sub>, the line between H<sub>2</sub>PO<sub>4</sub><sup>−</sup> and HPO<sub>4</sub><sup>2−</sup>.</p>",
+        "<p>(a) The two species linked by pK<sub>a2</sub> are the major ones: H<sub>2</sub>PO<sub>4</sub><sup>−</sup> and HPO<sub>4</sub><sup>2−</sup>.</p>",
+        "<p>(b) Use only the pK<sub>a</sub> that links them: [HPO<sub>4</sub><sup>2−</sup>]/[H<sub>2</sub>PO<sub>4</sub><sup>−</sup>] = 10<sup>(7.40 − 7.21)</sup> = 10<sup>0.19</sup> ≈ 1.5. Since pH &gt; pK<sub>a2</sub>, the base form of this pair, HPO<sub>4</sub><sup>2−</sup>, is the larger, but only by about 1.5 to 1 because the pH is close to pK<sub>a2</sub>. (Starting from K<sub>a2</sub> = 6.2 × 10<sup>−8</sup> instead gives 1.6; the difference is rounding.)</p>",
+        "<p>(c) The pH is more than 5 units above pK<sub>a1</sub>, so H<sub>3</sub>PO<sub>4</sub> is negligible, and almost 5 units below pK<sub>a3</sub>, so PO<sub>4</sub><sup>3−</sup> is negligible.</p>"
+      ],
+      "answer": "(a) H<sub>2</sub>PO<sub>4</sub><sup>−</sup> and HPO<sub>4</sub><sup>2−</sup>; (b) HPO<sub>4</sub><sup>2−</sup>, about 1.5 : 1; (c) H<sub>3</sub>PO<sub>4</sub> and PO<sub>4</sub><sup>3−</sup>."
+    },
+    {
+      "title": "Justifying an indicator choice (free-response style)",
+      "problem": "<p>A student titrates 20.0 mL of 0.200 M acetic acid (K<sub>a</sub> = 1.8 × 10<sup>−5</sup>) with 0.200 M NaOH. Available indicators: methyl orange (pK<sub>a</sub> 3.7), bromothymol blue (pK<sub>a</sub> 7.1) and phenolphthalein (pK<sub>a</sub> 9.4). (a) Calculate the pH at the equivalence point. (b) Choose the best indicator and justify the choice. (c) Explain how using methyl orange would affect the calculated concentration of the acid.</p>",
+      "steps": [
+        "<p>(a) At equivalence, all 4.00 mmol of acetic acid (20.0 mL × 0.200 M) has become acetate. The volume is 20.0 + 20.0 = 40.0 mL, so [CH<sub>3</sub>COO<sup>−</sup>] = 4.00 mmol/40.0 mL = 0.100 M.</p>",
+        "<p>Acetate is a weak base: K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub> = (1.0 × 10<sup>−14</sup>)/(1.8 × 10<sup>−5</sup>) = 5.6 × 10<sup>−10</sup>. With the small-x approximation, [OH<sup>−</sup>] = √(K<sub>b</sub> × 0.100) = √(5.6 × 10<sup>−11</sup>) = 7.5 × 10<sup>−6</sup> M, pOH = 5.13, pH = 14.00 − 5.13 = <b>8.87</b>.</p>",
+        "<p>(b) Claim: phenolphthalein. Evidence: the equivalence-point pH is 8.87, and phenolphthalein's pK<sub>a</sub> (9.4) is the closest to it; its range (about 8.2–10.0) contains 8.87. Reasoning: an indicator changes color when the pH passes its pK<sub>a</sub>; because 9.4 lies within the steep jump of the curve at equivalence, the color changes within a drop of the equivalence volume, so the end point matches the equivalence point.</p>",
+        "<p>(c) Methyl orange's pK<sub>a</sub> (3.7) is far below 8.87. Its color would change in the early part of the curve, long before the equivalence point, when much of the acetic acid has not yet reacted. The student would record too small a volume of NaOH, so the calculated moles, and therefore the concentration, of acetic acid would be <b>too low</b>.</p>"
+      ],
+      "answer": "pH 8.87 at equivalence; phenolphthalein, because its pK<sub>a</sub> is closest to 8.87 and its color change falls in the steep jump; methyl orange would change early and give a concentration that is too low."
+    },
+    {
+      "title": "Narrowing down a pH with three indicators",
+      "problem": "<p>Three samples of a solution are tested. Methyl orange (red → yellow, pH 3.1–4.4) is yellow; bromothymol blue (yellow → blue, pH 6.0–7.6) is yellow; phenolphthalein (colorless → pink, pH 8.2–10.0) is colorless. (a) Estimate the pH range. (b) Can you tell whether acetic acid (pK<sub>a</sub> 4.74) in this solution is mostly CH<sub>3</sub>COOH or mostly CH<sub>3</sub>COO<sup>−</sup>?</p>",
+      "steps": [
+        "<p>Methyl orange shows its base color (yellow), so In<sup>−</sup> predominates for it: the pH is above its range, pH &gt; 4.4.</p>",
+        "<p>Bromothymol blue shows its acid color (yellow): the pH is below its range, pH &lt; 6.0.</p>",
+        "<p>Phenolphthalein is in its acid form (colorless): pH &lt; 8.2, which agrees but adds nothing.</p>",
+        "<p>(a) Overlap the conditions: 4.4 &lt; pH &lt; 6.0.</p>",
+        "<p>(b) The pK<sub>a</sub> of acetic acid, 4.74, lies <i>inside</i> this range. If the pH were 4.5 the acid form would predominate; if it were 5.5 the base form would. The indicator data are not precise enough to decide, so the honest answer is no; a pH meter would be needed.</p>"
+      ],
+      "answer": "(a) pH between about 4.4 and 6.0; (b) no: pK<sub>a</sub> 4.74 lies inside that range, so either form could predominate."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "When the pH is below pK<sub>a</sub>, the base form A<sup>−</sup> predominates.",
+      "right": "Low pH means plenty of H<sub>3</sub>O<sup>+</sup>, which pushes HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup> to the left: the acid form HA predominates when pH &lt; pK<sub>a</sub>."
+    },
+    {
+      "wrong": "At pH = pK<sub>a</sub> the acid is fully ionized (or not ionized at all).",
+      "right": "At pH = pK<sub>a</sub>, [HA] = [A<sup>−</sup>]: exactly half of the acid is in each form."
+    },
+    {
+      "wrong": "Ammonia (pK<sub>b</sub> 4.74) is mostly NH<sub>3</sub> at pH 7, because 7 &gt; 4.74.",
+      "right": "Compare the pH with the pK<sub>a</sub> of the conjugate acid, 14.00 − 4.74 = 9.26 (9.25 from K<sub>a</sub> = 5.6 × 10<sup>−10</sup>). pH 7 is below it, so NH<sub>4</sub><sup>+</sup> predominates."
+    },
+    {
+      "wrong": "If pH &gt; pK<sub>a</sub>, there is no HA left.",
+      "right": "The minor form is still present: one pH unit above pK<sub>a</sub> there is 1 HA for every 10 A<sup>−</sup>; only several units away does it become negligible."
+    },
+    {
+      "wrong": "Choose the indicator whose pK<sub>a</sub> matches the pK<sub>a</sub> of the acid being titrated.",
+      "right": "Match the indicator's pK<sub>a</sub> to the pH at the <i>equivalence point</i>. The analyte's pK<sub>a</sub> is the pH at the half-equivalence point, in the middle of the buffer region, where an indicator would change far too early."
+    },
+    {
+      "wrong": "Every indicator changes color at pH 7, or at the equivalence point.",
+      "right": "Each indicator changes color near its <i>own</i> pK<sub>a</sub>. It signals the equivalence point only if that pK<sub>a</sub> is close to the equivalence-point pH."
+    },
+    {
+      "wrong": "The end point and the equivalence point are the same thing.",
+      "right": "The equivalence point is set by stoichiometry; the end point is where the indicator changes color. A good indicator makes them coincide; a poor one does not."
+    },
+    {
+      "wrong": "Writing [HA]/[A<sup>−</sup>] = 10<sup>(pH − pK<sub>a</sub>)</sup>.",
+      "right": "The base form goes on top: [A<sup>−</sup>]/[HA] = 10<sup>(pH − pK<sub>a</sub>)</sup>. Check: a high pH must make the base form larger."
+    },
+    {
+      "wrong": "Adding the indicator changes the pH of the titration or the volume needed.",
+      "right": "Only a few drops of a dilute indicator are used; it reacts with a negligible amount of titrant and simply reports the pH."
+    }
+  ],
+  "details": [
+    "pK<sub>a</sub> is a property of the acid (fixed at a given temperature); pH is a property of the solution. The same acid can be mostly HA in one solution and mostly A<sup>−</sup> in another.",
+    "Each pH unit away from pK<sub>a</sub> changes [A<sup>−</sup>]/[HA] by a factor of 10; two units away the minor form is about 1% of the total, three units away about 0.1%.",
+    "At pH = pK<sub>a</sub> the two forms are equal. In a weak-acid titration this happens at the half-equivalence point, which is why pK<sub>a</sub> can be read off the curve there.",
+    "Within about one pH unit of pK<sub>a</sub> both forms are present in large amounts; this is the pH range in which a conjugate pair works as a buffer (topics 8.8–8.10).",
+    "For a weak base, use pK<sub>a</sub> of its conjugate acid: pK<sub>a</sub>(BH<sup>+</sup>) = 14.00 − pK<sub>b</sub> at 25 °C. Below that pH the protonated form BH<sup>+</sup> predominates.",
+    "For a polyprotic acid, the fully protonated form predominates below pK<sub>a1</sub>, the fully deprotonated form above the last pK<sub>a</sub>, and each intermediate (amphoteric) form between two neighboring pK<sub>a</sub> values.",
+    "A molecule with several acidic or basic groups is treated one group at a time: at pH 7.4 an amino acid has –COO<sup>−</sup> (pK<sub>a</sub> about 2) and –NH<sub>3</sub><sup>+</sup> (pK<sub>a</sub> about 9.6).",
+    "An indicator's two forms have different colors because losing the proton changes the arrangement of electrons, and therefore which wavelengths of light are absorbed.",
+    "A color change spans about two pH units because one color dominates the eye only when its form outnumbers the other by about 10 to 1.",
+    "Phenolphthalein is a one-color indicator: its acid form is colorless and its base form pink. Bromothymol blue looks green at pH ≈ pK<sub>a</sub>, where yellow HIn and blue In<sup>−</sup> are mixed equally.",
+    "Universal indicator and pH paper are mixtures of indicators with different pK<sub>a</sub> values, giving a different color at each pH.",
+    "Indicator pK<sub>a</sub> values and ranges are not on the AP equation sheet; a question that needs them gives them.",
+    "Strong acids have no useful pK<sub>a</sub> for this rule: in dilute solution they are completely ionized at any pH."
+  ],
+  "exam": "<p>Multiple-choice questions give a pK<sub>a</sub> (or K<sub>a</sub>, or a K<sub>b</sub> to convert) and a pH and ask which species is present in the larger amount, or show a particle diagram and ask which pH it matches (more HA than A<sup>−</sup> means pH &lt; pK<sub>a</sub>). Others show a titration curve and ask for the major species at a marked point, or give a list of indicators with their pK<sub>a</sub> values or ranges and ask which suits a titration. The traps are reversing the rule, comparing pH with pK<sub>b</sub>, and matching the indicator to the analyte's pK<sub>a</sub> instead of the equivalence-point pH.</p><p>In free-response questions you may be asked to <b>explain</b> which form of an acid predominates at a given pH, to <b>calculate</b> the ratio of the two forms, or to <b>justify</b> an indicator choice. A complete justification compares numbers explicitly: “the pH (7.40) is greater than the pK<sub>a</sub> (4.74), so A<sup>−</sup> is the predominant form”; or “the equivalence-point pH is about 8.7 because the acetate ion is a weak base, and phenolphthalein's pK<sub>a</sub> (9.4) is closest to it, so its color changes in the steep part of the curve at the equivalence point.” Saying only “because the indicator matches” does not earn the point.</p>",
+  "checks": [
+    {
+      "q": "<p>Nitrous acid, HNO<sub>2</sub>, has pK<sub>a</sub> = 3.35. A small amount is added to a solution held at pH 5.00. Which statement is true?</p>",
+      "choices": [
+        "[HNO<sub>2</sub>] &gt; [NO<sub>2</sub><sup>−</sup>]",
+        "[NO<sub>2</sub><sup>−</sup>] &gt; [HNO<sub>2</sub>]",
+        "[HNO<sub>2</sub>] = [NO<sub>2</sub><sup>−</sup>]"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This reverses the rule. The acid form predominates only when the pH is below pK<sub>a</sub>; here pH 5.00 is above 3.35.",
+        "Correct. pH 5.00 &gt; pK<sub>a</sub> 3.35, so the base form predominates; the ratio [NO<sub>2</sub><sup>−</sup>]/[HNO<sub>2</sub>] = 10<sup>1.65</sup> ≈ 45.",
+        "The two forms are equal only when pH = pK<sub>a</sub>; here the pH is 1.65 units higher."
+      ]
+    },
+    {
+      "q": "<p>A weak acid HA is in a solution whose pH is 2.0 units greater than the pK<sub>a</sub> of HA. What is the ratio [A<sup>−</sup>]/[HA]?</p>",
+      "choices": [
+        "0.01",
+        "2",
+        "100",
+        "1"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This is the ratio [HA]/[A<sup>−</sup>] (or the result for a pH 2 units <i>below</i> pK<sub>a</sub>). Above pK<sub>a</sub> the base form must be the larger.",
+        "This treats the difference in pH as the ratio itself. pH is a logarithm, so a difference of 2 means a factor of 10<sup>2</sup>.",
+        "Correct. [A<sup>−</sup>]/[HA] = 10<sup>(pH − pK<sub>a</sub>)</sup> = 10<sup>2</sup> = 100.",
+        "A ratio of 1 occurs only at pH = pK<sub>a</sub>."
+      ]
+    },
+    {
+      "q": "<p>Ammonia has K<sub>b</sub> = 1.8 × 10<sup>−5</sup> (pK<sub>b</sub> = 4.74). In a solution buffered at pH 8.00, which species predominates?</p>",
+      "choices": [
+        "NH<sub>3</sub>, because pH 8.00 is greater than pK<sub>b</sub> 4.74",
+        "NH<sub>4</sub><sup>+</sup>, because pH 8.00 is less than pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup>, 9.25",
+        "NH<sub>3</sub> and NH<sub>4</sub><sup>+</sup> are present in equal amounts"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This compares the pH with pK<sub>b</sub>, which is not the right comparison. The rule uses the pK<sub>a</sub> of the acid form, NH<sub>4</sub><sup>+</sup>.",
+        "Correct. pK<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 14.00 − 4.74 ≈ 9.25; pH 8.00 is below it, so the protonated form predominates ([NH<sub>3</sub>]/[NH<sub>4</sub><sup>+</sup>] = 10<sup>−1.25</sup> ≈ 0.06).",
+        "Equal amounts occur only at pH = pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup>, 9.25, not at 8.00."
+      ]
+    },
+    {
+      "q": "<p>A weak base is titrated with HCl, and the equivalence point occurs at pH 5.3. Which indicator is the best choice?</p>",
+      "choices": [
+        "methyl red, pK<sub>a</sub> about 5.0",
+        "bromothymol blue, pK<sub>a</sub> 7.1",
+        "phenolphthalein, pK<sub>a</sub> 9.4"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Its pK<sub>a</sub> is closest to the equivalence-point pH, so it changes color in the steep part of the curve at the equivalence volume.",
+        "This assumes every titration ends at pH 7. A weak base–strong acid titration ends below 7 because the conjugate acid BH<sup>+</sup> is present; bromothymol blue's pK<sub>a</sub> is about 2 units from 5.3, so it changes at the top of the drop, a few drops before the equivalence point.",
+        "Phenolphthalein would turn colorless while the solution is still in the buffer region of the weak base (pH around 9), long before the equivalence point."
+      ]
+    },
+    {
+      "q": "<p>Carbonic acid has pK<sub>a1</sub> = 6.37 and pK<sub>a2</sub> = 10.32. Which species is present in the largest amount at pH 8.3?</p>",
+      "choices": [
+        "H<sub>2</sub>CO<sub>3</sub>",
+        "HCO<sub>3</sub><sup>−</sup>",
+        "CO<sub>3</sub><sup>2−</sup>"
+      ],
+      "answer": 1,
+      "rationales": [
+        "H<sub>2</sub>CO<sub>3</sub> predominates only below pK<sub>a1</sub> = 6.37; at pH 8.3 its first proton is mostly gone.",
+        "Correct. pH 8.3 lies between pK<sub>a1</sub> and pK<sub>a2</sub>, the region of the amphoteric intermediate HCO<sub>3</sub><sup>−</sup>.",
+        "CO<sub>3</sub><sup>2−</sup> predominates only above pK<sub>a2</sub> = 10.32; at pH 8.3 the second proton is still mostly attached."
+      ]
+    },
+    {
+      "q": "<p>An indicator HIn has pK<sub>a</sub> = 7.1; HIn is yellow and In<sup>−</sup> is blue. A few drops are added to a solution of pH 4.0. What color is the solution, and why?</p>",
+      "choices": [
+        "Yellow, because pH &lt; pK<sub>a</sub>, so HIn predominates",
+        "Blue, because the indicator is an acid, so it is ionized",
+        "Green, because the indicator is always a mixture of both forms"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. pH 4.0 is about three units below pK<sub>a</sub>, so [In<sup>−</sup>]/[HIn] ≈ 10<sup>−3</sup>: the yellow acid form dominates.",
+        "Being a weak acid does not make it mostly ionized; at a pH well below its pK<sub>a</sub> the indicator keeps its proton.",
+        "Both forms are comparable (green) only near pH = pK<sub>a</sub>, about 6 to 8 here; at pH 4.0 one form overwhelms the other."
+      ]
+    }
+  ],
+  "summary": [
+    "pK<sub>a</sub> belongs to the acid; pH belongs to the solution. Comparing them tells you which form of the acid predominates.",
+    "pH &lt; pK<sub>a</sub>: the acid form HA predominates; pH &gt; pK<sub>a</sub>: the base form A<sup>−</sup> predominates; pH = pK<sub>a</sub>: they are equal.",
+    "[A<sup>−</sup>]/[HA] = K<sub>a</sub>/[H<sub>3</sub>O<sup>+</sup>] = 10<sup>(pH − pK<sub>a</sub>)</sup>, so each pH unit away from pK<sub>a</sub> is a factor of 10 in the ratio.",
+    "For a weak base, compare the pH with the pK<sub>a</sub> of its conjugate acid (14.00 − pK<sub>b</sub> at 25 °C); for a polyprotic acid, each pK<sub>a</sub> is a dividing line between two forms.",
+    "An indicator is a weak acid whose HIn and In<sup>−</sup> forms have different colors; it changes color over roughly pK<sub>a</sub> ± 1.",
+    "Choose an indicator whose pK<sub>a</sub> is close to the equivalence-point pH, so the color changes in the steep part of the curve and the end point matches the equivalence point."
+  ]
+}

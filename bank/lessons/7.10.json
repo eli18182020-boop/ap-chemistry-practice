@@ -1,0 +1,1022 @@
+{
+ "kind": "lesson",
+ "topic": "7.10",
+ "minutes": 35,
+ "hook": "Pump extra Cl<sub>2</sub> into a flask where PCl<sub>5</sub>, PCl<sub>3</sub> and Cl<sub>2</sub> are at equilibrium and some PCl<sub>5</sub> re-forms. Heat the same flask instead and more PCl<sub>5</sub> falls apart. Both are Le Châtelier shifts, but for different reasons: the first changes Q, the second changes K. Knowing which one moved is what turns a guess into a justification.",
+ "goals": [
+  "Explain how a disturbance makes Q differ from K and how the system responds until Q = K again",
+  "Calculate Q immediately after a change in concentration, volume or dilution and use it to predict the direction of net reaction",
+  "Distinguish the stresses that change Q (concentration, volume, dilution) from the one that changes K (temperature)",
+  "Predict how K changes with temperature from the sign of ΔH°, and deduce the sign of ΔH° from K values at two temperatures",
+  "Justify a Le Châtelier prediction with Q and K the way the AP exam rewards"
+ ],
+ "builds": [
+  "7.3",
+  "7.4",
+  "7.6",
+  "7.9"
+ ],
+ "sections": [
+  {
+   "heading": "Q is where the mixture is; K is where it must end",
+   "body": "<p>The reaction quotient Q has exactly the same form as the equilibrium constant (topic 7.3): products over reactants, each raised to its coefficient, with pure solids and liquids left out. The difference is <i>when</i> you evaluate it. K uses equilibrium concentrations, so for a given reaction at a given temperature it is one fixed number. Q uses the concentrations (or partial pressures) that are present <i>right now</i>, whatever they are.</p><p>Now think about what each direction of reaction does to Q. Net forward reaction makes products and uses up reactants: the numerator grows and the denominator shrinks, so <b>Q increases</b>. Net reverse reaction does the opposite: <b>Q decreases</b>. A system that is not at equilibrium therefore always reacts in the direction that moves Q toward K:</p><ul><li><b>Q &lt; K</b>: too few products for equilibrium → net forward reaction until Q rises to K.</li><li><b>Q &gt; K</b>: too many products → net reverse reaction until Q falls to K.</li><li><b>Q = K</b>: at equilibrium, no net change.</li></ul><p>The graph shows two mixtures of H<sub>2</sub>, I<sub>2</sub> and HI at a temperature where K = 50.0. One starts with Q below K, the other with Q above K. Both drift toward the same line, Q = K, and then stay there.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Reaction quotient Q versus time for two mixtures of H2, I2 and HI with K = 50. Mixture 1 starts at Q = 0.25 and rises toward 50. Mixture 2 starts at Q = 100 and falls toward 50. A flat dotted line marks K = 50; both curves approach it.",
+     "xLabel": "Time",
+     "yLabel": "Q",
+     "x": {
+      "min": 0,
+      "max": 10,
+      "ticks": "none"
+     },
+     "y": {
+      "min": 0,
+      "max": 110,
+      "ticks": [
+       0,
+       25,
+       50,
+       75,
+       100
+      ]
+     },
+     "series": [
+      {
+       "name": "Mixture 1 (starts with Q &lt; K)",
+       "pts": [
+        [
+         0.0,
+         0.25
+        ],
+        [
+         0.5,
+         11.15
+        ],
+        [
+         1.0,
+         27.53
+        ],
+        [
+         1.5,
+         39.13
+        ],
+        [
+         2.0,
+         45.19
+        ],
+        [
+         2.5,
+         47.95
+        ],
+        [
+         3.0,
+         49.14
+        ],
+        [
+         3.5,
+         49.64
+        ],
+        [
+         4.0,
+         49.85
+        ],
+        [
+         4.5,
+         49.94
+        ],
+        [
+         5.0,
+         49.97
+        ],
+        [
+         5.5,
+         49.99
+        ],
+        [
+         6.0,
+         50.0
+        ],
+        [
+         6.5,
+         50.0
+        ],
+        [
+         7.0,
+         50.0
+        ],
+        [
+         7.5,
+         50.0
+        ],
+        [
+         8.0,
+         50.0
+        ],
+        [
+         8.5,
+         50.0
+        ],
+        [
+         9.0,
+         50.0
+        ],
+        [
+         9.5,
+         50.0
+        ],
+        [
+         10.0,
+         50.0
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "Mixture 2 (starts with Q &gt; K)",
+       "pts": [
+        [
+         0.0,
+         100.0
+        ],
+        [
+         0.5,
+         67.11
+        ],
+        [
+         1.0,
+         56.7
+        ],
+        [
+         1.5,
+         52.76
+        ],
+        [
+         2.0,
+         51.16
+        ],
+        [
+         2.5,
+         50.5
+        ],
+        [
+         3.0,
+         50.21
+        ],
+        [
+         3.5,
+         50.09
+        ],
+        [
+         4.0,
+         50.04
+        ],
+        [
+         4.5,
+         50.02
+        ],
+        [
+         5.0,
+         50.01
+        ],
+        [
+         5.5,
+         50.0
+        ],
+        [
+         6.0,
+         50.0
+        ],
+        [
+         6.5,
+         50.0
+        ],
+        [
+         7.0,
+         50.0
+        ],
+        [
+         7.5,
+         50.0
+        ],
+        [
+         8.0,
+         50.0
+        ],
+        [
+         8.5,
+         50.0
+        ],
+        [
+         9.0,
+         50.0
+        ],
+        [
+         9.5,
+         50.0
+        ],
+        [
+         10.0,
+         50.0
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "K = 50.0",
+       "pts": [
+        [
+         0,
+         50
+        ],
+        [
+         10,
+         50
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "Q &lt; K: net forward. Q &gt; K: net reverse. The reaction always runs in the direction that brings Q to K."
+   },
+   "covers": [
+    "7.10.A.1"
+   ]
+  },
+  {
+   "heading": "A stress knocks Q away from K",
+   "body": "<p>At equilibrium Q = K. A stress such as adding or removing a species changes the concentrations at once, so it changes Q at once, while K (which depends only on temperature) stays the same. Now Q ≠ K, the system is out of equilibrium, and it reacts until Q = K again. That is the whole mechanism behind a Le Châtelier shift.</p><p>Follow it with numbers for PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g), K<sub>c</sub> = 0.0420 at 250 °C, where Q<sub>c</sub> = [PCl<sub>3</sub>][Cl<sub>2</sub>]/[PCl<sub>5</sub>]. In the table, extra Cl<sub>2</sub> is injected into an equilibrium mixture, raising [Cl<sub>2</sub>] to 0.200 M.</p><ul><li>Just after the injection, the numerator of Q is larger, so Q = (0.0648)(0.200)/(0.100) = 0.130. Q &gt; K.</li><li>Net reverse reaction follows: PCl<sub>3</sub> and Cl<sub>2</sub> combine to re-form PCl<sub>5</sub>. That shrinks the numerator and grows the denominator, so Q falls.</li><li>It stops when Q has fallen back to 0.0420. Check the last row: (0.0329)(0.168)/(0.132) = 0.0419 ≈ K.</li></ul><p>This is the Le Châtelier prediction “adding a product shifts the equilibrium left”, now with its reason: adding a product made Q &gt; K. Adding a reactant or removing a product makes Q &lt; K (net forward); adding a product or removing a reactant makes Q &gt; K (net reverse).</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "PCl5 equilibrium with Kc = 0.0420. Original equilibrium: PCl5 0.100 M, PCl3 0.0648 M, Cl2 0.0648 M, Q = 0.0420 equal to K. Just after Cl2 is added: PCl5 0.100, PCl3 0.0648, Cl2 0.200, Q = 0.130, greater than K. New equilibrium: PCl5 0.132, PCl3 0.0329, Cl2 0.168, Q = 0.0420 equal to K.",
+     "headers": [
+      "Moment",
+      "[PCl<sub>5</sub>] (M)",
+      "[PCl<sub>3</sub>] (M)",
+      "[Cl<sub>2</sub>] (M)",
+      "Q<sub>c</sub>",
+      "Compare"
+     ],
+     "rows": [
+      [
+       "Original equilibrium",
+       "0.100",
+       "0.0648",
+       "0.0648",
+       "0.0420",
+       "Q = K"
+      ],
+      [
+       "Just after adding Cl<sub>2</sub>",
+       "0.100",
+       "0.0648",
+       "0.200",
+       "0.130",
+       "Q &gt; K → net reverse"
+      ],
+      [
+       "New equilibrium",
+       "0.132",
+       "0.0329",
+       "0.168",
+       "0.0420",
+       "Q = K"
+      ]
+     ],
+     "caption": "PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g), K<sub>c</sub> = 0.0420. K never changed; only Q did."
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "After a concentration change, K is the same number before and after; the new equilibrium concentrations are different, but they fit the same K."
+   },
+   "covers": [
+    "7.10.A.1",
+    "7.10.A.2"
+   ]
+  },
+  {
+   "heading": "Volume, pressure and dilution change Q too",
+   "body": "<p>Topic 7.9 gave the rule “compression shifts toward fewer moles of gas”. Q shows <i>why</i>. Take N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) with Q<sub>p</sub> = (P<sub>NO<sub>2</sub></sub>)<sup>2</sup>/P<sub>N<sub>2</sub>O<sub>4</sub></sub> and K<sub>p</sub> = 0.148 at 25 °C. At equilibrium P<sub>N<sub>2</sub>O<sub>4</sub></sub> = 1.00 atm and P<sub>NO<sub>2</sub></sub> = 0.385 atm.</p><p>Halve the volume and both partial pressures double: 2.00 atm and 0.770 atm. The numerator is squared, so it grows by a factor of 4; the denominator grows only by 2. Q = (0.770)<sup>2</sup>/2.00 = 0.296, exactly 2K. Q &gt; K, so there is net reverse reaction, toward N<sub>2</sub>O<sub>4</sub>, the side with fewer moles of gas. Solving for the new equilibrium (shown only to illustrate) gives P<sub>N<sub>2</sub>O<sub>4</sub></sub> = 2.11 atm and P<sub>NO<sub>2</sub></sub> = 0.558 atm: P<sub>NO<sub>2</sub></sub> fell from 0.770 atm but stayed above the original 0.385 atm, the partial offset that Le Châtelier predicts.</p><p>In general the side with more moles of gas has more pressure factors in Q, so compression multiplies that side more. The exact factor is (V<sub>old</sub>/V<sub>new</sub>)<sup>Δn</sup>, where Δn is moles of gaseous products minus moles of gaseous reactants (second equation below). When Δn = 0, compression changes the top and bottom of Q equally, Q stays equal to K, and there is no shift.</p><p>The same reasoning covers the “no shift” cases. An inert gas added at constant volume changes no partial pressure, so Q does not change. Dilution of a solution multiplies every concentration by the same factor less than 1; Q then changes unless the two sides have equal numbers of dissolved particles.</p>",
+   "callout": {
+    "kind": "tip",
+    "text": "Compression with Δn &gt; 0 makes Q &gt; K (shift left); compression with Δn &lt; 0 makes Q &lt; K (shift right). Either way the shift is toward fewer moles of gas."
+   },
+   "covers": [
+    "7.10.A.1",
+    "7.10.A.2"
+   ]
+  },
+  {
+   "heading": "Temperature changes K, not Q",
+   "body": "<p>A change of temperature works differently from every other stress. At the instant the temperature changes, no substance has been added or removed, so the concentrations, and therefore Q, have not changed. What changes is <b>K itself</b>: each reaction has a different K at each temperature.</p><ul><li><b>Endothermic</b> (ΔH° &gt; 0): K <b>increases</b> as T increases.</li><li><b>Exothermic</b> (ΔH° &lt; 0): K <b>decreases</b> as T increases.</li></ul><p>The table shows both behaviors (values are approximate, calculated from thermodynamic data). The N<sub>2</sub>O<sub>4</sub> dissociation absorbs heat and its K rises about 100,000-fold from 273 K to 500 K. The Haber synthesis of NH<sub>3</sub> releases heat and its K plunges as the temperature rises, which is why ammonia plants face a trade-off: a high temperature for speed, but a lower K.</p><p>Now combine. Heat an exothermic reaction that is at equilibrium: Q is still the old K, but the new K is smaller, so Q &gt; K and the net reaction is reverse until Q falls to the new K. Heat an endothermic reaction: the new K is larger, Q &lt; K, net forward. These are the same directions Le Châtelier gives when you treat heat as a reactant or product; Q and K explain them.</p><p>This is the only stress for which the new equilibrium has a different K. After a concentration or volume change you can check your answer by confirming that the new equilibrium fits the old K; after a temperature change it fits a new one.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Approximate Kp values at five temperatures. For N2O4 forming 2 NO2 (endothermic, delta H = +57.2 kJ): 0.018 at 273 K, 0.15 at 298 K, 4.6 at 350 K, 53 at 400 K and 1.7 × 10^3 at 500 K, increasing with temperature. For N2 + 3 H2 forming 2 NH3 (exothermic, delta H = −92.2 kJ): 1.8 × 10^7 at 273 K, 6.1 × 10^5 at 298 K, 2.4 × 10^3 at 350 K, 46 at 400 K and 0.18 at 500 K, decreasing with temperature.",
+     "headers": [
+      "T (K)",
+      "K<sub>p</sub> for N<sub>2</sub>O<sub>4</sub> ⇌ 2 NO<sub>2</sub><br>ΔH° = +57.2 kJ/mol<sub>rxn</sub>",
+      "K<sub>p</sub> for N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub><br>ΔH° = −92.2 kJ/mol<sub>rxn</sub>"
+     ],
+     "rows": [
+      [
+       "273",
+       "0.018",
+       "1.8 × 10<sup>7</sup>"
+      ],
+      [
+       "298",
+       "0.15",
+       "6.1 × 10<sup>5</sup>"
+      ],
+      [
+       "350",
+       "4.6",
+       "2.4 × 10<sup>3</sup>"
+      ],
+      [
+       "400",
+       "53",
+       "46"
+      ],
+      [
+       "500",
+       "1.7 × 10<sup>3</sup>",
+       "0.18"
+      ]
+     ],
+     "caption": "Approximate values calculated from thermodynamic data; on the exam K values are always given."
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "Concentration, volume and dilution changes move Q away from a fixed K; a temperature change moves K away from a fixed Q."
+   },
+   "covers": [
+    "7.10.A.2"
+   ]
+  },
+  {
+   "heading": "When neither Q nor K changes, nothing shifts",
+   "body": "<p>The no-shift cases of topic 7.9 all have the same explanation: the change leaves Q equal to K.</p><ul><li><b>Catalyst:</b> it changes no concentration (so Q is unchanged) and it does not change K, because it lowers the activation energy of the forward and reverse reactions by the same amount and speeds them by the same factor. Q = K still; equilibrium is just reached faster from a non-equilibrium start.</li><li><b>Inert gas at constant volume:</b> no partial pressure or concentration of a reacting species changes, so Q is unchanged, and K is unchanged at constant temperature.</li><li><b>More pure solid or liquid:</b> solids and liquids do not appear in Q, so adding them cannot change Q.</li><li><b>Spectator ions:</b> they do not appear in Q either.</li></ul><p>Being able to say <i>why</i> nothing happens in terms of Q and K is exactly what free-response questions ask for: “Adding Ar at constant volume does not change the partial pressure of any reacting gas, so Q remains equal to K and no net reaction occurs.”</p>",
+   "covers": [
+    "7.10.A.1"
+   ]
+  },
+  {
+   "heading": "Writing the Q-and-K justification",
+   "body": "<p>When a question says “justify your answer in terms of Q and K”, a Le Châtelier phrase such as “the system relieves the stress” is not enough. Use three moves:</p><ol><li><b>What changed:</b> say whether the change affects Q (concentration, volume, dilution) or K (temperature), and in which direction. Say explicitly that the other one does <i>not</i> change.</li><li><b>The inequality:</b> write it out, for example “so Q &gt; K”.</li><li><b>The response:</b> “so the net reaction proceeds in the reverse direction until Q = K”, then the consequence the question asked about (which species increases, what color you see).</li></ol><p>Sample for removing NH<sub>3</sub> from N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub>: “Removing NH<sub>3</sub> decreases the numerator of Q = [NH<sub>3</sub>]<sup>2</sup>/([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>), while K is unchanged because the temperature is constant. Q &lt; K, so the net reaction is forward until Q = K, and more NH<sub>3</sub> forms.”</p><p>Sample for heating that system: “The reaction is exothermic, so increasing the temperature decreases K. The concentrations have not changed, so Q equals the old K and is now greater than the new K. The net reaction is reverse until Q equals the new K, so the amount of NH<sub>3</sub> decreases.”</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Summary of how each stress acts on Q and K. Add reactant or remove product: Q decreases, K unchanged, Q less than K, net forward. Add product or remove reactant: Q increases, K unchanged, Q greater than K, net reverse. Compress with more gas moles on the product side: Q increases, net reverse. Compress with more gas moles on the reactant side: Q decreases, net forward. Heat an endothermic reaction: Q unchanged, K increases, net forward. Heat an exothermic reaction: Q unchanged, K decreases, net reverse. Catalyst or inert gas at constant volume: neither changes, no shift.",
+     "headers": [
+      "Change",
+      "Effect on Q",
+      "Effect on K",
+      "Result",
+      "Net reaction"
+     ],
+     "rows": [
+      [
+       "Add reactant / remove product",
+       "Decreases",
+       "None",
+       "Q &lt; K",
+       "Forward"
+      ],
+      [
+       "Add product / remove reactant",
+       "Increases",
+       "None",
+       "Q &gt; K",
+       "Reverse"
+      ],
+      [
+       "Compress, Δn<sub>gas</sub> &gt; 0",
+       "Increases",
+       "None",
+       "Q &gt; K",
+       "Reverse"
+      ],
+      [
+       "Compress, Δn<sub>gas</sub> &lt; 0",
+       "Decreases",
+       "None",
+       "Q &lt; K",
+       "Forward"
+      ],
+      [
+       "Heat, ΔH° &gt; 0",
+       "None",
+       "Increases",
+       "Q &lt; K",
+       "Forward"
+      ],
+      [
+       "Heat, ΔH° &lt; 0",
+       "None",
+       "Decreases",
+       "Q &gt; K",
+       "Reverse"
+      ],
+      [
+       "Catalyst; inert gas at constant V",
+       "None",
+       "None",
+       "Q = K",
+       "No shift"
+      ]
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "exam",
+    "text": "Readers look for the explicit inequality (Q &gt; K or Q &lt; K) and for which quantity changed. Naming the wrong one (“K decreased” after adding a product) loses the point."
+   },
+   "covers": [
+    "7.10.A.1",
+    "7.10.A.2"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "Reaction quotient and the direction of net reaction",
+   "eq": "Q = [C]<sup>c</sup>[D]<sup>d</sup>/([A]<sup>a</sup>[B]<sup>b</sup>) for aA + bB ⇌ cC + dD;   Q &lt; K → forward,  Q &gt; K → reverse,  Q = K → equilibrium",
+   "meaning": "Q reaction quotient (no units in AP usage); [X] concentration of X right now (M), or P<sub>X</sub> partial pressure right now (atm) for Q<sub>p</sub>; a, b, c, d coefficients of the balanced equation; K equilibrium constant at the same temperature",
+   "why": "<p>Start from what Q measures: the ratio of products to reactants, weighted by the coefficients. Net forward reaction converts reactants into products, so it can only raise the numerator and lower the denominator: Q goes up. Net reverse reaction can only lower Q. Since equilibrium is the state where Q = K, a mixture with Q below K can reach equilibrium only by net forward reaction, and a mixture with Q above K only by net reverse reaction. Nothing else is needed: the direction rule is simply “move Q toward K”.</p><p>The connection to rates (topic 7.2) is the same idea seen from the particles: Q &lt; K means there are fewer product particles than equilibrium requires, so the reverse reaction, which depends on products, is slower than the forward reaction.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Q for H2 + I2 forming 2 HI, starting from 0.50 M H2 and 0.50 M I2, plotted against x, the concentration of H2 that has reacted. Q starts at 0 and rises steeply as x increases, crossing the dotted line K = 50 at x = 0.39 M. To the left of that point Q is less than K and net forward reaction moves the mixture to the right along the curve; to the right of it Q is greater than K and net reverse reaction moves it back.",
+     "xLabel": "x, extent of forward reaction (M of H<sub>2</sub> used)",
+     "yLabel": "Q = (2x)<sup>2</sup>/(0.50 − x)<sup>2</sup>",
+     "x": {
+      "min": 0,
+      "max": 0.45,
+      "ticks": [
+       0,
+       0.1,
+       0.2,
+       0.3,
+       0.4
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 160,
+      "ticks": [
+       0,
+       50,
+       100,
+       150
+      ]
+     },
+     "series": [
+      {
+       "name": "Q",
+       "pts": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         0.025,
+         0.01
+        ],
+        [
+         0.05,
+         0.05
+        ],
+        [
+         0.075,
+         0.12
+        ],
+        [
+         0.1,
+         0.25
+        ],
+        [
+         0.125,
+         0.44
+        ],
+        [
+         0.15,
+         0.73
+        ],
+        [
+         0.175,
+         1.16
+        ],
+        [
+         0.2,
+         1.78
+        ],
+        [
+         0.225,
+         2.68
+        ],
+        [
+         0.25,
+         4.0
+        ],
+        [
+         0.275,
+         5.98
+        ],
+        [
+         0.3,
+         9.0
+        ],
+        [
+         0.325,
+         13.8
+        ],
+        [
+         0.35,
+         21.78
+        ],
+        [
+         0.375,
+         36.0
+        ],
+        [
+         0.4,
+         64.0
+        ],
+        [
+         0.41,
+         83.01
+        ],
+        [
+         0.42,
+         110.25
+        ],
+        [
+         0.43,
+         150.94
+        ]
+       ],
+       "mode": "curve"
+      },
+      {
+       "name": "K = 50.0",
+       "pts": [
+        [
+         0,
+         50
+        ],
+        [
+         0.45,
+         50
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      }
+     ],
+     "marks": [
+      {
+       "x": 0.39,
+       "y": 50,
+       "text": "equilibrium: Q = K"
+      },
+      {
+       "x": 0.2,
+       "y": 1.8,
+       "text": "Q &lt; K"
+      },
+      {
+       "x": 0.42,
+       "y": 110.2,
+       "text": "Q &gt; K"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "Any reversible reaction at a fixed temperature. Compare Q<sub>c</sub> with K<sub>c</sub> (molarities) and Q<sub>p</sub> with K<sub>p</sub> (partial pressures in atm); never compare a Q<sub>c</sub> with a K<sub>p</sub>. Leave pure solids and liquids out of Q, as in K. Q is calculated with the actual concentrations at one moment, including right after a stress.",
+   "forms": [
+    "Q/K &lt; 1 → forward; Q/K &gt; 1 → reverse",
+    "To find a missing concentration that makes Q = K, set the expression equal to K and solve"
+   ],
+   "setups": [
+    {
+     "situation": "<p>PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g), K<sub>c</sub> = 0.0420. An equilibrium mixture with [PCl<sub>5</sub>] = 0.100 M and [PCl<sub>3</sub>] = 0.0648 M has Cl<sub>2</sub> injected until [Cl<sub>2</sub>] = 0.200 M. Which way does it react?</p>",
+     "setup": "Q<sub>c</sub> = [PCl<sub>3</sub>][Cl<sub>2</sub>]/[PCl<sub>5</sub>] = (0.0648)(0.200)/(0.100)",
+     "result": "Q<sub>c</sub> = 0.130 &gt; 0.0420, so net reverse: PCl<sub>5</sub> re-forms"
+    },
+    {
+     "situation": "<p>N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g) is at equilibrium with [N<sub>2</sub>] = 0.50 M, [H<sub>2</sub>] = 0.30 M and [NH<sub>3</sub>] = 0.060 M. Find K<sub>c</sub>, then find Q right after half of the NH<sub>3</sub> is removed.</p>",
+     "setup": "K<sub>c</sub> = (0.060)<sup>2</sup>/[(0.50)(0.30)<sup>3</sup>];  Q<sub>c</sub> = (0.030)<sup>2</sup>/[(0.50)(0.30)<sup>3</sup>]",
+     "result": "K<sub>c</sub> = 0.27; Q<sub>c</sub> = 0.067 &lt; K<sub>c</sub> (Q is one-fourth of K, because [NH<sub>3</sub>] is squared), so net forward: more NH<sub>3</sub> forms"
+    },
+    {
+     "situation": "<p>H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g), K<sub>c</sub> = 50.0. A flask is filled to [H<sub>2</sub>] = 0.20 M, [I<sub>2</sub>] = 0.20 M and [HI] = 1.50 M. Is it at equilibrium?</p>",
+     "setup": "Q<sub>c</sub> = [HI]<sup>2</sup>/([H<sub>2</sub>][I<sub>2</sub>]) = (1.50)<sup>2</sup>/[(0.20)(0.20)]",
+     "result": "Q<sub>c</sub> = 56 &gt; 50.0: not at equilibrium; a little HI decomposes (net reverse)"
+    },
+    {
+     "situation": "<p>CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g) has K<sub>p</sub> = 0.25 at a high temperature. A sealed vessel at that temperature contains both solids and CO<sub>2</sub> at 0.10 atm. Then more CaO(s) is added. Which way does the system react, before and after the CaO is added?</p>",
+     "setup": "Q<sub>p</sub> = P<sub>CO<sub>2</sub></sub> = 0.10 (solids omitted), both before and after adding CaO",
+     "result": "Q<sub>p</sub> = 0.10 &lt; 0.25 in both cases: net forward (more CaCO<sub>3</sub> decomposes) until P<sub>CO<sub>2</sub></sub> = 0.25 atm; the added CaO changes nothing"
+    }
+   ]
+  },
+  {
+   "name": "Effect of a volume change (or dilution) on Q",
+   "eq": "Q<sub>new</sub> = Q<sub>old</sub> × (V<sub>old</sub>/V<sub>new</sub>)<sup>Δn</sup>",
+   "meaning": "Q<sub>old</sub> reaction quotient just before the change (equal to K if the system was at equilibrium); Q<sub>new</sub> just after the change, before any reaction; V<sub>old</sub>, V<sub>new</sub> volumes (any one unit); Δn = (moles of gaseous products) − (moles of gaseous reactants) from the coefficients; for a dilution, Δn = (dissolved product particles) − (dissolved reactant particles)",
+   "why": "<p>Changing the volume from V<sub>old</sub> to V<sub>new</sub> with no reaction multiplies every concentration and every partial pressure by the same factor f = V<sub>old</sub>/V<sub>new</sub> (because [X] = n/V and P<sub>X</sub> = n<sub>X</sub>RT/V). In Q, each species appears raised to its coefficient, so the numerator picks up f<sup>c + d</sup> and the denominator f<sup>a + b</sup>. Dividing, Q is multiplied by f<sup>(c + d) − (a + b)</sup> = f<sup>Δn</sup>, counting only the species that appear in Q (gases, or dissolved species).</p><p>Now read the result. Compression means f &gt; 1. If Δn &gt; 0 (more gas on the product side) Q grows past K: net reverse, toward fewer moles of gas. If Δn &lt; 0, Q falls below K: net forward, again toward fewer moles of gas. If Δn = 0, f<sup>0</sup> = 1, Q stays equal to K: no shift. Dilution is f &lt; 1, so everything is reversed: the shift is toward more dissolved particles. This one line of algebra is the proof of the volume rules of topic 7.9.</p>",
+   "when": "Use for a sudden change of volume at constant temperature (gases) or for adding solvent (solutions), with nothing else changing. It gives Q at the instant after the change. It does not apply to temperature changes, and an inert gas at constant volume does not change V, so Q is unchanged.",
+   "forms": [
+    "Compression to 1/f of the volume: Q<sub>new</sub> = Q<sub>old</sub> × f<sup>Δn</sup>",
+    "Δn = 0 → Q<sub>new</sub> = Q<sub>old</sub> (no shift)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g), K<sub>p</sub> = 0.148, at equilibrium. The volume is halved. Find Q<sub>p</sub> just after.</p>",
+     "setup": "Δn = 2 − 1 = +1; Q<sub>new</sub> = 0.148 × (2)<sup>1</sup>",
+     "result": "Q<sub>p</sub> = 0.296 &gt; K<sub>p</sub>: net reverse, toward N<sub>2</sub>O<sub>4</sub> (fewer moles of gas)"
+    },
+    {
+     "situation": "<p>N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g), at equilibrium with K<sub>c</sub> = 0.27, is compressed to one-third of its volume. Find Q<sub>c</sub> just after.</p>",
+     "setup": "Δn = 2 − 4 = −2; Q<sub>new</sub> = 0.27 × (3)<sup>−2</sup> = 0.27/9",
+     "result": "Q<sub>c</sub> = 0.030 &lt; K<sub>c</sub>: net forward, toward NH<sub>3</sub>"
+    },
+    {
+     "situation": "<p>PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g), K<sub>c</sub> = 0.0420, at equilibrium. The volume is doubled.</p>",
+     "setup": "Δn = 2 − 1 = +1; f = V<sub>old</sub>/V<sub>new</sub> = 1/2; Q<sub>new</sub> = 0.0420 × (1/2)<sup>1</sup>",
+     "result": "Q<sub>c</sub> = 0.0210 &lt; K<sub>c</sub>: net forward, toward more moles of gas"
+    },
+    {
+     "situation": "<p>H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g) at equilibrium is compressed to one-fifth of its volume.</p>",
+     "setup": "Δn = 2 − 2 = 0; Q<sub>new</sub> = K × 5<sup>0</sup>",
+     "result": "Q = K: no shift (every concentration is 5 times larger, but the ratio in Q is unchanged)"
+    },
+    {
+     "situation": "<p>Fe<sup>3+</sup>(aq) + SCN<sup>−</sup>(aq) ⇌ FeSCN<sup>2+</sup>(aq) at equilibrium is diluted with water to twice its volume.</p>",
+     "setup": "Δn(dissolved) = 1 − 2 = −1; f = 1/2; Q<sub>new</sub> = K × (1/2)<sup>−1</sup> = 2K",
+     "result": "Q = 2K &gt; K: net reverse, so [FeSCN<sup>2+</sup>] drops below half its original value and the red color fades more than dilution alone would cause"
+    }
+   ]
+  },
+  {
+   "name": "How K depends on temperature",
+   "eq": "ΔH° &gt; 0: T↑ → K↑   ΔH° &lt; 0: T↑ → K↓",
+   "meaning": "ΔH° standard enthalpy change of the reaction as written (kJ/mol<sub>rxn</sub>); T absolute temperature (K); K equilibrium constant (K<sub>c</sub> or K<sub>p</sub>)",
+   "why": "<p><b>Picture argument.</b> For an endothermic reaction, write heat as a reactant: heat + A ⇌ B. A hotter surroundings supplies more of that “reactant”, so more B is present at equilibrium, and the ratio [B]/[A], which is K, is larger. For an exothermic reaction heat is a product, so a higher temperature leaves less product at equilibrium: K is smaller.</p><p><b>Equation argument (from Unit 9; both equations are on the AP formula sheet).</b> ΔG° = ΔH° − TΔS° and ΔG° = −RT ln K. Set them equal and divide by −RT: ln K = −ΔH°/(RT) + ΔS°/R. If ΔH° &gt; 0, the first term is negative and becomes less negative as T rises, so ln K, and K, increase. If ΔH° &lt; 0, the first term is positive and shrinks as T rises, so K decreases. (You will not be asked to calculate K at a new temperature this way; it is here to show why the trend must hold.) The graph shows the calculated K<sub>p</sub> of the endothermic N<sub>2</sub>O<sub>4</sub> dissociation climbing steeply with temperature.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Kp of N2O4 forming 2 NO2 versus temperature from 270 K to 380 K. The curve rises slowly at first and then steeply, from about 0.01 at 270 K to about 21 at 380 K, showing that K of an endothermic reaction increases with temperature.",
+     "xLabel": "Temperature (K)",
+     "yLabel": "K<sub>p</sub>",
+     "x": {
+      "min": 270,
+      "max": 380,
+      "ticks": [
+       270,
+       290,
+       310,
+       330,
+       350,
+       370
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 22,
+      "ticks": [
+       0,
+       5,
+       10,
+       15,
+       20
+      ]
+     },
+     "series": [
+      {
+       "name": "N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g), ΔH° = +57.2 kJ/mol<sub>rxn</sub>",
+       "pts": [
+        [
+         270,
+         0.014
+        ],
+        [
+         280,
+         0.034
+        ],
+        [
+         290,
+         0.079
+        ],
+        [
+         300,
+         0.173
+        ],
+        [
+         310,
+         0.363
+        ],
+        [
+         320,
+         0.726
+        ],
+        [
+         330,
+         1.392
+        ],
+        [
+         340,
+         2.571
+        ],
+        [
+         350,
+         4.583
+        ],
+        [
+         360,
+         7.912
+        ],
+        [
+         370,
+         13.263
+        ],
+        [
+         380,
+         21.634
+        ]
+       ],
+       "mode": "curve+points"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "Holds for every reaction; it is the only way K changes for a given reaction as written. It gives the direction of the change in K, not its size. A temperature change leaves Q unchanged at the first instant (no amounts have changed), so the shift is decided by comparing that Q with the new K. (Strictly, heating a rigid container raises every partial pressure a little, so Q<sub>p</sub> moves slightly, but far less than K does; AP questions treat Q as unchanged.)",
+   "forms": [
+    "K larger at higher T → reaction is endothermic (ΔH° &gt; 0)",
+    "K smaller at higher T → reaction is exothermic (ΔH° &lt; 0)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>For 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g), K<sub>p</sub> ≈ 8.8 × 10<sup>4</sup> at 700 K and ≈ 46 at 900 K. Is the forward reaction endothermic or exothermic?</p>",
+     "setup": "T increased from 700 K to 900 K and K decreased (8.8 × 10<sup>4</sup> → 46)",
+     "result": "Exothermic (ΔH° &lt; 0)"
+    },
+    {
+     "situation": "<p>That SO<sub>2</sub>/O<sub>2</sub>/SO<sub>3</sub> mixture is at equilibrium at 700 K and is heated to 900 K. Compare Q with K right after heating.</p>",
+     "setup": "Q ≈ old K = 8.8 × 10<sup>4</sup> (no amounts changed); new K = 46",
+     "result": "Q &gt; K: net reverse; SO<sub>3</sub> decomposes until Q = 46"
+    },
+    {
+     "situation": "<p>A tube of N<sub>2</sub>O<sub>4</sub>/NO<sub>2</sub> at equilibrium at 298 K (K<sub>p</sub> = 0.15) is placed in ice water, 273 K (K<sub>p</sub> = 0.018).</p>",
+     "setup": "Q ≈ 0.15 at the instant of cooling; new K = 0.018",
+     "result": "Q &gt; K: net reverse, NO<sub>2</sub> forms N<sub>2</sub>O<sub>4</sub>, and the brown color fades"
+    },
+    {
+     "situation": "<p>A pink solution of the cobalt equilibrium [Co(H<sub>2</sub>O)<sub>6</sub>]<sup>2+</sup> + 4 Cl<sup>−</sup> ⇌ [CoCl<sub>4</sub>]<sup>2−</sup> + 6 H<sub>2</sub>O turns blue when heated. What happened to K, and what is the sign of ΔH°?</p>",
+     "setup": "Blue = more [CoCl<sub>4</sub>]<sup>2−</sup> at the new equilibrium with no species added, so the ratio K = [CoCl<sub>4</sub><sup>2−</sup>]/([Co(H<sub>2</sub>O)<sub>6</sub><sup>2+</sup>][Cl<sup>−</sup>]<sup>4</sup>) grew",
+     "result": "K increased with temperature, so ΔH° &gt; 0 (endothermic)"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "reaction quotient (Q)",
+   "def": "The expression with the same form as K (products over reactants, each raised to its coefficient, solids and pure liquids omitted) evaluated with the concentrations or partial pressures present at any moment."
+  },
+  {
+   "term": "equilibrium constant (K)",
+   "def": "The value of Q when the system is at equilibrium; for a given reaction as written it depends only on temperature."
+  },
+  {
+   "term": "net forward reaction",
+   "def": "The forward reaction running faster than the reverse, so products accumulate and Q increases; it occurs when Q &lt; K."
+  },
+  {
+   "term": "net reverse reaction",
+   "def": "The reverse reaction running faster than the forward, so reactants accumulate and Q decreases; it occurs when Q &gt; K."
+  },
+  {
+   "term": "Δn (moles of gas)",
+   "def": "Moles of gaseous products minus moles of gaseous reactants, from the coefficients; it decides how a volume change multiplies Q."
+  },
+  {
+   "term": "disturbance (stress)",
+   "def": "A change that makes Q ≠ K (a change in concentration, volume or dilution) or that changes K (a change in temperature)."
+  },
+  {
+   "term": "new equilibrium state",
+   "def": "The condition reached after the response to a disturbance, in which Q again equals K (the same K unless the temperature changed)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Adding a product: following Q",
+   "problem": "<p>For PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g), K<sub>c</sub> = 0.0420 at 250 °C. An equilibrium mixture contains [PCl<sub>5</sub>] = 0.100 M and [PCl<sub>3</sub>] = [Cl<sub>2</sub>] = 0.0648 M. Cl<sub>2</sub> is added until [Cl<sub>2</sub>] = 0.200 M. (a) Calculate Q right after the addition. (b) Predict the direction of net reaction and how each concentration changes. (c) A student measures the new equilibrium: [PCl<sub>5</sub>] = 0.132 M, [PCl<sub>3</sub>] = 0.0329 M, [Cl<sub>2</sub>] = 0.168 M. Show that these values are consistent with K.</p>",
+   "steps": [
+    "<p>What do I know? K and the concentrations just after the change. What do I need? Q, to compare with K. Write Q from the balanced equation: Q<sub>c</sub> = [PCl<sub>3</sub>][Cl<sub>2</sub>]/[PCl<sub>5</sub>].</p>",
+    "<p>(a) Substitute the concentrations right after the addition: Q<sub>c</sub> = (0.0648)(0.200)/(0.100) = 0.130.</p>",
+    "<p>(b) Compare: Q<sub>c</sub> = 0.130 &gt; K<sub>c</sub> = 0.0420, and K is unchanged because the temperature did not change. The net reaction is reverse until Q = K.</p>",
+    "<p>(b) Reverse reaction: PCl<sub>3</sub> + Cl<sub>2</sub> → PCl<sub>5</sub>. So [PCl<sub>3</sub>] and [Cl<sub>2</sub>] decrease (by equal amounts, 1:1) and [PCl<sub>5</sub>] increases by the same amount.</p>",
+    "<p>(c) Check stoichiometry: [PCl<sub>5</sub>] rose by 0.132 − 0.100 = 0.032 M; [PCl<sub>3</sub>] fell by 0.0648 − 0.0329 = 0.032 M; [Cl<sub>2</sub>] fell by 0.200 − 0.168 = 0.032 M. All match the 1:1:1 coefficients.</p>",
+    "<p>(c) Check K: (0.0329)(0.168)/(0.132) = 0.0419 ≈ 0.0420. The new equilibrium fits the same K, as it must after a concentration change.</p>"
+   ],
+   "answer": "Q = 0.130 &gt; K, so net reverse: [PCl<sub>5</sub>] increases, [PCl<sub>3</sub>] and [Cl<sub>2</sub>] decrease; the measured values satisfy K = 0.0420."
+  },
+  {
+   "title": "Compression of an N<sub>2</sub>O<sub>4</sub>/NO<sub>2</sub> mixture",
+   "problem": "<p>At 25 °C, N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) has K<sub>p</sub> = 0.148. An equilibrium mixture has P<sub>N<sub>2</sub>O<sub>4</sub></sub> = 1.00 atm and P<sub>NO<sub>2</sub></sub> = 0.385 atm. The volume is quickly halved at constant temperature. (a) Calculate Q<sub>p</sub> just after compression. (b) Predict the direction of net reaction. (c) Will P<sub>NO<sub>2</sub></sub> at the new equilibrium be less than 0.385 atm, between 0.385 and 0.770 atm, or greater than 0.770 atm?</p>",
+   "steps": [
+    "<p>Halving V doubles each partial pressure at once (P = nRT/V): P<sub>N<sub>2</sub>O<sub>4</sub></sub> = 2.00 atm, P<sub>NO<sub>2</sub></sub> = 0.770 atm.</p>",
+    "<p>(a) Q<sub>p</sub> = (P<sub>NO<sub>2</sub></sub>)<sup>2</sup>/P<sub>N<sub>2</sub>O<sub>4</sub></sub> = (0.770)<sup>2</sup>/2.00 = 0.296. Shortcut check: Δn = +1, so Q = K × 2<sup>1</sup> = 0.296.</p>",
+    "<p>(b) Q<sub>p</sub> = 0.296 &gt; K<sub>p</sub> = 0.148 (K unchanged at constant T), so the net reaction is reverse: 2 NO<sub>2</sub> → N<sub>2</sub>O<sub>4</sub>, toward the side with fewer moles of gas.</p>",
+    "<p>(c) The reverse reaction lowers P<sub>NO<sub>2</sub></sub> from 0.770 atm, so the final value is below 0.770 atm. Could it fall below 0.385 atm? If it did, P<sub>N<sub>2</sub>O<sub>4</sub></sub> would be above 2.00 atm and Q would be below (0.385)<sup>2</sup>/2.00 = 0.074, less than K, so the reaction would have overshot. The shift stops when Q = K, before that happens.</p>",
+    "<p>Numerical confirmation (solving the equilibrium, for illustration): P<sub>N<sub>2</sub>O<sub>4</sub></sub> = 2.11 atm and P<sub>NO<sub>2</sub></sub> = 0.558 atm; (0.558)<sup>2</sup>/2.11 = 0.148.</p>"
+   ],
+   "answer": "Q<sub>p</sub> = 0.296 &gt; K<sub>p</sub>, net reverse; P<sub>NO<sub>2</sub></sub> ends between 0.385 and 0.770 atm (0.558 atm)."
+  },
+  {
+   "title": "Temperature, K and the sign of ΔH° (free-response style)",
+   "problem": "<p>For 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g), K<sub>p</sub> = 8.8 × 10<sup>4</sup> at 700 K and K<sub>p</sub> = 46 at 900 K. (a) Is the forward reaction endothermic or exothermic? Justify your answer. (b) A mixture at equilibrium at 700 K is heated to 900 K. Using Q and K, explain what happens to the amount of SO<sub>3</sub>.</p>",
+   "steps": [
+    "<p>(a) Evidence: as T rises from 700 K to 900 K, K decreases from 8.8 × 10<sup>4</sup> to 46.</p>",
+    "<p>(a) Reasoning: K decreases with increasing temperature for an exothermic reaction (heat is a product, so a higher temperature favors the reactants). Claim: the forward reaction is exothermic, ΔH° &lt; 0.</p>",
+    "<p>(b) What changes? Heating changes K (to 46) but not the amounts of SO<sub>2</sub>, O<sub>2</sub> and SO<sub>3</sub> present at that instant, so Q is still (essentially) the old K, about 8.8 × 10<sup>4</sup>.</p>",
+    "<p>(b) Inequality: Q ≈ 8.8 × 10<sup>4</sup> &gt; K = 46.</p>",
+    "<p>(b) Response: the net reaction is reverse until Q falls to 46, so SO<sub>3</sub> decomposes into SO<sub>2</sub> and O<sub>2</sub>, and the amount of SO<sub>3</sub> decreases.</p>"
+   ],
+   "answer": "(a) Exothermic, because K decreases as T increases. (b) Q stays 8.8 × 10<sup>4</sup> while K drops to 46; Q &gt; K, net reverse, so SO<sub>3</sub> decreases."
+  },
+  {
+   "title": "Justifying a dilution result with Q (free-response style)",
+   "problem": "<p>A student dilutes 10.0 mL of an equilibrium mixture of Fe<sup>3+</sup>(aq) + SCN<sup>−</sup>(aq) ⇌ FeSCN<sup>2+</sup>(aq) (red) to 20.0 mL with water. The student claims that the new [FeSCN<sup>2+</sup>] will be exactly half the original, because every concentration is halved. Using Q and K, explain why the claim is incorrect.</p>",
+   "steps": [
+    "<p>Write Q: Q = [FeSCN<sup>2+</sup>]/([Fe<sup>3+</sup>][SCN<sup>−</sup>]). Before dilution Q = K.</p>",
+    "<p>Effect of the change: right after dilution every concentration is halved. The numerator becomes ½ of its value; the denominator becomes ½ × ½ = ¼. So Q = (½)/(¼) × K = 2K.</p>",
+    "<p>K does not change, because the temperature is constant. Therefore Q &gt; K.</p>",
+    "<p>Response: net reverse reaction (FeSCN<sup>2+</sup> → Fe<sup>3+</sup> + SCN<sup>−</sup>) until Q = K. This consumes FeSCN<sup>2+</sup>, so its final concentration is less than half the original, and the solution is paler than a simple twofold dilution would make it.</p>"
+   ],
+   "answer": "Dilution makes Q = 2K &gt; K, so net reverse reaction lowers [FeSCN<sup>2+</sup>] to below half its original value."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Adding a reactant increases K, so the reaction shifts right.",
+   "right": "Adding a reactant lowers Q (K is unchanged at constant T); Q &lt; K, so the net reaction is forward until Q = K."
+  },
+  {
+   "wrong": "When an exothermic reaction is heated, Q increases.",
+   "right": "At the instant of heating Q is unchanged; K decreases, so Q &gt; K and the net reaction is reverse."
+  },
+  {
+   "wrong": "Compressing N<sub>2</sub>O<sub>4</sub> ⇌ 2 NO<sub>2</sub> lowers Q, so the reaction goes forward.",
+   "right": "Δn = +1, so halving V doubles Q; Q &gt; K and the net reaction is reverse, toward fewer moles of gas."
+  },
+  {
+   "wrong": "Q &gt; K means the forward reaction speeds up.",
+   "right": "Q &gt; K means there are too many products; the reverse reaction is faster than the forward until Q falls to K."
+  },
+  {
+   "wrong": "Answering “justify using Q and K” with “the system shifts to relieve the stress”.",
+   "right": "State which of Q or K changed, write the inequality (Q &lt; K or Q &gt; K), and state the direction of net reaction until Q = K."
+  },
+  {
+   "wrong": "Comparing Q<sub>c</sub> calculated from molarities with a K<sub>p</sub> value.",
+   "right": "Compare like with like: Q<sub>c</sub> with K<sub>c</sub>, Q<sub>p</sub> (partial pressures) with K<sub>p</sub>."
+  },
+  {
+   "wrong": "A catalyst increases K, so equilibrium is reached faster.",
+   "right": "A catalyst changes neither Q nor K; it speeds up the forward and reverse reactions equally, so equilibrium is reached sooner at the same composition."
+  },
+  {
+   "wrong": "Including a solid in Q, so adding more solid changes Q.",
+   "right": "Pure solids and liquids are omitted from Q and K, so adding more of them leaves Q unchanged."
+  }
+ ],
+ "details": [
+  "Q and K have the same mathematical form; only the concentrations used differ (any moment vs equilibrium).",
+  "Net forward reaction always increases Q; net reverse reaction always decreases Q.",
+  "K depends only on temperature for a given reaction as written; concentration, volume, pressure, catalysts and inert gases do not change it.",
+  "At the instant of a temperature change the amounts present are unchanged, so Q is unchanged; the comparison is between that Q and the new K.",
+  "Endothermic reaction: K increases with temperature. Exothermic reaction: K decreases with temperature.",
+  "If K increases with temperature the forward reaction is endothermic; if K decreases with temperature it is exothermic.",
+  "A volume change multiplies Q by (V<sub>old</sub>/V<sub>new</sub>)<sup>Δn</sup>, with Δn = gaseous product moles − gaseous reactant moles; Δn = 0 means no shift.",
+  "Removing a squared product has a squared effect: halving [NH<sub>3</sub>] in the Haber equilibrium makes Q one-fourth of K.",
+  "After a concentration or volume change the new equilibrium concentrations are different but give the same K; after a temperature change they give a different K.",
+  "Dilution of a solution acts on Q like an expansion: Q is multiplied by (½)<sup>Δn</sup> for a twofold dilution, where Δn counts dissolved particles.",
+  "Q and K have no units in AP usage; still compare Q<sub>c</sub> with K<sub>c</sub> and Q<sub>p</sub> with K<sub>p</sub>.",
+  "The new equilibrium after a stress lies between the original state and the state just after the stress for the species that was changed; the shift never overshoots."
+ ],
+ "exam": "<p>Multiple-choice questions ask what happens to Q and to K right after a change (for example “Q increases, K stays the same” after adding a product, or “Q stays the same, K decreases” after heating an exothermic reaction), ask for the sign of ΔH from K values at two temperatures, or give concentrations and K and ask which way a mixture will react. Watch for squared terms when calculating Q, and for the Δn of gases in a volume change.</p><p>Free-response questions frequently add “justify your answer in terms of Q and K” to a Le Châtelier prediction. A common way to lose the point is to name the wrong quantity, for example saying that K changed after a concentration change. To earn the point: identify what the stress changes (Q for concentration, volume or dilution; K for temperature), state that the other quantity is unchanged, write the inequality explicitly, and give the direction of net reaction until Q = K. If a calculation is requested, show the Q expression with numbers substituted.</p>",
+ "checks": [
+  {
+   "q": "<p>A system is at equilibrium. More of one reactant is added at constant temperature. Immediately after the addition, which statement is true?</p>",
+   "choices": [
+    "Q &lt; K, and K is unchanged.",
+    "Q &gt; K, and K is unchanged.",
+    "Q = K, because K increases to match."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. The reactant is in the denominator of Q, so Q falls below K; K depends only on temperature and does not change. Net forward reaction follows.",
+    "Adding a reactant enlarges the denominator of Q, which makes Q smaller, not larger.",
+    "K is fixed at a given temperature; it cannot change to match the new Q. That is exactly why the system must react."
+   ]
+  },
+  {
+   "q": "<p>For an exothermic reaction at equilibrium, the temperature is increased. What is true immediately after the change?</p>",
+   "choices": [
+    "Q decreases and K is unchanged, so the net reaction is forward.",
+    "Q is unchanged and K increases, so the net reaction is forward.",
+    "Q is unchanged and K decreases, so the net reaction is reverse.",
+    "Q and K both decrease, so there is no net reaction."
+   ],
+   "answer": 2,
+   "rationales": [
+    "A temperature change does not change the amounts present, so it does not change Q; it changes K.",
+    "K increases with temperature only for an endothermic reaction; this reaction is exothermic.",
+    "Correct. For an exothermic reaction K decreases as T increases; Q still equals the old, larger K, so Q &gt; K and the net reaction is reverse.",
+    "Q does not change at the instant of heating, because no concentration has changed yet."
+   ]
+  },
+  {
+   "q": "<p>2 NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g) is at equilibrium. The volume of the container is suddenly halved at constant temperature. What happens to Q at that instant?</p>",
+   "choices": [
+    "It doubles.",
+    "It is halved.",
+    "It does not change."
+   ],
+   "answer": 1,
+   "rationales": [
+    "This would be true for the reaction written the other way (N<sub>2</sub>O<sub>4</sub> ⇌ 2 NO<sub>2</sub>, Δn = +1). Here Q = [N<sub>2</sub>O<sub>4</sub>]/[NO<sub>2</sub>]<sup>2</sup>, so the squared term is in the denominator.",
+    "Correct. Δn = 1 − 2 = −1, so Q is multiplied by 2<sup>−1</sup>: the numerator doubles and the denominator quadruples. Q &lt; K, so the net reaction is forward, toward fewer moles of gas.",
+    "Q would stay the same only if both sides had equal moles of gas; here they do not (2 vs 1)."
+   ]
+  },
+  {
+   "q": "<p>For a reaction, K = 4.0 × 10<sup>2</sup> at 300 K and K = 2.5 at 400 K. What can you conclude?</p>",
+   "choices": [
+    "The forward reaction is endothermic.",
+    "The forward reaction is exothermic.",
+    "The reaction is faster at 300 K."
+   ],
+   "answer": 1,
+   "rationales": [
+    "An endothermic reaction’s K would increase with temperature, but here K decreases.",
+    "Correct. K decreased as T increased, which is the behavior of an exothermic reaction (heat is a product).",
+    "K says nothing about rate; rates almost always increase with temperature, whatever happens to K."
+   ]
+  },
+  {
+   "q": "<p>For H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g), K<sub>c</sub> = 50.0. A flask contains [H<sub>2</sub>] = 0.10 M, [I<sub>2</sub>] = 0.10 M and [HI] = 0.50 M. What happens?</p>",
+   "choices": [
+    "Net forward reaction: more HI forms.",
+    "Net reverse reaction: HI decomposes.",
+    "Nothing: the mixture is at equilibrium."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Q = (0.50)<sup>2</sup>/[(0.10)(0.10)] = 25 &lt; 50.0, so the net reaction is forward until Q = K.",
+    "Net reverse reaction would require Q &gt; K; here Q = 25, which is less than K.",
+    "Q = 25 is not equal to K = 50.0, so the mixture is not at equilibrium. (Forgetting to square [HI] gives Q = 50 and this wrong conclusion.)"
+   ]
+  },
+  {
+   "q": "<p>A catalyst is added to a system at equilibrium. Which statement is correct?</p>",
+   "choices": [
+    "Q decreases, so the net reaction is forward.",
+    "K increases, so more product forms.",
+    "Neither Q nor K changes, so there is no shift."
+   ],
+   "answer": 2,
+   "rationales": [
+    "A catalyst does not change any concentration, so it cannot change Q.",
+    "K depends only on temperature; a catalyst speeds up the forward and reverse reactions equally and leaves K unchanged.",
+    "Correct. Q still equals K, so there is no net reaction; a catalyst only shortens the time needed to reach equilibrium."
+   ]
+  }
+ ],
+ "summary": [
+  "Q has the same form as K but uses the concentrations or partial pressures present at any moment.",
+  "Net forward reaction raises Q and net reverse reaction lowers Q, so a system with Q &lt; K reacts forward and one with Q &gt; K reacts in reverse, until Q = K.",
+  "A disturbance makes Q ≠ K; the system responds until Q = K again, reaching a new equilibrium.",
+  "Concentration, volume and dilution changes change Q only; K stays the same and the new equilibrium fits the old K.",
+  "A temperature change changes K only (Q is unchanged at that instant): K increases with T for endothermic reactions and decreases with T for exothermic ones.",
+  "A volume change multiplies Q by (V<sub>old</sub>/V<sub>new</sub>)<sup>Δn</sup>; with equal moles of gas, Q and the equilibrium are unaffected.",
+  "A justification in terms of Q and K names what changed, writes the inequality and gives the direction of net reaction until Q = K."
+ ]
+}

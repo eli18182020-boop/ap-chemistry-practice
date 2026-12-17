@@ -7,6 +7,7 @@
 //   docs/topics.json            units and topics             -> site/data/topics.json
 //   bank/lessons/<topic>.json   Learn-tab lessons            -> site/data/lessons-u<unit>.json (one file per unit)
 //   bank/lessons/u<unit>.json   unit overviews               -> site/data/lessons.json (index: overviews + lesson outlines)
+//                                                             + site/data/guide.json (the study guide's extract: terms, details, equations)
 //   bank/recall/u<unit>.json    Daily-review recall cards    -> site/data/recall-u<unit>.json + site/data/recall.json (index: cards per topic)
 // Every bank file must pass tools/validate.mjs first. Data files hold one record per line.
 import fs from 'node:fs'
@@ -132,6 +133,16 @@ for (const u of topics.units) {
   const ls = lessons.filter(l => l.unit === u.unit)
   if (ls.length) fs.writeFileSync(path.join(OUT, `lessons-u${u.unit}.json`), lines(ls.map(({ kind, ...l }) => l)))
 }
+// Study guide: a small extract of the lessons (per topic its key terms, its first three "little things" and the name and form of
+// each equation), so the guide can show a unit's glossary and details without reading every unit's full lesson file
+fs.writeFileSync(path.join(OUT, 'guide.json'), JSON.stringify({
+  v: 1,
+  topics: Object.fromEntries(lessons.map(l => [l.topic, {
+    terms: (l.terms || []).map(x => [x.term, x.def]),
+    details: (l.details || []).slice(0, 3),
+    eqs: (l.equations || []).map(e => [e.name, e.eq]),
+  }])),
+}))
 // Daily review: recall cards, one file per unit (loaded when needed) and a small index of how many each topic has
 for (const f of fs.readdirSync(OUT).filter(f => /^recall(-u\d)?\.json$/.test(f))) fs.unlinkSync(path.join(OUT, f))
 const recallCount = {}
@@ -144,4 +155,4 @@ const kb = f => (fs.statSync(path.join(OUT, f)).size / 1024).toFixed(0) + ' KB'
 console.log(`Built site/data: ${mcq.length} multiple-choice (${sets.length} sets, ${conv.length} unit-conversion, ${mcq.filter(q => q.style === 'class').length} class-style), ${frq.length} free-response, ${notes.length} review cards`)
 console.log(`  mcq.json ${kb('mcq.json')}, frq.json ${kb('frq.json')}, notes.json ${kb('notes.json')}, sets.json ${kb('sets.json')}`)
 console.log('  per unit: ' + topics.units.map(u => `U${u.unit} ${mcq.filter(q => q.unit === u.unit).length}`).join(', '))
-console.log(`  lessons: ${lessons.length} of ${topics.topics.length} topics, ${overviews.length} unit overviews` + (lessons.length ? `, lessons.json ${kb('lessons.json')}` : ''))
+console.log(`  lessons: ${lessons.length} of ${topics.topics.length} topics, ${overviews.length} unit overviews` + (lessons.length ? `, lessons.json ${kb('lessons.json')}, guide.json ${kb('guide.json')}` : ''))

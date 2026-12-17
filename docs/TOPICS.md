@@ -246,8 +246,9 @@ broken) − Σ(bond enthalpies of bonds formed); reaction is exothermic when the
 **6.8 Enthalpy of Formation.** Assessed: standard enthalpy of formation (1 mol of compound from elements in standard states);
 ΔH°_f of an element in its standard state is zero; ΔH°_rxn = ΣΔH°_f(products) − ΣΔH°_f(reactants), with coefficients.
 
-**6.9 Hess's Law.** Assessed: enthalpy is a state function; reversing a reaction changes the sign of ΔH; multiplying a reaction
-multiplies ΔH; adding reactions adds their ΔH values.
+**6.9 Hess's Law.** Assessed: ΔH depends only on the starting and final states, so any route between them gives the same ΔH;
+reversing a reaction changes the sign of ΔH; multiplying a reaction multiplies ΔH; adding reactions adds their ΔH values.
+Not assessed: the concept of state functions as such (the term may be mentioned, never asked about).
 
 ---
 

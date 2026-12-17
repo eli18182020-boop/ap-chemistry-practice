@@ -2,7 +2,7 @@
  "kind": "lesson",
  "topic": "5.9",
  "minutes": 30,
- "hook": "The reaction 2 NO(g) + Br<sub>2</sub>(g) → 2 NOBr(g) is third order: its rate depends on [NO]<sup>2</sup>[Br<sub>2</sub>], as if three molecules had to collide at the same instant, something that almost never happens. How can two-molecule collisions produce a three-molecule rate law, and how do you get a rate law from a mechanism whose slow step uses a species you can never put in a bottle?",
+ "hook": "The reaction 2 NO(g) + Br<sub>2</sub>(g) → 2 NOBr(g) is third order: its rate depends on [NO]<sup>2</sup>[Br<sub>2</sub>], as if three molecules had to collide at the same instant, an event that is extremely rare. How can two-molecule collisions produce a three-molecule rate law, and how do you get a rate law from a mechanism whose slow step uses a species you can never put in a bottle?",
  "goals": [
   "Explain why a fast, reversible step that comes before a slow step stays essentially at equilibrium",
   "Use the pre-equilibrium approximation to replace the concentration of an intermediate in a rate law",
@@ -22,7 +22,7 @@
    "body": "<p>In topic 5.8 the slow step was the first step, so its reactants were substances you put in the flask and its rate law was the answer. Now look at a mechanism where the slow step comes <b>second</b>. For 2 NO(g) + Br<sub>2</sub>(g) → 2 NOBr(g), experiments give rate = k[NO]<sup>2</sup>[Br<sub>2</sub>]. A proposed mechanism is:</p><ul><li>Step 1 (fast, reversible): NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub></li><li>Step 2 (slow): NOBr<sub>2</sub> + NO → 2 NOBr</li></ul><p>The steps add up (NOBr<sub>2</sub> cancels), and NOBr<sub>2</sub> is an intermediate. The rate of the reaction is the rate of the slow step, so</p><p>rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO]</p><p>This is true, but it is not a usable answer. NOBr<sub>2</sub> exists only fleetingly inside the reaction mixture. You cannot weigh it out, set its concentration or vary it in an initial-rates experiment, and an experimental rate law can only contain concentrations that the experimenter controls. To compare the mechanism with the data, [NOBr<sub>2</sub>] must be expressed in terms of [NO] and [Br<sub>2</sub>].</p><p>That requires an <b>approximation</b>, an assumption about how the steps behave that is very nearly true. When the first step is fast and reversible, the standard one is the <b>pre-equilibrium approximation</b>: the fast first step is treated as if it were at equilibrium. The rest of this lesson explains why that assumption is justified and how to use it.</p>",
    "callout": {
     "kind": "key",
-    "text": "If the first step is not rate limiting, the slow step's rate law usually contains an intermediate, and an approximation (pre-equilibrium) is needed to turn it into a rate law with reactants only."
+    "text": "When the bottleneck comes later in the mechanism, its rate law usually involves a short-lived species you cannot measure or control. Treat the fast step before it as being at equilibrium, solve for that species and substitute: the result contains only substances you can measure."
    },
    "covers": [
     "5.9.A.1"
@@ -192,11 +192,11 @@
    "name": "The fast-equilibrium condition (solving for the intermediate)",
    "eq": "k<sub>1</sub>[A][B] = k<sub>−1</sub>[I]   so   [I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B] = K<sub>1</sub>[A][B]",
    "meaning": "Fast reversible step A + B ⇌ I; k<sub>1</sub> = forward rate constant (here M<sup>−1</sup>·s<sup>−1</sup>), k<sub>−1</sub> = reverse rate constant (here s<sup>−1</sup>); [I] = concentration of the intermediate (M); K<sub>1</sub> = k<sub>1</sub>/k<sub>−1</sub> = equilibrium constant of step 1",
-   "why": "<p>Start from the definition of equilibrium: the forward and reverse rates are equal. Step 1 is elementary in both directions, so each rate can be written from coefficients: forward rate = k<sub>1</sub>[A][B] (a collision of A with B), reverse rate = k<sub>−1</sub>[I] (one I falling apart). Setting them equal and dividing both sides by k<sub>−1</sub> gives [I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B].</p><p>Why may we assume equilibrium when step 2 is constantly removing I? Because step 2 removes I far more slowly than the reverse of step 1 does. The graph shows the rates of a model mixture: within a moment of mixing, the forward and reverse rates of step 1 meet and stay equal, while the rate of the slow step 2 is tiny by comparison. A leak that small cannot noticeably pull step 1 away from equality.</p><p>The ratio k<sub>1</sub>/k<sub>−1</sub> is the equilibrium constant of step 1, because rearranging gives [I]/([A][B]) = k<sub>1</sub>/k<sub>−1</sub>, which has the form of an equilibrium expression (Unit 7). A step with a large forward constant and a small reverse constant builds up more intermediate.</p>",
+   "why": "<p>Start from the definition of equilibrium: the forward and reverse rates are equal. Step 1 is elementary in both directions, so each rate can be written from coefficients: forward rate = k<sub>1</sub>[A][B] (a collision of A with B), reverse rate = k<sub>−1</sub>[I] (one I falling apart). Setting them equal and dividing both sides by k<sub>−1</sub> gives [I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B].</p><p>Why may we assume equilibrium when step 2 is constantly removing I? Because step 2 removes I far more slowly than the reverse of step 1 does. The graph shows the rates of a model mixture: within a moment of mixing, the reverse rate of step 1 climbs up to meet the forward rate (which barely changes, because only a tiny amount of reactant becomes intermediate), and from then on the two stay equal, while the rate of the slow step 2 is tiny by comparison. A leak that small cannot noticeably pull step 1 away from equality.</p><p>The ratio k<sub>1</sub>/k<sub>−1</sub> is the equilibrium constant of step 1, because rearranging gives [I]/([A][B]) = k<sub>1</sub>/k<sub>−1</sub>, which has the form of an equilibrium expression (Unit 7). A step with a large forward constant and a small reverse constant builds up more intermediate.</p>",
    "figures": [
     {
      "type": "xy",
-     "alt": "Qualitative graph of rates versus time just after mixing for a fast reversible step followed by a slow step. The forward rate of step 1 starts high and drops; the reverse rate of step 1 starts at zero and rises; the two meet after a very short time and stay equal and nearly constant. The rate of the slow step 2 stays close to zero throughout.",
+     "alt": "Qualitative graph of rates versus time just after mixing for a fast reversible step followed by a slow step. The forward rate of step 1 is high from the start and falls only slightly, because only a tiny amount of reactant is turned into intermediate; the reverse rate of step 1 starts at zero and rises quickly as the intermediate forms; the two meet after a very short time and then stay equal, both drifting down very slowly as the reactants are used. The rate of the slow step 2 stays close to zero throughout.",
      "xLabel": "Time after mixing",
      "yLabel": "Rate",
      "x": {
@@ -215,23 +215,23 @@
        "pts": [
         [
          0,
-         9
+         6.3
         ],
         [
          0.5,
-         7.4
+         6.15
         ],
         [
          1,
-         6.6
+         6.08
         ],
         [
          1.5,
-         6.2
+         6.04
         ],
         [
          2,
-         6.05
+         6.02
         ],
         [
          3,
@@ -253,19 +253,19 @@
         ],
         [
          0.5,
-         3.6
+         3.9
         ],
         [
          1,
-         5.0
+         5.3
         ],
         [
          1.5,
-         5.6
+         5.8
         ],
         [
          2,
-         5.85
+         5.96
         ],
         [
          3,
@@ -645,6 +645,22 @@
     "k<sub>2</sub> multiplies [I], but [I] itself brings the factor k<sub>1</sub>/k<sub>−1</sub> when it is replaced.",
     "Correct. Substituting [I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B] into rate = k<sub>2</sub>[I][C] gives the combination k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub>.",
     "Rate constants of successive steps are not added; the substitution multiplies them, and the reverse constant divides."
+   ]
+  },
+  {
+   "q": "<p>For 2 NO + 2 H<sub>2</sub> → N<sub>2</sub> + 2 H<sub>2</sub>O, the mechanism is 2 NO ⇌ N<sub>2</sub>O<sub>2</sub> (fast), N<sub>2</sub>O<sub>2</sub> + H<sub>2</sub> → N<sub>2</sub>O + H<sub>2</sub>O (slow), N<sub>2</sub>O + H<sub>2</sub> → N<sub>2</sub> + H<sub>2</sub>O (fast). What happens to the initial rate if [H<sub>2</sub>] is doubled while [NO] is kept the same?</p>",
+   "choices": [
+    "It doubles.",
+    "It quadruples.",
+    "It stays the same.",
+    "It increases by a factor of 8."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. The mechanism predicts rate = k[NO]<sup>2</sup>[H<sub>2</sub>]: one H<sub>2</sub> reacts in the slow step and the second reacts only in the fast step after it, so the reaction is first order in H<sub>2</sub>.",
+    "This uses the coefficient 2 of H<sub>2</sub> in the overall equation as its order; the second H<sub>2</sub> reacts after the bottleneck and does not count.",
+    "H<sub>2</sub> is a reactant of the slow step itself, so its concentration matters; only reactants that enter after the slow step are zero order.",
+    "A factor of 8 would need third order in H<sub>2</sub>; this mixes up the overall order (3, from [NO]<sup>2</sup>[H<sub>2</sub>]) with the order in H<sub>2</sub> alone."
    ]
   }
  ],

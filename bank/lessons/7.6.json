@@ -1,0 +1,785 @@
+{
+  "kind": "lesson",
+  "topic": "7.6",
+  "minutes": 30,
+  "hook": "Nobody has measured K for every reaction a chemist might care about, yet chemists can state K for many reactions that have never been studied directly. The trick is the same one you used with Hess's law: if you can build an equation out of equations whose K values you know, you can calculate its K without ever running the experiment.",
+  "goals": [
+    "Explain, from the form of the K expression, why reversing an equation inverts K, multiplying its coefficients by n raises K to the nth power, and adding equations multiplies their K values",
+    "Calculate K for a reversed, scaled or combined equation from given K values",
+    "Represent a multistep process with an overall equilibrium expression built from the expressions of its steps",
+    "Apply the same manipulations to Q and use them to predict the direction of change consistently",
+    "Connect the rules for K to the rules of Hess's law for ΔH"
+  ],
+  "builds": [
+    "7.3",
+    "7.5",
+    "6.9",
+    "5.7"
+  ],
+  "sections": [
+    {
+      "heading": "K belongs to an equation, not to a flask",
+      "body": "<p>Start with a thought experiment. A 1.0 L flask holds the gas-phase equilibrium between a dimer A<sub>2</sub> and its monomer A (N<sub>2</sub>O<sub>4</sub> and NO<sub>2</sub> behave this way). Each particle in the picture stands for 0.10 mol, so at equilibrium [A<sub>2</sub>] = 5 × 0.10 mol / 1.0 L = 0.50 M and [A] = 0.40 M.</p><p>Now describe this one flask with four different, equally correct equations and calculate “K” for each from the same concentrations (table below). You get four different numbers: 0.32, 3.1, 0.57 and 0.10. Nothing about the flask changed; only the way we wrote the equation changed.</p><p>The lesson: <b>a K value has meaning only together with the equation it was written for</b>, because the equation decides which concentrations go on top and what the exponents are. That is also why a question that gives a K value always gives the equation with it. And it means that if you know K for one way of writing a reaction, you can work out K for any other way of writing it. The rest of this lesson finds the rules, and every rule comes straight out of the table.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "One equilibrium mixture of A2 and A in a 1.0 liter flask, each particle representing 0.10 mol: 5 A2 molecules and 4 single A atoms, so [A2] = 0.50 M and [A] = 0.40 M.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 0.9,
+              "tone": 2
+            }
+          },
+          "boxes": [
+            {
+              "title": "At equilibrium: 5 A<sub>2</sub>, 4 A",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "A"
+                  ],
+                  "n": 5
+                },
+                {
+                  "mol": [
+                    "A"
+                  ],
+                  "n": 4
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "alt": "Four equations for the same mixture, with [A2] = 0.50 M and [A] = 0.40 M. A2 forming 2 A: K = 0.40 squared over 0.50 = 0.32. 2 A forming A2: K = 0.50 over 0.40 squared = 3.1, which is 1/0.32. One half A2 forming A: K = 0.40 over the square root of 0.50 = 0.57, which is the square root of 0.32. 2 A2 forming 4 A: K = 0.40 to the fourth over 0.50 squared = 0.10, which is 0.32 squared.",
+          "headers": [
+            "Equation",
+            "K expression",
+            "Value from the same mixture",
+            "Related to K = 0.32 by"
+          ],
+          "rows": [
+            [
+              "A<sub>2</sub> ⇌ 2 A",
+              "[A]<sup>2</sup>/[A<sub>2</sub>]",
+              "(0.40)<sup>2</sup>/0.50 = 0.32",
+              "the reference"
+            ],
+            [
+              "2 A ⇌ A<sub>2</sub>",
+              "[A<sub>2</sub>]/[A]<sup>2</sup>",
+              "0.50/(0.40)<sup>2</sup> = 3.1",
+              "1/0.32 (reversed)"
+            ],
+            [
+              "½ A<sub>2</sub> ⇌ A",
+              "[A]/[A<sub>2</sub>]<sup>½</sup>",
+              "0.40/(0.50)<sup>½</sup> = 0.57",
+              "(0.32)<sup>½</sup> (× ½)"
+            ],
+            [
+              "2 A<sub>2</sub> ⇌ 4 A",
+              "[A]<sup>4</sup>/[A<sub>2</sub>]<sup>2</sup>",
+              "(0.40)<sup>4</sup>/(0.50)<sup>2</sup> = 0.10",
+              "(0.32)<sup>2</sup> (× 2)"
+            ]
+          ],
+          "caption": "Same flask, same temperature, four equations, four K values, all linked by simple rules."
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Always report a K value with its balanced equation: change the equation and K changes, even though the chemistry in the flask does not."
+      },
+      "covers": [
+        "7.6.A.1"
+      ]
+    },
+    {
+      "heading": "Reversing an equation inverts K",
+      "body": "<p>Write any reaction and its reverse:</p><p>a A + b B ⇌ c C + d D   K = [C]<sup>c</sup>[D]<sup>d</sup>/([A]<sup>a</sup>[B]<sup>b</sup>)</p><p>c C + d D ⇌ a A + b B   K′ = [A]<sup>a</sup>[B]<sup>b</sup>/([C]<sup>c</sup>[D]<sup>d</sup>)</p><p>Reversing swaps “products” and “reactants”, so the numerator and denominator trade places. A fraction turned upside down is its reciprocal, so</p><p><b>K<sub>reverse</sub> = 1/K<sub>forward</sub></b>.</p><p>This fits the meaning of K from topic 7.5. If the forward reaction strongly favors products (K = 10<sup>6</sup>), then written backward those same substances are now the reactants, and the reverse reaction strongly favors its reactants (K′ = 10<sup>−6</sup>). It is one equilibrium mixture seen from the other side. Notice that K is inverted, not made negative: K is a ratio of positive concentrations and is always positive.</p><p>A familiar example: the solubility product of silver chloride, AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq), is K<sub>sp</sub> = 1.8 × 10<sup>−10</sup>. The precipitation reaction Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) ⇌ AgCl(s) is its reverse, so its K is 1/(1.8 × 10<sup>−10</sup>) = 5.6 × 10<sup>9</sup>.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "Reversing changes K to 1/K, never to −K. (It is ΔH that changes sign when an equation is reversed.)"
+      },
+      "covers": [
+        "7.6.A.1"
+      ]
+    },
+    {
+      "heading": "Multiplying the coefficients raises K to a power",
+      "body": "<p>Coefficients become exponents in the K expression. Multiply every coefficient by 2 and every exponent doubles:</p><p>A<sub>2</sub> ⇌ 2 A   K = [A]<sup>2</sup>/[A<sub>2</sub>]</p><p>2 A<sub>2</sub> ⇌ 4 A   K′ = [A]<sup>4</sup>/[A<sub>2</sub>]<sup>2</sup> = ([A]<sup>2</sup>/[A<sub>2</sub>])<sup>2</sup> = K<sup>2</sup></p><p>The same argument works for any factor n, because (x<sup>a</sup>)<sup>n</sup> = x<sup>na</sup> for every concentration in the expression. So multiplying an equation by n gives</p><p><b>K′ = K<sup>n</sup></b>.</p><p>The factor can be a fraction. Halving the coefficients (n = ½) takes the square root: for ½ A<sub>2</sub> ⇌ A, K′ = [A]/[A<sub>2</sub>]<sup>½</sup> = K<sup>½</sup> = √K. Equations with fractional coefficients are common when you want “per mole” of one substance, for example SO<sub>2</sub>(g) + ½ O<sub>2</sub>(g) ⇌ SO<sub>3</sub>(g).</p><p>Reversal fits the same rule with n = −1: K<sup>−1</sup> = 1/K. So reversing and halving at once means n = −½, and K′ = K<sup>−½</sup> = 1/√K.</p><p>Why a power and not a multiple? Doubling the equation does not double the amount of anything in the flask. It only describes the same equilibrium with each concentration term appearing twice as often in the product of terms, and repeating a factor in a product is exactly what raising to a power means.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "Doubling an equation squares K; it does not double it. Halving takes the square root; it does not halve K."
+      },
+      "covers": [
+        "7.6.A.2"
+      ]
+    },
+    {
+      "heading": "Adding equations multiplies K values",
+      "body": "<p>Suppose a reaction happens in two steps, and each step has its own equilibrium:</p><p>Step 1: A + B ⇌ C   K<sub>1</sub> = [C]/([A][B])</p><p>Step 2: C + B ⇌ D   K<sub>2</sub> = [D]/([C][B])</p><p>Adding the equations cancels C, which appears on both sides, and gives the overall equation A + 2 B ⇌ D. Now multiply the two expressions:</p><p>K<sub>1</sub> × K<sub>2</sub> = [C]/([A][B]) × [D]/([C][B]) = [D]/([A][B]<sup>2</sup>)</p><p>The [C] on top cancels the [C] on the bottom, the two [B] terms combine into [B]<sup>2</sup>, and what is left is exactly the K expression of the overall equation. So</p><p><b>K<sub>overall</sub> = K<sub>1</sub> × K<sub>2</sub></b>.</p><p>The cancelling in the expressions mirrors the cancelling in the equations: a substance that is a product of one step and a reactant of the next sits on top of one expression and on the bottom of the other. The table below lays this out.</p><p>The rule extends to any number of equations (multiply all their K values). And since subtracting an equation is the same as adding its reverse, subtracting equations divides their K values: K<sub>1</sub>/K<sub>2</sub>.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Adding two equations and multiplying their K expressions. Step 1, A + B forming C, has K1 = [C] over [A][B]. Step 2, C + B forming D, has K2 = [D] over [C][B]. The sum, A + 2 B forming D, has K = K1 times K2 = [D] over [A][B] squared, because [C] cancels.",
+          "headers": [
+            "Line",
+            "Equation",
+            "K expression"
+          ],
+          "rows": [
+            [
+              "Step 1",
+              "A + B ⇌ C",
+              "K<sub>1</sub> = [C]/([A][B])"
+            ],
+            [
+              "Step 2",
+              "C + B ⇌ D",
+              "K<sub>2</sub> = [D]/([C][B])"
+            ],
+            [
+              "Sum",
+              "A + 2 B ⇌ D (C cancels)",
+              "K<sub>1</sub>K<sub>2</sub> = [D]/([A][B]<sup>2</sup>) ([C] cancels)"
+            ]
+          ],
+          "caption": "Equations add; their K expressions multiply. An intermediate cancels in both."
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "When equations are added, K values multiply. Adding K values is the most common error on this topic."
+      },
+      "covers": [
+        "7.6.A.3"
+      ]
+    },
+    {
+      "heading": "Representing a multistep process with one expression",
+      "body": "<p>Many real processes are sums of steps, and the overall K is the product of the step K values. Three you will meet again:</p><ul><li><b>A reaction mechanism.</b> If every step of a mechanism (topic 5.7) is at equilibrium, the overall reaction's K is the product of the steps' K values, and the overall K expression contains no intermediates. For 2 NO(g) ⇌ N<sub>2</sub>O<sub>2</sub>(g) (K<sub>1</sub>) followed by N<sub>2</sub>O<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 NO<sub>2</sub>(g) (K<sub>2</sub>), the overall 2 NO + O<sub>2</sub> ⇌ 2 NO<sub>2</sub> has K = K<sub>1</sub>K<sub>2</sub> = [NO<sub>2</sub>]<sup>2</sup>/([NO]<sup>2</sup>[O<sub>2</sub>]).</li><li><b>Dissolving a salt with a complex-forming partner.</b> AgCl(s) ⇌ Ag<sup>+</sup> + Cl<sup>−</sup> (K<sub>sp</sub> = 1.8 × 10<sup>−10</sup>) plus Ag<sup>+</sup> + 2 NH<sub>3</sub> ⇌ Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup> (K<sub>f</sub> = 1.7 × 10<sup>7</sup>) adds up to AgCl(s) + 2 NH<sub>3</sub>(aq) ⇌ Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>(aq) + Cl<sup>−</sup>(aq), with K = (1.8 × 10<sup>−10</sup>)(1.7 × 10<sup>7</sup>) = 3.1 × 10<sup>−3</sup>. That is 17 million times larger than K<sub>sp</sub>, which is why ammonia dissolves AgCl.</li><li><b>An acid and its conjugate base (Unit 8).</b> HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup> (K<sub>a</sub>) plus A<sup>−</sup> + H<sub>2</sub>O ⇌ HA + OH<sup>−</sup> (K<sub>b</sub>) adds up to 2 H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> (K<sub>w</sub>). So K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub>, an equation on your AP formula sheet that is nothing more than the adding rule.</li></ul><p>Going the other way, if you know the overall K and one step's K, divide to find the other step's K.</p>",
+      "covers": [
+        "7.6.A.1",
+        "7.6.A.3"
+      ]
+    },
+    {
+      "heading": "Combining the rules: the Hess's-law method",
+      "body": "<p>Most exam problems give two or three equations with K values and a target equation. Work exactly as you did for ΔH with Hess's law (topic 6.9), but with the K rules:</p><ol><li>Find each substance of the target in the given equations. Decide whether each given equation must be <b>reversed</b> (to put the substance on the correct side) and by what factor it must be <b>multiplied</b> (to get the right coefficient).</li><li>Rewrite each given equation in its adjusted form and write its adjusted K beside it: K<sup>−1</sup> for reversing, K<sup>n</sup> for multiplying, K<sup>−n</sup> for both.</li><li>Add the adjusted equations and <b>check</b> that everything except the target cancels.</li><li>Multiply the adjusted K values.</li></ol><p>The parallel with Hess's law is exact, because K behaves like a quantity that multiplies where ΔH adds (the table). That is no coincidence: in Unit 9 you will learn that ΔG° = −RT ln K, and the logarithm turns multiplying into adding. Log K adds exactly the way ΔH does.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Comparison of Hess's law rules for delta H with the rules for K. Reverse the equation: delta H changes sign; K becomes 1/K. Multiply coefficients by n: delta H is multiplied by n; K is raised to the power n. Add equations: delta H values add; K values multiply.",
+          "headers": [
+            "Change to the equation",
+            "ΔH (Hess's law)",
+            "K"
+          ],
+          "rows": [
+            [
+              "Reverse it",
+              "ΔH′ = −ΔH",
+              "K′ = 1/K"
+            ],
+            [
+              "Multiply coefficients by n",
+              "ΔH′ = nΔH",
+              "K′ = K<sup>n</sup>"
+            ],
+            [
+              "Reverse and multiply by n",
+              "ΔH′ = −nΔH",
+              "K′ = K<sup>−n</sup> = 1/K<sup>n</sup>"
+            ],
+            [
+              "Add equations",
+              "ΔH = ΔH<sub>1</sub> + ΔH<sub>2</sub>",
+              "K = K<sub>1</sub> × K<sub>2</sub>"
+            ],
+            [
+              "Subtract an equation",
+              "ΔH = ΔH<sub>1</sub> − ΔH<sub>2</sub>",
+              "K = K<sub>1</sub>/K<sub>2</sub>"
+            ]
+          ],
+          "caption": "Where ΔH adds, K multiplies; where ΔH is multiplied, K is raised to a power."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Write each adjusted equation and its adjusted K on one line, add the equations first and only then multiply the K values. If the equations do not add up to the target, no K calculation can rescue the answer."
+      },
+      "covers": [
+        "7.6.A.1",
+        "7.6.A.2",
+        "7.6.A.3"
+      ]
+    },
+    {
+      "heading": "Q follows the same rules",
+      "body": "<p>Q and K are built from the same recipe: products over reactants, exponents equal to coefficients. The only difference is that K uses equilibrium concentrations while Q uses whatever concentrations exist right now. So every algebraic move above works for Q too: reversing the equation gives Q′ = 1/Q, multiplying by n gives Q′ = Q<sup>n</sup>, and adding equations gives Q = Q<sub>1</sub>Q<sub>2</sub>.</p><p>This guarantees that the Q-versus-K test from topic 7.3 never depends on how you wrote the equation. Return to the A<sub>2</sub>/A flask, where K = 0.32 for A<sub>2</sub> ⇌ 2 A. Suppose a different mixture has Q = 0.20.</p><ul><li>Written as A<sub>2</sub> ⇌ 2 A: Q = 0.20 &lt; K = 0.32, so net forward: A<sub>2</sub> splits into A.</li><li>Written as 2 A ⇌ A<sub>2</sub>: Q′ = 1/0.20 = 5.0 and K′ = 1/0.32 = 3.1. Now Q′ &gt; K′, so net <i>reverse</i> of this equation, which again means A<sub>2</sub> splits into A.</li><li>Written as ½ A<sub>2</sub> ⇌ A: Q′ = (0.20)<sup>½</sup> = 0.45 and K′ = (0.32)<sup>½</sup> = 0.57. Q′ &lt; K′: net forward, A<sub>2</sub> splits.</li></ul><p>Same mixture, same prediction, three ways of writing it. The one rule you must follow: <b>Q and K must belong to the same equation</b>. Comparing a Q for one form of the equation with a K for another form gives nonsense.</p>",
+      "callout": {
+        "kind": "exam",
+        "text": "If a question gives K for one form of the equation and concentrations for a mixture, write Q for exactly that equation before comparing."
+      },
+      "covers": [
+        "7.6.A.4"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Reversing an equation",
+      "eq": "K<sub>reverse</sub> = 1/K<sub>forward</sub>",
+      "meaning": "K<sub>forward</sub> = equilibrium constant of the equation as given; K<sub>reverse</sub> = equilibrium constant of the same equation written backward, at the same temperature. Both have no units in AP usage; the rule works the same for K<sub>c</sub>, K<sub>p</sub>, K<sub>sp</sub>, K<sub>a</sub> and Q.",
+      "why": "<p>The K expression is products over reactants. Writing the equation backward makes the old products the new reactants, so the new expression is the old one turned upside down. For the dimer flask, A<sub>2</sub> ⇌ 2 A has K = [A]<sup>2</sup>/[A<sub>2</sub>] = 0.32, and 2 A ⇌ A<sub>2</sub> has K′ = [A<sub>2</sub>]/[A]<sup>2</sup> = 0.50/0.16 = 3.1, which is 1/0.32.</p><p>A units-free check: the product K × K′ multiplies the expression by its own upside-down copy, so every concentration cancels and K × K′ = 1 exactly. That also explains why a large forward K always pairs with a small reverse K: their product has to be 1.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Forward and reverse K values are reciprocals. K = 1000 pairs with 0.001; K = 10 with 0.1; K = 1 with 1; K = 0.32 with 3.125; K = 1.8 times 10 to the minus 10 with 5.6 times 10 to the 9. In every row the product of the two values is 1.",
+          "headers": [
+            "K<sub>forward</sub>",
+            "K<sub>reverse</sub> = 1/K<sub>forward</sub>",
+            "K<sub>forward</sub> × K<sub>reverse</sub>"
+          ],
+          "rows": [
+            [
+              "1000",
+              "0.001",
+              "1"
+            ],
+            [
+              "10",
+              "0.1",
+              "1"
+            ],
+            [
+              "1",
+              "1",
+              "1"
+            ],
+            [
+              "0.32",
+              "3.125",
+              "1"
+            ],
+            [
+              "1.8 × 10<sup>−10</sup>",
+              "5.6 × 10<sup>9</sup>",
+              "1"
+            ]
+          ],
+          "caption": "Product-favored one way means reactant-favored the other way; K = 1 is the only value that stays the same."
+        }
+      ],
+      "when": "Any equilibrium written in the opposite direction, at the same temperature. The new K describes the same equilibrium mixture; nothing physical changes. Do not confuse it with a change of temperature, which changes K for a different reason.",
+      "forms": [
+        "K<sub>forward</sub> = 1/K<sub>reverse</sub>",
+        "K<sub>forward</sub> × K<sub>reverse</sub> = 1"
+      ],
+      "setups": [
+        {
+          "situation": "<p>2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g) has K<sub>c</sub> = 2.8 × 10<sup>2</sup> at 1000 K. Find K<sub>c</sub> for the decomposition 2 SO<sub>3</sub>(g) ⇌ 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) at 1000 K.</p>",
+          "setup": "K′ = 1/(2.8 × 10<sup>2</sup>)",
+          "result": "K′ = 3.6 × 10<sup>−3</sup>"
+        },
+        {
+          "situation": "<p>At a certain temperature, PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g) has K<sub>c</sub> = 0.042. Find K<sub>c</sub> for the formation of PCl<sub>5</sub> from PCl<sub>3</sub> and Cl<sub>2</sub>.</p>",
+          "setup": "The formation is the reverse: K′ = 1/0.042",
+          "result": "K′ = 24"
+        },
+        {
+          "situation": "<p>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) has K<sub>p</sub> = 0.15 at 25 °C. Find K<sub>p</sub> for the dimerization of NO<sub>2</sub>.</p>",
+          "setup": "2 NO<sub>2</sub>(g) ⇌ N<sub>2</sub>O<sub>4</sub>(g): K<sub>p</sub>′ = 1/0.15 (the rule works the same with pressures)",
+          "result": "K<sub>p</sub>′ = 6.7"
+        },
+        {
+          "situation": "<p>The solubility product of AgCl is K<sub>sp</sub> = 1.8 × 10<sup>−10</sup>. Find K for the precipitation Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) ⇌ AgCl(s), and say what its size means.</p>",
+          "setup": "K = 1/K<sub>sp</sub> = 1/(1.8 × 10<sup>−10</sup>)",
+          "result": "K = 5.6 × 10<sup>9</sup> ≫ 1: precipitation is essentially complete"
+        },
+        {
+          "situation": "<p>A table lists K = 2.5 × 10<sup>−3</sup> for 2 HI(g) ⇌ H<sub>2</sub>(g) + I<sub>2</sub>(g) at some temperature. A student needs K for H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g). Find it and say which side is favored.</p>",
+          "setup": "K′ = 1/(2.5 × 10<sup>−3</sup>)",
+          "result": "K′ = 4.0 × 10<sup>2</sup>: HI is favored, in both ways of writing the equation"
+        }
+      ]
+    },
+    {
+      "name": "Multiplying an equation by a factor n",
+      "eq": "K′ = K<sup>n</sup>",
+      "meaning": "n = the factor by which every coefficient is multiplied (2, 3, ½, ⅓, …; n = −1 is a reversal, and a negative n means reverse and scale); K = original equilibrium constant; K′ = constant of the scaled equation, same temperature.",
+      "why": "<p>Every coefficient becomes an exponent. Multiplying all coefficients by n multiplies every exponent by n, and a product of terms each raised to n is the whole product raised to n: [C]<sup>nc</sup>/[A]<sup>na</sup> = ([C]<sup>c</sup>/[A]<sup>a</sup>)<sup>n</sup>. So K′ = K<sup>n</sup>.</p><p>Logarithms make the pattern visible: log K′ = n log K. On a graph of log K′ against n, every equation gives a straight line through the origin whose slope is log K. The graph shows two lines, for K = 100 (log K = 2) and K = 0.01 (log K = −2). At n = 1 you read the original K; at n = 2 the log doubles (K squared); at n = ½ it halves (square root); at n = −1 it changes sign (reciprocal). Scaling moves K further from 1 when n &gt; 1 and closer to 1 when 0 &lt; n &lt; 1, but it never moves K across 1 unless the equation is reversed. So scaling never changes which side is favored.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Log of K prime plotted against the factor n from −2 to 2 for two reactions. For K = 100 the line rises from −4 at n = −2 through 0 at n = 0 to 4 at n = 2, passing 2 at n = 1, 1 at n = 0.5 and −2 at n = −1. For K = 0.01 the line is its mirror image, falling from 4 at n = −2 to −4 at n = 2.",
+          "xLabel": "Factor n multiplying the coefficients",
+          "yLabel": "log K′",
+          "x": {
+            "min": -2,
+            "max": 2,
+            "ticks": [
+              -2,
+              -1.5,
+              -1,
+              -0.5,
+              0,
+              0.5,
+              1,
+              1.5,
+              2
+            ]
+          },
+          "y": {
+            "min": -4,
+            "max": 4,
+            "ticks": [
+              -4,
+              -3,
+              -2,
+              -1,
+              0,
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "series": [
+            {
+              "name": "K = 100 at n = 1",
+              "pts": [
+                [
+                  -2,
+                  -4
+                ],
+                [
+                  -1.5,
+                  -3.0
+                ],
+                [
+                  -1,
+                  -2
+                ],
+                [
+                  -0.5,
+                  -1.0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.5,
+                  1.0
+                ],
+                [
+                  1,
+                  2
+                ],
+                [
+                  1.5,
+                  3.0
+                ],
+                [
+                  2,
+                  4
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "K = 0.01 at n = 1",
+              "pts": [
+                [
+                  -2,
+                  4
+                ],
+                [
+                  -1.5,
+                  3.0
+                ],
+                [
+                  -1,
+                  2
+                ],
+                [
+                  -0.5,
+                  1.0
+                ],
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.5,
+                  -1.0
+                ],
+                [
+                  1,
+                  -2
+                ],
+                [
+                  1.5,
+                  -3.0
+                ],
+                [
+                  2,
+                  -4
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 1,
+              "y": 2,
+              "text": "n = 1: K = 100"
+            },
+            {
+              "x": 0.5,
+              "y": 1,
+              "text": "n = ½: K′ = 10"
+            },
+            {
+              "x": -1,
+              "y": -2,
+              "text": "n = −1: K′ = 0.01"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Whenever every coefficient of the equation is multiplied by the same factor, at the same temperature. It applies to all kinds of K and to Q. If only some coefficients change, the equation is no longer the same reaction and this rule does not apply.",
+      "forms": [
+        "K = (K′)<sup>1/n</sup>",
+        "Halved: K′ = √K",
+        "Reversed and halved: K′ = 1/√K",
+        "Reversed and doubled: K′ = 1/K<sup>2</sup>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>H<sub>2</sub>(g) + I<sub>2</sub>(g) ⇌ 2 HI(g) has K = 50 at a certain temperature. Find K for 2 H<sub>2</sub>(g) + 2 I<sub>2</sub>(g) ⇌ 4 HI(g).</p>",
+          "setup": "n = 2: K′ = (50)<sup>2</sup>",
+          "result": "K′ = 2.5 × 10<sup>3</sup>"
+        },
+        {
+          "situation": "<p>2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g) has K<sub>c</sub> = 2.8 × 10<sup>2</sup> at 1000 K. Find K<sub>c</sub> for SO<sub>2</sub>(g) + ½ O<sub>2</sub>(g) ⇌ SO<sub>3</sub>(g).</p>",
+          "setup": "n = ½: K′ = (2.8 × 10<sup>2</sup>)<sup>½</sup> = √280",
+          "result": "K′ = 17"
+        },
+        {
+          "situation": "<p>At a certain temperature, N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g) has K = 4.0 × 10<sup>8</sup>. Find K for NH<sub>3</sub>(g) ⇌ ½ N<sub>2</sub>(g) + <sup>3</sup>/<sub>2</sub> H<sub>2</sub>(g).</p>",
+          "setup": "Reversed and halved, n = −½: K′ = (4.0 × 10<sup>8</sup>)<sup>−½</sup> = 1/√(4.0 × 10<sup>8</sup>) = 1/(2.0 × 10<sup>4</sup>)",
+          "result": "K′ = 5.0 × 10<sup>−5</sup>"
+        },
+        {
+          "situation": "<p>At 25 °C, ½ N<sub>2</sub>(g) + ½ O<sub>2</sub>(g) ⇌ NO(g) has K = 6.7 × 10<sup>−16</sup>. Find K for N<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 NO(g). (Here the unknown is the K of the larger equation.)</p>",
+          "setup": "The target is the given equation × 2: K′ = (6.7 × 10<sup>−16</sup>)<sup>2</sup>",
+          "result": "K′ = 4.5 × 10<sup>−31</sup>"
+        },
+        {
+          "situation": "<p>For X(g) ⇌ Y(g), K = 0.50. Find K for 3 X(g) ⇌ 3 Y(g) and say whether scaling changed which side is favored.</p>",
+          "setup": "n = 3: K′ = (0.50)<sup>3</sup>",
+          "result": "K′ = 0.125: further from 1, but still less than 1, so reactants are still favored"
+        }
+      ]
+    },
+    {
+      "name": "Adding equations",
+      "eq": "K<sub>overall</sub> = K<sub>1</sub> × K<sub>2</sub> × … (and subtracting an equation divides by its K)",
+      "meaning": "K<sub>1</sub>, K<sub>2</sub>, … = equilibrium constants of the equations being added, each already adjusted (reversed or scaled) to the form in which it is added; K<sub>overall</sub> = constant of the sum equation, all at the same temperature.",
+      "why": "<p>Each K expression is a product of concentration terms (with negative exponents for the reactants on the bottom). Adding two equations puts all their species into one equation, and in the expression that means multiplying the two products of terms together. A species that is made in one equation and used in the other appears once on top and once on the bottom, so it cancels, just as it cancels from the summed equation. A species that appears on the same side of both equations ends up with its exponents added, just as its coefficients add in the summed equation.</p><p>So the product K<sub>1</sub>K<sub>2</sub> is, term for term, the K expression of the overall equation, and its value is the product of the values. Because subtracting equation 2 is the same as adding its reverse, subtraction gives K<sub>1</sub> × (1/K<sub>2</sub>) = K<sub>1</sub>/K<sub>2</sub>.</p>",
+      "when": "Whenever a target equation is exactly the sum of the given equations after adjusting them, all at the same temperature, and all in the same kind of K (do not multiply a K<sub>c</sub> by a K<sub>p</sub> unless the question treats them as interchangeable). Check that the adjusted equations really add up to the target before multiplying.",
+      "forms": [
+        "K<sub>2</sub> = K<sub>overall</sub>/K<sub>1</sub>",
+        "K = K<sub>1</sub>/K<sub>2</sub> for equation 1 minus equation 2",
+        "K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A two-step mechanism: 2 NO(g) ⇌ N<sub>2</sub>O<sub>2</sub>(g), K<sub>1</sub> = 1.5; N<sub>2</sub>O<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 NO<sub>2</sub>(g), K<sub>2</sub> = 4.0 × 10<sup>3</sup> (both at one temperature). Find K for 2 NO(g) + O<sub>2</sub>(g) ⇌ 2 NO<sub>2</sub>(g).</p>",
+          "setup": "The steps add to the overall equation (N<sub>2</sub>O<sub>2</sub> cancels): K = (1.5)(4.0 × 10<sup>3</sup>)",
+          "result": "K = 6.0 × 10<sup>3</sup>"
+        },
+        {
+          "situation": "<p>K<sub>sp</sub> of AgCl is 1.8 × 10<sup>−10</sup> and K<sub>f</sub> for Ag<sup>+</sup> + 2 NH<sub>3</sub> ⇌ Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup> is 1.7 × 10<sup>7</sup>. Find K for AgCl(s) + 2 NH<sub>3</sub>(aq) ⇌ Ag(NH<sub>3</sub>)<sub>2</sub><sup>+</sup>(aq) + Cl<sup>−</sup>(aq).</p>",
+          "setup": "Dissolving + complex formation (Ag<sup>+</sup> cancels): K = (1.8 × 10<sup>−10</sup>)(1.7 × 10<sup>7</sup>)",
+          "result": "K = 3.1 × 10<sup>−3</sup>"
+        },
+        {
+          "situation": "<p>HCN has K<sub>a</sub> = 6.2 × 10<sup>−10</sup> at 25 °C. Find K<sub>b</sub> for CN<sup>−</sup>(aq) + H<sub>2</sub>O(l) ⇌ HCN(aq) + OH<sup>−</sup>(aq).</p>",
+          "setup": "Ionization of HCN + reaction of CN<sup>−</sup> with water = 2 H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>, so K<sub>a</sub>K<sub>b</sub> = K<sub>w</sub>: K<sub>b</sub> = (1.0 × 10<sup>−14</sup>)/(6.2 × 10<sup>−10</sup>)",
+          "result": "K<sub>b</sub> = 1.6 × 10<sup>−5</sup>"
+        },
+        {
+          "situation": "<p>Carbonic acid ionizes in two steps: H<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + HCO<sub>3</sub><sup>−</sup>, K<sub>1</sub> = 4.3 × 10<sup>−7</sup>; HCO<sub>3</sub><sup>−</sup> + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + CO<sub>3</sub><sup>2−</sup>, K<sub>2</sub> = 4.7 × 10<sup>−11</sup>. Find K for H<sub>2</sub>CO<sub>3</sub> + 2 H<sub>2</sub>O ⇌ 2 H<sub>3</sub>O<sup>+</sup> + CO<sub>3</sub><sup>2−</sup>.</p>",
+          "setup": "The steps add (HCO<sub>3</sub><sup>−</sup> cancels; H<sub>3</sub>O<sup>+</sup> terms combine to a square): K = (4.3 × 10<sup>−7</sup>)(4.7 × 10<sup>−11</sup>)",
+          "result": "K = 2.0 × 10<sup>−17</sup>"
+        },
+        {
+          "situation": "<p>For an overall reaction A + 2 B ⇌ D, K<sub>overall</sub> = 12. Its first step, A + B ⇌ C, has K<sub>1</sub> = 0.40. Find K<sub>2</sub> for the second step, C + B ⇌ D.</p>",
+          "setup": "K<sub>overall</sub> = K<sub>1</sub>K<sub>2</sub>, so K<sub>2</sub> = 12/0.40",
+          "result": "K<sub>2</sub> = 30"
+        }
+      ]
+    },
+    {
+      "name": "The same manipulations for Q",
+      "eq": "Reversed: Q′ = 1/Q;  multiplied by n: Q′ = Q<sup>n</sup>;  added: Q = Q<sub>1</sub> × Q<sub>2</sub>",
+      "meaning": "Q = reaction quotient from the concentrations (or partial pressures) present at one moment, for the equation as written; Q′ = quotient for the reversed or scaled equation, from the same concentrations.",
+      "why": "<p>The rules for K come only from algebra on the expression (flip it, raise it to a power, multiply two expressions). None of that algebra used the fact that the concentrations were equilibrium values. So the same rules hold for Q, which has the identical form with whatever concentrations are present.</p><p>The important consequence is that the comparison of Q with K is transformed the same way on both sides. If Q &lt; K, then Q<sup>n</sup> &lt; K<sup>n</sup> for any positive n (both sides scaled by the same power), while 1/Q &gt; 1/K (taking reciprocals flips an inequality). The flipped inequality for the reversed equation predicts “net reverse” of the reversed equation, which is the same physical change as “net forward” of the original. The prediction never depends on how you chose to write the equation, as long as Q and K are written for the same one.</p>",
+      "when": "Use it to put Q and K on the same footing before comparing them, or to find Q for an overall process from the Q values of its steps (calculated from the same set of concentrations). Never compare a Q for one equation with a K for a different form of it.",
+      "forms": [
+        "Q &lt; K ⇔ Q<sup>n</sup> &lt; K<sup>n</sup> (n &gt; 0)",
+        "Q &lt; K ⇔ 1/Q &gt; 1/K"
+      ],
+      "setups": [
+        {
+          "situation": "<p>For A<sub>2</sub>(g) ⇌ 2 A(g), K = 0.32. A mixture has Q = 0.20 for this equation. Write Q and K for 2 A ⇌ A<sub>2</sub> and predict the direction.</p>",
+          "setup": "Q′ = 1/0.20 = 5.0; K′ = 1/0.32 = 3.1; Q′ &gt; K′",
+          "result": "Net reverse of 2 A ⇌ A<sub>2</sub>, i.e., A<sub>2</sub> splits into A: the same prediction as Q &lt; K for A<sub>2</sub> ⇌ 2 A"
+        },
+        {
+          "situation": "<p>The same mixture, written as ½ A<sub>2</sub> ⇌ A. Compare Q′ with K′.</p>",
+          "setup": "Q′ = (0.20)<sup>½</sup> = 0.45; K′ = (0.32)<sup>½</sup> = 0.57",
+          "result": "Q′ &lt; K′: net forward, A<sub>2</sub> splits into A (same prediction)"
+        },
+        {
+          "situation": "<p>At one moment a flask contains [NO] = 0.10 M, [N<sub>2</sub>O<sub>2</sub>] = 0.020 M, [O<sub>2</sub>] = 0.050 M and [NO<sub>2</sub>] = 0.30 M. Find Q<sub>1</sub> for 2 NO ⇌ N<sub>2</sub>O<sub>2</sub>, Q<sub>2</sub> for N<sub>2</sub>O<sub>2</sub> + O<sub>2</sub> ⇌ 2 NO<sub>2</sub>, and Q for the overall 2 NO + O<sub>2</sub> ⇌ 2 NO<sub>2</sub>.</p>",
+          "setup": "Q<sub>1</sub> = 0.020/(0.10)<sup>2</sup> = 2.0; Q<sub>2</sub> = (0.30)<sup>2</sup>/((0.020)(0.050)) = 90; directly, Q = (0.30)<sup>2</sup>/((0.10)<sup>2</sup>(0.050))",
+          "result": "Q = 180 = Q<sub>1</sub> × Q<sub>2</sub> (2.0 × 90)"
+        },
+        {
+          "situation": "<p>K = 3.6 × 10<sup>−3</sup> for 2 SO<sub>3</sub>(g) ⇌ 2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) at 1000 K. A student calculates Q = 150 for the mixture using 2 SO<sub>2</sub> + O<sub>2</sub> ⇌ 2 SO<sub>3</sub>. Which way does the mixture shift?</p>",
+          "setup": "Put both on the same equation: for 2 SO<sub>2</sub> + O<sub>2</sub> ⇌ 2 SO<sub>3</sub>, K = 1/(3.6 × 10<sup>−3</sup>) = 2.8 × 10<sup>2</sup>; compare Q = 150 with 280",
+          "result": "Q &lt; K: net formation of SO<sub>3</sub> (comparing 150 with 3.6 × 10<sup>−3</sup> directly would give the wrong answer)"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "equation as written",
+      "def": "The specific balanced equation, with its direction and coefficients, to which a K or Q value belongs; changing it changes the expression and the value."
+    },
+    {
+      "term": "reverse reaction (K′ = 1/K)",
+      "def": "The same equilibrium written backward; its equilibrium constant is the reciprocal of the forward constant."
+    },
+    {
+      "term": "scaling an equation (K′ = K<sup>n</sup>)",
+      "def": "Multiplying every coefficient by the same factor n, which raises K (and Q) to the power n; n = ½ takes the square root."
+    },
+    {
+      "term": "overall equilibrium constant",
+      "def": "The K of an equation obtained by adding other equations; it equals the product of their (adjusted) K values."
+    },
+    {
+      "term": "intermediate",
+      "def": "A species formed in one step of a multistep process and used up in a later step; it cancels from the overall equation and from the overall K expression."
+    },
+    {
+      "term": "multistep process",
+      "def": "A chemical change that can be written as a sum of simpler equations, such as the steps of a mechanism or a dissolution followed by complex formation."
+    },
+    {
+      "term": "Hess's law (for comparison)",
+      "def": "Rule that ΔH of a sum of reactions is the sum of their ΔH values; the equilibrium counterpart is that K values multiply."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Building a target equation from two given ones",
+      "problem": "<p>At a certain high temperature:</p><p>(1) N<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 NO(g)   K<sub>1</sub> = 4.0 × 10<sup>−4</sup></p><p>(2) 2 NO(g) + O<sub>2</sub>(g) ⇌ 2 NO<sub>2</sub>(g)   K<sub>2</sub> = 2.5 × 10<sup>−2</sup></p><p>Calculate K for the target: NO<sub>2</sub>(g) ⇌ ½ N<sub>2</sub>(g) + O<sub>2</sub>(g).</p>",
+      "steps": [
+        "<p><b>Locate the target's species.</b> NO<sub>2</sub> must be a reactant with coefficient 1; it appears only in (2), as a product with coefficient 2. So (2) must be <b>reversed and halved</b>: NO<sub>2</sub> ⇌ NO + ½ O<sub>2</sub>, with K = (K<sub>2</sub>)<sup>−½</sup>.</p>",
+        "<p>N<sub>2</sub> must be a product with coefficient ½; it appears only in (1), as a reactant with coefficient 1. So (1) must be <b>reversed and halved</b>: NO ⇌ ½ N<sub>2</sub> + ½ O<sub>2</sub>, with K = (K<sub>1</sub>)<sup>−½</sup>.</p>",
+        "<p><b>Add and check.</b> NO<sub>2</sub> + NO ⇌ NO + ½ O<sub>2</sub> + ½ N<sub>2</sub> + ½ O<sub>2</sub>. NO cancels, and the two ½ O<sub>2</sub> combine: NO<sub>2</sub> ⇌ ½ N<sub>2</sub> + O<sub>2</sub>. This is exactly the target.</p>",
+        "<p><b>Multiply the adjusted K values.</b> K = (K<sub>1</sub>)<sup>−½</sup> × (K<sub>2</sub>)<sup>−½</sup> = 1/√(K<sub>1</sub>K<sub>2</sub>) = 1/√((4.0 × 10<sup>−4</sup>)(2.5 × 10<sup>−2</sup>)) = 1/√(1.0 × 10<sup>−5</sup>).</p>",
+        "<p><b>Compute:</b> √(1.0 × 10<sup>−5</sup>) = 3.16 × 10<sup>−3</sup>, so K = 1/(3.16 × 10<sup>−3</sup>) = 3.2 × 10<sup>2</sup>.</p>",
+        "<p><b>Sense check.</b> Both given reactions are reactant-favored (K &lt; 1), so their reverses are product-favored, and the target, built from two reverses, should have K &gt; 1. It does.</p>"
+      ],
+      "answer": "K = 3.2 × 10<sup>2</sup>"
+    },
+    {
+      "title": "Which way does an acid–base reaction go?",
+      "problem": "<p>At 25 °C, K<sub>a</sub> of HF is 6.8 × 10<sup>−4</sup> and K<sub>a</sub> of acetic acid, CH<sub>3</sub>COOH, is 1.8 × 10<sup>−5</sup>. Calculate K for HF(aq) + CH<sub>3</sub>COO<sup>−</sup>(aq) ⇌ F<sup>−</sup>(aq) + CH<sub>3</sub>COOH(aq), and state whether products are favored.</p>",
+      "steps": [
+        "<p><b>Write the given equations.</b> (1) HF + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + F<sup>−</sup>, K<sub>1</sub> = 6.8 × 10<sup>−4</sup>. (2) CH<sub>3</sub>COOH + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + CH<sub>3</sub>COO<sup>−</sup>, K<sub>2</sub> = 1.8 × 10<sup>−5</sup>.</p>",
+        "<p><b>Adjust.</b> The target has HF as a reactant: keep (1). It has CH<sub>3</sub>COO<sup>−</sup> as a reactant, so reverse (2): H<sub>3</sub>O<sup>+</sup> + CH<sub>3</sub>COO<sup>−</sup> ⇌ CH<sub>3</sub>COOH + H<sub>2</sub>O, K = 1/K<sub>2</sub>.</p>",
+        "<p><b>Add and check.</b> HF + H<sub>2</sub>O + H<sub>3</sub>O<sup>+</sup> + CH<sub>3</sub>COO<sup>−</sup> ⇌ H<sub>3</sub>O<sup>+</sup> + F<sup>−</sup> + CH<sub>3</sub>COOH + H<sub>2</sub>O. H<sub>3</sub>O<sup>+</sup> and H<sub>2</sub>O cancel, leaving the target.</p>",
+        "<p><b>Combine:</b> K = K<sub>1</sub> × (1/K<sub>2</sub>) = (6.8 × 10<sup>−4</sup>)/(1.8 × 10<sup>−5</sup>) = 38.</p>",
+        "<p><b>Interpret (topic 7.5):</b> K = 38 &gt; 1, so products are favored: the stronger acid (HF, larger K<sub>a</sub>) gives its proton to the base of the weaker acid.</p>"
+      ],
+      "answer": "K = 38; products (F<sup>−</sup> and CH<sub>3</sub>COOH) are favored."
+    },
+    {
+      "title": "An overall expression for a two-step process",
+      "problem": "<p>The gas-phase reaction 2 NO(g) + Br<sub>2</sub>(g) ⇌ 2 NOBr(g) is proposed to occur in two steps that are both at equilibrium:</p><p>Step 1: NO(g) + Br<sub>2</sub>(g) ⇌ NOBr<sub>2</sub>(g)   K<sub>1</sub> = 2.0</p><p>Step 2: NOBr<sub>2</sub>(g) + NO(g) ⇌ 2 NOBr(g)   K<sub>2</sub> = 15</p><p>(a) Show that the steps add to the overall reaction. (b) Write the overall K expression from the step expressions. (c) Calculate K.</p>",
+      "steps": [
+        "<p><b>(a) Add the steps.</b> NO + Br<sub>2</sub> + NOBr<sub>2</sub> + NO ⇌ NOBr<sub>2</sub> + 2 NOBr. NOBr<sub>2</sub> (an intermediate) cancels and the two NO combine: 2 NO + Br<sub>2</sub> ⇌ 2 NOBr.</p>",
+        "<p><b>(b) Write each step's expression.</b> K<sub>1</sub> = [NOBr<sub>2</sub>]/([NO][Br<sub>2</sub>]); K<sub>2</sub> = [NOBr]<sup>2</sup>/([NOBr<sub>2</sub>][NO]).</p>",
+        "<p><b>Multiply them.</b> K<sub>1</sub>K<sub>2</sub> = [NOBr<sub>2</sub>][NOBr]<sup>2</sup>/([NO][Br<sub>2</sub>][NOBr<sub>2</sub>][NO]) = [NOBr]<sup>2</sup>/([NO]<sup>2</sup>[Br<sub>2</sub>]). The intermediate cancels, and the result is the overall expression you would write directly from 2 NO + Br<sub>2</sub> ⇌ 2 NOBr.</p>",
+        "<p><b>(c) Calculate:</b> K = K<sub>1</sub>K<sub>2</sub> = (2.0)(15) = 30.</p>"
+      ],
+      "answer": "K = [NOBr]<sup>2</sup>/([NO]<sup>2</sup>[Br<sub>2</sub>]) = K<sub>1</sub>K<sub>2</sub> = 30."
+    },
+    {
+      "title": "Correcting “doubling the equation doubles K” (free-response style)",
+      "problem": "<p>For A<sub>2</sub>(g) ⇌ 2 A(g), K = 0.32 at a certain temperature. A student claims that for 2 A<sub>2</sub>(g) ⇌ 4 A(g) at the same temperature, K = 2 × 0.32 = 0.64. Explain why the claim is incorrect and give the correct value. Support your answer with an equilibrium mixture in which [A<sub>2</sub>] = 0.50 M and [A] = 0.40 M.</p>",
+      "steps": [
+        "<p><b>Claim:</b> the K for the doubled equation is K<sup>2</sup> = (0.32)<sup>2</sup> = 0.10, not 0.64.</p>",
+        "<p><b>Reasoning from the expression:</b> the coefficients become exponents. For the doubled equation K′ = [A]<sup>4</sup>/[A<sub>2</sub>]<sup>2</sup> = ([A]<sup>2</sup>/[A<sub>2</sub>])<sup>2</sup>, which is the square of the original expression, so K′ = K<sup>2</sup>.</p>",
+        "<p><b>Evidence from the mixture:</b> the original expression gives (0.40)<sup>2</sup>/0.50 = 0.32, so the mixture is at equilibrium. The doubled expression gives (0.40)<sup>4</sup>/(0.50)<sup>2</sup> = 0.0256/0.25 = 0.10. The same equilibrium mixture must satisfy both equations, so the doubled equation's K is 0.10.</p>",
+        "<p><b>Why the student's idea fails:</b> doubling the coefficients does not double any amount in the flask; it repeats each concentration factor in the expression, which squares the value.</p>"
+      ],
+      "answer": "K′ = K<sup>2</sup> = 0.10, because doubling the coefficients doubles every exponent in the K expression."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Adding K values when equations are added (K = K<sub>1</sub> + K<sub>2</sub>).",
+      "right": "K values multiply: K = K<sub>1</sub> × K<sub>2</sub>. It is ΔH values that add."
+    },
+    {
+      "wrong": "Multiplying K by n when the equation is multiplied by n (doubling gives 2K).",
+      "right": "Raise K to the nth power: doubling gives K<sup>2</sup>, halving gives √K."
+    },
+    {
+      "wrong": "Writing −K for a reversed equation.",
+      "right": "Reversing inverts K: K′ = 1/K. K is always positive."
+    },
+    {
+      "wrong": "Making only one of two needed adjustments, e.g., reversing an equation but forgetting it was also halved.",
+      "right": "Apply every change: reversed and halved gives K<sup>−½</sup> = 1/√K; reversed and doubled gives 1/K<sup>2</sup>."
+    },
+    {
+      "wrong": "Multiplying the given K values without checking that the adjusted equations add up to the target.",
+      "right": "Add the adjusted equations first and confirm that everything except the target cancels; then multiply."
+    },
+    {
+      "wrong": "Comparing Q for one form of an equation with K for another form (e.g., Q for the forward equation with K for the reverse).",
+      "right": "Write Q and K for the same equation; transform one of them with the same rule before comparing."
+    },
+    {
+      "wrong": "Thinking that writing an equation backward or doubling it changes the amounts present at equilibrium.",
+      "right": "The flask does not change; only the number used to describe it changes. All forms predict the same composition."
+    },
+    {
+      "wrong": "Taking the square root of K when only one coefficient is halved.",
+      "right": "The power rule applies only when every coefficient is multiplied by the same factor."
+    }
+  ],
+  "details": [
+    "A K value is meaningless without its equation; the equation fixes which terms are on top and what the exponents are.",
+    "K × K<sub>reverse</sub> = 1 exactly; K = 1 is the only value unchanged by reversal.",
+    "Fractional coefficients are allowed in equilibrium equations; ½ gives a square root and ⅓ a cube root.",
+    "Reversing is the power rule with n = −1, so “reverse and multiply by n” is K<sup>−n</sup>.",
+    "Scaling by a positive n never moves K across 1, so it never changes which side is favored; only reversing does.",
+    "Subtracting an equation divides by its K (K<sub>1</sub>/K<sub>2</sub>), because subtracting is adding the reverse.",
+    "An intermediate cancels from the overall equation and, in exactly the same way, from the overall K expression.",
+    "K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub> for a conjugate acid–base pair is the adding rule applied to the acid's ionization and the base's reaction with water.",
+    "The rules work the same for K<sub>c</sub>, K<sub>p</sub>, K<sub>sp</sub>, K<sub>a</sub>, K<sub>b</sub> and Q; all K values in a calculation must be at the same temperature.",
+    "Hess's-law analogy: reverse → ΔH changes sign / K inverts; multiply by n → ΔH × n / K<sup>n</sup>; add → ΔH values add / K values multiply.",
+    "log K behaves like ΔH (it adds when equations add); this connects to ΔG° = −RT ln K in Unit 9.",
+    "K has no units in AP usage, so you never have to adjust units when K is squared or inverted."
+  ],
+  "exam": "<p>Multiple-choice questions give one or two equations with K values and ask for K of a related equation: reversed (1/K), doubled (K<sup>2</sup>), halved (√K), reversed and halved (1/√K) or the sum of two equations (K<sub>1</sub>K<sub>2</sub>, sometimes K<sub>1</sub>/K<sub>2</sub>). The wrong choices are built from the classic errors: −K, 2K, K/2, K<sub>1</sub> + K<sub>2</sub>. Others give an overall K and one step's K and ask for the other step's, or ask which expression represents the overall process of a mechanism.</p><p>In free response this topic usually appears as one part of a longer equilibrium or acid–base question: “Calculate K for the reaction …” given K<sub>a</sub>, K<sub>b</sub>, K<sub>sp</sub> or K values of related equations. Earn the point by showing how the given equations combine (reversed, scaled, added) and then the arithmetic. If you are asked to justify, refer to the K expression: coefficients are exponents, so scaling an equation raises K to a power. Later units reuse this topic constantly: K<sub>a</sub>K<sub>b</sub> = K<sub>w</sub> (Unit 8) and the relationship between K and ΔG° (Unit 9).</p>",
+  "checks": [
+    {
+      "q": "<p>At a certain temperature, N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g) has equilibrium constant K. What is the equilibrium constant for NH<sub>3</sub>(g) ⇌ ½ N<sub>2</sub>(g) + <sup>3</sup>/<sub>2</sub> H<sub>2</sub>(g) at the same temperature?</p>",
+      "choices": [
+        "−K/2",
+        "1/(2K)",
+        "1/√K",
+        "√K"
+      ],
+      "answer": 2,
+      "rationales": [
+        "K is never negative, and multiplying the equation by ½ does not divide K by 2; the coefficients are exponents.",
+        "This halves the reciprocal instead of taking its square root. Halving the coefficients halves the exponents, which is a square root.",
+        "Correct. The equation is reversed (K → 1/K) and halved (square root), so K′ = K<sup>−½</sup> = 1/√K.",
+        "√K accounts for the halving but not for the reversal; NH<sub>3</sub> is now the reactant, so the expression must also be inverted."
+      ]
+    },
+    {
+      "q": "<p>For reaction 1, K<sub>1</sub> = 2.0 × 10<sup>3</sup>. For reaction 2, K<sub>2</sub> = 5.0 × 10<sup>−2</sup>. Reaction 3 is the sum of reactions 1 and 2. What is K<sub>3</sub>?</p>",
+      "choices": [
+        "2.0 × 10<sup>3</sup>",
+        "1.0 × 10<sup>2</sup>",
+        "4.0 × 10<sup>4</sup>",
+        "2.5 × 10<sup>−5</sup>"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This is the sum K<sub>1</sub> + K<sub>2</sub> (2000.05, rounded). K values multiply when equations are added.",
+        "Correct. K<sub>3</sub> = K<sub>1</sub> × K<sub>2</sub> = (2.0 × 10<sup>3</sup>)(5.0 × 10<sup>−2</sup>) = 1.0 × 10<sup>2</sup>.",
+        "This is K<sub>1</sub>/K<sub>2</sub>, which would apply if reaction 2 were subtracted, not added.",
+        "This is K<sub>2</sub>/K<sub>1</sub>, the K for reaction 2 minus reaction 1."
+      ]
+    },
+    {
+      "q": "<p>For X ⇌ Y, K = 8.0. At one moment a mixture has Q = 2.0 for this equation. A student instead writes the equation as Y ⇌ X. What are Q′ and K′ for Y ⇌ X, and what does the mixture do?</p>",
+      "choices": [
+        "Q′ = 0.50, K′ = 0.125; Q′ &gt; K′, so the mixture makes more X",
+        "Q′ = 0.50, K′ = 0.125; Q′ &gt; K′, so the mixture makes more Y",
+        "Q′ = 2.0, K′ = 0.125; Q′ &gt; K′, so the mixture makes more X"
+      ],
+      "answer": 1,
+      "rationales": [
+        "The numbers are right, but Q′ &gt; K′ means net reverse of Y ⇌ X, which converts X into Y. Check it against the original: Q = 2.0 &lt; K = 8.0, so the mixture makes Y.",
+        "Correct. Both Q and K are inverted: Q′ = 1/2.0 and K′ = 1/8.0. Q′ &gt; K′ means net reverse of Y ⇌ X, i.e., X → Y, the same prediction as Q &lt; K for X ⇌ Y.",
+        "Q must be transformed with the same rule as K. Comparing an untransformed Q with a transformed K mixes two different equations."
+      ]
+    },
+    {
+      "q": "<p>For 2 A(g) + B(g) ⇌ 2 C(g), K = 64 at a certain temperature. What is K for C(g) ⇌ A(g) + ½ B(g) at that temperature?</p>",
+      "choices": [
+        "0.125",
+        "8.0",
+        "−32",
+        "0.0156"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Reversed and halved: K′ = 64<sup>−½</sup> = 1/8.0 = 0.125.",
+        "√64 = 8.0 handles the halving but not the reversal; C is now the reactant.",
+        "K cannot be negative, and halving an equation does not halve K.",
+        "1/64 = 0.0156 handles the reversal but not the halving; the target has half the coefficients."
+      ]
+    },
+    {
+      "q": "<p>A reaction mixture is at equilibrium for A<sub>2</sub>(g) ⇌ 2 A(g) at 300 K. A student rewrites the equation as 2 A<sub>2</sub>(g) ⇌ 4 A(g). What happens to the amounts of A<sub>2</sub> and A in the flask?</p>",
+      "choices": [
+        "Nothing; only the numerical value of K that describes the mixture changes (it is squared).",
+        "More A forms, because the new K is larger.",
+        "More A<sub>2</sub> forms, because the coefficients of A<sub>2</sub> increased."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Rewriting an equation changes how we describe the mixture, not the mixture. The new Q and K are both the squares of the old ones, so Q still equals K.",
+        "Squaring K does not change the flask; the mixture's Q is squared too, so Q = K still holds and there is no shift. (The new K is not necessarily larger: if K &lt; 1, K<sup>2</sup> is smaller.)",
+        "Coefficients written on paper do not add any substance to the flask; there is no stress on the system, so it does not shift."
+      ]
+    }
+  ],
+  "summary": [
+    "A K value belongs to a specific equation; writing the equation differently changes K but not the mixture.",
+    "Reversing an equation inverts K: K′ = 1/K, and K × K′ = 1.",
+    "Multiplying every coefficient by n raises K to the nth power: K′ = K<sup>n</sup> (½ gives √K; reversed and halved gives 1/√K).",
+    "Adding equations multiplies their K values; subtracting divides. Intermediates cancel from both the equation and the expression.",
+    "A multistep process has an overall K equal to the product of the step K values (for example K<sub>a</sub>K<sub>b</sub> = K<sub>w</sub>, K<sub>sp</sub>K<sub>f</sub>).",
+    "Q obeys exactly the same rules, so the Q-versus-K prediction never depends on how the equation is written, as long as Q and K belong to the same equation.",
+    "Work combination problems like Hess's law: adjust each equation, check that they add to the target, then multiply the adjusted K values."
+  ]
+}

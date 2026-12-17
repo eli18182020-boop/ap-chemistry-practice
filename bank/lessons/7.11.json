@@ -1,0 +1,793 @@
+{
+ "kind": "lesson",
+ "topic": "7.11",
+ "minutes": 40,
+ "hook": "Silver chloride is called “insoluble”, yet if you shake it with water and filter, every liter of the clear liquid holds about 0.002 g of dissolved AgCl. “Insoluble” really means “slightly soluble”, and one number, K<sub>sp</sub>, tells you exactly how slightly, which salt dissolves more, and whether mixing two solutions will make a precipitate.",
+ "goals": [
+  "Represent the dissolving of a slightly soluble salt as an equilibrium and write its K<sub>sp</sub> expression",
+  "Calculate the molar solubility of a salt from K<sub>sp</sub> for 1:1, 1:2, 2:1 and other ion ratios",
+  "Calculate K<sub>sp</sub> from a measured solubility in mol/L or g/L",
+  "Compare the solubilities of salts using K<sub>sp</sub>, and explain when K<sub>sp</sub> values alone cannot be compared",
+  "Predict whether a precipitate forms by comparing Q with K<sub>sp</sub>",
+  "Relate K<sub>sp</sub> values to the solubility rules"
+ ],
+ "builds": [
+  "3.10",
+  "4.7",
+  "7.3",
+  "7.7"
+ ],
+ "sections": [
+  {
+   "heading": "Dissolving is a reversible reaction",
+   "body": "<p>Drop a spoonful of solid AgCl into water. At the surface of the crystal, Ag<sup>+</sup> and Cl<sup>−</sup> ions are constantly being pulled away by water molecules: the ion–dipole attractions to water compete with the attractions to neighboring ions in the lattice, and every so often an ion breaks free and drifts off, surrounded by water (hydrated). That is the forward process, <b>dissolution</b>.</p><p>Dissolved ions also wander back. When an Ag<sup>+</sup> and a Cl<sup>−</sup> bump into the crystal surface, they can shed their water and rejoin the lattice. That is the reverse process, <b>precipitation</b> (crystallization).</p><p>At first the solution holds almost no ions, so precipitation is slow and dissolving wins. As ions accumulate, precipitation speeds up, until the two rates are equal. From then on the ion concentrations stay constant: the solution is <b>saturated</b>, and the system is at equilibrium. We write it as</p><p>AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)</p><p>with the solid on the left and the separate hydrated ions on the right. This is a <b>dynamic</b> equilibrium exactly like those of topics 7.1–7.10: ions keep leaving and rejoining the crystal at equal rates. For AgCl the equilibrium lies very far to the left: the saturated solution holds roughly one dissolved AgCl unit for every 4 million water molecules, which is why we call AgCl “insoluble”.</p>",
+   "figures": [
+    {
+     "type": "lattice",
+     "alt": "Part of the solid AgCl crystal: a regular grid of alternating Ag+ and Cl− ions, four rows of six.",
+     "atoms": {
+      "A": {
+       "label": "Ag<sup>+</sup>",
+       "size": 0.9,
+       "tone": 1
+      },
+      "C": {
+       "label": "Cl<sup>−</sup>",
+       "size": 1.1,
+       "tone": 3
+      }
+     },
+     "rows": [
+      "A C A C A C",
+      "C A C A C A",
+      "A C A C A C",
+      "C A C A C A"
+     ]
+    },
+    {
+     "type": "particles",
+     "alt": "The saturated solution above the crystal, with water molecules not drawn: only 3 Ag+ ions and 3 Cl− ions are dissolved, spread far apart, equal in number.",
+     "atoms": {
+      "A": {
+       "label": "Ag<sup>+</sup>",
+       "size": 0.9,
+       "tone": 1
+      },
+      "C": {
+       "label": "Cl<sup>−</sup>",
+       "size": 1.1,
+       "tone": 3
+      }
+     },
+     "boxes": [
+      {
+       "title": "Saturated solution (water not shown)",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "A"
+         ],
+         "n": 3
+        },
+        {
+         "mol": [
+          "C"
+         ],
+         "n": 3
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "A saturated solution in contact with its undissolved solid is at equilibrium: ions dissolve and precipitate at equal rates."
+   },
+   "covers": [
+    "7.11.A.1"
+   ]
+  },
+  {
+   "heading": "Writing the K<sub>sp</sub> expression",
+   "body": "<p>The equilibrium constant for a dissolution equilibrium is called the <b>solubility-product constant</b>, K<sub>sp</sub>. It is written by the same rule as every K (topic 7.3): products over reactants, each raised to its coefficient, pure solids left out. Since the only reactant is a pure solid, there is no denominator at all:</p><ul><li>AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq)  K<sub>sp</sub> = [Ag<sup>+</sup>][Cl<sup>−</sup>]</li><li>PbI<sub>2</sub>(s) ⇌ Pb<sup>2+</sup>(aq) + 2 I<sup>−</sup>(aq)  K<sub>sp</sub> = [Pb<sup>2+</sup>][I<sup>−</sup>]<sup>2</sup></li><li>Ag<sub>2</sub>CrO<sub>4</sub>(s) ⇌ 2 Ag<sup>+</sup>(aq) + CrO<sub>4</sub><sup>2−</sup>(aq)  K<sub>sp</sub> = [Ag<sup>+</sup>]<sup>2</sup>[CrO<sub>4</sub><sup>2−</sup>]</li><li>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>(s) ⇌ 3 Ca<sup>2+</sup>(aq) + 2 PO<sub>4</sub><sup>3−</sup>(aq)  K<sub>sp</sub> = [Ca<sup>2+</sup>]<sup>3</sup>[PO<sub>4</sub><sup>3−</sup>]<sup>2</sup></li></ul><p><b>Why is the solid left out?</b> Its “concentration” is fixed by its density: a bigger lump of AgCl has more moles but also more volume, so moles per liter of solid never changes. The amount of solid also does not affect the ion concentrations: a saturated solution over a pinch of AgCl and one over a kilogram have the same [Ag<sup>+</sup>], because dissolving and precipitating happen at the surface at rates that balance at the same ion concentrations. The only requirement is that <i>some</i> solid is present; without solid there is no equilibrium, just a solution.</p><p>Two habits prevent most errors: break the salt into its actual ions, keeping polyatomic ions intact (CrO<sub>4</sub><sup>2−</sup> and PO<sub>4</sub><sup>3−</sup> stay whole), and use the subscripts of the formula as the coefficients of the ions.</p>",
+   "callout": {
+    "kind": "warning",
+    "text": "Never put the solid in the expression, and never use the formula of the salt itself, [AgCl], as a concentration: K<sub>sp</sub> is a product of separate ion concentrations."
+   },
+   "covers": [
+    "7.11.A.1"
+   ]
+  },
+  {
+   "heading": "Molar solubility: connecting s to the ions",
+   "body": "<p>The <b>molar solubility</b>, s, is the number of moles of the salt that dissolve per liter of saturated solution (mol/L). It is a property of the salt in a given solution, while K<sub>sp</sub> is a constant at a given temperature.</p><p>The link between them is stoichiometry. In pure water, every formula unit that dissolves releases its ions in the ratio of its subscripts. When s mol/L of CaF<sub>2</sub> dissolves, s mol/L of Ca<sup>2+</sup> and 2s mol/L of F<sup>−</sup> appear, because each CaF<sub>2</sub> carries one Ca<sup>2+</sup> and two F<sup>−</sup>. Write the ion concentrations under the equation, like the change row of an ICE table that starts from zero ions:</p><p>CaF<sub>2</sub>(s) ⇌ Ca<sup>2+</sup>(aq) + 2 F<sup>−</sup>(aq) (see the first table below: both ions start at 0 and end at s and 2s).</p><p>Then substitute: K<sub>sp</sub> = [Ca<sup>2+</sup>][F<sup>−</sup>]<sup>2</sup> = (s)(2s)<sup>2</sup> = 4s<sup>3</sup>.</p><p>The 2 appears twice, for two different reasons: once as the <i>coefficient</i> (there are twice as many F<sup>−</sup> ions, so [F<sup>−</sup>] = 2s) and once as the <i>exponent</i> (the K expression raises [F<sup>−</sup>] to its coefficient). Forgetting either one is the most common Ksp error.</p><p>The table shows the pattern for every ion ratio you might meet. Notice that the formula type, not the charges, decides the pattern: CaF<sub>2</sub> (Ca<sup>2+</sup>, F<sup>−</sup>) and Ag<sub>2</sub>CrO<sub>4</sub> (Ag<sup>+</sup>, CrO<sub>4</sub><sup>2−</sup>) both give 4s<sup>3</sup>.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "ICE table for CaF2 dissolving in pure water. Initial: Ca2+ 0, F− 0. Change: Ca2+ plus s, F− plus 2s. Equilibrium: Ca2+ s, F− 2s. The solid has no entries.",
+     "headers": [
+      "Row",
+      "CaF<sub>2</sub>(s)",
+      "⇌ Ca<sup>2+</sup>(aq)",
+      "+ 2 F<sup>−</sup>(aq)"
+     ],
+     "rows": [
+      [
+       "Initial (M)",
+       "—",
+       "0",
+       "0"
+      ],
+      [
+       "Change (M)",
+       "—",
+       "+s",
+       "+2s"
+      ],
+      [
+       "Equilibrium (M)",
+       "—",
+       "s",
+       "2s"
+      ]
+     ]
+    },
+    {
+     "type": "table",
+     "alt": "Ksp in terms of molar solubility s for each formula type in pure water. AB (AgCl, BaSO4): ions s and s, Ksp = s squared, s = square root of Ksp. AB2 or A2B (CaF2, PbI2, Ag2CrO4): ions s and 2s, Ksp = 4 s cubed, s = cube root of Ksp over 4. AB3 or A3B (Fe(OH)3, Ag3PO4): ions s and 3s, Ksp = 27 s to the fourth. A3B2 (Ca3(PO4)2): ions 3s and 2s, Ksp = 108 s to the fifth.",
+     "headers": [
+      "Type",
+      "Examples",
+      "Ion concentrations",
+      "K<sub>sp</sub> in terms of s",
+      "Solve for s"
+     ],
+     "rows": [
+      [
+       "AB",
+       "AgCl, BaSO<sub>4</sub>, CaCO<sub>3</sub>",
+       "s, s",
+       "s<sup>2</sup>",
+       "s = √K<sub>sp</sub>"
+      ],
+      [
+       "AB<sub>2</sub> or A<sub>2</sub>B",
+       "CaF<sub>2</sub>, PbI<sub>2</sub>, Ag<sub>2</sub>CrO<sub>4</sub>",
+       "s, 2s",
+       "(s)(2s)<sup>2</sup> = 4s<sup>3</sup>",
+       "s = ∛(K<sub>sp</sub>/4)"
+      ],
+      [
+       "AB<sub>3</sub> or A<sub>3</sub>B",
+       "Ag<sub>3</sub>PO<sub>4</sub>",
+       "s, 3s",
+       "(s)(3s)<sup>3</sup> = 27s<sup>4</sup>",
+       "s = (K<sub>sp</sub>/27)<sup>1/4</sup>"
+      ],
+      [
+       "A<sub>3</sub>B<sub>2</sub>",
+       "Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>",
+       "3s, 2s",
+       "(3s)<sup>3</sup>(2s)<sup>2</sup> = 108s<sup>5</sup>",
+       "s = (K<sub>sp</sub>/108)<sup>1/5</sup>"
+      ]
+     ],
+     "caption": "These patterns hold only when the salt dissolves in pure water (no ion already present; see topic 7.12)."
+    }
+   ],
+   "covers": [
+    "7.11.A.2",
+    "7.11.A.4"
+   ]
+  },
+  {
+   "heading": "From K<sub>sp</sub> to solubility, and from solubility to K<sub>sp</sub>",
+   "body": "<p>The same relationship runs in both directions, so there are two standard calculations.</p><p><b>Solubility from K<sub>sp</sub>.</b> (1) Write the dissolution equation. (2) Put s and the multiples of s under the ions. (3) Write K<sub>sp</sub> in terms of s. (4) Solve for s, taking a square root, a cube root, or another root. (5) If asked, convert: g/L = s × molar mass; ion concentrations = s × subscript. Example: AgCl, K<sub>sp</sub> = 1.8 × 10<sup>−10</sup>: s<sup>2</sup> = 1.8 × 10<sup>−10</sup>, s = 1.3 × 10<sup>−5</sup> M, or (1.3 × 10<sup>−5</sup> mol/L)(143.32 g/mol) = 1.9 × 10<sup>−3</sup> g/L.</p><p><b>K<sub>sp</sub> from a measured solubility.</b> (1) Convert the measured solubility to mol/L (divide grams by molar mass and by liters). (2) Multiply by each subscript to get the ion concentrations. (3) Substitute into the K<sub>sp</sub> expression. Example: a saturated solution of CaCO<sub>3</sub> contains 5.8 × 10<sup>−5</sup> mol of dissolved CaCO<sub>3</sub> per liter. Then [Ca<sup>2+</sup>] = [CO<sub>3</sub><sup>2−</sup>] = 5.8 × 10<sup>−5</sup> M and K<sub>sp</sub> = (5.8 × 10<sup>−5</sup>)<sup>2</sup> = 3.4 × 10<sup>−9</sup>.</p><p>Measuring a solubility in the lab usually means evaporating a known volume of filtered saturated solution and weighing the residue, or measuring the concentration of one ion (by its color with a spectrophotometer, by titration, or by conductivity). If you know one ion’s concentration, the formula gives you the other: in saturated Ag<sub>2</sub>CrO<sub>4</sub>, [Ag<sup>+</sup>] is twice [CrO<sub>4</sub><sup>2−</sup>].</p><p>Always do a sanity check: a slightly soluble salt has a small K<sub>sp</sub> and a small s, and s is always larger than K<sub>sp</sub> when K<sub>sp</sub> is much less than 1 (a root of a small number is bigger than the number).</p>",
+   "callout": {
+    "kind": "tip",
+    "text": "Keep s and the ion concentrations separate in your work: write “s = …” and then “[F<sup>−</sup>] = 2s = …”. Questions ask for either one."
+   },
+   "covers": [
+    "7.11.A.2",
+    "7.11.A.4"
+   ]
+  },
+  {
+   "heading": "Comparing solubilities: when K<sub>sp</sub> alone works",
+   "body": "<p>A larger K<sub>sp</sub> means a larger s <i>only if the salts have the same ion ratio</i>. For AgCl, AgBr and AgI (all AB, K<sub>sp</sub> = s<sup>2</sup>), the order of K<sub>sp</sub> is the order of solubility: AgCl &gt; AgBr &gt; AgI.</p><p>For salts with different ratios, K<sub>sp</sub> depends on s in different ways, so you must calculate s for each. The table shows a classic surprise. Ag<sub>2</sub>CrO<sub>4</sub> has a <i>smaller</i> K<sub>sp</sub> than AgCl (1.1 × 10<sup>−12</sup> vs 1.8 × 10<sup>−10</sup>), yet it is about five times <i>more</i> soluble (6.5 × 10<sup>−5</sup> M vs 1.3 × 10<sup>−5</sup> M).</p><p>Why? For a small number, cubing makes it far smaller than squaring does. A solubility of 10<sup>−4</sup> M gives K<sub>sp</sub> = 10<sup>−8</sup> for an AB salt but about 4 × 10<sup>−12</sup> for an AB<sub>2</sub> salt. So a 1:2 salt can have a tiny K<sub>sp</sub> and still dissolve quite well. The size of K<sub>sp</sub> mixes two things together, how much dissolves and how many ions each formula unit makes, and only s isolates the first.</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Ksp and molar solubility at 25 °C. AgCl, type AB: Ksp 1.8 × 10^−10, s 1.3 × 10^−5 M. AgBr, AB: Ksp 5.0 × 10^−13, s 7.1 × 10^−7 M. AgI, AB: Ksp 8.3 × 10^−17, s 9.1 × 10^−9 M. Ag2CrO4, A2B: Ksp 1.1 × 10^−12, s 6.5 × 10^−5 M, the most soluble of the four even though its Ksp is smaller than that of AgCl.",
+     "headers": [
+      "Salt",
+      "Type",
+      "K<sub>sp</sub> (25 °C)",
+      "s (M)",
+      "Rank by s"
+     ],
+     "rows": [
+      [
+       "Ag<sub>2</sub>CrO<sub>4</sub>",
+       "A<sub>2</sub>B",
+       "1.1 × 10<sup>−12</sup>",
+       "6.5 × 10<sup>−5</sup>",
+       "1 (most soluble)"
+      ],
+      [
+       "AgCl",
+       "AB",
+       "1.8 × 10<sup>−10</sup>",
+       "1.3 × 10<sup>−5</sup>",
+       "2"
+      ],
+      [
+       "AgBr",
+       "AB",
+       "5.0 × 10<sup>−13</sup>",
+       "7.1 × 10<sup>−7</sup>",
+       "3"
+      ],
+      [
+       "AgI",
+       "AB",
+       "8.3 × 10<sup>−17</sup>",
+       "9.1 × 10<sup>−9</sup>",
+       "4 (least soluble)"
+      ]
+     ],
+     "caption": "Among the AB salts, the K<sub>sp</sub> order is the solubility order; Ag<sub>2</sub>CrO<sub>4</sub> breaks the pattern because its ion ratio differs."
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Ranking salts of different ion ratios by K<sub>sp</sub> is a classic wrong answer. Calculate s for each."
+   },
+   "covers": [
+    "7.11.A.2"
+   ]
+  },
+  {
+   "heading": "K<sub>sp</sub> and the solubility rules",
+   "body": "<p>In Unit 4 you learned qualitative solubility rules: for example, every common salt of Na<sup>+</sup>, K<sup>+</sup>, NH<sub>4</sub><sup>+</sup> or NO<sub>3</sub><sup>−</sup> is soluble. K<sub>sp</sub> puts numbers on those words.</p><ul><li><b>“Soluble” salts have K<sub>sp</sub> &gt; 1.</b> A salt that dissolves to several moles per liter has ion concentrations of several M, and the product of numbers bigger than 1 is bigger than 1. For example, a saturated NaCl solution at 25 °C is about 5.4 M; a rough estimate that ignores the strong ion–ion interactions in such a concentrated solution gives K<sub>sp</sub> ≈ (5.4)(5.4) ≈ 29. Because these salts dissolve so completely, we treat their dissolving as going to completion (→) rather than as an equilibrium.</li><li><b>“Insoluble” salts are really slightly soluble</b> and have K<sub>sp</sub> values far below 1, often 10<sup>−8</sup> to 10<sup>−50</sup>. These are the salts for which K<sub>sp</sub> calculations are done.</li></ul><p>This also explains how a precipitation reaction from Unit 4 works. Mixing AgNO<sub>3</sub>(aq) and NaCl(aq) brings Ag<sup>+</sup> and Cl<sup>−</sup> together at concentrations whose product is far larger than the tiny K<sub>sp</sub> of AgCl, so AgCl comes out of solution; the Na<sup>+</sup> and NO<sub>3</sub><sup>−</sup> stay dissolved because NaNO<sub>3</sub> is soluble.</p><p>Like every equilibrium constant, K<sub>sp</sub> depends only on temperature. For most salts dissolving is endothermic and K<sub>sp</sub> increases with temperature, but there are exceptions (calcium hydroxide and calcium carbonate are less soluble in hot water), so you always need the value at the temperature in question.</p>",
+   "covers": [
+    "7.11.A.3"
+   ]
+  },
+  {
+   "heading": "Will a precipitate form? Compare Q with K<sub>sp</sub>",
+   "body": "<p>K<sub>sp</sub> describes only a <i>saturated</i> solution. For any solution, calculate the reaction quotient Q (sometimes called the ion product) with the same expression and the actual ion concentrations, then compare (topic 7.10):</p><ul><li><b>Q &lt; K<sub>sp</sub></b>: unsaturated. No precipitate forms; more solid could dissolve.</li><li><b>Q = K<sub>sp</sub></b>: saturated, at equilibrium.</li><li><b>Q &gt; K<sub>sp</sub></b>: more ions are dissolved than equilibrium allows. Net reverse reaction occurs: solid precipitates until Q falls to K<sub>sp</sub>.</li></ul><p>The graph makes this visible for AgCl. Every point on the curve satisfies [Ag<sup>+</sup>][Cl<sup>−</sup>] = K<sub>sp</sub>: these are all the possible saturated solutions (not only the one with equal ion concentrations). Below the curve, Q &lt; K<sub>sp</sub>; above it, Q &gt; K<sub>sp</sub> and AgCl precipitates. Point P (1.0 × 10<sup>−5</sup> M of each ion) is unsaturated, S is the saturated solution made from AgCl in pure water, and R (2.0 × 10<sup>−5</sup> M Cl<sup>−</sup>, 3.0 × 10<sup>−5</sup> M Ag<sup>+</sup>, Q = 6.0 × 10<sup>−10</sup>) will precipitate.</p><p><b>The dilution trap.</b> When two solutions are mixed, each one dilutes the other. Before calculating Q, find each ion’s concentration in the <i>total</i> volume: [ion] = (M × V of its own solution)/(V<sub>total</sub>). Mixing equal volumes halves both concentrations.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Graph of Ag+ concentration versus Cl− concentration, both in units of 10^−5 M. A curve shows all saturated AgCl solutions, where the product equals Ksp = 1.8 × 10^−10. Point P at (1.0, 1.0) lies below the curve: unsaturated. Point S at (1.34, 1.34) lies on the curve: saturated. Point R at (2.0, 3.0) lies above the curve: a precipitate forms.",
+     "xLabel": "[Cl<sup>−</sup>] (10<sup>−5</sup> M)",
+     "yLabel": "[Ag<sup>+</sup>] (10<sup>−5</sup> M)",
+     "x": {
+      "min": 0,
+      "max": 6,
+      "ticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 6,
+      "ticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6
+      ]
+     },
+     "series": [
+      {
+       "name": "Saturated: [Ag<sup>+</sup>][Cl<sup>−</sup>] = K<sub>sp</sub>",
+       "pts": [
+        [
+         0.3,
+         6.0
+        ],
+        [
+         0.4,
+         4.5
+        ],
+        [
+         0.5,
+         3.6
+        ],
+        [
+         0.6,
+         3.0
+        ],
+        [
+         0.8,
+         2.25
+        ],
+        [
+         1.0,
+         1.8
+        ],
+        [
+         1.2,
+         1.5
+        ],
+        [
+         1.5,
+         1.2
+        ],
+        [
+         2.0,
+         0.9
+        ],
+        [
+         2.5,
+         0.72
+        ],
+        [
+         3.0,
+         0.6
+        ],
+        [
+         4.0,
+         0.45
+        ],
+        [
+         5.0,
+         0.36
+        ],
+        [
+         6.0,
+         0.3
+        ]
+       ],
+       "mode": "curve"
+      }
+     ],
+     "marks": [
+      {
+       "x": 1.0,
+       "y": 1.0,
+       "text": "P (Q &lt; K<sub>sp</sub>)"
+      },
+      {
+       "x": 1.34,
+       "y": 1.34,
+       "text": "S"
+      },
+      {
+       "x": 2.0,
+       "y": 3.0,
+       "text": "R (Q &gt; K<sub>sp</sub>)"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "callout": {
+    "kind": "exam",
+    "text": "Write the comparison out in words and symbols: “Q = 3.6 × 10<sup>−8</sup> &gt; K<sub>sp</sub> = 9.8 × 10<sup>−9</sup>, so PbI<sub>2</sub> precipitates.”"
+   },
+   "covers": [
+    "7.11.A.1",
+    "7.11.A.2"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "The K<sub>sp</sub> expression",
+   "eq": "M<sub>x</sub>A<sub>y</sub>(s) ⇌ x M<sup>n+</sup>(aq) + y A<sup>m−</sup>(aq)   K<sub>sp</sub> = [M<sup>n+</sup>]<sup>x</sup>[A<sup>m−</sup>]<sup>y</sup>",
+   "meaning": "M<sub>x</sub>A<sub>y</sub> the slightly soluble salt; x, y its subscripts, which become the coefficients of the ions; [M<sup>n+</sup>], [A<sup>m−</sup>] equilibrium molar concentrations of the ions in the saturated solution (M); K<sub>sp</sub> solubility-product constant (no units in AP usage)",
+   "why": "<p>K<sub>sp</sub> is not a new kind of constant; it is the ordinary equilibrium constant K<sub>c</sub> for one particular reaction, the dissolution of a salt into its ions. The general rule (products over reactants, each to the power of its coefficient) gives [M<sup>n+</sup>]<sup>x</sup>[A<sup>m−</sup>]<sup>y</sup> on top and the salt on the bottom. The salt is a pure solid, whose concentration is a constant set by its density, so it is left out (equivalently, absorbed into the constant). What remains is a product of ion concentrations, hence the name solubility <i>product</i>.</p><p>The coefficients come from the formula because electrical neutrality fixes how many of each ion one formula unit releases: Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> must give 3 Ca<sup>2+</sup> (total +6) and 2 PO<sub>4</sub><sup>3−</sup> (total −6).</p>",
+   "when": "Use for a slightly soluble ionic solid in equilibrium with its saturated solution (solid present). The same expression with non-equilibrium concentrations is Q. Keep polyatomic ions whole. AP problems ignore reactions of the ions with water (such as hydrolysis of CO<sub>3</sub><sup>2−</sup> or PO<sub>4</sub><sup>3−</sup>) unless told otherwise.",
+   "setups": [
+    {
+     "situation": "<p>Write the K<sub>sp</sub> expression for lead(II) chloride, PbCl<sub>2</sub>.</p>",
+     "setup": "PbCl<sub>2</sub>(s) ⇌ Pb<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq)",
+     "result": "K<sub>sp</sub> = [Pb<sup>2+</sup>][Cl<sup>−</sup>]<sup>2</sup>"
+    },
+    {
+     "situation": "<p>Write the K<sub>sp</sub> expression for silver phosphate, Ag<sub>3</sub>PO<sub>4</sub>.</p>",
+     "setup": "Ag<sub>3</sub>PO<sub>4</sub>(s) ⇌ 3 Ag<sup>+</sup>(aq) + PO<sub>4</sub><sup>3−</sup>(aq)",
+     "result": "K<sub>sp</sub> = [Ag<sup>+</sup>]<sup>3</sup>[PO<sub>4</sub><sup>3−</sup>]"
+    },
+    {
+     "situation": "<p>Write the K<sub>sp</sub> expression for iron(III) hydroxide, Fe(OH)<sub>3</sub>.</p>",
+     "setup": "Fe(OH)<sub>3</sub>(s) ⇌ Fe<sup>3+</sup>(aq) + 3 OH<sup>−</sup>(aq)",
+     "result": "K<sub>sp</sub> = [Fe<sup>3+</sup>][OH<sup>−</sup>]<sup>3</sup>"
+    },
+    {
+     "situation": "<p>Write K<sub>sp</sub> for barium sulfate, and say what happens to it if more solid BaSO<sub>4</sub> is added to the saturated solution.</p>",
+     "setup": "BaSO<sub>4</sub>(s) ⇌ Ba<sup>2+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq)",
+     "result": "K<sub>sp</sub> = [Ba<sup>2+</sup>][SO<sub>4</sub><sup>2−</sup>]; adding solid changes neither K<sub>sp</sub> nor the ion concentrations"
+    }
+   ]
+  },
+  {
+   "name": "1:1 salts (AB): K<sub>sp</sub> = s<sup>2</sup>",
+   "eq": "K<sub>sp</sub> = s<sup>2</sup>   s = √K<sub>sp</sub>",
+   "meaning": "s molar solubility of the salt in pure water (mol/L); K<sub>sp</sub> solubility-product constant",
+   "why": "<p>When s mol of an AB salt dissolves per liter of pure water, each formula unit releases one cation and one anion, so [A] = s and [B] = s (and there were no ions to begin with). Substituting into K<sub>sp</sub> = [A][B] gives s × s = s<sup>2</sup>. To go the other way, take the square root. That is all: the equation is the K<sub>sp</sub> expression plus the 1:1 stoichiometry of dissolving.</p><p>A quick sense of scale: because s is the square root, a K<sub>sp</sub> of 10<sup>−10</sup> means s ≈ 10<sup>−5</sup> M. Each factor of 100 in K<sub>sp</sub> is only a factor of 10 in s.</p>",
+   "when": "Only for a 1:1 salt dissolving in pure water (or in a solution that contains neither of its ions). With an ion already present, [A] ≠ [B] and you need topic 7.12.",
+   "forms": [
+    "s = √K<sub>sp</sub>",
+    "solubility in g/L = s × molar mass"
+   ],
+   "setups": [
+    {
+     "situation": "<p>K<sub>sp</sub> of AgCl is 1.8 × 10<sup>−10</sup> at 25 °C. Find its molar solubility and its solubility in g/L (molar mass 143.32 g/mol).</p>",
+     "setup": "s = √(1.8 × 10<sup>−10</sup>); g/L = (1.34 × 10<sup>−5</sup> mol/L)(143.32 g/mol)",
+     "result": "s = 1.3 × 10<sup>−5</sup> M; 1.9 × 10<sup>−3</sup> g/L"
+    },
+    {
+     "situation": "<p>BaSO<sub>4</sub> has K<sub>sp</sub> = 1.1 × 10<sup>−10</sup> (molar mass 233.39 g/mol). How many grams dissolve in 1.00 L of water?</p>",
+     "setup": "s = √(1.1 × 10<sup>−10</sup>) = 1.05 × 10<sup>−5</sup> M; mass = (1.05 × 10<sup>−5</sup> mol/L)(1.00 L)(233.39 g/mol)",
+     "result": "2.4 × 10<sup>−3</sup> g"
+    },
+    {
+     "situation": "<p>A saturated CaCO<sub>3</sub> solution has [Ca<sup>2+</sup>] = 5.8 × 10<sup>−5</sup> M. Find K<sub>sp</sub>.</p>",
+     "setup": "[CO<sub>3</sub><sup>2−</sup>] = [Ca<sup>2+</sup>] = 5.8 × 10<sup>−5</sup> M; K<sub>sp</sub> = (5.8 × 10<sup>−5</sup>)<sup>2</sup>",
+     "result": "K<sub>sp</sub> = 3.4 × 10<sup>−9</sup>"
+    },
+    {
+     "situation": "<p>AgBr has K<sub>sp</sub> = 5.0 × 10<sup>−13</sup> (molar mass 187.77 g/mol). What mass dissolves in 500. mL of water?</p>",
+     "setup": "s = √(5.0 × 10<sup>−13</sup>) = 7.07 × 10<sup>−7</sup> M; mass = (7.07 × 10<sup>−7</sup> mol/L)(0.500 L)(187.77 g/mol)",
+     "result": "6.6 × 10<sup>−5</sup> g"
+    }
+   ]
+  },
+  {
+   "name": "1:2 and 2:1 salts (AB<sub>2</sub>, A<sub>2</sub>B): K<sub>sp</sub> = 4s<sup>3</sup>",
+   "eq": "K<sub>sp</sub> = (s)(2s)<sup>2</sup> = 4s<sup>3</sup>   s = ∛(K<sub>sp</sub>/4)",
+   "meaning": "s molar solubility in pure water (mol/L); 2s concentration of the ion with subscript 2 (M); K<sub>sp</sub> solubility-product constant",
+   "why": "<p>Count ions as the salt dissolves. Each formula unit of CaF<sub>2</sub> releases 1 Ca<sup>2+</sup> and 2 F<sup>−</sup>, so when s mol/L dissolves, [Ca<sup>2+</sup>] = s and [F<sup>−</sup>] = 2s (the picture shows a saturated solution with exactly twice as many F<sup>−</sup> as Ca<sup>2+</sup>). The K<sub>sp</sub> expression squares [F<sup>−</sup>] because its coefficient is 2: K<sub>sp</sub> = (s)(2s)<sup>2</sup> = (s)(4s<sup>2</sup>) = 4s<sup>3</sup>.</p><p>The factor 4 is 2<sup>2</sup>: one 2 from “twice as many ions” and the square from the exponent. For an A<sub>2</sub>B salt such as Ag<sub>2</sub>CrO<sub>4</sub>, the doubled ion is the cation instead: (2s)<sup>2</sup>(s), the same 4s<sup>3</sup>.</p>",
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "A saturated calcium fluoride solution with water not drawn: 3 Ca2+ ions and 6 F− ions, twice as many fluoride ions as calcium ions.",
+     "atoms": {
+      "Ca": {
+       "label": "Ca<sup>2+</sup>",
+       "size": 1.0,
+       "tone": 2
+      },
+      "F": {
+       "label": "F<sup>−</sup>",
+       "size": 0.8,
+       "tone": 4
+      }
+     },
+     "boxes": [
+      {
+       "title": "Saturated CaF<sub>2</sub>(aq): [F<sup>−</sup>] = 2[Ca<sup>2+</sup>]",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "Ca"
+         ],
+         "n": 3
+        },
+        {
+         "mol": [
+          "F"
+         ],
+         "n": 6
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "when": "For any salt whose formula gives one ion of one kind and two of the other (CaF<sub>2</sub>, PbI<sub>2</sub>, Mg(OH)<sub>2</sub>, Ag<sub>2</sub>CrO<sub>4</sub>, Ag<sub>2</sub>SO<sub>4</sub>), dissolving in pure water. Not valid when one of the ions is already present (topic 7.12).",
+   "forms": [
+    "s = ∛(K<sub>sp</sub>/4)",
+    "[doubled ion] = 2s"
+   ],
+   "setups": [
+    {
+     "situation": "<p>CaF<sub>2</sub>, K<sub>sp</sub> = 3.9 × 10<sup>−11</sup>. Find s and [F<sup>−</sup>].</p>",
+     "setup": "4s<sup>3</sup> = 3.9 × 10<sup>−11</sup> → s = ∛(9.75 × 10<sup>−12</sup>)",
+     "result": "s = 2.1 × 10<sup>−4</sup> M; [F<sup>−</sup>] = 2s = 4.3 × 10<sup>−4</sup> M"
+    },
+    {
+     "situation": "<p>Ag<sub>2</sub>CrO<sub>4</sub>, K<sub>sp</sub> = 1.1 × 10<sup>−12</sup>. Find [Ag<sup>+</sup>] in the saturated solution.</p>",
+     "setup": "(2s)<sup>2</sup>(s) = 4s<sup>3</sup> = 1.1 × 10<sup>−12</sup> → s = ∛(2.75 × 10<sup>−13</sup>) = 6.5 × 10<sup>−5</sup> M; [Ag<sup>+</sup>] = 2s",
+     "result": "[Ag<sup>+</sup>] = 1.3 × 10<sup>−4</sup> M"
+    },
+    {
+     "situation": "<p>A saturated PbI<sub>2</sub> solution contains 0.62 g of dissolved PbI<sub>2</sub> (461.0 g/mol) per liter. Find K<sub>sp</sub>.</p>",
+     "setup": "s = (0.62 g/L)/(461.0 g/mol) = 1.34 × 10<sup>−3</sup> M; K<sub>sp</sub> = (s)(2s)<sup>2</sup> = 4(1.34 × 10<sup>−3</sup>)<sup>3</sup>",
+     "result": "K<sub>sp</sub> = 9.7 × 10<sup>−9</sup>"
+    },
+    {
+     "situation": "<p>Mg(OH)<sub>2</sub>, K<sub>sp</sub> = 5.6 × 10<sup>−12</sup> (58.32 g/mol). What is [OH<sup>−</sup>] in the saturated solution, and how many grams dissolve in 250. mL?</p>",
+     "setup": "s = ∛(5.6 × 10<sup>−12</sup>/4) = 1.12 × 10<sup>−4</sup> M; [OH<sup>−</sup>] = 2s; mass = (1.12 × 10<sup>−4</sup> mol/L)(0.250 L)(58.32 g/mol)",
+     "result": "[OH<sup>−</sup>] = 2.2 × 10<sup>−4</sup> M (pH ≈ 10.35 at 25 °C); 1.6 × 10<sup>−3</sup> g"
+    }
+   ]
+  },
+  {
+   "name": "Any ion ratio: K<sub>sp</sub> = (xs)<sup>x</sup>(ys)<sup>y</sup>",
+   "eq": "For M<sub>x</sub>A<sub>y</sub>:  K<sub>sp</sub> = (xs)<sup>x</sup>(ys)<sup>y</sup> = x<sup>x</sup>y<sup>y</sup>s<sup>x+y</sup>",
+   "meaning": "x, y subscripts of the cation and anion in the formula; s molar solubility in pure water (mol/L); xs and ys the ion concentrations (M)",
+   "why": "<p>This is the general version of the two previous equations, built the same way. Dissolving s mol/L of M<sub>x</sub>A<sub>y</sub> gives [M] = xs and [A] = ys. Raise each to its coefficient and multiply: (xs)<sup>x</sup>(ys)<sup>y</sup>. Collect the numbers and the s’s separately: x<sup>x</sup>y<sup>y</sup> × s<sup>x+y</sup>. Check that it reproduces the special cases: AB gives 1<sup>1</sup>1<sup>1</sup>s<sup>2</sup> = s<sup>2</sup>; AB<sub>2</sub> gives 1<sup>1</sup>2<sup>2</sup>s<sup>3</sup> = 4s<sup>3</sup>. The exponent x + y is the total number of ions per formula unit, which is why salts that make more ions have K<sub>sp</sub> values that shrink faster as s gets small.</p>",
+   "when": "Any salt dissolving in pure water, with no common ion and no side reactions of the ions. You need a calculator root key (or raise to the power 1/(x+y)).",
+   "forms": [
+    "s = [K<sub>sp</sub>/(x<sup>x</sup>y<sup>y</sup>)]<sup>1/(x+y)</sup>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Ag<sub>3</sub>PO<sub>4</sub>, K<sub>sp</sub> = 8.9 × 10<sup>−17</sup>. Find s.</p>",
+     "setup": "(3s)<sup>3</sup>(s) = 27s<sup>4</sup> = 8.9 × 10<sup>−17</sup> → s = (8.9 × 10<sup>−17</sup>/27)<sup>1/4</sup>",
+     "result": "s = 4.3 × 10<sup>−5</sup> M; [Ag<sup>+</sup>] = 3s = 1.3 × 10<sup>−4</sup> M"
+    },
+    {
+     "situation": "<p>Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub>, K<sub>sp</sub> = 2.1 × 10<sup>−33</sup>. Write K<sub>sp</sub> in terms of s and solve.</p>",
+     "setup": "(3s)<sup>3</sup>(2s)<sup>2</sup> = 27s<sup>3</sup> × 4s<sup>2</sup> = 108s<sup>5</sup> = 2.1 × 10<sup>−33</sup>",
+     "result": "s = (2.1 × 10<sup>−33</sup>/108)<sup>1/5</sup> = 1.1 × 10<sup>−7</sup> M"
+    },
+    {
+     "situation": "<p>A saturated solution of a salt MX<sub>3</sub> has [X<sup>−</sup>] = 3.0 × 10<sup>−3</sup> M. Find K<sub>sp</sub>.</p>",
+     "setup": "s = [X<sup>−</sup>]/3 = 1.0 × 10<sup>−3</sup> M = [M<sup>3+</sup>]; K<sub>sp</sub> = (1.0 × 10<sup>−3</sup>)(3.0 × 10<sup>−3</sup>)<sup>3</sup>",
+     "result": "K<sub>sp</sub> = 2.7 × 10<sup>−11</sup>"
+    }
+   ]
+  },
+  {
+   "name": "Precipitation test after mixing: Q versus K<sub>sp</sub>",
+   "eq": "[ion]<sub>mixed</sub> = M × V<sub>own</sub>/V<sub>total</sub>;   Q = [M<sup>n+</sup>]<sup>x</sup>[A<sup>m−</sup>]<sup>y</sup>;   Q &gt; K<sub>sp</sub> → precipitate",
+   "meaning": "M concentration of the ion in its own solution before mixing (M); V<sub>own</sub> volume of that solution; V<sub>total</sub> volume after mixing (same unit); Q reaction quotient (ion product) with the mixed concentrations; K<sub>sp</sub> solubility-product constant",
+   "why": "<p>Q tells you where the solution is; K<sub>sp</sub> tells you where it must end (topic 7.10). If the ions are more concentrated than a saturated solution can hold (Q &gt; K<sub>sp</sub>), the net reaction is the reverse of dissolving: ions leave the solution as solid until Q drops to K<sub>sp</sub>. If Q &lt; K<sub>sp</sub>, there is no solid to dissolve and nothing happens.</p><p>The dilution step comes from conservation of moles: the moles of an ion are M × V<sub>own</sub> before and after mixing, but after mixing they are spread through V<sub>total</sub>. Skipping it overestimates Q, sometimes enough to flip the answer.</p>",
+   "when": "Use whenever solutions containing the ions of a slightly soluble salt are mixed or concentrated. It predicts whether precipitation starts, not how much solid forms. Volumes are assumed to be additive.",
+   "forms": [
+    "Minimum [ion] for precipitation to begin: [A]<sup>y</sup> = K<sub>sp</sub>/[M]<sup>x</sup>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Equal volumes of 2.0 × 10<sup>−4</sup> M AgNO<sub>3</sub> and 2.0 × 10<sup>−4</sup> M NaCl are mixed. K<sub>sp</sub>(AgCl) = 1.8 × 10<sup>−10</sup>. Does AgCl precipitate?</p>",
+     "setup": "[Ag<sup>+</sup>] = [Cl<sup>−</sup>] = 1.0 × 10<sup>−4</sup> M (each halved); Q = (1.0 × 10<sup>−4</sup>)(1.0 × 10<sup>−4</sup>)",
+     "result": "Q = 1.0 × 10<sup>−8</sup> &gt; 1.8 × 10<sup>−10</sup>: AgCl precipitates"
+    },
+    {
+     "situation": "<p>50.0 mL of 0.0010 M Pb(NO<sub>3</sub>)<sub>2</sub> is mixed with 50.0 mL of 0.0020 M KI. K<sub>sp</sub>(PbI<sub>2</sub>) = 9.8 × 10<sup>−9</sup>. Does PbI<sub>2</sub> precipitate?</p>",
+     "setup": "[Pb<sup>2+</sup>] = 5.0 × 10<sup>−4</sup> M, [I<sup>−</sup>] = 1.0 × 10<sup>−3</sup> M; Q = (5.0 × 10<sup>−4</sup>)(1.0 × 10<sup>−3</sup>)<sup>2</sup>",
+     "result": "Q = 5.0 × 10<sup>−10</sup> &lt; 9.8 × 10<sup>−9</sup>: no precipitate"
+    },
+    {
+     "situation": "<p>A solution has [Ag<sup>+</sup>] = 1.0 × 10<sup>−3</sup> M. What [Cl<sup>−</sup>] is needed for AgCl to start precipitating?</p>",
+     "setup": "[Cl<sup>−</sup>] = K<sub>sp</sub>/[Ag<sup>+</sup>] = (1.8 × 10<sup>−10</sup>)/(1.0 × 10<sup>−3</sup>)",
+     "result": "Any [Cl<sup>−</sup>] greater than 1.8 × 10<sup>−7</sup> M"
+    },
+    {
+     "situation": "<p>A solution is 0.010 M in Mg<sup>2+</sup>, and its [OH<sup>−</sup>] is raised to 1.0 × 10<sup>−4</sup> M. K<sub>sp</sub>(Mg(OH)<sub>2</sub>) = 5.6 × 10<sup>−12</sup>. Does Mg(OH)<sub>2</sub> precipitate?</p>",
+     "setup": "Q = [Mg<sup>2+</sup>][OH<sup>−</sup>]<sup>2</sup> = (0.010)(1.0 × 10<sup>−4</sup>)<sup>2</sup>",
+     "result": "Q = 1.0 × 10<sup>−10</sup> &gt; 5.6 × 10<sup>−12</sup>: Mg(OH)<sub>2</sub> precipitates"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "solubility equilibrium",
+   "def": "The dynamic equilibrium between an undissolved ionic solid and its ions in a saturated solution, with dissolution and precipitation occurring at equal rates."
+  },
+  {
+   "term": "saturated solution",
+   "def": "A solution that holds the maximum amount of solute at that temperature; when undissolved solid is present it is at equilibrium with it."
+  },
+  {
+   "term": "solubility-product constant (K<sub>sp</sub>)",
+   "def": "The equilibrium constant for a salt dissolving into its ions: the product of the ion concentrations, each raised to its coefficient, with the solid omitted."
+  },
+  {
+   "term": "molar solubility (s)",
+   "def": "The number of moles of a salt that dissolve per liter of saturated solution (mol/L); it depends on what else is in the solution."
+  },
+  {
+   "term": "solubility (g/L)",
+   "def": "The mass of solute dissolved per liter of saturated solution; equal to molar solubility × molar mass."
+  },
+  {
+   "term": "slightly soluble salt",
+   "def": "An ionic compound with K<sub>sp</sub> much less than 1, often called insoluble in the solubility rules."
+  },
+  {
+   "term": "ion product (Q)",
+   "def": "The reaction quotient for dissolution: the K<sub>sp</sub> expression evaluated with the actual ion concentrations, saturated or not."
+  },
+  {
+   "term": "precipitation",
+   "def": "The formation of a solid from ions in solution; it occurs when Q &gt; K<sub>sp</sub>."
+  },
+  {
+   "term": "unsaturated solution",
+   "def": "A solution with Q &lt; K<sub>sp</sub>; it can dissolve more of the salt."
+  }
+ ],
+ "examples": [
+  {
+   "title": "K<sub>sp</sub> from a measured solubility",
+   "problem": "<p>A student stirs excess PbI<sub>2</sub>(s) in water at 25 °C, filters, and evaporates exactly 100.0 mL of the clear filtrate. The residue of PbI<sub>2</sub> has a mass of 0.062 g. Calculate the molar solubility of PbI<sub>2</sub> and its K<sub>sp</sub> (molar mass 461.0 g/mol).</p>",
+   "steps": [
+    "<p>What do I know? A mass in a volume of saturated solution. What do I need? Ion concentrations, so that I can use the K<sub>sp</sub> expression. The bridge is moles per liter.</p>",
+    "<p>Convert mass to moles: 0.062 g ÷ 461.0 g/mol = 1.34 × 10<sup>−4</sup> mol of PbI<sub>2</sub> dissolved.</p>",
+    "<p>Divide by the volume in liters: s = 1.34 × 10<sup>−4</sup> mol ÷ 0.1000 L = 1.34 × 10<sup>−3</sup> M.</p>",
+    "<p>Use the formula to get the ions: PbI<sub>2</sub>(s) ⇌ Pb<sup>2+</sup>(aq) + 2 I<sup>−</sup>(aq), so [Pb<sup>2+</sup>] = s = 1.34 × 10<sup>−3</sup> M and [I<sup>−</sup>] = 2s = 2.69 × 10<sup>−3</sup> M.</p>",
+    "<p>Substitute into K<sub>sp</sub> = [Pb<sup>2+</sup>][I<sup>−</sup>]<sup>2</sup> = (1.34 × 10<sup>−3</sup>)(2.69 × 10<sup>−3</sup>)<sup>2</sup> = 9.7 × 10<sup>−9</sup>. (Same as 4s<sup>3</sup>.)</p>",
+    "<p>Sanity check: K<sub>sp</sub> is far below 1 (slightly soluble), and s is larger than K<sub>sp</sub>, as expected for a small K<sub>sp</sub>.</p>"
+   ],
+   "answer": "s = 1.3 × 10<sup>−3</sup> M; K<sub>sp</sub> = 9.7 × 10<sup>−9</sup>."
+  },
+  {
+   "title": "Which is more soluble? (free-response style)",
+   "problem": "<p>At 25 °C, K<sub>sp</sub> = 1.8 × 10<sup>−10</sup> for AgCl and K<sub>sp</sub> = 1.1 × 10<sup>−12</sup> for Ag<sub>2</sub>CrO<sub>4</sub>. A student claims that AgCl is more soluble in water because its K<sub>sp</sub> is larger. Do you agree or disagree? Justify your answer with calculations.</p>",
+   "steps": [
+    "<p>Notice the trap: the two salts have different ion ratios (1:1 and 2:1), so their K<sub>sp</sub> values cannot be compared directly. Calculate s for each.</p>",
+    "<p>AgCl: K<sub>sp</sub> = s<sup>2</sup>, so s = √(1.8 × 10<sup>−10</sup>) = 1.3 × 10<sup>−5</sup> M.</p>",
+    "<p>Ag<sub>2</sub>CrO<sub>4</sub>: K<sub>sp</sub> = (2s)<sup>2</sup>(s) = 4s<sup>3</sup>, so s = ∛(1.1 × 10<sup>−12</sup>/4) = 6.5 × 10<sup>−5</sup> M.</p>",
+    "<p>Compare: 6.5 × 10<sup>−5</sup> M &gt; 1.3 × 10<sup>−5</sup> M, so Ag<sub>2</sub>CrO<sub>4</sub> is about 5 times more soluble in moles per liter.</p>",
+    "<p>Write the claim with its reasoning: Disagree. Because the salts produce different numbers of ions per formula unit, K<sub>sp</sub> depends on s differently (s<sup>2</sup> vs 4s<sup>3</sup>); the calculated molar solubility of Ag<sub>2</sub>CrO<sub>4</sub> is larger.</p>"
+   ],
+   "answer": "Disagree: s(Ag<sub>2</sub>CrO<sub>4</sub>) = 6.5 × 10<sup>−5</sup> M is larger than s(AgCl) = 1.3 × 10<sup>−5</sup> M; K<sub>sp</sub> values can be compared directly only for salts with the same ion ratio."
+  },
+  {
+   "title": "Will a precipitate form on mixing?",
+   "problem": "<p>25.0 mL of 0.0040 M Pb(NO<sub>3</sub>)<sub>2</sub> is mixed with 75.0 mL of 0.0080 M KI. K<sub>sp</sub> for PbI<sub>2</sub> is 9.8 × 10<sup>−9</sup>. Will a precipitate form? Justify your answer.</p>",
+   "steps": [
+    "<p>Which solid could form? The possible new pairings are PbI<sub>2</sub> and KNO<sub>3</sub>. KNO<sub>3</sub> is soluble (K<sup>+</sup> and NO<sub>3</sub><sup>−</sup> salts always are), so only PbI<sub>2</sub> can precipitate.</p>",
+    "<p>Total volume: 25.0 mL + 75.0 mL = 100.0 mL.</p>",
+    "<p>Diluted concentrations: [Pb<sup>2+</sup>] = (0.0040 M)(25.0 mL)/(100.0 mL) = 0.0010 M; [I<sup>−</sup>] = (0.0080 M)(75.0 mL)/(100.0 mL) = 0.0060 M.</p>",
+    "<p>Q = [Pb<sup>2+</sup>][I<sup>−</sup>]<sup>2</sup> = (0.0010)(0.0060)<sup>2</sup> = 3.6 × 10<sup>−8</sup>.</p>",
+    "<p>Compare: Q = 3.6 × 10<sup>−8</sup> &gt; K<sub>sp</sub> = 9.8 × 10<sup>−9</sup>, so the solution holds more Pb<sup>2+</sup> and I<sup>−</sup> than a saturated solution can. The net reaction is precipitation, Pb<sup>2+</sup>(aq) + 2 I<sup>−</sup>(aq) → PbI<sub>2</sub>(s), until Q = K<sub>sp</sub>.</p>"
+   ],
+   "answer": "Yes: Q = 3.6 × 10<sup>−8</sup> &gt; K<sub>sp</sub> = 9.8 × 10<sup>−9</sup>, so yellow PbI<sub>2</sub> precipitates."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Writing K<sub>sp</sub> for CaF<sub>2</sub> as [Ca<sup>2+</sup>][F<sup>−</sup>]<sup>2</sup>/[CaF<sub>2</sub>].",
+   "right": "The solid is left out: K<sub>sp</sub> = [Ca<sup>2+</sup>][F<sup>−</sup>]<sup>2</sup>."
+  },
+  {
+   "wrong": "For CaF<sub>2</sub>, K<sub>sp</sub> = (s)(s)<sup>2</sup> = s<sup>3</sup>, or K<sub>sp</sub> = (s)(2s) = 2s<sup>2</sup>.",
+   "right": "[F<sup>−</sup>] = 2s and the exponent is 2: K<sub>sp</sub> = (s)(2s)<sup>2</sup> = 4s<sup>3</sup>."
+  },
+  {
+   "wrong": "Ag<sub>2</sub>CrO<sub>4</sub> has a smaller K<sub>sp</sub> than AgCl, so it is less soluble.",
+   "right": "K<sub>sp</sub> ranks solubility only for salts with the same ion ratio; calculating s shows Ag<sub>2</sub>CrO<sub>4</sub> is more soluble."
+  },
+  {
+   "wrong": "Using the concentrations of the solutions before mixing to calculate Q.",
+   "right": "Each ion is diluted into the total volume: [ion] = M × V<sub>own</sub>/V<sub>total</sub>."
+  },
+  {
+   "wrong": "Treating the molar solubility s and K<sub>sp</sub> as the same number.",
+   "right": "s is moles of salt dissolved per liter; K<sub>sp</sub> is a product of ion concentrations. For AB salts s = √K<sub>sp</sub>."
+  },
+  {
+   "wrong": "Splitting a polyatomic ion: Ag<sub>2</sub>CrO<sub>4</sub>(s) ⇌ 2 Ag<sup>+</sup> + Cr<sup>6+</sup> + 4 O<sup>2−</sup>.",
+   "right": "Polyatomic ions stay intact: Ag<sub>2</sub>CrO<sub>4</sub>(s) ⇌ 2 Ag<sup>+</sup>(aq) + CrO<sub>4</sub><sup>2−</sup>(aq)."
+  },
+  {
+   "wrong": "Adding more solid to a saturated solution increases the ion concentrations.",
+   "right": "A saturated solution already holds all the ions it can at that temperature; extra solid just sits there (Q = K<sub>sp</sub> already)."
+  },
+  {
+   "wrong": "Reporting the ion concentration when the question asks for molar solubility (for example giving [F<sup>−</sup>] = 2s as the solubility of CaF<sub>2</sub>).",
+   "right": "Molar solubility is s, the moles of the salt dissolved per liter; ion concentrations are s times the subscripts."
+  }
+ ],
+ "details": [
+  "K<sub>sp</sub> has no units in AP usage, like every K.",
+  "K<sub>sp</sub> depends only on temperature; molar solubility depends on temperature and on what else is in the solution.",
+  "The amount of undissolved solid does not matter, as long as some is present; with no solid present the solution is not at equilibrium with the salt.",
+  "Soluble salts (for example all common salts of Na<sup>+</sup>, K<sup>+</sup>, NH<sub>4</sub><sup>+</sup> and NO<sub>3</sub><sup>−</sup>) have K<sub>sp</sub> &gt; 1; slightly soluble salts have K<sub>sp</sub> ≪ 1.",
+  "For an AB salt s = √K<sub>sp</sub>; for AB<sub>2</sub> or A<sub>2</sub>B s = ∛(K<sub>sp</sub>/4); for AB<sub>3</sub> or A<sub>3</sub>B K<sub>sp</sub> = 27s<sup>4</sup>; for A<sub>3</sub>B<sub>2</sub> K<sub>sp</sub> = 108s<sup>5</sup>.",
+  "When K<sub>sp</sub> ≪ 1, the molar solubility s is larger than K<sub>sp</sub> (a square or cube root of a small number is bigger than the number).",
+  "Convert between molar solubility and mass solubility with the molar mass of the whole salt: g/L = s × M.",
+  "A precipitate forms only if Q &gt; K<sub>sp</sub>; Q = K<sub>sp</sub> is exactly saturated; Q &lt; K<sub>sp</sub> is unsaturated.",
+  "Mixing equal volumes of two solutions halves the concentration of each ion before Q is calculated.",
+  "In a saturated A<sub>2</sub>B or AB<sub>2</sub> solution made from the pure salt, the doubled ion has exactly twice the concentration of the other ion; measuring either one gives s.",
+  "Writing the dissolution equation, AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq), with state symbols is part of a complete answer; the precipitation reaction is its reverse.",
+  "For most salts dissolving is endothermic, so K<sub>sp</sub> increases with temperature, but some salts (for example Ca(OH)<sub>2</sub> and CaCO<sub>3</sub>) are less soluble when hot."
+ ],
+ "exam": "<p>Multiple-choice questions ask you to write or recognize a K<sub>sp</sub> expression, to choose the expression of K<sub>sp</sub> in terms of s (s<sup>2</sup>, 4s<sup>3</sup>, 27s<sup>4</sup>), to rank salts by solubility (with the trap of different ion ratios), to read a particulate diagram of a saturated solution, and to decide whether a precipitate forms after mixing (with the dilution trap). Calculations are designed to be done with simple roots.</p><p>Free-response questions often embed solubility in a lab: a measured mass or concentration of a saturated solution is used to calculate K<sub>sp</sub>, or two solutions are mixed and you must justify whether a solid forms. Show the dissolution equation, the K<sub>sp</sub> expression, the substitution with numbers (including 2s where needed), and for precipitation the comparison written out: “Q = … &gt; K<sub>sp</sub>, so a precipitate forms.” When asked which salt is more soluble, support the answer with calculated s values, not K<sub>sp</sub> alone, unless the ion ratios are the same.</p>",
+ "checks": [
+  {
+   "q": "<p>Which expression gives K<sub>sp</sub> for Ag<sub>2</sub>SO<sub>4</sub> in terms of its molar solubility s in pure water?</p>",
+   "choices": [
+    "s<sup>2</sup>",
+    "2s<sup>2</sup>",
+    "4s<sup>3</sup>",
+    "2s<sup>3</sup>"
+   ],
+   "answer": 2,
+   "rationales": [
+    "This treats Ag<sub>2</sub>SO<sub>4</sub> as a 1:1 salt; it releases two Ag<sup>+</sup> per formula unit.",
+    "This forgets to raise [Ag<sup>+</sup>] = 2s to the power 2 and also drops a factor of s.",
+    "Correct. [Ag<sup>+</sup>] = 2s and [SO<sub>4</sub><sup>2−</sup>] = s, so K<sub>sp</sub> = (2s)<sup>2</sup>(s) = 4s<sup>3</sup>.",
+    "This doubles [Ag<sup>+</sup>] but does not square the 2; (2s)<sup>2</sup> = 4s<sup>2</sup>, not 2s<sup>2</sup>."
+   ]
+  },
+  {
+   "q": "<p>Three salts have these K<sub>sp</sub> values at 25 °C: MX, 1 × 10<sup>−10</sup>; MY, 1 × 10<sup>−12</sup>; MZ<sub>2</sub>, 4 × 10<sup>−12</sup>. Which salt has the largest molar solubility?</p>",
+   "choices": [
+    "MX",
+    "MY",
+    "MZ<sub>2</sub>"
+   ],
+   "answer": 2,
+   "rationales": [
+    "MX has the largest K<sub>sp</sub>, but K<sub>sp</sub> can only rank salts with the same ion ratio. Its s = √(1 × 10<sup>−10</sup>) = 1 × 10<sup>−5</sup> M.",
+    "MY has s = √(1 × 10<sup>−12</sup>) = 1 × 10<sup>−6</sup> M, the smallest of the three.",
+    "Correct. For MZ<sub>2</sub>, 4s<sup>3</sup> = 4 × 10<sup>−12</sup> gives s = 1 × 10<sup>−4</sup> M, larger than MX’s 1 × 10<sup>−5</sup> M despite the smaller K<sub>sp</sub>."
+   ]
+  },
+  {
+   "q": "<p>A saturated solution of AgCl is in contact with solid AgCl. More solid AgCl is added and the mixture is stirred at constant temperature. What happens to [Ag<sup>+</sup>]?</p>",
+   "choices": [
+    "It increases.",
+    "It stays the same.",
+    "It decreases."
+   ],
+   "answer": 1,
+   "rationales": [
+    "The solution is already saturated (Q = K<sub>sp</sub>); it cannot hold more dissolved ions at this temperature.",
+    "Correct. The solid is not part of Q or K<sub>sp</sub>; extra solid does not change the equilibrium ion concentrations.",
+    "Nothing removes Ag<sup>+</sup> from the solution; adding the same solid cannot lower its concentration."
+   ]
+  },
+  {
+   "q": "<p>Equal volumes of 2.0 × 10<sup>−3</sup> M CaCl<sub>2</sub> and 2.0 × 10<sup>−3</sup> M Na<sub>2</sub>SO<sub>4</sub> are mixed. K<sub>sp</sub> of CaSO<sub>4</sub> is 4.9 × 10<sup>−5</sup>. What happens?</p>",
+   "choices": [
+    "CaSO<sub>4</sub> precipitates because Q &gt; K<sub>sp</sub>.",
+    "No precipitate forms because Q &lt; K<sub>sp</sub>.",
+    "The solution is exactly saturated because Q = K<sub>sp</sub>."
+   ],
+   "answer": 1,
+   "rationales": [
+    "After mixing, each concentration is halved to 1.0 × 10<sup>−3</sup> M, so Q = 1.0 × 10<sup>−6</sup>, which is smaller than K<sub>sp</sub>.",
+    "Correct. [Ca<sup>2+</sup>] = [SO<sub>4</sub><sup>2−</sup>] = 1.0 × 10<sup>−3</sup> M after mixing, so Q = 1.0 × 10<sup>−6</sup> &lt; 4.9 × 10<sup>−5</sup>: unsaturated, no precipitate.",
+    "Q = 1.0 × 10<sup>−6</sup> is about 50 times smaller than K<sub>sp</sub>, not equal to it."
+   ]
+  },
+  {
+   "q": "<p>A saturated solution of Mg(OH)<sub>2</sub> in pure water has [Mg<sup>2+</sup>] = 1.0 × 10<sup>−4</sup> M. What is K<sub>sp</sub> of Mg(OH)<sub>2</sub>?</p>",
+   "choices": [
+    "1.0 × 10<sup>−8</sup>",
+    "2.0 × 10<sup>−12</sup>",
+    "4.0 × 10<sup>−12</sup>",
+    "1.0 × 10<sup>−12</sup>"
+   ],
+   "answer": 2,
+   "rationales": [
+    "This squares one concentration as if the salt were 1:1; Mg(OH)<sub>2</sub> releases two OH<sup>−</sup> per formula unit.",
+    "This doubles [OH<sup>−</sup>] but forgets to square it: (1.0 × 10<sup>−4</sup>)(2.0 × 10<sup>−4</sup>) is not the K<sub>sp</sub> expression.",
+    "Correct. [OH<sup>−</sup>] = 2.0 × 10<sup>−4</sup> M, so K<sub>sp</sub> = (1.0 × 10<sup>−4</sup>)(2.0 × 10<sup>−4</sup>)<sup>2</sup> = 4.0 × 10<sup>−12</sup>.",
+    "This uses [OH<sup>−</sup>] = [Mg<sup>2+</sup>]; in fact [OH<sup>−</sup>] is twice [Mg<sup>2+</sup>]."
+   ]
+  }
+ ],
+ "summary": [
+  "A slightly soluble salt in contact with its saturated solution is at a dynamic equilibrium: dissolving and precipitating occur at equal rates.",
+  "K<sub>sp</sub> is the equilibrium constant for dissolving: the product of the ion concentrations, each raised to its coefficient, with the solid left out.",
+  "Molar solubility s is linked to K<sub>sp</sub> by stoichiometry: K<sub>sp</sub> = s<sup>2</sup> for AB salts, 4s<sup>3</sup> for AB<sub>2</sub> or A<sub>2</sub>B salts, and (xs)<sup>x</sup>(ys)<sup>y</sup> in general.",
+  "A measured solubility gives K<sub>sp</sub>: convert to mol/L, multiply by the subscripts to get ion concentrations, and substitute.",
+  "K<sub>sp</sub> values rank solubilities directly only for salts with the same ion ratio; otherwise calculate s.",
+  "Soluble salts have K<sub>sp</sub> &gt; 1; salts called insoluble are slightly soluble with K<sub>sp</sub> ≪ 1.",
+  "After correcting concentrations for dilution, Q &gt; K<sub>sp</sub> means a precipitate forms; Q &lt; K<sub>sp</sub> means the solution is unsaturated."
+ ]
+}

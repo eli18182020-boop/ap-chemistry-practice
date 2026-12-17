@@ -17,14 +17,153 @@
   "sections": [
     {
       "heading": "From measurements to a rate equation",
-      "body": "<p>Topic 5.1 showed that a rate is the change in concentration per unit time and that it depends on concentration. To describe that dependence exactly, chemists run experiments. They mix known starting concentrations, follow the amount of a reactant or product over time (by absorbance with a spectrophotometer, by gas pressure or volume, by pH, or by titrating samples), and calculate the rate from those measurements.</p><p>The most useful number from each run is the <b>initial rate</b>, the rate in the first moments after mixing. Two reasons make it the best choice:</p><ul><li>At t = 0 the concentrations are exactly the ones the chemist mixed, so each rate is paired with known concentrations.</li><li>Almost no product has formed yet, so a reverse reaction or a side reaction involving the products cannot distort the measurement.</li></ul><p>A series of such runs, each changing the starting concentrations in a planned way, produces a table of initial concentrations and initial rates. In the AP lab on the fading of crystal violet, for example, absorbance readings taken every few seconds are converted to dye concentrations with Beer's law, and the rate is how fast that concentration falls. The rest of this lesson shows how to turn such a table into a rate law.</p>",
+      "body": "<p>Topic 5.1 showed that a rate is the change in concentration per unit time and that it depends on concentration. To describe that dependence exactly, chemists run experiments. They mix known starting concentrations and then track, second by second, how much reactant is left or how much product has formed (by absorbance with a spectrophotometer, by gas pressure or volume, by pH, or by titrating samples). Those readings are turned into a rate.</p><p>The most useful number from each run is the <b>initial rate</b>, the rate in the first moments after mixing. Two reasons make it the best choice:</p><ul><li>At t = 0 the concentrations are exactly the ones the chemist mixed, so each rate is paired with known concentrations.</li><li>Almost no product has formed yet, so a reverse reaction or a side reaction involving the products cannot distort the measurement.</li></ul><p>A series of such runs, each changing the starting concentrations in a planned way, produces a table of initial concentrations and initial rates. In the AP lab on the fading of crystal violet, for example, absorbance readings taken every few seconds are converted to dye concentrations with Beer's law, and the rate is how fast that concentration falls. The graph below shows how one initial rate is obtained: the dye's concentration is plotted against time, and the tangent at t = 0 (topic 5.1) falls from 2.0 × 10<sup>−5</sup> M to 0 in 500 s, so the initial rate is (2.0 × 10<sup>−5</sup> M)/(500 s) = 4.0 × 10<sup>−8</sup> M/s. The rest of this lesson shows how to turn a table of such rates into a rate law.</p>",
       "covers": [
         "5.2.A.1"
+      ],
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Concentration of a fading dye versus time. The curve starts at 2.0 × 10^−5 M at 0 s and falls ever more gently, to about 0.74 × 10^−5 M at 500 s and 0.27 × 10^−5 M at 1000 s. A dashed tangent line at t = 0 runs from 2.0 × 10^−5 M at 0 s to 0 at 500 s; its slope gives the initial rate, 4.0 × 10^−8 M/s.",
+          "xLabel": "Time (s)",
+          "yLabel": "[dye] (10<sup>−5</sup> M)",
+          "x": {
+            "min": 0,
+            "max": 1000,
+            "ticks": [
+              0,
+              200,
+              400,
+              600,
+              800,
+              1000
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 2.0,
+            "ticks": [
+              0,
+              0.5,
+              1.0,
+              1.5,
+              2.0
+            ]
+          },
+          "series": [
+            {
+              "name": "[dye]",
+              "pts": [
+                [
+                  0,
+                  2.0
+                ],
+                [
+                  50,
+                  1.8097
+                ],
+                [
+                  100,
+                  1.6375
+                ],
+                [
+                  150,
+                  1.4816
+                ],
+                [
+                  200,
+                  1.3406
+                ],
+                [
+                  250,
+                  1.2131
+                ],
+                [
+                  300,
+                  1.0976
+                ],
+                [
+                  350,
+                  0.9932
+                ],
+                [
+                  400,
+                  0.8987
+                ],
+                [
+                  450,
+                  0.8131
+                ],
+                [
+                  500,
+                  0.7358
+                ],
+                [
+                  550,
+                  0.6657
+                ],
+                [
+                  600,
+                  0.6024
+                ],
+                [
+                  650,
+                  0.5451
+                ],
+                [
+                  700,
+                  0.4932
+                ],
+                [
+                  750,
+                  0.4463
+                ],
+                [
+                  800,
+                  0.4038
+                ],
+                [
+                  850,
+                  0.3654
+                ],
+                [
+                  900,
+                  0.3306
+                ],
+                [
+                  950,
+                  0.2991
+                ],
+                [
+                  1000,
+                  0.2707
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "Tangent at t = 0",
+              "pts": [
+                [
+                  0,
+                  2.0
+                ],
+                [
+                  500,
+                  0
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
       ]
     },
     {
       "heading": "The form of a rate law",
-      "body": "<p>For a reaction with reactants A and B, experiments almost always show that the rate is proportional to each reactant concentration raised to some power. The equation that says this is the <b>rate law</b> (or rate equation):</p><p><b>rate = k[A]<sup>m</sup>[B]<sup>n</sup></b></p><ul><li>[A] and [B] are the molar concentrations of the reactants.</li><li>The exponents m and n are the <b>orders</b> of the reaction with respect to A and B. They are found by experiment and are usually small whole numbers: 0, 1 or 2 on the AP exam.</li><li>k is the <b>rate constant</b>, a proportionality constant that is fixed for a given reaction at a given temperature.</li></ul><p>A rate law describes the <i>forward</i> reaction at the moment the concentrations have those values, so it is most directly tested with initial rates. Products normally do not appear in it. A catalyst can appear in a rate law even though it is not consumed (topic 5.11), because the rate depends on how much of it is present.</p><p>Here is a picture of where a product of concentrations comes from. Suppose the event that controls the rate is one A particle meeting one B particle. The number of different A–B pairs that could meet is (number of A) × (number of B). In the boxes below, 2 A and 4 B give 2 × 4 = 8 possible pairs; doubling A gives 4 × 4 = 16; doubling B instead gives 2 × 8 = 16. Each doubling doubles the pairs, so such a rate is proportional to [A] × [B]. Real reactions often have more complicated rate-controlling events, which is exactly why the exponents must be measured.</p><p>At the particle level, the order tells you how strongly the collisions that control the rate depend on that species. If the rate-controlling event needs one A particle, doubling [A] doubles the chance of that event each second; if it needs two A particles, doubling [A] quadruples it. You will see in topics 5.4 and 5.8 how a rate law reflects the sequence of molecular steps (the mechanism) by which the reaction happens, and why that sequence is not visible in the overall balanced equation.</p>",
+      "body": "<p>For a reaction with reactants A and B, measurements reveal a simple pattern for most reactions: take each reactant concentration, give it its own exponent, multiply them together, and the rate is a constant times that product. The equation that says this is the <b>rate law</b> (or rate equation):</p><p><b>rate = k[A]<sup>m</sup>[B]<sup>n</sup></b></p><ul><li>[A] and [B] are the molar concentrations of the reactants.</li><li>The exponents m and n are the <b>orders</b> of the reaction with respect to A and B. They are found by experiment and are usually small whole numbers: 0, 1 or 2 on the AP exam.</li><li>k is the <b>rate constant</b>, a proportionality constant that is fixed for a given reaction at a given temperature.</li></ul><p>A rate law describes the <i>forward</i> reaction at the moment the concentrations have those values, so it is most directly tested with initial rates. Products normally do not appear in it. A catalyst can appear in a rate law even though it is not consumed (topic 5.11), because the rate depends on how much of it is present.</p><p>Here is a picture of where a product of concentrations comes from. Suppose the event that controls the rate is one A particle meeting one B particle. The number of different A–B pairs that could meet is (number of A) × (number of B). In the boxes below, 2 A and 4 B give 2 × 4 = 8 possible pairs; doubling A gives 4 × 4 = 16; doubling B instead gives 2 × 8 = 16. Each doubling doubles the pairs, so such a rate is proportional to [A] × [B]. Real reactions often have more complicated rate-controlling events, which is exactly why the exponents must be measured.</p><p>At the particle level, the order tells you how strongly the collisions that control the rate depend on that species. If the rate-controlling event needs one A particle, doubling [A] doubles the chance of that event each second; if it needs two A particles, doubling [A] quadruples it. You will see in topics 5.4 and 5.8 how a rate law reflects the sequence of molecular steps (the mechanism) by which the reaction happens, and why that sequence is not visible in the overall balanced equation.</p>",
       "callout": {
         "kind": "key",
         "text": "rate = k[A]<sup>m</sup>[B]<sup>n</sup>: the orders m and n come only from experimental data, never from the coefficients of the overall equation."
@@ -297,7 +436,7 @@
       "body": "<p>The standard way to find orders is to compare initial rates from trials that differ in only one starting concentration. Because everything else is the same, any change in rate must be caused by that one concentration. The procedure:</p><ol><li>Find two trials in which the concentration of A changes and the concentrations of all other reactants are identical.</li><li>Find the factor by which [A] changes (the larger value divided by the smaller) and the factor by which the rate changes, using the same two trials in the same order.</li><li>Solve (rate factor) = ([A] factor)<sup>m</sup> for m. With doubling, a rate factor of 1, 2 or 4 means m = 0, 1 or 2; with tripling, 1, 3 or 9.</li><li>Repeat for each other reactant, using a different pair of trials.</li><li>Write the rate law with the orders you found, then substitute the concentrations and rate of any one trial to calculate k, with units.</li></ol><p>The table shows the method on a reaction A + B → products. Trial 2 differs from trial 1 only in [A] (doubled), and the rate doubles: first order in A. Trial 3 differs from trial 1 only in [B] (doubled), and the rate quadruples: second order in B. So rate = k[A][B]<sup>2</sup>, and trial 1 gives k = (8.0 × 10<sup>−4</sup> M/s)/((0.10 M)(0.10 M)<sup>2</sup>) = 0.80 M<sup>−2</sup>·s<sup>−1</sup>.</p><p>Written as an equation for two trials 1 and 2 in which only [A] differs:</p><p>rate<sub>2</sub>/rate<sub>1</sub> = ([A]<sub>2</sub>/[A]<sub>1</sub>)<sup>m</sup></p><p>All other factors (k and [B]<sup>n</sup>) cancel in the ratio, which is exactly why the trials must share every other concentration and the same temperature. If the factors are not neat (for example the concentration changes by 1.5 and the rate by 2.25), the same equation still works: 1.5<sup>m</sup> = 2.25 gives m = 2.</p>",
       "callout": {
         "kind": "exam",
-        "text": "Show the comparison in words or as a ratio: \"from trial 1 to trial 2, [A] doubles while [B] is constant, and the rate quadruples; 2<sup>m</sup> = 4, so m = 2.\" The point is for this reasoning, not for the final exponent alone."
+        "text": "Show the comparison in words or as a ratio, as in the table: \"from trial 1 to trial 3, [B] doubles while [A] is constant, and the rate quadruples; 2<sup>n</sup> = 4, so n = 2.\" The point is for this reasoning, not for the final exponent alone."
       },
       "covers": [
         "5.2.A.5"
@@ -346,6 +485,39 @@
       "covers": [
         "5.2.A.5",
         "5.2.A.3"
+      ],
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Splitting a rate factor of 12 between two reactants. [A] doubles; the reaction is known to be second order in A, so A causes a rate factor of 2 squared, 4. [B] triples with unknown order n; it must cause the rest of the factor, 12 divided by 4, which is 3, so 3 to the n equals 3 and n = 1. Together 4 × 3 = 12, the observed factor.",
+          "headers": [
+            "Reactant",
+            "Concentration factor",
+            "Order",
+            "Rate factor it causes"
+          ],
+          "rows": [
+            [
+              "A",
+              "× 2",
+              "2 (known)",
+              "2<sup>2</sup> = 4"
+            ],
+            [
+              "B",
+              "× 3",
+              "n (unknown)",
+              "12 ÷ 4 = 3, so 3<sup>n</sup> = 3 and n = 1"
+            ],
+            [
+              "A and B together",
+              "× 2 and × 3",
+              "—",
+              "4 × 3 = 12 (observed)"
+            ]
+          ],
+          "caption": "Divide the known reactant's effect out of the total rate factor; what is left belongs to the other reactant."
+        }
       ]
     },
     {

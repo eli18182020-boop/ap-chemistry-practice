@@ -1,1026 +1,1150 @@
 {
-  "kind": "lesson",
-  "topic": "9.5",
-  "minutes": 30,
-  "hook": "Acetic acid has ΔG° = +27 kJ/mol for its ionization, so it is “not favored”, yet vinegar is acidic. Hydrogen and oxygen form water with ΔG° = −474 kJ/mol, and the equilibrium constant is about 10<sup>83</sup>. How does one number, ΔG°, tell you exactly how far a reaction goes, and why does “not favored” never mean “nothing happens”?",
-  "goals": [
-    "Explain whether a process is thermodynamically favored using the signs of ΔG° and the size of K",
-    "Calculate K from ΔG° and ΔG° from K with ΔG° = −RT ln K, handling J versus kJ and kelvins",
-    "Estimate whether K is close to 1 or very far from 1 by comparing ΔG° with RT, without a calculator",
-    "Calculate K at a new temperature by combining ΔG° = ΔH° − TΔS° with ΔG° = −RT ln K",
-    "Distinguish ΔG° (a fixed property of the reaction) from the direction a particular mixture moves (Q compared with K)"
-  ],
-  "builds": [
-    "7.3",
-    "7.4",
-    "7.5",
-    "9.3",
-    "9.4"
-  ],
-  "sections": [
+ "kind": "lesson",
+ "topic": "9.5",
+ "minutes": 30,
+ "hook": "Acetic acid has ΔG° = +27 kJ/mol for its ionization, so it is “not favored”, yet vinegar is acidic. Hydrogen and oxygen form water with ΔG° = −474 kJ/mol, and the equilibrium constant is about 10<sup>83</sup>. How does one number, ΔG°, tell you exactly how far a reaction goes, and why does “not favored” never mean “nothing happens”?",
+ "goals": [
+  "Explain whether a process is thermodynamically favored using the signs of ΔG° and the size of K",
+  "Calculate K from ΔG° and ΔG° from K with ΔG° = −RT ln K, handling J versus kJ and kelvins",
+  "Estimate whether K is close to 1 or very far from 1 by comparing ΔG° with RT, without a calculator",
+  "Calculate K at a new temperature by combining ΔG° = ΔH° − TΔS° with ΔG° = −RT ln K",
+  "Distinguish ΔG° (a fixed property of the reaction) from the direction a particular mixture moves (Q compared with K)"
+ ],
+ "builds": [
+  "7.3",
+  "7.4",
+  "7.5",
+  "9.3",
+  "9.4"
+ ],
+ "sections": [
+  {
+   "heading": "Two descriptions of the same thing",
+   "body": "<p>You already have two ways of describing how far a reaction goes.</p><ul><li><b>K</b> (Unit 7) describes the <i>equilibrium mixture</i>: a large K means the mixture at equilibrium is mostly products; a small K means it is mostly reactants.</li><li><b>ΔG°</b> (Topic 9.3) compares the free energy of the products with that of the reactants, each in its <b>standard state</b> (gases at 1 atm, solutes at 1 M, pure solids and liquids), at the stated temperature. A negative ΔG° means the products are lower in free energy.</li></ul><p>These must be connected. A reaction whose products are much lower in free energy should end up mostly as products, so a very negative ΔG° should go with a very large K. This lesson builds the exact connection, ΔG° = −RT ln K, from the particle picture, and shows how to use it in both directions and for quick estimates.</p><p>One idea makes everything else clear: a reaction does not simply run “from reactants to products”. It runs until the mixture reaches the lowest free energy available to it, and that lowest point is almost never pure products or pure reactants. It is a mixture: the equilibrium mixture.</p>",
+   "covers": [
+    "9.5.A.1"
+   ]
+  },
+  {
+   "heading": "The free-energy picture of a reacting mixture",
+   "body": "<p>Imagine a simple gas reaction, A(g) ⇌ B(g), in a container at 1 atm total and 298 K. Start with pure A and let the reaction go a little at a time. The figure plots the free energy of the whole mixture against the fraction converted to B (the “extent of reaction”), for three possible values of ΔG°.</p><ul><li>The left end of each curve is pure A; the right end is pure B. The difference in height between the two ends is ΔG°.</li><li>Between the ends, every curve dips <i>below</i> the straight line joining them. The dip is entropy: a mixture of A and B molecules is more dispersed (has more possible arrangements) than either pure gas, so mixing lowers G = H − TS.</li><li>The reaction moves downhill in free energy from whichever side it starts and stops at the bottom of the curve. <b>The minimum is the equilibrium mixture.</b></li></ul><p>Now read the three curves. With ΔG° = −5 kJ/mol, the right end is lower and the minimum lies far to the right, at 88% B: products are favored, K = 7.5. With ΔG° = 0, the curve is symmetric and the minimum is at 50%: K = 1. With ΔG° = +5 kJ/mol, the minimum lies at 12% B: reactants are favored, K = 0.13, but the mixture still contains some B. The sign of ΔG° decides which side the minimum leans toward; its size decides how far.</p><p>The particle boxes show the same three equilibrium mixtures as you would see them, 16 molecules each: 14 B and 2 A, then 8 and 8, then 2 B and 14 A. Count them and check that B/A matches K (14/2 = 7, close to 7.5; 8/8 = 1; 2/14 = 0.14, close to 0.13). Notice that no box is pure: even the “unfavored” case contains some B.</p>",
+   "figures": [
     {
-      "heading": "Two descriptions of the same thing",
-      "body": "<p>You already have two ways of describing how far a reaction goes.</p><ul><li><b>K</b> (Unit 7) describes the <i>equilibrium mixture</i>: a large K means the mixture at equilibrium is mostly products; a small K means it is mostly reactants.</li><li><b>ΔG°</b> (Topic 9.3) compares the free energy of the products with that of the reactants, each in its <b>standard state</b> (gases at 1 atm, solutes at 1 M, pure solids and liquids), at the stated temperature. A negative ΔG° means the products are lower in free energy.</li></ul><p>These must be connected. A reaction whose products are much lower in free energy should end up mostly as products, so a very negative ΔG° should go with a very large K. This lesson builds the exact connection, ΔG° = −RT ln K, from the particle picture, and shows how to use it in both directions and for quick estimates.</p><p>One idea makes everything else clear: a reaction does not simply run “from reactants to products”. It runs until the mixture reaches the lowest free energy available to it, and that lowest point is almost never pure products or pure reactants. It is a mixture: the equilibrium mixture.</p>",
-      "covers": [
-        "9.5.A.1"
+     "type": "xy",
+     "alt": "Free energy of a reacting mixture of A and B versus the fraction converted to B, at 298 K, for three values of ΔG°. Each curve starts at 0 for pure A and ends at ΔG° for pure B, dipping below the straight line between the ends. For ΔG° = −5 kJ/mol the minimum is at about 0.88 (point E1). For ΔG° = 0 the minimum is at 0.50 (point E2). For ΔG° = +5 kJ/mol the minimum is at about 0.12 (point E3).",
+     "xLabel": "Fraction converted to B (extent of reaction)",
+     "yLabel": "Free energy of mixture (kJ)",
+     "x": {
+      "min": 0,
+      "max": 1,
+      "ticks": [
+       0,
+       0.2,
+       0.4,
+       0.6,
+       0.8,
+       1.0
       ]
-    },
-    {
-      "heading": "The free-energy picture of a reacting mixture",
-      "body": "<p>Imagine a simple gas reaction, A(g) ⇌ B(g), in a container at 1 atm total and 298 K. Start with pure A and let the reaction go a little at a time. The figure plots the free energy of the whole mixture against the fraction converted to B (the “extent of reaction”), for three possible values of ΔG°.</p><ul><li>The left end of each curve is pure A; the right end is pure B. The difference in height between the two ends is ΔG°.</li><li>Between the ends, every curve dips <i>below</i> the straight line joining them. The dip is entropy: a mixture of A and B molecules is more dispersed (has more possible arrangements) than either pure gas, so mixing lowers G = H − TS.</li><li>The reaction moves downhill in free energy from whichever side it starts and stops at the bottom of the curve. <b>The minimum is the equilibrium mixture.</b></li></ul><p>Now read the three curves. With ΔG° = −5 kJ/mol, the right end is lower and the minimum lies far to the right, at 88% B: products are favored, K = 7.5. With ΔG° = 0, the curve is symmetric and the minimum is at 50%: K = 1. With ΔG° = +5 kJ/mol, the minimum lies at 12% B: reactants are favored, K = 0.13, but the mixture still contains some B. The sign of ΔG° decides which side the minimum leans toward; its size decides how far.</p>",
-      "figures": [
-        {
-          "type": "xy",
-          "alt": "Free energy of a reacting mixture of A and B versus the fraction converted to B, at 298 K, for three values of ΔG°. Each curve starts at 0 for pure A and ends at ΔG° for pure B, dipping below the straight line between the ends. For ΔG° = −5 kJ/mol the minimum is at about 0.88 (point E1). For ΔG° = 0 the minimum is at 0.50 (point E2). For ΔG° = +5 kJ/mol the minimum is at about 0.12 (point E3).",
-          "xLabel": "Fraction converted to B (extent of reaction)",
-          "yLabel": "Free energy of mixture (kJ)",
-          "x": {
-            "min": 0,
-            "max": 1,
-            "ticks": [
-              0,
-              0.2,
-              0.4,
-              0.6,
-              0.8,
-              1.0
-            ]
-          },
-          "y": {
-            "min": -6,
-            "max": 6,
-            "ticks": [
-              -6,
-              -4,
-              -2,
-              0,
-              2,
-              4,
-              6
-            ]
-          },
-          "series": [
-            {
-              "name": "ΔG° = −5 kJ/mol",
-              "pts": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  0.01,
-                  -0.189
-                ],
-                [
-                  0.03,
-                  -0.484
-                ],
-                [
-                  0.06,
-                  -0.862
-                ],
-                [
-                  0.1,
-                  -1.305
-                ],
-                [
-                  0.15,
-                  -1.797
-                ],
-                [
-                  0.2,
-                  -2.24
-                ],
-                [
-                  0.3,
-                  -3.013
-                ],
-                [
-                  0.4,
-                  -3.667
-                ],
-                [
-                  0.5,
-                  -4.217
-                ],
-                [
-                  0.6,
-                  -4.667
-                ],
-                [
-                  0.7,
-                  -5.013
-                ],
-                [
-                  0.8,
-                  -5.24
-                ],
-                [
-                  0.85,
-                  -5.297
-                ],
-                [
-                  0.9,
-                  -5.305
-                ],
-                [
-                  0.94,
-                  -5.262
-                ],
-                [
-                  0.97,
-                  -5.184
-                ],
-                [
-                  0.99,
-                  -5.089
-                ],
-                [
-                  1,
-                  -5
-                ]
-              ],
-              "mode": "curve"
-            },
-            {
-              "name": "ΔG° = 0",
-              "pts": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  0.01,
-                  -0.139
-                ],
-                [
-                  0.03,
-                  -0.334
-                ],
-                [
-                  0.06,
-                  -0.562
-                ],
-                [
-                  0.1,
-                  -0.805
-                ],
-                [
-                  0.15,
-                  -1.047
-                ],
-                [
-                  0.2,
-                  -1.24
-                ],
-                [
-                  0.3,
-                  -1.513
-                ],
-                [
-                  0.4,
-                  -1.667
-                ],
-                [
-                  0.5,
-                  -1.717
-                ],
-                [
-                  0.6,
-                  -1.667
-                ],
-                [
-                  0.7,
-                  -1.513
-                ],
-                [
-                  0.8,
-                  -1.24
-                ],
-                [
-                  0.85,
-                  -1.047
-                ],
-                [
-                  0.9,
-                  -0.805
-                ],
-                [
-                  0.94,
-                  -0.562
-                ],
-                [
-                  0.97,
-                  -0.334
-                ],
-                [
-                  0.99,
-                  -0.139
-                ],
-                [
-                  1,
-                  0
-                ]
-              ],
-              "mode": "curve",
-              "dash": true
-            },
-            {
-              "name": "ΔG° = +5 kJ/mol",
-              "pts": [
-                [
-                  0,
-                  0
-                ],
-                [
-                  0.01,
-                  -0.089
-                ],
-                [
-                  0.03,
-                  -0.184
-                ],
-                [
-                  0.06,
-                  -0.262
-                ],
-                [
-                  0.1,
-                  -0.305
-                ],
-                [
-                  0.15,
-                  -0.297
-                ],
-                [
-                  0.2,
-                  -0.24
-                ],
-                [
-                  0.3,
-                  -0.013
-                ],
-                [
-                  0.4,
-                  0.333
-                ],
-                [
-                  0.5,
-                  0.783
-                ],
-                [
-                  0.6,
-                  1.333
-                ],
-                [
-                  0.7,
-                  1.987
-                ],
-                [
-                  0.8,
-                  2.76
-                ],
-                [
-                  0.85,
-                  3.203
-                ],
-                [
-                  0.9,
-                  3.695
-                ],
-                [
-                  0.94,
-                  4.138
-                ],
-                [
-                  0.97,
-                  4.516
-                ],
-                [
-                  0.99,
-                  4.811
-                ],
-                [
-                  1,
-                  5
-                ]
-              ],
-              "mode": "curve"
-            }
-          ],
-          "marks": [
-            {
-              "x": 0.883,
-              "y": -5.31,
-              "text": "E1"
-            },
-            {
-              "x": 0.5,
-              "y": -1.72,
-              "text": "E2"
-            },
-            {
-              "x": 0.117,
-              "y": -0.31,
-              "text": "E3"
-            }
-          ],
-          "grid": true
-        }
-      ],
-      "callout": {
-        "kind": "key",
-        "text": "A reaction rolls downhill in free energy to the minimum of the curve; that minimum is the equilibrium mixture, and ΔG° decides where it lies."
+     },
+     "y": {
+      "min": -6,
+      "max": 6,
+      "ticks": [
+       -6,
+       -4,
+       -2,
+       0,
+       2,
+       4,
+       6
+      ]
+     },
+     "series": [
+      {
+       "name": "ΔG° = −5 kJ/mol",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         0.01,
+         -0.189
+        ],
+        [
+         0.03,
+         -0.484
+        ],
+        [
+         0.06,
+         -0.862
+        ],
+        [
+         0.1,
+         -1.305
+        ],
+        [
+         0.15,
+         -1.797
+        ],
+        [
+         0.2,
+         -2.24
+        ],
+        [
+         0.3,
+         -3.013
+        ],
+        [
+         0.4,
+         -3.667
+        ],
+        [
+         0.5,
+         -4.217
+        ],
+        [
+         0.6,
+         -4.667
+        ],
+        [
+         0.7,
+         -5.013
+        ],
+        [
+         0.8,
+         -5.24
+        ],
+        [
+         0.85,
+         -5.297
+        ],
+        [
+         0.9,
+         -5.305
+        ],
+        [
+         0.94,
+         -5.262
+        ],
+        [
+         0.97,
+         -5.184
+        ],
+        [
+         0.99,
+         -5.089
+        ],
+        [
+         1,
+         -5
+        ]
+       ],
+       "mode": "curve"
       },
-      "covers": [
-        "9.5.A.1",
-        "9.5.A.4"
-      ]
-    },
-    {
-      "heading": "Sign of ΔG° ↔ size of K",
-      "body": "<p>The picture gives three rules that the exam uses constantly:</p><ul><li><b>ΔG° &lt; 0 ↔ K &gt; 1.</b> Products are favored at equilibrium. This is exactly what <b>thermodynamically favored</b> means: under standard conditions, the equilibrium mixture contains more products than reactants (in the sense of the K expression).</li><li><b>ΔG° = 0 ↔ K = 1.</b> Neither side is favored.</li><li><b>ΔG° &gt; 0 ↔ K &lt; 1.</b> Reactants are favored at equilibrium. The reaction is not thermodynamically favored, and the reverse reaction is.</li></ul><p>Notice what the third rule does <i>not</i> say. K &lt; 1 is still bigger than zero, because, for reactions in solution or in the gas phase, the minimum of the free-energy curve is never exactly at the end: mixing in even a little product always lowers G. So a reaction with ΔG° &gt; 0 still forms <i>some</i> product; there is just not much of it at equilibrium. Acetic acid, with ΔG° = +27 kJ/mol for ionization and K<sub>a</sub> = 1.8 × 10<sup>−5</sup>, ionizes only slightly, which is why it is a weak acid rather than no acid at all.</p><p>And remember Topic 9.4: these statements describe the equilibrium position, not the speed of getting there.</p>",
-      "figures": [
-        {
-          "type": "table",
-          "alt": "Summary of the connection. ΔG° negative: K greater than 1, products favored at equilibrium, thermodynamically favored. ΔG° zero: K equal to 1, neither favored. ΔG° positive: K less than 1 but greater than 0, reactants favored, not thermodynamically favored but some product still forms.",
-          "headers": [
-            "ΔG°",
-            "K",
-            "At equilibrium",
-            "Thermodynamically favored?"
-          ],
-          "rows": [
-            [
-              "&lt; 0",
-              "&gt; 1",
-              "products favored",
-              "yes"
-            ],
-            [
-              "= 0",
-              "= 1",
-              "neither side favored",
-              "neither direction"
-            ],
-            [
-              "&gt; 0",
-              "&lt; 1 (but &gt; 0)",
-              "reactants favored; some product forms",
-              "no (the reverse is)"
-            ]
-          ]
-        }
-      ],
-      "callout": {
-        "kind": "warning",
-        "text": "“Not thermodynamically favored” (ΔG° &gt; 0) does not mean “no reaction”. It means K &lt; 1: a small amount of product at equilibrium."
+      {
+       "name": "ΔG° = 0",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         0.01,
+         -0.139
+        ],
+        [
+         0.03,
+         -0.334
+        ],
+        [
+         0.06,
+         -0.562
+        ],
+        [
+         0.1,
+         -0.805
+        ],
+        [
+         0.15,
+         -1.047
+        ],
+        [
+         0.2,
+         -1.24
+        ],
+        [
+         0.3,
+         -1.513
+        ],
+        [
+         0.4,
+         -1.667
+        ],
+        [
+         0.5,
+         -1.717
+        ],
+        [
+         0.6,
+         -1.667
+        ],
+        [
+         0.7,
+         -1.513
+        ],
+        [
+         0.8,
+         -1.24
+        ],
+        [
+         0.85,
+         -1.047
+        ],
+        [
+         0.9,
+         -0.805
+        ],
+        [
+         0.94,
+         -0.562
+        ],
+        [
+         0.97,
+         -0.334
+        ],
+        [
+         0.99,
+         -0.139
+        ],
+        [
+         1,
+         0
+        ]
+       ],
+       "mode": "curve",
+       "dash": true
       },
-      "covers": [
-        "9.5.A.1",
-        "9.5.A.4"
-      ]
-    },
-    {
-      "heading": "The bridge equation: ΔG° = −RT ln K",
-      "body": "<p>The exact connection is</p><p><b>ΔG° = −RT ln K</b>, or, solved for K, <b>K = e<sup>−ΔG°/RT</sup></b></p><p>ΔG° = −RT ln K is on the AP equation sheet; the K form is the same equation solved for K. The equations section below derives it step by step. Three things to notice before you use them:</p><ul><li><b>Units.</b> R = 8.314 J/(mol·K), so ΔG° must be in <i>joules</i> per mole and T in kelvins. ΔG° tables give kJ/mol: multiply by 1000 first.</li><li><b>Natural log.</b> “ln” is log base e. Using log base 10 by mistake gives the wrong K.</li><li><b>The minus sign carries the logic.</b> If ΔG° is negative, −ΔG°/RT is positive, so ln K &gt; 0 and K &gt; 1. If ΔG° is positive, ln K &lt; 0 and K &lt; 1. If ΔG° = 0, ln K = 0 and K = e<sup>0</sup> = 1. The three rules of the previous section are built into the equation.</li></ul><p>The K here is the equilibrium constant written for the equation exactly as given, with the same coefficients as the ΔG°: concentrations for solutes, partial pressures in atm for gases, pure solids and liquids left out. It can be K<sub>c</sub>, K<sub>p</sub>, K<sub>a</sub>, K<sub>b</sub> or K<sub>sp</sub>, whatever kind of reaction ΔG° describes.</p>",
-      "covers": [
-        "9.5.A.2"
-      ]
-    },
-    {
-      "heading": "RT: the yardstick for “big” and “small”",
-      "body": "<p>Look at the exponent in K = e<sup>−ΔG°/RT</sup>. What matters is not ΔG° by itself but ΔG° <i>compared with RT</i>. At 298 K,</p><p>RT = (8.314 J/(mol·K))(298 K) = 2478 J/mol ≈ 2.5 kJ/mol.</p><p>RT is roughly the typical thermal energy available per mole of particles at that temperature. A free-energy difference of one or two RT can be bridged easily by random thermal motion, so both sides stay well populated. A difference of tens of RT cannot, so one side wins overwhelmingly.</p><ul><li>If |ΔG°| is small compared with RT (within a few kJ/mol of zero at 298 K), the exponent is small and K is close to 1: ΔG° = −2 kJ/mol gives K ≈ 2.2; +2 kJ/mol gives K ≈ 0.45.</li><li>If |ΔG°| is much larger than RT (tens of kJ/mol), K is far from 1: −50 kJ/mol gives K ≈ 6 × 10<sup>8</sup>; +50 kJ/mol gives K ≈ 2 × 10<sup>−9</sup>.</li></ul><p>Because ΔG° sits in an exponent, K changes by a constant <i>factor</i> for each equal step in ΔG°. Plot log K against ΔG° and you get a straight line: every 5.7 kJ/mol multiplies or divides K by 10 at 298 K.</p>",
-      "figures": [
-        {
-          "type": "xy",
-          "alt": "Graph of log K versus ΔG° at 298 K. The points lie on a straight line with a negative slope through the origin: ΔG° = −40 kJ/mol gives log K = 7.0; −20 gives 3.5; −10 gives 1.75; 0 gives 0; +10 gives −1.75; +20 gives −3.5; +40 gives −7.0.",
-          "xLabel": "ΔG° (kJ/mol)",
-          "yLabel": "log K",
-          "x": {
-            "min": -40,
-            "max": 40,
-            "ticks": [
-              -40,
-              -30,
-              -20,
-              -10,
-              0,
-              10,
-              20,
-              30,
-              40
-            ]
-          },
-          "y": {
-            "min": -8,
-            "max": 8,
-            "ticks": [
-              -8,
-              -6,
-              -4,
-              -2,
-              0,
-              2,
-              4,
-              6,
-              8
-            ]
-          },
-          "series": [
-            {
-              "pts": [
-                [
-                  -40,
-                  7.012
-                ],
-                [
-                  -30,
-                  5.259
-                ],
-                [
-                  -20,
-                  3.506
-                ],
-                [
-                  -10,
-                  1.753
-                ],
-                [
-                  0,
-                  0.0
-                ],
-                [
-                  10,
-                  -1.753
-                ],
-                [
-                  20,
-                  -3.506
-                ],
-                [
-                  30,
-                  -5.259
-                ],
-                [
-                  40,
-                  -7.012
-                ]
-              ],
-              "mode": "line+points"
-            }
-          ],
-          "marks": [
-            {
-              "x": 0,
-              "y": 0,
-              "text": "K = 1"
-            }
-          ],
-          "grid": true
-        }
-      ],
-      "covers": [
-        "9.5.A.3"
-      ]
-    },
-    {
-      "heading": "Estimating K without a calculator",
-      "body": "<p>Many questions only ask whether K is greater or less than 1, or roughly how large it is. Use the straight line from the previous section.</p><ol><li><b>Sign first.</b> Negative ΔG° → K &gt; 1. Positive ΔG° → K &lt; 1.</li><li><b>Size next.</b> At 298 K, divide |ΔG°| by about 5.7 kJ/mol: that is the number of powers of ten by which K differs from 1.</li></ol><p>Examples: ΔG° = −34 kJ/mol → 34/5.7 ≈ 6, so K ≈ 10<sup>6</sup>. ΔG° = +17 kJ/mol → 17/5.7 ≈ 3, so K ≈ 10<sup>−3</sup>. ΔG° = −1 kJ/mol → less than one power of ten, so K is close to 1 (actually 1.5).</p><p>The table shows the pattern; notice how fast K runs away from 1 once |ΔG°| passes about 10 kJ/mol.</p>",
-      "figures": [
-        {
-          "type": "table",
-          "alt": "K at 298 K for several values of ΔG°: −40 kJ/mol gives 1 × 10^7; −20 gives 3 × 10^3; −10 gives 57; −5 gives 7.5; 0 gives 1; +5 gives 0.13; +10 gives 0.018; +20 gives 3 × 10^−4; +40 gives 1 × 10^−7.",
-          "headers": [
-            "ΔG° (kJ/mol)",
-            "K at 298 K",
-            "K compared with 1"
-          ],
-          "rows": [
-            [
-              "−40",
-              "1 × 10<sup>7</sup>",
-              "very large"
-            ],
-            [
-              "−20",
-              "3 × 10<sup>3</sup>",
-              "large"
-            ],
-            [
-              "−10",
-              "57",
-              "greater than 1"
-            ],
-            [
-              "−5",
-              "7.5",
-              "somewhat greater"
-            ],
-            [
-              "0",
-              "1",
-              "equal"
-            ],
-            [
-              "+5",
-              "0.13",
-              "somewhat less"
-            ],
-            [
-              "+10",
-              "0.018",
-              "less than 1"
-            ],
-            [
-              "+20",
-              "3 × 10<sup>−4</sup>",
-              "small"
-            ],
-            [
-              "+40",
-              "1 × 10<sup>−7</sup>",
-              "very small"
-            ]
-          ]
-        }
-      ],
-      "callout": {
-        "kind": "tip",
-        "text": "At 298 K: about 5.7 kJ/mol of ΔG° per factor of 10 in K. A few kJ/mol means K near 1; tens of kJ/mol means K many powers of ten away from 1."
+      {
+       "name": "ΔG° = +5 kJ/mol",
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         0.01,
+         -0.089
+        ],
+        [
+         0.03,
+         -0.184
+        ],
+        [
+         0.06,
+         -0.262
+        ],
+        [
+         0.1,
+         -0.305
+        ],
+        [
+         0.15,
+         -0.297
+        ],
+        [
+         0.2,
+         -0.24
+        ],
+        [
+         0.3,
+         -0.013
+        ],
+        [
+         0.4,
+         0.333
+        ],
+        [
+         0.5,
+         0.783
+        ],
+        [
+         0.6,
+         1.333
+        ],
+        [
+         0.7,
+         1.987
+        ],
+        [
+         0.8,
+         2.76
+        ],
+        [
+         0.85,
+         3.203
+        ],
+        [
+         0.9,
+         3.695
+        ],
+        [
+         0.94,
+         4.138
+        ],
+        [
+         0.97,
+         4.516
+        ],
+        [
+         0.99,
+         4.811
+        ],
+        [
+         1,
+         5
+        ]
+       ],
+       "mode": "curve"
+      }
+     ],
+     "marks": [
+      {
+       "x": 0.883,
+       "y": -5.31,
+       "text": "E1"
       },
-      "covers": [
-        "9.5.A.3",
-        "9.5.A.4"
-      ]
-    },
-    {
-      "heading": "Temperature changes K by changing ΔG°",
-      "body": "<p>ΔG° is not a constant of the reaction: by ΔG° = ΔH° − TΔS° it depends on temperature, so K does too. To find K at a new temperature, find ΔG° at that temperature first, then use ΔG° = −RT ln K with the same T.</p><p>Ammonia synthesis, N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g), has ΔH° = −92.2 kJ/mol and ΔS° = −198.7 J/(mol·K). The table shows the result: favored with a large K at 298 K, but by 500 K the −TΔS° term has overtaken ΔH°, ΔG° is positive and K &lt; 1.</p><p>Why does this agree with Le Châtelier’s principle (Topic 7.9)? Divide both equations by −RT and combine them: ln K = −ΔH°/(RT) + ΔS°/R. The entropy term does not change with T; only the enthalpy term does. For an exothermic reaction (ΔH° &lt; 0), the first term is positive and shrinks as T rises, so K falls. For an endothermic reaction, K rises with T. That is exactly the Le Châtelier prediction, now derived from free energy.</p>",
-      "figures": [
-        {
-          "type": "table",
-          "alt": "Ammonia synthesis at three temperatures. At 298 K, ΔG° = −33.0 kJ/mol and K = 6 × 10^5. At 500 K, ΔG° = +7.2 kJ/mol and K = 0.18. At 700 K, ΔG° = +46.9 kJ/mol and K = 3.2 × 10^−4.",
-          "headers": [
-            "T (K)",
-            "ΔG° = ΔH° − TΔS° (kJ/mol)",
-            "K = e<sup>−ΔG°/RT</sup>"
-          ],
-          "rows": [
-            [
-              "298",
-              "−33.0",
-              "6 × 10<sup>5</sup>"
-            ],
-            [
-              "500",
-              "+7.2",
-              "0.18"
-            ],
-            [
-              "700",
-              "+46.9",
-              "3.2 × 10<sup>−4</sup>"
-            ]
-          ],
-          "caption": "N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub>, using ΔH° = −92.2 kJ/mol and ΔS° = −198.7 J/(mol·K) at every temperature."
-        }
-      ],
-      "covers": [
-        "9.5.A.1",
-        "9.5.A.2"
-      ]
-    },
-    {
-      "heading": "ΔG° is fixed; the direction of a real mixture depends on Q",
-      "body": "<p>ΔG° describes one particular comparison: products versus reactants, all in their standard states (which means Q = 1). A real mixture can have any composition, and which way it moves depends on where it sits on the free-energy curve, not on ΔG° alone.</p><p>The free-energy change for a mixture with reaction quotient Q is ΔG = ΔG° + RT ln Q, which can be rewritten as ΔG = RT ln(Q/K) (substitute ΔG° = −RT ln K). This form is not on the equation sheet and you will not calculate with it, but it makes the rule from Unit 7 obvious:</p><ul><li>Q &lt; K: Q/K &lt; 1, so ΔG &lt; 0 and the reaction proceeds forward.</li><li>Q &gt; K: ΔG &gt; 0 and the reaction proceeds in reverse.</li><li>Q = K: ΔG = 0; the mixture is at equilibrium, at the bottom of the curve.</li></ul><p>So a reaction with ΔG° &gt; 0 can still run forward, if you start with Q &lt; K. Put pure acetic acid in water: there is no acetate yet, Q = 0, and ionization proceeds forward (until Q = K<sub>a</sub>) even though ΔG° = +27 kJ/mol. And a reaction with ΔG° &lt; 0 runs backward if a mixture starts with Q &gt; K.</p>",
-      "callout": {
-        "kind": "warning",
-        "text": "ΔG° tells where equilibrium lies; Q compared with K tells which way a particular mixture moves to get there."
+      {
+       "x": 0.5,
+       "y": -1.72,
+       "text": "E2"
       },
-      "covers": [
-        "9.5.A.1"
-      ]
-    }
-  ],
-  "equations": [
+      {
+       "x": 0.117,
+       "y": -0.31,
+       "text": "E3"
+      }
+     ],
+     "grid": true
+    },
     {
-      "name": "Free energy and the equilibrium constant",
-      "eq": "ΔG° = −RT ln K, equivalently K = e<sup>−ΔG°/RT</sup>",
-      "meaning": "ΔG° = standard free-energy change of the reaction as written (J/mol<sub>rxn</sub>); R = 8.314 J/(mol·K); T = temperature (K); K = equilibrium constant for the same equation (no units on the AP exam); ln = natural logarithm",
-      "why": "<p><b>Step 1: free energy depends on concentration, through entropy.</b> Think of one mole of a gas. If it spreads into ten times the volume, each molecule has ten times as many places to be, so the gas is more dispersed and its entropy rises (Topic 9.1). Counting arrangements gives the size of that rise: R ln 10 = 19.1 J/(mol·K) for a tenfold expansion. At 298 K that lowers the free energy (G = H − TS; H of an ideal gas does not change) by T × R ln 10 = 5.7 kJ/mol. In general, a substance at pressure P (or concentration c) has G = G° + RT ln P (or RT ln c), where G° is its value in the standard state (1 atm or 1 M). Dilute is lower in G; concentrated is higher.</p><p><b>Step 2: add up for a reaction.</b> ΔG is G(products) − G(reactants), each multiplied by its coefficient. The G° parts add up to ΔG°. The RT ln terms add up to RT ln Q, because adding logarithms multiplies their arguments, coefficients become exponents, and reactants end up in the denominator. So ΔG = ΔG° + RT ln Q.</p><p><b>Step 3: equilibrium is the bottom of the curve.</b> At the minimum of the free-energy curve, a tiny bit more reaction in either direction does not lower G, so ΔG = 0, and at that point Q = K. Substituting: 0 = ΔG° + RT ln K, so <b>ΔG° = −RT ln K</b>. Solving for K: ln K = −ΔG°/RT, and K = e<sup>−ΔG°/RT</sup>.</p><p>The graph shows Step 2 for a reaction with ΔG° = −10 kJ/mol at 298 K. ΔG is a straight line in log Q. At Q = 1 (log Q = 0), ΔG = ΔG°. ΔG reaches zero where Q = K = 57 (log Q = 1.75). Mixtures to the left (Q &lt; K) have ΔG &lt; 0 and react forward; mixtures to the right react in reverse.</p>",
-      "figures": [
+     "type": "particles",
+     "alt": "Three boxes showing equilibrium mixtures of A and B (circles labeled A and B) with 16 molecules each. For ΔG° = −5 kJ/mol: 2 A and 14 B. For ΔG° = 0: 8 A and 8 B. For ΔG° = +5 kJ/mol: 14 A and 2 B. Every box contains both A and B.",
+     "atoms": {
+      "A": {
+       "label": "A",
+       "size": 0.8,
+       "tone": 1
+      },
+      "B": {
+       "label": "B",
+       "size": 0.8,
+       "tone": 3
+      }
+     },
+     "boxes": [
+      {
+       "title": "ΔG° = −5 kJ/mol (K = 7.5)",
+       "layout": "gas",
+       "items": [
         {
-          "type": "xy",
-          "alt": "ΔG versus log Q for a reaction with ΔG° = −10 kJ/mol at 298 K. A straight line rising to the right: at log Q = −2, ΔG = −21.4 kJ/mol; at log Q = 0, ΔG = −10 kJ/mol, marked ΔG°; ΔG crosses zero at log Q = 1.75, marked Q = K; at log Q = 4, ΔG = +12.8 kJ/mol.",
-          "xLabel": "log Q",
-          "yLabel": "ΔG (kJ/mol)",
-          "x": {
-            "min": -2,
-            "max": 4,
-            "ticks": [
-              -2,
-              -1,
-              0,
-              1,
-              2,
-              3,
-              4
-            ]
-          },
-          "y": {
-            "min": -25,
-            "max": 15,
-            "ticks": [
-              -25,
-              -20,
-              -15,
-              -10,
-              -5,
-              0,
-              5,
-              10,
-              15
-            ]
-          },
-          "series": [
-            {
-              "pts": [
-                [
-                  -2,
-                  -21.41
-                ],
-                [
-                  -1,
-                  -15.705
-                ],
-                [
-                  0,
-                  -10.0
-                ],
-                [
-                  1,
-                  -4.295
-                ],
-                [
-                  2,
-                  1.41
-                ],
-                [
-                  3,
-                  7.114
-                ],
-                [
-                  4,
-                  12.819
-                ]
-              ],
-              "mode": "line"
-            }
-          ],
-          "marks": [
-            {
-              "x": 0,
-              "y": -10,
-              "text": "ΔG°"
-            },
-            {
-              "x": 1.75,
-              "y": 0,
-              "text": "Q = K"
-            }
-          ],
-          "grid": true
+         "mol": [
+          "A"
+         ],
+         "n": 2
+        },
+        {
+         "mol": [
+          "B"
+         ],
+         "n": 14
         }
-      ],
-      "when": "Use it for any reaction at any temperature, as long as ΔG° and K refer to the same balanced equation and the same temperature. ΔG° must be in J/mol to match R = 8.314 J/(mol·K). It describes the equilibrium position, not the rate, and not the direction of a nonstandard mixture (use Q versus K for that).",
-      "forms": [
-        "K = e<sup>−ΔG°/RT</sup>",
-        "ln K = −ΔG°/(RT)",
-        "ΔG° = −RT ln K",
-        "T = −ΔG°/(R ln K)"
-      ],
-      "setups": [
+       ]
+      },
+      {
+       "title": "ΔG° = 0 (K = 1)",
+       "layout": "gas",
+       "items": [
         {
-          "situation": "<p>Find K at 298 K for a reaction with ΔG° = −10.0 kJ/mol.</p>",
-          "setup": "<p>ΔG° = −10.0 kJ/mol = −10,000 J/mol</p><p>ln K = −(−10,000 J/mol)/[(8.314 J/(mol·K))(298 K)] = 4.04</p><p>K = e<sup>4.04</sup></p>",
-          "result": "K ≈ 57 (ΔG° &lt; 0 and K &gt; 1, as expected)"
+         "mol": [
+          "A"
+         ],
+         "n": 8
         },
         {
-          "situation": "<p>Acetic acid has K<sub>a</sub> = 1.8 × 10<sup>−5</sup> at 298 K. Find ΔG° for CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq).</p>",
-          "setup": "ΔG° = −(8.314 J/(mol·K))(298 K) ln(1.8 × 10<sup>−5</sup>) = −(2478 J/mol)(−10.93)",
-          "result": "ΔG° = +2.71 × 10<sup>4</sup> J/mol = +27.1 kJ/mol (K &lt; 1, so ΔG° &gt; 0)"
-        },
-        {
-          "situation": "<p>Solubility: AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq), K<sub>sp</sub> = 1.8 × 10<sup>−10</sup> at 298 K. Find ΔG° of dissolving.</p>",
-          "setup": "ΔG° = −(8.314)(298) ln(1.8 × 10<sup>−10</sup>) J/mol",
-          "result": "ΔG° = +55.6 kJ/mol: dissolving is not favored, and only a tiny amount dissolves"
-        },
-        {
-          "situation": "<p>Working backward: what ΔG° at 298 K would give K = 1.0 × 10<sup>3</sup>?</p>",
-          "setup": "ΔG° = −(8.314 J/(mol·K))(298 K) ln(1.0 × 10<sup>3</sup>) = −(2478 J/mol)(6.91)",
-          "result": "ΔG° = −1.71 × 10<sup>4</sup> J/mol = −17.1 kJ/mol"
-        },
-        {
-          "situation": "<p>From formation data: N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) at 298 K, with ΔG°<sub>f</sub>(NO<sub>2</sub>) = +51.3 kJ/mol and ΔG°<sub>f</sub>(N<sub>2</sub>O<sub>4</sub>) = +97.9 kJ/mol. Find K<sub>p</sub>.</p>",
-          "setup": "<p>ΔG° = 2(51.3) − 97.9 = +4.7 kJ/mol = +4700 J/mol</p><p>ln K = −4700/[(8.314)(298)] = −1.90; K = e<sup>−1.90</sup></p>",
-          "result": "K<sub>p</sub> ≈ 0.15"
-        },
-        {
-          "situation": "<p>A unit-trap check: a student leaves ΔG° = −10.0 kJ/mol in kJ and computes e<sup>10.0/(8.314 × 298)</sup>. What K does that give, and why is it obviously wrong?</p>",
-          "setup": "e<sup>10.0/2478</sup> = e<sup>0.00404</sup>",
-          "result": "1.004, which would mean ΔG° ≈ 0; with joules the correct K is 57"
+         "mol": [
+          "B"
+         ],
+         "n": 8
         }
-      ]
-    },
-    {
-      "name": "Estimating K from ΔG° at 298 K",
-      "eq": "log K ≈ −ΔG°/(5.7 kJ/mol) at 298 K",
-      "meaning": "log K = base-10 logarithm of K (the power of ten); ΔG° in kJ/mol; 5.7 kJ/mol = 2.303RT at 298 K",
-      "why": "<p>Start from ln K = −ΔG°/(RT). A natural log is converted to a base-10 log by ln K = 2.303 log K (because ln 10 = 2.303). So 2.303 log K = −ΔG°/(RT), and log K = −ΔG°/(2.303RT).</p><p>At 298 K, 2.303RT = 2.303 × (8.314 J/(mol·K)) × (298 K) = 5705 J/mol ≈ 5.7 kJ/mol. That gives a ready-made rule: <b>each 5.7 kJ/mol of ΔG° changes K by a factor of 10</b>, larger for negative ΔG°, smaller for positive. Because log K is proportional to ΔG°, the graph of log K versus ΔG° (in the lesson above) is a straight line through log K = 0, ΔG° = 0.</p><p>Notice that 5.7 kJ/mol is the same number found for the entropy of a tenfold dilution in the derivation above: a factor of 10 in concentration and a factor of 10 in K are worth the same free energy, which is no coincidence.</p>",
-      "when": "Use it for quick estimates and for ranking K values at 298 K. At another temperature the factor is 2.303RT at that temperature (about 13.4 kJ/mol at 700 K). For a precise value, use ΔG° = −RT ln K.",
-      "forms": [
-        "ΔG° ≈ −(5.7 kJ/mol) × log K",
-        "K ≈ 10<sup>−ΔG°/(5.7 kJ/mol)</sup>"
-      ],
-      "setups": [
+       ]
+      },
+      {
+       "title": "ΔG° = +5 kJ/mol (K = 0.13)",
+       "layout": "gas",
+       "items": [
         {
-          "situation": "<p>Estimate K for a reaction with ΔG° = −34 kJ/mol at 298 K.</p>",
-          "setup": "log K ≈ −(−34)/5.7 ≈ +6",
-          "result": "K ≈ 10<sup>6</sup>"
+         "mol": [
+          "A"
+         ],
+         "n": 14
         },
         {
-          "situation": "<p>Estimate K for ΔG° = +17 kJ/mol at 298 K.</p>",
-          "setup": "log K ≈ −(+17)/5.7 ≈ −3",
-          "result": "K ≈ 10<sup>−3</sup>"
-        },
-        {
-          "situation": "<p>A salt has K<sub>sp</sub> ≈ 10<sup>−10</sup>. Estimate ΔG° of dissolving at 298 K.</p>",
-          "setup": "ΔG° ≈ −(5.7 kJ/mol)(−10)",
-          "result": "ΔG° ≈ +57 kJ/mol"
-        },
-        {
-          "situation": "<p>Which reaction has K closest to 1: ΔG° = −45 kJ/mol, +3 kJ/mol or +60 kJ/mol?</p>",
-          "setup": "|ΔG°|/5.7: 45/5.7 ≈ 7.9; 3/5.7 ≈ 0.5; 60/5.7 ≈ 10.5 powers of ten from 1",
-          "result": "ΔG° = +3 kJ/mol (K ≈ 0.3); the others give K ≈ 8 × 10<sup>7</sup> and 3 × 10<sup>−11</sup>"
-        },
-        {
-          "situation": "<p>Two reactions at 298 K have ΔG° values that differ by 11.4 kJ/mol. By what factor do their K values differ?</p>",
-          "setup": "11.4/5.7 = 2 powers of ten",
-          "result": "a factor of about 100 (the more negative ΔG° has the larger K)"
+         "mol": [
+          "B"
+         ],
+         "n": 2
         }
-      ]
-    },
-    {
-      "name": "K at another temperature: combining two equations",
-      "eq": "ΔG°<sub>T</sub> = ΔH° − TΔS°, then K<sub>T</sub> = e<sup>−ΔG°<sub>T</sub>/RT</sup>",
-      "meaning": "ΔH° (kJ/mol) and ΔS° (J/(mol·K), convert to kJ/(mol·K)) are treated as constant; T = the new temperature (K), used in both steps; ΔG°<sub>T</sub> = standard free-energy change at that temperature (convert to J/mol for the second step)",
-      "why": "<p>ΔG° values from ΔG°<sub>f</sub> tables are for 298 K. ΔH° and ΔS° change only a little with temperature, but the TΔS° term changes a lot, because T multiplies it. So the reliable route to K at a new temperature is to recompute ΔG° at that temperature from ΔH° and ΔS°, then convert to K with the same T.</p><p>Combining the two equations shows the pattern in one line: −RT ln K = ΔH° − TΔS°, so ln K = −ΔH°/(RT) + ΔS°/R. Only the first term depends on T. If ΔH° &lt; 0, raising T makes that positive term smaller, so K decreases. If ΔH° &gt; 0, raising T makes the negative term smaller, so K increases. This is Le Châtelier’s rule for temperature (Topic 7.9), derived rather than memorized.</p>",
-      "when": "Use it when ΔH° and ΔS° are given and K (or favorability) is wanted at a temperature other than 298 K. It assumes ΔH° and ΔS° are roughly constant over the temperature range, which is the AP assumption.",
-      "forms": [
-        "ln K = −ΔH°/(RT) + ΔS°/R",
-        "K = 1 (ΔG° = 0) at T = ΔH°/ΔS°"
-      ],
-      "setups": [
-        {
-          "situation": "<p>N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub>: ΔH° = −92.2 kJ/mol, ΔS° = −198.7 J/(mol·K). Find K at 700 K.</p>",
-          "setup": "<p>ΔG° = −92.2 − (700)(−0.1987) = +46.9 kJ/mol = +46,900 J/mol</p><p>ln K = −46,900/[(8.314)(700)] = −8.06</p>",
-          "result": "K ≈ 3.2 × 10<sup>−4</sup> (compare about 6 × 10<sup>5</sup> at 298 K)"
-        },
-        {
-          "situation": "<p>CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g): ΔH° = +178.3 kJ/mol, ΔS° = +160.2 J/(mol·K). Find K<sub>p</sub> (= P<sub>CO<sub>2</sub></sub>) at 298 K.</p>",
-          "setup": "<p>ΔG° = 178.3 − (298)(0.1602) = +130.6 kJ/mol</p><p>so K = e<sup>−130,600/[(8.314)(298)]</sup></p>",
-          "result": "K<sub>p</sub> ≈ 1 × 10<sup>−23</sup>: limestone does not decompose at room temperature"
-        },
-        {
-          "situation": "<p>The same CaCO<sub>3</sub> decomposition at 1200 K: find K<sub>p</sub>.</p>",
-          "setup": "<p>ΔG° = 178.3 − (1200)(0.1602) = −13.9 kJ/mol</p><p>ln K = 13,900/[(8.314)(1200)] = 1.40</p>",
-          "result": "K<sub>p</sub> ≈ 4.0 (an equilibrium CO<sub>2</sub> pressure of about 4 atm)"
-        },
-        {
-          "situation": "<p>At what temperature does the CaCO<sub>3</sub> decomposition have K = 1?</p>",
-          "setup": "K = 1 when ΔG° = 0: T = ΔH°/ΔS° = 178.3 kJ/mol ÷ 0.1602 kJ/(mol·K)",
-          "result": "T ≈ 1113 K"
-        }
-      ]
+       ]
+      }
+     ]
     }
-  ],
-  "terms": [
+   ],
+   "callout": {
+    "kind": "key",
+    "text": "A reaction rolls downhill in free energy to the minimum of the curve; that minimum is the equilibrium mixture, and ΔG° decides where it lies."
+   },
+   "covers": [
+    "9.5.A.1",
+    "9.5.A.4"
+   ]
+  },
+  {
+   "heading": "Sign of ΔG° ↔ size of K",
+   "body": "<p>The picture gives three rules that the exam uses constantly:</p><ul><li><b>ΔG° &lt; 0 ↔ K &gt; 1.</b> Products are favored at equilibrium. This is exactly what <b>thermodynamically favored</b> means: under standard conditions, the equilibrium mixture contains more products than reactants (in the sense of the K expression).</li><li><b>ΔG° = 0 ↔ K = 1.</b> Neither side is favored.</li><li><b>ΔG° &gt; 0 ↔ K &lt; 1.</b> Reactants are favored at equilibrium. The reaction is not thermodynamically favored, and the reverse reaction is.</li></ul><p>Notice what the third rule does <i>not</i> say. K &lt; 1 is still bigger than zero, because, for reactions in solution or in the gas phase, the minimum of the free-energy curve is never exactly at the end: mixing in even a little product always lowers G. So a reaction with ΔG° &gt; 0 still forms <i>some</i> product; there is just not much of it at equilibrium. Acetic acid, with ΔG° = +27 kJ/mol for ionization and K<sub>a</sub> = 1.8 × 10<sup>−5</sup>, ionizes only slightly, which is why it is a weak acid rather than no acid at all.</p><p>And remember Topic 9.4: these statements describe the equilibrium position, not the speed of getting there.</p>",
+   "figures": [
     {
-      "term": "standard state",
-      "def": "The reference condition for ΔG°: gases at 1 atm, solutes at 1 M, pure solids and liquids, at the stated temperature; a mixture with every species in its standard state has Q = 1."
-    },
-    {
-      "term": "standard free-energy change (ΔG°)",
-      "def": "The difference in free energy between the products and the reactants of a balanced equation, each in its standard state, at a given temperature (kJ/mol<sub>rxn</sub>)."
-    },
-    {
-      "term": "thermodynamically favored",
-      "def": "ΔG° &lt; 0, equivalently K &gt; 1: products are favored at equilibrium under standard conditions. It says nothing about rate."
-    },
-    {
-      "term": "equilibrium constant (K)",
-      "def": "The value of the reaction quotient when the system is at equilibrium at a given temperature; related to ΔG° by ΔG° = −RT ln K."
-    },
-    {
-      "term": "reaction quotient (Q)",
-      "def": "The same expression as K evaluated with the current concentrations or pressures; Q &lt; K means the reaction proceeds forward, Q &gt; K in reverse."
-    },
-    {
-      "term": "RT",
-      "def": "The gas constant times the kelvin temperature; about 2.5 kJ/mol at 298 K, the energy scale against which ΔG° is judged large or small."
-    },
-    {
-      "term": "natural logarithm (ln)",
-      "def": "The logarithm to base e (2.718…); ln x = 2.303 log x. ΔG° = −RT ln K uses ln, not log."
-    },
-    {
-      "term": "extent of reaction",
-      "def": "How far a reaction has proceeded from pure reactants (0) toward pure products (1); the free energy of the mixture is lowest at the equilibrium extent."
+     "type": "table",
+     "alt": "Summary of the connection. ΔG° negative: K greater than 1, products favored at equilibrium, thermodynamically favored. ΔG° zero: K equal to 1, neither favored. ΔG° positive: K less than 1 but greater than 0, reactants favored, not thermodynamically favored but some product still forms.",
+     "headers": [
+      "ΔG°",
+      "K",
+      "At equilibrium",
+      "Thermodynamically favored?"
+     ],
+     "rows": [
+      [
+       "&lt; 0",
+       "&gt; 1",
+       "products favored",
+       "yes"
+      ],
+      [
+       "= 0",
+       "= 1",
+       "neither side favored",
+       "neither direction"
+      ],
+      [
+       "&gt; 0",
+       "&lt; 1 (but &gt; 0)",
+       "reactants favored; some product forms",
+       "no (the reverse is)"
+      ]
+     ]
     }
-  ],
-  "examples": [
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "“Not thermodynamically favored” (ΔG° &gt; 0) does not mean “no reaction”. It means K &lt; 1: a small amount of product at equilibrium."
+   },
+   "covers": [
+    "9.5.A.1",
+    "9.5.A.4"
+   ]
+  },
+  {
+   "heading": "The bridge equation: ΔG° = −RT ln K",
+   "body": "<p>The exact connection is</p><p><b>ΔG° = −RT ln K</b>, or, solved for K, <b>K = e<sup>−ΔG°/RT</sup></b></p><p>ΔG° = −RT ln K is on the AP equation sheet; the K form is the same equation solved for K. The equations section below derives it step by step. Three things to notice before you use them:</p><ul><li><b>Units.</b> R = 8.314 J/(mol·K), so ΔG° must be in <i>joules</i> per mole and T in kelvins. ΔG° tables give kJ/mol: multiply by 1000 first.</li><li><b>Natural log.</b> “ln” is log base e. Using log base 10 by mistake gives the wrong K.</li><li><b>The minus sign carries the logic.</b> If ΔG° is negative, −ΔG°/RT is positive, so ln K &gt; 0 and K &gt; 1. If ΔG° is positive, ln K &lt; 0 and K &lt; 1. If ΔG° = 0, ln K = 0 and K = e<sup>0</sup> = 1. The three rules of the previous section are built into the equation.</li></ul><p>The K here is the equilibrium constant written for the equation exactly as given, with the same coefficients as the ΔG°: concentrations for solutes, partial pressures in atm for gases, pure solids and liquids left out. So for a reaction of gases it is K<sub>p</sub> (pressures in atm, because the standard state of a gas is 1 atm), and for a reaction in solution it is the concentration constant: K<sub>c</sub>, K<sub>a</sub>, K<sub>b</sub> or K<sub>sp</sub>, whatever kind of reaction ΔG° describes.</p>",
+   "covers": [
+    "9.5.A.2"
+   ]
+  },
+  {
+   "heading": "RT: the yardstick for “big” and “small”",
+   "body": "<p>Look at the exponent in K = e<sup>−ΔG°/RT</sup>. What matters is not ΔG° by itself but ΔG° <i>compared with RT</i>. At 298 K,</p><p>RT = (8.314 J/(mol·K))(298 K) = 2478 J/mol ≈ 2.5 kJ/mol.</p><p>RT is roughly the typical thermal energy available per mole of particles at that temperature. A free-energy difference of one or two RT can be bridged easily by random thermal motion, so both sides stay well populated. A difference of tens of RT cannot, so one side wins overwhelmingly.</p><ul><li>If |ΔG°| is small compared with RT (within a few kJ/mol of zero at 298 K), the exponent is small and K is close to 1: ΔG° = −2 kJ/mol gives K ≈ 2.2; +2 kJ/mol gives K ≈ 0.45.</li><li>If |ΔG°| is much larger than RT (tens of kJ/mol), K is far from 1: −50 kJ/mol gives K ≈ 6 × 10<sup>8</sup>; +50 kJ/mol gives K ≈ 2 × 10<sup>−9</sup>.</li></ul><p>Because ΔG° sits in an exponent, K changes by a constant <i>factor</i> for each equal step in ΔG°. Plot log K against ΔG° and you get a straight line: every 5.7 kJ/mol multiplies or divides K by 10 at 298 K.</p>",
+   "figures": [
     {
-      "title": "From formation data to K: the N<sub>2</sub>O<sub>4</sub>–NO<sub>2</sub> equilibrium",
-      "problem": "<p>For N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) at 298 K, ΔG°<sub>f</sub>(NO<sub>2</sub>) = +51.3 kJ/mol and ΔG°<sub>f</sub>(N<sub>2</sub>O<sub>4</sub>) = +97.9 kJ/mol. (a) Calculate ΔG°. (b) Calculate K<sub>p</sub>. (c) Is the forward reaction thermodynamically favored? Does a sample of N<sub>2</sub>O<sub>4</sub> at 298 K form any NO<sub>2</sub>?</p>",
-      "steps": [
-        "<p>What do I know? Formation free energies. What do I need? K. Which relationships connect them? First ΔG°<sub>rxn</sub> = ΣΔG°<sub>f</sub>(products) − ΣΔG°<sub>f</sub>(reactants), then ΔG° = −RT ln K.</p>",
-        "<p>(a) ΔG° = 2(+51.3) − (+97.9) = 102.6 − 97.9 = +4.7 kJ/mol<sub>rxn</sub>.</p>",
-        "<p>(b) Convert to joules so the units match R: +4.7 kJ/mol = +4700 J/mol.</p>",
-        "<p>ln K = −ΔG°/(RT) = −(4700 J/mol)/[(8.314 J/(mol·K))(298 K)] = −1.90.</p>",
-        "<p>K<sub>p</sub> = e<sup>−1.90</sup> = 0.15.</p>",
-        "<p>(c) ΔG° &gt; 0, so the forward reaction is not thermodynamically favored: K &lt; 1 and N<sub>2</sub>O<sub>4</sub> is favored at equilibrium. But ΔG° is only about 2 RT, so K is not far below 1, and K &gt; 0. Starting from pure N<sub>2</sub>O<sub>4</sub>, Q = 0 &lt; K, so a noticeable amount of brown NO<sub>2</sub> forms until Q = K.</p>"
-      ],
-      "answer": "ΔG° = +4.7 kJ/mol, K<sub>p</sub> ≈ 0.15; not favored (K &lt; 1), but K is close enough to 1 that a significant amount of NO<sub>2</sub> forms."
-    },
-    {
-      "title": "Estimating and ranking K without a calculator",
-      "problem": "<p>Three reactions at 298 K have ΔG° = −45 kJ/mol (reaction 1), +3 kJ/mol (reaction 2) and +60 kJ/mol (reaction 3). (a) Which have K &gt; 1? (b) Rank the K values from largest to smallest. (c) Estimate each K to the nearest power of ten.</p>",
-      "steps": [
-        "<p>(a) Sign rule: ΔG° &lt; 0 ↔ K &gt; 1. Only reaction 1 has K &gt; 1. Reactions 2 and 3 have K &lt; 1.</p>",
-        "<p>(b) K = e<sup>−ΔG°/RT</sup> decreases as ΔG° increases, so the most negative ΔG° gives the largest K: K<sub>1</sub> &gt; K<sub>2</sub> &gt; K<sub>3</sub>.</p>",
-        "<p>(c) Use about 5.7 kJ/mol per power of ten at 298 K. Reaction 1: 45/5.7 ≈ 8, so K<sub>1</sub> ≈ 10<sup>8</sup>.</p>",
-        "<p>Reaction 2: 3/5.7 ≈ 0.5, so K<sub>2</sub> ≈ 10<sup>−0.5</sup> ≈ 0.3: close to 1, because ΔG° is only about RT.</p>",
-        "<p>Reaction 3: 60/5.7 ≈ 10.5, so K<sub>3</sub> ≈ 10<sup>−10</sup> to 10<sup>−11</sup>: products barely form.</p>",
-        "<p>Check with the full equation for reaction 1: e<sup>45,000/2478</sup> = 7.7 × 10<sup>7</sup>, about 10<sup>8</sup>. The estimate works.</p>"
-      ],
-      "answer": "Only reaction 1 has K &gt; 1; K<sub>1</sub> (≈ 10<sup>8</sup>) &gt; K<sub>2</sub> (≈ 0.3) &gt; K<sub>3</sub> (≈ 3 × 10<sup>−11</sup>)."
-    },
-    {
-      "title": "“Not favored” is not “does not happen” (free-response style)",
-      "problem": "<p>For HF(aq) + H<sub>2</sub>O(l) ⇌ F<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq), K<sub>a</sub> = 6.8 × 10<sup>−4</sup> at 298 K. (a) Calculate ΔG°. (b) A student says, “Since ΔG° is positive, HF does not ionize at all when it is dissolved in water.” Explain why the claim is incorrect.</p>",
-      "steps": [
-        "<p>(a) ΔG° = −RT ln K = −(8.314 J/(mol·K))(298 K) ln(6.8 × 10<sup>−4</sup>) = −(2478 J/mol)(−7.29) = +1.81 × 10<sup>4</sup> J/mol = +18.1 kJ/mol.</p>",
-        "<p>(b) Claim: the student is incorrect; HF does ionize, to a small extent.</p>",
-        "<p>Evidence: ΔG° &gt; 0 corresponds to K<sub>a</sub> &lt; 1, but K<sub>a</sub> = 6.8 × 10<sup>−4</sup> is greater than zero, so the equilibrium mixture contains some F<sup>−</sup> and H<sub>3</sub>O<sup>+</sup>.</p>",
-        "<p>Reasoning: when HF is first dissolved, there is essentially no F<sup>−</sup>, so Q ≈ 0 &lt; K<sub>a</sub> and the forward reaction proceeds until Q = K<sub>a</sub>. A positive ΔG° means only that reactants are favored at equilibrium (HF is a weak acid), not that no products form.</p>"
-      ],
-      "answer": "ΔG° = +18.1 kJ/mol; HF still ionizes slightly, because K<sub>a</sub> &gt; 0 and Q &lt; K<sub>a</sub> when it is first dissolved."
-    },
-    {
-      "title": "K at high temperature: decomposing limestone",
-      "problem": "<p>For CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g), ΔH° = +178.3 kJ/mol and ΔS° = +160.2 J/(mol·K). Assume they do not change with temperature. (a) Calculate K<sub>p</sub> at 1200 K. (b) Explain, in terms of ΔH° and ΔS°, why K is much larger at 1200 K than at 298 K.</p>",
-      "steps": [
-        "<p>What do I need? K at 1200 K. Which relationships? ΔG° at 1200 K from ΔH° − TΔS°, then K from ΔG° = −RT ln K, using T = 1200 K in both.</p>",
-        "<p>Convert ΔS° to kJ: +0.1602 kJ/(mol·K). ΔG° = 178.3 − (1200)(0.1602) = 178.3 − 192.2 = −13.9 kJ/mol.</p>",
-        "<p>Convert to joules: −13,900 J/mol. ln K = −(−13,900)/[(8.314)(1200)] = 1.40.</p>",
-        "<p>K<sub>p</sub> = e<sup>1.40</sup> = 4.0. Since CaCO<sub>3</sub> and CaO are solids, K<sub>p</sub> = P<sub>CO<sub>2</sub></sub>: the equilibrium CO<sub>2</sub> pressure is about 4.0 atm.</p>",
-        "<p>(b) ΔS° &gt; 0 because a gas is produced from a solid, so the −TΔS° term is negative and grows in size as T increases. At 298 K the positive ΔH° dominates (ΔG° = +130.6 kJ/mol, K ≈ 10<sup>−23</sup>); at 1200 K, TΔS° (192.2 kJ/mol) exceeds ΔH° (178.3 kJ/mol), so ΔG° &lt; 0 and K &gt; 1.</p>"
-      ],
-      "answer": "K<sub>p</sub> ≈ 4.0 at 1200 K, because TΔS° outweighs the positive ΔH° at high temperature."
+     "type": "xy",
+     "alt": "Graph of log K versus ΔG° at 298 K. The points lie on a straight line with a negative slope through the origin: ΔG° = −40 kJ/mol gives log K = 7.0; −20 gives 3.5; −10 gives 1.75; 0 gives 0; +10 gives −1.75; +20 gives −3.5; +40 gives −7.0.",
+     "xLabel": "ΔG° (kJ/mol)",
+     "yLabel": "log K",
+     "x": {
+      "min": -40,
+      "max": 40,
+      "ticks": [
+       -40,
+       -30,
+       -20,
+       -10,
+       0,
+       10,
+       20,
+       30,
+       40
+      ]
+     },
+     "y": {
+      "min": -8,
+      "max": 8,
+      "ticks": [
+       -8,
+       -6,
+       -4,
+       -2,
+       0,
+       2,
+       4,
+       6,
+       8
+      ]
+     },
+     "series": [
+      {
+       "pts": [
+        [
+         -40,
+         7.012
+        ],
+        [
+         -30,
+         5.259
+        ],
+        [
+         -20,
+         3.506
+        ],
+        [
+         -10,
+         1.753
+        ],
+        [
+         0,
+         0.0
+        ],
+        [
+         10,
+         -1.753
+        ],
+        [
+         20,
+         -3.506
+        ],
+        [
+         30,
+         -5.259
+        ],
+        [
+         40,
+         -7.012
+        ]
+       ],
+       "mode": "line+points"
+      }
+     ],
+     "marks": [
+      {
+       "x": 0,
+       "y": 0,
+       "text": "K = 1"
+      }
+     ],
+     "grid": true
     }
-  ],
-  "mistakes": [
+   ],
+   "covers": [
+    "9.5.A.3"
+   ]
+  },
+  {
+   "heading": "Estimating K without a calculator",
+   "body": "<p>Many questions only ask whether K is greater or less than 1, or roughly how large it is. Use the straight line from the previous section.</p><ol><li><b>Sign first.</b> Negative ΔG° → K &gt; 1. Positive ΔG° → K &lt; 1.</li><li><b>Size next.</b> At 298 K, divide |ΔG°| by about 5.7 kJ/mol: that is the number of powers of ten by which K differs from 1.</li></ol><p>Examples: ΔG° = −34 kJ/mol → 34/5.7 ≈ 6, so K ≈ 10<sup>6</sup>. ΔG° = +17 kJ/mol → 17/5.7 ≈ 3, so K ≈ 10<sup>−3</sup>. ΔG° = −1 kJ/mol → less than one power of ten, so K is close to 1 (actually 1.5).</p><p>The table shows the pattern; notice how fast K runs away from 1 once |ΔG°| passes about 10 kJ/mol.</p>",
+   "figures": [
     {
-      "wrong": "Using ΔG° in kJ/mol with R = 8.314 J/(mol·K), which gives K ≈ 1 for almost any reaction.",
-      "right": "Convert ΔG° to J/mol (× 1000) before dividing by RT, or use R = 0.008314 kJ/(mol·K)."
-    },
-    {
-      "wrong": "Dropping the minus sign: K = e<sup>ΔG°/RT</sup>.",
-      "right": "K = e<sup>−ΔG°/RT</sup>. Check: a negative ΔG° must give K &gt; 1."
-    },
-    {
-      "wrong": "Using log (base 10) where the equation has ln.",
-      "right": "ΔG° = −RT ln K uses the natural log; if you work in base 10, include the factor 2.303."
-    },
-    {
-      "wrong": "Using the Celsius temperature for T.",
-      "right": "T must be in kelvins (K = °C + 273)."
-    },
-    {
-      "wrong": "ΔG° &gt; 0, so the reaction does not happen at all.",
-      "right": "ΔG° &gt; 0 means K &lt; 1, not K = 0: some product forms, and a mixture with Q &lt; K still reacts forward."
-    },
-    {
-      "wrong": "ΔG° tells which way any given mixture will shift.",
-      "right": "ΔG° describes standard conditions (Q = 1). For an actual mixture, compare Q with K."
-    },
-    {
-      "wrong": "Using ΔG° calculated at 298 K to find K at 700 K.",
-      "right": "Recalculate ΔG° at 700 K with ΔH° − TΔS°, then use T = 700 K in ΔG° = −RT ln K too."
-    },
-    {
-      "wrong": "A large negative ΔG° and a large K mean the reaction is fast.",
-      "right": "ΔG° and K describe the equilibrium position only; the rate depends on the activation energy (Topic 9.4)."
+     "type": "table",
+     "alt": "K at 298 K for several values of ΔG°: −40 kJ/mol gives 1 × 10^7; −20 gives 3 × 10^3; −10 gives 57; −5 gives 7.5; 0 gives 1; +5 gives 0.13; +10 gives 0.018; +20 gives 3 × 10^−4; +40 gives 1 × 10^−7.",
+     "headers": [
+      "ΔG° (kJ/mol)",
+      "K at 298 K",
+      "K compared with 1"
+     ],
+     "rows": [
+      [
+       "−40",
+       "1 × 10<sup>7</sup>",
+       "very large"
+      ],
+      [
+       "−20",
+       "3 × 10<sup>3</sup>",
+       "large"
+      ],
+      [
+       "−10",
+       "57",
+       "greater than 1"
+      ],
+      [
+       "−5",
+       "7.5",
+       "somewhat greater"
+      ],
+      [
+       "0",
+       "1",
+       "equal"
+      ],
+      [
+       "+5",
+       "0.13",
+       "somewhat less"
+      ],
+      [
+       "+10",
+       "0.018",
+       "less than 1"
+      ],
+      [
+       "+20",
+       "3 × 10<sup>−4</sup>",
+       "small"
+      ],
+      [
+       "+40",
+       "1 × 10<sup>−7</sup>",
+       "very small"
+      ]
+     ]
     }
-  ],
-  "details": [
-    "At 298 K, RT = 2.48 kJ/mol and 2.303RT = 5.71 kJ/mol: each 5.7 kJ/mol of ΔG° is a factor of 10 in K.",
-    "ΔG° = 0 gives K = 1 exactly, because e<sup>0</sup> = 1 (ln 1 = 0).",
-    "K is never zero and never infinite, so every reaction has some reactants and some products at equilibrium, even when one side is too small to measure.",
-    "The K in ΔG° = −RT ln K is for the equation exactly as written: double the equation and ΔG° doubles while K is squared; reverse it and ΔG° changes sign while K becomes 1/K.",
-    "Solids and pure liquids do not appear in K (or Q), but they are included in ΔG° through their ΔG°<sub>f</sub> values.",
-    "K values used with ΔG° = −RT ln K have no units on the AP exam; gases enter as partial pressures in atm and solutes as molarities.",
-    "ΔG° from a ΔG°<sub>f</sub> table is for 298 K only; K at another temperature needs ΔG° at that temperature.",
-    "For an exothermic reaction K decreases as T increases; for an endothermic reaction K increases. This follows from ln K = −ΔH°/(RT) + ΔS°/R.",
-    "“Thermodynamically favored” is a statement about K &gt; 1 under standard conditions, not about whether a particular mixture will react forward.",
-    "ΔG (no degree sign) applies to the actual mixture and is zero at equilibrium; ΔG° is a fixed number for the reaction at that temperature and is not zero at equilibrium (unless K = 1).",
-    "The phrase “much larger than RT” on the exam means tens of kJ/mol at room temperature; such a ΔG° makes K many powers of ten away from 1."
-  ],
-  "exam": "<p>Multiple-choice questions give ΔG° (or K) and ask for the other, or ask only whether K is greater than, less than or about equal to 1. Expect estimation questions where the choices differ by powers of ten, so a quick 5.7 kJ/mol-per-factor-of-10 estimate is enough. Typical traps: answers computed with ΔG° in kJ (K ≈ 1), with the sign dropped, or with log instead of ln; and statements such as “ΔG° &gt; 0 so no product forms”.</p>",
-  "checks": [
+   ],
+   "callout": {
+    "kind": "tip",
+    "text": "At 298 K: about 5.7 kJ/mol of ΔG° per factor of 10 in K. A few kJ/mol means K near 1; tens of kJ/mol means K many powers of ten away from 1."
+   },
+   "covers": [
+    "9.5.A.3",
+    "9.5.A.4"
+   ]
+  },
+  {
+   "heading": "Temperature changes K by changing ΔG°",
+   "body": "<p>ΔG° is not a constant of the reaction: by ΔG° = ΔH° − TΔS° it depends on temperature, so K does too. To find K at a new temperature, find ΔG° at that temperature first, then use ΔG° = −RT ln K with the same T.</p><p>Ammonia synthesis, N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) ⇌ 2 NH<sub>3</sub>(g), has ΔH° = −92.2 kJ/mol and ΔS° = −198.7 J/(mol·K). The table shows the result: favored with a large K at 298 K, but by 500 K the −TΔS° term has overtaken ΔH°, ΔG° is positive and K &lt; 1.</p><p>Why does this agree with Le Châtelier’s principle (Topic 7.9)? Divide both equations by −RT and combine them: ln K = −ΔH°/(RT) + ΔS°/R. The entropy term does not change with T; only the enthalpy term does. For an exothermic reaction (ΔH° &lt; 0), the first term is positive and shrinks as T rises, so K falls. For an endothermic reaction, K rises with T. That is exactly the Le Châtelier prediction, now derived from free energy.</p>",
+   "figures": [
     {
-      "q": "<p>A reaction has ΔG° = +12 kJ/mol at 298 K. Which best describes K?</p>",
-      "choices": [
-        "K &gt; 1, because the reaction releases free energy",
-        "K ≈ 1, because 12 kJ/mol is a small energy",
-        "K &lt; 1, about 10<sup>−2</sup>",
-        "K = 0, because the reaction is not favored"
+     "type": "table",
+     "alt": "Ammonia synthesis at three temperatures. At 298 K, ΔG° = −33.0 kJ/mol and K = 6 × 10^5. At 500 K, ΔG° = +7.2 kJ/mol and K = 0.18. At 700 K, ΔG° = +46.9 kJ/mol and K = 3.2 × 10^−4.",
+     "headers": [
+      "T (K)",
+      "ΔG° = ΔH° − TΔS° (kJ/mol)",
+      "K = e<sup>−ΔG°/RT</sup>"
+     ],
+     "rows": [
+      [
+       "298",
+       "−33.0",
+       "6 × 10<sup>5</sup>"
       ],
-      "answer": 2,
-      "rationales": [
-        "A positive ΔG° means products are higher in free energy, so K &lt; 1.",
-        "12 kJ/mol is about 5 RT at 298 K, enough to move K about two powers of ten away from 1.",
-        "Correct. ΔG° &gt; 0 gives K &lt; 1, and 12/5.7 ≈ 2 powers of ten, so K ≈ 10<sup>−2</sup> (precisely 0.008).",
-        "K is never zero; a positive ΔG° means a small K, with some product at equilibrium."
-      ]
-    },
-    {
-      "q": "<p>A student calculates K for a reaction with ΔG° = −20.0 kJ/mol at 298 K and gets K = 1.008. What went wrong?</p>",
-      "choices": [
-        "The student used ΔG° in kJ/mol with R = 8.314 J/(mol·K).",
-        "The student used T in kelvins instead of °C.",
-        "The student should have used log instead of ln.",
-        "Nothing; ΔG° near zero gives K near 1."
+      [
+       "500",
+       "+7.2",
+       "0.18"
       ],
-      "answer": 0,
-      "rationales": [
-        "Correct. With −20.0 instead of −20,000 J/mol, the exponent is 1000 times too small; the correct K is about 3 × 10<sup>3</sup>.",
-        "Using kelvins is correct; Celsius would have been the error.",
-        "The equation uses the natural log; switching to log would introduce a different error.",
-        "−20.0 kJ/mol is about 8 RT at 298 K, far from zero; K should be thousands."
+      [
+       "700",
+       "+46.9",
+       "3.2 × 10<sup>−4</sup>"
       ]
-    },
-    {
-      "q": "<p>For a reaction at 298 K, K = 1.0. What is ΔG°?</p>",
-      "choices": [
-        "−RT",
-        "0",
-        "+RT"
-      ],
-      "answer": 1,
-      "rationales": [
-        "ΔG° = −RT would give ln K = 1, so K = e ≈ 2.7, not 1.",
-        "Correct. ln 1 = 0, so ΔG° = −RT ln K = 0: neither reactants nor products are favored.",
-        "ΔG° = +RT would give K = e<sup>−1</sup> ≈ 0.37."
-      ]
-    },
-    {
-      "q": "<p>A reaction has ΔG° = +25 kJ/mol at 298 K. A flask contains a mixture of its reactants and products with Q = 1.0 × 10<sup>−8</sup>. What happens?</p>",
-      "choices": [
-        "Nothing, because ΔG° &gt; 0 means the forward reaction cannot occur.",
-        "The reaction proceeds in reverse, because ΔG° &gt; 0.",
-        "The reaction proceeds forward, because Q is less than K."
-      ],
-      "answer": 2,
-      "rationales": [
-        "ΔG° &gt; 0 means K &lt; 1, not that the forward reaction is impossible; direction depends on Q versus K.",
-        "ΔG° refers to standard conditions; this mixture is far from them, so ΔG° alone does not decide the direction.",
-        "Correct. K ≈ 10<sup>−25/5.7</sup> ≈ 4 × 10<sup>−5</sup>, which is larger than Q = 10<sup>−8</sup>, so Q &lt; K and the mixture reacts forward until Q = K."
-      ]
-    },
-    {
-      "q": "<p>An exothermic reaction (ΔH° &lt; 0) has a negative ΔS°. As the temperature is raised, what happens to K?</p>",
-      "choices": [
-        "It increases.",
-        "It decreases.",
-        "It stays the same, because K is a constant."
-      ],
-      "answer": 1,
-      "rationales": [
-        "K increases with temperature only for endothermic reactions.",
-        "Correct. ΔG° = ΔH° − TΔS° becomes less negative (and eventually positive) as T rises, so K = e<sup>−ΔG°/RT</sup> falls; this matches Le Châtelier’s principle for an exothermic reaction.",
-        "K is constant only at a fixed temperature; it changes when T changes because ΔG° does."
-      ]
+     ],
+     "caption": "N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub>, using ΔH° = −92.2 kJ/mol and ΔS° = −198.7 J/(mol·K) at every temperature."
     }
-  ],
-  "summary": [
-    "ΔG° and K describe the same thing: how far a reaction goes toward products at equilibrium.",
-    "ΔG° = −RT ln K, or K = e<sup>−ΔG°/RT</sup>, with ΔG° in J/mol, R = 8.314 J/(mol·K) and T in kelvins.",
-    "ΔG° &lt; 0 ↔ K &gt; 1 (thermodynamically favored, products favored); ΔG° = 0 ↔ K = 1; ΔG° &gt; 0 ↔ K &lt; 1 (reactants favored, but some product still forms).",
-    "The free energy of a reacting mixture is lowest at the equilibrium composition; mixing entropy makes that minimum lie between pure reactants and pure products.",
-    "Judge ΔG° against RT (about 2.5 kJ/mol at 298 K): within a few kJ/mol of zero, K is near 1; tens of kJ/mol away, K is many powers of ten from 1. Each 5.7 kJ/mol is a factor of 10 at 298 K.",
-    "K changes with temperature because ΔG° = ΔH° − TΔS° does; recompute ΔG° at the new temperature before finding K.",
-    "ΔG° is fixed for the reaction; whether a particular mixture moves forward or backward depends on Q compared with K."
-  ]
+   ],
+   "covers": [
+    "9.5.A.1",
+    "9.5.A.2"
+   ]
+  },
+  {
+   "heading": "ΔG° is fixed; the direction of a real mixture depends on Q",
+   "body": "<p>ΔG° describes one particular comparison: products versus reactants, all in their standard states (which means Q = 1). A real mixture can have any composition, and which way it moves depends on where it sits on the free-energy curve, not on ΔG° alone.</p><p>The free-energy change for a mixture with reaction quotient Q is ΔG = ΔG° + RT ln Q, which can be rewritten as ΔG = RT ln(Q/K) (substitute ΔG° = −RT ln K). This form is not on the equation sheet and you will not calculate with it, but it makes the rule from Unit 7 obvious:</p><ul><li>Q &lt; K: Q/K &lt; 1, so ΔG &lt; 0 and the reaction proceeds forward.</li><li>Q &gt; K: ΔG &gt; 0 and the reaction proceeds in reverse.</li><li>Q = K: ΔG = 0; the mixture is at equilibrium, at the bottom of the curve.</li></ul><p>So a reaction with ΔG° &gt; 0 can still run forward, if you start with Q &lt; K. Put pure acetic acid in water: there is no acetate yet, Q = 0, and ionization proceeds forward (until Q = K<sub>a</sub>) even though ΔG° = +27 kJ/mol. And a reaction with ΔG° &lt; 0 runs backward if a mixture starts with Q &gt; K.</p>",
+   "callout": {
+    "kind": "warning",
+    "text": "ΔG° tells where equilibrium lies; Q compared with K tells which way a particular mixture moves to get there."
+   },
+   "covers": [
+    "9.5.A.1"
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "Free energy and the equilibrium constant",
+   "eq": "ΔG° = −RT ln K, equivalently K = e<sup>−ΔG°/RT</sup>",
+   "meaning": "ΔG° = standard free-energy change of the reaction as written (J/mol<sub>rxn</sub>); R = 8.314 J/(mol·K); T = temperature (K); K = equilibrium constant for the same equation (no units on the AP exam); ln = natural logarithm",
+   "why": "<p><b>Step 1: free energy depends on concentration, through entropy.</b> Think of one mole of a gas. If it spreads into ten times the volume, each molecule has ten times as many places to be, so the gas is more dispersed and its entropy rises (Topic 9.1). Counting arrangements gives the size of that rise: R ln 10 = 19.1 J/(mol·K) for a tenfold expansion. At 298 K that lowers the free energy (G = H − TS; H of an ideal gas does not change) by T × R ln 10 = 5.7 kJ/mol. In general, a substance at pressure P (or concentration c) has G = G° + RT ln P (or RT ln c), where G° is its value in the standard state (1 atm or 1 M). Dilute is lower in G; concentrated is higher.</p><p><b>Step 2: add up for a reaction.</b> ΔG is G(products) − G(reactants), each multiplied by its coefficient. The G° parts add up to ΔG°. The RT ln terms add up to RT ln Q, because adding logarithms multiplies their arguments, coefficients become exponents, and reactants end up in the denominator. So ΔG = ΔG° + RT ln Q.</p><p><b>Step 3: equilibrium is the bottom of the curve.</b> At the minimum of the free-energy curve, a tiny bit more reaction in either direction does not lower G, so ΔG = 0, and at that point Q = K. Substituting: 0 = ΔG° + RT ln K, so <b>ΔG° = −RT ln K</b>. Solving for K: ln K = −ΔG°/RT, and K = e<sup>−ΔG°/RT</sup>.</p><p>The graph shows Step 2 for a reaction with ΔG° = −10 kJ/mol at 298 K. ΔG is a straight line in log Q. At Q = 1 (log Q = 0), ΔG = ΔG°. ΔG reaches zero where Q = K = 57 (log Q = 1.75). Mixtures to the left (Q &lt; K) have ΔG &lt; 0 and react forward; mixtures to the right react in reverse.</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "ΔG versus log Q for a reaction with ΔG° = −10 kJ/mol at 298 K. A straight line rising to the right: at log Q = −2, ΔG = −21.4 kJ/mol; at log Q = 0, ΔG = −10 kJ/mol, marked ΔG°; ΔG crosses zero at log Q = 1.75, marked Q = K; at log Q = 4, ΔG = +12.8 kJ/mol.",
+     "xLabel": "log Q",
+     "yLabel": "ΔG (kJ/mol)",
+     "x": {
+      "min": -2,
+      "max": 4,
+      "ticks": [
+       -2,
+       -1,
+       0,
+       1,
+       2,
+       3,
+       4
+      ]
+     },
+     "y": {
+      "min": -25,
+      "max": 15,
+      "ticks": [
+       -25,
+       -20,
+       -15,
+       -10,
+       -5,
+       0,
+       5,
+       10,
+       15
+      ]
+     },
+     "series": [
+      {
+       "pts": [
+        [
+         -2,
+         -21.41
+        ],
+        [
+         -1,
+         -15.705
+        ],
+        [
+         0,
+         -10.0
+        ],
+        [
+         1,
+         -4.295
+        ],
+        [
+         2,
+         1.41
+        ],
+        [
+         3,
+         7.114
+        ],
+        [
+         4,
+         12.819
+        ]
+       ],
+       "mode": "line"
+      }
+     ],
+     "marks": [
+      {
+       "x": 0,
+       "y": -10,
+       "text": "ΔG°"
+      },
+      {
+       "x": 1.75,
+       "y": 0,
+       "text": "Q = K"
+      }
+     ],
+     "grid": true
+    }
+   ],
+   "when": "Use it for any reaction at any temperature, as long as ΔG° and K refer to the same balanced equation and the same temperature. ΔG° must be in J/mol to match R = 8.314 J/(mol·K). It describes the equilibrium position, not the rate, and not the direction of a nonstandard mixture (use Q versus K for that).",
+   "forms": [
+    "K = e<sup>−ΔG°/RT</sup>",
+    "ln K = −ΔG°/(RT)",
+    "ΔG° = −RT ln K",
+    "T = −ΔG°/(R ln K)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Find K at 298 K for a reaction with ΔG° = −10.0 kJ/mol.</p>",
+     "setup": "<p>ΔG° = −10.0 kJ/mol = −10,000 J/mol</p><p>ln K = −(−10,000 J/mol)/[(8.314 J/(mol·K))(298 K)] = 4.04</p><p>K = e<sup>4.04</sup></p>",
+     "result": "K ≈ 57 (ΔG° &lt; 0 and K &gt; 1, as expected)"
+    },
+    {
+     "situation": "<p>Acetic acid has K<sub>a</sub> = 1.8 × 10<sup>−5</sup> at 298 K. Find ΔG° for CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l) ⇌ CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq).</p>",
+     "setup": "ΔG° = −(8.314 J/(mol·K))(298 K) ln(1.8 × 10<sup>−5</sup>) = −(2478 J/mol)(−10.93)",
+     "result": "ΔG° = +2.71 × 10<sup>4</sup> J/mol = +27.1 kJ/mol (K &lt; 1, so ΔG° &gt; 0)"
+    },
+    {
+     "situation": "<p>Solubility: AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq), K<sub>sp</sub> = 1.8 × 10<sup>−10</sup> at 298 K. Find ΔG° of dissolving.</p>",
+     "setup": "ΔG° = −(8.314)(298) ln(1.8 × 10<sup>−10</sup>) J/mol",
+     "result": "ΔG° = +55.6 kJ/mol: dissolving is not favored, and only a tiny amount dissolves"
+    },
+    {
+     "situation": "<p>Working backward: what ΔG° at 298 K would give K = 1.0 × 10<sup>3</sup>?</p>",
+     "setup": "ΔG° = −(8.314 J/(mol·K))(298 K) ln(1.0 × 10<sup>3</sup>) = −(2478 J/mol)(6.91)",
+     "result": "ΔG° = −1.71 × 10<sup>4</sup> J/mol = −17.1 kJ/mol"
+    },
+    {
+     "situation": "<p>From formation data: N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) at 298 K, with ΔG°<sub>f</sub>(NO<sub>2</sub>) = +51.3 kJ/mol and ΔG°<sub>f</sub>(N<sub>2</sub>O<sub>4</sub>) = +97.9 kJ/mol. Find K<sub>p</sub>.</p>",
+     "setup": "<p>ΔG° = 2(51.3) − 97.9 = +4.7 kJ/mol = +4700 J/mol</p><p>ln K = −4700/[(8.314)(298)] = −1.90; K = e<sup>−1.90</sup></p>",
+     "result": "K<sub>p</sub> ≈ 0.15"
+    },
+    {
+     "situation": "<p>A unit-trap check: a student leaves ΔG° = −10.0 kJ/mol in kJ and computes e<sup>10.0/(8.314 × 298)</sup>. What K does that give, and why is it obviously wrong?</p>",
+     "setup": "e<sup>10.0/2478</sup> = e<sup>0.00404</sup>",
+     "result": "1.004, which would mean ΔG° ≈ 0; with joules the correct K is 57"
+    }
+   ]
+  },
+  {
+   "name": "Estimating K from ΔG° at 298 K",
+   "eq": "log K ≈ −ΔG°/(5.7 kJ/mol) at 298 K",
+   "meaning": "log K = base-10 logarithm of K (the power of ten); ΔG° in kJ/mol; 5.7 kJ/mol = 2.303RT at 298 K",
+   "why": "<p>Start from ln K = −ΔG°/(RT). A natural log is converted to a base-10 log by ln K = 2.303 log K (because ln 10 = 2.303). So 2.303 log K = −ΔG°/(RT), and log K = −ΔG°/(2.303RT).</p><p>At 298 K, 2.303RT = 2.303 × (8.314 J/(mol·K)) × (298 K) = 5705 J/mol ≈ 5.7 kJ/mol. That gives a ready-made rule: <b>each 5.7 kJ/mol of ΔG° changes K by a factor of 10</b>, larger for negative ΔG°, smaller for positive. Because log K is proportional to ΔG°, the graph of log K versus ΔG° (in the lesson above) is a straight line through log K = 0, ΔG° = 0.</p><p>Notice that 5.7 kJ/mol is the same number found for the entropy of a tenfold dilution in the derivation above: a factor of 10 in concentration and a factor of 10 in K are worth the same free energy, which is no coincidence.</p>",
+   "when": "Use it for quick estimates and for ranking K values at 298 K. At another temperature the factor is 2.303RT at that temperature (about 13.4 kJ/mol at 700 K). For a precise value, use ΔG° = −RT ln K.",
+   "forms": [
+    "ΔG° ≈ −(5.7 kJ/mol) × log K",
+    "K ≈ 10<sup>−ΔG°/(5.7 kJ/mol)</sup>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Estimate K for a reaction with ΔG° = −34 kJ/mol at 298 K.</p>",
+     "setup": "log K ≈ −(−34)/5.7 ≈ +6",
+     "result": "K ≈ 10<sup>6</sup>"
+    },
+    {
+     "situation": "<p>Estimate K for ΔG° = +17 kJ/mol at 298 K.</p>",
+     "setup": "log K ≈ −(+17)/5.7 ≈ −3",
+     "result": "K ≈ 10<sup>−3</sup>"
+    },
+    {
+     "situation": "<p>A salt has K<sub>sp</sub> ≈ 10<sup>−10</sup>. Estimate ΔG° of dissolving at 298 K.</p>",
+     "setup": "ΔG° ≈ −(5.7 kJ/mol)(−10)",
+     "result": "ΔG° ≈ +57 kJ/mol"
+    },
+    {
+     "situation": "<p>Which reaction has K closest to 1: ΔG° = −45 kJ/mol, +3 kJ/mol or +60 kJ/mol?</p>",
+     "setup": "|ΔG°|/5.7: 45/5.7 ≈ 7.9; 3/5.7 ≈ 0.5; 60/5.7 ≈ 10.5 powers of ten from 1",
+     "result": "ΔG° = +3 kJ/mol (K ≈ 0.3); the others give K ≈ 8 × 10<sup>7</sup> and 3 × 10<sup>−11</sup>"
+    },
+    {
+     "situation": "<p>Two reactions at 298 K have ΔG° values that differ by 11.4 kJ/mol. By what factor do their K values differ?</p>",
+     "setup": "11.4/5.7 = 2 powers of ten",
+     "result": "a factor of about 100 (the more negative ΔG° has the larger K)"
+    }
+   ]
+  },
+  {
+   "name": "K at another temperature: combining two equations",
+   "eq": "ΔG°<sub>T</sub> = ΔH° − TΔS°, then K<sub>T</sub> = e<sup>−ΔG°<sub>T</sub>/RT</sup>",
+   "meaning": "ΔH° (kJ/mol) and ΔS° (J/(mol·K), convert to kJ/(mol·K)) are treated as constant; T = the new temperature (K), used in both steps; ΔG°<sub>T</sub> = standard free-energy change at that temperature (convert to J/mol for the second step)",
+   "why": "<p>ΔG° values from ΔG°<sub>f</sub> tables are for 298 K. ΔH° and ΔS° change only a little with temperature, but the TΔS° term changes a lot, because T multiplies it. So the reliable route to K at a new temperature is to recompute ΔG° at that temperature from ΔH° and ΔS°, then convert to K with the same T.</p><p>Combining the two equations shows the pattern in one line: −RT ln K = ΔH° − TΔS°, so ln K = −ΔH°/(RT) + ΔS°/R. Only the first term depends on T. If ΔH° &lt; 0, raising T makes that positive term smaller, so K decreases. If ΔH° &gt; 0, raising T makes the negative term smaller, so K increases. This is Le Châtelier’s rule for temperature (Topic 7.9), derived rather than memorized.</p>",
+   "when": "Use it when ΔH° and ΔS° are given and K (or favorability) is wanted at a temperature other than 298 K. It assumes ΔH° and ΔS° are roughly constant over the temperature range, which is the AP assumption.",
+   "forms": [
+    "ln K = −ΔH°/(RT) + ΔS°/R",
+    "K = 1 (ΔG° = 0) at T = ΔH°/ΔS°"
+   ],
+   "setups": [
+    {
+     "situation": "<p>N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub>: ΔH° = −92.2 kJ/mol, ΔS° = −198.7 J/(mol·K). Find K at 700 K.</p>",
+     "setup": "<p>ΔG° = −92.2 − (700)(−0.1987) = +46.9 kJ/mol = +46,900 J/mol</p><p>ln K = −46,900/[(8.314)(700)] = −8.06</p>",
+     "result": "K ≈ 3.2 × 10<sup>−4</sup> (compare about 6 × 10<sup>5</sup> at 298 K)"
+    },
+    {
+     "situation": "<p>CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g): ΔH° = +178.3 kJ/mol, ΔS° = +160.2 J/(mol·K). Find K<sub>p</sub> (= P<sub>CO<sub>2</sub></sub>) at 298 K.</p>",
+     "setup": "<p>ΔG° = 178.3 − (298)(0.1602) = +130.6 kJ/mol</p><p>so K = e<sup>−130,600/[(8.314)(298)]</sup></p>",
+     "result": "K<sub>p</sub> ≈ 1 × 10<sup>−23</sup>: limestone does not decompose at room temperature"
+    },
+    {
+     "situation": "<p>The same CaCO<sub>3</sub> decomposition at 1200 K: find K<sub>p</sub>.</p>",
+     "setup": "<p>ΔG° = 178.3 − (1200)(0.1602) = −13.9 kJ/mol</p><p>ln K = 13,900/[(8.314)(1200)] = 1.40</p>",
+     "result": "K<sub>p</sub> ≈ 4.0 (an equilibrium CO<sub>2</sub> pressure of about 4 atm)"
+    },
+    {
+     "situation": "<p>At what temperature does the CaCO<sub>3</sub> decomposition have K = 1?</p>",
+     "setup": "K = 1 when ΔG° = 0: T = ΔH°/ΔS° = 178.3 kJ/mol ÷ 0.1602 kJ/(mol·K)",
+     "result": "T ≈ 1113 K"
+    }
+   ]
+  },
+  {
+   "name": "Which way does an actual mixture react? ΔG = ΔG° + RT ln Q",
+   "eq": "ΔG = ΔG° + RT ln Q = RT ln(Q/K)",
+   "meaning": "ΔG = free-energy change for the reaction starting from the actual mixture (J/mol); ΔG° = the standard value (J/mol); R = 8.314 J/(mol·K); T in K; Q = reaction quotient of the actual mixture; K = equilibrium constant",
+   "why": "<p>This is Step 2 of the derivation of ΔG° = −RT ln K, kept before the last step. Every substance’s free energy shifts by RT ln(pressure or concentration) away from its standard value, and adding those shifts for products minus reactants gives RT ln Q. So the actual driving force is ΔG° (the standard comparison) plus a correction for how the real mixture differs from standard conditions.</p><p>Replace ΔG° with −RT ln K and the two logarithms combine: ΔG = −RT ln K + RT ln Q = RT ln(Q/K). Now the logic of Unit 7 falls out. If Q &lt; K, the fraction Q/K is less than 1, its logarithm is negative, so ΔG &lt; 0 and the mixture reacts forward. If Q &gt; K, ΔG &gt; 0 and it reacts in reverse. If Q = K, ΔG = 0: no direction is downhill, which is exactly equilibrium. At standard conditions Q = 1, ln Q = 0 and ΔG = ΔG°, which is why ΔG° describes only the standard mixture. The graph in the first equation shows this straight line in log Q.</p>",
+   "when": "This form is not on the AP equation sheet and you will not be asked to calculate ΔG for a nonstandard mixture; use it to understand and justify the Q-versus-K rule, and to see why a reaction with ΔG° &gt; 0 can still run forward. (Topic 9.10 uses the same idea for cell potentials.)",
+   "forms": [
+    "Q &lt; K ↔ ΔG &lt; 0 (forward)",
+    "Q &gt; K ↔ ΔG &gt; 0 (reverse)",
+    "Q = K ↔ ΔG = 0 (equilibrium)",
+    "Q = 1 ↔ ΔG = ΔG°"
+   ],
+   "setups": [
+    {
+     "situation": "<p>N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) at 298 K has ΔG° = +4.7 kJ/mol (K<sub>p</sub> = 0.15). A flask holds P<sub>N<sub>2</sub>O<sub>4</sub></sub> = 1.0 atm and P<sub>NO<sub>2</sub></sub> = 0.10 atm. Which way does it react?</p>",
+     "setup": "<p>Q = (0.10)<sup>2</sup>/1.0 = 0.010, less than K = 0.15</p><p>ΔG = 4700 J/mol + (8.314)(298) ln(0.010) = 4700 − 11,410</p>",
+     "result": "ΔG ≈ −6.7 kJ/mol: more NO<sub>2</sub> forms, even though ΔG° &gt; 0"
+    },
+    {
+     "situation": "<p>The same reaction with both gases at 1.0 atm (standard conditions).</p>",
+     "setup": "Q = (1.0)<sup>2</sup>/1.0 = 1, so ln Q = 0 and ΔG = ΔG° = +4.7 kJ/mol",
+     "result": "Q &gt; K: the mixture reacts in reverse, forming N<sub>2</sub>O<sub>4</sub>"
+    },
+    {
+     "situation": "<p>A reaction with ΔG° = −10.0 kJ/mol at 298 K (K = 57) is set up with Q = 100. Which way does it go?</p>",
+     "setup": "ΔG = RT ln(Q/K) = (8.314)(298) ln(100/57) J/mol",
+     "result": "ΔG ≈ +1.4 kJ/mol: it reacts in reverse, although ΔG° is negative"
+    },
+    {
+     "situation": "<p>Solutions are mixed so that [Ag<sup>+</sup>] = [Cl<sup>−</sup>] = 1.0 × 10<sup>−4</sup> M at 298 K. For AgCl(s) ⇌ Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq), K<sub>sp</sub> = 1.8 × 10<sup>−10</sup>. Does AgCl dissolve or precipitate?</p>",
+     "setup": "<p>Q = (1.0 × 10<sup>−4</sup>)(1.0 × 10<sup>−4</sup>) = 1.0 × 10<sup>−8</sup> &gt; K<sub>sp</sub></p><p>ΔG = (8.314)(298) ln(1.0 × 10<sup>−8</sup>/1.8 × 10<sup>−10</sup>)</p>",
+     "result": "ΔG ≈ +10 kJ/mol for dissolving, so the reverse happens: AgCl precipitates until Q = K<sub>sp</sub>"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "standard state",
+   "def": "The reference condition for ΔG°: gases at 1 atm, solutes at 1 M, pure solids and liquids, at the stated temperature; a mixture with every species in its standard state has Q = 1."
+  },
+  {
+   "term": "standard free-energy change (ΔG°)",
+   "def": "The difference in free energy between the products and the reactants of a balanced equation, each in its standard state, at a given temperature (kJ/mol<sub>rxn</sub>)."
+  },
+  {
+   "term": "thermodynamically favored",
+   "def": "ΔG° &lt; 0, which is the same as K &gt; 1: once equilibrium is reached, products win out over reactants (judged from standard conditions). It says nothing about rate."
+  },
+  {
+   "term": "equilibrium constant (K)",
+   "def": "The value of the reaction quotient when the system is at equilibrium at a given temperature; related to ΔG° by ΔG° = −RT ln K."
+  },
+  {
+   "term": "reaction quotient (Q)",
+   "def": "The same expression as K evaluated with the current concentrations or pressures; Q &lt; K means the reaction proceeds forward, Q &gt; K in reverse."
+  },
+  {
+   "term": "RT",
+   "def": "The gas constant times the kelvin temperature; about 2.5 kJ/mol at 298 K, the energy scale against which ΔG° is judged large or small."
+  },
+  {
+   "term": "natural logarithm (ln)",
+   "def": "The logarithm to base e (2.718…); ln x = 2.303 log x. ΔG° = −RT ln K uses ln, not log."
+  },
+  {
+   "term": "extent of reaction",
+   "def": "How far a reaction has proceeded from pure reactants (0) toward pure products (1); the free energy of the mixture is lowest at the equilibrium extent."
+  }
+ ],
+ "examples": [
+  {
+   "title": "From formation data to K: the N<sub>2</sub>O<sub>4</sub>–NO<sub>2</sub> equilibrium",
+   "problem": "<p>For N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) at 298 K, ΔG°<sub>f</sub>(NO<sub>2</sub>) = +51.3 kJ/mol and ΔG°<sub>f</sub>(N<sub>2</sub>O<sub>4</sub>) = +97.9 kJ/mol. (a) Calculate ΔG°. (b) Calculate K<sub>p</sub>. (c) Is the forward reaction thermodynamically favored? Does a sample of N<sub>2</sub>O<sub>4</sub> at 298 K form any NO<sub>2</sub>?</p>",
+   "steps": [
+    "<p>What do I know? Formation free energies. What do I need? K. Which relationships connect them? First ΔG°<sub>rxn</sub> = ΣΔG°<sub>f</sub>(products) − ΣΔG°<sub>f</sub>(reactants), then ΔG° = −RT ln K.</p>",
+    "<p>(a) ΔG° = 2(+51.3) − (+97.9) = 102.6 − 97.9 = +4.7 kJ/mol<sub>rxn</sub>.</p>",
+    "<p>(b) Convert to joules so the units match R: +4.7 kJ/mol = +4700 J/mol.</p>",
+    "<p>ln K = −ΔG°/(RT) = −(4700 J/mol)/[(8.314 J/(mol·K))(298 K)] = −1.90.</p>",
+    "<p>K<sub>p</sub> = e<sup>−1.90</sup> = 0.15.</p>",
+    "<p>(c) ΔG° &gt; 0, so the forward reaction is not thermodynamically favored: K &lt; 1 and N<sub>2</sub>O<sub>4</sub> is favored at equilibrium. But ΔG° is only about 2 RT, so K is not far below 1, and K &gt; 0. Starting from pure N<sub>2</sub>O<sub>4</sub>, Q = 0 &lt; K, so a noticeable amount of brown NO<sub>2</sub> forms until Q = K.</p>"
+   ],
+   "answer": "ΔG° = +4.7 kJ/mol, K<sub>p</sub> ≈ 0.15; not favored (K &lt; 1), but K is close enough to 1 that a significant amount of NO<sub>2</sub> forms."
+  },
+  {
+   "title": "Estimating and ranking K without a calculator",
+   "problem": "<p>Three reactions at 298 K have ΔG° = −45 kJ/mol (reaction 1), +3 kJ/mol (reaction 2) and +60 kJ/mol (reaction 3). (a) Which have K &gt; 1? (b) Rank the K values from largest to smallest. (c) Estimate each K to the nearest power of ten.</p>",
+   "steps": [
+    "<p>(a) Sign rule: ΔG° &lt; 0 ↔ K &gt; 1. Only reaction 1 has K &gt; 1. Reactions 2 and 3 have K &lt; 1.</p>",
+    "<p>(b) K = e<sup>−ΔG°/RT</sup> decreases as ΔG° increases, so the most negative ΔG° gives the largest K: K<sub>1</sub> &gt; K<sub>2</sub> &gt; K<sub>3</sub>.</p>",
+    "<p>(c) Use about 5.7 kJ/mol per power of ten at 298 K. Reaction 1: 45/5.7 ≈ 8, so K<sub>1</sub> ≈ 10<sup>8</sup>.</p>",
+    "<p>Reaction 2: 3/5.7 ≈ 0.5, so K<sub>2</sub> ≈ 10<sup>−0.5</sup> ≈ 0.3: close to 1, because ΔG° is only about RT.</p>",
+    "<p>Reaction 3: 60/5.7 ≈ 10.5, so K<sub>3</sub> ≈ 10<sup>−10</sup> to 10<sup>−11</sup>: products barely form.</p>",
+    "<p>Check with the full equation for reaction 1: e<sup>45,000/2478</sup> = 7.7 × 10<sup>7</sup>, about 10<sup>8</sup>. The estimate works.</p>"
+   ],
+   "answer": "Only reaction 1 has K &gt; 1; K<sub>1</sub> (≈ 10<sup>8</sup>) &gt; K<sub>2</sub> (≈ 0.3) &gt; K<sub>3</sub> (≈ 3 × 10<sup>−11</sup>)."
+  },
+  {
+   "title": "“Not favored” is not “does not happen” (free-response style)",
+   "problem": "<p>For HF(aq) + H<sub>2</sub>O(l) ⇌ F<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq), K<sub>a</sub> = 6.8 × 10<sup>−4</sup> at 298 K. (a) Calculate ΔG°. (b) A student says, “Since ΔG° is positive, HF does not ionize at all when it is dissolved in water.” Explain why the claim is incorrect.</p>",
+   "steps": [
+    "<p>(a) ΔG° = −RT ln K = −(8.314 J/(mol·K))(298 K) ln(6.8 × 10<sup>−4</sup>) = −(2478 J/mol)(−7.29) = +1.81 × 10<sup>4</sup> J/mol = +18.1 kJ/mol.</p>",
+    "<p>(b) Claim: the student is incorrect; HF does ionize, to a small extent.</p>",
+    "<p>Evidence: ΔG° &gt; 0 corresponds to K<sub>a</sub> &lt; 1, but K<sub>a</sub> = 6.8 × 10<sup>−4</sup> is greater than zero, so the equilibrium mixture contains some F<sup>−</sup> and H<sub>3</sub>O<sup>+</sup>.</p>",
+    "<p>Reasoning: when HF is first dissolved, there is essentially no F<sup>−</sup>, so Q ≈ 0 &lt; K<sub>a</sub> and the forward reaction proceeds until Q = K<sub>a</sub>. A positive ΔG° means only that reactants are favored at equilibrium (HF is a weak acid), not that no products form.</p>"
+   ],
+   "answer": "ΔG° = +18.1 kJ/mol; HF still ionizes slightly, because K<sub>a</sub> &gt; 0 and Q &lt; K<sub>a</sub> when it is first dissolved."
+  },
+  {
+   "title": "K at high temperature: decomposing limestone",
+   "problem": "<p>For CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g), ΔH° = +178.3 kJ/mol and ΔS° = +160.2 J/(mol·K). Assume they do not change with temperature. (a) Calculate K<sub>p</sub> at 1200 K. (b) Explain, in terms of ΔH° and ΔS°, why K is much larger at 1200 K than at 298 K.</p>",
+   "steps": [
+    "<p>What do I need? K at 1200 K. Which relationships? ΔG° at 1200 K from ΔH° − TΔS°, then K from ΔG° = −RT ln K, using T = 1200 K in both.</p>",
+    "<p>Convert ΔS° to kJ: +0.1602 kJ/(mol·K). ΔG° = 178.3 − (1200)(0.1602) = 178.3 − 192.2 = −13.9 kJ/mol.</p>",
+    "<p>Convert to joules: −13,900 J/mol. ln K = −(−13,900)/[(8.314)(1200)] = 1.40.</p>",
+    "<p>K<sub>p</sub> = e<sup>1.40</sup> = 4.0. Since CaCO<sub>3</sub> and CaO are solids, K<sub>p</sub> = P<sub>CO<sub>2</sub></sub>: the equilibrium CO<sub>2</sub> pressure is about 4.0 atm.</p>",
+    "<p>(b) ΔS° &gt; 0 because a gas is produced from a solid, so the −TΔS° term is negative and grows in size as T increases. At 298 K the positive ΔH° dominates (ΔG° = +130.6 kJ/mol, K ≈ 10<sup>−23</sup>); at 1200 K, TΔS° (192.2 kJ/mol) exceeds ΔH° (178.3 kJ/mol), so ΔG° &lt; 0 and K &gt; 1.</p>"
+   ],
+   "answer": "K<sub>p</sub> ≈ 4.0 at 1200 K, because TΔS° outweighs the positive ΔH° at high temperature."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Using ΔG° in kJ/mol with R = 8.314 J/(mol·K), which gives K ≈ 1 for almost any reaction.",
+   "right": "Convert ΔG° to J/mol (× 1000) before dividing by RT, or use R = 0.008314 kJ/(mol·K)."
+  },
+  {
+   "wrong": "Dropping the minus sign: K = e<sup>ΔG°/RT</sup>.",
+   "right": "K = e<sup>−ΔG°/RT</sup>. Check: a negative ΔG° must give K &gt; 1."
+  },
+  {
+   "wrong": "Using log (base 10) where the equation has ln.",
+   "right": "ΔG° = −RT ln K uses the natural log; if you work in base 10, include the factor 2.303."
+  },
+  {
+   "wrong": "Using the Celsius temperature for T.",
+   "right": "T must be in kelvins (K = °C + 273)."
+  },
+  {
+   "wrong": "ΔG° &gt; 0, so the reaction does not happen at all.",
+   "right": "ΔG° &gt; 0 means K &lt; 1, not K = 0: some product forms, and a mixture with Q &lt; K still reacts forward."
+  },
+  {
+   "wrong": "ΔG° tells which way any given mixture will shift.",
+   "right": "ΔG° describes standard conditions (Q = 1). For an actual mixture, compare Q with K."
+  },
+  {
+   "wrong": "Using ΔG° calculated at 298 K to find K at 700 K.",
+   "right": "Recalculate ΔG° at 700 K with ΔH° − TΔS°, then use T = 700 K in ΔG° = −RT ln K too."
+  },
+  {
+   "wrong": "A large negative ΔG° and a large K mean the reaction is fast.",
+   "right": "ΔG° and K describe the equilibrium position only; the rate depends on the activation energy (Topic 9.4)."
+  }
+ ],
+ "details": [
+  "At 298 K, RT = 2.48 kJ/mol and 2.303RT = 5.71 kJ/mol: each 5.7 kJ/mol of ΔG° is a factor of 10 in K.",
+  "ΔG° = 0 gives K = 1 exactly, because e<sup>0</sup> = 1 (ln 1 = 0).",
+  "K is never zero and never infinite, so for reactions in solution or in the gas phase the equilibrium mixture always contains some reactants and some products, even when one side is too small to measure.",
+  "The K in ΔG° = −RT ln K is for the equation exactly as written: double the equation and ΔG° doubles while K is squared; reverse it and ΔG° changes sign while K becomes 1/K.",
+  "Solids and pure liquids do not appear in K (or Q), but they are included in ΔG° through their ΔG°<sub>f</sub> values.",
+  "K values used with ΔG° = −RT ln K have no units on the AP exam; gases enter as partial pressures in atm and solutes as molarities.",
+  "ΔG° from a ΔG°<sub>f</sub> table is for 298 K only; K at another temperature needs ΔG° at that temperature.",
+  "For an exothermic reaction K decreases as T increases; for an endothermic reaction K increases. This follows from ln K = −ΔH°/(RT) + ΔS°/R.",
+  "“Thermodynamically favored” is a statement about K &gt; 1 under standard conditions, not about whether a particular mixture will react forward.",
+  "ΔG (no degree sign) applies to the actual mixture and is zero at equilibrium; ΔG° is a fixed number for the reaction at that temperature and is not zero at equilibrium (unless K = 1).",
+  "The phrase “much larger than RT” on the exam means tens of kJ/mol at room temperature; such a ΔG° makes K many powers of ten away from 1.",
+  "Every equilibrium mixture contains both reactants and products: in the free-energy curve the minimum is never exactly at pure reactants or pure products, because mixing in a little of the other side always lowers G."
+ ],
+ "exam": "<p>Multiple-choice questions give ΔG° (or K) and ask for the other, or ask only whether K is greater than, less than or about equal to 1. Expect estimation questions where the choices differ by powers of ten, so a quick 5.7 kJ/mol-per-factor-of-10 estimate is enough. Typical traps: answers computed with ΔG° in kJ (K ≈ 1), with the sign dropped, or with log instead of ln; and statements such as “ΔG° &gt; 0 so no product forms”.</p>",
+ "checks": [
+  {
+   "q": "<p>A reaction has ΔG° = +12 kJ/mol at 298 K. Which best describes K?</p>",
+   "choices": [
+    "K &gt; 1, because the reaction releases free energy",
+    "K ≈ 1, because 12 kJ/mol is a small energy",
+    "K &lt; 1, about 10<sup>−2</sup>",
+    "K = 0, because the reaction is not favored"
+   ],
+   "answer": 2,
+   "rationales": [
+    "A positive ΔG° means products are higher in free energy, so K &lt; 1.",
+    "12 kJ/mol is about 5 RT at 298 K, enough to move K about two powers of ten away from 1.",
+    "Correct. ΔG° &gt; 0 gives K &lt; 1, and 12/5.7 ≈ 2 powers of ten, so K ≈ 10<sup>−2</sup> (precisely 0.008).",
+    "K is never zero; a positive ΔG° means a small K, with some product at equilibrium."
+   ]
+  },
+  {
+   "q": "<p>A student calculates K for a reaction with ΔG° = −20.0 kJ/mol at 298 K and gets K = 1.008. What went wrong?</p>",
+   "choices": [
+    "The student used ΔG° in kJ/mol with R = 8.314 J/(mol·K).",
+    "The student used T in kelvins instead of °C.",
+    "The student should have used log instead of ln.",
+    "Nothing; ΔG° near zero gives K near 1."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. With −20.0 instead of −20,000 J/mol, the exponent is 1000 times too small; the correct K is about 3 × 10<sup>3</sup>.",
+    "Using kelvins is correct; Celsius would have been the error.",
+    "The equation uses the natural log; switching to log would introduce a different error.",
+    "−20.0 kJ/mol is about 8 RT at 298 K, far from zero; K should be thousands."
+   ]
+  },
+  {
+   "q": "<p>For a reaction at 298 K, K = 1.0. What is ΔG°?</p>",
+   "choices": [
+    "−RT",
+    "0",
+    "+RT"
+   ],
+   "answer": 1,
+   "rationales": [
+    "ΔG° = −RT would give ln K = 1, so K = e ≈ 2.7, not 1.",
+    "Correct. ln 1 = 0, so ΔG° = −RT ln K = 0: neither reactants nor products are favored.",
+    "ΔG° = +RT would give K = e<sup>−1</sup> ≈ 0.37."
+   ]
+  },
+  {
+   "q": "<p>A reaction has ΔG° = +25 kJ/mol at 298 K. A flask contains a mixture of its reactants and products with Q = 1.0 × 10<sup>−8</sup>. What happens?</p>",
+   "choices": [
+    "Nothing, because ΔG° &gt; 0 means the forward reaction cannot occur.",
+    "The reaction proceeds in reverse, because ΔG° &gt; 0.",
+    "The reaction proceeds forward, because Q is less than K."
+   ],
+   "answer": 2,
+   "rationales": [
+    "ΔG° &gt; 0 means K &lt; 1, not that the forward reaction is impossible; direction depends on Q versus K.",
+    "ΔG° refers to standard conditions; this mixture is far from them, so ΔG° alone does not decide the direction.",
+    "Correct. K ≈ 10<sup>−25/5.7</sup> ≈ 4 × 10<sup>−5</sup>, which is larger than Q = 10<sup>−8</sup>, so Q &lt; K and the mixture reacts forward until Q = K."
+   ]
+  },
+  {
+   "q": "<p>An exothermic reaction (ΔH° &lt; 0) has a negative ΔS°. As the temperature is raised, what happens to K?</p>",
+   "choices": [
+    "It increases.",
+    "It decreases.",
+    "It stays the same, because K is a constant."
+   ],
+   "answer": 1,
+   "rationales": [
+    "K increases with temperature only for endothermic reactions.",
+    "Correct. ΔG° = ΔH° − TΔS° becomes less negative (and eventually positive) as T rises, so K = e<sup>−ΔG°/RT</sup> falls; this matches Le Châtelier’s principle for an exothermic reaction.",
+    "K is constant only at a fixed temperature; it changes when T changes because ΔG° does."
+   ]
+  },
+  {
+   "q": "<p>A weak base has K<sub>b</sub> = 1.0 × 10<sup>−5</sup> at 298 K. What is ΔG° for its reaction with water?</p>",
+   "choices": [
+    "+28.5 kJ/mol",
+    "−28.5 kJ/mol",
+    "+12.4 kJ/mol",
+    "+2.85 × 10<sup>4</sup> kJ/mol"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. ΔG° = −RT ln K = −(8.314 J/(mol·K))(298 K) ln(1.0 × 10<sup>−5</sup>) = −(2478 J/mol)(−11.51) = +2.85 × 10<sup>4</sup> J/mol = +28.5 kJ/mol. K &lt; 1, so ΔG° must be positive.",
+    "The minus sign in −RT ln K was dropped. Since ln K is negative for K &lt; 1, ΔG° comes out positive; a negative ΔG° would mean K &gt; 1.",
+    "This uses log K (−5) instead of ln K (−11.5). The equation needs the natural log; with base-10 logs you must multiply by 2.303.",
+    "The number is right in joules, but it was labeled kJ. Divide by 1000: R = 8.314 J/(mol·K) gives ΔG° in J/mol."
+   ]
+  }
+ ],
+ "summary": [
+  "ΔG° and K describe the same thing: how far a reaction goes toward products at equilibrium.",
+  "ΔG° = −RT ln K, or K = e<sup>−ΔG°/RT</sup>, with ΔG° in J/mol, R = 8.314 J/(mol·K) and T in kelvins.",
+  "ΔG° &lt; 0 ↔ K &gt; 1 (thermodynamically favored, products favored); ΔG° = 0 ↔ K = 1; ΔG° &gt; 0 ↔ K &lt; 1 (reactants favored, but some product still forms).",
+  "The free energy of a reacting mixture is lowest at the equilibrium composition; mixing entropy makes that minimum lie between pure reactants and pure products.",
+  "Judge ΔG° against RT (about 2.5 kJ/mol at 298 K): within a few kJ/mol of zero, K is near 1; tens of kJ/mol away, K is many powers of ten from 1. Each 5.7 kJ/mol is a factor of 10 at 298 K.",
+  "K changes with temperature because ΔG° = ΔH° − TΔS° does; recompute ΔG° at the new temperature before finding K.",
+  "ΔG° is fixed for the reaction; whether a particular mixture moves forward or backward depends on Q compared with K."
+ ]
 }

@@ -39,6 +39,19 @@ async function fresh (opts = {}) {
   watch(p, opts.tag || 'page')
   return p
 }
+/** Answers the item on screen with the keyboard: choose and check an auto-graded one, else reveal everything and grade Good. */
+async function answerByKeys (p) {
+  const before = await p.evaluate(() => App.Recall._state().session.pos + '/' + App.Recall._state().session.items.length)
+  const kind = /rv-k-(\w+)/.exec(await p.locator('.rv-card').getAttribute('class'))[1]
+  const blur = () => p.evaluate(() => document.activeElement && document.activeElement.blur())
+  if (kind === 'check' || kind === 'question') {
+    await p.keyboard.press('1'); await blur(); await p.keyboard.press('Enter'); await p.waitForSelector('#rv-fb-h'); await blur(); await p.keyboard.press('Enter')
+  } else {
+    for (let r = 0; r < 14 && await p.locator('.rv-reveal').count(); r++) { await blur(); await p.keyboard.press('Space'); await p.waitForTimeout(20) }
+    await blur(); await p.keyboard.press('3')
+  }
+  await p.waitForFunction(b => { const R = App.Recall._state(); return !R.session || (R.session.pos + '/' + R.session.items.length) !== b || document.querySelector('.rv-end') }, before)
+}
 const page = await fresh({ tag: 'desktop' })
 const step = async (label, fn) => { try { await fn() } catch (e) { fails++; console.log('FAIL  ' + label + ': ' + String(e.message).split('\n')[0]); await page.screenshot({ path: SHOTS + 'fail-review-' + label.replace(/\W+/g, '-') + '.png' }).catch(() => {}) } }
 const ready = p => p.waitForFunction(() => window.App && App.S && App.S.ready, null, { timeout: 15000 })
@@ -95,6 +108,7 @@ await step('a session: self-graded items with the keyboard', async () => {
   await page.keyboard.press('Space')
   await page.waitForSelector('#rv-ans-h')
   ok((await active(page)) === 'rv-ans-h' && await page.locator('.rv-points input[type=checkbox]').count() === 3, 'Space shows the answer with its checklist and moves focus to it')
+  ok((await text(page, '.rv-suggest')) === '' && await page.locator('.rv-grade.is-suggested').count() === 0, 'no grade is suggested before anything is ticked')
   await page.locator('.rv-points label').nth(0).click(); await page.locator('.rv-points label').nth(1).click()
   ok(/Suggested: Hard/.test(await text(page, '.rv-suggest')) && await page.locator('.rv-grade.is-suggested[data-grade="2"]').count() === 1, 'two of three points suggest Hard')
   await page.locator('.rv-points label').nth(2).click()
@@ -105,6 +119,8 @@ await step('a session: self-graded items with the keyboard', async () => {
   await page.waitForFunction(() => /^2 of/.test((document.querySelector('.rv-prog-text') || {}).textContent || ''))
   await page.waitForTimeout(120)
   ok(/^Good\. Next review tomorrow/.test(await page.evaluate(() => document.getElementById('rv-live').textContent)) && (await active(page)) === 'rv-q-h', 'key 3 grades Good, says so in the live region and moves focus to the next prompt')
+  const held = await page.evaluate(() => { const r = new KeyboardEvent('keydown', { key: ' ', repeat: true, bubbles: true, cancelable: true }); document.dispatchEvent(r); return !!document.getElementById('rv-ans-h') })
+  ok(!held, 'a repeated key (held down) does not reveal or grade')
   seen.self++
 })
 
@@ -179,6 +195,7 @@ await step('end screen', async () => {
   ok((await text(page, '.rv-end h1')) === 'Session done' && (await active(page)) === 'H1', 'the end screen says the session is done and takes focus')
   ok(/Reviewed/i.test(await text(page, '.rv-end')) && /Remembered/i.test(await text(page, '.rv-end')), 'it shows how many were reviewed and remembered')
   ok(await page.locator('.rv-end a[href="#review"]').count() === 1, 'Back to Daily review')
+  ok(await page.locator('.rv-missed').count() === 1 && await page.locator(`.rv-missed a[href="#recap-${F1}"]`).count() === 1, 'the item missed on the first try is listed under "Worth a second look" with a Recap link')
   await page.screenshot({ path: SHOTS + 'review-end.png' })
   await page.waitForTimeout(1000)
   await open(page, 'review'); await page.waitForSelector('.rv-main')
@@ -196,6 +213,20 @@ await step('topic page', async () => {
   await page.locator(`.rv-tstatus a[href="#review-go-${F1}"]`).click()
   await page.waitForSelector('.rv-card')
   ok(/^1 of \d+$/.test(await text(page, '.rv-prog-text')), '"Review this topic now" starts a session on that topic, items not yet due included')
+  // Keep going walks through the whole topic, a session at a time, and then says what is left elsewhere
+  await page.evaluate(() => App.Recall.setSetting('sessionSize', 5))
+  await open(page, 'review'); await open(page, 'review-go-' + F1); await page.waitForSelector('.rv-card')
+  const total = await page.evaluate(t => App.Recall.itemsOf(t).length, F1), done = new Set()
+  for (let k = 0; k < 200 && done.size < total + 5; k++) {
+    if (await page.locator('.rv-end').count()) {
+      if (!(await page.getByRole('button', { name: 'Keep going' }).count())) break
+      await page.getByRole('button', { name: 'Keep going' }).click(); await page.waitForSelector('.rv-card, .rv-end'); continue
+    }
+    done.add(await page.evaluate(() => App.Recall._state().session.items[App.Recall._state().session.pos]))
+    await answerByKeys(page)
+  }
+  ok(done.size === total && await page.locator('.rv-end').count() === 1 && !/Nothing to review/.test(await text(page, '.rv-end h1')), '"Keep going" brings every item of the topic, 5 at a time (' + done.size + ' of ' + total + ')')
+  await page.evaluate(() => App.Recall.setSetting('sessionSize', 30))
 })
 
 await step('recap page', async () => {
@@ -206,6 +237,12 @@ await step('recap page', async () => {
   await why.click()
   ok(await why.getAttribute('aria-expanded') === 'true' && await page.locator('.rv-recap-body .rv-why').first().isVisible(), '"Why it works" opens the derivation')
   ok(await page.locator(`a[href="#learn-${F1}"]`).count() >= 1 && await page.locator(`a[href="#adaptive-${F1}"]`).count() >= 1, 'links: Full lesson, Practise')
+  await page.locator('.rv-allwhy').click()
+  const whyOpen = await page.evaluate(() => [...document.querySelectorAll('.recap .rv-why')].every(x => !x.hidden))
+  ok(whyOpen && await page.locator('.rv-allwhy').getAttribute('aria-pressed') === 'true', '"Show every why it works" opens all the derivations at once')
+  await page.emulateMedia({ media: 'print' })
+  ok(await page.locator('.recap .rv-why').first().isVisible(), 'the open derivations are printed')
+  await page.emulateMedia({ media: 'screen' })
   await page.emulateMedia({ media: 'print' })
   ok(!(await page.locator('.app-head').isVisible()) && !(await page.locator('.rv-recap-acts').isVisible()) && await page.locator('.rv-recap-body').isVisible(), 'printing hides the header and buttons and keeps the recap')
   await page.emulateMedia({ media: 'screen' })
@@ -244,6 +281,18 @@ await step('dark mode', async () => {
   ok(lum(c.bg) < 60 && lum(c.fg) > 180, 'dark mode: dark cards with light text (' + c.bg + ', ' + c.fg + ')')
   const bar = await p.evaluate(() => { const b = document.querySelector('.rv-chart .rv-bar'); return b ? getComputedStyle(b).fill : null })
   ok(bar === null || lum(bar) > 90, 'forecast bars stay visible on the dark surface (' + bar + ')')
+  await p.context().close()
+})
+
+await step('a document saved by a newer version of the page', async () => {
+  const p = await fresh({ tag: 'newer' })
+  await p.goto(URL + '#home'); await ready(p)
+  await p.evaluate(() => { localStorage.setItem('apchem-final.recall', JSON.stringify({ v: 99, topics: { '3.4': { at: 1 } }, future: 'kept' })) })
+  await p.reload(); await ready(p)
+  await open(p, 'review'); await p.waitForSelector('.rv-failed')
+  ok(/out of date/.test(await text(p, '.rv-failed h2')) && await p.getByRole('button', { name: 'Reload the page' }).count() === 1, 'the review says the page is out of date and offers a reload')
+  await p.waitForTimeout(1000)
+  ok(JSON.parse(await p.evaluate(() => localStorage.getItem('apchem-final.recall'))).future === 'kept', 'and the newer document is left as it was')
   await p.context().close()
 })
 

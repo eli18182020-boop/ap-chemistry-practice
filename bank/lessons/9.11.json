@@ -1,0 +1,1097 @@
+{
+  "kind": "lesson",
+  "topic": "9.11",
+  "minutes": 40,
+  "hook": "Every aluminum atom in a soda can took three electrons from a wire: making one 15 g can's worth of aluminum pushes about 160,000 coulombs of charge through a smelter. How can chemists predict exactly how much metal a current will make, and why does passing current through salt water give hydrogen gas instead of sodium?",
+  "goals": [
+    "Calculate the charge passed from the current and time (q = It) and convert it to moles of electrons with the Faraday constant",
+    "Calculate the mass of a substance deposited or dissolved at an electrode, or the volume of a gas formed, from the half-reaction stoichiometry",
+    "Calculate the current or the time needed to produce a given amount of product",
+    "Determine the number of electrons transferred, the charge of an ion or the identity of a metal from electrolysis data",
+    "Predict the products at the anode and cathode in the electrolysis of a molten salt or an aqueous solution, and justify the prediction with reduction potentials",
+    "Explain why cells in series deposit amounts of metal in proportion to 1/n"
+  ],
+  "builds": [
+    "4.5",
+    "9.7",
+    "9.8",
+    "9.9"
+  ],
+  "sections": [
+    {
+      "heading": "Running a reaction backward with a power supply",
+      "body": "<p>In a galvanic cell (topic 9.8) a thermodynamically favored reaction (ΔG° &lt; 0, E° &gt; 0) pushes electrons through a wire on its own. <b>Electrolysis</b> does the opposite job: an external power supply pushes electrons around the circuit to force a reaction that is <i>not</i> thermodynamically favored (ΔG° &gt; 0, E° &lt; 0). This is the external energy source of topic 9.7: electrical work goes in and is stored as free energy in the products.</p><p>Think of the power supply as an electron pump. It pulls electrons out of one electrode and pushes them into the other. At the electrode that loses electrons to the wire, particles in the cell must give up electrons: that is oxidation, so this electrode is the <b>anode</b>. At the electrode where electrons are pushed in, particles must accept them: reduction, so this is the <b>cathode</b>. The names follow the reaction, exactly as in a galvanic cell:</p><ul><li>oxidation at the anode and reduction at the cathode, in every kind of cell;</li><li>electrons travel through the wire from the anode to the cathode;</li><li>if there is a salt bridge, its anions move toward the anode compartment and its cations toward the cathode compartment, keeping both solutions electrically neutral.</li></ul><p>How hard must the pump push? Recharging a Zn/Cu cell means forcing Cu(s) + Zn<sup>2+</sup>(aq) → Cu<sup>2+</sup>(aq) + Zn(s), whose E° = −1.10 V. The supply must provide more than 1.10 V (in practice somewhat more) to drive it. Now copper is oxidized, so the copper electrode is the anode and loses mass, while Zn<sup>2+</sup> is reduced, so the zinc electrode is the cathode and gains mass. The figure shows this recharging cell: compare it with the galvanic Zn/Cu cell, where zinc was the anode.</p><p>Every electrolysis problem asks one of two questions: <b>how much</b> product a given current makes (Faraday's law, the first half of this lesson), or <b>which</b> product forms when more than one species could react (the second half).</p>",
+      "figures": [
+        {
+          "type": "cell",
+          "alt": "An electrolytic cell that recharges a zinc–copper cell. The left beaker holds a copper electrode in 1.0 M copper(II) nitrate and is labeled anode; the right beaker holds a zinc electrode in 1.0 M zinc nitrate and is labeled cathode. A power supply reading 1.5 V pumps electrons through the wire from the copper anode to the zinc cathode. In the potassium nitrate salt bridge, anions move toward the copper beaker and cations toward the zinc beaker.",
+          "mode": "electrolytic",
+          "left": {
+            "electrode": "Cu",
+            "solution": "1.0 M Cu(NO<sub>3</sub>)<sub>2</sub>",
+            "label": "Anode"
+          },
+          "right": {
+            "electrode": "Zn",
+            "solution": "1.0 M Zn(NO<sub>3</sub>)<sub>2</sub>",
+            "label": "Cathode"
+          },
+          "bridge": "KNO<sub>3</sub>(aq)",
+          "device": "power",
+          "reading": "1.5 V",
+          "electrons": "left-to-right",
+          "ions": {
+            "anions": "left",
+            "cations": "right"
+          }
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "In an electrolytic cell, as in a galvanic one, oxidation happens at the anode, reduction at the cathode, and electrons travel through the wire from the anode to the cathode."
+      },
+      "covers": []
+    },
+    {
+      "heading": "Counting electrons: amperes, coulombs and the faraday",
+      "body": "<p>Michael Faraday's insight was that electrolysis is <b>counting</b>. Every Ag<sup>+</sup> ion that becomes a silver atom must receive exactly one electron from the wire. Count the electrons that pass, and you know how many atoms were made. Electrons are far too small to count one by one, so we count them by their total charge.</p><ul><li>The <b>coulomb</b> (C) is the unit of electric charge. One electron carries 1.602 × 10<sup>−19</sup> C, so 1 C is about 6.24 × 10<sup>18</sup> electrons.</li><li>The <b>ampere</b> (A) measures current, the rate at which charge flows past a point: 1 A = 1 C/s. A current of 2.00 A delivers 2.00 C every second.</li><li>The total charge is rate × time: <b>q = It</b>, with t in seconds.</li></ul><p>Chemists count in moles, so we need the charge of one <i>mole</i> of electrons. Multiply the charge of one electron by Avogadro's number: (6.022 × 10<sup>23</sup> mol<sup>−1</sup>)(1.602 × 10<sup>−19</sup> C) ≈ 96,500 C; with more precise constants this is <b>F = 96,485 C/mol e<sup>−</sup></b>, the <b>Faraday constant</b> (it is on your formula sheet). F plays the role for electrons that molar mass plays for substances: molar mass converts grams to moles, and F converts coulombs to moles of electrons.</p><p>A sense of scale: a 1.00 A current running for a whole hour delivers 3600 C, which is only 0.0373 mol of electrons. That is why plating a thin coat takes minutes to hours, and why industrial electrolysis runs at thousands of amperes.</p>",
+      "callout": {
+        "kind": "tip",
+        "text": "Treat F like a molar mass for electrons: coulombs ÷ (96,485 C/mol e<sup>−</sup>) = moles of electrons, and moles of electrons × 96,485 C/mol e<sup>−</sup> = coulombs."
+      },
+      "covers": [
+        "9.11.A.1"
+      ]
+    },
+    {
+      "heading": "The half-reaction is the recipe",
+      "body": "<p>Knowing the moles of electrons is not yet knowing the moles of product. The link is the <b>balanced half-reaction</b>, read like any other balanced equation (topic 4.5):</p><ul><li>Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s): 1 mol e<sup>−</sup> per mol Ag</li><li>Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s): 2 mol e<sup>−</sup> per mol Cu</li><li>Al<sup>3+</sup> + 3 e<sup>−</sup> → Al(l) (in a molten mixture): 3 mol e<sup>−</sup> per mol Al</li><li>2 H<sub>2</sub>O(l) + 2 e<sup>−</sup> → H<sub>2</sub>(g) + 2 OH<sup>−</sup>(aq): 2 mol e<sup>−</sup> per mol H<sub>2</sub></li><li>2 H<sub>2</sub>O(l) → O<sub>2</sub>(g) + 4 H<sup>+</sup>(aq) + 4 e<sup>−</sup>: 4 mol e<sup>−</sup> per mol O<sub>2</sub></li></ul><p><b>Picture the particles.</b> Send the same six electrons into three different cathodes. Six Ag<sup>+</sup> ions can each take one, so six silver atoms appear. Each Cu<sup>2+</sup> needs two, so only three copper atoms appear. Each Al<sup>3+</sup> needs three, so only two aluminum atoms appear. The same charge makes fewer atoms when each ion needs more electrons.</p><p>The table turns this into grams: the product made by one mole of electrons (96,485 C) is one mole divided by the electrons per particle. Silver gives the most mass per coulomb because its atoms are heavy and need only one electron each; aluminum gives the least.</p><p>Read backward, the same ratio reveals the <b>charge of an ion</b>. If you measure the moles of electrons that passed and the moles of metal deposited, their ratio is the number of electrons each ion gained, which is the charge of the ion. Faraday's law connects five quantities: electrons transferred, mass deposited or dissolved, current, time and the charge of the ion. Know any four and you can find the fifth.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Particle picture of the same charge reducing different ions. The first box shows 6 electrons. Delivered to silver ions they make 6 silver atoms; delivered to copper(II) ions they make 3 copper atoms; delivered to aluminum ions they make 2 aluminum atoms.",
+          "atoms": {
+            "e": {
+              "label": "e<sup>−</sup>",
+              "size": 0.45,
+              "tone": 6
+            },
+            "Ag": {
+              "label": "Ag",
+              "size": 1,
+              "tone": 1
+            },
+            "Cu": {
+              "label": "Cu",
+              "size": 1,
+              "tone": 3
+            },
+            "Al": {
+              "label": "Al",
+              "size": 1,
+              "tone": 2
+            }
+          },
+          "boxes": [
+            {
+              "title": "Charge passed: 6 e<sup>−</sup>",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "e"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "Ag<sup>+</sup> + e<sup>−</sup>: 6 Ag",
+              "layout": "solid",
+              "items": [
+                {
+                  "mol": [
+                    "Ag"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "Cu<sup>2+</sup> + 2e<sup>−</sup>: 3 Cu",
+              "layout": "solid",
+              "items": [
+                {
+                  "mol": [
+                    "Cu"
+                  ],
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "title": "Al<sup>3+</sup> + 3e<sup>−</sup>: 2 Al",
+              "layout": "solid",
+              "items": [
+                {
+                  "mol": [
+                    "Al"
+                  ],
+                  "n": 2
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "alt": "Product made by one mole of electrons, 96,485 coulombs. Silver ion, 1 electron per atom: 1 mol, 107.87 g of silver. Copper(II) ion, 2 electrons: 0.5 mol, 31.78 g of copper. Aluminum ion, 3 electrons: 0.333 mol, 8.993 g of aluminum. Hydrogen from water, 2 electrons per molecule: 0.5 mol, 1.008 g. Oxygen from water, 4 electrons per molecule: 0.25 mol, 8.000 g. Chlorine from chloride, 2 electrons per molecule: 0.5 mol, 35.45 g.",
+          "headers": [
+            "Half-reaction",
+            "mol e<sup>−</sup> per mol product (n)",
+            "Made by 1 mol e<sup>−</sup> (96,485 C)"
+          ],
+          "rows": [
+            [
+              "Ag<sup>+</sup> + e<sup>−</sup> → Ag",
+              "1",
+              "1 mol Ag = 107.87 g"
+            ],
+            [
+              "Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu",
+              "2",
+              "0.500 mol Cu = 31.78 g"
+            ],
+            [
+              "Al<sup>3+</sup> + 3 e<sup>−</sup> → Al",
+              "3",
+              "0.333 mol Al = 8.993 g"
+            ],
+            [
+              "2 H<sub>2</sub>O + 2 e<sup>−</sup> → H<sub>2</sub> + 2 OH<sup>−</sup>",
+              "2",
+              "0.500 mol H<sub>2</sub> = 1.008 g"
+            ],
+            [
+              "2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup>",
+              "4",
+              "0.250 mol O<sub>2</sub> = 8.000 g"
+            ],
+            [
+              "2 Cl<sup>−</sup> → Cl<sub>2</sub> + 2 e<sup>−</sup>",
+              "2",
+              "0.500 mol Cl<sub>2</sub> = 35.45 g"
+            ]
+          ]
+        }
+      ],
+      "covers": [
+        "9.11.A.1"
+      ]
+    },
+    {
+      "heading": "The road map: from amperes and seconds to grams, and back",
+      "body": "<p>Every Faraday's-law problem is one chain of conversions. Going <b>forward</b> (how much product?):</p><ol><li>Convert the time to seconds, then find the charge: q = It.</li><li>Charge to moles of electrons: divide by F.</li><li>Electrons to product: multiply by (1 mol product / n mol e<sup>−</sup>), read from the half-reaction.</li><li>Moles to grams: multiply by the molar mass (or, for a gas, convert to liters with PV = nRT).</li></ol><p>Going <b>backward</b> (how long, or what current, to make a given amount?) runs the same chain in reverse: grams → moles of product → moles of electrons (× n) → coulombs (× F) → then t = q/I or I = q/t.</p><p>Written as one dimensional-analysis line, the forward chain is</p><p>mass = I × t × (1 mol e<sup>−</sup> / 96,485 C) × (1 mol product / n mol e<sup>−</sup>) × (M g / 1 mol product)</p><p>The units cancel step by step: A × s = C, then coulombs cancel, then moles of electrons cancel, then moles of product cancel, leaving grams. If the units do not cancel, a factor is upside down.</p><p>The chain also shows what the mass depends on. It is <b>directly proportional</b> to the current and to the time, so doubling either doubles the mass, and 2.0 A for 10 min deposits the same mass as 1.0 A for 20 min (both pass 1200 C). It does <b>not</b> depend on the size of the electrode, the volume of solution or the ion concentration (as long as the ion does not run out), because none of those change how many electrons pass.</p><p>AP questions say \"assume the current is constant\" or \"assume all of the current reduces Cu<sup>2+</sup>\". In a real cell a little charge can go to side reactions, so the measured mass can come out slightly below the calculated one.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "The four steps of a Faraday law calculation. Step 1: current and time to charge, multiply I by t in seconds; amperes times seconds give coulombs. Step 2: charge to moles of electrons, multiply by 1 mol electrons per 96,485 C; coulombs cancel. Step 3: moles of electrons to moles of product, multiply by 1 mol product per n mol electrons from the half-reaction; moles of electrons cancel. Step 4: moles of product to mass, multiply by molar mass; moles cancel and grams remain.",
+          "headers": [
+            "Step",
+            "From → to",
+            "Multiply by",
+            "Units"
+          ],
+          "rows": [
+            [
+              "1",
+              "current and time → charge",
+              "I × t (t in s)",
+              "A × s = C"
+            ],
+            [
+              "2",
+              "charge → mol e<sup>−</sup>",
+              "1 mol e<sup>−</sup> / 96,485 C",
+              "C cancels"
+            ],
+            [
+              "3",
+              "mol e<sup>−</sup> → mol product",
+              "1 mol product / n mol e<sup>−</sup> (half-reaction)",
+              "mol e<sup>−</sup> cancels"
+            ],
+            [
+              "4",
+              "mol product → mass",
+              "M (g/mol)",
+              "mol cancels, g remains"
+            ]
+          ],
+          "caption": "To work backward, run the steps from 4 to 1 and invert each factor."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Write the half-reaction before you start, so that n is in front of you, and carry units on every factor."
+      },
+      "covers": [
+        "9.11.A.1"
+      ]
+    },
+    {
+      "heading": "Same current, several cells: cells in series",
+      "body": "<p>Cells wired one after another (<b>in series</b>) form a single loop, so every electron that leaves the power supply passes through every cell. Each cell therefore receives the <b>same number of moles of electrons</b>, even though the cells deposit different metals.</p><p>Suppose 0.0600 mol e<sup>−</sup> passes through three cells in series containing Ag<sup>+</sup>, Cu<sup>2+</sup> and Au<sup>3+</sup>. Dividing by the electrons each ion needs gives 0.0600, 0.0300 and 0.0200 mol of metal: a 6 : 3 : 2 mole ratio, exactly the particle picture of the six electrons above. The masses differ for a second reason too: each metal has its own molar mass.</p><p>This gives a shortcut that skips current and time entirely. If you know the mass deposited in one cell, work out the moles of electrons from that cell's half-reaction, then use the same moles of electrons for every other cell in the series.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Three cells in series, each receiving 0.0600 mol of electrons. The silver cell deposits 0.0600 mol, 6.47 g of silver. The copper cell deposits 0.0300 mol, 1.91 g of copper. The gold cell deposits 0.0200 mol, 3.94 g of gold.",
+          "headers": [
+            "Cell",
+            "Half-reaction",
+            "mol e<sup>−</sup>",
+            "mol metal",
+            "Mass deposited"
+          ],
+          "rows": [
+            [
+              "Silver",
+              "Ag<sup>+</sup> + e<sup>−</sup> → Ag",
+              "0.0600",
+              "0.0600",
+              "6.47 g"
+            ],
+            [
+              "Copper",
+              "Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu",
+              "0.0600",
+              "0.0300",
+              "1.91 g"
+            ],
+            [
+              "Gold",
+              "Au<sup>3+</sup> + 3 e<sup>−</sup> → Au",
+              "0.0600",
+              "0.0200",
+              "3.94 g"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Cells in series receive the same moles of electrons, not the same mass and not the same moles of metal."
+      },
+      "covers": [
+        "9.11.A.1"
+      ]
+    },
+    {
+      "heading": "Molten salts: the ions have no competition",
+      "body": "<p>A solid ionic compound does not conduct electricity, because its ions are locked in the lattice. Melt it, and the ions are free to move toward the electrodes. A <b>molten salt</b> contains only two kinds of particle, the cation and the anion, so the prediction is simple:</p><ul><li>At the cathode, the <b>cation is reduced</b> to the metal.</li><li>At the anode, the <b>anion is oxidized</b> (a halide ion becomes the halogen).</li></ul><p>For molten MgCl<sub>2</sub>: cathode Mg<sup>2+</sup> + 2 e<sup>−</sup> → Mg(l); anode 2 Cl<sup>−</sup> → Cl<sub>2</sub>(g) + 2 e<sup>−</sup>; overall MgCl<sub>2</sub>(l) → Mg(l) + Cl<sub>2</sub>(g). Molten NaCl gives Na(l) and Cl<sub>2</sub>(g) the same way: 2 NaCl(l) → 2 Na(l) + Cl<sub>2</sub>(g).</p><p>Very active metals (sodium, potassium, magnesium, calcium, aluminum) are made industrially this way, because, as the next section shows, they cannot be deposited from water solutions. Aluminum comes from Al<sub>2</sub>O<sub>3</sub> dissolved in a molten salt (cryolite), and because every Al atom needs three electrons, the cells run at enormous currents.</p><p>These reactions are strongly unfavored (they are the reverse of a metal reacting with a halogen), so the power supply must provide several volts, and the cell must be kept hot enough for the salt to stay molten. The electrodes are usually graphite, which is <b>inert</b>: it carries electrons but takes no part in the reaction.</p>",
+      "figures": [
+        {
+          "type": "cell",
+          "alt": "Electrolysis of molten magnesium chloride in a single container with two graphite electrodes. A power supply pumps electrons through the wire from the left electrode, labeled anode, where chlorine gas forms, to the right electrode, labeled cathode, where liquid magnesium forms.",
+          "mode": "electrolytic",
+          "single": true,
+          "left": {
+            "electrode": "Graphite",
+            "solution": "Molten MgCl<sub>2</sub>",
+            "label": "Anode: Cl<sub>2</sub>(g)"
+          },
+          "right": {
+            "electrode": "Graphite",
+            "label": "Cathode: Mg(l)"
+          },
+          "device": "power",
+          "electrons": "left-to-right"
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Molten salt: the metal ion is reduced at the cathode and the nonmetal ion is oxidized at the anode. No water means no competition."
+      },
+      "covers": [
+        "9.11.A.1"
+      ]
+    },
+    {
+      "heading": "Water solutions: water can react instead",
+      "body": "<p>In a water solution the ions have a competitor: water itself. Water can be reduced at the cathode or oxidized at the anode:</p><ul><li>Cathode candidate: 2 H<sub>2</sub>O(l) + 2 e<sup>−</sup> → H<sub>2</sub>(g) + 2 OH<sup>−</sup>(aq), E° = −0.83 V</li><li>Anode candidate: 2 H<sub>2</sub>O(l) → O<sub>2</sub>(g) + 4 H<sup>+</sup>(aq) + 4 e<sup>−</sup>, the reverse of O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup> → 2 H<sub>2</sub>O, E° = +1.23 V</li></ul><p>Which candidate wins? Imagine turning the power supply up slowly. The first reaction to go at each electrode is the one that needs the least push, the easiest one. Standard reduction potentials (topic 9.9) rank how easy each change is:</p><ul><li><b>At the cathode</b>, the species <b>easiest to reduce</b> reacts: the one with the <b>most positive reduction potential</b>. Ag<sup>+</sup> (+0.80 V) and Cu<sup>2+</sup> (+0.34 V) beat water (−0.83 V), so the metal plates out. Al<sup>3+</sup> (−1.66 V), Mg<sup>2+</sup> (−2.37 V), Na<sup>+</sup> (−2.71 V) and K<sup>+</sup> (−2.92 V) lose to water, so H<sub>2</sub> bubbles off instead and the metal never forms.</li><li><b>At the anode</b>, the species <b>easiest to oxidize</b> reacts: the one whose reduction potential is <b>least positive</b>, because that reduction is the easiest to run backward. I<sup>−</sup> (I<sub>2</sub>/I<sup>−</sup>, +0.54 V) and Br<sup>−</sup> (+1.07 V) beat water (+1.23 V), giving I<sub>2</sub> or Br<sub>2</sub>. F<sup>−</sup> (+2.87 V) is much harder to oxidize than water, and NO<sub>3</sub><sup>−</sup> and SO<sub>4</sub><sup>2−</sup> are not oxidized at all under these conditions, so with these anions water is oxidized to O<sub>2</sub>.</li></ul><p>When water reacts it leaves evidence you can see. Reducing water makes OH<sup>−</sup>, so the solution around the cathode turns basic (phenolphthalein turns pink there). Oxidizing water makes H<sup>+</sup>, so the solution around the anode turns acidic.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Standard reduction potentials at 25 degrees Celsius, from most positive to least positive: fluorine to fluoride +2.87 V; chlorine to chloride +1.36 V; oxygen with hydrogen ion to water +1.23 V; bromine to bromide +1.07 V; silver ion to silver +0.80 V; iodine to iodide +0.54 V; copper(II) ion to copper +0.34 V; water to hydrogen and hydroxide −0.83 V; aluminum ion to aluminum −1.66 V; magnesium ion to magnesium −2.37 V; sodium ion to sodium −2.71 V; potassium ion to potassium −2.92 V. Higher on the list means easier to reduce at the cathode; lower means its reverse is easier to oxidize at the anode.",
+          "headers": [
+            "Reduction half-reaction",
+            "E° (V)",
+            "In electrolysis"
+          ],
+          "rows": [
+            [
+              "F<sub>2</sub> + 2 e<sup>−</sup> → 2 F<sup>−</sup>",
+              "+2.87",
+              "F<sup>−</sup> is the hardest to oxidize"
+            ],
+            [
+              "Cl<sub>2</sub> + 2 e<sup>−</sup> → 2 Cl<sup>−</sup>",
+              "+1.36",
+              "close to water (see next section)"
+            ],
+            [
+              "O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup> → 2 H<sub>2</sub>O",
+              "+1.23",
+              "<b>water's anode reaction</b> (reversed)"
+            ],
+            [
+              "Br<sub>2</sub> + 2 e<sup>−</sup> → 2 Br<sup>−</sup>",
+              "+1.07",
+              "Br<sup>−</sup> oxidized before water"
+            ],
+            [
+              "Ag<sup>+</sup> + e<sup>−</sup> → Ag",
+              "+0.80",
+              "Ag<sup>+</sup> reduced before water"
+            ],
+            [
+              "I<sub>2</sub> + 2 e<sup>−</sup> → 2 I<sup>−</sup>",
+              "+0.54",
+              "I<sup>−</sup> oxidized before water"
+            ],
+            [
+              "Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu",
+              "+0.34",
+              "Cu<sup>2+</sup> reduced before water"
+            ],
+            [
+              "2 H<sub>2</sub>O + 2 e<sup>−</sup> → H<sub>2</sub> + 2 OH<sup>−</sup>",
+              "−0.83",
+              "<b>water's cathode reaction</b>"
+            ],
+            [
+              "Al<sup>3+</sup> + 3 e<sup>−</sup> → Al",
+              "−1.66",
+              "water reduced instead"
+            ],
+            [
+              "Mg<sup>2+</sup> + 2 e<sup>−</sup> → Mg",
+              "−2.37",
+              "water reduced instead"
+            ],
+            [
+              "Na<sup>+</sup> + e<sup>−</sup> → Na",
+              "−2.71",
+              "water reduced instead"
+            ],
+            [
+              "K<sup>+</sup> + e<sup>−</sup> → K",
+              "−2.92",
+              "water reduced instead"
+            ]
+          ],
+          "caption": "Cathode: the candidate highest in the table is reduced. Anode: the candidate lowest in the table (as a reduction) is oxidized."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Always list water as a candidate at both electrodes. Cathode: the most positive E° wins. Anode: the least positive E° (written as a reduction) wins."
+      },
+      "covers": [
+        "9.11.A.1"
+      ]
+    },
+    {
+      "heading": "Predicting the products: a routine and a table",
+      "body": "<p>Put the last two sections together into a routine that works for any electrolysis question:</p><ol><li><b>List every species</b> that could react: the cation, the anion, water (if it is a solution), and the electrode itself if it is not inert.</li><li><b>Cathode:</b> choose the reduction with the most positive E°.</li><li><b>Anode:</b> choose the oxidation that is easiest (its reduction E° is least positive).</li><li><b>Write both half-reactions</b>, and if asked, add them into an overall equation with equal numbers of electrons.</li><li><b>Check what you can observe:</b> a metal coating (mass gain), bubbles of H<sub>2</sub> or O<sub>2</sub>, a colored halogen (brown I<sub>2</sub> or Br<sub>2</sub>, pale green Cl<sub>2</sub>), a pH change near an electrode.</li></ol><p>The table applies the routine. Notice that the same salt gives different products molten and dissolved: molten KI gives potassium metal, but KI(aq) gives H<sub>2</sub>, because K<sup>+</sup> cannot compete with water.</p><p><b>The chloride exception.</b> By E° values alone, water (+1.23 V) should be oxidized before Cl<sup>−</sup> (+1.36 V). The two values are close, though, and O<sub>2</sub> forms very slowly at most electrodes, so a concentrated NaCl solution actually gives Cl<sub>2</sub> at the anode, with H<sub>2</sub> and OH<sup>−</sup> at the cathode. This is how chlorine and sodium hydroxide are made industrially. On the exam, follow the data or the observation the question gives you.</p><p>Electrolysis of a solution whose ions both lose to water, such as Na<sub>2</sub>SO<sub>4</sub>(aq), is simply the electrolysis of water: 2 H<sub>2</sub>O(l) → 2 H<sub>2</sub>(g) + O<sub>2</sub>(g). The salt is needed only to let the solution conduct.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Predicted electrolysis products. Molten potassium iodide: potassium at the cathode, iodine at the anode. Aqueous potassium iodide: hydrogen and hydroxide at the cathode, iodine at the anode. Aqueous copper(II) sulfate: copper at the cathode, oxygen and hydrogen ion at the anode. Aqueous silver nitrate: silver at the cathode, oxygen at the anode. Aqueous copper(II) bromide: copper and bromine. Aqueous sodium sulfate: hydrogen and oxygen, which is the electrolysis of water. Concentrated aqueous sodium chloride: hydrogen and chlorine in practice.",
+          "headers": [
+            "Electrolyte",
+            "Cathode product",
+            "Anode product",
+            "Reason"
+          ],
+          "rows": [
+            [
+              "KI(l), molten",
+              "K (metal)",
+              "I<sub>2</sub>",
+              "no water: the ions themselves react"
+            ],
+            [
+              "KI(aq)",
+              "H<sub>2</sub>(g) + OH<sup>−</sup>",
+              "I<sub>2</sub>",
+              "K<sup>+</sup> loses to water; I<sup>−</sup> beats water"
+            ],
+            [
+              "CuSO<sub>4</sub>(aq)",
+              "Cu(s)",
+              "O<sub>2</sub>(g) + H<sup>+</sup>",
+              "Cu<sup>2+</sup> beats water; SO<sub>4</sub><sup>2−</sup> is not oxidized"
+            ],
+            [
+              "AgNO<sub>3</sub>(aq)",
+              "Ag(s)",
+              "O<sub>2</sub>(g) + H<sup>+</sup>",
+              "Ag<sup>+</sup> beats water; NO<sub>3</sub><sup>−</sup> is not oxidized"
+            ],
+            [
+              "CuBr<sub>2</sub>(aq)",
+              "Cu(s)",
+              "Br<sub>2</sub>",
+              "both ions beat water"
+            ],
+            [
+              "Na<sub>2</sub>SO<sub>4</sub>(aq)",
+              "H<sub>2</sub>(g) + OH<sup>−</sup>",
+              "O<sub>2</sub>(g) + H<sup>+</sup>",
+              "both ions lose: water is electrolyzed"
+            ],
+            [
+              "NaCl(aq), concentrated",
+              "H<sub>2</sub>(g) + OH<sup>−</sup>",
+              "Cl<sub>2</sub>(g)",
+              "chloride exception (O<sub>2</sub> forms too slowly)"
+            ]
+          ],
+          "caption": "Inert (graphite or platinum) electrodes in every case."
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "To justify a cathode product, compare the reduction potential of the metal ion with that of water: \"Cu<sup>2+</sup> (+0.34 V) has a more positive reduction potential than H<sub>2</sub>O (−0.83 V), so Cu<sup>2+</sup> is reduced and copper forms.\""
+      },
+      "covers": [
+        "9.11.A.1"
+      ]
+    },
+    {
+      "heading": "Electroplating and refining: when the anode is the metal itself",
+      "body": "<p>So far the electrodes were inert. If the anode is made of a metal that is easy to oxidize, the anode itself can be the species oxidized, and that is the idea behind <b>electroplating</b>. To silver-plate a spoon, make the spoon the cathode and a bar of silver the anode, in a solution containing Ag<sup>+</sup>:</p><ul><li>Anode: Ag(s) → Ag<sup>+</sup>(aq) + e<sup>−</sup> (the silver bar dissolves and loses mass)</li><li>Cathode: Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s) (the spoon gains a silver coat)</li></ul><p>Every mole of electrons dissolves one mole of silver at the anode and deposits one mole on the spoon. So [Ag<sup>+</sup>] stays constant, and the mass lost by the anode equals the mass gained by the cathode. The same Faraday's-law calculation gives both.</p><p><b>Electrorefining</b> of copper works the same way. A slab of impure copper is the anode and a thin sheet of pure copper is the cathode, in CuSO<sub>4</sub>(aq). Copper dissolves from the anode and plates onto the cathode. Impurities that are harder to oxidize than copper (silver, gold) do not dissolve and fall to the bottom as sludge; impurities that are easier to oxidize (iron, zinc) dissolve as ions but stay in solution, because their ions are harder to reduce than Cu<sup>2+</sup>. Only copper plates out, so the cathode grows as nearly pure copper.</p>",
+      "figures": [
+        {
+          "type": "cell",
+          "alt": "Silver electroplating in a single container of silver nitrate solution. A power supply pumps electrons through the wire from the silver bar on the left, labeled anode, which loses mass, to the spoon on the right, labeled cathode, which gains a silver coating.",
+          "mode": "electrolytic",
+          "single": true,
+          "left": {
+            "electrode": "Ag bar",
+            "solution": "AgNO<sub>3</sub>(aq)",
+            "label": "Anode (dissolves)"
+          },
+          "right": {
+            "electrode": "Spoon",
+            "label": "Cathode (plated)"
+          },
+          "device": "power",
+          "electrons": "left-to-right"
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "The object to be plated is always the cathode, because plating is reduction of the metal ion."
+      },
+      "covers": [
+        "9.11.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Charge from current and time",
+      "eq": "q = It (on the formula sheet as I = q/t)",
+      "meaning": "q = charge that passes (C); I = current (A, where 1 A = 1 C/s); t = time (s)",
+      "why": "<p>Current is a <i>rate</i>: the amount of charge that passes a point each second, just as a flow rate in liters per second tells you how fast water moves through a pipe. The ampere is defined exactly this way: 1 A means one coulomb passes every second. If a constant rate continues for a time t, the total is rate × time, just as a hose delivering 2 L/s for 10 s fills 20 L. So q = It. A units check agrees: (C/s) × s = C.</p><p>The graph shows the logic. At constant current, the charge delivered grows in a straight line through the origin, and the slope of that line is the current. The 2.00 A line climbs four times as steeply as the 0.500 A line, so after 600 s it has delivered 1200 C instead of 300 C.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Charge delivered versus time at constant current. Two straight lines start at the origin. At 2.00 A the charge reaches 1200 C at 600 s; at 0.500 A it reaches only 300 C at 600 s. The slope of each line is the current.",
+          "xLabel": "Time (s)",
+          "yLabel": "Charge passed, q (C)",
+          "x": {
+            "min": 0,
+            "max": 600,
+            "ticks": [
+              0,
+              100,
+              200,
+              300,
+              400,
+              500,
+              600
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 1400,
+            "ticks": [
+              0,
+              200,
+              400,
+              600,
+              800,
+              1000,
+              1200,
+              1400
+            ]
+          },
+          "series": [
+            {
+              "name": "I = 2.00 A",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  600,
+                  1200
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "I = 0.500 A",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  600,
+                  300
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 600,
+              "y": 1200,
+              "text": "1200 C"
+            },
+            {
+              "x": 600,
+              "y": 300,
+              "text": "300 C"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Whenever the current is constant (AP problems say so). Time must be in seconds: convert minutes (× 60) and hours (× 3600) first, and milliamperes to amperes (÷ 1000). If the current changes partway through, apply q = It to each constant-current interval and add the charges.",
+      "forms": [
+        "I = q/t",
+        "t = q/I"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Find the charge: a plating bath runs at 0.750 A for 2 h 15 min.</p>",
+          "setup": "t = (2 × 3600 s) + (15 × 60 s) = 8100 s; q = (0.750 C/s)(8100 s)",
+          "result": "q = 6.08 × 10<sup>3</sup> C"
+        },
+        {
+          "situation": "<p>Find the time: how long must a 2.00 A current run to deliver 5.00 × 10<sup>3</sup> C?</p>",
+          "setup": "t = q/I = (5.00 × 10<sup>3</sup> C)/(2.00 C/s)",
+          "result": "t = 2.50 × 10<sup>3</sup> s = 41.7 min"
+        },
+        {
+          "situation": "<p>Find the current: 1930 C passes in 10.0 min.</p>",
+          "setup": "I = q/t = 1930 C/(10.0 × 60 s) = 1930 C/600. s",
+          "result": "I = 3.22 A"
+        },
+        {
+          "situation": "<p>Small current, unit conversion: 25.0 mA flows for 45.0 min.</p>",
+          "setup": "I = 25.0 mA ÷ 1000 = 0.0250 A; t = 45.0 × 60 = 2700 s; q = (0.0250 A)(2700 s)",
+          "result": "q = 67.5 C"
+        }
+      ]
+    },
+    {
+      "name": "Moles of electrons from charge",
+      "eq": "mol e⁻ = q/F, with F = 96,485 C/mol e⁻",
+      "meaning": "q = charge (C); F = the Faraday constant, the charge of one mole of electrons (C/mol e<sup>−</sup>); mol e<sup>−</sup> = moles of electrons that passed through the circuit",
+      "why": "<p>The Faraday constant is the charge of one electron scaled up to a mole, the same way molar mass is the mass of one particle scaled up to a mole. One electron carries 1.602 × 10<sup>−19</sup> C. A mole of electrons is 6.022 × 10<sup>23</sup> electrons, so it carries (6.022 × 10<sup>23</sup> mol<sup>−1</sup>)(1.602 × 10<sup>−19</sup> C) = 9.647 × 10<sup>4</sup> C/mol; with more digits in both constants the value is 96,485 C/mol e<sup>−</sup>.</p><p>Once you know how many coulombs make one mole of electrons, any charge converts to moles by proportion: if 96,485 C is 1 mol, then 9,648.5 C is 0.1000 mol, and 3600 C (1.00 A for an hour) is 3600/96,485 = 0.0373 mol. That proportion is the division q/F. The table shows the pattern.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Converting charge to moles and number of electrons. 96,485 C is 1.000 mol of electrons, 6.022 times 10 to the 23 electrons. 9,648.5 C is 0.1000 mol, 6.022 times 10 to the 22. 3600 C, which is 1.00 A for one hour, is 0.03731 mol, 2.247 times 10 to the 22. 1.00 C is 1.036 times 10 to the minus 5 mol, 6.24 times 10 to the 18 electrons.",
+          "headers": [
+            "Charge q (C)",
+            "mol e<sup>−</sup> = q/F",
+            "Number of electrons"
+          ],
+          "rows": [
+            [
+              "96,485",
+              "1.000",
+              "6.022 × 10<sup>23</sup>"
+            ],
+            [
+              "9,648.5",
+              "0.1000",
+              "6.022 × 10<sup>22</sup>"
+            ],
+            [
+              "3600 (1.00 A for 1 h)",
+              "0.03731",
+              "2.247 × 10<sup>22</sup>"
+            ],
+            [
+              "1.00",
+              "1.036 × 10<sup>−5</sup>",
+              "6.24 × 10<sup>18</sup>"
+            ]
+          ]
+        }
+      ],
+      "when": "Always, in any electrochemical process, galvanic or electrolytic: it only converts charge into moles of electrons. It does not give the moles of product until you use the half-reaction. F is a fixed constant (on the formula sheet); do not confuse it with n, which depends on the reaction.",
+      "forms": [
+        "q = (mol e⁻) × F"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Moles from charge: the 6075 C passed by the plating bath above.</p>",
+          "setup": "mol e<sup>−</sup> = 6075 C ÷ 96,485 C/mol e<sup>−</sup>",
+          "result": "0.06296 mol e<sup>−</sup>"
+        },
+        {
+          "situation": "<p>Charge from moles: how much charge is needed to deliver 0.250 mol e<sup>−</sup>?</p>",
+          "setup": "q = (0.250 mol e<sup>−</sup>)(96,485 C/mol e<sup>−</sup>)",
+          "result": "q = 2.41 × 10<sup>4</sup> C"
+        },
+        {
+          "situation": "<p>Combine with q = It: 3.00 A flows for 1.00 h. How many moles of electrons pass?</p>",
+          "setup": "q = (3.00 A)(3600 s) = 1.08 × 10<sup>4</sup> C; mol e<sup>−</sup> = 1.08 × 10<sup>4</sup> C ÷ 96,485 C/mol e<sup>−</sup>",
+          "result": "0.112 mol e<sup>−</sup>"
+        },
+        {
+          "situation": "<p>Count actual electrons: how many electrons pass in 1.00 C?</p>",
+          "setup": "(1.00 C ÷ 96,485 C/mol e<sup>−</sup>)(6.022 × 10<sup>23</sup> e<sup>−</sup>/mol)",
+          "result": "6.24 × 10<sup>18</sup> electrons"
+        }
+      ]
+    },
+    {
+      "name": "From electrons to product: Faraday's law in one line",
+      "eq": "mol product = (mol e⁻)/n, so m = ItM/(nF)",
+      "meaning": "m = mass of product formed (or of electrode dissolved) (g); I = current (A); t = time (s); M = molar mass of the product (g/mol); n = moles of electrons per mole of that product, read from its half-reaction; F = 96,485 C/mol e<sup>−</sup>",
+      "why": "<p>Join the three links. Charge counts electrons: q = It, then divide by F to get moles of electrons. The half-reaction says how many electrons each particle of product needs: for Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu, two per copper atom, so the moles of copper are half the moles of electrons. Molar mass turns moles into grams. Multiply the links: m = (It/F)(1/n)(M) = ItM/(nF).</p><p>Read it as a proportionality: the mass grows in a straight line with the charge It, and the slope, M/(nF), is the mass made per coulomb. The graph shows three metals. Silver (M/n = 107.87 g/mol) piles up 1.12 mg per coulomb, copper (63.55/2) 0.329 mg per coulomb, and aluminum (26.98/3) only 0.0932 mg per coulomb. A heavy metal whose ion needs few electrons gives the most mass for the same current and time.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Mass deposited versus charge passed for three metals. All are straight lines from the origin. At 10,000 C, silver reaches 11.18 g, copper 3.29 g and aluminum 0.93 g. The slope is the molar mass divided by n times F.",
+          "xLabel": "Charge passed, q (C)",
+          "yLabel": "Mass deposited (g)",
+          "x": {
+            "min": 0,
+            "max": 10000,
+            "ticks": [
+              0,
+              2000,
+              4000,
+              6000,
+              8000,
+              10000
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 12,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12
+            ]
+          },
+          "series": [
+            {
+              "name": "Ag (n = 1)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10000,
+                  11.18
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Cu (n = 2)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10000,
+                  3.29
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            },
+            {
+              "name": "Al (n = 3)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  10000,
+                  0.932
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "For any substance made or used up in an electrode half-reaction: a metal plated or dissolved, a gas formed (then convert moles to volume with PV = nRT), an ion formed. It assumes all of the current drives that one half-reaction. For a gas, n is per molecule: 2 for H<sub>2</sub> and Cl<sub>2</sub>, 4 for O<sub>2</sub>. Use the half-reaction of the substance you are asked about, not the n of the overall equation.",
+      "forms": [
+        "t = mnF/(IM)",
+        "I = mnF/(tM)",
+        "n = ItM/(mF) (finds the charge of an ion)",
+        "M = mnF/(It) (identifies an unknown metal)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Mass: a nickel-plating bath (Ni<sup>2+</sup> + 2 e<sup>−</sup> → Ni) runs at 1.20 A for 25.0 min. What mass of Ni (58.69 g/mol) forms?</p>",
+          "setup": "m = (1.20 A)(1500 s)(58.69 g/mol) / [(2)(96,485 C/mol e<sup>−</sup>)]",
+          "result": "m = 0.547 g Ni"
+        },
+        {
+          "situation": "<p>Time: how long does a 0.500 A current take to deposit 2.00 g of gold from Au<sup>3+</sup> (196.97 g/mol)?</p>",
+          "setup": "t = mnF/(IM) = (2.00 g)(3)(96,485 C/mol e<sup>−</sup>) / [(0.500 A)(196.97 g/mol)]",
+          "result": "t = 5.88 × 10<sup>3</sup> s = 98.0 min"
+        },
+        {
+          "situation": "<p>Current: what current makes 1.00 kg of Al from molten Al<sup>3+</sup> every hour?</p>",
+          "setup": "I = mnF/(tM) = (1000. g)(3)(96,485 C/mol e<sup>−</sup>) / [(3600 s)(26.98 g/mol)]",
+          "result": "I = 2.98 × 10<sup>3</sup> A: industrial cells really run at thousands of amperes"
+        },
+        {
+          "situation": "<p>A gas: water is electrolyzed at 1.50 A for 30.0 min. What volumes of H<sub>2</sub> and O<sub>2</sub> form at 298 K and 1.00 atm?</p>",
+          "setup": "mol e<sup>−</sup> = (1.50 A)(1800 s)/96,485 = 0.02798; H<sub>2</sub>: 0.02798/2 = 0.01399 mol; O<sub>2</sub>: 0.02798/4 = 0.006996 mol; V = nRT/P = n(0.08206)(298)/1.00",
+          "result": "0.342 L H<sub>2</sub> and 0.171 L O<sub>2</sub>: the 2 : 1 volume ratio comes from 2 versus 4 electrons per molecule"
+        },
+        {
+          "situation": "<p>Cells in series: an AgNO<sub>3</sub> cell and a CuSO<sub>4</sub> cell are in series. The silver cathode gains 0.540 g. What mass of copper is deposited?</p>",
+          "setup": "mol e<sup>−</sup> = mol Ag = 0.540 g ÷ 107.87 g/mol = 0.005006; mol Cu = 0.005006 ÷ 2 = 0.002503; m = 0.002503 × 63.55 g/mol",
+          "result": "0.159 g Cu"
+        },
+        {
+          "situation": "<p>Identify a metal: 0.200 A for 30.0 min deposits 0.1185 g of a metal M from a solution of M<sup>2+</sup>. What is M?</p>",
+          "setup": "mol e<sup>−</sup> = (0.200)(1800)/96,485 = 0.003731; mol M = 0.003731/2 = 0.001866; M = 0.1185 g ÷ 0.001866 mol",
+          "result": "M = 63.5 g/mol: the metal is copper"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "electrolysis",
+      "def": "Using an external source of electrical energy to drive a redox reaction that is not thermodynamically favored (ΔG° &gt; 0)."
+    },
+    {
+      "term": "electrolytic cell",
+      "def": "A cell in which a power supply pushes electrons through the circuit to force a nonfavored reaction; oxidation still occurs at the anode and reduction at the cathode."
+    },
+    {
+      "term": "current (I)",
+      "def": "The rate of flow of electric charge, measured in amperes: 1 A = 1 C/s."
+    },
+    {
+      "term": "coulomb (C)",
+      "def": "The unit of electric charge; one electron carries 1.602 × 10<sup>−19</sup> C, and 1 C = 1 A·s."
+    },
+    {
+      "term": "Faraday constant (F)",
+      "def": "The charge of one mole of electrons, 96,485 C/mol e<sup>−</sup>; it converts coulombs to moles of electrons."
+    },
+    {
+      "term": "Faraday's law of electrolysis",
+      "def": "The amount of substance produced or consumed at an electrode is proportional to the charge passed, in the ratio set by the half-reaction: m = ItM/(nF)."
+    },
+    {
+      "term": "n (in electrolysis)",
+      "def": "The number of moles of electrons per mole of the substance of interest, read from its balanced half-reaction (1 for Ag<sup>+</sup>, 2 for Cu<sup>2+</sup>, 3 for Al<sup>3+</sup>, 4 for O<sub>2</sub> from water)."
+    },
+    {
+      "term": "molten salt",
+      "def": "An ionic compound heated above its melting point, so that its ions are free to move and it conducts electricity; it contains no water."
+    },
+    {
+      "term": "inert electrode",
+      "def": "An electrode (graphite, platinum) that conducts electrons but does not itself react."
+    },
+    {
+      "term": "electroplating",
+      "def": "Depositing a thin metal coating on an object by making the object the cathode in a solution of the metal's ions."
+    },
+    {
+      "term": "electrorefining",
+      "def": "Purifying a metal by making the impure metal the anode, which dissolves, while pure metal is deposited on the cathode."
+    },
+    {
+      "term": "cells in series",
+      "def": "Cells connected in a single loop so that the same current, and therefore the same moles of electrons, passes through each."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Copper plating: how many grams?",
+      "problem": "<p>A brass key is made the cathode in a CuSO<sub>4</sub>(aq) bath, and a constant current of 2.50 A flows for 45.0 min. Assuming all of the current reduces Cu<sup>2+</sup>, what mass of copper is plated on the key?</p>",
+      "steps": [
+        "<p><b>What do I know, and what do I need?</b> I know I = 2.50 A and t = 45.0 min; I need grams of Cu. The chain is: I and t → coulombs → mol e<sup>−</sup> → mol Cu → g Cu.</p>",
+        "<p><b>Write the half-reaction first</b>, to get n: Cu<sup>2+</sup>(aq) + 2 e<sup>−</sup> → Cu(s), so 2 mol e<sup>−</sup> per mol Cu.</p>",
+        "<p><b>Convert time to seconds</b>, because 1 A = 1 C/s: 45.0 min × 60 s/min = 2700 s.</p>",
+        "<p><b>Charge:</b> q = It = (2.50 A)(2700 s) = 6750 C.</p>",
+        "<p><b>Moles of electrons:</b> 6750 C ÷ 96,485 C/mol e<sup>−</sup> = 0.06996 mol e<sup>−</sup>.</p>",
+        "<p><b>Moles of copper</b> from the half-reaction ratio: 0.06996 mol e<sup>−</sup> × (1 mol Cu / 2 mol e<sup>−</sup>) = 0.03498 mol Cu.</p>",
+        "<p><b>Mass:</b> 0.03498 mol × 63.55 g/mol = 2.22 g Cu. Check with the one-line form: m = ItM/(nF) = (2.50)(2700)(63.55)/[(2)(96,485)] = 2.22 g.</p>"
+      ],
+      "answer": "2.22 g of copper"
+    },
+    {
+      "title": "Working backward: how long to plate silver?",
+      "problem": "<p>A jeweler wants to deposit 1.50 g of silver on a ring from a AgNO<sub>3</sub> solution, using a current of 0.750 A. How many minutes will it take?</p>",
+      "steps": [
+        "<p><b>Plan.</b> Now the mass is given and the time is unknown, so run the chain backward: g Ag → mol Ag → mol e<sup>−</sup> → coulombs → t = q/I.</p>",
+        "<p><b>Half-reaction:</b> Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s), so n = 1: one mole of electrons per mole of silver.</p>",
+        "<p><b>Moles of silver:</b> 1.50 g ÷ 107.87 g/mol = 0.01391 mol Ag, which needs 0.01391 mol e<sup>−</sup>.</p>",
+        "<p><b>Charge needed:</b> q = (0.01391 mol e<sup>−</sup>)(96,485 C/mol e<sup>−</sup>) = 1342 C.</p>",
+        "<p><b>Time:</b> t = q/I = 1342 C ÷ 0.750 C/s = 1789 s. Convert to minutes: 1789 s ÷ 60 = 29.8 min.</p>",
+        "<p><b>Sense check:</b> 0.750 A for half an hour passes about 1350 C, about 0.014 mol of electrons; with n = 1 that is about 0.014 mol (1.5 g) of silver. Consistent.</p>"
+      ],
+      "answer": "t = 1.79 × 10<sup>3</sup> s, about 29.8 min"
+    },
+    {
+      "title": "Finding the charge of an ion from data",
+      "problem": "<p>A solution containing chromium ions is electrolyzed with a current of 0.250 A for 2.00 h. The cathode gains 0.323 g of chromium metal (52.00 g/mol). What is the charge of the chromium ion in the solution? Write the cathode half-reaction.</p>",
+      "steps": [
+        "<p><b>Idea:</b> the charge of the ion equals the number of electrons each ion gains, which is the ratio (mol e<sup>−</sup>)/(mol Cr). So find both moles.</p>",
+        "<p><b>Charge passed:</b> t = 2.00 h × 3600 s/h = 7200 s; q = (0.250 A)(7200 s) = 1800 C.</p>",
+        "<p><b>Moles of electrons:</b> 1800 C ÷ 96,485 C/mol e<sup>−</sup> = 0.01866 mol e<sup>−</sup>.</p>",
+        "<p><b>Moles of chromium:</b> 0.323 g ÷ 52.00 g/mol = 0.006212 mol Cr.</p>",
+        "<p><b>Ratio:</b> 0.01866 ÷ 0.006212 = 3.00 mol e<sup>−</sup> per mol Cr. Each chromium ion gained three electrons to become a neutral atom, so the ion is Cr<sup>3+</sup>.</p>",
+        "<p><b>Half-reaction:</b> Cr<sup>3+</sup>(aq) + 3 e<sup>−</sup> → Cr(s).</p>"
+      ],
+      "answer": "The ion is Cr<sup>3+</sup>: Cr<sup>3+</sup>(aq) + 3 e<sup>−</sup> → Cr(s)"
+    },
+    {
+      "title": "Free-response style: molten KI versus KI(aq)",
+      "problem": "<p>Use the standard reduction potentials below. (a) Molten KI is electrolyzed with inert electrodes. Identify the product at each electrode. (b) A 1.0 M KI(aq) solution is electrolyzed with inert electrodes. Identify the product at the cathode and justify your answer. (c) A few drops of phenolphthalein are added to the KI(aq). Predict what is observed near the cathode, and explain.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Standard reduction potentials for the example: iodine to iodide +0.54 V; oxygen with hydrogen ion to water +1.23 V; water to hydrogen and hydroxide −0.83 V; potassium ion to potassium −2.92 V.",
+          "headers": [
+            "Half-reaction",
+            "E° (V)"
+          ],
+          "rows": [
+            [
+              "O<sub>2</sub>(g) + 4 H<sup>+</sup>(aq) + 4 e<sup>−</sup> → 2 H<sub>2</sub>O(l)",
+              "+1.23"
+            ],
+            [
+              "I<sub>2</sub>(s) + 2 e<sup>−</sup> → 2 I<sup>−</sup>(aq)",
+              "+0.54"
+            ],
+            [
+              "2 H<sub>2</sub>O(l) + 2 e<sup>−</sup> → H<sub>2</sub>(g) + 2 OH<sup>−</sup>(aq)",
+              "−0.83"
+            ],
+            [
+              "K<sup>+</sup>(aq) + e<sup>−</sup> → K(s)",
+              "−2.92"
+            ]
+          ]
+        }
+      ],
+      "steps": [
+        "<p><b>(a) List the species.</b> Molten KI contains only K<sup>+</sup> and I<sup>−</sup>; there is no water. So K<sup>+</sup> is reduced at the cathode (K<sup>+</sup> + e<sup>−</sup> → K) and I<sup>−</sup> is oxidized at the anode (2 I<sup>−</sup> → I<sub>2</sub> + 2 e<sup>−</sup>). Products: potassium metal at the cathode, iodine at the anode.</p>",
+        "<p><b>(b) Claim.</b> In KI(aq), H<sub>2</sub>(g) (with OH<sup>−</sup>) forms at the cathode, not potassium.</p>",
+        "<p><b>(b) Evidence.</b> Two species could be reduced at the cathode: K<sup>+</sup> (E° = −2.92 V) and H<sub>2</sub>O (E° = −0.83 V).</p>",
+        "<p><b>(b) Reasoning.</b> The species with the more positive reduction potential is the easier one to reduce. Water's −0.83 V is much more positive than K<sup>+</sup>'s −2.92 V, so water is reduced: 2 H<sub>2</sub>O(l) + 2 e<sup>−</sup> → H<sub>2</sub>(g) + 2 OH<sup>−</sup>(aq). (At the anode, I<sup>−</sup> is oxidized rather than water because the I<sub>2</sub>/I<sup>−</sup> potential, +0.54 V, is less positive than +1.23 V.)</p>",
+        "<p><b>(c)</b> The solution near the cathode turns pink. Reducing water produces OH<sup>−</sup>, which makes the solution around the cathode basic, and phenolphthalein is pink in basic solution. Bubbles of H<sub>2</sub> also appear there.</p>"
+      ],
+      "answer": "(a) K at the cathode, I<sub>2</sub> at the anode; (b) H<sub>2</sub>, because water (−0.83 V) is easier to reduce than K<sup>+</sup> (−2.92 V); (c) pink color and bubbles at the cathode, because OH<sup>−</sup> forms there"
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Using minutes or hours for t in q = It.",
+      "right": "An ampere is a coulomb per <i>second</i>, so t must be in seconds: 45.0 min = 2700 s, 2.00 h = 7200 s."
+    },
+    {
+      "wrong": "Assuming one mole of electrons deposits one mole of any metal.",
+      "right": "Use the half-reaction: divide moles of electrons by 2 for Cu<sup>2+</sup>, by 3 for Al<sup>3+</sup> or Au<sup>3+</sup>. Only an ion with a 1+ charge, such as Ag<sup>+</sup>, gets one atom per electron."
+    },
+    {
+      "wrong": "Multiplying the charge by F to get moles of electrons.",
+      "right": "F has units of C/mol e<sup>−</sup>, so coulombs ÷ F = moles of electrons; moles of electrons × F = coulombs. Let the units decide."
+    },
+    {
+      "wrong": "Predicting that sodium (or potassium, magnesium, aluminum) metal forms at the cathode in a water solution of its salt.",
+      "right": "These ions have much more negative reduction potentials than water (−0.83 V), so water is reduced to H<sub>2</sub> and OH<sup>−</sup> instead. The metals are made only from the molten salts."
+    },
+    {
+      "wrong": "Predicting that nitrate or sulfate is oxidized at the anode.",
+      "right": "These ions are not oxidized in aqueous electrolysis; water is oxidized to O<sub>2</sub> and H<sup>+</sup> instead."
+    },
+    {
+      "wrong": "In an electrolytic cell, reduction happens at the anode because the power supply reverses everything.",
+      "right": "The power supply reverses the <i>reaction</i>, not the definitions: oxidation is always at the anode and reduction at the cathode, and the object being plated is the cathode."
+    },
+    {
+      "wrong": "For O<sub>2</sub> from water, using n = 2, or using the n of the overall equation 2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub> (4) for H<sub>2</sub>.",
+      "right": "Use the half-reaction of the substance asked about: 4 mol e<sup>−</sup> per mol O<sub>2</sub>, 2 mol e<sup>−</sup> per mol H<sub>2</sub>."
+    },
+    {
+      "wrong": "Cells in series deposit the same mass (or the same moles) of metal.",
+      "right": "They receive the same moles of electrons; the moles of metal are (mol e<sup>−</sup>)/n, and the masses also differ by molar mass."
+    },
+    {
+      "wrong": "A bigger electrode or a more concentrated solution deposits more metal in the same time at the same current.",
+      "right": "The amount deposited depends only on the charge passed (It) and on n and M. Electrode size and concentration do not change how many electrons pass."
+    }
+  ],
+  "details": [
+    "1 A = 1 C/s and 1 C = 1 A·s; the formula sheet writes q = It as I = q/t.",
+    "F = 96,485 C/mol e<sup>−</sup> is on the formula sheet; it equals Avogadro's number times the charge of one electron (1.602 × 10<sup>−19</sup> C).",
+    "For a metal ion being reduced, n equals the charge of the ion: Ag<sup>+</sup> 1, Cu<sup>2+</sup> 2, Al<sup>3+</sup> 3.",
+    "For gases, n is per molecule: H<sub>2</sub> and Cl<sub>2</sub> need 2 e<sup>−</sup> each, O<sub>2</sub> from water releases 4 e<sup>−</sup>, so electrolysis of water gives H<sub>2</sub> and O<sub>2</sub> in a 2 : 1 ratio by moles and by volume.",
+    "Mass deposited is directly proportional to current and to time: doubling the current and halving the time gives the same mass.",
+    "Cells in series all receive the same moles of electrons.",
+    "In electrolysis, oxidation is still at the anode and reduction at the cathode; electrons travel through the wire from anode to cathode, pumped by the power supply.",
+    "The applied voltage must be larger than the magnitude of E°<sub>cell</sub> of the forced reaction (more than 1.10 V to drive Cu + Zn<sup>2+</sup> → Cu<sup>2+</sup> + Zn); real cells need somewhat more.",
+    "Group 1 and group 2 metals and aluminum are never deposited from water solutions; they are made by electrolyzing molten salts (Na from NaCl, Mg from MgCl<sub>2</sub>, Al from Al<sub>2</sub>O<sub>3</sub> in molten cryolite).",
+    "Water reduction (−0.83 V) makes OH<sup>−</sup> at the cathode (basic, pink with phenolphthalein); water oxidation (+1.23 V as a reduction) makes H<sup>+</sup> at the anode (acidic).",
+    "NO<sub>3</sub><sup>−</sup>, SO<sub>4</sub><sup>2−</sup> and F<sup>−</sup> are not oxidized in water solution; I<sup>−</sup> and Br<sup>−</sup> are oxidized to I<sub>2</sub> and Br<sub>2</sub> instead of water.",
+    "Chloride: E° values alone favor oxidizing water (+1.23 V) over Cl<sup>−</sup> (+1.36 V), but concentrated chloride solutions give Cl<sub>2</sub> because O<sub>2</sub> forms slowly; use the data the question gives.",
+    "An inert electrode (graphite, platinum) does not react; an active metal anode (Ag, Cu) dissolves, which is how plating and refining work.",
+    "In electroplating with an anode of the plating metal, the anode loses exactly the mass the cathode gains and the ion concentration stays constant.",
+    "AP calculations assume constant current and that all of the current drives the stated half-reaction."
+  ],
+  "exam": "<p>Faraday's law appears in multiple-choice questions as a short calculation (mass from current and time, time for a given mass, the ratio of amounts in cells in series) or as a set-up question (\"which expression gives the mass of Al produced?\"), where the distractors use minutes instead of seconds, leave out n, or multiply by F instead of dividing. Free-response questions on electrochemistry often end with a Faraday part: calculate the mass gained or lost by an electrode, the current needed, or the charge of an ion, showing every step with units. A complete answer writes the half-reaction, shows q = It with t in seconds, divides by 96,485 C/mol e<sup>−</sup>, applies the mole ratio and converts to the requested unit. Product-prediction questions give a short table of reduction potentials and ask what forms at the cathode or anode of a molten salt or a solution; earn the point by naming the product and comparing the relevant E° values (including water) to justify it. Expect also to identify the anode and cathode in an electrolytic or plating cell, the direction of electron flow, and which electrode gains or loses mass.</p>",
+  "checks": [
+    {
+      "q": "<p>A AgNO<sub>3</sub> cell and a Cu(NO<sub>3</sub>)<sub>2</sub> cell are connected in series, and current flows until 0.010 mol of Cu has been deposited. How many moles of Ag have been deposited?</p>",
+      "choices": [
+        "0.0050 mol",
+        "0.010 mol",
+        "0.020 mol"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This divides instead of multiplying: it treats silver as needing more electrons per atom than copper, but Ag<sup>+</sup> needs one electron and Cu<sup>2+</sup> needs two.",
+        "This assumes cells in series deposit equal moles of metal. They receive equal moles of electrons, and each Ag<sup>+</sup> needs only one electron, so more silver forms.",
+        "Correct. 0.010 mol Cu needed 0.020 mol e<sup>−</sup> (2 per Cu); the same 0.020 mol e<sup>−</sup> passes through the silver cell and deposits 0.020 mol Ag (1 per Ag)."
+      ]
+    },
+    {
+      "q": "<p>Cell X runs at 2.0 A for 10 min and cell Y runs at 1.0 A for 20 min. Both plate copper from CuSO<sub>4</sub>(aq). How do the masses of copper compare?</p>",
+      "choices": [
+        "X deposits more copper, because its current is larger.",
+        "Y deposits more copper, because it runs longer.",
+        "They deposit the same mass of copper."
+      ],
+      "answer": 2,
+      "rationales": [
+        "A larger current alone does not decide the mass; what counts is the total charge, current × time, and X runs for only half as long.",
+        "Time alone does not decide the mass either; Y runs twice as long but at half the current, so it passes the same charge.",
+        "Correct. Both pass q = It = 1200 C (2.0 A × 600 s and 1.0 A × 1200 s), so both deliver the same moles of electrons and the same mass of copper."
+      ]
+    },
+    {
+      "q": "<p>An aqueous solution of Na<sub>2</sub>SO<sub>4</sub> is electrolyzed with inert electrodes. Given Na<sup>+</sup> + e<sup>−</sup> → Na, E° = −2.71 V, and 2 H<sub>2</sub>O + 2 e<sup>−</sup> → H<sub>2</sub> + 2 OH<sup>−</sup>, E° = −0.83 V, what forms at the cathode?</p>",
+      "choices": [
+        "Sodium metal",
+        "Hydrogen gas",
+        "Oxygen gas",
+        "Sulfur dioxide gas"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This ignores water as a competitor. Na<sup>+</sup> (−2.71 V) is far harder to reduce than water (−0.83 V), so sodium cannot form in water solution; it is made only from molten NaCl.",
+        "Correct. At the cathode the species with the more positive reduction potential is reduced: water (−0.83 V) beats Na<sup>+</sup> (−2.71 V), giving H<sub>2</sub> and OH<sup>−</sup>.",
+        "Oxygen forms by oxidation of water, which happens at the anode, not the cathode. The cathode is where reduction occurs.",
+        "Sulfate is not reduced to SO<sub>2</sub> here; the competition at the cathode is between Na<sup>+</sup> and water, and water wins."
+      ]
+    },
+    {
+      "q": "<p>Which expression gives the mass of aluminum, in grams, produced from molten Al<sub>2</sub>O<sub>3</sub> by a current of 5.00 A for 1.00 h?</p>",
+      "choices": [
+        "(5.00)(3600)(26.98) / [(3)(96,485)]",
+        "(5.00)(60)(26.98) / [(3)(96,485)]",
+        "(5.00)(3600)(3)(26.98) / 96,485",
+        "(5.00)(3600)(96,485) / [(3)(26.98)]"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. q = (5.00 A)(3600 s); dividing by 96,485 gives mol e<sup>−</sup>; dividing by 3 (Al<sup>3+</sup> + 3 e<sup>−</sup> → Al) gives mol Al; multiplying by 26.98 g/mol gives grams.",
+        "This converts 1.00 h to 60 s instead of 3600 s. Time must be in seconds because 1 A = 1 C/s.",
+        "This multiplies by 3 instead of dividing: each Al atom needs three electrons, so the moles of Al are one third of the moles of electrons, not three times.",
+        "This multiplies by F instead of dividing and divides by the molar mass: the units come out as C<sup>2</sup>/g, not grams."
+      ]
+    },
+    {
+      "q": "<p>Impure copper is purified by electrolysis in CuSO<sub>4</sub>(aq), with a slab of impure copper as one electrode and a thin sheet of pure copper as the other. Which statement is correct?</p>",
+      "choices": [
+        "The impure copper is the cathode, and it gains mass.",
+        "The impure copper is the anode, and it loses mass as Cu is oxidized to Cu<sup>2+</sup>.",
+        "The pure copper sheet is the anode, because electrons flow into it.",
+        "Both electrodes keep the same mass, because [Cu<sup>2+</sup>] stays constant."
+      ],
+      "answer": 1,
+      "rationales": [
+        "The impure slab must dissolve, which is oxidation, so it is the anode; the cathode is where copper plates out and gains mass.",
+        "Correct. Oxidation (Cu → Cu<sup>2+</sup> + 2 e<sup>−</sup>) dissolves the impure anode, and reduction plates pure copper onto the cathode sheet.",
+        "Electrons flow into the cathode, where reduction happens. The electrode receiving electrons is the pure copper cathode, not an anode.",
+        "[Cu<sup>2+</sup>] does stay roughly constant, but that is because copper moves from the anode, which loses mass, to the cathode, which gains it."
+      ]
+    },
+    {
+      "q": "<p>An aqueous solution of AgNO<sub>3</sub> is electrolyzed with inert electrodes. Given Ag<sup>+</sup> + e<sup>−</sup> → Ag, E° = +0.80 V; 2 H<sub>2</sub>O + 2 e<sup>−</sup> → H<sub>2</sub> + 2 OH<sup>−</sup>, E° = −0.83 V; and O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup> → 2 H<sub>2</sub>O, E° = +1.23 V, what are the products?</p>",
+      "choices": [
+        "Ag at the cathode and O<sub>2</sub> at the anode",
+        "H<sub>2</sub> at the cathode and O<sub>2</sub> at the anode",
+        "O<sub>2</sub> at the cathode and Ag at the anode",
+        "Ag at the cathode and N<sub>2</sub> at the anode"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Ag<sup>+</sup> (+0.80 V) is easier to reduce than water (−0.83 V), so silver plates on the cathode; nitrate is not oxidized, so water is oxidized to O<sub>2</sub> at the anode.",
+        "This assumes water always reacts. At the cathode, Ag<sup>+</sup> has a far more positive reduction potential than water, so silver is deposited instead of H<sub>2</sub>.",
+        "This swaps the electrodes. Silver forms by reduction and O<sub>2</sub> by oxidation; reduction is at the cathode and oxidation at the anode.",
+        "Nitrate is not oxidized at the anode (its nitrogen is already in its highest oxidation state, +5), and N<sub>2</sub> would be a reduction product anyway; water is oxidized to O<sub>2</sub>."
+      ]
+    }
+  ],
+  "summary": [
+    "Electrolysis uses a power supply to drive a nonfavored redox reaction; oxidation is still at the anode, reduction at the cathode, and electrons go through the wire from anode to cathode.",
+    "Current is a rate of charge flow: q = It, with t in seconds (1 A = 1 C/s).",
+    "One mole of electrons carries F = 96,485 C, so moles of electrons = q/F.",
+    "The half-reaction sets the ratio of electrons to product (n = 1 for Ag<sup>+</sup>, 2 for Cu<sup>2+</sup>, 3 for Al<sup>3+</sup>, 4 for O<sub>2</sub>), giving m = ItM/(nF); run the chain backward to find a time, a current or the charge of an ion.",
+    "Cells in series receive the same moles of electrons.",
+    "A molten salt gives the metal at the cathode and the nonmetal at the anode.",
+    "In water solution, water competes: the species with the most positive reduction potential is reduced, and the species easiest to oxidize is oxidized, so active metals give H<sub>2</sub> instead and nitrate or sulfate gives O<sub>2</sub> instead."
+  ]
+}

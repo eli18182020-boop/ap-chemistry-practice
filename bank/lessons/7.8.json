@@ -1,0 +1,917 @@
+{
+  "kind": "lesson",
+  "topic": "7.8",
+  "minutes": 30,
+  "hook": "No one has ever seen an equilibrium constant, but you can draw one. A box with a few colored circles, a stated volume and a note saying how many moles each circle stands for holds everything you need to calculate Q or K, decide whether a mixture is at equilibrium and predict what it will look like next.",
+  "goals": [
+    "Represent a reversible reaction before and at equilibrium with a particulate diagram that conserves atoms and follows the coefficients",
+    "Calculate concentrations, partial pressures, Q and K from particle counts, a stated volume and the amount each particle represents",
+    "Decide from a diagram (and K, or a series of snapshots) whether a mixture is at equilibrium, and predict the direction of change",
+    "Identify which of several diagrams correctly shows an equilibrium mixture, and compare K values of reactions from their diagrams",
+    "Connect particle snapshots to concentration–time graphs and tables"
+  ],
+  "builds": [
+    "7.1",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.7"
+  ],
+  "sections": [
+    {
+      "heading": "What a particulate diagram shows",
+      "body": "<p>A <b>particulate diagram</b> is a model: a drawing of a tiny sample of a system in which each circle is an atom and circles touching each other form one molecule. A legend tells you which color is which element. A real flask holds around 10<sup>23</sup> molecules, so a diagram with 12 molecules is a scaled-down portrait that keeps the <i>proportions</i> right.</p><p>To get numbers out of a diagram you need two pieces of information that the question must state:</p><ul><li>the <b>volume</b> the box represents (for example 1.0 L), and</li><li>the <b>amount each particle represents</b> (for example 0.10 mol per particle).</li></ul><p>With those, every count turns into moles, and moles divided by volume give molarity. Questions sometimes skip both, which works only when they cancel (this lesson shows exactly when).</p><p>Remember three things about what a diagram can and cannot show:</p><ul><li>It is a <b>snapshot</b>. Real molecules are moving and colliding. In an equilibrium mixture, individual molecules keep reacting; a molecule that is XY now may be part of X<sub>2</sub> and Y<sub>2</sub> a moment later. What stays constant is the <i>number</i> of each kind.</li><li>One molecule counts once, however many atoms it contains: an X<sub>2</sub> molecule is one particle of X<sub>2</sub>, not two.</li><li>In a gas, the particles are spread through the whole box. In a solution diagram, dissolved particles are drawn and water molecules are usually left out.</li></ul>",
+      "covers": [
+        "7.8.A.1"
+      ]
+    },
+    {
+      "heading": "Before and at equilibrium: what stays the same and what changes",
+      "body": "<p>The diagram shows X<sub>2</sub>(g) + Y<sub>2</sub>(g) ⇌ 2 XY(g) in a sealed container. Before any reaction there are 6 X<sub>2</sub> and 6 Y<sub>2</sub> molecules. At equilibrium there are 3 X<sub>2</sub>, 3 Y<sub>2</sub> and 6 XY.</p><p>Three rules make a pair of diagrams consistent:</p><ol><li><b>Atoms are conserved.</b> Count each element in both boxes. Before: 12 X atoms (6 molecules × 2) and 12 Y atoms. At equilibrium: X atoms = 3 × 2 + 6 × 1 = 12, and Y atoms = 12. Equal, as they must be in a closed system.</li><li><b>The changes follow the coefficients.</b> X<sub>2</sub> decreased by 3, Y<sub>2</sub> by 3, and XY increased by 6: a ratio of 1 : 1 : 2, the coefficients. Each reaction event uses one X<sub>2</sub> and one Y<sub>2</sub> and makes two XY.</li><li><b>Both sides are present at equilibrium.</b> Because K is never zero or infinite, an equilibrium picture of a reversible reaction always contains some reactant and some product. A box with only products (or only reactants) cannot show equilibrium for a reaction with a moderate K.</li></ol><p>The counts also give K. For this reaction K = [XY]<sup>2</sup>/([X<sub>2</sub>][Y<sub>2</sub>]) = 6<sup>2</sup>/(3 × 3) = 36/9 = 4.0. (Using counts directly works here because the volume cancels; the next sections show why and when.)</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Two boxes for X2 plus Y2 forming 2 XY. Before reaction: 6 X2 and 6 Y2 molecules. At equilibrium: 3 X2, 3 Y2 and 6 XY molecules. Each box has 12 X atoms and 12 Y atoms.",
+          "atoms": {
+            "X": {
+              "label": "X",
+              "size": 0.8,
+              "tone": 1
+            },
+            "Y": {
+              "label": "Y",
+              "size": 0.8,
+              "tone": 4
+            }
+          },
+          "boxes": [
+            {
+              "title": "Before: 6 X<sub>2</sub>, 6 Y<sub>2</sub>",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "X",
+                    "X"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Y",
+                    "Y"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "At equilibrium: 3 X<sub>2</sub>, 3 Y<sub>2</sub>, 6 XY",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "X",
+                    "X"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "Y",
+                    "Y"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "X",
+                    "Y"
+                  ],
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Before you calculate anything from a pair of diagrams, count the atoms of each element in every box. A box that does not conserve atoms cannot belong to the same system."
+      },
+      "covers": [
+        "7.8.A.1"
+      ]
+    },
+    {
+      "heading": "From counts to concentrations, Q and K",
+      "body": "<p>Turn each count into a concentration with one line of reasoning: (number of particles) × (moles per particle) gives moles, and moles ÷ volume gives molarity.</p><p>[X] = N<sub>X</sub> × (mol per particle) ÷ V</p><p>Take 2 B(g) ⇌ B<sub>2</sub>(g) in a container of 0.50 L, with each particle representing 0.10 mol. An equilibrium box shows 4 B atoms and 3 B<sub>2</sub> molecules.</p><ul><li>[B] = 4 × 0.10 mol ÷ 0.50 L = 0.80 M</li><li>[B<sub>2</sub>] = 3 × 0.10 mol ÷ 0.50 L = 0.60 M</li><li>K = [B<sub>2</sub>]/[B]<sup>2</sup> = 0.60/(0.80)<sup>2</sup> = 0.94</li></ul><p>What if you had plugged in the raw counts? 3/4<sup>2</sup> = 0.19, a different number. Here the volume and the moles per particle do not cancel, because the top of the expression has a total exponent of 1 and the bottom has 2.</p><p>The general rule: every concentration carries the same factor (mol per particle ÷ V), raised to that species' exponent. If the sum of the exponents on top equals the sum on the bottom, the factors cancel completely and you may substitute counts directly. That is why X<sub>2</sub> + Y<sub>2</sub> ⇌ 2 XY (2 on top, 1 + 1 on the bottom) gave K = 4.0 straight from the counts. If the sums differ, convert to concentrations first.</p><p>Q is calculated in exactly the same way from a diagram of any mixture, at equilibrium or not.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Equilibrium box for 2 B forming B2: 4 single B atoms and 3 B2 molecules, in a 0.50 liter container with each particle representing 0.10 mol, so [B] = 0.80 M and [B2] = 0.60 M.",
+          "atoms": {
+            "B": {
+              "label": "B",
+              "size": 0.9,
+              "tone": 3
+            }
+          },
+          "boxes": [
+            {
+              "title": "At equilibrium",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "B",
+                    "B"
+                  ],
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Equal numbers of reactant and product particles do not mean K = 1. For A<sub>2</sub> ⇌ 2 A with 4 A<sub>2</sub> and 4 A (1.0 L, 0.10 mol each), K = (0.40)<sup>2</sup>/0.40 = 0.40."
+      },
+      "covers": [
+        "7.8.A.1"
+      ]
+    },
+    {
+      "heading": "Is this mixture at equilibrium? Two ways to tell",
+      "body": "<p>A single diagram does not announce whether it shows equilibrium. There are two ways to decide.</p><p><b>1. Compare Q with K.</b> If K is given, calculate Q from the counts. If Q = K, the mixture is at equilibrium. If Q &lt; K, the next snapshot will show more product particles and fewer reactant particles; if Q &gt; K, the reverse (topic 7.7).</p><p><b>2. Watch a series of snapshots.</b> If the same closed system is drawn at several times, equilibrium has been reached once the counts stop changing. The four snapshots below follow X<sub>2</sub> + Y<sub>2</sub> ⇌ 2 XY:</p><ul><li>Time 1: 6 X<sub>2</sub>, 6 Y<sub>2</sub>, 0 XY</li><li>Time 2: 4 X<sub>2</sub>, 4 Y<sub>2</sub>, 4 XY</li><li>Time 3: 3 X<sub>2</sub>, 3 Y<sub>2</sub>, 6 XY</li><li>Time 4: 3 X<sub>2</sub>, 3 Y<sub>2</sub>, 6 XY</li></ul><p>The counts change from time 1 to time 2 to time 3 and then stay the same, so equilibrium was reached by time 3. At time 2, Q = 4<sup>2</sup>/(4 × 4) = 1.0, which is below K = 4.0, which is exactly why more XY formed between times 2 and 3.</p><p>Notice a classic trap: at time 2 the three kinds of molecules are present in equal numbers (4, 4, 4), but the system is not at equilibrium. Equilibrium means <b>constant</b> amounts, not equal amounts.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Four snapshots of X2 plus Y2 forming 2 XY in the same container. Time 1: 6 X2, 6 Y2, 0 XY. Time 2: 4 X2, 4 Y2, 4 XY. Time 3: 3 X2, 3 Y2, 6 XY. Time 4: 3 X2, 3 Y2, 6 XY. The counts stop changing after time 3.",
+          "atoms": {
+            "X": {
+              "label": "X",
+              "size": 0.8,
+              "tone": 1
+            },
+            "Y": {
+              "label": "Y",
+              "size": 0.8,
+              "tone": 4
+            }
+          },
+          "boxes": [
+            {
+              "title": "Time 1",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "X",
+                    "X"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Y",
+                    "Y"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "Time 2",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "X",
+                    "X"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "Y",
+                    "Y"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "X",
+                    "Y"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "Time 3",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "X",
+                    "X"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "Y",
+                    "Y"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "X",
+                    "Y"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "Time 4",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "X",
+                    "X"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "Y",
+                    "Y"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "X",
+                    "Y"
+                  ],
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "A diagram shows equilibrium when Q calculated from its counts equals K, or when later snapshots of the same system show the same counts."
+      },
+      "covers": [
+        "7.8.A.1"
+      ]
+    },
+    {
+      "heading": "Choosing or drawing the correct equilibrium diagram",
+      "body": "<p>Many exam items show a starting diagram and several candidate “equilibrium” diagrams. Work through three filters in order, and the wrong candidates drop out:</p><ol><li><b>Atom count.</b> Each candidate must contain the same number of each kind of atom as the starting box. Any that does not is impossible.</li><li><b>Coefficient ratio.</b> The changes from the start must be in the coefficient ratio (for 2 B ⇌ B<sub>2</sub>, B must drop by 2 for every B<sub>2</sub> formed). With atom conservation and a single reaction, this usually follows automatically, but it is a fast check.</li><li><b>Q = K</b> (and the right direction). Calculate Q for each surviving candidate. The equilibrium diagram is the one with Q = K. If the start has Q &lt; K, the equilibrium box must have more products than the start; if Q &gt; K, fewer.</li></ol><p>To <b>draw</b> an equilibrium diagram yourself, run a particle version of the ICE table. Let ξ (“xi”) be the number of reaction events. For X<sub>2</sub> + Y<sub>2</sub> ⇌ 2 XY starting from 6 X<sub>2</sub> and 6 Y<sub>2</sub>, the counts at equilibrium are 6 − ξ, 6 − ξ and 2ξ. If K = 16, then (2ξ)<sup>2</sup>/(6 − ξ)<sup>2</sup> = 16, so 2ξ/(6 − ξ) = 4 and ξ = 4: draw 2 X<sub>2</sub>, 2 Y<sub>2</sub> and 8 XY. Check: 8<sup>2</sup>/(2 × 2) = 16, and 12 X atoms, 12 Y atoms.</p><p>Diagrams are also the clearest way to compare K values (topic 7.5). For reactions of the same form started from the same particles, the equilibrium box with more product particles belongs to the larger K. The same reasoning compares one reaction at two temperatures: if the box at the higher temperature shows more product, K is larger at that temperature (why that happens is topic 7.10).</p>",
+      "callout": {
+        "kind": "exam",
+        "text": "When a question asks which diagram represents the equilibrium mixture, write the counts of each candidate in a small table, cross out any that fail the atom count, then compute Q for the rest."
+      },
+      "covers": [
+        "7.8.A.1"
+      ]
+    },
+    {
+      "heading": "Pictures, graphs and tables tell the same story",
+      "body": "<p>A particulate diagram, a table of amounts and a concentration–time graph are three representations of the same information, and the exam moves between them.</p><ul><li>Each snapshot gives one row of a <b>table</b>: the counts (or concentrations) of each species at one time.</li><li>Plotting the rows against time gives a <b>concentration–time graph</b> (topic 7.1). Each curve changes in proportion to its coefficient: the XY curve rises twice as fast as the X<sub>2</sub> curve falls.</li><li>The point where every curve becomes <b>flat</b> is where the snapshots stop changing: equilibrium.</li></ul><p>The graph plots the four snapshots from the previous section. X<sub>2</sub> (and Y<sub>2</sub>, which has the same counts) falls from 6 to 4 to 3; XY rises from 0 to 4 to 6. After time 3 both lines are flat. Reading back from the graph to particles: the flat values 3 and 6 are the counts in the equilibrium box, and K = 6<sup>2</sup>/(3 × 3) = 4.0.</p><p>Notice how one picture becomes another. A question may give you the graph and ask you to choose the matching equilibrium diagram, or give you a starting diagram plus K and ask you to sketch the graph. In every case the same three rules apply: atoms conserved, changes in the coefficient ratio, final values that make Q = K.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Number of particles versus snapshot time for X2 plus Y2 forming 2 XY. X2 (and Y2) falls from 6 at time 1 to 4 at time 2 and 3 at times 3 and 4. XY rises from 0 at time 1 to 4 at time 2 and 6 at times 3 and 4. Both lines are flat after time 3, marking equilibrium.",
+          "xLabel": "Snapshot time",
+          "yLabel": "Number of particles",
+          "x": {
+            "min": 1,
+            "max": 4,
+            "ticks": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 8,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8
+            ]
+          },
+          "series": [
+            {
+              "name": "X<sub>2</sub> (and Y<sub>2</sub>)",
+              "pts": [
+                [
+                  1,
+                  6
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  3
+                ],
+                [
+                  4,
+                  3
+                ]
+              ],
+              "mode": "line+points"
+            },
+            {
+              "name": "XY",
+              "pts": [
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  4
+                ],
+                [
+                  3,
+                  6
+                ],
+                [
+                  4,
+                  6
+                ]
+              ],
+              "mode": "line+points",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 3,
+              "y": 6,
+              "text": "equilibrium reached"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "covers": [
+        "7.8.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "From a particle count to a concentration",
+      "eq": "[X] = (N<sub>X</sub> × n<sub>p</sub>)/V",
+      "meaning": "N<sub>X</sub> = number of particles of X drawn (molecules or ions, not atoms); n<sub>p</sub> = moles that each particle represents (mol); V = volume the box represents (L); [X] = molar concentration (M).",
+      "why": "<p>This is just the definition of molarity, moles per liter, with one extra step. A diagram cannot show moles directly, so the question assigns each drawn particle a number of moles. Multiplying the count by that value gives moles of X; dividing by the volume gives mol/L. The units check: (particles) × (mol/particle) ÷ L = mol/L = M.</p><p>Because every species in the same box shares the same n<sub>p</sub> and V, concentrations are proportional to counts: twice as many particles means twice the concentration. That proportionality is what lets counts stand in for concentrations whenever the conversion factors cancel.</p>",
+      "when": "Whenever a diagram must be converted into concentrations for K<sub>c</sub> or Q<sub>c</sub>, and the question states the volume and the amount per particle. Count molecules (or ions), not atoms. If the factors cancel in the expression, you may skip this step.",
+      "forms": [
+        "N<sub>X</sub> = [X]·V/n<sub>p</sub> (how many particles to draw)",
+        "n<sub>p</sub> = [X]·V/N<sub>X</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A 2.0 L box shows 6 molecules of Z, and each particle represents 0.050 mol. Find [Z].</p>",
+          "setup": "[Z] = (6 × 0.050 mol)/2.0 L",
+          "result": "[Z] = 0.15 M"
+        },
+        {
+          "situation": "<p>You need to draw a 1.0 L box in which [W] = 0.30 M, with each particle standing for 0.10 mol. How many W particles do you draw?</p>",
+          "setup": "N = (0.30 mol/L)(1.0 L)/(0.10 mol per particle)",
+          "result": "N = 3 particles"
+        },
+        {
+          "situation": "<p>A diagram of a solution shows 4 Ag<sup>+</sup> ions in a sample of 250 mL; each ion represents 0.0020 mol. Find [Ag<sup>+</sup>].</p>",
+          "setup": "[Ag<sup>+</sup>] = (4 × 0.0020 mol)/0.250 L (convert mL to L first)",
+          "result": "[Ag<sup>+</sup>] = 0.032 M"
+        },
+        {
+          "situation": "<p>A 0.50 L box shows 8 particles of Q, and [Q] is known to be 0.40 M. How many moles does each particle represent?</p>",
+          "setup": "n<sub>p</sub> = (0.40 mol/L)(0.50 L)/8",
+          "result": "n<sub>p</sub> = 0.025 mol per particle"
+        }
+      ]
+    },
+    {
+      "name": "Q or K from counts: when the factors cancel",
+      "eq": "K = (K written with counts) × (n<sub>p</sub>/V)<sup>Δn</sup>, where Δn = (sum of product exponents) − (sum of reactant exponents)",
+      "meaning": "K written with counts = the K (or Q) expression with particle numbers in place of concentrations; n<sub>p</sub> = mol per particle; V = volume (L); Δn = total exponent on top minus total exponent on the bottom (gases and dissolved species only; solids and liquids are left out).",
+      "why": "<p>Replace each concentration by N × (n<sub>p</sub>/V). Every term then carries the same factor (n<sub>p</sub>/V), raised to that species' exponent. Gathering the factors: the top contributes (n<sub>p</sub>/V) raised to the sum of the product exponents, the bottom contributes it raised to the sum of the reactant exponents, and their ratio is (n<sub>p</sub>/V)<sup>Δn</sup>.</p><p>So when Δn = 0, the factor is (n<sub>p</sub>/V)<sup>0</sup> = 1 and you may substitute counts directly; the volume does not even need to be given. When Δn ≠ 0, the volume and the amount per particle matter, and the same drawing represents a different Q in a different-sized container. The table shows the pattern.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Whether counts can be substituted directly into K. X2 + Y2 forming 2 XY: delta n = 0, counts work directly, 3, 3, 6 gives K = 4.0. A2 forming 2 A: delta n = +1, counts give 4 for 4 A2 and 4 A, times 0.10 over 1.0 gives K = 0.40. 2 B forming B2: delta n = −1, counts give 3/16 = 0.19 for 4 B and 3 B2, times (0.10/0.50) to the −1, which is 5, gives K = 0.94.",
+          "headers": [
+            "Reaction",
+            "Δn",
+            "Counts in the box",
+            "Counts-only value",
+            "Factor (n<sub>p</sub>/V)<sup>Δn</sup>",
+            "K"
+          ],
+          "rows": [
+            [
+              "X<sub>2</sub> + Y<sub>2</sub> ⇌ 2 XY",
+              "0",
+              "3 X<sub>2</sub>, 3 Y<sub>2</sub>, 6 XY",
+              "36/9 = 4.0",
+              "1",
+              "4.0"
+            ],
+            [
+              "A<sub>2</sub> ⇌ 2 A (1.0 L, 0.10 mol each)",
+              "+1",
+              "4 A<sub>2</sub>, 4 A",
+              "16/4 = 4.0",
+              "(0.10/1.0)<sup>1</sup> = 0.10",
+              "0.40"
+            ],
+            [
+              "2 B ⇌ B<sub>2</sub> (0.50 L, 0.10 mol each)",
+              "−1",
+              "4 B, 3 B<sub>2</sub>",
+              "3/16 = 0.19",
+              "(0.10/0.50)<sup>−1</sup> = 5.0",
+              "0.94"
+            ]
+          ],
+          "caption": "Counts can stand in for concentrations only when Δn = 0."
+        }
+      ],
+      "when": "Use counts directly only when Δn = 0. Otherwise either convert every count to a concentration first (usually the clearest) or multiply by the factor. The same rule applies to Q, so it also decides whether a pictured mixture is at equilibrium.",
+      "forms": [
+        "Δn = 0: K = counts expression",
+        "Otherwise: convert each count with [X] = N<sub>X</sub>n<sub>p</sub>/V first"
+      ],
+      "setups": [
+        {
+          "situation": "<p>X<sub>2</sub>(g) + Y<sub>2</sub>(g) ⇌ 2 XY(g): an equilibrium box shows 3 X<sub>2</sub>, 3 Y<sub>2</sub> and 6 XY. The volume is not given. Find K.</p>",
+          "setup": "Δn = 2 − 2 = 0, so K = 6<sup>2</sup>/(3 × 3)",
+          "result": "K = 4.0"
+        },
+        {
+          "situation": "<p>2 B(g) ⇌ B<sub>2</sub>(g): an equilibrium box of 0.50 L shows 4 B and 3 B<sub>2</sub>, each particle 0.10 mol. Find K.</p>",
+          "setup": "[B] = 0.80 M, [B<sub>2</sub>] = 0.60 M; K = 0.60/(0.80)<sup>2</sup>  (or (3/4<sup>2</sup>) × (0.10/0.50)<sup>−1</sup>)",
+          "result": "K = 0.94"
+        },
+        {
+          "situation": "<p>A<sub>2</sub>(g) ⇌ 2 A(g): a 1.0 L box shows 4 A<sub>2</sub> and 4 A, each particle 0.10 mol. Find Q.</p>",
+          "setup": "[A<sub>2</sub>] = [A] = 0.40 M; Q = (0.40)<sup>2</sup>/0.40",
+          "result": "Q = 0.40 (not 1, even though the counts are equal)"
+        },
+        {
+          "situation": "<p>The same 4 A<sub>2</sub> and 4 A are said to occupy 2.0 L instead of 1.0 L. Find Q.</p>",
+          "setup": "[A<sub>2</sub>] = [A] = 4 × 0.10/2.0 = 0.20 M; Q = (0.20)<sup>2</sup>/0.20",
+          "result": "Q = 0.20: the same drawing gives a different Q because Δn ≠ 0"
+        },
+        {
+          "situation": "<p>For X<sub>2</sub> + Y<sub>2</sub> ⇌ 2 XY, K = 4.0. A box shows 2 X<sub>2</sub>, 4 Y<sub>2</sub> and 4 XY. Is it at equilibrium?</p>",
+          "setup": "Δn = 0, so Q = 4<sup>2</sup>/(2 × 4) = 16/8",
+          "result": "Q = 2.0 &lt; K: not at equilibrium; more XY will form"
+        }
+      ]
+    },
+    {
+      "name": "Counting changes: the particle ICE table",
+      "eq": "N<sub>X, eq</sub> = N<sub>X, initial</sub> ± (coefficient of X) × ξ",
+      "meaning": "N = number of particles of a species; ξ = number of reaction events (how many times the equation, as written, happens in the box); coefficient = the species' coefficient; − for the side used up, + for the side formed.",
+      "why": "<p>Each time the reaction happens once, exactly the particles in the balanced equation are consumed and formed: for X<sub>2</sub> + Y<sub>2</sub> ⇌ 2 XY, one X<sub>2</sub> and one Y<sub>2</sub> disappear and two XY appear. If the reaction happens ξ times, every count changes by its coefficient times ξ. This is the ICE table of topics 7.4 and 7.7 with particles instead of moles per liter, and it automatically conserves atoms.</p><p>So one known count at equilibrium fixes ξ, and ξ fixes every other count. Running it the other way, a known K fixes ξ, which tells you exactly what to draw.</p>",
+      "when": "Any closed system with a single reaction, when you know the starting counts and either one equilibrium count (to find K) or K (to draw the equilibrium box). ξ must come out as a whole number for a drawing; exam diagrams are designed that way.",
+      "forms": [
+        "ξ = |ΔN<sub>X</sub>|/(coefficient of X)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A<sub>2</sub>(g) ⇌ 2 A(g): a box starts with 8 A<sub>2</sub>. At equilibrium there are 6 A atoms. How many A<sub>2</sub> remain?</p>",
+          "setup": "2ξ = 6, so ξ = 3; N<sub>A<sub>2</sub></sub> = 8 − 3",
+          "result": "5 A<sub>2</sub> remain (atoms: 5 × 2 + 6 = 16 = 8 × 2 ✓)"
+        },
+        {
+          "situation": "<p>X<sub>2</sub> + Y<sub>2</sub> ⇌ 2 XY starts with 6 X<sub>2</sub> and 6 Y<sub>2</sub>; the equilibrium box shows 4 XY. Find K.</p>",
+          "setup": "2ξ = 4, ξ = 2: 4 X<sub>2</sub>, 4 Y<sub>2</sub>, 4 XY; Δn = 0, so K = 4<sup>2</sup>/(4 × 4)",
+          "result": "K = 1.0"
+        },
+        {
+          "situation": "<p>2 B ⇌ B<sub>2</sub> starts with 10 B. A student draws an equilibrium box with 5 B and 3 B<sub>2</sub>. Can it be right?</p>",
+          "setup": "B atoms: 5 + 3 × 2 = 11, but the start had 10",
+          "result": "No: the drawing creates an atom, so it cannot represent this system"
+        },
+        {
+          "situation": "<p>X<sub>2</sub> + Y<sub>2</sub> ⇌ 2 XY with K = 16 starts with 6 X<sub>2</sub> and 6 Y<sub>2</sub>. What should the equilibrium box show?</p>",
+          "setup": "(2ξ)<sup>2</sup>/(6 − ξ)<sup>2</sup> = 16, so 2ξ/(6 − ξ) = 4; 2ξ = 24 − 4ξ; ξ = 4",
+          "result": "2 X<sub>2</sub>, 2 Y<sub>2</sub>, 8 XY"
+        }
+      ]
+    },
+    {
+      "name": "K<sub>p</sub> from a picture and the total pressure",
+      "eq": "P<sub>X</sub> = (N<sub>X</sub>/N<sub>total</sub>) × P<sub>total</sub>",
+      "meaning": "N<sub>X</sub> = number of gas particles of X in the box; N<sub>total</sub> = total number of gas particles; P<sub>total</sub> = total pressure (atm); P<sub>X</sub> = partial pressure of X (atm). N<sub>X</sub>/N<sub>total</sub> is the mole fraction of X.",
+      "why": "<p>In a gas mixture each kind of molecule contributes to the pressure in proportion to how many of them there are (Dalton's law of partial pressures, topic 3.4), because pressure comes from collisions with the walls, and in an ideal gas every molecule, light or heavy, contributes the same average amount to the pressure at a given temperature. The fraction of particles that are X is therefore the fraction of the pressure due to X: P<sub>X</sub> = X<sub>X</sub>P<sub>total</sub>, an equation on your formula sheet. A diagram gives the mole fraction directly by counting. Put the partial pressures into the K<sub>p</sub> expression.</p>",
+      "when": "Gas-phase diagrams for which the total pressure is given and K<sub>p</sub> (or Q<sub>p</sub>) is wanted. Count only gas particles. As with concentrations, counts alone are enough only when Δn = 0.",
+      "forms": [
+        "X<sub>X</sub> = N<sub>X</sub>/N<sub>total</sub>",
+        "P<sub>total</sub> = P<sub>X</sub>/X<sub>X</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A<sub>2</sub>(g) ⇌ 2 A(g): an equilibrium box shows 4 A<sub>2</sub> and 4 A, and P<sub>total</sub> = 2.0 atm. Find K<sub>p</sub>.</p>",
+          "setup": "P<sub>A<sub>2</sub></sub> = (4/8)(2.0) = 1.0 atm; P<sub>A</sub> = (4/8)(2.0) = 1.0 atm; K<sub>p</sub> = (1.0)<sup>2</sup>/1.0",
+          "result": "K<sub>p</sub> = 1.0"
+        },
+        {
+          "situation": "<p>X<sub>2</sub> + Y<sub>2</sub> ⇌ 2 XY: the equilibrium box shows 3 X<sub>2</sub>, 3 Y<sub>2</sub>, 6 XY at P<sub>total</sub> = 1.2 atm. Find K<sub>p</sub>.</p>",
+          "setup": "N<sub>total</sub> = 12: P<sub>X<sub>2</sub></sub> = P<sub>Y<sub>2</sub></sub> = (3/12)(1.2) = 0.30 atm, P<sub>XY</sub> = 0.60 atm; K<sub>p</sub> = (0.60)<sup>2</sup>/((0.30)(0.30))",
+          "result": "K<sub>p</sub> = 4.0 (the same as from counts, because Δn = 0)"
+        },
+        {
+          "situation": "<p>2 B(g) ⇌ B<sub>2</sub>(g): an equilibrium box shows 4 B and 3 B<sub>2</sub> at P<sub>total</sub> = 1.4 atm. Find K<sub>p</sub>.</p>",
+          "setup": "P<sub>B</sub> = (4/7)(1.4) = 0.80 atm; P<sub>B<sub>2</sub></sub> = (3/7)(1.4) = 0.60 atm; K<sub>p</sub> = 0.60/(0.80)<sup>2</sup>",
+          "result": "K<sub>p</sub> = 0.94"
+        },
+        {
+          "situation": "<p>For A<sub>2</sub>(g) ⇌ 2 A(g), K<sub>p</sub> = 2.0. An equilibrium box shows 2 A<sub>2</sub> and 4 A. What is the total pressure?</p>",
+          "setup": "P<sub>A</sub> = (4/6)P, P<sub>A<sub>2</sub></sub> = (2/6)P; ((2/3)P)<sup>2</sup>/((1/3)P) = (4/3)P = 2.0",
+          "result": "P<sub>total</sub> = 1.5 atm"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "particulate diagram",
+      "def": "A drawing of a small sample of matter in which circles represent atoms and touching circles represent molecules, used to show the relative numbers of particles of each kind."
+    },
+    {
+      "term": "moles per particle",
+      "def": "The amount of substance that one drawn particle stands for, stated in the question; it converts counts into moles."
+    },
+    {
+      "term": "snapshot",
+      "def": "A diagram of a system at one instant; particles are actually moving and reacting, and only the counts at that moment are shown."
+    },
+    {
+      "term": "conservation of atoms",
+      "def": "In a closed system the number of atoms of each element is the same in every diagram, before, during and at equilibrium."
+    },
+    {
+      "term": "reaction event (ξ)",
+      "def": "One occurrence of the balanced equation as written; ξ events change each count by its coefficient times ξ."
+    },
+    {
+      "term": "Δn (in a K expression)",
+      "def": "The total exponent of the products minus the total exponent of the reactants; when it is zero, particle counts can be substituted directly into Q or K."
+    },
+    {
+      "term": "mole fraction",
+      "def": "The number of particles (or moles) of one species divided by the total number of gas particles; multiplied by the total pressure it gives the partial pressure."
+    },
+    {
+      "term": "equilibrium diagram",
+      "def": "A diagram whose counts give Q = K and conserve the atoms of the starting mixture; it always shows both reactants and products for a reversible reaction."
+    }
+  ],
+  "examples": [
+    {
+      "title": "Calculating K when the volume does not cancel",
+      "problem": "<p>The diagrams show the reaction 2 B(g) ⇌ B<sub>2</sub>(g) in a 0.50 L container at constant temperature. Each particle represents 0.10 mol. Determine whether the second box is consistent with the first, and calculate K<sub>c</sub>, given that the second box shows the system at equilibrium.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Two boxes for 2 B forming B2 in a 0.50 liter container, each particle 0.10 mol. Initial: 10 single B atoms. At equilibrium: 4 single B atoms and 3 B2 molecules.",
+          "atoms": {
+            "B": {
+              "label": "B",
+              "size": 0.9,
+              "tone": 3
+            }
+          },
+          "boxes": [
+            {
+              "title": "Initial: 10 B",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 10
+                }
+              ]
+            },
+            {
+              "title": "At equilibrium: 4 B, 3 B<sub>2</sub>",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "B",
+                    "B"
+                  ],
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "<p><b>Check atoms.</b> Initial: 10 B atoms. Equilibrium: 4 + 3 × 2 = 10. Conserved.</p>",
+        "<p><b>Check the coefficient ratio.</b> B fell by 6 and B<sub>2</sub> rose by 3: a 2 : 1 ratio, matching 2 B ⇌ B<sub>2</sub> (ξ = 3).</p>",
+        "<p><b>Decide whether counts can be used directly.</b> K<sub>c</sub> = [B<sub>2</sub>]/[B]<sup>2</sup>: the top has total exponent 1, the bottom 2, so Δn = −1 and the volume does not cancel. Convert to concentrations.</p>",
+        "<p><b>Convert:</b> [B] = 4 × 0.10 mol ÷ 0.50 L = 0.80 M; [B<sub>2</sub>] = 3 × 0.10 mol ÷ 0.50 L = 0.60 M.</p>",
+        "<p><b>Calculate:</b> K<sub>c</sub> = 0.60/(0.80)<sup>2</sup> = 0.60/0.64 = 0.94.</p>",
+        "<p><b>Interpret (topic 7.5):</b> K near 1, and the box shows appreciable amounts of both B and B<sub>2</sub>, as expected.</p>"
+      ],
+      "answer": "The boxes are consistent (10 B atoms in each, changes in a 2 : 1 ratio); K<sub>c</sub> = 0.94."
+    },
+    {
+      "title": "Which way will this mixture go, and which picture comes next?",
+      "problem": "<p>For 2 B(g) ⇌ B<sub>2</sub>(g) at the same temperature, K<sub>c</sub> = 0.94 (0.50 L container, 0.10 mol per particle). A new mixture contains 2 B and 4 B<sub>2</sub>. (a) Is it at equilibrium? If not, which way will it react? (b) Which of the three candidate boxes could show this system at equilibrium?</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "The new mixture: 2 B atoms and 4 B2 molecules. Candidate 1: 5 B2 molecules and no single B. Candidate 2: 4 B atoms and 3 B2 molecules. Candidate 3: 6 B atoms and 3 B2 molecules.",
+          "atoms": {
+            "B": {
+              "label": "B",
+              "size": 0.9,
+              "tone": 3
+            }
+          },
+          "boxes": [
+            {
+              "title": "Mixture",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 2
+                },
+                {
+                  "mol": [
+                    "B",
+                    "B"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "Candidate 1",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "B",
+                    "B"
+                  ],
+                  "n": 5
+                }
+              ]
+            },
+            {
+              "title": "Candidate 2",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "B",
+                    "B"
+                  ],
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "title": "Candidate 3",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "B"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "B",
+                    "B"
+                  ],
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "steps": [
+        "<p><b>(a) Concentrations:</b> [B] = 2 × 0.10 ÷ 0.50 = 0.40 M; [B<sub>2</sub>] = 4 × 0.10 ÷ 0.50 = 0.80 M.</p>",
+        "<p><b>Q:</b> Q = 0.80/(0.40)<sup>2</sup> = 5.0. Q &gt; K (5.0 &gt; 0.94), so there is too much B<sub>2</sub>: the net reaction is in reverse, B<sub>2</sub> → 2 B. The equilibrium box must have fewer B<sub>2</sub> and more B than the mixture.</p>",
+        "<p><b>(b) Atom filter:</b> the mixture has 2 + 4 × 2 = 10 B atoms. Candidate 1: 10 atoms. Candidate 2: 4 + 6 = 10 atoms. Candidate 3: 6 + 6 = 12 atoms, impossible, so it is out.</p>",
+        "<p><b>Direction filter:</b> Candidate 1 has more B<sub>2</sub> (5) than the mixture (4), which is the wrong direction for Q &gt; K. Out.</p>",
+        "<p><b>Q = K filter:</b> Candidate 2 gives [B] = 0.80 M and [B<sub>2</sub>] = 0.60 M, so Q = 0.60/(0.80)<sup>2</sup> = 0.94 = K. ✓</p>",
+        "<p><b>Notice:</b> Candidate 2 is the same equilibrium box as in the previous example. The same atoms at the same temperature reach the same equilibrium, whether they start from all B or from mostly B<sub>2</sub>.</p>"
+      ],
+      "answer": "(a) Q = 5.0 &gt; K, not at equilibrium; net reverse (B<sub>2</sub> splits into B). (b) Candidate 2 (4 B, 3 B<sub>2</sub>)."
+    },
+    {
+      "title": "Reading equilibrium from snapshots",
+      "problem": "<p>Four snapshots of X<sub>2</sub>(g) + Y<sub>2</sub>(g) ⇌ 2 XY(g) in a sealed container are shown in the section “Is this mixture at equilibrium?” (6, 6, 0 at time 1; 4, 4, 4 at time 2; 3, 3, 6 at times 3 and 4). (a) When is equilibrium first observed? (b) Calculate K. (c) A student says the system was at equilibrium at time 2 because the three species were present in equal numbers. Evaluate the claim.</p>",
+      "steps": [
+        "<p><b>(a) Look for constant counts.</b> The counts change between times 1, 2 and 3 but are identical at times 3 and 4, so equilibrium has been reached by time 3.</p>",
+        "<p><b>(b) Choose the method.</b> K = [XY]<sup>2</sup>/([X<sub>2</sub>][Y<sub>2</sub>]) has total exponent 2 on top and 2 on the bottom (Δn = 0), so counts can be used directly: K = 6<sup>2</sup>/(3 × 3) = 4.0.</p>",
+        "<p><b>(c) Test time 2 with Q:</b> Q = 4<sup>2</sup>/(4 × 4) = 1.0. Since Q (1.0) &lt; K (4.0), the mixture at time 2 was not at equilibrium; the forward rate was larger, which is why more XY appears at time 3.</p>",
+        "<p><b>State the principle:</b> equilibrium is defined by constant amounts (equal forward and reverse rates), not by equal amounts. The student's claim is incorrect.</p>"
+      ],
+      "answer": "(a) By time 3. (b) K = 4.0. (c) Incorrect: at time 2, Q = 1.0 &lt; K, and the counts were still changing; equal numbers do not mean equilibrium."
+    },
+    {
+      "title": "What should the equilibrium box look like? (free-response style)",
+      "problem": "<p>For X<sub>2</sub>(g) + Y<sub>2</sub>(g) ⇌ 2 XY(g) at a certain temperature, K = 16. A container initially holds 6 X<sub>2</sub> and 6 Y<sub>2</sub> molecules. A student draws the equilibrium mixture as 12 XY molecules and nothing else. (a) Explain why this drawing cannot be correct. (b) Determine the numbers of each molecule that the equilibrium diagram should show.</p>",
+      "steps": [
+        "<p><b>(a) Claim:</b> the drawing cannot represent equilibrium, even though it conserves atoms (12 X and 12 Y).</p>",
+        "<p><b>Reasoning:</b> with no X<sub>2</sub> or Y<sub>2</sub>, the denominator of Q is zero, so Q is not equal to the finite K = 16. At equilibrium the forward and reverse reactions occur at equal rates, which requires both reactants and products to be present; a reversible reaction with K = 16 does not go to completion.</p>",
+        "<p><b>(b) Particle ICE table:</b> after ξ reaction events, X<sub>2</sub> = 6 − ξ, Y<sub>2</sub> = 6 − ξ, XY = 2ξ.</p>",
+        "<p><b>Use K:</b> Δn = 0, so counts go in directly: (2ξ)<sup>2</sup>/(6 − ξ)<sup>2</sup> = 16. Both sides are perfect squares: 2ξ/(6 − ξ) = 4, so 2ξ = 24 − 4ξ and ξ = 4.</p>",
+        "<p><b>Counts:</b> 2 X<sub>2</sub>, 2 Y<sub>2</sub>, 8 XY. <b>Check:</b> 8<sup>2</sup>/(2 × 2) = 16 = K, and atoms: 2 × 2 + 8 = 12 X, 12 Y ✓.</p>"
+      ],
+      "answer": "(a) With no reactants Q ≠ K (an equilibrium mixture must contain both sides). (b) 2 X<sub>2</sub>, 2 Y<sub>2</sub> and 8 XY."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Concluding K = 1 because the box shows equal numbers of reactant and product particles.",
+      "right": "Calculate Q from concentrations; with coefficients other than 1, equal counts do not give 1 (4 A<sub>2</sub> and 4 A in 1.0 L at 0.10 mol each gives 0.40)."
+    },
+    {
+      "wrong": "Substituting raw counts into K when the total exponents on the top and bottom differ.",
+      "right": "Use counts directly only when Δn = 0; otherwise convert each count with (count × mol per particle)/volume."
+    },
+    {
+      "wrong": "Forgetting the moles each particle represents, or using mL as L.",
+      "right": "Moles = count × mol per particle; divide by the volume in liters."
+    },
+    {
+      "wrong": "Counting atoms instead of molecules (counting an X<sub>2</sub> molecule as 2).",
+      "right": "Each molecule is one particle of that substance; count atoms only to check conservation."
+    },
+    {
+      "wrong": "Choosing a candidate equilibrium box that has a different number of atoms than the starting box.",
+      "right": "Filter out any box that does not conserve every element before calculating Q."
+    },
+    {
+      "wrong": "Deciding from a single picture, with no K given, that the mixture is at equilibrium.",
+      "right": "You need K (to compare with Q) or several snapshots showing constant counts."
+    },
+    {
+      "wrong": "Choosing a box with only products as the equilibrium picture of a reversible reaction.",
+      "right": "An equilibrium mixture contains both reactants and products; only a reaction with an enormous K looks like all products."
+    },
+    {
+      "wrong": "Saying the molecules in an equilibrium diagram have stopped reacting.",
+      "right": "A diagram is a snapshot of a dynamic equilibrium; individual particles keep reacting while the counts stay constant."
+    }
+  ],
+  "details": [
+    "A diagram needs a stated volume and moles per particle to give concentrations; when Δn = 0 neither is needed for Q or K.",
+    "Δn here means total exponent of products minus total exponent of reactants in the expression (solids and liquids excluded).",
+    "Every box of the same closed system has the same number of atoms of each element.",
+    "Changes in particle counts are in the coefficient ratio: for A<sub>2</sub> ⇌ 2 A, each A<sub>2</sub> that disappears produces two A.",
+    "Equal counts do not mean equilibrium, and equal counts do not mean K = 1.",
+    "An equilibrium diagram of a reversible reaction always shows some reactant and some product particles.",
+    "For reactions of the same form started from the same particles, the equilibrium box with more product particles has the larger K.",
+    "The same drawing assigned to a larger volume gives a different Q when Δn ≠ 0 (this is the root of the volume effect in topic 7.9).",
+    "Partial pressure from a picture: P<sub>X</sub> = (N<sub>X</sub>/N<sub>total</sub>) × P<sub>total</sub>, counting only gas particles.",
+    "In solution diagrams, water molecules are usually not drawn, and a pure solid in contact with the solution does not enter Q or K however many particles of it are drawn.",
+    "A series of snapshots shows equilibrium when the counts stop changing, the particle version of curves becoming flat on a concentration–time graph.",
+    "A catalyst would make the snapshots reach the equilibrium counts sooner, but the equilibrium box itself would look the same."
+  ],
+  "exam": "<p>Particulate diagrams appear in both sections. Multiple-choice items show a box (with a key, a volume and an amount per particle) and ask for K or Q; ask whether a mixture is at equilibrium given K; show a starting box and ask which of several boxes represents the equilibrium mixture; or show equilibrium boxes for several reactions of the same form and ask which has the largest K. The traps are equal counts read as K = 1, raw counts used when Δn ≠ 0, and candidate boxes that do not conserve atoms or show only products.</p><p>Free-response questions often ask you to <i>draw</i> or <i>complete</i> a particulate diagram: put in the correct number of each particle so that atoms are conserved and Q = K, or show what the box looks like after a change. They also ask you to <i>justify</i> whether a pictured mixture is at equilibrium: calculate Q from the counts (showing the conversion to concentration when needed), compare it with K and state the direction of net reaction in terms of which species increase. Label every particle type you draw, and count the atoms before you finish.</p>",
+  "checks": [
+    {
+      "q": "<p>A diagram of a 0.25 L sample shows 5 molecules of Z, and each particle represents 0.020 mol. What is [Z]?</p>",
+      "choices": [
+        "0.025 M",
+        "0.10 M",
+        "0.40 M",
+        "20 M"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This multiplies 5 × 0.020 × 0.25; the volume must divide, not multiply.",
+        "This is the number of moles (5 × 0.020 = 0.10 mol), not yet divided by the volume.",
+        "Correct. Moles = 5 × 0.020 = 0.10 mol; [Z] = 0.10 mol ÷ 0.25 L = 0.40 M.",
+        "This divides the count by 0.25 L and ignores the moles per particle."
+      ]
+    },
+    {
+      "q": "<p>For A<sub>2</sub>(g) ⇌ 2 A(g), an equilibrium box representing 1.0 L contains 4 A<sub>2</sub> molecules and 4 A atoms; each particle represents 0.10 mol. What is K<sub>c</sub>?</p>",
+      "choices": [
+        "0.40",
+        "1.0",
+        "4.0",
+        "0.16"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. [A<sub>2</sub>] = [A] = 0.40 M, so K<sub>c</sub> = (0.40)<sup>2</sup>/0.40 = 0.40.",
+        "Equal counts do not give K = 1 here, because [A] is squared on top and [A<sub>2</sub>] is not squared on the bottom.",
+        "This uses raw counts (4<sup>2</sup>/4). Δn = +1, so the volume and the moles per particle do not cancel.",
+        "This is [A]<sup>2</sup> alone; it still has to be divided by [A<sub>2</sub>] = 0.40 M."
+      ]
+    },
+    {
+      "q": "<p>Snapshots of a sealed reaction mixture show the counts (X<sub>2</sub>, Y<sub>2</sub>, XY) = (6, 6, 0), then (4, 4, 4), then (3, 3, 6), then (3, 3, 6). Which statement is correct?</p>",
+      "choices": [
+        "Equilibrium was reached at the second snapshot, when all three species were present in equal numbers.",
+        "Equilibrium was reached by the third snapshot, after which the counts no longer changed even though reactions continue.",
+        "Equilibrium was reached at the third snapshot, after which no further reactions occur."
+      ],
+      "answer": 1,
+      "rationales": [
+        "Equal numbers are not the criterion; the counts were still changing after the second snapshot (Q = 1.0 there, below K = 4.0).",
+        "Correct. Constant counts in successive snapshots of a closed system mark equilibrium; the forward and reverse reactions continue at equal rates.",
+        "The timing is right, but equilibrium is dynamic: molecules keep reacting in both directions at equal rates."
+      ]
+    },
+    {
+      "q": "<p>For X<sub>2</sub>(g) + Y<sub>2</sub>(g) ⇌ 2 XY(g), K = 4.0. A box contains 2 X<sub>2</sub>, 4 Y<sub>2</sub> and 4 XY molecules. What happens next?</p>",
+      "choices": [
+        "More XY forms, because Q = 2.0 is less than K.",
+        "XY decomposes, because Q = 2.0 is less than K.",
+        "Nothing changes, because the box already contains reactants and products."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Δn = 0, so Q = 4<sup>2</sup>/(2 × 4) = 2.0. Q &lt; K means net forward reaction: X<sub>2</sub> and Y<sub>2</sub> decrease and XY increases.",
+        "The value of Q is right, but Q &lt; K means too little product, so the forward reaction is faster and XY increases.",
+        "Having both sides present is necessary for equilibrium but not sufficient; Q must equal K."
+      ]
+    },
+    {
+      "q": "<p>A container starts with 6 X<sub>2</sub> and 6 Y<sub>2</sub> molecules and reacts by X<sub>2</sub> + Y<sub>2</sub> ⇌ 2 XY. Which set of counts (X<sub>2</sub>, Y<sub>2</sub>, XY) cannot represent this system at any time?</p>",
+      "choices": [
+        "(5, 5, 2)",
+        "(2, 2, 8)",
+        "(4, 3, 4)",
+        "(1, 1, 10)"
+      ],
+      "answer": 2,
+      "rationales": [
+        "Possible: X atoms = 5 × 2 + 2 = 12 and Y atoms = 12; one reaction event.",
+        "Possible: X atoms = 2 × 2 + 8 = 12, Y atoms = 12; this is the equilibrium box when K = 16.",
+        "Correct. X atoms = 4 × 2 + 4 = 12, but Y atoms = 3 × 2 + 4 = 10, not 12. X<sub>2</sub> and Y<sub>2</sub> must be used in a 1 : 1 ratio, so their counts must stay equal here.",
+        "Possible: 12 X and 12 Y atoms; it would be the equilibrium box for a reaction with a large K (10<sup>2</sup>/1 = 100)."
+      ]
+    }
+  ],
+  "summary": [
+    "A particulate diagram is a snapshot that keeps the proportions of a real mixture; with a stated volume and moles per particle, each count becomes a concentration: [X] = N<sub>X</sub> × n<sub>p</sub>/V.",
+    "Every diagram of the same closed system conserves atoms, and the changes in counts follow the coefficients.",
+    "An equilibrium diagram of a reversible reaction shows both reactants and products, with counts that make Q = K.",
+    "Counts can be put straight into Q or K only when the total exponents on top and bottom are equal (Δn = 0); otherwise convert to concentrations first.",
+    "A pictured mixture is at equilibrium if Q = K, or if successive snapshots show the same counts; equal counts do not mean equilibrium.",
+    "To find the correct equilibrium box: check atoms, check the direction from Q versus K, then check Q = K.",
+    "For reactions of the same form starting from the same particles, more product particles at equilibrium means a larger K."
+  ]
+}

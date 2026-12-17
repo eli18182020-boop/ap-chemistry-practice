@@ -94,7 +94,8 @@
 
   // ---------- events the tabs can listen to ----------
   var handlers = {}
-  /** App.on(event, fn). Events: 'reset' (after Reset progress; drop anything cached), 'finish' (a test was scored; fn(session)),
+  /** App.on(event, fn). Events: 'ready' (the bank and saved progress are loaded, just before the first page is drawn),
+      'reset' (after Reset progress; drop anything cached), 'finish' (a test was scored; fn(session)),
       'record' (App.recordOne or App.recordFrq saved a practice answer; fn(info)), 'asked' (App.recordAsked counted topics; fn(topicIds)). */
   App.on = function (ev, fn) { (handlers[ev] = handlers[ev] || []).push(fn) }
   App.emit = function (ev, data) { (handlers[ev] || []).forEach(function (fn) { try { fn(data) } catch (e) { if (g.console) console.error(e) } }) }
@@ -677,6 +678,16 @@
   }
 
   // ---------- topics ----------
+  /** The course tracker's status of a topic (track.js), next to the practice level chip; labelled so the two are not confused. */
+  function trackChip(id) {
+    var t = App.Track && App.Track.topic(id)
+    if (!t) return null
+    var c = App.Track.chip(t.status, 'trk-chip-topics')
+    c.setAttribute('title', 'Course tracker: ' + App.Track.LABELS[t.status] + ' (' + t.why + ')')
+    c.setAttribute('data-topic', id)
+    c.insertBefore(h('span', { class: 'sr-only', text: 'Course tracker: ' }), c.firstChild)
+    return c
+  }
   App.views.topics = function (el, arg) {
     var B = S.B, an = Engine.analyze(S.state, null), stats = {}
     an.topics.forEach(function (t) { stats[t.id] = t })
@@ -697,13 +708,17 @@
         var st = stats[t.id], body = h('div'), filled = false
         var d = h('details', { class: 'topic', id: 'topic-' + t.id.replace('.', '-'), ontoggle: function () { if (d.open && !filled) { filled = true; body.appendChild(App.noteCard(t.id)) } } },
           h('summary', null, h('span', { class: 'tid', text: t.id }), h('span', { class: 'tn', text: t.name }),
-            st.a ? h('span', { class: 'fine num', text: st.c + '/' + st.a + ' right' }) : null, App.levelChip(st.level)), body)
+            st.a ? h('span', { class: 'fine num', text: st.c + '/' + st.a + ' right' }) : null, App.levelChip(st.level), trackChip(t.id)), body)
         sec.appendChild(d)
       })
       page.appendChild(sec)
     })
     page.appendChild(App.footer())
     el.appendChild(page)
+    // the lessons count once their progress is read (usually it already is): then the tracker chips are drawn again
+    if (App.Track && !App.Track.lessonsLoaded()) App.Track.load().then(function () {
+      Array.prototype.forEach.call(page.querySelectorAll('.trk-chip-topics'), function (c) { var n = trackChip(c.getAttribute('data-topic')); if (n) c.parentNode.replaceChild(n, c) })
+    })
     if (arg.unit) { arg.keepScroll = true; var target = document.getElementById('unit-sec-' + arg.unit); if (target) setTimeout(function () { target.scrollIntoView({ block: 'start' }) }, 0) }
   }
 
@@ -712,6 +727,13 @@
     var st = S.state, page = h('div', { class: 'page fade-in' })
     page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Progress' }), h('h1', { text: 'Your progress' }),
       h('p', { class: 'lede', text: st.history.length ? 'Every test and quiz you have finished. The most recent attempts can be reopened for a full review.' : 'Nothing here yet. Finish a test and it will show up with a full review.' })))
+    // the course tracker first: what is learned, from every test, quiz, practice answer and lesson (track.js)
+    if (App.Track) {
+      var trk = h('div')
+      trk.appendChild(App.Track.card())
+      page.appendChild(trk)
+      if (!App.Track.lessonsLoaded()) App.Track.load().then(function () { if (trk.isConnected) { UI.clear(trk); trk.appendChild(App.Track.card()) } })
+    }
     if (st.history.length) {
       var an = Engine.analyze(st, null)
       page.appendChild(h('section', { class: 'section' }, h('div', { class: 'section-head' }, h('h2', { text: 'Where you stand' }), h('p', { text: 'Recent-weighted mastery in each unit.' })),
@@ -760,8 +782,11 @@
     if (!s) return
     s.stage = 'done'
     s.finished = Date.now()
-    var res = Engine.score(s)
+    var res = Engine.score(s), before = null
+    try { before = App.Track ? App.Track.snapshot() : null } catch (e) { if (g.console) console.error(e) }
     Engine.record(S.state, s, res, s.finished)
+    // the course tracker: the topics and units this attempt made learned, kept with the attempt for its results page
+    if (before) { try { s.track = App.Track.gains(before) } catch (e) { s.track = null } }
     S.state.kept.push(s.id)
     while (S.state.kept.length > 12) Store.save('att-' + S.state.kept.shift(), null)
     Store.save('att-' + s.id, s)
@@ -811,6 +836,7 @@
       else if (ses) { Store.save('session', null); if (ses.stage !== 'done') setTimeout(function () { UI.toast('Your unfinished test used an older question set and could not be restored.') }, 400) }
       S.ro = !!(Store.readOnly && Store.readOnly()) // known before the first screen: the footer says it, no toast needed
       S.ready = true
+      App.emit('ready')
       route()
     }).catch(errorView)
   }

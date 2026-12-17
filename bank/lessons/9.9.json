@@ -1,0 +1,1030 @@
+{
+  "kind": "lesson",
+  "topic": "9.9",
+  "minutes": 35,
+  "hook": "A tiny AAA battery and a fat D battery both say 1.5 V on the label, yet the D battery runs a flashlight many times longer. And a zinc strip fizzes in hydrochloric acid while a copper strip sits there untouched. Both facts come from what a voltage really measures: how much free energy each unit of charge releases on its trip from one substance to another.",
+  "goals": [
+    "Explain what a cell potential measures (energy per unit charge) and what its sign says about thermodynamic favorability",
+    "Calculate a standard cell potential from a table of standard reduction potentials using E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>",
+    "Explain why reduction potentials are never multiplied by the coefficients used to balance electrons",
+    "Identify n from a balanced redox equation and calculate ΔG° with ΔG° = −nFE°, attending to units (1 J = 1 C·V)",
+    "Connect the signs and sizes of E°, ΔG° and K, and calculate one from another",
+    "Justify whether a redox reaction is thermodynamically favored, and whether it needs an external power supply, using standard potentials"
+  ],
+  "builds": [
+    "4.9",
+    "9.3",
+    "9.5",
+    "9.8"
+  ],
+  "sections": [
+    {
+      "heading": "What a cell potential measures",
+      "body": "<p>In topic 9.8 a galvanic cell pushed electrons through a wire from the anode to the cathode, and a voltmeter on the wire read 1.10 V for the standard zinc–copper cell. This lesson is about that number: where it comes from, what its sign means and how it connects to free energy.</p><p>Start with the unit. A <b>volt</b> is energy per unit of charge: <b>1 V = 1 J/C</b>. A cell potential of 1.10 V means that every coulomb of charge the reaction drives through the wire from the anode to the cathode can deliver up to 1.10 J of energy to a bulb or motor on the way. A good picture is a waterfall: the voltage is the <i>height</i> of the drop, and the charge is the <i>amount of water</i> that goes over. Each liter of water releases energy in proportion to the height; more water releases more total energy, but the height stays the same.</p><p>What sets the height? Zinc metal gives up electrons more readily than copper metal does, and Cu<sup>2+</sup> ions accept electrons more readily than Zn<sup>2+</sup> ions do. So an electron that leaves a zinc atom and ends up on a Cu<sup>2+</sup> ion moves to a lower-energy situation, and the energy difference is what the cell releases. The larger the difference in electron pull between the two half-cells, the larger the voltage.</p><p>The <b>cell potential</b>, E<sub>cell</sub>, is this push on the electrons, in volts. When every dissolved species is 1 M and every gas is 1 atm (<b>standard conditions</b>, with tables usually listed at 25 °C), it is the <b>standard cell potential</b>, E°<sub>cell</sub>. Its sign carries the chemistry:</p><ul><li><b>E°<sub>cell</sub> &gt; 0</b>: electrons really do flow on their own from the anode to the cathode. The reaction as written is <b>thermodynamically favored</b> and can run as a galvanic cell.</li><li><b>E°<sub>cell</sub> &lt; 0</b>: the electrons would rather flow the other way. The reaction as written is <b>thermodynamically unfavored</b>; it runs only if an external power supply pushes with a larger voltage the other way (an electrolytic cell).</li></ul>",
+      "callout": {
+        "kind": "key",
+        "text": "A volt is a joule per coulomb. The cell potential is the energy each coulomb of charge releases on its way from the anode to the cathode; a positive value means the reaction is thermodynamically favored."
+      },
+      "covers": [
+        "9.9.A.1"
+      ]
+    },
+    {
+      "heading": "Standard reduction potentials: a ranking of electron pull",
+      "body": "<p>You cannot measure the potential of one half-cell by itself. A voltmeter needs two electrodes and reads only the <i>difference</i> between them, just as you can only give the height of a mountain relative to some chosen zero, such as sea level. So chemists chose one reference half-cell and declared its potential to be zero: the <b>standard hydrogen electrode</b> (SHE), a platinum electrode in 1 M H<sup>+</sup> with H<sub>2</sub> gas at 1 atm bubbling over it.</p><p>2H<sup>+</sup>(aq) + 2e<sup>−</sup> → H<sub>2</sub>(g) &nbsp;&nbsp; E° = 0.00 V (by definition)</p><p>Every other half-cell is paired with the SHE, and the measured voltage, with a sign that says whether the half-cell pulls electrons more or less strongly than H<sup>+</sup>, becomes its <b>standard reduction potential</b>, E°. The table collects them. Read it like this:</p><ul><li>Every half-reaction is written as a <b>reduction</b> (electrons on the left).</li><li><b>High (positive) E°</b>: the species on the left pulls electrons strongly and is easily reduced. It is a strong <b>oxidizing agent</b>. F<sub>2</sub>, Cl<sub>2</sub> and Ag<sup>+</sup> are near the top.</li><li><b>Low (negative) E°</b>: the species on the left is hard to reduce, which means the species on the right gives electrons away easily. It is a strong <b>reducing agent</b>. Li, Mg, Al and Zn metals are near the bottom.</li><li>A positive E° means the species pulls electrons more strongly than H<sup>+</sup> does; a negative E° means it pulls less strongly. Negative does not mean \"cannot be reduced\".</li></ul><p>Two exam facts: reduction potentials are <b>not</b> on the formula sheet, so a question that needs them will give them; and you always look up the <i>reduction</i> potential of a half-reaction, even when that half-reaction runs as an oxidation in your cell. The equation in the next section takes care of the direction.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Table of standard reduction potentials at 25 degrees Celsius, highest first: fluorine to fluoride +2.87 V; chlorine to chloride +1.36 V; oxygen plus hydrogen ions to water +1.23 V; silver ion to silver +0.80 V; iron(III) to iron(II) +0.77 V; iodine to iodide +0.54 V; copper(II) to copper +0.34 V; hydrogen ion to hydrogen gas 0.00 V; lead(II) to lead −0.13 V; nickel(II) to nickel −0.25 V; zinc ion to zinc −0.76 V; aluminum ion to aluminum −1.66 V; magnesium ion to magnesium −2.37 V; lithium ion to lithium −3.04 V.",
+          "headers": [
+            "Half-reaction (as a reduction)",
+            "E° (V)",
+            "What it tells you"
+          ],
+          "rows": [
+            [
+              "F<sub>2</sub>(g) + 2e<sup>−</sup> → 2F<sup>−</sup>(aq)",
+              "+2.87",
+              "F<sub>2</sub>: strongest oxidizing agent here"
+            ],
+            [
+              "Cl<sub>2</sub>(g) + 2e<sup>−</sup> → 2Cl<sup>−</sup>(aq)",
+              "+1.36",
+              "Cl<sub>2</sub> is very easily reduced"
+            ],
+            [
+              "O<sub>2</sub>(g) + 4H<sup>+</sup>(aq) + 4e<sup>−</sup> → 2H<sub>2</sub>O(l)",
+              "+1.23",
+              "O<sub>2</sub> in acid is easily reduced"
+            ],
+            [
+              "Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s)",
+              "+0.80",
+              "Ag<sup>+</sup> pulls electrons harder than Cu<sup>2+</sup>"
+            ],
+            [
+              "Fe<sup>3+</sup>(aq) + e<sup>−</sup> → Fe<sup>2+</sup>(aq)",
+              "+0.77",
+              "An ion-to-ion couple: needs an inert electrode"
+            ],
+            [
+              "I<sub>2</sub>(s) + 2e<sup>−</sup> → 2I<sup>−</sup>(aq)",
+              "+0.54",
+              "I<sup>−</sup> can be oxidized by Fe<sup>3+</sup> (which is higher)"
+            ],
+            [
+              "Cu<sup>2+</sup>(aq) + 2e<sup>−</sup> → Cu(s)",
+              "+0.34",
+              "Cu cannot be oxidized by H<sup>+</sup> (which is lower)"
+            ],
+            [
+              "2H<sup>+</sup>(aq) + 2e<sup>−</sup> → H<sub>2</sub>(g)",
+              "0.00",
+              "The reference (SHE), 0 by definition"
+            ],
+            [
+              "Pb<sup>2+</sup>(aq) + 2e<sup>−</sup> → Pb(s)",
+              "−0.13",
+              "Pb<sup>2+</sup> pulls slightly less than H<sup>+</sup>"
+            ],
+            [
+              "Ni<sup>2+</sup>(aq) + 2e<sup>−</sup> → Ni(s)",
+              "−0.25",
+              "Ni can be oxidized by H<sup>+</sup> (which is higher)"
+            ],
+            [
+              "Zn<sup>2+</sup>(aq) + 2e<sup>−</sup> → Zn(s)",
+              "−0.76",
+              "Zn is a good reducing agent"
+            ],
+            [
+              "Al<sup>3+</sup>(aq) + 3e<sup>−</sup> → Al(s)",
+              "−1.66",
+              "Al is a strong reducing agent"
+            ],
+            [
+              "Mg<sup>2+</sup>(aq) + 2e<sup>−</sup> → Mg(s)",
+              "−2.37",
+              "Mg is a very strong reducing agent"
+            ],
+            [
+              "Li<sup>+</sup>(aq) + e<sup>−</sup> → Li(s)",
+              "−3.04",
+              "Li: strongest reducing agent here"
+            ]
+          ],
+          "caption": "Top left: species that are easily reduced (strong oxidizing agents). Bottom right: species that are easily oxidized (strong reducing agents)."
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "Higher on the table = stronger pull on electrons. In any pairing, the half-reaction that is higher runs as written (reduction); the lower one runs backward (oxidation)."
+      },
+      "covers": [
+        "9.9.A.2"
+      ]
+    },
+    {
+      "heading": "Cell potential: the distance between two rungs",
+      "body": "<p>Picture the table as a ladder: each half-reaction is a rung placed at its E°. When two half-cells are connected, the one higher on the ladder pulls electrons harder, so it wins them: its half-reaction runs as a <b>reduction</b>, at the <b>cathode</b>. The lower half-reaction is forced to run backward as an <b>oxidation</b>, at the <b>anode</b>. Electrons move through the wire from the lower rung to the higher rung, and the cell potential is the distance between the rungs:</p><p><b>E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub></b> &nbsp; (both values exactly as listed, as reduction potentials)</p><p><b>Why subtract?</b> Each tabulated value is a difference already: E°<sub>cathode</sub> is (cathode − SHE) and E°<sub>anode</sub> is (anode − SHE). Subtracting them, (cathode − SHE) − (anode − SHE), the SHE cancels and leaves (cathode − anode), which is what the voltmeter reads. It is like two cliffs whose heights are given above sea level: the drop from one to the other does not depend on where sea level is.</p><p>For the zinc–copper cell: E°<sub>cell</sub> = (+0.34 V) − (−0.76 V) = <b>+1.10 V</b>. Notice that subtracting a negative potential adds to the voltage. Both potentials can even be negative and the cell still works: an aluminum–zinc cell gives (−0.76 V) − (−1.66 V) = +0.90 V, because zinc is still higher on the ladder than aluminum.</p><p><b>A second, equivalent method.</b> Some teachers write the anode half-reaction as an oxidation and change the sign of its potential (an \"oxidation potential\", +0.76 V for Zn → Zn<sup>2+</sup> + 2e<sup>−</sup>), then <i>add</i>: 0.34 V + 0.76 V = 1.10 V. Both methods give the same answer. The classic error is to do both: flip the sign <i>and</i> subtract, which gives 0.34 − 0.76 = −0.42 V. Pick one method and use it every time.</p><p>In a galvanic cell you always choose the higher half-reaction as the cathode, so a correctly built galvanic cell has <b>E°<sub>cell</sub> &gt; 0</b>.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "A ladder of standard reduction potentials drawn as horizontal lines: copper(II) to copper at +0.34 V, hydrogen ion to hydrogen at 0.00 V (the reference), and zinc ion to zinc at −0.76 V. A dashed vertical bar from −0.76 to +0.34 V shows the zinc–copper cell potential, 0.34 − (−0.76) = 1.10 V.",
+          "xLabel": "Half-reactions (rungs) and one cell",
+          "yLabel": "Standard reduction potential E° (V)",
+          "x": {
+            "min": 0,
+            "max": 10,
+            "ticks": "none"
+          },
+          "y": {
+            "min": -1,
+            "max": 0.5,
+            "ticks": [
+              -1,
+              -0.75,
+              -0.5,
+              -0.25,
+              0,
+              0.25,
+              0.5
+            ]
+          },
+          "series": [
+            {
+              "name": "Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu: +0.34 V",
+              "pts": [
+                [
+                  0.5,
+                  0.34
+                ],
+                [
+                  4.5,
+                  0.34
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub>: 0.00 V (the reference)",
+              "pts": [
+                [
+                  0.5,
+                  0.0
+                ],
+                [
+                  4.5,
+                  0.0
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Zn<sup>2+</sup> + 2e<sup>−</sup> → Zn: −0.76 V",
+              "pts": [
+                [
+                  0.5,
+                  -0.76
+                ],
+                [
+                  4.5,
+                  -0.76
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Zn/Cu cell: 0.34 − (−0.76) = 1.10 V",
+              "pts": [
+                [
+                  6,
+                  -0.76
+                ],
+                [
+                  6,
+                  0.34
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Use the two reduction potentials exactly as tabulated and subtract (cathode minus anode). Do not also flip the sign of the anode value; that counts the reversal twice."
+      },
+      "covers": [
+        "9.9.A.2"
+      ]
+    },
+    {
+      "heading": "Why a potential is never multiplied by a coefficient",
+      "body": "<p>Build a cell from copper and silver. Silver is higher (+0.80 V), so Ag<sup>+</sup> is reduced and copper is oxidized. Copper gives 2 electrons and each Ag<sup>+</sup> takes only 1, so you double the silver half-reaction to balance the electrons:</p><ul><li>Oxidation (anode): Cu(s) → Cu<sup>2+</sup>(aq) + 2e<sup>−</sup></li><li>Reduction (cathode), doubled: 2Ag<sup>+</sup>(aq) + 2e<sup>−</sup> → 2Ag(s)</li><li>Overall: Cu(s) + 2Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2Ag(s)</li></ul><p>The cell potential is E°<sub>cell</sub> = 0.80 V − 0.34 V = <b>+0.46 V</b>, not 2(0.80 V) − 0.34 V = 1.26 V. Why does the 2 not matter?</p><p>Because a potential is energy <i>per coulomb</i>. Doubling the silver half-reaction doubles the number of silver ions reduced, which doubles the energy released, but it also doubles the charge that flows. Twice the energy divided by twice the charge is the same voltage. In the waterfall picture, sending twice as much water over the edge releases twice the energy, but the waterfall is no taller. A potential is an <b>intensive</b> property, like temperature or density: it does not depend on how much material is reacting.</p><p>This is also why a AAA cell and a D cell of the same chemistry both read 1.5 V. The D cell holds more reactants, so it can push more total charge and deliver more total energy (it lasts longer), but each coulomb gets the same 1.5 J.</p><p>The table shows the bookkeeping for the copper–silver reaction written three ways. The free energy change and the charge both scale with the equation; their ratio, the potential, does not. Free energy is <b>extensive</b>, so ΔG° does change when you scale the equation, through the number n in ΔG° = −nFE° (later in this lesson).</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "The copper–silver reaction written three ways. Half-scale, half Cu plus Ag+ giving half Cu2+ plus Ag: n = 1 mol of electrons, charge 96,485 C, ΔG° = −44.4 kJ, E° = 0.46 V. As balanced, Cu plus 2 Ag+: n = 2, charge 192,970 C, ΔG° = −88.8 kJ, E° = 0.46 V. Doubled, 2 Cu plus 4 Ag+: n = 4, charge 385,940 C, ΔG° = −177.5 kJ, E° = 0.46 V. Energy and charge scale together; their ratio, E°, stays 0.46 V.",
+          "headers": [
+            "Equation as written",
+            "n (mol e<sup>−</sup>)",
+            "Charge moved (C)",
+            "ΔG° (kJ)",
+            "E° = energy ÷ charge (V)"
+          ],
+          "rows": [
+            [
+              "½Cu + Ag<sup>+</sup> → ½Cu<sup>2+</sup> + Ag",
+              "1",
+              "96,485",
+              "−44.4",
+              "0.46"
+            ],
+            [
+              "Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag",
+              "2",
+              "192,970",
+              "−88.8",
+              "0.46"
+            ],
+            [
+              "2Cu + 4Ag<sup>+</sup> → 2Cu<sup>2+</sup> + 4Ag",
+              "4",
+              "385,940",
+              "−177.5",
+              "0.46"
+            ]
+          ],
+          "caption": "Doubling the equation doubles the energy and the charge. The voltage, their ratio, does not change."
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "E° is energy per charge, so it never scales with coefficients. Balance electrons only to find n, which goes into ΔG° = −nFE°, never into E°."
+      },
+      "covers": [
+        "9.9.A.2"
+      ]
+    },
+    {
+      "heading": "Reading the sign: favored, unfavored, and what a power supply must provide",
+      "body": "<p>Any redox reaction can be split into two half-reactions, so you can calculate E° for any reaction written in any direction, whether or not anyone builds a cell from it. Use the same rule: the half-reaction that is a <i>reduction in the equation as written</i> is the cathode.</p><ul><li><b>E° &gt; 0: favored as written.</b> Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s) has E° = +1.10 V. Put a zinc strip in copper(II) solution and copper coats the zinc; separate the halves and you have a galvanic cell.</li><li><b>E° &lt; 0: unfavored as written.</b> The reverse, Cu(s) + Zn<sup>2+</sup>(aq) → Cu<sup>2+</sup>(aq) + Zn(s), has E° = (−0.76 V) − (+0.34 V) = −1.10 V. A copper strip in zinc nitrate solution shows no reaction.</li><li><b>Reversing a reaction changes the sign of E°, not its size.</b> The favored direction and the unfavored direction always have potentials of equal size and opposite sign.</li></ul><p><b>Driving an unfavored reaction.</b> A reaction with a negative E° can still be made to happen in an electrolytic cell (topic 9.8): an external power supply pushes electrons the \"wrong\" way. It must push harder than the reaction pushes back, so the applied voltage must be <b>greater than the size of E°</b>: more than 1.10 V to force Cu + Zn<sup>2+</sup> → Cu<sup>2+</sup> + Zn under standard conditions (in practice somewhat more, because real electrodes need some extra push).</p><p><b>Predicting reactions in a beaker.</b> Since the higher half-reaction runs as a reduction, a metal reduces the ions of any metal <i>above</i> it in the table, and does not react with the ions of a metal below it. This is the activity series from Unit 4, now with numbers. The table works through common cases.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Predictions from standard potentials. Zinc in copper(II) solution: Zn + Cu2+ gives Zn2+ + Cu, E° = 0.34 − (−0.76) = +1.10 V, favored, copper deposits on the zinc. Copper in zinc ion solution: E° = −0.76 − 0.34 = −1.10 V, not favored, no reaction. Copper in silver nitrate: Cu + 2Ag+ gives Cu2+ + 2Ag, E° = 0.80 − 0.34 = +0.46 V, favored, silver crystals form and the solution turns blue. Zinc in 1 M acid: Zn + 2H+ gives Zn2+ + H2, E° = 0.00 − (−0.76) = +0.76 V, favored, bubbles. Copper in 1 M HCl: E° = 0.00 − 0.34 = −0.34 V, not favored, no reaction.",
+          "headers": [
+            "Mixture",
+            "Reaction as written",
+            "E° = E°<sub>cathode</sub> − E°<sub>anode</sub>",
+            "Prediction"
+          ],
+          "rows": [
+            [
+              "Zn strip in Cu<sup>2+</sup>(aq)",
+              "Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu",
+              "0.34 − (−0.76) = +1.10 V",
+              "Favored: copper coats the zinc"
+            ],
+            [
+              "Cu strip in Zn<sup>2+</sup>(aq)",
+              "Cu + Zn<sup>2+</sup> → Cu<sup>2+</sup> + Zn",
+              "−0.76 − 0.34 = −1.10 V",
+              "Not favored: no reaction"
+            ],
+            [
+              "Cu wire in Ag<sup>+</sup>(aq)",
+              "Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag",
+              "0.80 − 0.34 = +0.46 V",
+              "Favored: silver crystals, solution turns blue"
+            ],
+            [
+              "Zn strip in 1 M H<sup>+</sup>(aq)",
+              "Zn + 2H<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2</sub>",
+              "0.00 − (−0.76) = +0.76 V",
+              "Favored: H<sub>2</sub> bubbles"
+            ],
+            [
+              "Cu strip in 1 M HCl(aq)",
+              "Cu + 2H<sup>+</sup> → Cu<sup>2+</sup> + H<sub>2</sub>",
+              "0.00 − 0.34 = −0.34 V",
+              "Not favored: no reaction"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "To justify favorability, name the two half-reactions, compute E° with cathode minus anode, state its sign, and connect it to ΔG°: \"E° is positive, so ΔG° = −nFE° is negative and the reaction is thermodynamically favored.\""
+      },
+      "covers": [
+        "9.9.A.1",
+        "9.9.A.2"
+      ]
+    },
+    {
+      "heading": "From volts to free energy: ΔG° = −nFE°",
+      "body": "<p>A positive E° and a negative ΔG° both mean \"favored\". That is no coincidence: they measure the same thing in different units, and you can build the connection from the definition of a volt.</p><ol><li><b>Energy = charge × voltage.</b> Since 1 V = 1 J/C, multiplying a charge in coulombs by a potential in volts gives joules: 1 C·V = 1 J.</li><li><b>Charge per mole of reaction = nF.</b> The balanced equation tells you n, the moles of electrons transferred per mole of reaction. Each mole of electrons carries a charge of F = 96,485 C, the <b>Faraday constant</b> (it is Avogadro's number times the charge of one electron: 6.022 × 10<sup>23</sup> × 1.602 × 10<sup>−19</sup> C ≈ 96,500 C).</li><li><b>Maximum electrical work per mole of reaction = nFE°.</b> That is the energy the reaction can deliver to whatever is on the wire.</li><li><b>Free energy is that available work.</b> ΔG° is the maximum useful work a reaction can do; when the cell delivers that energy, the system's free energy goes down by the same amount. So ΔG° = −nFE°. The minus sign says that a positive potential (the system can push electrons) goes with a decrease in free energy.</li></ol><p>The table follows one cell, Zn/Cu at E° = 1.10 V, from a single electron up to a mole of reaction. One electron releases a tiny 1.76 × 10<sup>−19</sup> J; a mole of reaction (2 mol of electrons) releases 2.12 × 10<sup>5</sup> J, so ΔG° = −212 kJ per mole of reaction.</p><p><b>Finding n.</b> n is the number of electrons that cancel when you add the balanced half-reactions: 2 for Zn + Cu<sup>2+</sup>; 2 for Cu + 2Ag<sup>+</sup> (one copper atom gives 2, two silver ions take 1 each); 6 for 2Al + 3Ni<sup>2+</sup> → 2Al<sup>3+</sup> + 3Ni (2 Al atoms × 3 e<sup>−</sup> = 3 Ni<sup>2+</sup> × 2 e<sup>−</sup> = 6). It is not the charge on one ion. Unlike E°, n and ΔG° scale with the equation.</p><p><b>Units.</b> With F in C/mol e<sup>−</sup> and E° in V, ΔG° comes out in <b>joules</b> per mole of reaction. Divide by 1000 for kJ before comparing with tabulated ΔG° values.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Building up the energy of the zinc–copper cell at 1.10 V. One electron: charge 1.602 × 10−19 C, energy 1.76 × 10−19 J. One mole of electrons: charge 96,485 C, energy 1.06 × 10^5 J. One mole of reaction, which moves 2 mol of electrons: charge 192,970 C, energy 2.12 × 10^5 J, so ΔG° = −212 kJ per mole of reaction.",
+          "headers": [
+            "Amount moved through the wire",
+            "Charge (C)",
+            "Energy released = charge × 1.10 V (J)"
+          ],
+          "rows": [
+            [
+              "1 electron",
+              "1.602 × 10<sup>−19</sup>",
+              "1.76 × 10<sup>−19</sup>"
+            ],
+            [
+              "1 mol e<sup>−</sup> (= F)",
+              "96,485",
+              "1.06 × 10<sup>5</sup>"
+            ],
+            [
+              "1 mol of reaction: Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu (n = 2)",
+              "2 × 96,485 = 192,970",
+              "2.12 × 10<sup>5</sup>, so ΔG° = −212 kJ/mol<sub>rxn</sub>"
+            ]
+          ]
+        }
+      ],
+      "covers": [
+        "9.9.A.3"
+      ]
+    },
+    {
+      "heading": "E°, ΔG° and K: one fact seen three ways",
+      "body": "<p>In topic 9.5 you met ΔG° = −RT ln K. Now ΔG° = −nFE° as well. Set the two equal and you get a direct line from the voltage to the equilibrium constant:</p><p>−nFE° = −RT ln K &nbsp;&nbsp;so&nbsp;&nbsp; ln K = nFE°/(RT)</p><p>All three numbers carry the same message, so their signs always line up:</p><ul><li>E° &gt; 0 ↔ ΔG° &lt; 0 ↔ K &gt; 1: products are favored at equilibrium.</li><li>E° = 0 ↔ ΔG° = 0 ↔ K = 1.</li><li>E° &lt; 0 ↔ ΔG° &gt; 0 ↔ K &lt; 1: reactants are favored at equilibrium.</li></ul><p><b>How big is K?</b> At 298 K, RT/F = 0.0257 V. That is the potential scale that matters: when E° is only a few hundredths of a volt, K is close to 1; every additional 0.0592 V (for n = 1) multiplies K by 10. Cell potentials are usually tenths of a volt or more, so cell reactions usually have enormous or tiny K values. The standard Zn/Cu cell, at 1.10 V with n = 2, has K ≈ 1.6 × 10<sup>37</sup>: at equilibrium essentially no Cu<sup>2+</sup> is left. This is the voltage version of the 9.5 rule that a ΔG° of tens of kJ/mol makes K far from 1.</p><p>Two cautions. A negative E° does not mean that <i>no</i> product forms: K is small but never zero (copper in 1 M acid, E° = −0.34 V, has K ≈ 3 × 10<sup>−12</sup>). And none of E°, ΔG° or K says anything about <b>how fast</b> a reaction goes. A reaction with a large positive E° can still be slow if its activation energy is high (topic 9.4).</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Standard cell potential, ΔG° and K at 298 K. For n = 1: E° −0.20 V gives ΔG° +19.3 kJ and K 4.1 × 10−4; −0.10 V gives +9.6 kJ and 0.020; 0 V gives 0 and K = 1; +0.05 V gives −4.8 kJ and 7.0; +0.10 V gives −9.6 kJ and 49; +0.20 V gives −19.3 kJ and 2.4 × 10^3; +0.50 V gives −48.2 kJ and 2.9 × 10^8. For n = 2: K at +0.20 V is 5.8 × 10^6 and at +1.10 V is 1.6 × 10^37 with ΔG° −212 kJ.",
+          "headers": [
+            "E° (V)",
+            "n",
+            "ΔG° = −nFE° (kJ/mol<sub>rxn</sub>)",
+            "K at 298 K",
+            "Sign pattern"
+          ],
+          "rows": [
+            [
+              "−0.20",
+              "1",
+              "+19.3",
+              "4.1 × 10<sup>−4</sup>",
+              "E° &lt; 0, ΔG° &gt; 0, K &lt; 1"
+            ],
+            [
+              "−0.10",
+              "1",
+              "+9.6",
+              "0.020",
+              "E° &lt; 0, ΔG° &gt; 0, K &lt; 1"
+            ],
+            [
+              "0",
+              "1",
+              "0",
+              "1",
+              "E° = 0, ΔG° = 0, K = 1"
+            ],
+            [
+              "+0.05",
+              "1",
+              "−4.8",
+              "7.0",
+              "near 1: E° is only about twice RT/F"
+            ],
+            [
+              "+0.10",
+              "1",
+              "−9.6",
+              "49",
+              "E° &gt; 0, ΔG° &lt; 0, K &gt; 1"
+            ],
+            [
+              "+0.20",
+              "1",
+              "−19.3",
+              "2.4 × 10<sup>3</sup>",
+              "E° &gt; 0, ΔG° &lt; 0, K &gt; 1"
+            ],
+            [
+              "+0.20",
+              "2",
+              "−38.6",
+              "5.8 × 10<sup>6</sup>",
+              "doubling n squares K"
+            ],
+            [
+              "+0.50",
+              "1",
+              "−48.2",
+              "2.9 × 10<sup>8</sup>",
+              "far from 1"
+            ],
+            [
+              "+1.10",
+              "2",
+              "−212",
+              "1.6 × 10<sup>37</sup>",
+              "Zn/Cu cell: essentially complete"
+            ]
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "E° &gt; 0, ΔG° &lt; 0 and K &gt; 1 are three ways of saying the same thing. None of them tells you the rate."
+      },
+      "covers": [
+        "9.9.A.3",
+        "9.9.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Standard cell potential from reduction potentials",
+      "eq": "E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>",
+      "meaning": "E°<sub>cell</sub> = standard cell potential (V); E°<sub>cathode</sub> = standard reduction potential of the half-reaction that is reduced (V); E°<sub>anode</sub> = standard reduction potential, as tabulated, of the half-reaction that is oxidized (V)",
+      "why": "<p>A voltmeter only ever reads a difference between two electrodes, so every tabulated E° is a difference too: the half-cell's potential minus that of the standard hydrogen electrode, which is defined as 0.00 V. When two half-cells are joined, the voltage between them is (cathode − SHE) − (anode − SHE) = cathode − anode: the reference cancels, just as the height difference between two cliffs does not depend on where sea level is.</p><p>Why cathode minus anode and not the other way round? Electrons flow toward the half-reaction with the stronger pull (higher E°), so in a cell that runs on its own, that half-reaction is the reduction (cathode). Subtracting the lower value from the higher one then gives a positive number, matching the fact that the reaction is favored. If you apply the formula to a reaction written in the unfavored direction, the half-reaction that is a reduction <i>in that equation</i> has the lower E°, and the result is negative, which correctly signals \"not favored as written\".</p><p>No coefficients appear because each E° is energy per coulomb, which does not depend on how many ions react. The table compares this method with the equivalent \"flip and add\" method.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Two equivalent methods for three cells. Zn/Cu: subtract, 0.34 − (−0.76) = +1.10 V; flip and add, 0.34 + 0.76 = +1.10 V. Cu/Ag: subtract, 0.80 − 0.34 = +0.46 V; flip and add, 0.80 + (−0.34) = +0.46 V. Al/Zn: subtract, −0.76 − (−1.66) = +0.90 V; flip and add, −0.76 + 1.66 = +0.90 V. The error column shows flip and subtract giving wrong answers: −0.42, +1.14, −2.42 V.",
+          "headers": [
+            "Cell (anode / cathode)",
+            "Method A: E°<sub>cathode</sub> − E°<sub>anode</sub>",
+            "Method B: E°<sub>red</sub>(cathode) + E°<sub>ox</sub>(anode)",
+            "Error: flip AND subtract"
+          ],
+          "rows": [
+            [
+              "Zn / Cu",
+              "0.34 − (−0.76) = +1.10 V",
+              "0.34 + 0.76 = +1.10 V",
+              "0.34 − 0.76 = −0.42 V ✗"
+            ],
+            [
+              "Cu / Ag",
+              "0.80 − 0.34 = +0.46 V",
+              "0.80 + (−0.34) = +0.46 V",
+              "0.80 − (−0.34) = +1.14 V ✗"
+            ],
+            [
+              "Al / Zn",
+              "−0.76 − (−1.66) = +0.90 V",
+              "−0.76 + 1.66 = +0.90 V",
+              "−0.76 − 1.66 = −2.42 V ✗"
+            ]
+          ],
+          "caption": "E°<sub>ox</sub> is the oxidation potential, the reduction potential with its sign changed. Use Method A or Method B, never both at once."
+        }
+      ],
+      "when": "Use it for any redox reaction split into two half-reactions, with standard reduction potentials for standard conditions (1 M, 1 atm, usually 25 °C). It gives E°, not the potential at other concentrations (topic 9.10). The \"cathode\" is the half-reaction that is a reduction in the equation as written, so a negative answer means the reaction as written is unfavored.",
+      "forms": [
+        "E°<sub>anode</sub> = E°<sub>cathode</sub> − E°<sub>cell</sub>",
+        "E°<sub>cathode</sub> = E°<sub>cell</sub> + E°<sub>anode</sub>",
+        "E°(reverse reaction) = −E°(forward reaction)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>The standard Zn/Cu cell: Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s). E°(Cu<sup>2+</sup>/Cu) = +0.34 V, E°(Zn<sup>2+</sup>/Zn) = −0.76 V.</p>",
+          "setup": "Cu<sup>2+</sup> is reduced (cathode), Zn is oxidized (anode): E°<sub>cell</sub> = (+0.34 V) − (−0.76 V)",
+          "result": "E°<sub>cell</sub> = +1.10 V (favored)"
+        },
+        {
+          "situation": "<p>A coefficient in the equation: Cu(s) + 2Ag<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + 2Ag(s). E°(Ag<sup>+</sup>/Ag) = +0.80 V.</p>",
+          "setup": "Ag<sup>+</sup> is reduced (cathode); the 2 is ignored: E°<sub>cell</sub> = (+0.80 V) − (+0.34 V)",
+          "result": "E°<sub>cell</sub> = +0.46 V (not 1.26 V)"
+        },
+        {
+          "situation": "<p>Different unknown: a lead electrode in 1 M Pb<sup>2+</sup> is connected to a standard hydrogen electrode. Lead is oxidized and the voltmeter reads 0.13 V. What is E°(Pb<sup>2+</sup>/Pb)?</p>",
+          "setup": "E°<sub>anode</sub> = E°<sub>cathode</sub> − E°<sub>cell</sub> = 0.00 V − 0.13 V",
+          "result": "E°(Pb<sup>2+</sup>/Pb) = −0.13 V"
+        },
+        {
+          "situation": "<p>A reaction written in the unfavored direction: Cu(s) + Zn<sup>2+</sup>(aq) → Cu<sup>2+</sup>(aq) + Zn(s). What is E°, and what minimum voltage must a power supply provide to drive it under standard conditions?</p>",
+          "setup": "In this equation Zn<sup>2+</sup> is reduced (cathode) and Cu is oxidized (anode): E° = (−0.76 V) − (+0.34 V)",
+          "result": "E° = −1.10 V: unfavored; the supply must provide more than 1.10 V"
+        },
+        {
+          "situation": "<p>No metals at all: 2Fe<sup>3+</sup>(aq) + 2I<sup>−</sup>(aq) → 2Fe<sup>2+</sup>(aq) + I<sub>2</sub>(s). E°(Fe<sup>3+</sup>/Fe<sup>2+</sup>) = +0.77 V, E°(I<sub>2</sub>/I<sup>−</sup>) = +0.54 V. (A cell for this would use inert platinum electrodes.)</p>",
+          "setup": "Fe<sup>3+</sup> is reduced (cathode), I<sup>−</sup> is oxidized (anode): E° = (+0.77 V) − (+0.54 V)",
+          "result": "E° = +0.23 V (favored)"
+        },
+        {
+          "situation": "<p>Choosing the pair: from Ag<sup>+</sup>/Ag (+0.80 V), Cu<sup>2+</sup>/Cu (+0.34 V), Zn<sup>2+</sup>/Zn (−0.76 V) and Mg<sup>2+</sup>/Mg (−2.37 V), which two half-cells give the galvanic cell with the largest E°?</p>",
+          "setup": "Largest gap = highest rung as cathode, lowest as anode: E° = (+0.80 V) − (−2.37 V)",
+          "result": "Mg/Ag cell, E° = +3.17 V"
+        }
+      ]
+    },
+    {
+      "name": "Free energy from cell potential",
+      "eq": "ΔG° = −nFE°",
+      "meaning": "ΔG° = standard free energy change (J per mole of reaction as written); n = moles of electrons transferred per mole of reaction, from the balanced equation; F = 96,485 C/mol e<sup>−</sup> (Faraday constant); E° = standard cell potential (V = J/C)",
+      "why": "<p>Start from the definition of the volt: 1 V = 1 J/C, so (charge in C) × (potential in V) = energy in J. In one mole of reaction, n moles of electrons travel through the wire, carrying a charge of nF coulombs, so the most electrical work the reaction can do is nFE° joules. ΔG° is exactly the maximum useful work a reaction can do (the free energy it can give up), and when the cell does that work the system's free energy falls. So ΔG° = −nFE°.</p><p>The graph shows the relationship as straight lines through the origin: ΔG° is proportional to E° with a negative slope of −nF. The line passes through zero at E° = 0, the positive-E° side is all negative ΔG° (favored), and a larger n makes the line steeper because more charge moves per mole of reaction. The Zn/Cu cell sits on the n = 2 line at E° = 1.10 V, ΔG° = −212 kJ.</p><p>The equation is on the AP formula sheet; F is given there too. The minus sign is the heart of it: it turns \"pushes electrons\" (E° &gt; 0) into \"releases free energy\" (ΔG° &lt; 0).</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of ΔG° in kJ per mole of reaction against E° in volts from −1.0 to 1.5 V. Three straight lines pass through the origin with negative slopes: n = 1 (from +96.5 kJ at −1.0 V to −144.7 kJ at 1.5 V), n = 2 (from +193 to −289.5 kJ) and n = 3 (from +289.5 to −434.2 kJ). The point for the zinc–copper cell, E° = 1.10 V and ΔG° = −212 kJ, lies on the n = 2 line. Positive E° always gives negative ΔG°.",
+          "xLabel": "E° (V)",
+          "yLabel": "ΔG° (kJ/mol<sub>rxn</sub>)",
+          "x": {
+            "min": -1,
+            "max": 1.5,
+            "ticks": [
+              -1,
+              -0.5,
+              0,
+              0.5,
+              1,
+              1.5
+            ]
+          },
+          "y": {
+            "min": -450,
+            "max": 300,
+            "ticks": [
+              -450,
+              -300,
+              -150,
+              0,
+              150,
+              300
+            ]
+          },
+          "series": [
+            {
+              "name": "n = 1 (slope −96.5 kJ per V)",
+              "pts": [
+                [
+                  -1,
+                  96.5
+                ],
+                [
+                  1.5,
+                  -144.7
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "n = 2 (slope −193 kJ per V)",
+              "pts": [
+                [
+                  -1,
+                  193.0
+                ],
+                [
+                  1.5,
+                  -289.5
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "n = 3 (slope −289 kJ per V)",
+              "pts": [
+                [
+                  -1,
+                  289.5
+                ],
+                [
+                  1.5,
+                  -434.2
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 1.1,
+              "y": -212.3,
+              "text": "Zn/Cu"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it for a redox reaction under standard conditions to convert between E° and ΔG° (the same form without ° links ΔG and E at other concentrations, topic 9.10). n must come from the balanced overall equation as written: scaling the equation scales n and ΔG° but not E°. The result is in J per mole of reaction; convert to kJ when comparing with tables.",
+      "forms": [
+        "E° = −ΔG°/(nF)",
+        "n = −ΔG°/(FE°)",
+        "ΔG° (kJ) = −nFE°/1000"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s), E° = +1.10 V. Find ΔG° in kJ/mol<sub>rxn</sub>.</p>",
+          "setup": "n = 2: ΔG° = −(2 mol e<sup>−</sup>)(96,485 C/mol e<sup>−</sup>)(1.10 V) = −212,267 J",
+          "result": "ΔG° = −212 kJ/mol<sub>rxn</sub>"
+        },
+        {
+          "situation": "<p>The same reaction written two ways: Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag and ½Cu + Ag<sup>+</sup> → ½Cu<sup>2+</sup> + Ag, both with E° = +0.46 V.</p>",
+          "setup": "n = 2: ΔG° = −(2)(96,485)(0.46) J; &nbsp; n = 1: ΔG° = −(1)(96,485)(0.46) J",
+          "result": "−88.8 kJ and −44.4 kJ: ΔG° halves with the equation; E° stays 0.46 V"
+        },
+        {
+          "situation": "<p>A large n: 2Al(s) + 3Ni<sup>2+</sup>(aq) → 2Al<sup>3+</sup>(aq) + 3Ni(s), with E° = (−0.25 V) − (−1.66 V) = +1.41 V.</p>",
+          "setup": "n = 2 × 3 = 6: ΔG° = −(6)(96,485 C/mol e<sup>−</sup>)(1.41 V) = −816,263 J",
+          "result": "ΔG° = −816 kJ/mol<sub>rxn</sub>"
+        },
+        {
+          "situation": "<p>An unfavored reaction: electrolysis of water, 2H<sub>2</sub>O(l) → 2H<sub>2</sub>(g) + O<sub>2</sub>(g). Using O<sub>2</sub> + 4H<sup>+</sup> + 4e<sup>−</sup> → 2H<sub>2</sub>O (+1.23 V) and 2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub> (0.00 V), find E° and ΔG°.</p>",
+          "setup": "H<sup>+</sup> is reduced (cathode), H<sub>2</sub>O is oxidized (anode): E° = 0.00 − 1.23 = −1.23 V; n = 4: ΔG° = −(4)(96,485)(−1.23) J",
+          "result": "ΔG° = +475 kJ/mol<sub>rxn</sub>: unfavored; it agrees with 2 × ΔG°<sub>f</sub>(H<sub>2</sub>O(l)) = 2 × 237.1 = 474 kJ, and a supply of more than 1.23 V is needed"
+        },
+        {
+          "situation": "<p>Different unknown, combined with ΔG°<sub>f</sub> values (topic 9.3): ΔG°<sub>f</sub>(Zn<sup>2+</sup>(aq)) = −147.1 kJ/mol and ΔG°<sub>f</sub>(Cu<sup>2+</sup>(aq)) = +65.5 kJ/mol (elements are 0). Find E° for Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu.</p>",
+          "setup": "ΔG° = (−147.1 + 0) − (0 + 65.5) = −212.6 kJ = −212,600 J; &nbsp; E° = −ΔG°/(nF) = 212,600 J / [(2)(96,485 C)]",
+          "result": "E° = +1.10 V, matching the value from reduction potentials"
+        },
+        {
+          "situation": "<p>Solving for n: a redox reaction has E° = +0.50 V and ΔG° = −289 kJ/mol<sub>rxn</sub>. How many moles of electrons are transferred per mole of reaction?</p>",
+          "setup": "n = −ΔG°/(FE°) = 289,000 J / [(96,485 C/mol e<sup>−</sup>)(0.50 V)]",
+          "result": "n = 5.99 ≈ 6 mol e<sup>−</sup>"
+        }
+      ]
+    },
+    {
+      "name": "Cell potential and the equilibrium constant",
+      "eq": "ln K = nFE°/(RT) &nbsp; (from −nFE° = −RT ln K)",
+      "meaning": "K = equilibrium constant (no units); n = mol e<sup>−</sup> per mol of reaction; F = 96,485 C/mol e<sup>−</sup>; E° = standard cell potential (V); R = 8.314 J/(mol·K); T = temperature (K)",
+      "why": "<p>Two formula-sheet equations give the same quantity, ΔG°, so they must equal each other: −nFE° = −RT ln K. Divide both sides by −RT and you get ln K = nFE°/(RT). Nothing new is assumed; it is just two routes to one free energy.</p><p>Read it as a proportion: ln K is proportional to E°, with the scale set by RT/(nF). At 298 K, RT/F = (8.314)(298)/96,485 = 0.0257 V. Switching from ln to log, log K = nE°/(0.0592 V) at 298 K, which is the straight-line graph: every 0.0592 V of E° adds one power of ten to K when n = 1, and the line is twice as steep for n = 2. E° = 0 gives log K = 0, so K = 1; positive E° gives K &gt; 1; negative gives K &lt; 1. Because typical cell potentials are several tenths of a volt, K values for cell reactions are usually huge or tiny.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of log K against E° at 298 K, from E° = −0.30 V to +0.60 V. Two straight lines through the origin: for n = 1, log K goes from −5.07 to +10.15; for n = 2, from −10.15 to +20.29. The point for the iron(III)–iodide reaction, E° = 0.23 V and n = 2, is marked at log K = 7.78. Positive E° gives log K greater than 0, so K greater than 1.",
+          "xLabel": "E° (V)",
+          "yLabel": "log K (298 K)",
+          "x": {
+            "min": -0.3,
+            "max": 0.6,
+            "ticks": [
+              -0.3,
+              -0.2,
+              -0.1,
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6
+            ]
+          },
+          "y": {
+            "min": -12,
+            "max": 22,
+            "ticks": [
+              -10,
+              -5,
+              0,
+              5,
+              10,
+              15,
+              20
+            ]
+          },
+          "series": [
+            {
+              "name": "n = 1: log K = E°/(0.0592 V)",
+              "pts": [
+                [
+                  -0.3,
+                  -5.07
+                ],
+                [
+                  0.6,
+                  10.15
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "n = 2: log K = 2E°/(0.0592 V)",
+              "pts": [
+                [
+                  -0.3,
+                  -10.15
+                ],
+                [
+                  0.6,
+                  20.29
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.23,
+              "y": 7.78,
+              "text": "Fe<sup>3+</sup> + I<sup>−</sup>"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Use it for the standard cell potential and K at the same temperature (E° tables are for 298 K). It gives K, the ratio at equilibrium; it says nothing about the rate. A cell whose reaction has reached equilibrium has E = 0 (not E° = 0); that is topic 9.10.",
+      "forms": [
+        "K = e<sup>nFE°/(RT)</sup>",
+        "E° = (RT/nF) ln K",
+        "At 298 K: log K = nE°/(0.0592 V)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>The Zn/Cu cell at 298 K: E° = +1.10 V, n = 2. Find K.</p>",
+          "setup": "ln K = (2)(96,485 C/mol)(1.10 V) / [(8.314 J/(mol·K))(298 K)] = 85.7",
+          "result": "K = e<sup>85.7</sup> ≈ 1.6 × 10<sup>37</sup>"
+        },
+        {
+          "situation": "<p>2Fe<sup>3+</sup>(aq) + 2I<sup>−</sup>(aq) → 2Fe<sup>2+</sup>(aq) + I<sub>2</sub>(s), E° = +0.23 V, n = 2, 298 K.</p>",
+          "setup": "ln K = (2)(96,485)(0.23) / [(8.314)(298)] = 17.9",
+          "result": "K ≈ 6.0 × 10<sup>7</sup>"
+        },
+        {
+          "situation": "<p>A negative potential: Cu(s) + 2H<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + H<sub>2</sub>(g), E° = −0.34 V, n = 2, 298 K.</p>",
+          "setup": "ln K = (2)(96,485)(−0.34) / [(8.314)(298)] = −26.5",
+          "result": "K ≈ 3.2 × 10<sup>−12</sup>: tiny but not zero"
+        },
+        {
+          "situation": "<p>Different unknown: a one-electron redox reaction has K = 1.0 × 10<sup>−5</sup> at 298 K. What is E°?</p>",
+          "setup": "E° = (RT/nF) ln K = [(8.314)(298) / (1 × 96,485)] × ln(1.0 × 10<sup>−5</sup>) = (0.0257 V)(−11.5)",
+          "result": "E° = −0.30 V"
+        },
+        {
+          "situation": "<p>Estimating without a calculator: a reaction has E° = +0.03 V and n = 1. Is K large, small or near 1?</p>",
+          "setup": "Compare E° with RT/F = 0.0257 V: E° is about the same size, so ln K = 0.03/0.0257 ≈ 1.2",
+          "result": "K ≈ 3: near 1, so both reactants and products are present in significant amounts at equilibrium"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "volt (V)",
+      "def": "The unit of electric potential: one joule of energy per coulomb of charge (1 V = 1 J/C, so 1 J = 1 C·V)."
+    },
+    {
+      "term": "cell potential (E<sub>cell</sub>)",
+      "def": "The electrical push a cell's redox reaction gives to electrons in the external circuit, in volts: the energy released per coulomb of charge moved from the anode to the cathode."
+    },
+    {
+      "term": "standard conditions",
+      "def": "1 M for every dissolved species, 1 atm for every gas, pure solids and liquids; tables of potentials are usually for 25 °C (298 K)."
+    },
+    {
+      "term": "standard cell potential (E°<sub>cell</sub>)",
+      "def": "The cell potential when all species are in their standard states; E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>."
+    },
+    {
+      "term": "standard reduction potential (E°)",
+      "def": "The potential of a half-reaction written as a reduction, under standard conditions, measured relative to the standard hydrogen electrode; a higher value means the species is more easily reduced."
+    },
+    {
+      "term": "standard hydrogen electrode (SHE)",
+      "def": "The reference half-cell, 2H<sup>+</sup>(aq, 1 M) + 2e<sup>−</sup> → H<sub>2</sub>(g, 1 atm) on platinum, assigned E° = 0.00 V by definition."
+    },
+    {
+      "term": "oxidizing agent",
+      "def": "A species that causes another to be oxidized by taking its electrons; it is itself reduced. Strong oxidizing agents have high (positive) reduction potentials."
+    },
+    {
+      "term": "reducing agent",
+      "def": "A species that causes another to be reduced by giving it electrons; it is itself oxidized. Strong reducing agents are the products of half-reactions with low (negative) reduction potentials."
+    },
+    {
+      "term": "Faraday constant (F)",
+      "def": "The charge of one mole of electrons, 96,485 C/mol e<sup>−</sup> (Avogadro's number times the charge of one electron)."
+    },
+    {
+      "term": "n (moles of electrons transferred)",
+      "def": "The number of moles of electrons that move from the oxidation to the reduction per mole of reaction, as balanced; the electrons that cancel when the half-reactions are added."
+    },
+    {
+      "term": "intensive property",
+      "def": "A property that does not depend on the amount of material, such as temperature, density or potential; E° is intensive, ΔG° is not."
+    },
+    {
+      "term": "thermodynamically favored",
+      "def": "A process with ΔG° &lt; 0 (equivalently E° &gt; 0 or K &gt; 1) under standard conditions; it says nothing about how fast the process is."
+    },
+    {
+      "term": "applied (external) potential",
+      "def": "The voltage a power supply forces across an electrolytic cell; it must exceed the size of the negative E°<sub>cell</sub> to drive an unfavored reaction."
+    }
+  ],
+  "examples": [
+    {
+      "title": "A complete calculation: the aluminum–silver cell",
+      "problem": "<p>A galvanic cell is built from an aluminum strip in 1.0 M Al(NO<sub>3</sub>)<sub>3</sub> and a silver strip in 1.0 M AgNO<sub>3</sub> at 25 °C. Given E°(Al<sup>3+</sup>/Al) = −1.66 V and E°(Ag<sup>+</sup>/Ag) = +0.80 V: (a) identify the anode and cathode, (b) write the balanced overall reaction, (c) calculate E°<sub>cell</sub>, (d) calculate ΔG° in kJ/mol<sub>rxn</sub>, and (e) state whether the reaction is thermodynamically favored.</p>",
+      "steps": [
+        "<p><b>Plan.</b> Know: two reduction potentials. Need: E°<sub>cell</sub> and ΔG°. Route: the higher E° is the cathode in a galvanic cell → balance electrons to get n → E° by cathode minus anode → ΔG° = −nFE°.</p>",
+        "<p><b>(a)</b> Ag<sup>+</sup> has the higher reduction potential (+0.80 V &gt; −1.66 V), so Ag<sup>+</sup> is reduced at the <b>silver cathode</b> and Al is oxidized at the <b>aluminum anode</b>.</p>",
+        "<p><b>(b)</b> Half-reactions: Al(s) → Al<sup>3+</sup>(aq) + 3e<sup>−</sup> and Ag<sup>+</sup>(aq) + e<sup>−</sup> → Ag(s). Aluminum gives 3 electrons, so triple the silver half-reaction: 3Ag<sup>+</sup> + 3e<sup>−</sup> → 3Ag. Add: <b>Al(s) + 3Ag<sup>+</sup>(aq) → Al<sup>3+</sup>(aq) + 3Ag(s)</b>, with <b>n = 3</b> (the three electrons cancel).</p>",
+        "<p><b>(c)</b> E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> = (+0.80 V) − (−1.66 V) = <b>+2.46 V</b>. The 3 in front of Ag<sup>+</sup> is not used: a potential is energy per coulomb and does not scale.</p>",
+        "<p><b>(d)</b> ΔG° = −nFE° = −(3 mol e<sup>−</sup>)(96,485 C/mol e<sup>−</sup>)(2.46 V) = −712,059 C·V = −712,059 J. Divide by 1000: <b>ΔG° = −712 kJ/mol<sub>rxn</sub></b>.</p>",
+        "<p><b>(e)</b> E°<sub>cell</sub> &gt; 0 and ΔG° &lt; 0, so the reaction is thermodynamically favored, as it must be for a galvanic cell. (Its K, from ln K = nFE°/RT = 287, is about 10<sup>125</sup>: essentially complete.)</p>"
+      ],
+      "answer": "Al anode, Ag cathode; Al + 3Ag<sup>+</sup> → Al<sup>3+</sup> + 3Ag; E°<sub>cell</sub> = +2.46 V; n = 3, ΔG° = −712 kJ/mol<sub>rxn</sub>; favored."
+    },
+    {
+      "title": "Justifying favorability: why zinc fizzes in acid and copper does not",
+      "problem": "<p>A student drops a zinc strip into one beaker of 1.0 M HCl and a copper strip into another. Bubbles form on the zinc but nothing happens to the copper. Using E°(Zn<sup>2+</sup>/Zn) = −0.76 V, E°(Cu<sup>2+</sup>/Cu) = +0.34 V and E°(H<sup>+</sup>/H<sub>2</sub>) = 0.00 V, explain these observations in terms of thermodynamic favorability.</p>",
+      "steps": [
+        "<p><b>Identify the possible reaction.</b> In HCl the only species that can be reduced is H<sup>+</sup> (Cl<sup>−</sup> cannot gain more electrons), so the possible reaction is metal + 2H<sup>+</sup> → metal ion + H<sub>2</sub>(g). In it, H<sup>+</sup> is reduced (cathode half-reaction) and the metal is oxidized (anode half-reaction).</p>",
+        "<p><b>Zinc.</b> Zn(s) + 2H<sup>+</sup>(aq) → Zn<sup>2+</sup>(aq) + H<sub>2</sub>(g): E° = 0.00 V − (−0.76 V) = +0.76 V. ΔG° = −(2)(96,485)(0.76) J = −147 kJ/mol<sub>rxn</sub>.</p>",
+        "<p><b>Copper.</b> Cu(s) + 2H<sup>+</sup>(aq) → Cu<sup>2+</sup>(aq) + H<sub>2</sub>(g): E° = 0.00 V − (+0.34 V) = −0.34 V. ΔG° = −(2)(96,485)(−0.34) J = +65.6 kJ/mol<sub>rxn</sub>.</p>",
+        "<p><b>Write the justification (claim, evidence, reasoning).</b> The reaction of zinc with H<sup>+</sup> is thermodynamically favored and the reaction of copper with H<sup>+</sup> is not. For zinc, E° = +0.76 V &gt; 0, so ΔG° = −nFE° &lt; 0; zinc is a stronger reducing agent than H<sub>2</sub> (lower reduction potential), so it gives its electrons to H<sup>+</sup> and H<sub>2</sub> bubbles form. For copper, E° = −0.34 V &lt; 0, so ΔG° &gt; 0; Cu<sup>2+</sup> pulls electrons more strongly than H<sup>+</sup> does, so H<sup>+</sup> cannot take electrons from copper, and no reaction is observed.</p>"
+      ],
+      "answer": "Zn + 2H<sup>+</sup>: E° = +0.76 V, ΔG° &lt; 0, favored (bubbles). Cu + 2H<sup>+</sup>: E° = −0.34 V, ΔG° &gt; 0, not favored (no reaction)."
+    },
+    {
+      "title": "Working backward: identifying an unknown metal",
+      "problem": "<p>A galvanic cell is made of a strip of an unknown metal M in 1.0 M M(NO<sub>3</sub>)<sub>2</sub> and a copper strip in 1.0 M Cu(NO<sub>3</sub>)<sub>2</sub> at 25 °C. The voltmeter reads 0.74 V and the M electrode loses mass. (a) Which electrode is the anode? (b) Find E°(M<sup>2+</sup>/M) and identify M from Ni<sup>2+</sup>/Ni (−0.25 V), Cd<sup>2+</sup>/Cd (−0.40 V) and Fe<sup>2+</sup>/Fe (−0.44 V). (c) Calculate ΔG° and K for the cell reaction. E°(Cu<sup>2+</sup>/Cu) = +0.34 V.</p>",
+      "steps": [
+        "<p><b>(a) Use the observation.</b> M loses mass, so M atoms are leaving as M<sup>2+</sup> ions: M is oxidized, so <b>M is the anode</b> and copper is the cathode (Cu<sup>2+</sup> is reduced).</p>",
+        "<p><b>(b) Rearrange the cell-potential equation</b> for the unknown: E°<sub>anode</sub> = E°<sub>cathode</sub> − E°<sub>cell</sub> = 0.34 V − 0.74 V = <b>−0.40 V</b>. That matches Cd<sup>2+</sup>/Cd, so <b>M is cadmium</b>. Check: −0.40 V is below +0.34 V, consistent with M being the anode.</p>",
+        "<p><b>(c) n first.</b> Cd(s) + Cu<sup>2+</sup>(aq) → Cd<sup>2+</sup>(aq) + Cu(s): each Cd gives 2 e<sup>−</sup> and each Cu<sup>2+</sup> takes 2, so n = 2.</p>",
+        "<p><b>ΔG°</b> = −nFE° = −(2)(96,485 C/mol e<sup>−</sup>)(0.74 V) = −142,798 J = <b>−143 kJ/mol<sub>rxn</sub></b>.</p>",
+        "<p><b>K</b>: ln K = −ΔG°/(RT) = 142,798 J / [(8.314 J/(mol·K))(298 K)] = 57.6, so <b>K = e<sup>57.6</sup> ≈ 1.1 × 10<sup>25</sup></b>. All three agree: E° &gt; 0, ΔG° &lt; 0, K &gt; 1.</p>"
+      ],
+      "answer": "M (cadmium, E° = −0.40 V) is the anode; ΔG° = −143 kJ/mol<sub>rxn</sub>; K ≈ 1.1 × 10<sup>25</sup>."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "For Cu + 2Ag<sup>+</sup> → Cu<sup>2+</sup> + 2Ag, E° = 2(0.80 V) − 0.34 V = 1.26 V.",
+      "right": "Potentials are energy per coulomb and are never multiplied by coefficients: E° = 0.80 V − 0.34 V = 0.46 V. The coefficients only affect n, and so ΔG°."
+    },
+    {
+      "wrong": "For Zn/Cu, flip the zinc potential to +0.76 V and then subtract: 0.34 − 0.76 = −0.42 V.",
+      "right": "That counts the reversal twice. Either subtract the two reduction potentials as tabulated (0.34 − (−0.76)) or flip the anode's sign and add (0.34 + 0.76); both give +1.10 V."
+    },
+    {
+      "wrong": "In a galvanic cell the half-reaction with the lower reduction potential is the cathode.",
+      "right": "The higher (more positive) reduction potential wins the electrons and is reduced at the cathode, which makes E°<sub>cell</sub> positive."
+    },
+    {
+      "wrong": "n is the charge on the ion (2 for Cu<sup>2+</sup>), or always 1.",
+      "right": "n is the total moles of electrons transferred in the balanced overall equation: 6 for 2Al + 3Ni<sup>2+</sup> → 2Al<sup>3+</sup> + 3Ni, 3 for Al + 3Ag<sup>+</sup>."
+    },
+    {
+      "wrong": "ΔG° = −nFE° = −(2)(96,485)(1.10) = −212,267 kJ.",
+      "right": "With F in C/mol e<sup>−</sup> and E° in V the product is in joules (1 C·V = 1 J): −212,267 J = −212 kJ."
+    },
+    {
+      "wrong": "E° is positive, so ΔG° is positive too.",
+      "right": "The minus sign in ΔG° = −nFE° makes the signs opposite: positive E° means negative ΔG° (favored)."
+    },
+    {
+      "wrong": "A reaction with a large positive E° must happen quickly.",
+      "right": "E°, ΔG° and K describe favorability and the position of equilibrium, not the rate; a favored reaction can be very slow if its activation energy is high."
+    },
+    {
+      "wrong": "A reaction with a negative E° produces no products at all.",
+      "right": "Negative E° means K &lt; 1: at equilibrium very little product forms, but K is never zero. The reaction can also be driven by an external power supply."
+    },
+    {
+      "wrong": "Reversing a reaction leaves E° unchanged because potentials are intensive.",
+      "right": "Reversing changes the sign of E° (and of ΔG°); it is scaling by a coefficient that leaves E° unchanged."
+    }
+  ],
+  "details": [
+    "1 V = 1 J/C, so 1 J = 1 C·V; this is why ΔG° = −nFE° comes out in joules.",
+    "F = 96,485 C/mol e<sup>−</sup> is the charge of one mole of electrons (6.022 × 10<sup>23</sup> × 1.602 × 10<sup>−19</sup> C); it and ΔG° = −nFE° are on the AP formula sheet, but reduction potentials are not and are given in the question.",
+    "The standard hydrogen electrode, 2H<sup>+</sup> + 2e<sup>−</sup> → H<sub>2</sub> with 1 M H<sup>+</sup> and 1 atm H<sub>2</sub> on platinum, is assigned exactly 0.00 V; every other E° is measured against it.",
+    "Standard conditions for E°: 1 M solutes, 1 atm gases, pure solids and liquids; tabulated values are usually for 25 °C.",
+    "Tables list every half-reaction as a reduction. You use the reduction potential of the anode half-reaction too; E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub> handles the reversal.",
+    "A negative reduction potential does not mean a species cannot be reduced; it means it pulls electrons less strongly than H<sup>+</sup> does.",
+    "Two negative potentials can still make a working cell: Al/Zn gives −0.76 − (−1.66) = +0.90 V.",
+    "Reversing a reaction changes the sign of E° and ΔG°; multiplying it by a coefficient changes ΔG° (through n) but never E°.",
+    "A correctly identified galvanic cell always has E°<sub>cell</sub> &gt; 0; a negative E°<sub>cell</sub> means either the reaction is written backward or it needs a power supply.",
+    "The voltage of a cell does not depend on the size of the electrodes or the volume of solution; a bigger cell of the same chemistry lasts longer but has the same voltage.",
+    "Strongest oxidizing agent in a typical table: F<sub>2</sub> (+2.87 V); strongest reducing agent: Li (−3.04 V).",
+    "A metal reduces the ions of any metal above it in the table (Zn displaces Cu<sup>2+</sup>) and does not react with the ions of a metal below it (Cu does not displace Zn<sup>2+</sup>).",
+    "Copper dissolves in nitric acid even though Cu + 2H<sup>+</sup> is unfavored: the oxidizing agent there is nitrate, NO<sub>3</sub><sup>−</sup> + 4H<sup>+</sup> + 3e<sup>−</sup> → NO + 2H<sub>2</sub>O (E° = +0.96 V), not H<sup>+</sup>.",
+    "To drive an unfavored reaction electrolytically, the applied voltage must exceed the size of its E°<sub>cell</sub> (more than 1.23 V to split water); in practice a little more is needed.",
+    "E° describes standard conditions only; with other concentrations the cell potential E differs from E° (topic 9.10)."
+  ],
+  "exam": "<p>Multiple-choice questions give a short table of reduction potentials and ask for E°<sub>cell</sub> of a cell or reaction (the trap answers multiply by a coefficient, add instead of subtract, or flip a sign twice), which pairing gives the largest voltage, which metal can reduce a given ion, or the sign relationships among E°, ΔG° and K. Others ask what happens to E° and ΔG° when an equation is doubled or reversed, or which value of n to use. In free-response questions you are often asked to calculate E°<sub>cell</sub> (show cathode minus anode with both numbers), then ΔG° with ΔG° = −nFE° (show n, F and E°, and the units, converting J to kJ), and to justify whether the reaction is thermodynamically favored: earn the point by stating the sign of E° and connecting it to the sign of ΔG° (or K) through the equation, not by simply asserting \"it's spontaneous\". When a question describes an observation (a mass change, bubbles, a voltmeter reading), use it to identify the anode first, then work backward to the unknown potential.</p>",
+  "checks": [
+    {
+      "q": "<p>A galvanic cell is built from Ag<sup>+</sup>/Ag (E° = +0.80 V) and Ni<sup>2+</sup>/Ni (E° = −0.25 V). The cell reaction is Ni(s) + 2Ag<sup>+</sup>(aq) → Ni<sup>2+</sup>(aq) + 2Ag(s). What is E°<sub>cell</sub>?</p>",
+      "choices": [
+        "+1.05 V",
+        "+1.85 V",
+        "+0.55 V",
+        "−1.05 V"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Ag<sup>+</sup> is reduced (cathode) and Ni is oxidized (anode): 0.80 V − (−0.25 V) = +1.05 V. The coefficient 2 is not used.",
+        "This multiplies the silver potential by its coefficient, 2(0.80) + 0.25. Potentials are energy per coulomb and do not scale with coefficients.",
+        "This adds the two reduction potentials as listed (0.80 + (−0.25)) without reversing the anode, so it treats both half-reactions as reductions.",
+        "This subtracts in the wrong order (anode minus cathode). A galvanic cell, built so that its favored reaction runs, always has a positive E°<sub>cell</sub>."
+      ]
+    },
+    {
+      "q": "<p>What is n in ΔG° = −nFE° for the reaction 2Al(s) + 3Cu<sup>2+</sup>(aq) → 2Al<sup>3+</sup>(aq) + 3Cu(s)?</p>",
+      "choices": [
+        "2",
+        "3",
+        "5",
+        "6"
+      ],
+      "answer": 3,
+      "rationales": [
+        "2 is the charge on Cu<sup>2+</sup>, the electrons for one copper ion. n counts all the electrons transferred in the balanced equation.",
+        "3 is the charge on Al<sup>3+</sup>, the electrons lost by one aluminum atom; there are two aluminum atoms.",
+        "This adds the two ion charges. n is the number of electrons that cancel when the balanced half-reactions are added.",
+        "Correct. 2 Al atoms each lose 3 e<sup>−</sup> (6 total), and 3 Cu<sup>2+</sup> ions each gain 2 e<sup>−</sup> (6 total), so n = 6."
+      ]
+    },
+    {
+      "q": "<p>The equation for a favored redox reaction is multiplied by 2. What happens to E° and ΔG°?</p>",
+      "choices": [
+        "E° stays the same and ΔG° doubles",
+        "Both E° and ΔG° double",
+        "E° doubles and ΔG° stays the same",
+        "Neither changes"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Doubling the equation doubles both the energy and the charge, so the voltage (energy per charge) is unchanged; ΔG° = −nFE° doubles because n doubles.",
+        "E° is intensive: twice the energy divided by twice the charge is the same voltage.",
+        "This swaps the two: it is ΔG°, the total free energy for the equation as written, that scales with the coefficients.",
+        "ΔG° is per mole of reaction as written; doubling the equation doubles n, so ΔG° doubles."
+      ]
+    },
+    {
+      "q": "<p>A redox reaction has E° = −0.40 V at 298 K. Which describes ΔG° and K for the reaction as written?</p>",
+      "choices": [
+        "ΔG° &gt; 0 and K &lt; 1",
+        "ΔG° &lt; 0 and K &gt; 1",
+        "ΔG° &gt; 0 and K = 0",
+        "ΔG° &lt; 0 and K &lt; 1"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. ΔG° = −nFE° is positive when E° is negative, and ΔG° = −RT ln K is positive only when ln K &lt; 0, so K &lt; 1.",
+        "This ignores the minus sign in ΔG° = −nFE°: a negative E° gives a positive ΔG°.",
+        "ΔG° &gt; 0 makes K small, but K is never zero: some product always forms at equilibrium.",
+        "The signs of ΔG° and ln K are always opposite, so ΔG° &lt; 0 with K &lt; 1 is impossible; here ΔG° is positive anyway."
+      ]
+    },
+    {
+      "q": "<p>Using E°(Ag<sup>+</sup>/Ag) = +0.80 V, E°(Cu<sup>2+</sup>/Cu) = +0.34 V, E°(Ni<sup>2+</sup>/Ni) = −0.25 V and E°(Zn<sup>2+</sup>/Zn) = −0.76 V, which metal will react with 1 M Ni<sup>2+</sup>(aq) under standard conditions?</p>",
+      "choices": [
+        "Ag",
+        "Cu",
+        "Zn"
+      ],
+      "answer": 2,
+      "rationales": [
+        "For Ag + Ni<sup>2+</sup>, E° = −0.25 − 0.80 = −1.05 V &lt; 0, so the reaction is not favored. Silver is a weak reducing agent (high on the table).",
+        "For Cu + Ni<sup>2+</sup>, E° = −0.25 − 0.34 = −0.59 V &lt; 0, not favored: Cu<sup>2+</sup> holds electrons more strongly than Ni<sup>2+</sup>.",
+        "Correct. For Zn + Ni<sup>2+</sup> → Zn<sup>2+</sup> + Ni, E° = −0.25 − (−0.76) = +0.51 V &gt; 0, so ΔG° &lt; 0: zinc is below nickel in the table and reduces Ni<sup>2+</sup>."
+      ]
+    },
+    {
+      "q": "<p>A student measures E° = +1.20 V for a redox reaction, but nothing seems to happen when the reactants are mixed. Which conclusion is best supported?</p>",
+      "choices": [
+        "The measurement must be wrong, because a reaction with positive E° happens immediately.",
+        "The reaction is thermodynamically favored (ΔG° &lt; 0, K &gt; 1) but may be slow because of a high activation energy.",
+        "The reaction is unfavored, because nothing happens.",
+        "The reaction needs an external power supply to proceed."
+      ],
+      "answer": 1,
+      "rationales": [
+        "E° measures favorability, not speed. Nothing in E°, ΔG° or K predicts how fast a reaction goes.",
+        "Correct. Positive E° means ΔG° &lt; 0 and K &gt; 1, but the rate depends on the activation energy, which the potential does not reveal (kinetic control, topic 9.4).",
+        "Favorability is decided by the sign of E° (or ΔG°), not by whether a change is observed in a short time; +1.20 V means favored.",
+        "A power supply is needed only for a reaction with negative E°; this reaction is already favored."
+      ]
+    }
+  ],
+  "summary": [
+    "A volt is a joule per coulomb, so the cell potential is the energy each coulomb releases as it moves from the anode to the cathode.",
+    "Standard reduction potentials rank half-reactions by their pull on electrons, relative to the standard hydrogen electrode at 0.00 V; higher means more easily reduced.",
+    "E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>, using both reduction potentials as tabulated; in a galvanic cell the higher one is the cathode and E°<sub>cell</sub> &gt; 0.",
+    "Potentials are intensive and are never multiplied by coefficients; reversing a reaction changes the sign of E°.",
+    "E° &gt; 0 means the reaction is thermodynamically favored; E° &lt; 0 means it is unfavored and needs an applied voltage larger than |E°| to run.",
+    "ΔG° = −nFE°, with n from the balanced equation and F = 96,485 C/mol e<sup>−</sup>; the result is in joules per mole of reaction.",
+    "E° &gt; 0 ↔ ΔG° &lt; 0 ↔ K &gt; 1, linked by ln K = nFE°/(RT); none of these says anything about rate."
+  ]
+}

@@ -11,21 +11,52 @@
     "Combine stoichiometry with molarity and with the ideal gas law",
     "Calculate the mass percent of a component from gravimetric data and predict the effect of experimental errors"
   ],
-  "builds": ["1.1", "1.3", "3.4", "3.7", "4.3"],
+  "builds": [
+    "1.1",
+    "1.3",
+    "3.4",
+    "3.7",
+    "4.3"
+  ],
   "sections": [
     {
       "heading": "Reading coefficients: particles, moles and proportions",
-      "body": "<p>A chemical reaction only regroups atoms; no atom is created or destroyed. That is why an equation must be balanced, and it is also why we can predict amounts: if the atoms are conserved, the number of product particles is completely fixed by the number of reactant particles. Knowing how much reactant you have, you can calculate how much product forms; knowing how much product you want, you can calculate how much reactant to use.</p><p>Take 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g). The coefficients count particles: 2 molecules of H<sub>2</sub> react with 1 molecule of O<sub>2</sub> to make 2 molecules of H<sub>2</sub>O. Multiply every coefficient by the same number and the equation stays balanced, so 20 with 10 gives 20, and 2 × (6.022 × 10<sup>23</sup>) with 1 × (6.022 × 10<sup>23</sup>) gives 2 × (6.022 × 10<sup>23</sup>). Since 6.022 × 10<sup>23</sup> particles is one mole, the coefficients are also <b>mole ratios</b>: 2 mol H<sub>2</sub> : 1 mol O<sub>2</sub> : 2 mol H<sub>2</sub>O.</p><p>The coefficients are <b>not</b> mass ratios. The table shows why: an O<sub>2</sub> molecule is about 16 times heavier than an H<sub>2</sub> molecule, so 2 mol of H<sub>2</sub> weighs 4.03 g while 1 mol of O<sub>2</sub> weighs 32.00 g. Mass is still conserved (4.03 g + 32.00 g = 36.03 g of water), but grams of different substances are never in the ratio of the coefficients. That is why every stoichiometry problem goes through moles.</p>",
+      "body": "<p>A chemical reaction only regroups atoms; no atom is created or destroyed. That is why an equation must be balanced, and it is also why we can predict amounts: if the atoms are conserved, the number of product particles is completely fixed by the number of reactant particles. So the equation works in both directions: from the reactant on hand you can predict the product, and from the product you need you can work back to the reactant you must weigh out.</p><p>Take 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g). The coefficients count particles: 2 molecules of H<sub>2</sub> react with 1 molecule of O<sub>2</sub> to make 2 molecules of H<sub>2</sub>O. Multiply every coefficient by the same number and the equation stays balanced, so 20 with 10 gives 20, and 2 × (6.022 × 10<sup>23</sup>) with 1 × (6.022 × 10<sup>23</sup>) gives 2 × (6.022 × 10<sup>23</sup>). Since 6.022 × 10<sup>23</sup> particles is one mole, the coefficients are also <b>mole ratios</b>: 2 mol H<sub>2</sub> : 1 mol O<sub>2</sub> : 2 mol H<sub>2</sub>O.</p><p>The coefficients are <b>not</b> mass ratios. The table shows why: an O<sub>2</sub> molecule is about 16 times heavier than an H<sub>2</sub> molecule, so 2 mol of H<sub>2</sub> weighs 4.03 g while 1 mol of O<sub>2</sub> weighs 32.00 g. Mass is still conserved (4.03 g + 32.00 g = 36.03 g of water), but grams of different substances are never in the ratio of the coefficients. That is why every stoichiometry problem goes through moles.</p>",
       "figures": [
         {
           "type": "table",
           "alt": "Four ways to read 2 H2 plus O2 gives 2 H2O. Molecules: 2, 1, 2. Moles: 2, 1, 2. Grams: 4.03, 32.00, 36.03, so mass is conserved but not in a 2 to 1 to 2 ratio. Atoms: 4 H and 2 O on each side.",
-          "headers": ["Read as", "2 H<sub>2</sub>", "O<sub>2</sub>", "2 H<sub>2</sub>O"],
+          "headers": [
+            "Read as",
+            "2 H<sub>2</sub>",
+            "O<sub>2</sub>",
+            "2 H<sub>2</sub>O"
+          ],
           "rows": [
-            ["Molecules", "2", "1", "2"],
-            ["Moles", "2 mol", "1 mol", "2 mol"],
-            ["Grams (n × M)", "4.03 g", "32.00 g", "36.03 g"],
-            ["Atoms", "4 H", "2 O", "4 H and 2 O"]
+            [
+              "Molecules",
+              "2",
+              "1",
+              "2"
+            ],
+            [
+              "Moles",
+              "2 mol",
+              "1 mol",
+              "2 mol"
+            ],
+            [
+              "Grams (n × M)",
+              "4.03 g",
+              "32.00 g",
+              "36.03 g"
+            ],
+            [
+              "Atoms",
+              "4 H",
+              "2 O",
+              "4 H and 2 O"
+            ]
           ],
           "caption": "Molecules and moles follow the coefficients; grams do not, but the total mass is conserved."
         }
@@ -34,7 +65,10 @@
         "kind": "key",
         "text": "Coefficients are particle and mole ratios, never mass ratios. Convert to moles before using them."
       },
-      "covers": ["4.5.A.1", "4.5.A.2"]
+      "covers": [
+        "4.5.A.1",
+        "4.5.A.2"
+      ]
     },
     {
       "heading": "The mole road map",
@@ -43,13 +77,37 @@
         {
           "type": "table",
           "alt": "On-ramps to moles. A mass in grams: divide by the molar mass. A solution volume and molarity: multiply molarity by volume in liters. A gas volume with pressure and temperature: n equals PV over RT with T in kelvin. A gas at STP: divide liters by 22.4 L/mol. A number of particles: divide by 6.022 times 10 to the 23.",
-          "headers": ["You are given", "Get moles with", "Watch out for"],
+          "headers": [
+            "You are given",
+            "Get moles with",
+            "Watch out for"
+          ],
           "rows": [
-            ["Mass, m (g)", "n = m / M", "Use the molar mass of that exact formula"],
-            ["Solution: molarity and volume", "n = M × V", "V in liters (mL ÷ 1000)"],
-            ["Gas: P, V, T", "n = PV / RT", "T in kelvin; R matching the pressure unit"],
-            ["Gas at STP (273 K, 1 atm)", "n = V / (22.4 L/mol)", "Only at STP"],
-            ["Number of particles, N", "n = N / (6.022 × 10<sup>23</sup> mol<sup>−1</sup>)", "Molecules, formula units or atoms: say which"]
+            [
+              "Mass, m (g)",
+              "n = m / M",
+              "Use the molar mass of that exact formula"
+            ],
+            [
+              "Solution: molarity and volume",
+              "n = M × V",
+              "V in liters (mL ÷ 1000)"
+            ],
+            [
+              "Gas: P, V, T",
+              "n = PV / RT",
+              "T in kelvin; R matching the pressure unit"
+            ],
+            [
+              "Gas at STP (273 K, 1 atm)",
+              "n = V / (22.4 L/mol)",
+              "Only at STP"
+            ],
+            [
+              "Number of particles, N",
+              "n = N / (6.022 × 10<sup>23</sup> mol<sup>−1</sup>)",
+              "Molecules, formula units or atoms: say which"
+            ]
           ]
         }
       ],
@@ -57,7 +115,10 @@
         "kind": "tip",
         "text": "Write the ratio with units: (3 mol O<sub>2</sub> / 2 mol KClO<sub>3</sub>). If the units do not cancel, it is upside down."
       },
-      "covers": ["4.5.A.2", "4.5.A.3"]
+      "covers": [
+        "4.5.A.2",
+        "4.5.A.3"
+      ]
     },
     {
       "heading": "Limiting reactant: the particle picture",
@@ -67,16 +128,66 @@
           "type": "particles",
           "alt": "Before: 6 H2 molecules and 4 O2 molecules. After: 6 bent H2O molecules and 1 leftover O2 molecule. Both boxes contain 12 H atoms and 8 O atoms.",
           "atoms": {
-            "H": { "label": "H", "size": 0.6, "tone": 1 },
-            "O": { "label": "O", "size": 1.0, "tone": 2 }
+            "H": {
+              "label": "H",
+              "size": 0.6,
+              "tone": 1
+            },
+            "O": {
+              "label": "O",
+              "size": 1.0,
+              "tone": 2
+            }
           },
           "boxes": [
-            { "title": "Before", "layout": "gas", "items": [{ "mol": ["H", "H"], "n": 6 }, { "mol": ["O", "O"], "n": 4 }] },
-            { "title": "After", "layout": "gas", "items": [{ "mol": ["O", "H", "H"], "n": 6, "shape": "bent" }, { "mol": ["O", "O"], "n": 1 }] }
+            {
+              "title": "Before",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "H",
+                    "H"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "O",
+                    "O"
+                  ],
+                  "n": 4
+                }
+              ]
+            },
+            {
+              "title": "After",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "O",
+                    "H",
+                    "H"
+                  ],
+                  "n": 6,
+                  "shape": "bent"
+                },
+                {
+                  "mol": [
+                    "O",
+                    "O"
+                  ],
+                  "n": 1
+                }
+              ]
+            }
           ]
         }
       ],
-      "covers": ["4.5.A.1"]
+      "covers": [
+        "4.5.A.1"
+      ]
     },
     {
       "heading": "Finding the limiting reactant with numbers",
@@ -85,16 +196,39 @@
         {
           "type": "table",
           "alt": "Before-change-after table for 2 H2 plus O2 gives 2 H2O. Before: 6.0 mol H2, 4.0 mol O2, 0 mol H2O. Change: minus 6.0, minus 3.0, plus 6.0. After: 0 mol H2, 1.0 mol O2, 6.0 mol H2O.",
-          "headers": ["Stage", "2 H<sub>2</sub>", "O<sub>2</sub>", "2 H<sub>2</sub>O"],
+          "headers": [
+            "Stage",
+            "2 H<sub>2</sub>",
+            "O<sub>2</sub>",
+            "2 H<sub>2</sub>O"
+          ],
           "rows": [
-            ["Before (mol)", "6.0", "4.0", "0"],
-            ["Change (mol)", "−6.0", "−3.0", "+6.0"],
-            ["After (mol)", "0", "1.0", "6.0"]
+            [
+              "Before (mol)",
+              "6.0",
+              "4.0",
+              "0"
+            ],
+            [
+              "Change (mol)",
+              "−6.0",
+              "−3.0",
+              "+6.0"
+            ],
+            [
+              "After (mol)",
+              "0",
+              "1.0",
+              "6.0"
+            ]
           ],
           "caption": "The change row follows the coefficients (2 : 1 : 2); the limiting reactant (H<sub>2</sub>) ends at zero."
         }
       ],
-      "covers": ["4.5.A.1", "4.5.A.2"]
+      "covers": [
+        "4.5.A.1",
+        "4.5.A.2"
+      ]
     },
     {
       "heading": "A demonstration: adding more of one reactant",
@@ -105,13 +239,58 @@
           "alt": "Moles of hydrogen produced versus mass of magnesium added to 0.0500 mol HCl. The line rises straight from the origin to 0.0250 mol H2 at 0.608 g of Mg, then stays flat at 0.0250 mol out to 1.2 g of Mg.",
           "xLabel": "Mass of Mg added (g)",
           "yLabel": "H<sub>2</sub> produced (mol)",
-          "x": { "min": 0, "max": 1.2, "ticks": [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2] },
-          "y": { "min": 0, "max": 0.03, "ticks": [0, 0.005, 0.01, 0.015, 0.02, 0.025, 0.03] },
+          "x": {
+            "min": 0,
+            "max": 1.2,
+            "ticks": [
+              0,
+              0.2,
+              0.4,
+              0.6,
+              0.8,
+              1.0,
+              1.2
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 0.03,
+            "ticks": [
+              0,
+              0.005,
+              0.01,
+              0.015,
+              0.02,
+              0.025,
+              0.03
+            ]
+          },
           "series": [
-            { "name": "H<sub>2</sub> produced", "pts": [[0, 0], [0.6075, 0.025], [1.2, 0.025]], "mode": "line" }
+            {
+              "name": "H<sub>2</sub> produced",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  0.6075,
+                  0.025
+                ],
+                [
+                  1.2,
+                  0.025
+                ]
+              ],
+              "mode": "line"
+            }
           ],
           "marks": [
-            { "x": 0.6075, "y": 0.025, "text": "all HCl used" }
+            {
+              "x": 0.6075,
+              "y": 0.025,
+              "text": "all HCl used"
+            }
           ],
           "grid": true
         }
@@ -120,22 +299,31 @@
         "kind": "exam",
         "text": "\"What happens to the amount of product if the mass of reactant X is doubled?\" First decide whether X is limiting. Doubling the limiting reactant doubles the product only while it remains limiting; doubling an excess reactant has no effect."
       },
-      "covers": ["4.5.A.1", "4.5.A.2"]
+      "covers": [
+        "4.5.A.1",
+        "4.5.A.2"
+      ]
     },
     {
       "heading": "Theoretical yield, actual yield and percent yield",
       "body": "<p>The <b>theoretical yield</b> is the maximum amount of product the limiting reactant can make, calculated from the balanced equation. The <b>actual yield</b> is the amount actually collected and weighed in the lab. The <b>percent yield</b> compares them: percent yield = (actual ÷ theoretical) × 100%.</p><p>Actual yield is almost always smaller, for particle-level and practical reasons:</p><ul><li>Some reactant forms other products in <b>side reactions</b>.</li><li>The reaction may not go to completion (a reversible reaction reaches equilibrium, Unit 7).</li><li>Product is <b>lost</b> during transfers, filtering and purification.</li></ul><p>A percent yield <b>above 100%</b> does not mean extra atoms appeared; it means the weighed product contains something else, most often water that was not fully dried off, or an impurity.</p>",
-      "covers": ["4.5.A.1"]
+      "covers": [
+        "4.5.A.1"
+      ]
     },
     {
       "heading": "Stoichiometry in solution: molarity is a conversion factor",
       "body": "<p>Molarity, M = mol solute ÷ L solution, tells you how many moles are carried in each liter, so n = M × V turns any measured volume into moles. Once you have moles, the rest of the road map is unchanged.</p><p>For a reaction between two solutions, think about the ions that actually react (the net ionic equation, topic 4.2). Mixing BaCl<sub>2</sub>(aq) with Na<sub>2</sub>SO<sub>4</sub>(aq) is really Ba<sup>2+</sup>(aq) + SO<sub>4</sub><sup>2−</sup>(aq) → BaSO<sub>4</sub>(s); Na<sup>+</sup> and Cl<sup>−</sup> are spectators. Two details matter:</p><ul><li><b>Count the ions a formula supplies.</b> 0.200 M CaCl<sub>2</sub> is 0.400 M in Cl<sup>−</sup>, because each formula unit releases two Cl<sup>−</sup> ions.</li><li><b>Use the total volume after mixing</b> for any concentration left over. If 20.0 mL and 30.0 mL are mixed, the leftover ions are spread through 50.0 mL.</li></ul><p>The limiting-reactant reasoning is the same as before, with M × V supplying the moles.</p>",
-      "covers": ["4.5.A.3"]
+      "covers": [
+        "4.5.A.3"
+      ]
     },
     {
       "heading": "Stoichiometry with gases: PV = nRT and volume ratios",
       "body": "<p>For a gas, the ideal gas law converts P, V and T into moles: n = PV/RT. Use T in kelvin (K = °C + 273) and the value of R that matches the units: 0.08206 L·atm/(mol·K) with atm and L, 62.36 L·torr/(mol·K) with torr.</p><p>At STP (273 K and 1.00 atm) one mole of any ideal gas occupies 22.4 L, so n = V ÷ 22.4 L/mol. At room temperature it is larger (24.5 L at 298 K and 1.00 atm), so 22.4 L/mol must never be used away from STP.</p><p>A shortcut follows from Avogadro's law: at the same temperature and pressure, equal volumes of gases contain equal numbers of molecules. So for gases measured at the same T and P, <b>volume ratios equal mole ratios</b>. In N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g), 1.0 L of N<sub>2</sub> reacts with 3.0 L of H<sub>2</sub> to give 2.0 L of NH<sub>3</sub>, with no need to find moles. This shortcut works only for gases; it says nothing about liquids or solids in the same reaction.</p>",
-      "covers": ["4.5.A.3"]
+      "covers": [
+        "4.5.A.3"
+      ]
     },
     {
       "heading": "Gravimetric analysis: weighing a precipitate to count an ion",
@@ -144,18 +332,41 @@
         {
           "type": "table",
           "alt": "Drying an AgCl precipitate to constant mass in a crucible of mass 24.315 grams. After drying once: 25.498 grams. Twice: 25.421. Three times: 25.418. Four times: 25.418. The mass of dry AgCl is 1.103 grams.",
-          "headers": ["Measurement", "Mass (g)"],
+          "headers": [
+            "Measurement",
+            "Mass (g)"
+          ],
           "rows": [
-            ["Empty crucible", "24.315"],
-            ["Crucible + precipitate, after drying 1", "25.498"],
-            ["After drying 2", "25.421"],
-            ["After drying 3", "25.418"],
-            ["After drying 4", "25.418"],
-            ["Dry AgCl (constant mass − crucible)", "1.103"]
+            [
+              "Empty crucible",
+              "24.315"
+            ],
+            [
+              "Crucible + precipitate, after drying 1",
+              "25.498"
+            ],
+            [
+              "After drying 2",
+              "25.421"
+            ],
+            [
+              "After drying 3",
+              "25.418"
+            ],
+            [
+              "After drying 4",
+              "25.418"
+            ],
+            [
+              "Dry AgCl (constant mass − crucible)",
+              "1.103"
+            ]
           ]
         }
       ],
-      "covers": ["4.5.A.1"]
+      "covers": [
+        "4.5.A.1"
+      ]
     }
   ],
   "equations": [
@@ -170,21 +381,82 @@
           "alt": "For N2 plus 3 H2 gives 2 NH3, moles of NH3 formed and moles of N2 consumed versus moles of H2 consumed. Both are straight lines through the origin. At 3.0 mol H2, NH3 formed is 2.0 mol (slope two thirds) and N2 consumed is 1.0 mol (slope one third).",
           "xLabel": "H<sub>2</sub> consumed (mol)",
           "yLabel": "Amount (mol)",
-          "x": { "min": 0, "max": 3, "ticks": [0, 0.5, 1, 1.5, 2, 2.5, 3] },
-          "y": { "min": 0, "max": 2.5, "ticks": [0, 0.5, 1, 1.5, 2, 2.5] },
+          "x": {
+            "min": 0,
+            "max": 3,
+            "ticks": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5,
+              3
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 2.5,
+            "ticks": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5
+            ]
+          },
           "series": [
-            { "name": "NH<sub>3</sub> formed (slope 2/3)", "pts": [[0, 0], [3, 2]], "mode": "line" },
-            { "name": "N<sub>2</sub> consumed (slope 1/3)", "pts": [[0, 0], [3, 1]], "mode": "line", "dash": true }
+            {
+              "name": "NH<sub>3</sub> formed (slope 2/3)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  2
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "N<sub>2</sub> consumed (slope 1/3)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
           ],
           "marks": [
-            { "x": 3, "y": 2, "text": "2.0" },
-            { "x": 3, "y": 1, "text": "1.0" }
+            {
+              "x": 3,
+              "y": 2,
+              "text": "2.0"
+            },
+            {
+              "x": 3,
+              "y": 1,
+              "text": "1.0"
+            }
           ],
           "grid": true
         }
       ],
       "when": "Any balanced equation, for any two substances (reactant–reactant, reactant–product, product–product), as long as the amounts are in moles or particles. It does not work with grams, and with a volume only for gases at the same T and P. In a limiting-reactant problem, n<sub>A</sub> must be the limiting reactant when you calculate a product.",
-      "forms": ["n<sub>A</sub> = n<sub>B</sub> × (a / b)", "n<sub>B</sub> / n<sub>A</sub> = b / a"],
+      "forms": [
+        "n<sub>A</sub> = n<sub>B</sub> × (a / b)",
+        "n<sub>B</sub> / n<sub>A</sub> = b / a"
+      ],
       "setups": [
         {
           "situation": "<p><b>Reactant to product.</b> N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g). How many moles of NH<sub>3</sub> form from 4.50 mol H<sub>2</sub> with excess N<sub>2</sub>?</p>",
@@ -219,21 +491,81 @@
           "alt": "For 2 Mg plus O2 gives 2 MgO, mass of MgO formed and mass of O2 consumed versus mass of Mg burned. Both are straight lines through the origin. At 6.00 g Mg, MgO is 9.95 g and O2 consumed is 3.95 g.",
           "xLabel": "Mass of Mg burned (g)",
           "yLabel": "Mass (g)",
-          "x": { "min": 0, "max": 6, "ticks": [0, 1, 2, 3, 4, 5, 6] },
-          "y": { "min": 0, "max": 10, "ticks": [0, 2, 4, 6, 8, 10] },
+          "x": {
+            "min": 0,
+            "max": 6,
+            "ticks": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 10,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10
+            ]
+          },
           "series": [
-            { "name": "MgO formed", "pts": [[0, 0], [6, 9.95]], "mode": "line" },
-            { "name": "O<sub>2</sub> consumed", "pts": [[0, 0], [6, 3.95]], "mode": "line", "dash": true }
+            {
+              "name": "MgO formed",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  9.95
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "O<sub>2</sub> consumed",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  6,
+                  3.95
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
           ],
           "marks": [
-            { "x": 6, "y": 9.95, "text": "9.95" },
-            { "x": 6, "y": 3.95, "text": "3.95" }
+            {
+              "x": 6,
+              "y": 9.95,
+              "text": "9.95"
+            },
+            {
+              "x": 6,
+              "y": 3.95,
+              "text": "3.95"
+            }
           ],
           "grid": true
         }
       ],
       "when": "Use it whenever masses are given and asked, with A in excess or limiting as appropriate (for a product, A must be the limiting reactant). Use the molar mass of the exact formula (O<sub>2</sub> is 32.00 g/mol, not 16.00).",
-      "forms": ["m<sub>A</sub> = (m<sub>B</sub> / M<sub>B</sub>) × (a / b) × M<sub>A</sub>"],
+      "forms": [
+        "m<sub>A</sub> = (m<sub>B</sub> / M<sub>B</sub>) × (a / b) × M<sub>A</sub>"
+      ],
       "setups": [
         {
           "situation": "<p><b>Mass of product.</b> What mass of MgO forms when 6.00 g of Mg burns in excess O<sub>2</sub>? 2 Mg(s) + O<sub>2</sub>(g) → 2 MgO(s)</p>",
@@ -266,10 +598,25 @@
         {
           "type": "table",
           "alt": "Limiting reactant for 10.0 g Al and 10.0 g O2. Al: 0.3706 mol, divided by 4 gives 0.0927, could make 0.1853 mol Al2O3. O2: 0.3125 mol, divided by 3 gives 0.1042, could make 0.2083 mol Al2O3. Al gives the smaller numbers, so Al is limiting.",
-          "headers": ["Reactant", "Moles", "Moles ÷ coefficient", "Al<sub>2</sub>O<sub>3</sub> it could make"],
+          "headers": [
+            "Reactant",
+            "Moles",
+            "Moles ÷ coefficient",
+            "Al<sub>2</sub>O<sub>3</sub> it could make"
+          ],
           "rows": [
-            ["Al (10.0 g ÷ 26.98)", "0.3706", "0.0927", "0.1853 mol"],
-            ["O<sub>2</sub> (10.0 g ÷ 32.00)", "0.3125", "0.1042", "0.2083 mol"]
+            [
+              "Al (10.0 g ÷ 26.98)",
+              "0.3706",
+              "0.0927",
+              "0.1853 mol"
+            ],
+            [
+              "O<sub>2</sub> (10.0 g ÷ 32.00)",
+              "0.3125",
+              "0.1042",
+              "0.2083 mol"
+            ]
           ],
           "caption": "Both methods pick Al as the limiting reactant."
         }
@@ -304,7 +651,10 @@
       "meaning": "actual yield the amount of product obtained (g or mol); theoretical yield the maximum calculated from the limiting reactant (same unit)",
       "why": "<p>The theoretical yield is a prediction from counting atoms: it assumes every particle of the limiting reactant ends up in the product. The actual yield is what the experiment delivers. Their ratio is the fraction of the predicted product you really obtained, and multiplying by 100 expresses it as a percent. It is a ratio of two amounts of the <b>same</b> product, so the units cancel; grams over grams or moles over moles give the same percent, because both amounts are multiplied by the same molar mass.</p><p>Because actual yield sits on top, a sensible percent yield is at most 100%. If you rearrange to plan an experiment, the theoretical yield needed is the desired actual yield divided by the fractional yield, which is always more than you want to collect.</p>",
       "when": "Use when an experimental amount of product is compared with the amount predicted from the limiting reactant. Both yields must be in the same unit and refer to the same substance. A result above 100% signals an impure or wet product, not a better reaction.",
-      "forms": ["actual yield = (percent yield / 100%) × theoretical yield", "theoretical yield = actual yield ÷ (percent yield / 100%)"],
+      "forms": [
+        "actual yield = (percent yield / 100%) × theoretical yield",
+        "theoretical yield = actual yield ÷ (percent yield / 100%)"
+      ],
       "setups": [
         {
           "situation": "<p><b>Find the percent yield.</b> The 10.0 g Al + 10.0 g O<sub>2</sub> reaction (theoretical yield 18.90 g Al<sub>2</sub>O<sub>3</sub>) gives 16.2 g of product.</p>",
@@ -334,7 +684,10 @@
       "meaning": "n moles of solute (mol); M molarity (mol/L); V volume of solution (L)",
       "why": "<p>Molarity is defined as moles of solute per liter of solution, M = n/V. Read it as a rate of packing: a 0.200 M solution carries 0.200 mol in every liter. Half a liter therefore carries half as much, 0.100 mol, and in general the moles are the moles per liter times the number of liters: n = M × V. The units show it: (mol/L) × L = mol.</p><p>That makes molarity a conversion factor between a volume you can measure with glassware and the moles the balanced equation needs. Running it the other way, V = n/M gives the volume of a solution that delivers a required number of moles. For ions, multiply by the number of each ion per formula unit: 0.200 M CaCl<sub>2</sub> supplies 2 × 0.200 = 0.400 mol Cl<sup>−</sup> per liter.</p>",
       "when": "Use V in liters. M must be the concentration of the species that reacts (adjust for ions per formula unit). After mixing solutions, any concentration is moles ÷ the total combined volume. The dilution equation M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> is only for adding solvent with no reaction.",
-      "forms": ["M = n / V", "V = n / M"],
+      "forms": [
+        "M = n / V",
+        "V = n / M"
+      ],
       "setups": [
         {
           "situation": "<p><b>Find a volume, with 2 ions per formula.</b> What volume of 0.150 M AgNO<sub>3</sub> precipitates all the Cl<sup>−</sup> from 25.0 mL of 0.200 M CaCl<sub>2</sub>? Ag<sup>+</sup> + Cl<sup>−</sup> → AgCl(s)</p>",
@@ -369,21 +722,81 @@
           "alt": "Volume of an ideal gas versus moles at 1.00 atm. Two straight lines through the origin. At 298 K the volume of 1.00 mol is 24.5 L; at 273 K (STP) it is 22.4 L. At 2.0 mol the volumes are 48.9 L and 44.8 L.",
           "xLabel": "Moles of gas, n (mol)",
           "yLabel": "Volume, V (L)",
-          "x": { "min": 0, "max": 2, "ticks": [0, 0.5, 1, 1.5, 2] },
-          "y": { "min": 0, "max": 50, "ticks": [0, 10, 20, 30, 40, 50] },
+          "x": {
+            "min": 0,
+            "max": 2,
+            "ticks": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 50,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
           "series": [
-            { "name": "298 K, 1.00 atm", "pts": [[0, 0], [2, 48.9]], "mode": "line" },
-            { "name": "273 K, 1.00 atm (STP)", "pts": [[0, 0], [2, 44.8]], "mode": "line", "dash": true }
+            {
+              "name": "298 K, 1.00 atm",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  48.9
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "273 K, 1.00 atm (STP)",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  2,
+                  44.8
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
           ],
           "marks": [
-            { "x": 1, "y": 24.45, "text": "24.5" },
-            { "x": 1, "y": 22.4, "text": "22.4" }
+            {
+              "x": 1,
+              "y": 24.45,
+              "text": "24.5"
+            },
+            {
+              "x": 1,
+              "y": 22.4,
+              "text": "22.4"
+            }
           ],
           "grid": true
         }
       ],
       "when": "Use for gases that behave ideally (moderate pressure, not too cold), with T in kelvin and R matching the pressure unit. Use V ÷ 22.4 L/mol only at STP. Do not apply it to liquids, solids or dissolved substances.",
-      "forms": ["V = nRT / P", "P = nRT / V", "n = V / (22.4 L/mol) at STP only"],
+      "forms": [
+        "V = nRT / P",
+        "P = nRT / V",
+        "n = V / (22.4 L/mol) at STP only"
+      ],
       "setups": [
         {
           "situation": "<p><b>Volume of gas produced.</b> 1.50 g of Mg reacts with excess HCl: Mg + 2 HCl → MgCl<sub>2</sub> + H<sub>2</sub>(g). What volume of H<sub>2</sub> forms at 25°C and 0.985 atm?</p>",
@@ -418,7 +831,9 @@
       "meaning": "m<sub>precipitate</sub> mass of dry precipitate (g); M<sub>precipitate</sub> its molar mass (g/mol); M<sub>ion</sub> molar mass of the ion or element measured (g/mol); mass of sample (g)",
       "why": "<p>Two facts make gravimetric analysis work. First, the precipitating reagent is added in excess, so the ion being measured is the limiting reactant: all of it ends up in the solid. Second, the precipitate has a fixed formula, so a known fraction of its mass is the ion. For AgCl, each mole (143.32 g) contains one mole of Cl (35.45 g), so 35.45/143.32 = 24.7% of any sample of AgCl is chlorine.</p><p>So: grams of precipitate ÷ molar mass gives moles of precipitate; the formula gives moles of the ion; times the molar mass of the ion gives its mass. Dividing by the original sample mass gives the mass percent. Every step is proportional, which is also why errors are easy to predict: anything that makes the weighed solid heavier (water, impurities) raises the result; anything that loses solid lowers it.</p>",
       "when": "Use when the ion is precipitated completely by an excess of reagent and the solid is pure and dry. If the reagent is not in excess, or the precipitate is noticeably soluble, part of the ion is missed and the result is low.",
-      "forms": ["molar mass of an unknown = mass of sample ÷ moles found"],
+      "forms": [
+        "molar mass of an unknown = mass of sample ÷ moles found"
+      ],
       "setups": [
         {
           "situation": "<p><b>Mass percent of chloride.</b> A 0.500 g sample is dissolved and treated with excess AgNO<sub>3</sub>; 1.103 g of dry AgCl (143.32 g/mol) forms. What is the mass percent of Cl in the sample?</p>",
@@ -444,19 +859,58 @@
     }
   ],
   "terms": [
-    { "term": "stoichiometry", "def": "The calculation of amounts of reactants and products from the mole ratios of a balanced equation." },
-    { "term": "mole ratio", "def": "The ratio of the coefficients of two substances in a balanced equation, used to convert moles of one into moles of the other." },
-    { "term": "limiting reactant", "def": "The reactant that is completely consumed first; it determines the maximum amount of product." },
-    { "term": "excess reactant", "def": "A reactant present in more than the amount needed to react with the limiting reactant; some is left over." },
-    { "term": "theoretical yield", "def": "The maximum amount of product that can form from the limiting reactant, calculated from the balanced equation." },
-    { "term": "actual yield", "def": "The amount of product actually obtained in an experiment." },
-    { "term": "percent yield", "def": "(actual yield ÷ theoretical yield) × 100%." },
-    { "term": "molarity (M)", "def": "Moles of solute per liter of solution, mol/L." },
-    { "term": "molar volume", "def": "The volume occupied by one mole of an ideal gas: 22.4 L at STP (273 K, 1.00 atm); larger at higher temperature." },
-    { "term": "STP", "def": "Standard temperature and pressure for gases: 273 K (0°C) and 1.00 atm." },
-    { "term": "gravimetric analysis", "def": "Finding the amount of a substance by converting it to a pure precipitate of known formula and weighing it." },
-    { "term": "constant mass", "def": "Repeated drying and weighing until the mass stops changing, showing that all water has been removed." },
-    { "term": "spectator ion", "def": "An ion present in a reacting solution that does not take part in the reaction and is left out of the net ionic equation." }
+    {
+      "term": "stoichiometry",
+      "def": "The calculation of amounts of reactants and products from the mole ratios of a balanced equation."
+    },
+    {
+      "term": "mole ratio",
+      "def": "The ratio of the coefficients of two substances in a balanced equation, used to convert moles of one into moles of the other."
+    },
+    {
+      "term": "limiting reactant",
+      "def": "The reactant that is completely consumed first; it determines the maximum amount of product."
+    },
+    {
+      "term": "excess reactant",
+      "def": "A reactant present in more than the amount needed to react with the limiting reactant; some is left over."
+    },
+    {
+      "term": "theoretical yield",
+      "def": "The maximum amount of product that can form from the limiting reactant, calculated from the balanced equation."
+    },
+    {
+      "term": "actual yield",
+      "def": "The amount of product actually obtained in an experiment."
+    },
+    {
+      "term": "percent yield",
+      "def": "(actual yield ÷ theoretical yield) × 100%."
+    },
+    {
+      "term": "molarity (M)",
+      "def": "Moles of solute per liter of solution, mol/L."
+    },
+    {
+      "term": "molar volume",
+      "def": "The volume occupied by one mole of an ideal gas: 22.4 L at STP (273 K, 1.00 atm); larger at higher temperature."
+    },
+    {
+      "term": "STP",
+      "def": "Standard temperature and pressure for gases: 273 K (0°C) and 1.00 atm."
+    },
+    {
+      "term": "gravimetric analysis",
+      "def": "Finding the amount of a substance by converting it to a pure precipitate of known formula and weighing it."
+    },
+    {
+      "term": "constant mass",
+      "def": "Repeated drying and weighing until the mass stops changing, showing that all water has been removed."
+    },
+    {
+      "term": "spectator ion",
+      "def": "An ion present in a reacting solution that does not take part in the reaction and is left out of the net ionic equation."
+    }
   ],
   "examples": [
     {
@@ -492,10 +946,10 @@
         "<p><b>Link the precipitate to the compound.</b> Each (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> supplies one SO<sub>4</sub><sup>2−</sup>, and each SO<sub>4</sub><sup>2−</sup> ends up in one BaSO<sub>4</sub>: Ba<sup>2+</sup> + SO<sub>4</sub><sup>2−</sup> → BaSO<sub>4</sub>(s). So the ratio is 1 mol (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> : 1 mol BaSO<sub>4</sub>.</p>",
         "<p>n(BaSO<sub>4</sub>) = 2.912 g ÷ 233.39 g/mol = 0.01248 mol = n((NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>).</p>",
         "<p>m((NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>) = 0.01248 mol × 132.14 g/mol = 1.649 g.</p>",
-        "<p><b>(a)</b> Mass percent = 1.649 g ÷ 2.000 g × 100% = 82.4%.</p>",
+        "<p><b>(a)</b> Mass percent = 1.649 g ÷ 2.000 g × 100% = 82.44%.</p>",
         "<p><b>(b) Claim:</b> too high. <b>Reasoning:</b> water still in the precipitate adds to its measured mass, so the calculated moles of BaSO<sub>4</sub> are too large. That makes the calculated moles and mass of (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub> too large, while the sample mass in the denominator is unchanged, so the percent is too high.</p>"
       ],
-      "answer": "(a) 82.4% (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>; (b) too high, because the extra water mass makes the calculated moles of sulfate too large."
+      "answer": "(a) 82.44% (NH<sub>4</sub>)<sub>2</sub>SO<sub>4</sub>; (b) too high, because the extra water mass makes the calculated moles of sulfate too large."
     },
     {
       "title": "Explaining a particle diagram: which reactant limits?",
@@ -505,12 +959,61 @@
           "type": "particles",
           "alt": "Before: 4 N2 molecules and 9 H2 molecules. After: 6 NH3 molecules and 1 leftover N2 molecule, with no H2 left. Both boxes contain 8 N atoms and 18 H atoms.",
           "atoms": {
-            "N": { "label": "N", "size": 1.0, "tone": 3 },
-            "H": { "label": "H", "size": 0.6, "tone": 1 }
+            "N": {
+              "label": "N",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.6,
+              "tone": 1
+            }
           },
           "boxes": [
-            { "title": "Before", "layout": "gas", "items": [{ "mol": ["N", "N"], "n": 4 }, { "mol": ["H", "H"], "n": 9 }] },
-            { "title": "After", "layout": "gas", "items": [{ "mol": ["N", "H", "H", "H"], "n": 6, "shape": "trigonal" }, { "mol": ["N", "N"], "n": 1 }] }
+            {
+              "title": "Before",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "N",
+                    "N"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "H",
+                    "H"
+                  ],
+                  "n": 9
+                }
+              ]
+            },
+            {
+              "title": "After",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "N",
+                    "H",
+                    "H",
+                    "H"
+                  ],
+                  "n": 6,
+                  "shape": "trigonal"
+                },
+                {
+                  "mol": [
+                    "N",
+                    "N"
+                  ],
+                  "n": 1
+                }
+              ]
+            }
           ]
         }
       ],
@@ -525,15 +1028,42 @@
     }
   ],
   "mistakes": [
-    { "wrong": "Using the coefficients as mass ratios (2 g H<sub>2</sub> reacts with 1 g O<sub>2</sub>).", "right": "Coefficients are mole ratios. Convert grams to moles first, apply the ratio, then convert back." },
-    { "wrong": "Choosing the limiting reactant as the one with the smaller mass, or the fewer moles.", "right": "Divide moles by coefficients (or find the product each could make); the smaller result is limiting." },
-    { "wrong": "Calculating the theoretical yield from the excess reactant, or from whichever reactant is listed first.", "right": "The theoretical yield always comes from the limiting reactant." },
-    { "wrong": "Putting the mole ratio upside down.", "right": "Write units on the ratio: (mol wanted / mol given). The given unit must cancel." },
-    { "wrong": "Using milliliters in n = M × V.", "right": "Convert to liters first; otherwise the answer is 1000 times too large." },
-    { "wrong": "Using 22.4 L/mol at room temperature, or °C in PV = nRT.", "right": "22.4 L/mol is for STP only. Otherwise use n = PV/RT with T in kelvin." },
-    { "wrong": "After mixing two solutions, dividing the leftover moles by only one solution's volume.", "right": "Use the total volume of the mixture." },
-    { "wrong": "Forgetting that one formula unit can supply two or more of an ion (CaCl<sub>2</sub> gives 2 Cl<sup>−</sup>).", "right": "Multiply by the subscript when converting moles of compound to moles of ion." },
-    { "wrong": "Reporting a percent yield above 100% as a good result.", "right": "Above 100% means the product is wet or impure." }
+    {
+      "wrong": "Using the coefficients as mass ratios (2 g H<sub>2</sub> reacts with 1 g O<sub>2</sub>).",
+      "right": "Coefficients are mole ratios. Convert grams to moles first, apply the ratio, then convert back."
+    },
+    {
+      "wrong": "Choosing the limiting reactant as the one with the smaller mass, or the fewer moles.",
+      "right": "Divide moles by coefficients (or find the product each could make); the smaller result is limiting."
+    },
+    {
+      "wrong": "Calculating the theoretical yield from the excess reactant, or from whichever reactant is listed first.",
+      "right": "The theoretical yield always comes from the limiting reactant."
+    },
+    {
+      "wrong": "Putting the mole ratio upside down.",
+      "right": "Write units on the ratio: (mol wanted / mol given). The given unit must cancel."
+    },
+    {
+      "wrong": "Using milliliters in n = M × V.",
+      "right": "Convert to liters first; otherwise the answer is 1000 times too large."
+    },
+    {
+      "wrong": "Using 22.4 L/mol at room temperature, or °C in PV = nRT.",
+      "right": "22.4 L/mol is for STP only. Otherwise use n = PV/RT with T in kelvin."
+    },
+    {
+      "wrong": "After mixing two solutions, dividing the leftover moles by only one solution's volume.",
+      "right": "Use the total volume of the mixture."
+    },
+    {
+      "wrong": "Forgetting that one formula unit can supply two or more of an ion (CaCl<sub>2</sub> gives 2 Cl<sup>−</sup>).",
+      "right": "Multiply by the subscript when converting moles of compound to moles of ion."
+    },
+    {
+      "wrong": "Reporting a percent yield above 100% as a good result.",
+      "right": "Above 100% means the product is wet or impure."
+    }
   ],
   "details": [
     "The molar mass of a diatomic element is twice the atomic mass: O<sub>2</sub> = 32.00 g/mol, N<sub>2</sub> = 28.02 g/mol, H<sub>2</sub> = 2.016 g/mol, Cl<sub>2</sub> = 70.90 g/mol.",
@@ -548,7 +1078,9 @@
     "In gravimetric analysis the precipitating reagent is added in excess so that the ion being measured is the limiting reactant.",
     "Washing a precipitate removes soluble spectator ions that would otherwise add mass when they dry onto the solid.",
     "A precipitate that is weighed wet gives a calculated amount that is too high; lost or incompletely precipitated solid gives one that is too low.",
-    "Concentrations of reacting ions after mixing are found from moles left over divided by the total volume, not by subtracting molarities."
+    "Concentrations of reacting ions after mixing are found from moles left over divided by the total volume, not by subtracting molarities.",
+    "A gas collected over water is mixed with water vapor: subtract the water vapor pressure (given in the question) from the total pressure to get the gas's own pressure before using n = PV/RT.",
+    "To confirm that precipitation is complete in a gravimetric analysis, add one more drop of the reagent to the clear liquid above the solid; if no new cloudiness appears, the ion has been removed."
   ],
   "exam": "<p>Stoichiometry runs through the whole exam, not just Unit 4. Multiple-choice questions give masses, solution volumes or gas volumes and ask for an amount of product, the limiting reactant or the mass of excess left; numbers are chosen so the arithmetic is simple, and wrong choices come from using the ratio upside down, skipping it, or using the excess reactant. Particle-diagram questions ask which box shows the result of a reaction (look for the correct ratio and the leftover excess reactant). Free-response questions often begin with \"calculate the number of moles of…\" and build to a limiting-reactant or percent-yield step, or describe a gravimetric experiment and ask for the mass percent and the effect of an error. To earn the points, show the setup with units and formulas on each number, state which reactant is limiting and why (\"0.0500 mol HCl can produce only 0.0250 mol H<sub>2</sub>, less than the Zn can produce\"), and give answers with correct significant figures. For error questions, follow the chain: what changes in the measured quantity, how that changes the calculated moles, and therefore the final result.</p>",
   "checks": [
@@ -622,6 +1154,62 @@
         "The solid that passes through is BaSO<sub>4</sub>, not water; losing solid lowers, not raises, the measured mass.",
         "The formula is fixed, but the calculation uses the mass weighed; less solid means fewer moles calculated.",
         "Correct. Less BaSO<sub>4</sub> on the balance means fewer moles of sulfate calculated, so the mass percent is too low."
+      ]
+    },
+    {
+      "q": "<p>The box shows a mixture of CO and O<sub>2</sub> molecules before they react by 2 CO(g) + O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g). The reaction goes to completion. What does the box contain afterward?</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Before: 4 CO molecules and 3 O2 molecules in a gas.",
+          "atoms": {
+            "C": {
+              "label": "C",
+              "size": 0.9,
+              "tone": 6
+            },
+            "O": {
+              "label": "O",
+              "size": 1.0,
+              "tone": 2
+            }
+          },
+          "boxes": [
+            {
+              "title": "Before",
+              "layout": "gas",
+              "items": [
+                {
+                  "mol": [
+                    "C",
+                    "O"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "O",
+                    "O"
+                  ],
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "choices": [
+        "4 CO<sub>2</sub> and 1 O<sub>2</sub>",
+        "4 CO<sub>2</sub> only",
+        "3 CO<sub>2</sub> and 1 CO",
+        "4 CO<sub>2</sub> and 3 O<sub>2</sub>"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. CO: 4 ÷ 2 = 2 runs; O<sub>2</sub>: 3 ÷ 1 = 3 runs, so CO is limiting. Two runs make 4 CO<sub>2</sub> and use 2 O<sub>2</sub>, leaving 1 O<sub>2</sub>. Atoms check: 4 C and 10 O before and after.",
+        "This forgets the excess reactant. Only 2 of the 3 O<sub>2</sub> molecules are needed, and the leftover one must still appear; without it the box has only 8 O atoms instead of 10.",
+        "This treats O<sub>2</sub>, the reactant with fewer molecules, as limiting and uses a 1 : 1 ratio. With the 2 : 1 ratio, 3 O<sub>2</sub> could react with 6 CO, so CO runs out first.",
+        "This leaves all the O<sub>2</sub> unreacted, as if O<sub>2</sub> were not consumed. Making 4 CO<sub>2</sub> uses 2 O<sub>2</sub>, and this box would hold 14 O atoms, more than the 10 present."
       ]
     }
   ],

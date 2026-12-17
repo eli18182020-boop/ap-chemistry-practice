@@ -288,7 +288,7 @@
               "pts": [
                 [
                   0.0,
-                  -0.0093
+                  0.0
                 ],
                 [
                   0.05,
@@ -439,7 +439,7 @@
     },
     {
       "heading": "Second order: a straight line of 1/[A] against time",
-      "body": "<p>For rate = k[A]<sup>2</sup>, the integrated rate law is</p><p><b>1/[A]<sub>t</sub> − 1/[A]<sub>0</sub> = kt</b></p><p>Rearranged, 1/[A]<sub>t</sub> = kt + 1/[A]<sub>0</sub>: a plot of the <b>reciprocal</b> of the concentration against time is a straight line with slope <b>+k</b> and y-intercept 1/[A]<sub>0</sub>. Notice the sign. As A is used up, [A] gets smaller and 1/[A] gets larger, so this line rises, unlike the two falling lines of zeroth and first order. The units of 1/[A] are M<sup>−1</sup>, so the slope, and k, have units of M<sup>−1</sup>·s<sup>−1</sup>, matching the units of a second-order k from topic 5.2.</p><p>The graph shows 1/[A] for the second-order reaction of the first section: it starts at 1/(1.00 M) = 1.00 M<sup>−1</sup> and rises by 0.10 M<sup>−1</sup> each minute, so k = 0.10 M<sup>−1</sup>·min<sup>−1</sup>.</p><p>On the AP exam, these integrated laws are applied to reactions whose rate depends on the concentration of one reactant, the one being monitored. If a reaction has two reactants, the experiment is usually designed so that only one matters, by putting the other in large excess so that its concentration hardly changes.</p>",
+      "body": "<p>For rate = k[A]<sup>2</sup>, the integrated rate law is</p><p><b>1/[A]<sub>t</sub> − 1/[A]<sub>0</sub> = kt</b></p><p>Rearranged, 1/[A]<sub>t</sub> = kt + 1/[A]<sub>0</sub>: a plot of the <b>reciprocal</b> of the concentration against time is a straight line with slope <b>+k</b> and y-intercept 1/[A]<sub>0</sub>. Notice the sign. As A is used up, [A] gets smaller and 1/[A] gets larger, so this line rises, unlike the two falling lines of zeroth and first order. The units of 1/[A] are M<sup>−1</sup>, so the slope, and k, have units of M<sup>−1</sup>·s<sup>−1</sup>, matching the units of a second-order k from topic 5.2.</p><p>The graph shows 1/[A] for the second-order reaction of the first section: it starts at 1/(1.00 M) = 1.00 M<sup>−1</sup> and rises by 0.10 M<sup>−1</sup> each minute, so k = 0.10 M<sup>−1</sup>·min<sup>−1</sup>.</p><p>On the AP exam, these integrated laws are applied to reactions whose rate depends on the concentration of one reactant, the one being monitored. If a reaction has two reactants, the experiment is usually designed so that only one matters, by putting the other in large excess so that its concentration hardly changes. In the AP crystal violet lab, rate = k[CV<sup>+</sup>][OH<sup>−</sup>]<sup>n</sup>, but [OH<sup>−</sup>] is about a thousand times larger than [CV<sup>+</sup>] and stays essentially constant, so k[OH<sup>−</sup>]<sup>n</sup> behaves as one constant, k′ (the <b>pseudo-rate constant</b>). The run then looks first order in CV<sup>+</sup> (rate = k′[CV<sup>+</sup>]), and the slope of its ln plot gives −k′, not −k. Repeating the run with a different [OH<sup>−</sup>] shows how k′ depends on [OH<sup>−</sup>], which gives the order n; then k = k′/[OH<sup>−</sup>]<sup>n</sup>.</p>",
       "figures": [
         {
           "type": "xy",
@@ -496,7 +496,8 @@
       },
       "covers": [
         "5.3.A.3",
-        "5.3.A.4"
+        "5.3.A.4",
+        "5.3.A.2"
       ]
     },
     {
@@ -968,7 +969,7 @@
           "caption": "Same factor in each interval for [A] → same drop in each interval for ln[A] → a straight line with slope −k."
         }
       ],
-      "when": "Only when the reaction is first order in the monitored reactant (rate = k[A]), including radioactive decay and reactions made effectively first order by putting the other reactants in large excess. k and t must be in the same time unit. Use ln, not log.",
+      "when": "Only when the reaction is first order in the monitored reactant (rate = k[A]), including radioactive decay and reactions made effectively first order by putting the other reactants in large excess (then the slope gives the pseudo-rate constant k′ = k[excess reactant]<sup>n</sup>, not k itself). k and t must be in the same time unit. Use ln, not log.",
       "forms": [
         "[A]<sub>t</sub> = [A]<sub>0</sub>e<sup>−kt</sup>",
         "t = ln([A]<sub>0</sub>/[A]<sub>t</sub>)/k",
@@ -1005,6 +1006,16 @@
           "situation": "<p>k = 0.0120 min<sup>−1</sup>. What fraction of the reactant remains after 1.50 h? (Mismatched time units.)</p>",
           "setup": "<p>t = 1.50 h × 60 min/h = 90.0 min; kt = (0.0120 min<sup>−1</sup>)(90.0 min) = 1.08; fraction = e<sup>−1.08</sup></p>",
           "result": "0.340 (34.0% remains)"
+        },
+        {
+          "situation": "<p>In a crystal violet run with [OH<sup>−</sup>] = 0.100 M (a large excess), ln[CV<sup>+</sup>] vs t is linear with slope −2.4 × 10<sup>−3</sup> s<sup>−1</sup>. With [OH<sup>−</sup>] = 0.200 M the slope is −4.8 × 10<sup>−3</sup> s<sup>−1</sup>. Find the order in OH<sup>−</sup> and the true rate constant k. (A pseudo-first-order run: the slope gives k′ = k[OH<sup>−</sup>]<sup>n</sup>.)</p>",
+          "setup": "<p>k′<sub>1</sub> = 2.4 × 10<sup>−3</sup> s<sup>−1</sup>, k′<sub>2</sub> = 4.8 × 10<sup>−3</sup> s<sup>−1</sup>; k′<sub>2</sub>/k′<sub>1</sub> = 2 = (0.200/0.100)<sup>n</sup>, so n = 1; k = k′<sub>1</sub>/[OH<sup>−</sup>] = (2.4 × 10<sup>−3</sup> s<sup>−1</sup>)/(0.100 M)</p>",
+          "result": "first order in OH<sup>−</sup>; rate = k[CV<sup>+</sup>][OH<sup>−</sup>], k = 2.4 × 10<sup>−2</sup> M<sup>−1</sup>·s<sup>−1</sup>"
+        },
+        {
+          "situation": "<p>N<sub>2</sub>O<sub>5</sub> decomposes, 2 N<sub>2</sub>O<sub>5</sub>(g) → 4 NO<sub>2</sub>(g) + O<sub>2</sub>(g), first order in N<sub>2</sub>O<sub>5</sub> with k = 5.0 × 10<sup>−4</sup> s<sup>−1</sup> (for −Δ[N<sub>2</sub>O<sub>5</sub>]/Δt). Starting with [N<sub>2</sub>O<sub>5</sub>] = 0.0400 M and no products, find [O<sub>2</sub>] after 1000. s. (Combine the integrated law with the coefficients of topic 5.1.)</p>",
+          "setup": "<p>kt = (5.0 × 10<sup>−4</sup> s<sup>−1</sup>)(1000. s) = 0.50; [N<sub>2</sub>O<sub>5</sub>]<sub>t</sub> = (0.0400 M)e<sup>−0.50</sup> = 0.0243 M; N<sub>2</sub>O<sub>5</sub> used = 0.0400 M − 0.0243 M = 0.0157 M; [O<sub>2</sub>] formed = (0.0157 M)(1/2)</p>",
+          "result": "[O<sub>2</sub>] = 7.9 × 10<sup>−3</sup> M"
         }
       ]
     },
@@ -1385,6 +1396,10 @@
     {
       "term": "activity",
       "def": "The number of radioactive decays per unit time in a sample; it is proportional to the number of undecayed nuclei."
+    },
+    {
+      "term": "pseudo-rate constant (k′)",
+      "def": "The constant obtained when every reactant but one is in large excess: k′ = k × (the excess concentrations raised to their orders). The slope of the linear plot gives k′; divide by the excess concentration term to get k."
     }
   ],
   "examples": [
@@ -1630,6 +1645,10 @@
     {
       "wrong": "Heating a radioactive sample will make it decay faster, like a chemical reaction.",
       "right": "Nuclear decay rates are essentially independent of temperature and chemical form; the half-life of an isotope is a constant."
+    },
+    {
+      "wrong": "In the crystal violet lab, the slope of ln[CV<sup>+</sup>] vs t is −k, the rate constant of rate = k[CV<sup>+</sup>][OH<sup>−</sup>].",
+      "right": "With OH<sup>−</sup> in large excess, the slope is −k′, where k′ = k[OH<sup>−</sup>]; divide k′ by [OH<sup>−</sup>] (raised to its order) to get k."
     }
   ],
   "details": [
@@ -1644,7 +1663,7 @@
     "The time axis unit of the plot becomes the time unit of k (s<sup>−1</sup> vs min<sup>−1</sup>); 1 min<sup>−1</sup> = 1/60 s<sup>−1</sup>.",
     "Zeroth-order half-lives get shorter as the reaction proceeds and second-order half-lives get longer; the AP exam does not test their formulas.",
     "A zeroth-order reaction cannot continue below [A] = 0: the linear decrease stops when A is used up.",
-    "When a second reactant is present in large excess, its concentration is nearly constant, so the integrated rate laws can be applied to the other reactant alone.",
+    "When a second reactant B is present in large excess, its concentration is nearly constant, so the integrated rate laws can be applied to the other reactant alone; the slope then gives k′ = k[B]<sup>n</sup>, and k = k′/[B]<sup>n</sup>.",
     "Radioactive half-lives are not changed by temperature, pressure or chemical bonding; carbon-14 has t<sub>½</sub> ≈ 5730 years.",
     "Beer's law makes absorbance proportional to concentration, so for a first-order reaction ln(absorbance) vs t is also linear with slope −k.",
     "ln(½) = −0.693 and ln 2 = 0.693, so the half-life equation is just the first-order law with [A]<sub>t</sub>/[A]<sub>0</sub> = ½.",
@@ -1721,7 +1740,7 @@
         "This divides 0.10 M by the rate; the relevant change is 0.50 − 0.10 = 0.40 M.",
         "Correct. [A]<sub>t</sub> − [A]<sub>0</sub> = −kt gives 0.10 − 0.50 = −(2.0 × 10<sup>−3</sup>)t, so t = 0.40/(2.0 × 10<sup>−3</sup>) = 200 s.",
         "This uses the full 0.50 M instead of the change of 0.40 M; that is the time to use up all of A.",
-        "This treats the reaction as first order and halves the concentration repeatedly; a zeroth-order reactant falls by a constant amount per second."
+        "This treats the reaction as first order, t = ln(0.50/0.10)/(2.0 × 10<sup>−3</sup>) ≈ 800 s; a straight-line [A] vs t plot means zeroth order, where A falls by a constant amount per second, so t = Δ[A]/k."
       ]
     },
     {
@@ -1734,8 +1753,22 @@
       "answer": 2,
       "rationales": [
         "6.25% is the percent remaining after 4 half-lives; the question asks for the percent that has decayed.",
-        "This assumes the sample decays by a quarter each half-life (linear decay over 12 h); first-order decay halves the remaining amount each half-life.",
+        "This takes the fraction remaining after n half-lives as 1/n (1/4 for 4 half-lives, so 75% decayed); each half-life multiplies what is left by ½, so 4 half-lives leave (½)<sup>4</sup> = 1/16.",
         "Correct. 12.0 h is 4 half-lives, so (½)<sup>4</sup> = 6.25% remains and 100% − 6.25% = 93.75% has decayed."
+      ]
+    },
+    {
+      "q": "<p>In the crystal violet lab, rate = k[CV<sup>+</sup>][OH<sup>−</sup>]<sup>n</sup>, and OH<sup>−</sup> is in large excess in every run. When the run is repeated with [OH<sup>−</sup>] doubled, the plot of ln[CV<sup>+</sup>] versus time is still linear, but its slope is twice as steep. What is the order with respect to OH<sup>−</sup>?</p>",
+      "choices": [
+        "0",
+        "1",
+        "2"
+      ],
+      "answer": 1,
+      "rationales": [
+        "Zeroth order in OH<sup>−</sup> would leave k′ = k[OH<sup>−</sup>]<sup>n</sup>, and so the slope, unchanged when [OH<sup>−</sup>] doubles.",
+        "Correct. The slope is −k′ with k′ = k[OH<sup>−</sup>]<sup>n</sup>; doubling [OH<sup>−</sup>] doubled k′, so 2<sup>n</sup> = 2 and n = 1.",
+        "Second order would make k′ four times as large (2<sup>2</sup> = 4); the linear ln plot shows first order in CV<sup>+</sup>, not the order in OH<sup>−</sup>."
       ]
     }
   ],

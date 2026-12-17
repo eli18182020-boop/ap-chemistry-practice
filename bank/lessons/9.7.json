@@ -1,0 +1,762 @@
+{
+ "kind": "lesson",
+ "topic": "9.7",
+ "minutes": 30,
+ "hook": "Plants turn carbon dioxide and water into sugar, a change with ΔG° ≈ +2880 kJ for every mole of glucose. Your cells build proteins, smelters pull iron out of rust-like ore, and your phone battery recharges overnight: all of them run reactions that are thermodynamically unfavored. How does chemistry make a reaction go uphill?",
+ "goals": [
+  "Explain how an external energy source (electric current, light) can drive a thermodynamically unfavored process",
+  "Explain how coupling an unfavored reaction to a favored one through a shared intermediate produces an overall reaction with ΔG° &lt; 0",
+  "Calculate ΔG° for a coupled reaction by adding the ΔG° values of the steps, reversing or scaling them as needed",
+  "Calculate the overall K of coupled reactions by multiplying the individual K values",
+  "Identify the shared intermediate in a pair of coupled reactions and justify why it is needed",
+  "Explain the role of ATP in cells and of carbon in smelting metal oxides"
+ ],
+ "builds": [
+  "6.9",
+  "7.6",
+  "9.3",
+  "9.5"
+ ],
+ "sections": [
+  {
+   "heading": "Uphill reactions we cannot do without",
+   "body": "<p>From Topic 9.3 you know that a reaction with ΔG° &gt; 0 is <b>thermodynamically unfavored</b>: under standard conditions, the reactants are favored at equilibrium (K &lt; 1, Topic 9.5). Left to itself, such a reaction makes only a little product, and if you start with the products, it runs <i>backward</i>.</p><p>Yet many of the most important reactions on Earth are of exactly this kind:</p><ul><li>Splitting water into hydrogen and oxygen: ΔG° = +474.2 kJ for 2 H<sub>2</sub>O(l) → 2 H<sub>2</sub>(g) + O<sub>2</sub>(g).</li><li>Making glucose from carbon dioxide and water (photosynthesis): ΔG° ≈ +2879 kJ per mole of glucose.</li><li>Freeing a metal from its oxide: Fe<sub>2</sub>O<sub>3</sub>(s) → 2 Fe(s) + <sup>3</sup>/<sub>2</sub> O<sub>2</sub>(g) has ΔG° = +742.2 kJ.</li><li>Recharging a battery: running the cell reaction backward.</li><li>Building proteins and DNA from small molecules in your cells.</li></ul><p>None of this breaks the rules of thermodynamics. The rule is that the <i>total</i> free energy must go down (equivalently, the total entropy of the universe must go up). A process that goes uphill in free energy can still happen if something else, linked to it, goes further downhill. There are two ways to provide that something else, and this lesson is about both:</p><ol><li><b>An external energy source</b> does work on the system: an electric current, or light.</li><li><b>Coupling</b>: the unfavored reaction is joined to a strongly favored reaction through a shared intermediate, so the two run as one overall reaction with ΔG° &lt; 0.</li></ol><p>Picture a heavy bucket being lifted by a rope that runs over a pulley to an even heavier bucket. Alone, the light bucket never rises. Tied to a heavier falling bucket, it does: the pair as a whole moves downhill. The rope is what makes it work, and in chemistry the rope is the shared intermediate (or the wire of an electrical circuit).</p>",
+   "callout": {
+    "kind": "key",
+    "text": "An unfavored reaction can be made to occur only if it is supplied with free energy: either by external work (electricity, light) or by coupling to a favored reaction so that the combined ΔG° is negative."
+   },
+   "covers": [
+    "9.7.A.1",
+    "9.7.A.2"
+   ]
+  },
+  {
+   "heading": "External energy source 1: electricity",
+   "body": "<p>In an <b>electrolytic cell</b> (Topic 9.8), a battery or power supply pushes electrons through a wire into one electrode and pulls them out of the other, forcing a redox reaction to run in its unfavored direction. The electrical energy supplied is the free energy the reaction needs.</p><p>Take molten sodium chloride. On its own, sodium metal and chlorine gas react violently to form NaCl: that direction is strongly favored. With a power supply connected, the reverse happens:</p><ul><li>At the anode (oxidation): 2 Cl<sup>−</sup> → Cl<sub>2</sub>(g) + 2 e<sup>−</sup></li><li>At the cathode (reduction): Na<sup>+</sup> + e<sup>−</sup> → Na(l)</li><li>Overall: 2 NaCl(l) → 2 Na(l) + Cl<sub>2</sub>(g), ΔG° &gt; 0</li></ul><p>The power supply acts like a pump that lifts electrons to a higher energy. They are pulled from the chloride ions at the anode, pushed through the wire and handed to the sodium ions at the cathode. As long as the supply keeps doing that work, sodium and chlorine keep forming. Switch it off and the process stops.</p><p>Three more examples of the same idea:</p><ul><li><b>Electrolysis of water</b> makes H<sub>2</sub> and O<sub>2</sub> (ΔG° = +474.2 kJ per 2 mol H<sub>2</sub>O). The minimum voltage works out to 1.23 V (see the equations below).</li><li><b>Charging a rechargeable battery</b>: while discharging, the cell runs its favored reaction and delivers electrical work; the charger pushes current the opposite way and drives the reverse, unfavored reaction, storing free energy in the chemicals again.</li><li><b>Producing aluminum</b> from Al<sub>2</sub>O<sub>3</sub>, and making chlorine and sodium hydroxide from salt water, use huge electric currents for the same reason: each drives a reaction with ΔG° &gt; 0.</li></ul><p>Note what does <i>not</i> change: ΔG° of the reaction. Electricity does not make the reaction favored; it pays its free-energy bill from outside.</p>",
+   "figures": [
+    {
+     "type": "cell",
+     "alt": "Electrolytic cell: one container of molten sodium chloride with two electrodes connected through a power supply. Electrons flow through the wire from the left electrode, the anode where chloride ions are oxidized to chlorine gas, to the right electrode, the cathode where sodium ions are reduced to sodium metal.",
+     "mode": "electrolytic",
+     "single": true,
+     "left": {
+      "electrode": "C",
+      "solution": "molten NaCl",
+      "label": "Anode: Cl<sub>2</sub> forms"
+     },
+     "right": {
+      "electrode": "C",
+      "label": "Cathode: Na forms"
+     },
+     "device": "power",
+     "electrons": "left-to-right"
+    }
+   ],
+   "covers": [
+    "9.7.A.1"
+   ]
+  },
+  {
+   "heading": "External energy source 2: light drives photosynthesis",
+   "body": "<p>The overall change in photosynthesis is</p><p>6 CO<sub>2</sub>(g) + 6 H<sub>2</sub>O(l) → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>(s) + 6 O<sub>2</sub>(g)   ΔG° ≈ +2879 kJ/mol<sub>rxn</sub></p><p>That is the reverse of burning glucose, one of the most favored reactions there is, so it is enormously unfavored. Without an energy source it would never produce a measurable amount of sugar. The source is sunlight.</p><p>At the particle level, chlorophyll molecules absorb photons. The energy of each photon (E = hν = hc/λ, Topic 3.12) lifts an electron to a higher energy level. Those energized electrons are passed along a chain of molecules, and their energy is used to split water (releasing O<sub>2</sub>) and to make energy-carrying molecules, which then drive the step-by-step conversion of CO<sub>2</sub> into sugar. Light is not a reactant in the balanced equation, but it supplies the free energy.</p><p>You can check that the energy budget is possible. One mole of red photons at 680 nm carries about 176 kJ, so at least 2879/176 ≈ 16.4, that is, 17 moles of photons are needed per mole of glucose. Plants actually use about 48, so only about a third of the absorbed light energy ends up stored in sugar. The rest is released as heat, which increases the entropy of the surroundings, and that is what makes the whole process consistent with thermodynamics.</p><p>The stored free energy is released later in respiration, when glucose is oxidized back to CO<sub>2</sub> and water (ΔG° ≈ −2879 kJ/mol). Sugar and wood survive in air in the meantime only because that oxidation is under kinetic control (Topic 9.4).</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "Energy budget of photosynthesis per mole of glucose. Free energy required: plus 2879 kJ. Energy of one mole of 680 nm photons: 176 kJ. Minimum photons needed: 16.4, so at least 17 mol. Photons actually used: about 48 mol, carrying about 8450 kJ. Fraction stored as free energy: about 34 percent.",
+     "headers": [
+      "Quantity (per mol glucose)",
+      "Value"
+     ],
+     "rows": [
+      [
+       "Free energy required, ΔG°",
+       "+2879 kJ"
+      ],
+      [
+       "Energy of 1 mol of 680 nm photons",
+       "176 kJ"
+      ],
+      [
+       "Minimum moles of photons (2879 ÷ 176)",
+       "16.4, so at least 17"
+      ],
+      [
+       "Moles of photons actually used",
+       "about 48 (about 8450 kJ)"
+      ],
+      [
+       "Fraction stored as free energy",
+       "about 34%"
+      ]
+     ],
+     "caption": "Light supplies more than the reaction needs; the excess becomes heat."
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Light and electricity do not change ΔG° of the reaction they drive. They supply the free energy the reaction requires; remove them and the reaction stops."
+   },
+   "covers": [
+    "9.7.A.1"
+   ]
+  },
+  {
+   "heading": "Coupling: letting a downhill reaction pull an uphill one",
+   "body": "<p>Cells cannot plug into a wall socket, and most cells never see light. They drive uphill reactions by <b>coupling</b>. The first step a cell takes with glucose is attaching a phosphate group to it:</p><p>Reaction 1: glucose + HPO<sub>4</sub><sup>2−</sup> → glucose-6-phosphate + H<sub>2</sub>O   ΔG°<sub>1</sub> = +13.8 kJ/mol</p><p>Unfavored. Now look at a favored reaction, the hydrolysis of ATP (adenosine triphosphate) to ADP (adenosine diphosphate):</p><p>Reaction 2: ATP + H<sub>2</sub>O → ADP + HPO<sub>4</sub><sup>2−</sup>   ΔG°<sub>2</sub> = −30.5 kJ/mol</p><p>(These are the values biochemists use, measured at pH 7; P<sub>i</sub> is often written for the phosphate.) Add the two equations. The phosphate and the water appear on both sides, so they cancel:</p><p>Overall: glucose + ATP → glucose-6-phosphate + ADP   ΔG° = +13.8 + (−30.5) = <b>−16.7 kJ/mol</b></p><p>The overall reaction is favored. The species that cancel are the <b>shared (common) intermediates</b>: phosphate is produced by one reaction and consumed by the other. In the cell an enzyme makes this literal: it holds ATP and glucose side by side and moves the end phosphate group of ATP directly onto glucose, so no free phosphate is ever released. The favored step cannot happen without the unfavored one happening too.</p><p>The figure is a free-energy ladder for this bookkeeping. Reaction 1 alone climbs 13.8 kJ; reaction 2 drops 30.5 kJ; together the system ends 16.7 kJ below where it started. Free energy is a state function, so the ΔG° of the overall reaction is the sum of the ΔG° values of the steps, whatever route the atoms actually take (the same logic as Hess’s law for enthalpy, Topic 6.9).</p>",
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Free-energy ladder for coupling. Starting at 0 kJ for glucose plus ATP, the level rises to +13.8 kJ after reaction 1 (glucose phosphorylation) and then falls to −16.7 kJ after reaction 2 (ATP hydrolysis), so the overall change is −16.7 kJ.",
+     "xLabel": "Bookkeeping path",
+     "yLabel": "Free energy relative to start (kJ/mol)",
+     "x": {
+      "min": 0,
+      "max": 5,
+      "ticks": "none"
+     },
+     "y": {
+      "min": -25,
+      "max": 20,
+      "ticks": [
+       -25,
+       -20,
+       -15,
+       -10,
+       -5,
+       0,
+       5,
+       10,
+       15,
+       20
+      ]
+     },
+     "series": [
+      {
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         1,
+         0
+        ],
+        [
+         2,
+         13.8
+        ],
+        [
+         3,
+         13.8
+        ],
+        [
+         4,
+         -16.7
+        ],
+        [
+         5,
+         -16.7
+        ]
+       ],
+       "mode": "line"
+      }
+     ],
+     "marks": [
+      {
+       "x": 0.5,
+       "y": 0,
+       "text": "start"
+      },
+      {
+       "x": 2.5,
+       "y": 13.8,
+       "text": "after reaction 1: +13.8"
+      },
+      {
+       "x": 4.5,
+       "y": -16.7,
+       "text": "overall: −16.7"
+      }
+     ],
+     "grid": true
+    },
+    {
+     "type": "particles",
+     "alt": "Coupling at the particle level. Before: 3 glucose molecules and 3 ATP molecules, each ATP drawn as ADP with a phosphate group attached. After: 3 glucose molecules each carrying a phosphate group, and 3 ADP molecules. The phosphate group has moved directly from ATP to glucose.",
+     "atoms": {
+      "G": {
+       "label": "Glc",
+       "size": 1.1,
+       "tone": 1
+      },
+      "A": {
+       "label": "ADP",
+       "size": 1.1,
+       "tone": 3
+      },
+      "P": {
+       "label": "P",
+       "size": 0.6,
+       "tone": 4
+      }
+     },
+     "boxes": [
+      {
+       "title": "Before: glucose + ATP",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "G"
+         ],
+         "n": 3
+        },
+        {
+         "mol": [
+          "A",
+          "P"
+         ],
+         "n": 3
+        }
+       ]
+      },
+      {
+       "title": "After: glucose-6-phosphate + ADP",
+       "layout": "solution",
+       "items": [
+        {
+         "mol": [
+          "G",
+          "P"
+         ],
+         "n": 3
+        },
+        {
+         "mol": [
+          "A"
+         ],
+         "n": 3
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "covers": [
+    "9.7.A.2"
+   ]
+  },
+  {
+   "heading": "Why the reactions must share an intermediate",
+   "body": "<p>Coupling is not “a favored reaction happening somewhere nearby”. Suppose you put ATP and glucose with phosphate in a test tube with no enzyme that links them. The ATP would slowly hydrolyze on its own, releasing its free energy as heat to the surroundings, and the glucose would not be phosphorylated to any useful extent: each reaction would go to its <i>own</i> equilibrium, and reaction 1 has K<sub>1</sub> &lt; 1. Two independent reactions in the same container do not help each other.</p><p>The shared intermediate is what links them. When the product of one step is the reactant of the other (here, the phosphate group), the two cannot proceed independently: every glucose that gains a phosphate is matched by one ATP that loses it. The extents of the two reactions are locked together, like two buckets on the same rope, so only the combined reaction counts, and its ΔG° is the sum.</p><p>The same linking works in the reverse direction for making ATP. Cells regenerate ATP from ADP and phosphate (ΔG° = +30.5 kJ/mol, unfavored) by coupling that step to the oxidation of food, especially glucose (ΔG° ≈ −2879 kJ/mol), through a long chain of shared intermediates. ATP is therefore an energy <i>carrier</i>: the free energy of food oxidation is stored in it and spent wherever the cell needs to drive an uphill step.</p><p>When you meet coupled reactions on the exam, look for a species that appears as a product of one equation and a reactant of the other. That species cancels when you add the equations; if no species cancels, the reactions are not coupled.</p>",
+   "callout": {
+    "kind": "tip",
+    "text": "Write the two equations one above the other so that the shared intermediate appears on opposite sides with equal coefficients; cross it out; check that what is left is the target reaction; then add the ΔG° values."
+   },
+   "covers": [
+    "9.7.A.2"
+   ]
+  },
+  {
+   "heading": "The bookkeeping rules: ΔG° values add, K values multiply",
+   "body": "<p>To make the intermediate cancel you often have to reverse an equation or multiply it by a coefficient first. Each operation changes ΔG° and K in a definite way, and all of them follow from two facts: G is a state function, and ΔG° = −RT ln K.</p><ul><li><b>Reverse a reaction:</b> products and reactants swap, so the free-energy difference flips sign: ΔG° → −ΔG°. The K expression turns upside down: K → 1/K.</li><li><b>Multiply a reaction by n:</b> n times as much of everything changes, so ΔG° → nΔG°. Every exponent in the K expression is multiplied by n: K → K<sup>n</sup>.</li><li><b>Add reactions:</b> free-energy changes add: ΔG°<sub>overall</sub> = ΔG°<sub>1</sub> + ΔG°<sub>2</sub>. Equilibrium constants multiply: K<sub>overall</sub> = K<sub>1</sub> × K<sub>2</sub>.</li></ul><p>The last rule surprises people, so see why it must be so. Adding ΔG° values means adding −RT ln K values, and adding logarithms is the same as multiplying the numbers inside them. Or write the expressions: for A ⇌ B and B ⇌ C, K<sub>1</sub> = [B]/[A] and K<sub>2</sub> = [C]/[B]; multiply them and [B] cancels, leaving [C]/[A], which is the K for A ⇌ C. The intermediate cancels in the equations, and it cancels in the K expressions too.</p><p>For the glucose example: K<sub>1</sub> = 3.81 × 10<sup>−3</sup> and K<sub>2</sub> = 2.22 × 10<sup>5</sup> at 298 K, so K<sub>overall</sub> = (3.81 × 10<sup>−3</sup>)(2.22 × 10<sup>5</sup>) = 8.46 × 10<sup>2</sup>. A reaction that on its own would barely go (K<sub>1</sub> &lt; 1) becomes one that goes far toward products (K &gt; 1). (Because the biochemical ΔG° values are defined at pH 7, these K values also describe solutions held at pH 7, which is how cells work.)</p>",
+   "figures": [
+    {
+     "type": "table",
+     "alt": "What each operation does to ΔG° and K. Reverse: ΔG° becomes negative ΔG°, K becomes 1 over K. Multiply by n: ΔG° becomes n times ΔG°, K becomes K to the power n. Add two reactions: ΔG° values add, K values multiply. Example for glucose phosphorylation coupled with ATP hydrolysis: plus 13.8 plus negative 30.5 equals negative 16.7 kJ/mol, and 3.81 × 10^−3 times 2.22 × 10^5 equals 8.46 × 10^2.",
+     "headers": [
+      "Operation on the equation",
+      "ΔG°",
+      "K"
+     ],
+     "rows": [
+      [
+       "Reverse it",
+       "−ΔG°",
+       "1/K"
+      ],
+      [
+       "Multiply by n",
+       "nΔG°",
+       "K<sup>n</sup>"
+      ],
+      [
+       "Add two reactions",
+       "ΔG°<sub>1</sub> + ΔG°<sub>2</sub>",
+       "K<sub>1</sub> × K<sub>2</sub>"
+      ],
+      [
+       "Example: glucose + ATP",
+       "+13.8 + (−30.5) = −16.7 kJ/mol",
+       "(3.81 × 10<sup>−3</sup>)(2.22 × 10<sup>5</sup>) = 8.46 × 10<sup>2</sup>"
+      ]
+     ]
+    }
+   ],
+   "callout": {
+    "kind": "warning",
+    "text": "Free energies add; equilibrium constants multiply. Adding K values is never correct."
+   },
+   "covers": [
+    "9.7.A.2"
+   ]
+  },
+  {
+   "heading": "Coupling in industry: getting metals out of their oxides",
+   "body": "<p>Most metals are found in nature as oxides or sulfides, because the metals themselves react with oxygen in favored reactions. Getting the metal back means running an unfavored decomposition. For iron ore:</p><p>Fe<sub>2</sub>O<sub>3</sub>(s) → 2 Fe(s) + <sup>3</sup>/<sub>2</sub> O<sub>2</sub>(g)   ΔG° = +742.2 kJ (at 298 K)</p><p>Heating alone will not do it at any practical temperature. Smelters couple it to the oxidation of carbon monoxide, made from coke (carbon) in the blast furnace:</p><p>3 CO(g) + <sup>3</sup>/<sub>2</sub> O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g)   ΔG° = 3(−257.2) = −771.6 kJ</p><p>The shared intermediate is O<sub>2</sub>: produced by the first reaction, consumed by the second. Adding the equations:</p><p>Fe<sub>2</sub>O<sub>3</sub>(s) + 3 CO(g) → 2 Fe(s) + 3 CO<sub>2</sub>(g)   ΔG° = 742.2 − 771.6 = <b>−29.4 kJ</b></p><p>You can check the sum independently with free energies of formation: [2(0) + 3(−394.4)] − [(−742.2) + 3(−137.2)] = −29.4 kJ. The two routes must agree, because G is a state function. The ladder figure shows the bookkeeping: up 742.2 kJ to free the oxygen, down 771.6 kJ as CO takes it up, ending 29.4 kJ below the start.</p><p>Why are furnaces so hot, then? Partly for speed (Topic 9.4), and partly because temperature changes ΔG°. Ancient copper smelters heated copper(I) oxide with charcoal. At 298 K, Cu<sub>2</sub>O(s) + C(s) → 2 Cu(s) + CO(g) has ΔG° ≈ +9 kJ: not quite favored. But this reaction turns two solids into a gas, so ΔS° = +165 J/K, and above about 352 K the −TΔS° term wins. At 1000 K, ΔG° ≈ −107 kJ, while the decomposition of Cu<sub>2</sub>O alone still has ΔG° ≈ +93 kJ. Coupling with carbon and a high temperature work together.</p>",
+   "covers": [
+    "9.7.A.2"
+   ],
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Free-energy ladder for smelting iron ore. Starting at 0 for Fe2O3 plus 3 CO, the level rises to +742.2 kJ after the decomposition of Fe2O3 into Fe and O2, then falls by 771.6 kJ when 3 CO combine with the O2, ending at −29.4 kJ for 2 Fe plus 3 CO2.",
+     "xLabel": "Bookkeeping path",
+     "yLabel": "Free energy relative to start (kJ)",
+     "x": {
+      "min": 0,
+      "max": 6,
+      "ticks": "none"
+     },
+     "y": {
+      "min": -100,
+      "max": 800,
+      "ticks": [
+       -100,
+       0,
+       100,
+       200,
+       300,
+       400,
+       500,
+       600,
+       700,
+       800
+      ]
+     },
+     "series": [
+      {
+       "pts": [
+        [
+         0,
+         0
+        ],
+        [
+         2,
+         0
+        ],
+        [
+         2.7,
+         742.2
+        ],
+        [
+         3.5,
+         742.2
+        ],
+        [
+         4.2,
+         -29.4
+        ],
+        [
+         6,
+         -29.4
+        ]
+       ],
+       "mode": "line"
+      }
+     ],
+     "marks": [
+      {
+       "x": 1.0,
+       "y": 0,
+       "text": "Fe<sub>2</sub>O<sub>3</sub> + 3 CO"
+      },
+      {
+       "x": 3.1,
+       "y": 742.2,
+       "text": "+742.2 (O<sub>2</sub> freed)"
+      },
+      {
+       "x": 5.1,
+       "y": -29.4,
+       "text": "2 Fe + 3 CO<sub>2</sub>: −29.4"
+      }
+     ],
+     "grid": true
+    }
+   ]
+  }
+ ],
+ "equations": [
+  {
+   "name": "Free energies of coupled reactions add",
+   "eq": "ΔG°<sub>overall</sub> = ΔG°<sub>1</sub> + ΔG°<sub>2</sub> + …",
+   "meaning": "ΔG°<sub>1</sub>, ΔG°<sub>2</sub> = standard free-energy changes of the individual reactions as written after any reversing or scaling (kJ/mol<sub>rxn</sub>); ΔG°<sub>overall</sub> = standard free-energy change of their sum. Reversing a reaction changes the sign of its ΔG°; multiplying it by n multiplies ΔG° by n.",
+   "why": "<p>G is a <b>state function</b>: the free energy of a collection of substances depends only on what they are and their conditions, not on how they were made. So the change from the starting substances to the final substances is the same whether you go in one step or through any sequence of steps. If reaction 1 takes you from state A to state B and reaction 2 from B to C, then G(C) − G(A) = [G(B) − G(A)] + [G(C) − G(B)], which is ΔG°<sub>1</sub> + ΔG°<sub>2</sub>. This is Hess’s law, applied to G instead of H.</p><p>The sign rules come from the same picture. Running a reaction backward goes from B to A, so its change is G(A) − G(B) = −ΔG°. Running it twice (doubling the coefficients) changes twice as much material, so the change doubles. The free-energy ladder in the lesson shows the bookkeeping: up 13.8, down 30.5, net down 16.7.</p><p>Notice what the equation says about coupling: the overall reaction is favored when the favored step’s ΔG° is more negative than the unfavored step’s ΔG° is positive.</p>",
+   "when": "Use it whenever reactions are added to give a target reaction, as long as all ΔG° values are for the same temperature. It tells you about the overall reaction only; the unfavored step on its own still has its positive ΔG°. For coupling to happen in practice, the reactions must share an intermediate that is actually passed from one to the other.",
+   "forms": [
+    "ΔG°<sub>2</sub> = ΔG°<sub>overall</sub> − ΔG°<sub>1</sub>",
+    "reversed reaction: ΔG° → −ΔG°",
+    "reaction × n: ΔG° → nΔG°"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Glucose + HPO<sub>4</sub><sup>2−</sup> → glucose-6-phosphate + H<sub>2</sub>O (+13.8 kJ/mol) is coupled with ATP + H<sub>2</sub>O → ADP + HPO<sub>4</sub><sup>2−</sup> (−30.5 kJ/mol). Find ΔG° for glucose + ATP → glucose-6-phosphate + ADP.</p>",
+     "setup": "ΔG° = (+13.8) + (−30.5) kJ/mol",
+     "result": "ΔG° = −16.7 kJ/mol: favored"
+    },
+    {
+     "situation": "<p>Smelting: Fe<sub>2</sub>O<sub>3</sub>(s) → 2 Fe(s) + <sup>3</sup>/<sub>2</sub> O<sub>2</sub>(g), ΔG° = +742.2 kJ; CO(g) + ½ O<sub>2</sub>(g) → CO<sub>2</sub>(g), ΔG° = −257.2 kJ. Find ΔG° for Fe<sub>2</sub>O<sub>3</sub> + 3 CO → 2 Fe + 3 CO<sub>2</sub>.</p>",
+     "setup": "Multiply the CO reaction by 3 so the O<sub>2</sub> cancels: ΔG° = 742.2 + 3(−257.2) = 742.2 − 771.6",
+     "result": "ΔG° = −29.4 kJ: favored"
+    },
+    {
+     "situation": "<p>Reversing: a table gives ADP + HPO<sub>4</sub><sup>2−</sup> → ATP + H<sub>2</sub>O as +30.5 kJ/mol. You need ATP hydrolysis for a coupling. What ΔG° do you use?</p>",
+     "setup": "Reverse the equation: ΔG° → −(+30.5)",
+     "result": "ATP + H<sub>2</sub>O → ADP + HPO<sub>4</sub><sup>2−</sup>: ΔG° = −30.5 kJ/mol"
+    },
+    {
+     "situation": "<p>A biosynthesis step has ΔG° = +45.0 kJ/mol. How many ATP hydrolyses (−30.5 kJ/mol each) must be coupled to it to make the overall ΔG° negative?</p>",
+     "setup": "<p>one ATP: 45.0 − 30.5 = +14.5 kJ/mol (still unfavored)</p><p>two ATP: 45.0 − 2(30.5) = −16.0 kJ/mol</p>",
+     "result": "at least 2 ATP"
+    },
+    {
+     "situation": "<p>Unknown step: an overall coupled reaction has ΔG° = −12.0 kJ/mol and its favored step has ΔG° = −40.0 kJ/mol. What is ΔG° of the unfavored step?</p>",
+     "setup": "ΔG°<sub>unfavored</sub> = ΔG°<sub>overall</sub> − ΔG°<sub>favored</sub> = −12.0 − (−40.0)",
+     "result": "+28.0 kJ/mol"
+    },
+    {
+     "situation": "<p>Coupling plus temperature: Cu<sub>2</sub>O(s) + C(s) → 2 Cu(s) + CO(g) has ΔH° = +58.1 kJ and ΔS° = +165.2 J/K. Find ΔG° at 1000 K and the temperature above which it is favored.</p>",
+     "setup": "<p>ΔG° = 58.1 − (1000)(0.1652) = −107.1 kJ</p><p>T = ΔH°/ΔS° = 58.1 ÷ 0.1652</p>",
+     "result": "ΔG° ≈ −107 kJ at 1000 K; favored above about 352 K"
+    }
+   ]
+  },
+  {
+   "name": "Equilibrium constants of coupled reactions multiply",
+   "eq": "K<sub>overall</sub> = K<sub>1</sub> × K<sub>2</sub> × …",
+   "meaning": "K<sub>1</sub>, K<sub>2</sub> = equilibrium constants of the individual reactions as written (after reversing or scaling); K<sub>overall</sub> = equilibrium constant of their sum, all at the same temperature. Reversed reaction: K → 1/K; reaction × n: K → K<sup>n</sup>.",
+   "why": "<p><b>Route 1: from the expressions.</b> Take A ⇌ B with K<sub>1</sub> = [B]/[A] and B ⇌ C with K<sub>2</sub> = [C]/[B]. When both are at equilibrium in the same solution, [B] is the same number in both expressions. Multiply: K<sub>1</sub>K<sub>2</sub> = ([B]/[A])([C]/[B]) = [C]/[A], which is exactly the equilibrium constant of A ⇌ C. The shared intermediate B cancels in the expressions just as it cancels in the equations.</p><p><b>Route 2: from free energy.</b> ΔG° = −RT ln K for each reaction. Since ΔG°<sub>overall</sub> = ΔG°<sub>1</sub> + ΔG°<sub>2</sub>, we get −RT ln K<sub>overall</sub> = −RT ln K<sub>1</sub> − RT ln K<sub>2</sub>, so ln K<sub>overall</sub> = ln K<sub>1</sub> + ln K<sub>2</sub> = ln(K<sub>1</sub>K<sub>2</sub>). Adding logarithms multiplies the numbers. Both routes give the same rule, which is a good sign that the logic is sound.</p><p>The same reasoning gives the other rules: reversing a reaction inverts its expression (1/K, and −ΔG°), and doubling a reaction squares every term (K<sup>2</sup>, and 2ΔG°).</p>",
+   "when": "Use it for reactions added together at the same temperature (Topic 7.6 uses the same rules). It gives the K of the overall reaction; each step keeps its own K. Do not add K values.",
+   "forms": [
+    "K<sub>2</sub> = K<sub>overall</sub>/K<sub>1</sub>",
+    "reversed reaction: K → 1/K",
+    "reaction × n: K → K<sup>n</sup>",
+    "K<sub>overall</sub> = e<sup>−(ΔG°<sub>1</sub> + ΔG°<sub>2</sub>)/RT</sup>"
+   ],
+   "setups": [
+    {
+     "situation": "<p>At 298 K, glucose phosphorylation has K<sub>1</sub> = 3.81 × 10<sup>−3</sup> and ATP hydrolysis has K<sub>2</sub> = 2.22 × 10<sup>5</sup>. Find K for the coupled reaction.</p>",
+     "setup": "K = (3.81 × 10<sup>−3</sup>)(2.22 × 10<sup>5</sup>)",
+     "result": "K = 8.46 × 10<sup>2</sup>: products favored"
+    },
+    {
+     "situation": "<p>Check the same K from the overall ΔG° = −16.7 kJ/mol at 298 K.</p>",
+     "setup": "K = e<sup>−(−16,700 J/mol)/[(8.314 J/(mol·K))(298 K)]</sup> = e<sup>6.74</sup>",
+     "result": "K = e<sup>6.74</sup> = 8.46 × 10<sup>2</sup>, in agreement"
+    },
+    {
+     "situation": "<p>Concentration picture: A ⇌ B has K<sub>1</sub> = 0.010 and B ⇌ C has K<sub>2</sub> = 500. In a solution where both are at equilibrium, what is [C]/[A]?</p>",
+     "setup": "[C]/[A] = ([B]/[A])([C]/[B]) = K<sub>1</sub>K<sub>2</sub> = (0.010)(500)",
+     "result": "[C]/[A] = 5.0: C is favored over A, although the first step alone favors A"
+    },
+    {
+     "situation": "<p>Reversing: ATP hydrolysis has K = 2.2 × 10<sup>5</sup>. Find K for ADP + HPO<sub>4</sub><sup>2−</sup> → ATP + H<sub>2</sub>O.</p>",
+     "setup": "K<sub>reverse</sub> = 1/(2.2 × 10<sup>5</sup>)",
+     "result": "K ≈ 4.5 × 10<sup>−6</sup>: making ATP is unfavored on its own"
+    },
+    {
+     "situation": "<p>Scaling: a reaction with K = 4.0 × 10<sup>3</sup> must be doubled to make an intermediate cancel. What K goes into the product?</p>",
+     "setup": "K<sub>doubled</sub> = (4.0 × 10<sup>3</sup>)<sup>2</sup>",
+     "result": "1.6 × 10<sup>7</sup>"
+    },
+    {
+     "situation": "<p>Design question: an unfavored step has K<sub>1</sub> = 3.8 × 10<sup>−3</sup>. What K<sub>2</sub> must a coupled partner have for the overall K to reach 10?</p>",
+     "setup": "K<sub>2</sub> = K<sub>overall</sub>/K<sub>1</sub> = 10/(3.8 × 10<sup>−3</sup>)",
+     "result": "K<sub>2</sub> ≈ 2.6 × 10<sup>3</sup> or larger"
+    }
+   ]
+  },
+  {
+   "name": "The minimum energy an external source must supply",
+   "eq": "minimum energy supplied = ΔG° of the driven reaction; for electricity, ΔG° = nFE<sub>min</sub>; for light, ΔG° ≤ (moles of photons)(N<sub>A</sub>hc/λ)",
+   "meaning": "ΔG° = free-energy change of the unfavored reaction (J); n = moles of electrons transferred; F = 96,485 C/mol e<sup>−</sup>; E<sub>min</sub> = minimum applied voltage (V, where 1 V = 1 J/C); N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup>; h = 6.626 × 10<sup>−34</sup> J·s; c = 2.998 × 10<sup>8</sup> m/s; λ = wavelength (m)",
+   "why": "<p>ΔG has a physical meaning beyond “favored or not”: for a favored reaction, −ΔG is the <b>maximum useful work</b> the reaction can deliver (for example, as electrical work in a battery). Run the same reaction backward and the logic flips: ΔG (now positive) is the <b>minimum work</b> that must be done on the system to make it go. If less were enough, you could drive the reaction uphill with a little work, let it run downhill delivering more work, and repeat, creating energy from nothing.</p><p><b>Electrical work.</b> Moving a charge q through a voltage E takes work qE (that is the definition of a volt: 1 V = 1 J/C). For a reaction that transfers n moles of electrons, q = nF, so the electrical work is nFE. Setting it equal to ΔG° gives the smallest voltage that can drive the reaction: E<sub>min</sub> = ΔG°/(nF). (Topic 9.9 develops this as ΔG° = −nFE°.)</p><p><b>Light.</b> Each photon brings E = hc/λ; a mole of photons brings N<sub>A</sub>hc/λ. The photons absorbed must carry at least ΔG° in total, and in practice much more, because some of the energy must be released as heat.</p>",
+   "when": "Use it for estimates of the least energy, voltage or light an external source must provide. Real processes need more (extra voltage to overcome slow electrode reactions, and light energy lost as heat). The AP exam treats external energy sources qualitatively in this topic; the electrical form is used quantitatively in Topics 9.9 and 9.11.",
+   "forms": [
+    "E<sub>min</sub> = ΔG°/(nF)",
+    "minimum moles of photons = ΔG° ÷ (N<sub>A</sub>hc/λ)"
+   ],
+   "setups": [
+    {
+     "situation": "<p>Electrolysis of water: 2 H<sub>2</sub>O(l) → 2 H<sub>2</sub>(g) + O<sub>2</sub>(g), ΔG° = +474.2 kJ, with 4 mol e<sup>−</sup> transferred (each of the 2 O atoms goes from oxidation number −2 to 0). Find the minimum voltage.</p>",
+     "setup": "E<sub>min</sub> = (474,200 J) ÷ [(4 mol e<sup>−</sup>)(96,485 C/mol e<sup>−</sup>)]",
+     "result": "E<sub>min</sub> = 1.23 V (1 J/C = 1 V)"
+    },
+    {
+     "situation": "<p>A lead–acid battery’s discharge reaction has ΔG° = −394 kJ/mol<sub>rxn</sub> with n = 2. What is the least voltage a charger must apply to drive the reverse reaction?</p>",
+     "setup": "E<sub>min</sub> = (394,000 J) ÷ [(2)(96,485 C)]",
+     "result": "about 2.04 V per cell"
+    },
+    {
+     "situation": "<p>Energy of one mole of 680 nm photons, the red light chlorophyll absorbs.</p>",
+     "setup": "E = N<sub>A</sub>hc/λ = (6.022 × 10<sup>23</sup>)(6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s) ÷ (680 × 10<sup>−9</sup> m)",
+     "result": "1.76 × 10<sup>5</sup> J = 176 kJ per mole of photons"
+    },
+    {
+     "situation": "<p>Minimum moles of 680 nm photons to make one mole of glucose (ΔG° = +2879 kJ).</p>",
+     "setup": "2879 kJ ÷ 176 kJ per mol photons = 16.4",
+     "result": "at least 17 mol of photons (plants use about 48)"
+    },
+    {
+     "situation": "<p>Efficiency: if a plant uses 48 mol of 680 nm photons per mole of glucose, what fraction of the light energy is stored as free energy?</p>",
+     "setup": "2879 kJ ÷ [(48)(176 kJ)] = 2879 ÷ 8448",
+     "result": "about 0.34, or 34%"
+    }
+   ]
+  }
+ ],
+ "terms": [
+  {
+   "term": "thermodynamically unfavored",
+   "def": "Describes a process with ΔG° &gt; 0 (K &lt; 1): reactants are favored at equilibrium under standard conditions."
+  },
+  {
+   "term": "external energy source",
+   "def": "Something outside the reacting system that does work on it, such as an electric power supply or light, supplying the free energy an unfavored reaction needs."
+  },
+  {
+   "term": "electrolysis",
+   "def": "Using an electric current from an external source to drive a thermodynamically unfavored redox reaction in an electrolytic cell."
+  },
+  {
+   "term": "coupled reactions",
+   "def": "An unfavored reaction and a favored reaction linked through a shared intermediate so that they occur together as one overall reaction with ΔG° &lt; 0."
+  },
+  {
+   "term": "shared (common) intermediate",
+   "def": "A species produced by one of the coupled reactions and consumed by the other; it cancels when the equations are added."
+  },
+  {
+   "term": "ATP (adenosine triphosphate)",
+   "def": "The cell’s energy carrier; its hydrolysis to ADP and phosphate (ΔG° ≈ −30.5 kJ/mol at pH 7) is coupled to unfavored reactions."
+  },
+  {
+   "term": "ADP (adenosine diphosphate)",
+   "def": "The product of ATP hydrolysis; it is converted back to ATP by coupling to the oxidation of food."
+  },
+  {
+   "term": "photosynthesis",
+   "def": "The light-driven conversion of CO<sub>2</sub> and water into glucose and O<sub>2</sub>; overall ΔG° ≈ +2879 kJ per mole of glucose."
+  },
+  {
+   "term": "smelting",
+   "def": "Extracting a metal from its ore at high temperature, typically by coupling the unfavored reduction of the metal oxide with the oxidation of carbon or carbon monoxide."
+  },
+  {
+   "term": "state function",
+   "def": "A property, such as G, H or S, whose value depends only on the present state of the system, so its change for a sum of reactions is the sum of the changes."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Coupling ATP hydrolysis to an unfavored reaction",
+   "problem": "<p>Two reactions occur in a cell at 298 K:</p><p>(1) glutamate + NH<sub>4</sub><sup>+</sup> → glutamine + H<sub>2</sub>O   ΔG°<sub>1</sub> = +14.2 kJ/mol</p><p>(2) ATP + H<sub>2</sub>O → ADP + HPO<sub>4</sub><sup>2−</sup>   ΔG°<sub>2</sub> = −30.5 kJ/mol</p><p>(a) Write the overall coupled reaction and identify the species that cancel. (b) Calculate ΔG° for the overall reaction. (c) Calculate K<sub>1</sub>, K<sub>2</sub> and K<sub>overall</sub>, and show that K<sub>overall</sub> = K<sub>1</sub> × K<sub>2</sub>.</p>",
+   "steps": [
+    "<p>Plan: what do I know? Two equations with their ΔG° values. What do I need? The sum, its ΔG° and K. Which relationships? Free energies add; K = e<sup>−ΔG°/RT</sup> for each; K values multiply.</p>",
+    "<p>(a) Add the equations: glutamate + NH<sub>4</sub><sup>+</sup> + ATP + H<sub>2</sub>O → glutamine + H<sub>2</sub>O + ADP + HPO<sub>4</sub><sup>2−</sup>. Water appears on both sides and cancels: glutamate + NH<sub>4</sub><sup>+</sup> + ATP → glutamine + ADP + HPO<sub>4</sub><sup>2−</sup>. The shared species is water (formed in reaction 1, used in reaction 2); in the cell the enzyme actually passes a phosphate group from ATP to glutamate first, so the phosphorylated glutamate is a shared intermediate too.</p>",
+    "<p>(b) ΔG° = ΔG°<sub>1</sub> + ΔG°<sub>2</sub> = +14.2 + (−30.5) = −16.3 kJ/mol. Favored.</p>",
+    "<p>(c) RT = (8.314 J/(mol·K))(298 K) = 2478 J/mol. K<sub>1</sub> = e<sup>−14,200/2478</sup> = e<sup>−5.73</sup> = 3.24 × 10<sup>−3</sup>.</p>",
+    "<p>K<sub>2</sub> = e<sup>+30,500/2478</sup> = e<sup>12.31</sup> = 2.22 × 10<sup>5</sup>.</p>",
+    "<p>K<sub>overall</sub> from ΔG°: e<sup>+16,300/2478</sup> = e<sup>6.58</sup> = 7.20 × 10<sup>2</sup>. From the product: (3.24 × 10<sup>−3</sup>)(2.22 × 10<sup>5</sup>) = 7.19 × 10<sup>2</sup>, the same within rounding. They agree, as they must, because adding exponents (ln K values) is the same as multiplying the K values.</p>"
+   ],
+   "answer": "Overall glutamate + NH<sub>4</sub><sup>+</sup> + ATP → glutamine + ADP + HPO<sub>4</sub><sup>2−</sup>; ΔG° = −16.3 kJ/mol; K = (3.24 × 10<sup>−3</sup>)(2.22 × 10<sup>5</sup>) ≈ 7.2 × 10<sup>2</sup>."
+  },
+  {
+   "title": "Smelting copper: coupling plus a hot furnace",
+   "problem": "<p>At high temperature, assume these values do not change with temperature:</p><p>(1) Cu<sub>2</sub>O(s) → 2 Cu(s) + ½ O<sub>2</sub>(g)   ΔH° = +168.6 kJ, ΔS° = +75.8 J/K</p><p>(2) C(s) + ½ O<sub>2</sub>(g) → CO(g)   ΔH° = −110.5 kJ, ΔS° = +89.4 J/K</p><p>(a) Calculate ΔG° of reaction (1) alone at 1000 K. Is the decomposition favored? (b) Write the coupled reaction and calculate its ΔG° at 1000 K. (c) Identify the shared intermediate and explain why heating also helps.</p>",
+   "steps": [
+    "<p>(a) Convert ΔS° to kJ: +0.0758 kJ/K. ΔG°<sub>1</sub> = 168.6 − (1000)(0.0758) = 168.6 − 75.8 = +92.8 kJ. Not favored: copper(I) oxide does not decompose by heating to 1000 K.</p>",
+    "<p>ΔG° of reaction (2) at 1000 K: −110.5 − (1000)(0.0894) = −110.5 − 89.4 = −199.9 kJ. Strongly favored.</p>",
+    "<p>(b) Add the equations. ½ O<sub>2</sub> is a product of (1) and a reactant of (2), so it cancels: Cu<sub>2</sub>O(s) + C(s) → 2 Cu(s) + CO(g).</p>",
+    "<p>ΔG° = +92.8 + (−199.9) = −107.1 kJ at 1000 K. Favored. (Check with the combined values: ΔH° = 168.6 − 110.5 = +58.1 kJ and ΔS° = 75.8 + 89.4 = +165.2 J/K, so ΔG° = 58.1 − 165.2 = −107.1 kJ.)</p>",
+    "<p>(c) The shared intermediate is O<sub>2</sub>: the oxygen removed from the copper oxide is taken up by carbon. Heating helps because the overall reaction turns two solids into a gas (ΔS° = +165.2 J/K &gt; 0), so the −TΔS° term grows with temperature and outweighs the positive ΔH°. The crossover temperature is ΔH°/ΔS° = 58.1 ÷ 0.1652 ≈ 352 K; the furnace temperature also makes the reaction fast.</p>"
+   ],
+   "answer": "ΔG°<sub>1</sub> = +92.8 kJ (not favored); coupled Cu<sub>2</sub>O + C → 2 Cu + CO has ΔG° = −107.1 kJ at 1000 K (favored); O<sub>2</sub> is the shared intermediate."
+  },
+  {
+   "title": "Does any favored reaction in the same flask drive an unfavored one? (free-response style)",
+   "problem": "<p>A student mixes ATP, glucose and phosphate in water at 298 K, with no enzyme, and argues: “ATP hydrolysis has ΔG° = −30.5 kJ/mol, which is more negative than the +13.8 kJ/mol needed to make glucose-6-phosphate from glucose and phosphate, so glucose-6-phosphate will form in large amounts.” Evaluate the claim.</p>",
+   "steps": [
+    "<p>Claim: the reasoning is incomplete, and without a way to link the reactions, little glucose-6-phosphate forms.</p>",
+    "<p>Evidence: ΔG° for glucose + HPO<sub>4</sub><sup>2−</sup> → glucose-6-phosphate + H<sub>2</sub>O is +13.8 kJ/mol, so on its own K &lt; 1 (about 3.8 × 10<sup>−3</sup>) and the equilibrium mixture contains little glucose-6-phosphate.</p>",
+    "<p>Reasoning: free energies can be added only for reactions that are actually combined into one overall process through a shared intermediate. In the cell, an enzyme transfers the phosphate group directly from ATP to glucose, so every glucose-6-phosphate made is matched by one ATP consumed, and the overall reaction glucose + ATP → glucose-6-phosphate + ADP has ΔG° = −16.7 kJ/mol.</p>",
+    "<p>Without that link, the two reactions are independent. ATP that hydrolyzes simply releases its free energy as heat, and each reaction moves toward its own equilibrium; the phosphorylation still has K &lt; 1. (In addition, without an enzyme both reactions are very slow.)</p>"
+   ],
+   "answer": "Incorrect as stated: a favored reaction drives an unfavored one only when they are coupled through a shared intermediate (here, phosphate transferred from ATP to glucose); independent reactions each go to their own equilibrium."
+  },
+  {
+   "title": "Supplying the free energy from outside",
+   "problem": "<p>(a) Electrolysis of water, 2 H<sub>2</sub>O(l) → 2 H<sub>2</sub>(g) + O<sub>2</sub>(g), has ΔG° = +474.2 kJ at 298 K and transfers 4 mol of electrons. What is the minimum voltage that can drive it? (b) A student says the power supply makes ΔG° negative. Is that correct? (c) Why does the reaction stop when the power supply is switched off, and why do the collected H<sub>2</sub> and O<sub>2</sub> not turn back into water on their own?</p>",
+   "steps": [
+    "<p>(a) The electrical work must at least equal ΔG°: nFE<sub>min</sub> = ΔG°. E<sub>min</sub> = 474,200 J ÷ [(4 mol)(96,485 C/mol)] = 474,200 J ÷ 385,940 C = 1.23 J/C = 1.23 V.</p>",
+    "<p>(b) No. ΔG° depends only on the reactants and products, so it stays +474.2 kJ. The power supply does work on the system, providing the free energy the reaction needs; the combined process (power supply plus reaction) goes downhill.</p>",
+    "<p>(c) Without the external work, the decomposition is unfavored (ΔG° &gt; 0), so it stops. The reverse reaction, 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O, is strongly favored, but it has a high activation energy, so the gas mixture survives until a spark or catalyst starts it: kinetic control (Topic 9.4).</p>"
+   ],
+   "answer": "E<sub>min</sub> = 1.23 V; ΔG° stays +474.2 kJ (the electricity pays it); the products persist only because their recombination is kinetically slow."
+  }
+ ],
+ "mistakes": [
+  {
+   "wrong": "Adding the K values of coupled reactions.",
+   "right": "Free energies add; K values multiply: K<sub>overall</sub> = K<sub>1</sub> × K<sub>2</sub>."
+  },
+  {
+   "wrong": "Reversing an equation to make the intermediate cancel but keeping the original sign of ΔG° (or the original K).",
+   "right": "Reversing changes ΔG° to −ΔG° and K to 1/K; multiplying by n gives nΔG° and K<sup>n</sup>."
+  },
+  {
+   "wrong": "Coupling makes the unfavored step favored.",
+   "right": "The unfavored step keeps its positive ΔG°; only the overall reaction, in which the shared intermediate cancels, has ΔG° &lt; 0."
+  },
+  {
+   "wrong": "Any favored reaction in the same container drives an unfavored one.",
+   "right": "The reactions must be linked by a shared intermediate so that one cannot occur without the other; independent reactions each go to their own equilibrium."
+  },
+  {
+   "wrong": "Electricity or light lowers ΔG° of the reaction it drives.",
+   "right": "ΔG° of the reaction is unchanged; the external source supplies the free energy the reaction requires."
+  },
+  {
+   "wrong": "Photosynthesis is favored because plants do it every day.",
+   "right": "Its ΔG° is about +2879 kJ/mol; it occurs only because absorbed light supplies the free energy."
+  },
+  {
+   "wrong": "Using ΔG° values at different temperatures, or mixing kJ and J, when adding or converting to K.",
+   "right": "Use ΔG° values for the same temperature, and convert ΔG° to J/mol before using K = e<sup>−ΔG°/RT</sup>."
+  },
+  {
+   "wrong": "Writing a coupled sum in which no species cancels.",
+   "right": "Coupled reactions must share an intermediate; check that it appears on opposite sides with equal coefficients and cancels."
+  }
+ ],
+ "details": [
+  "Thermodynamically unfavored means ΔG° &gt; 0 and K &lt; 1; such a reaction still forms a little product and can be driven by an external source or by coupling.",
+  "In electrolysis, oxidation still occurs at the anode and reduction at the cathode; the power supply pushes electrons from the anode through the wire to the cathode.",
+  "Charging a rechargeable battery runs the cell reaction backward, an unfavored process driven by the charger’s electrical energy.",
+  "The minimum voltage to drive a reaction is ΔG°/(nF); 1.23 V for splitting water. Real electrolysis needs more.",
+  "Photosynthesis: 6 CO<sub>2</sub> + 6 H<sub>2</sub>O → C<sub>6</sub>H<sub>12</sub>O<sub>6</sub> + 6 O<sub>2</sub>, ΔG° ≈ +2879 kJ/mol; light is the energy source, not a reactant in the balanced equation.",
+  "Respiration (glucose + 6 O<sub>2</sub> → 6 CO<sub>2</sub> + 6 H<sub>2</sub>O) has ΔG° ≈ −2879 kJ/mol; cells couple it to making ATP (about 30 ATP per glucose, about 32% of the free energy).",
+  "ATP hydrolysis to ADP and phosphate has ΔG° ≈ −30.5 kJ/mol under biochemical standard conditions (pH 7).",
+  "A shared intermediate is a product of one reaction and a reactant of the other; it cancels when the equations are added.",
+  "ΔG°<sub>overall</sub> = ΣΔG° of the steps because G is a state function (Hess’s law for free energy).",
+  "K<sub>overall</sub> = K<sub>1</sub>K<sub>2</sub> because ln K values add when ΔG° values add (ΔG° = −RT ln K).",
+  "Reversed reaction: −ΔG°, 1/K. Reaction multiplied by n: nΔG°, K<sup>n</sup>. Reaction divided by 2: ½ΔG°, √K.",
+  "In smelting, carbon or carbon monoxide takes the oxygen from a metal oxide; O<sub>2</sub> (or the oxygen atom) is the shared intermediate, and a high temperature both speeds the reaction and, when ΔS° &gt; 0, makes ΔG° more negative.",
+  "Coupling and external energy sources do not violate thermodynamics: the total free energy of everything involved still decreases."
+ ],
+ "exam": "<p>Multiple-choice questions give two reactions with their ΔG° values (or K values) and ask for ΔG° or K of the coupled reaction, often after one equation must be reversed or multiplied; the traps are adding K values, forgetting to change the sign when reversing, and claiming that the unfavored step itself becomes favored. Other questions ask which species is the shared intermediate, why ATP hydrolysis allows a cell to make a product, or how electrolysis, battery charging or photosynthesis can occur although ΔG° &gt; 0. In free response, write the coupled equation with the intermediate cancelled, show the sum of ΔG° values (or product of K values), and state the conclusion: the overall ΔG° &lt; 0 (or K &gt; 1), so the combined process is thermodynamically favored. When explaining an external source, say that it supplies the free energy (does work on the system) and that ΔG° of the reaction itself is unchanged.</p>",
+ "checks": [
+  {
+   "q": "<p>Reaction 1: X → Y, ΔG° = +25 kJ/mol. Reaction 2: Y → Z, ΔG° = −40 kJ/mol. Which is true of X → Z at the same temperature?</p>",
+   "choices": [
+    "ΔG° = −15 kJ/mol, and X → Z is thermodynamically favored.",
+    "ΔG° = −65 kJ/mol, and X → Z is thermodynamically favored.",
+    "ΔG° = +15 kJ/mol, and X → Z is not favored.",
+    "X → Z cannot occur, because reaction 1 is not favored."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Y is the shared intermediate and cancels; ΔG° = +25 + (−40) = −15 kJ/mol, which is negative.",
+    "This subtracts the +25 instead of adding it; the free energies of the steps add with their signs.",
+    "This reverses the signs of both steps; reaction 2 is the larger, favored step, so the sum is negative.",
+    "Coupling exists exactly so that an unfavored step can occur as part of a favored overall reaction."
+   ]
+  },
+  {
+   "q": "<p>At 298 K, K<sub>1</sub> = 2.0 × 10<sup>−4</sup> for A ⇌ B and K<sub>2</sub> = 5.0 × 10<sup>6</sup> for B ⇌ C. What is K for A ⇌ C?</p>",
+   "choices": [
+    "5.0 × 10<sup>6</sup>, because the larger K dominates",
+    "1.0 × 10<sup>3</sup>",
+    "2.5 × 10<sup>10</sup>"
+   ],
+   "answer": 1,
+   "rationales": [
+    "Each step contributes; K values multiply, so the small K<sub>1</sub> matters as much as the large K<sub>2</sub>.",
+    "Correct. K = K<sub>1</sub> × K<sub>2</sub> = (2.0 × 10<sup>−4</sup>)(5.0 × 10<sup>6</sup>) = 1.0 × 10<sup>3</sup>, since ([B]/[A])([C]/[B]) = [C]/[A].",
+    "This divides K<sub>2</sub> by K<sub>1</sub>, which would be the result if A ⇌ B had been reversed; it was not."
+   ]
+  },
+  {
+   "q": "<p>A table lists ADP + HPO<sub>4</sub><sup>2−</sup> → ATP + H<sub>2</sub>O with ΔG° = +30.5 kJ/mol. To couple ATP hydrolysis to a reaction that has ΔG° = +20.0 kJ/mol, what overall ΔG° results?</p>",
+   "choices": [
+    "+50.5 kJ/mol",
+    "−10.5 kJ/mol",
+    "+10.5 kJ/mol",
+    "−50.5 kJ/mol"
+   ],
+   "answer": 1,
+   "rationales": [
+    "This uses the listed equation without reversing it; ATP must be consumed (hydrolyzed), not made, to drive the reaction.",
+    "Correct. Reversing the listed equation gives ATP hydrolysis with ΔG° = −30.5 kJ/mol; −30.5 + 20.0 = −10.5 kJ/mol.",
+    "This reverses the wrong reaction: the +20.0 kJ/mol step is the one being driven, so its sign stays positive.",
+    "Both signs have been made negative; only the reversed equation changes sign."
+   ]
+  },
+  {
+   "q": "<p>Which statement best describes how charging a rechargeable battery can drive the cell reaction in its unfavored direction?</p>",
+   "choices": [
+    "The charger lowers the activation energy so that the reverse reaction becomes favored.",
+    "The charger changes ΔG° of the reverse reaction from positive to negative.",
+    "Electrical work from the charger supplies the free energy needed, while ΔG° of the reverse reaction stays positive.",
+    "The reverse reaction happens on its own once the battery is fully discharged."
+   ],
+   "answer": 2,
+   "rationales": [
+    "Lowering a barrier speeds a reaction but cannot make an unfavored reaction favored.",
+    "ΔG° depends only on the reactants and products, which the charger does not change.",
+    "Correct. The external source does work on the system; the reaction still has ΔG° &gt; 0, which is why it stops when the charger is removed.",
+    "A discharged battery is at or near equilibrium; the reverse reaction is unfavored and needs an external energy source."
+   ]
+  },
+  {
+   "q": "<p>Why must coupled reactions share a common intermediate?</p>",
+   "choices": [
+    "So that the two reactions occur in the same container",
+    "So that one reaction cannot proceed without the other, making the sum the reaction that actually occurs",
+    "So that the K of the unfavored reaction becomes greater than 1"
+   ],
+   "answer": 1,
+   "rationales": [
+    "Being in the same container is not enough; independent reactions each go to their own equilibrium, and the favored one just releases heat.",
+    "Correct. When a species made by one reaction is consumed by the other, their extents are linked, so only the overall reaction (with ΔG° &lt; 0) counts.",
+    "The unfavored step keeps its own K &lt; 1; only the overall K = K<sub>1</sub>K<sub>2</sub> is greater than 1."
+   ]
+  },
+  {
+   "q": "<p>Zinc is obtained from its oxide using carbon. At 298 K:</p><p>(1) ZnO(s) → Zn(s) + ½ O<sub>2</sub>(g)   ΔG° = +318.3 kJ</p><p>(2) C(s) + ½ O<sub>2</sub>(g) → CO(g)   ΔG° = −137.2 kJ</p><p>Which statement about the coupled reaction ZnO(s) + C(s) → Zn(s) + CO(g) at 298 K is correct?</p>",
+   "choices": [
+    "O<sub>2</sub> is the shared intermediate, and ΔG° = +181.1 kJ, so the coupled reaction is still not favored at 298 K.",
+    "O<sub>2</sub> is the shared intermediate, and ΔG° = −455.5 kJ, so the coupled reaction is favored at 298 K.",
+    "CO is the shared intermediate, and ΔG° = +181.1 kJ, so the coupled reaction is not favored at 298 K.",
+    "Coupling always gives ΔG° &lt; 0, so the coupled reaction is favored at 298 K."
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. ½ O<sub>2</sub> is made in (1) and used in (2), so it cancels; ΔG° = +318.3 + (−137.2) = +181.1 kJ. The favored step is not favored enough at 298 K. Smelters run very hot: the reaction forms a gas from two solids (ΔS° &gt; 0), so at high T the −TΔS° term makes ΔG° negative.",
+    "This subtracts −137.2 instead of adding it. ΔG° values of the steps are added with their signs: +318.3 + (−137.2) = +181.1 kJ.",
+    "CO is a final product, not an intermediate. The shared intermediate is the species made by one reaction and used up by the other, here O<sub>2</sub>.",
+    "Coupling gives a favored overall reaction only when the favored step’s ΔG° is more negative than the unfavored step’s ΔG° is positive; here 137.2 kJ is less than 318.3 kJ."
+   ]
+  }
+ ],
+ "summary": [
+  "A thermodynamically unfavored reaction (ΔG° &gt; 0) can be made to occur only if free energy is supplied: by an external source or by coupling.",
+  "External sources do work on the system: electricity drives electrolysis and battery charging, and light drives photosynthesis; ΔG° of the driven reaction is unchanged.",
+  "Coupling joins an unfavored reaction to a favored one through a shared intermediate, which cancels when the equations are added; the overall reaction is favored if the sum of the ΔG° values is negative.",
+  "ΔG° values add because G is a state function; reversing gives −ΔG°, and multiplying by n gives nΔG°.",
+  "Equilibrium constants multiply: K<sub>overall</sub> = K<sub>1</sub> × K<sub>2</sub>; reversing gives 1/K and multiplying by n gives K<sup>n</sup>.",
+  "Cells couple ATP hydrolysis (ΔG° ≈ −30.5 kJ/mol) to unfavored reactions and regenerate ATP by coupling to the oxidation of food.",
+  "Metals are smelted by coupling the unfavored decomposition of their oxides to the favored oxidation of carbon or carbon monoxide, usually at high temperature."
+ ]
+}

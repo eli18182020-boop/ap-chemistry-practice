@@ -68,7 +68,8 @@
           "peaks": [
             {
               "be": 84.0,
-              "n": 2
+              "n": 2,
+              "label": "84.0"
             },
             {
               "be": 4.68,
@@ -99,7 +100,7 @@
     },
     {
       "heading": "Peak height: how many electrons",
-      "body": "<p>The relative height (more exactly, the area) of each peak is proportional to the <b>number of electrons</b> in that subshell, because twice as many electrons with a given binding energy means twice as many photoelectrons counted at that energy. Only the ratios matter:</p><ul><li>a full s subshell gives a peak of relative height 2;</li><li>a full p subshell gives a peak three times as tall (6 electrons);</li><li>a half-full s subshell (one electron, as in sodium's 3s<sup>1</sup>) gives a peak half as tall as a full s peak.</li></ul><p>The sodium spectrum below shows all of this: four peaks with heights in the ratio 2 : 2 : 6 : 1, for 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>1</sup>.</p><p>Position and height answer different questions. <b>Position tells how strongly</b> the electrons are held; <b>height tells how many</b> there are. The tallest peak (sodium's 2p) is not the hardest to remove; it is simply the most crowded subshell.</p>",
+      "body": "<p>A peak's height (strictly, the area under it) tells you <b>how many electrons</b> the subshell holds. The detector simply counts photoelectrons: a subshell with twice as many electrons sends out twice as many at that binding energy, so its peak is twice as big. Only the ratios matter:</p><ul><li>a full s subshell gives a peak of relative height 2;</li><li>a full p subshell gives a peak three times as tall (6 electrons);</li><li>a half-full s subshell (one electron, as in sodium's 3s<sup>1</sup>) gives a peak half as tall as a full s peak.</li></ul><p>The sodium spectrum below shows all of this: four peaks with heights in the ratio 2 : 2 : 6 : 1, for 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>1</sup>.</p><p>Position and height answer different questions. <b>Position tells how strongly</b> the electrons are held; <b>height tells how many</b> there are. The tallest peak (sodium's 2p) is not the hardest to remove; it is simply the most crowded subshell.</p>",
       "figures": [
         {
           "type": "pes",
@@ -132,7 +133,7 @@
     },
     {
       "heading": "From spectrum to configuration and element",
-      "body": "<p>Reading a spectrum is a routine you can do the same way every time:</p><ol><li><b>Find the high-energy end.</b> Check the axis; the peak with the largest binding energy (on the left, as AP spectra are drawn) is 1s.</li><li><b>Label peaks in Aufbau order</b> toward lower binding energy: 1s, 2s, 2p, 3s, 3p, then 4s and 3d at the lowest energies when they are present. Each peak is one subshell.</li><li><b>Turn heights into electron counts</b> using a full s peak (2 electrons) as the ruler.</li><li><b>Add the electrons.</b> For a neutral atom the total is the atomic number, which identifies the element.</li></ol><p>The spectrum of phosphorus below has five peaks. From left: 1s (2), 2s (2), 2p (6), 3s (2) and a 3p peak about one and a half times as tall as the 3s peak (3 electrons). Total 2 + 2 + 6 + 2 + 3 = 15: phosphorus, 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>3</sup>. Working backward is just as easy: a configuration tells you how many peaks there will be, how tall each is, and their order in energy.</p><p>PES also catches the subtler parts of the Aufbau model. Potassium's spectrum has a small 4s peak and no 3d peak, which is why its last electron is written 4s<sup>1</sup>. For scandium, [Ar]4s<sup>2</sup>3d<sup>1</sup>, the 4s peak (0.63 MJ/mol) lies at lower binding energy than the 3d peak (0.77 MJ/mol): the 4s electrons are the most loosely held, which is why transition metals lose 4s electrons first.</p>",
+      "body": "<p>Reading a spectrum is a routine you can do the same way every time:</p><ol><li><b>Find the high-energy end.</b> Check the axis; the peak with the largest binding energy (on the left, as AP spectra are drawn) is 1s.</li><li><b>Label peaks in Aufbau order</b> toward lower binding energy: 1s, 2s, 2p, 3s, 3p. Beyond argon the order of the last peaks matters: from scandium on, the 3d peak lies at a slightly <i>higher</i> binding energy than the 4s peak, so 4s is the rightmost peak. Each peak is one subshell.</li><li><b>Turn heights into electron counts</b> using a full s peak (2 electrons) as the ruler.</li><li><b>Add the electrons.</b> For a neutral atom the total is the atomic number, which identifies the element.</li></ol><p>The spectrum of phosphorus below has five peaks. From left: 1s (2), 2s (2), 2p (6), 3s (2) and a 3p peak about one and a half times as tall as the 3s peak (3 electrons). Total 2 + 2 + 6 + 2 + 3 = 15: phosphorus, 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>3</sup>. Working backward is just as easy: a configuration tells you how many peaks there will be, how tall each is, and their order in energy.</p><p>PES also catches the subtler parts of the Aufbau model. Potassium's spectrum has a small 4s peak and no 3d peak, which is why its last electron is written 4s<sup>1</sup>. For scandium, [Ar]4s<sup>2</sup>3d<sup>1</sup>, the 4s peak (0.63 MJ/mol) lies at lower binding energy than the 3d peak (0.77 MJ/mol): the 4s electrons are the most loosely held, which is why transition metals lose 4s electrons first.</p>",
       "figures": [
         {
           "type": "pes",
@@ -430,6 +431,153 @@
       ]
     },
     {
+      "name": "Energy, frequency and wavelength of a photon",
+      "eq": "E = hν  and  c = λν,  so  E = hc/λ",
+      "meaning": "E = energy of one photon (J); h = 6.626 × 10<sup>−34</sup> J·s (Planck's constant); ν = frequency (s<sup>−1</sup>, also written Hz); c = 2.998 × 10<sup>8</sup> m/s (speed of light); λ = wavelength (m; 1 nm = 10<sup>−9</sup> m)",
+      "why": "<p>Start with the wave. Light travels at speed c. During one cycle the wave moves forward by one wavelength, λ, and ν cycles go by every second, so in one second the wave covers λ × ν meters. That distance per second is the speed: c = λν. Because c is fixed, λ and ν are inversely proportional: halve the wavelength and the frequency doubles.</p><p>Now the particle. Light delivers energy in packets called photons, and experiments show that the energy of one packet depends only on the frequency: dim ultraviolet light can knock electrons out of a metal, but bright red light cannot knock out a single one. Brighter light means more photons, not more energetic ones. So the energy of a photon is proportional to its frequency, E = hν, and Planck's constant h is the proportionality constant. Substitute ν = c/λ and you get E = hc/λ: the shorter the wavelength, the more energy each photon carries. The graph shows this 1/λ curve for a mole of photons. It is why PES of core electrons needs X-rays (λ near 1 nm), while ultraviolet light (λ near 50–100 nm) reaches only valence electrons.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of the energy of a mole of photons, in megajoules per mole, against wavelength in nanometers, from 1 to 100 nm. The curve falls as 1 over the wavelength: 119.6 MJ/mol at 1 nm, 59.8 at 2 nm, 12.0 at 10 nm, 2.39 at 50 nm and 1.20 at 100 nm. Marked points: neon 1s binding energy 84.0 MJ/mol, reached at 1.42 nm; helium lamp at 58.4 nm, 2.05 MJ/mol.",
+          "xLabel": "Wavelength (nm)",
+          "yLabel": "Energy of a mole of photons (MJ/mol)",
+          "x": {
+            "min": 0,
+            "max": 100,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 120,
+            "ticks": [
+              0,
+              20,
+              40,
+              60,
+              80,
+              100,
+              120
+            ]
+          },
+          "series": [
+            {
+              "name": "E = hcN<sub>A</sub>/λ",
+              "pts": [
+                [
+                  1,
+                  119.63
+                ],
+                [
+                  1.5,
+                  79.75
+                ],
+                [
+                  2,
+                  59.81
+                ],
+                [
+                  3,
+                  39.88
+                ],
+                [
+                  5,
+                  23.93
+                ],
+                [
+                  7,
+                  17.09
+                ],
+                [
+                  10,
+                  11.96
+                ],
+                [
+                  15,
+                  7.98
+                ],
+                [
+                  20,
+                  5.98
+                ],
+                [
+                  30,
+                  3.99
+                ],
+                [
+                  50,
+                  2.39
+                ],
+                [
+                  75,
+                  1.6
+                ],
+                [
+                  100,
+                  1.2
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 1.42,
+              "y": 84.0,
+              "text": "Ne 1s (84.0)"
+            },
+            {
+              "x": 58.4,
+              "y": 2.05,
+              "text": "He lamp, 58.4 nm"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "when": "Applies to every photon of any kind of light (radio waves to X-rays). E is the energy of ONE photon in joules; multiply by N<sub>A</sub> for a mole of photons before comparing with PES values in MJ/mol. Put λ in meters when c is in m/s. Both E = hν and c = λν are on the AP equation sheet.",
+      "forms": [
+        "ν = c/λ",
+        "λ = c/ν",
+        "ν = E/h",
+        "λ = hc/E",
+        "energy of a mole of photons = hcN<sub>A</sub>/λ"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A helium lamp used for PES emits ultraviolet light of wavelength 58.4 nm. What is its frequency?</p>",
+          "setup": "ν = c/λ = (2.998 × 10<sup>8</sup> m/s)/(58.4 × 10<sup>−9</sup> m)",
+          "result": "ν = 5.13 × 10<sup>15</sup> s<sup>−1</sup>"
+        },
+        {
+          "situation": "<p>What is the energy of one photon of that light?</p>",
+          "setup": "E = hν = (6.626 × 10<sup>−34</sup> J·s)(5.13 × 10<sup>15</sup> s<sup>−1</sup>)",
+          "result": "E = 3.40 × 10<sup>−18</sup> J per photon"
+        },
+        {
+          "situation": "<p>What is the lowest frequency of light that can eject a 1s electron from neon (BE = 84.0 MJ/mol)?</p>",
+          "setup": "E per electron = 84.0 × 10<sup>6</sup> J/mol ÷ 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 1.39 × 10<sup>−16</sup> J; ν = E/h = (1.39 × 10<sup>−16</sup> J)/(6.626 × 10<sup>−34</sup> J·s)",
+          "result": "ν = 2.11 × 10<sup>17</sup> s<sup>−1</sup> (X-ray)"
+        },
+        {
+          "situation": "<p>Without a calculator: how many times more energy does a 1.00 nm X-ray photon carry than a 58.4 nm ultraviolet photon?</p>",
+          "setup": "E ∝ 1/λ, so E<sub>X-ray</sub>/E<sub>UV</sub> = λ<sub>UV</sub>/λ<sub>X-ray</sub> = 58.4 nm/1.00 nm",
+          "result": "58.4 times as much energy"
+        },
+        {
+          "situation": "<p>Can 1.00 nm X-rays eject 1s electrons from sodium (104 MJ/mol)? From magnesium (126 MJ/mol)?</p>",
+          "setup": "E = hc/λ = (6.626 × 10<sup>−34</sup> J·s)(2.998 × 10<sup>8</sup> m/s)/(1.00 × 10<sup>−9</sup> m) = 1.99 × 10<sup>−16</sup> J; × 6.022 × 10<sup>23</sup> mol<sup>−1</sup> = 1.20 × 10<sup>8</sup> J/mol = 120 MJ/mol",
+          "result": "120 MJ/mol: enough for Na 1s (104), not enough for Mg 1s (126)"
+        }
+      ]
+    },
+    {
       "name": "Peak height and number of electrons",
       "eq": "electrons in a subshell ∝ relative peak height;  total electrons = Z − charge",
       "meaning": "relative peak height = height (or area) of a peak compared with the others in the same spectrum; Z = atomic number; charge = 0 for a neutral atom",
@@ -456,8 +604,8 @@
           "result": "Five peaks; the 3p peak is 2.5 times as tall as the 1s peak"
         },
         {
-          "situation": "<p>A particle's spectrum has three peaks with heights 2 : 2 : 6 and a 1s peak above 100 MJ/mol, far above neon's 84.0 MJ/mol. What is it?</p>",
-          "setup": "Electrons = 2 + 2 + 6 = 10; a 1s binding energy above 100 MJ/mol means more protons than neon's 10, matching sodium's 11 (Na 1s: 104 MJ/mol); charge = 11 − 10",
+          "situation": "<p>A particle's spectrum has three peaks with heights 2 : 2 : 6. Its 1s peak lies at a higher binding energy than neon's 1s peak (84.0 MJ/mol) but lower than magnesium's (126 MJ/mol). Is the particle Ne, Na<sup>+</sup> or Mg<sup>2+</sup>?</p>",
+          "setup": "Electrons = 2 + 2 + 6 = 10, true of all three. The 1s binding energy is set mainly by the number of protons, and removing outer electrons never loosens the 1s electrons: Ne (10 protons) is at 84.0; Mg<sup>2+</sup> (12 protons) would be at 126 MJ/mol or more; between them means 11 protons; charge = 11 − 10 = +1",
           "result": "Na<sup>+</sup>, isoelectronic with neon"
         }
       ]
@@ -518,7 +666,7 @@
     },
     {
       "term": "relative peak height",
-      "def": "The height of a peak compared with the others in the same spectrum; proportional to the number of electrons in that subshell."
+      "def": "The size of a peak compared with the other peaks of the same spectrum; it scales with the number of electrons in the subshell (a full p peak is three times a full s peak)."
     },
     {
       "term": "MJ/mol",
@@ -637,6 +785,7 @@
     "Within a shell the s peak is at higher binding energy than the p peak, and the gap between shells is much larger than the gap between s and p of the same shell.",
     "The 1s binding energy increases with every added proton across a period, because 1s electrons are not shielded.",
     "Heights are relative: a full s subshell is 2 units, a full p subshell 6 units, a half-filled s subshell (3s<sup>1</sup>) 1 unit.",
+    "“More protons, higher binding energy” is a rule for <i>matching</i> subshells. The valence peak of an element that starts a new shell sits at lower binding energy than the previous valence peak: potassium's 4s peak (0.42 MJ/mol) is below argon's 3p (1.52) and sodium's 3s (0.50), because it is in a farther shell.",
     "The lowest-binding-energy peak equals the first ionization energy; PES measures every subshell of the neutral atom in one experiment, whereas successive ionization energies remove one electron at a time from ever more positive ions.",
     "Core electrons need X-ray photons; ultraviolet photons only have enough energy to eject valence electrons.",
     "A peak for 3d appears from scandium onward, and it lies at higher binding energy than the 4s peak.",
@@ -745,6 +894,22 @@
         "1s electrons need 84.0 MJ/mol to be removed; 10.00 MJ/mol photons cannot eject them at all.",
         "2p electrons would leave with 10.00 − 2.08 = 7.92 MJ/mol of kinetic energy, not 5.32.",
         "Correct. BE = 10.00 − 5.32 = 4.68 MJ/mol, the binding energy of the 2s electrons."
+      ]
+    },
+    {
+      "q": "<p>The 1s peak of potassium is at 347 MJ/mol, far above sodium's 1s peak (104 MJ/mol). Yet potassium's lowest-energy peak (4s, 0.42 MJ/mol) is below sodium's lowest-energy peak (3s, 0.50 MJ/mol). Which statement best explains the valence peaks?</p>",
+      "choices": [
+        "Potassium's valence electron is in the n = 4 shell, farther from the nucleus, and its 8 extra protons are offset by 8 extra core electrons, so it is attracted less strongly.",
+        "Every peak moves to lower binding energy when the number of protons increases.",
+        "Potassium's extra protons repel its valence electron.",
+        "Potassium's 4s peak is shorter than sodium's 3s peak, so its binding energy is lower."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Z<sub>eff</sub> is about +1 for both valence electrons (19 − 18 and 11 − 10), but potassium's is in a higher shell, farther away, so its binding energy is smaller.",
+        "The 1s peak shows the opposite: more protons raise the binding energy of matching subshells (347 versus 104 MJ/mol). The valence peaks are not matching subshells; they are in different shells.",
+        "Protons attract electrons; they never repel them. The extra protons are shielded by the extra core electrons.",
+        "Both valence peaks have the same height (one electron each), and height measures the number of electrons, not binding energy."
       ]
     }
   ],

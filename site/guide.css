@@ -14,6 +14,8 @@
 .guide .gd-weak-toggle[aria-pressed="true"] .ic { stroke-width: 2.4; }
 .guide .gd-status { font-size: .9rem; color: var(--ink-2); min-height: 1.4em; }
 .guide .gd-print-note { margin-top: -2px; }
+.guide .gd-scope { margin-top: -2px; }
+.guide .gd-new-toggle[aria-pressed="true"] .ic, .guide .gd-fold-all[aria-pressed="true"] .ic { stroke-width: 2.4; }
 
 /* the Jump-to row stays at the top of the window while reading */
 .guide .gd-jump { position: sticky; top: 0; z-index: 6; display: flex; align-items: center; gap: 10px; margin: 18px -6px 0; padding: 8px 6px;
@@ -25,6 +27,9 @@
   color: var(--ink); font-size: .86rem; font-weight: 500; text-decoration: none; white-space: nowrap; }
 .guide .gd-jump a:hover { border-color: var(--accent); color: var(--accent); }
 .guide .gd-jl-narrow { display: none; }
+/* units after the course scope chosen in Practice: set a little apart, with a dashed edge (still ordinary links) */
+.guide .gd-jump li.gd-jump-gap { margin-left: 8px; padding-left: 12px; border-left: 1px solid var(--line); }
+.guide .gd-jump li.gd-jump-later a { border-style: dashed; }
 
 /* cards */
 .guide .gd-sec { margin-top: 30px; }
@@ -36,12 +41,56 @@
 .guide .gd-sub { margin-top: 20px; margin-bottom: 8px; font-size: 1rem; }
 .guide .gd-sub + .gd-p { margin-bottom: 8px; }
 
+/* the unit weights table in the AP exam card */
+.guide .gd-weights { margin-top: 18px; max-width: 72ch; }
+.guide .gd-table-wrap { overflow-x: auto; }
+.guide .gd-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.guide .gd-table th, .guide .gd-table td { text-align: left; padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.guide .gd-table thead th { font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.guide .gd-table tbody th { font-weight: 500; }
+.guide .gd-table .num { text-align: right; white-space: nowrap; padding-right: 0; padding-left: 10px; }
+.guide .gd-weights .fine { margin-top: 6px; }
+
 /* units */
 .guide .gd-unit { margin-top: 38px; }
 .guide .gd-unit-head { margin-bottom: 12px; }
 .guide .gd-unit-title { flex: 1 1 240px; min-width: 0; }
 .guide .gd-unit-title h2 { text-wrap: balance; }
 .guide .gd-overview { font-size: 1rem; color: var(--ink-2); max-width: 72ch; padding-bottom: 4px; }
+.guide .gd-unit-meta { margin-top: 2px; }
+.guide .gd-unit-meter { max-width: 260px; margin-top: 7px; }
+.guide .gd-sheet-none { margin-top: 10px; max-width: 72ch; }
+
+/* fold-outs: a heading holding a disclosure button, and a body shown when it is open (always on paper) */
+.guide .gd-fold { margin-top: 12px; }
+.guide .gd-fold-h { font-size: .95rem; line-height: 1.3; margin: 0; }
+.guide .gd-fold-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 8px 4px 4px; margin-left: -4px; border: 0; border-radius: 8px;
+  background: transparent; color: var(--accent); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+.guide .gd-fold-btn:hover { background: var(--accent-soft); }
+.guide .gd-fold-btn .ic { flex: none; transition: transform .15s ease; }
+.guide .gd-fold-btn[aria-expanded="true"] .ic { transform: rotate(90deg); }
+.guide .gd-fold-n { font-size: .78rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.guide .gd-fold-body { padding: 4px 0 2px 26px; max-width: 76ch; }
+.guide .gd-fold-body > .fine { margin-bottom: 8px; }
+.guide .gd-print-only { display: none; }
+.guide .gd-fold-sheet, .guide .gd-gloss-slot .gd-fold { padding: 4px 12px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.guide .gd-fold-sheet { margin-top: 14px; }
+.guide .gd-gloss-slot .gd-fold { margin-top: 22px; }
+.guide .gd-fold-sheet .gd-fold-body, .guide .gd-gloss-slot .gd-fold-body { padding-left: 4px; }
+.guide .gd-fold-details .gd-fold-h { font-size: .9rem; }
+.guide .gd-more-note { margin-top: 6px; }
+
+/* the unit's lines of the AP equation sheet */
+.guide .gd-sheet { list-style: none; padding: 0; display: grid; gap: 6px; }
+.guide .gd-sheet li { background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 6px 11px; line-height: 1.5; overflow-wrap: anywhere; }
+.guide .gd-sheet li.gd-sheet-note { background: transparent; border: 0; padding: 4px 0 0; font-size: .88rem; color: var(--ink-2); }
+
+/* the unit's key terms */
+.guide .gd-gloss { display: grid; gap: 8px; margin: 0; }
+.guide .gd-gl dt { font-weight: 600; line-height: 1.4; }
+.guide .gd-gl dd { margin: 1px 0 0; font-size: .93rem; line-height: 1.5; color: var(--ink-2); }
+.guide .gd-gl-t { font-size: .78rem; font-weight: 500; text-decoration: none; margin-left: 4px; }
+.guide .gd-gl-t:hover { text-decoration: underline; }
 
 /* one topic */
 .guide .gd-entry { padding-top: 18px; margin-top: 18px; border-top: 1px solid var(--line); }
@@ -52,11 +101,17 @@
 .guide .gd-entry-head .gd-tid { margin-right: 2px; }
 .guide .gd-weak { border-top-color: var(--line); }
 .guide .gd-weak .gd-entry-head h3 .gd-tid { color: var(--accent); }
+.guide .gd-st-slot:empty { display: none; }
+.guide .gd-st .ic { margin-left: -2px; }
 .guide .gd-lead { font-family: var(--font-read); font-size: 1.02rem; line-height: 1.55; max-width: 72ch; }
 .guide .gd-points { margin-top: 10px; padding-left: 1.25em; display: grid; gap: 6px; max-width: 80ch; font-size: .95rem; line-height: 1.55; }
 .guide .gd-points li::marker { color: var(--ink-2); }
 .guide .gd-eqs { margin-top: 12px; max-width: 72ch; }
-.guide .gd-eqs-h { font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; margin-bottom: 6px; }
+.guide .gd-eqs-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-bottom: 6px; }
+.guide .gd-eqs-h { font-size: .76rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); font-weight: 600; }
+.guide .gd-eqs-why { font-size: .86rem; font-weight: 500; }
+.guide .gd-eq-why { display: inline-block; margin-left: 8px; font-size: .84rem; font-weight: 500; white-space: nowrap; }
+.guide .gd-eq-src { margin-top: 6px; }
 .guide .gd-eqs ul { list-style: none; padding: 0; display: grid; gap: 6px; }
 .guide .gd-eqs li { background: var(--surface-2); border: 1px solid var(--line); border-radius: 7px; padding: 6px 11px; line-height: 1.5; overflow-wrap: anywhere; }
 .guide .gd-eq { font-family: var(--font-read); font-size: 1rem; color: var(--ink); }
@@ -83,6 +138,9 @@
   .guide .gd-card { padding: 16px 14px; }
   .guide .gd-unit-head .unit-sym { width: 40px; height: 40px; font-size: 1rem; }
   .guide .gd-unit-practise { margin-left: 54px; }
+  .guide .gd-fold-body { padding-left: 4px; }
+  .guide .gd-fold-sheet, .guide .gd-gloss-slot .gd-fold { padding: 2px 8px 6px; }
+  .guide .gd-jump li.gd-jump-gap { margin-left: 4px; padding-left: 8px; }
 }
 
 /* ---------- print: the guide only, light colours, each unit on a new page ---------- */
@@ -96,6 +154,15 @@
   body[data-view="guide"] claude-header, body[data-view="guide"] .app-head, body[data-view="guide"] .top-nav, body[data-view="guide"] a.skip,
   body[data-view="guide"] #layers, body[data-view="guide"] #toasts { display: none !important; }
   .guide .gd-tools, .guide .gd-jump, .guide .gd-acts, .guide .gd-unit-practise, .guide button, .guide .btn, .guide .gd-unknown { display: none !important; }
+  /* every fold-out prints open, under its heading's words; links that only lead elsewhere are left out */
+  .guide .gd-fold-body[hidden] { display: block !important; }
+  .guide .gd-print-only { display: inline; }
+  .guide .gd-fold-body { padding-left: 0; }
+  .guide .gd-eq-why, .guide .gd-eqs-why, .guide .gd-more-note, .guide .gd-unit-meter, .guide .gd-gl-t { display: none !important; }
+  .guide .gd-fold-sheet, .guide .gd-gloss-slot .gd-fold { border: 0; padding: 0; background: transparent; }
+  .guide .gd-gloss { display: block; columns: 2; column-gap: 24px; }
+  .guide .gd-gl { break-inside: avoid; margin-bottom: 6px; }
+  .guide .gd-table-wrap { overflow: visible; }
   .guide.page { max-width: none; padding: 0; }
   .guide .card { box-shadow: none; border: 0; padding: 0; background: transparent; }
   .guide .hero { margin-bottom: 4px; }
@@ -108,7 +175,7 @@
   .guide .gd-entry-head, .guide .gd-lead, .guide .gd-eqs-h, .guide h2, .guide h3, .guide .unit-head { break-after: avoid; }
   .guide li, .guide .gd-lead { break-inside: avoid; }
   .guide .gd-traps { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .guide .gd-eqs li { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .guide .gd-eqs li, .guide .gd-sheet li { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .guide .chip { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .guide a { color: inherit; text-decoration: none; }
   .guide .site-foot { margin-top: 24px; }

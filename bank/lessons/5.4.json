@@ -171,8 +171,80 @@
   },
   {
    "heading": "Why a bimolecular step is second order: counting collisions",
-   "body": "<p>A bimolecular step happens only when two particles collide. So its rate is proportional to how often the right pairs of particles meet, and that is proportional to <b>how many possible pairs</b> there are.</p><p><b>Two different particles, A + B.</b> Every A can meet every B, so the number of A–B pairs is (number of A) × (number of B). Double the A and the pairs double; double the B and the pairs double; double both and the pairs quadruple. Therefore <b>rate = k[A][B]</b>: first order in each, second order overall.</p><p><b>Two identical particles, A + A (written 2 A).</b> With N particles of A, each can pair with N − 1 others, and each pair is counted twice, so there are N(N − 1)/2 pairs. For the enormous numbers in a real sample, N − 1 is the same as N, so the pairs are proportional to N<sup>2</sup>. The table shows the pattern appearing as N grows: doubling 10 particles multiplies the pairs by 4.2, but doubling 1,000 particles multiplies them by 4.002. So <b>rate = k[A]<sup>2</sup></b>.</p><p>This is the core idea of the topic: <b>each particle that must be present in the collision contributes one factor of its concentration</b>. That is why the order of each reactant in an elementary step equals its coefficient in that step.</p>",
+   "body": "<p>A bimolecular step happens only when two particles collide. So its rate is proportional to how often the right pairs of particles meet, and that is proportional to <b>how many possible pairs</b> there are.</p><p><b>Two different particles, A + B.</b> Every A can meet every B, so the number of A–B pairs is (number of A) × (number of B). Double the A and the pairs double; double the B and the pairs double; double both and the pairs quadruple. The first figure shows this with countable particles: 2 A and 2 B give 2 × 2 = 4 possible A–B pairs; doubling A gives 4 × 2 = 8; doubling both gives 4 × 4 = 16. Therefore <b>rate = k[A][B]</b>: first order in each, second order overall.</p><p><b>Two identical particles, A + A (written 2 A).</b> With N particles of A, each can pair with N − 1 others, and each pair is counted twice, so there are N(N − 1)/2 pairs. For the enormous numbers in a real sample, N − 1 is the same as N, so the pairs are proportional to N<sup>2</sup>. The table shows the pattern appearing as N grows: doubling 10 particles multiplies the pairs by 4.2, but doubling 1,000 particles multiplies them by 4.002. So <b>rate = k[A]<sup>2</sup></b>.</p><p>This is the core idea of the topic: <b>each particle that must be present in the collision contributes one factor of its concentration</b>. That is why the order of each reactant in an elementary step equals its coefficient in that step.</p>",
    "figures": [
+    {
+     "type": "particles",
+     "alt": "Three boxes demonstrating A–B pair counting. Box 1: 2 A particles and 2 B particles, 2 × 2 = 4 possible A–B pairs. Box 2: 4 A and 2 B, 4 × 2 = 8 pairs (A doubled, pairs doubled). Box 3: 4 A and 4 B, 4 × 4 = 16 pairs (both doubled, pairs quadrupled).",
+     "atoms": {
+      "A": {
+       "label": "A",
+       "size": 0.9,
+       "tone": 1
+      },
+      "B": {
+       "label": "B",
+       "size": 0.9,
+       "tone": 3
+      }
+     },
+     "boxes": [
+      {
+       "title": "2 A, 2 B: 4 A–B pairs",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "A"
+         ],
+         "n": 2
+        },
+        {
+         "mol": [
+          "B"
+         ],
+         "n": 2
+        }
+       ]
+      },
+      {
+       "title": "4 A, 2 B: 8 pairs",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "A"
+         ],
+         "n": 4
+        },
+        {
+         "mol": [
+          "B"
+         ],
+         "n": 2
+        }
+       ]
+      },
+      {
+       "title": "4 A, 4 B: 16 pairs",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "A"
+         ],
+         "n": 4
+        },
+        {
+         "mol": [
+          "B"
+         ],
+         "n": 4
+        }
+       ]
+      }
+     ]
+    },
     {
      "type": "table",
      "alt": "Number of distinct A–A pairs for N particles: N = 10 gives 45 pairs and N = 20 gives 190 pairs, a ratio of 4.22; N = 1,000 gives 499,500 pairs and N = 2,000 gives 1,999,000 pairs, a ratio of 4.002. For large N, doubling N quadruples the pairs.",
@@ -513,7 +585,7 @@
     {
      "situation": "<p>For the same step, find k<sub>f</sub>/k<sub>r</sub>, with units. (Unknown: the ratio that will become K in Unit 7.)</p>",
      "setup": "<p>k<sub>f</sub>/k<sub>r</sub> = (2.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup>)/(5.0 s<sup>−1</sup>)</p>",
-     "result": "k<sub>f</sub>/k<sub>r</sub> = 4.0 × 10<sup>2</sup> M<sup>−1</sup> (check: 0.040/(0.010 × 0.010) = 400)"
+     "result": "k<sub>f</sub>/k<sub>r</sub> = 4.0 × 10<sup>2</sup> M<sup>−1</sup> (check: 0.040/(0.010 × 0.010) = 400); in Unit 7 the equilibrium constant is written without units"
     }
    ]
   }
@@ -630,7 +702,10 @@
   "Elementary steps with four or more reactant particles are never proposed; an overall equation with four or more reactant particles must have a multistep mechanism.",
   "A third body M in a step such as O + O<sub>2</sub> + M → O<sub>3</sub> + M takes away energy and is unchanged; it is counted in the molecularity (termolecular).",
   "The rate constant k of a step depends on temperature (and on the step), never on concentrations.",
-  "Unimolecular steps behave like radioactive decay: a constant fraction of the particles reacts per unit time, which is the meaning of first order."
+  "Unimolecular steps behave like radioactive decay: a constant fraction of the particles reacts per unit time, which is the meaning of first order.",
+  "An elementary step cannot be rescaled. An overall equation can be multiplied by 2 without changing its rate law, but writing the step A + B → C as 2 A + 2 B → 2 C would describe a different, four-particle event. (If a mechanism needs a step to happen twice, the step is counted twice, but its rate law stays that of the single event, topic 5.7.)",
+  "The rate law of a step may contain an intermediate, such as the O atom in O + O<sub>3</sub> → 2 O<sub>2</sub>; that is correct for the step. An experimentally determined rate law for an overall reaction never contains an intermediate (topics 5.8 and 5.9).",
+  "General rule for units: if the overall order is n, k has units M<sup>1−n</sup>·s<sup>−1</sup> (n = 1: s<sup>−1</sup>; n = 2: M<sup>−1</sup>·s<sup>−1</sup>; n = 3: M<sup>−2</sup>·s<sup>−1</sup>)."
  ],
  "exam": "<p>Multiple-choice questions give an elementary step and ask for its rate law, its molecularity, the units of k, or how the rate changes when a concentration changes; others ask which statement explains why a step involving three particles is unlikely (answer: the probability of a simultaneous three-particle collision is low). A frequent trap is an overall reaction whose coefficients do not match the data: choose the answer that says the orders must be determined experimentally.</p><p>In free-response questions this topic is almost always part of a mechanism question (topics 5.7–5.9): you write the rate law of a given step (\"write the rate law for step 1\"), or you justify why a reaction cannot be a single step. To earn the point, write the rate law with the coefficients of that step as exponents and only its reactants, or compare the rate law predicted for a single step with the experimental one and say explicitly that they differ. If you argue from molecularity, say that a collision of three or more particles at once is improbable.</p>",
  "checks": [
@@ -706,6 +781,22 @@
     "Correct. Only one reactant particle, N<sub>2</sub>O<sub>4</sub>, takes part; the two particles formed do not affect the molecularity.",
     "Two NO<sub>2</sub> molecules must collide here, so this step is bimolecular, even though it makes only one particle.",
     "A Cl atom and an O<sub>3</sub> molecule collide, so two reactant particles take part: this step is bimolecular."
+   ]
+  },
+  {
+   "q": "<p>Ozone forms in the upper atmosphere by the elementary step O(g) + O<sub>2</sub>(g) + M → O<sub>3</sub>(g) + M, where M is any molecule (such as N<sub>2</sub>) that carries away energy. Concentrations are in M and time in s. What are the units of k for this step?</p>",
+   "choices": [
+    "s<sup>−1</sup>",
+    "M<sup>−1</sup>·s<sup>−1</sup>",
+    "M<sup>−2</sup>·s<sup>−1</sup>",
+    "M<sup>−3</sup>·s<sup>−1</sup>"
+   ],
+   "answer": 2,
+   "rationales": [
+    "s<sup>−1</sup> belongs to a unimolecular (first-order) step; here three particles must meet.",
+    "This leaves out M. M is unchanged by the step, but it must be in the collision, so it counts: rate = k[O][O<sub>2</sub>][M].",
+    "Correct. Three particles collide, so the step is termolecular and third order: rate = k[O][O<sub>2</sub>][M], and k = (M/s)/M<sup>3</sup> = M<sup>−2</sup>·s<sup>−1</sup>.",
+    "This treats the order as 4, perhaps by counting the product O<sub>3</sub>; products never appear in a step's rate law, so the order is 3."
    ]
   }
  ],

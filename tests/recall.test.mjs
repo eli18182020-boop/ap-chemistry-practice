@@ -300,6 +300,38 @@ const T0 = C.dayOf(new Date(2026, 11, 17, 10, 0).getTime())
   ok(bigSize < 40000, 'the main document with every topic, 400 days of log and full question lists stays small (' + bigSize + ' bytes)')
 }
 
+// 14b. edge cases from the review: interval 0, ease bounds, very overdue, the clock going backwards, exams, DST, labels
+{
+  const T = T0, o = { id: 'L:7.3:eq:abc', unit: 7, maxIvl: 180, exams: [] }
+  eq(C.preview([T, 0, 250, 3, 0, T - 5, 2, 0], T, o), [0, 1, 1, 2], 'an item in review with interval 0 (damaged) still gets 1 day for Hard and Good, Easy longer')
+  eq(C.schedule([T, 10, 130, 3, 0, T - 10, 2, 0], 2, T, o)[I.EASE], 130, 'Hard at the lowest ease keeps it at 1.3')
+  eq(C.schedule([T, 10, 130, 3, 0, T - 10, 2, 0], 1, T, o)[I.EASE], 130, 'Again at the lowest ease keeps it at 1.3')
+  eq(C.schedule([T, 10, 300, 3, 0, T - 10, 2, 0], 4, T, o)[I.EASE], 300, 'Easy at the highest ease keeps it at 3.0')
+  eq(C.preview([T - 300, 10, 250, 3, 0, T - 310, 2, 0], T, o), [0, 12, 25, 32], 'a very overdue item grows from its interval (I × 1.2, I × E, I × E × 1.3), not from the 310 days')
+  const back = [T + 3, 10, 250, 3, 0, T + 2, 2, 0] // last review "in the future": the clock went backwards
+  const pb = C.preview(back, T, o)
+  ok(pb[1] >= 10 && pb[2] >= 10 && pb[3] > pb[2] && C.retention(back, T) === 1, 'when the clock goes backwards nothing shrinks or breaks (' + pb + ')')
+  const st = [T, 40, 250, 3, 0, T - 40, 2, 0], all = [1, 2, 3, 4, 5, 6, 7, 8, 9]
+  for (const [d, want] of [[0, 99], [-5, 99], [2, 99], [3, 99], [4, 3], [30, 29], [400, 99]]) {
+    eq(C.preview(st, T, Object.assign({}, o, { exams: [{ day: T + d, units: all }] }))[2], want, 'Good with an exam ' + (d < 0 ? 'past' : d === 0 ? 'today' : 'in ' + d + ' days'))
+  }
+  eq(C.preview(st, T, Object.assign({}, o, { exams: [{ day: T + 10, units: [1, 2, 3, 4, 5, 6] }] }))[2], 99, 'an exam of other units does not cap the item')
+  // the day changes at 4:00 and only then, every day of a year (daylight-saving changes included, in this machine's time zone)
+  let prev = null, bad = 0
+  for (let t = new Date(2026, 0, 1).getTime(); t < new Date(2027, 0, 1).getTime(); t += 30 * 60000) {
+    const d = C.dayOf(t)
+    if (prev !== null && d !== prev && (d !== prev + 1 || new Date(t).getHours() !== 4)) bad++
+    if (prev !== d && (C.dayOf(C.dayStart(d)) !== d || C.dayOf(C.dayStart(d) - 60000) !== d - 1)) bad++
+    prev = d
+  }
+  eq(bad, 0, 'over a whole year the day number steps by one at 4:00 local time and dayStart is the moment it does')
+  eq([C.fmtIvl(364), C.fmtIvl(330), C.fmtIvl(365)], ['about 1 year', 'about 11 months', 'about 1 year'], 'just under a year reads "about 1 year", not "about 12 months"')
+  // documents from a newer version of the page are never normalised (that would drop what it added)
+  const future = { v: 2, unit: 7, s: { x: 'new format' }, extra: 1 }
+  ok(C.isNewer(future) && !C.isNewer({ v: 1 }) && !C.isNewer({}) && !C.isNewer(null), 'isNewer: only a v above the current version')
+  ok(C.mergeDocs('recall-u7', future, { v: 1, unit: 7, s: {} }) === future && C.mergeDocs('recall', { v: 1 }, future) === future, 'merging with a newer document keeps the newer one untouched')
+}
+
 // 14. parseRoute
 {
   eq([Rc.parseRoute('review'), Rc.parseRoute('review-go'), Rc.parseRoute('review-go-7.3'), Rc.parseRoute('review-go-u4'), Rc.parseRoute('review-u2'), Rc.parseRoute('review-7.3'), Rc.parseRoute('recap-1.1'), Rc.parseRoute('review-9.99'), Rc.parseRoute('recap-zz'), Rc.parseRoute('learn-7.3')],
@@ -324,6 +356,7 @@ async function runtime () {
     Rc.setSetting('newPerDay', 6)
     let sm = Rc.summary()
     ok(sm.due === 0 && sm.newToday === 6 && sm.addedTopics === 1, 'summary: nothing due, 6 new items available today')
+    ok(sm.notStarted === 15, 'summary counts the items not started yet, for the pace line (' + sm.notStarted + ')')
     const ti = Rc.topicInfo('7.3')
     eq([ti.added, ti.paused, ti.items, ti.introduced, ti.due, ti.strength, ti.label, ti.nextDue], [true, false, 15, 0, 0, null, null, null], 'topicInfo of a just-added topic')
     let ses = Rc._newSession({})
@@ -416,6 +449,31 @@ async function runtime () {
     eq([r.ok, sb.Rc.itemsOf('7.3').map(i => i.id), sb.Rc.itemsOf('2.2').length], [true, ['Q:7.3'], 0], 'without lessons or cards a topic still has its bank practice question; a topic with nothing has no items')
     sb.Rc.setSetting('bankQs', false)
     eq(sb.Rc.itemsOf('7.3').length, 0, 'with bank questions off and no generator, no practice-question item')
+  }
+
+  // 19b. a document saved by a newer version of the page: nothing is read or saved, a reload is asked for
+  {
+    const docs = { 'recall': { v: 2, topics: { '7.3': { at: T0 } }, future: true }, 'recall-u7': { v: 1, unit: 7, s: { 'L:7.3:summary': [T0, 1, 250, 1, 0, T0 - 1, 2, 0] } } }
+    const sb = makeSandbox({ docs: clone(docs) })
+    const r = await sb.Rc.ready()
+    ok(!r.ok && sb.Rc.summary().failed === 'newer' && !sb.Rc.addTopic('1.1'), 'a newer document stops the review (failed: "newer") and refuses changes')
+    sb.Rc.setSetting('newPerDay', 3); sb.Rc.resetAll()
+    ok(sb.store.saves.length === 0 && JSON.stringify(sb.store.docs) === JSON.stringify(docs), 'and nothing is saved over it')
+  }
+
+  // 19c. "Keep going" in an early review of a topic larger than the session brings the items not reviewed yet
+  {
+    const sb = makeSandbox()
+    await sb.Rc.ready()
+    sb.Rc.addTopic('7.3'); await sb.Rc.loadTopic('7.3')
+    sb.Rc.setSetting('sessionSize', 5)
+    const total = sb.Rc.itemsOf('7.3').length, seen = new Set()
+    let ses = sb.Rc._newSession({ topic: '7.3', early: true }), rounds = 0
+    while (ses.items.length && rounds < 10) {
+      ses.items.forEach(id => { sb.Rc._grade(id, 3); seen.add(id); ses.reviewed.push(id) })
+      ses = sb.Rc._newSession({ topic: '7.3', early: true }, ses); rounds++
+    }
+    ok(seen.size === total && rounds === Math.ceil(total / 5), 'Keep going walks through every item of the topic, 5 at a time (' + seen.size + ' of ' + total + ' in ' + rounds + ' rounds)')
   }
 
   // 19. reset

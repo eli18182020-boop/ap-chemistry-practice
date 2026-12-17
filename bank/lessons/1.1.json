@@ -304,13 +304,59 @@
   },
   {
    "heading": "Comparing samples and checking your answer",
-   "body": "<p>Many exam questions ask you to rank samples without a calculator. Three ideas make this quick:</p><ul><li><b>Equal moles mean equal numbers of particles</b>, whatever the substance. One mole of helium atoms and one mole of sucrose molecules contain the same number of particles, even though their masses (4.00 g and 342 g) are very different.</li><li><b>For equal masses, the smaller molar mass means more moles</b>, because n = m/M. One gram of H<sub>2</sub> (2.016 g/mol) contains about 14 times as many molecules as one gram of N<sub>2</sub> (28.02 g/mol).</li><li><b>More molecules does not automatically mean more atoms.</b> To compare atoms, multiply the moles of each substance by the number of atoms in one particle.</li></ul><p>Always check that an answer is physically sensible. A sample you could hold in your hand contains roughly 10<sup>20</sup> to 10<sup>25</sup> particles, while a single atom or molecule has a mass of roughly 10<sup>−24</sup> to 10<sup>−21</sup> g. An answer such as \"3 × 10<sup>−22</sup> molecules\" or \"5 × 10<sup>24</sup> g per atom\" means a factor was flipped.</p><p>Finally, keep significant figures honest. The number of significant figures in your answer is set by the measured data, such as a mass of 9.01 g; subscripts are exact counts and do not limit significant figures, and molar masses and N<sub>A</sub> are usually known to more digits than the data.</p>",
+   "body": "<p>Many exam questions ask you to rank samples without a calculator. Three ideas make this quick:</p><ul><li><b>Equal moles mean equal numbers of particles</b>, whatever the substance. One mole of helium atoms and one mole of sucrose molecules contain the same number of particles, even though their masses (4.00 g and 342 g) are very different.</li><li><b>For equal masses, the smaller molar mass means more moles</b>, because n = m/M. One gram of H<sub>2</sub> (2.016 g/mol) contains about 14 times as many molecules as one gram of N<sub>2</sub> (28.02 g/mol). The diagram shows this for 28 g of each gas, drawing one molecule for every mole: the hydrogen box needs about 14 molecules, the nitrogen box only 1, yet the two boxes have the same mass, because each N<sub>2</sub> molecule is about 14 times heavier than each H<sub>2</sub> molecule.</li><li><b>More molecules does not automatically mean more atoms.</b> To compare atoms, multiply the moles of each substance by the number of atoms in one particle.</li></ul><p>Always check that an answer is physically sensible. A sample you could hold in your hand contains roughly 10<sup>20</sup> to 10<sup>25</sup> particles, while a single atom or molecule has a mass of roughly 10<sup>−24</sup> to 10<sup>−21</sup> g. An answer such as \"3 × 10<sup>−22</sup> molecules\" or \"5 × 10<sup>24</sup> g per atom\" means a factor was flipped.</p><p>Finally, keep significant figures honest. The number of significant figures in your answer is set by the measured data, such as a mass of 9.01 g; subscripts are exact counts and do not limit significant figures, and molar masses and N<sub>A</sub> are usually known to more digits than the data.</p>",
    "callout": {
     "kind": "exam",
     "text": "Ranking questions often hide a trap: the sample with the most molecules is not always the one with the most atoms, and equal masses rarely mean equal moles."
    },
    "covers": [
     "1.1.A.1"
+   ],
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Two boxes of equal mass, drawn with one molecule for each mole. Left box: 28 g of hydrogen gas, about 14 mol, shown as 14 H2 molecules. Right box: 28 g of nitrogen gas, 1 mol, shown as a single N2 molecule. Same mass, about 14 times as many molecules on the left.",
+     "atoms": {
+      "H": {
+       "label": "H",
+       "size": 0.55,
+       "tone": 1
+      },
+      "N": {
+       "label": "N",
+       "size": 0.9,
+       "tone": 4
+      }
+     },
+     "boxes": [
+      {
+       "title": "28 g H<sub>2</sub>: about 14 mol (1 drawn per mol)",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "H",
+          "H"
+         ],
+         "n": 14
+        }
+       ]
+      },
+      {
+       "title": "28 g N<sub>2</sub>: 1 mol (1 drawn per mol)",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "N",
+          "N"
+         ],
+         "n": 1
+        }
+       ]
+      }
+     ]
+    }
    ]
   }
  ],
@@ -337,7 +383,7 @@
   },
   {
    "term": "atomic mass unit (amu)",
-   "def": "One twelfth of the mass of a carbon-12 atom, 1.661 × 10<sup>−24</sup> g; the unit for the mass of a single particle."
+   "def": "Defined as exactly one twelfth of the mass of a carbon-12 atom (about 1.661 × 10<sup>−24</sup> g); the unit for the mass of a single particle."
   },
   {
    "term": "average atomic mass",
@@ -405,7 +451,7 @@
     "<p>Compare: 2.50 mol of atoms versus 0.625 mol of atoms. The helium sample has 4.0 times as many atoms (1.50 × 10<sup>24</sup> versus 3.76 × 10<sup>23</sup>).</p>",
     "<p>Write the explanation (claim, evidence, reasoning): The claim is incorrect. Equal masses do not contain equal numbers of particles, because the number of moles is mass divided by molar mass, and one He atom (4.003 amu) is much lighter than one O<sub>2</sub> molecule (32.00 amu). Even after counting two atoms per O<sub>2</sub> molecule, the 10.0 g of helium contains 2.50 mol of atoms compared with 0.625 mol of atoms in the oxygen.</p>"
    ],
-   "answer": "The claim is wrong: the helium contains 2.50 mol of atoms and the oxygen 0.625 mol of atoms, four times fewer."
+   "answer": "The claim is wrong: the helium contains 2.50 mol of atoms and the oxygen only 0.625 mol of atoms, one quarter as many."
   }
  ],
  "mistakes": [
@@ -441,7 +487,7 @@
  "details": [
   "N<sub>A</sub> = 6.022 × 10<sup>23</sup> mol<sup>−1</sup> is on the AP reference sheet; since 2019 the mole has been defined by fixing this number exactly (6.02214076 × 10<sup>23</sup>).",
   "The equation n = m/M is on the AP reference sheet: n in mol, m in g, M in g/mol.",
-  "1 amu = 1.661 × 10<sup>−24</sup> g, exactly one twelfth of the mass of a carbon-12 atom; the same unit is also written u or Da (dalton).",
+  "1 amu is defined as exactly one twelfth of the mass of a carbon-12 atom, about 1.661 × 10<sup>−24</sup> g; the same unit is also written u or Da (dalton).",
   "Avogadro's number is exactly the number of amu in one gram (N<sub>A</sub> amu = 1 g), which is why the mass of one particle in amu equals the molar mass in g/mol.",
   "The unit of molar mass is g/mol; the unit of Avogadro's number is mol<sup>−1</sup>. Keeping these units visible prevents upside-down factors.",
   "Ionic compounds such as NaCl contain no molecules, so their molar mass is the mass of one mole of formula units (sometimes called formula mass).",
@@ -466,7 +512,7 @@
    ],
    "answer": 3,
    "rationales": [
-    "4.0 g of He is about 1 mol of atoms, the fewest here; equal moles of particles do not mean equal moles of atoms when the particles differ in size.",
+    "Each He particle is a single atom, so 4.0 g of He (about 1 mol of particles) holds only about 1 mol of atoms, the fewest here; having as many particles as the other samples does not mean having as many atoms.",
     "32.0 g of O<sub>2</sub> is 1.00 mol of molecules but only 2 mol of atoms; counting molecules alone would make every sample look the same.",
     "18.0 g of H<sub>2</sub>O is about 1 mol of molecules and 3 mol of atoms, fewer than a molecule with five atoms gives.",
     "Correct. Each sample is about 1 mol of particles, and each CH<sub>4</sub> molecule has 5 atoms, so this sample has about 5 mol of atoms."
@@ -524,14 +570,14 @@
     "3.0 × 10<sup>22</sup>",
     "9.0 × 10<sup>22</sup>",
     "6.0 × 10<sup>22</sup>",
-    "1.2 × 10<sup>21</sup>"
+    "0.10"
    ],
    "answer": 2,
    "rationales": [
     "This is the number of formula units (0.050 × 6.022 × 10<sup>23</sup>); each formula unit contains two Cl<sup>−</sup> ions.",
     "This counts all the ions (Ca<sup>2+</sup> plus Cl<sup>−</sup>, three per formula unit) instead of only the chloride ions.",
     "Correct. 0.050 mol CaCl<sub>2</sub> × 2 mol Cl<sup>−</sup>/mol CaCl<sub>2</sub> = 0.10 mol Cl<sup>−</sup>, and 0.10 × 6.022 × 10<sup>23</sup> = 6.0 × 10<sup>22</sup> ions.",
-    "This divides by N<sub>A</sub> instead of multiplying; a number of ions in a real sample must be very large."
+    "0.10 is the number of moles of Cl<sup>−</sup> ions, not the number of ions; a count of ions in a real sample is a huge number, so multiply the 0.10 mol by N<sub>A</sub>."
    ]
   }
  ],
@@ -549,7 +595,7 @@
    "name": "Moles from mass",
    "eq": "n = m/M",
    "meaning": "n = amount of substance (mol); m = mass of the sample (g); M = molar mass of the particle being counted (g/mol)",
-   "why": "<p>Start with something familiar. If one dozen eggs has a mass of 600 g, then 1800 g of eggs is 1800 ÷ 600 = 3 dozen: you divided the total mass by the mass of one group. A mole is a group too (6.022 × 10<sup>23</sup> particles), and the molar mass M is the mass of one such group in grams. So the number of groups (moles) in a sample is its total mass divided by the mass of one group: n = m/M.</p><p>The units confirm it: g ÷ (g/mol) = g × (mol/g) = mol. Because every mole of a given substance has the same mass, the mass of a sample is directly proportional to the number of moles in it: double the moles, double the mass. On a graph of mass against moles, each substance gives a straight line through the origin whose slope is its molar mass. The graph shows water (18.02 g/mol), carbon dioxide (44.01 g/mol) and sodium chloride (58.44 g/mol): a heavier particle gives a steeper line, so a fixed mass (read across horizontally) corresponds to fewer moles of the heavier substance.</p>",
+   "why": "<p>Start with something familiar. If one dozen eggs has a mass of 600 g, then 1800 g of eggs is 1800 ÷ 600 = 3 dozen: you divided the total mass by the mass of one group. A mole is a group too (6.022 × 10<sup>23</sup> particles), and the molar mass M is the mass of one such group in grams. So the number of groups (moles) in a sample is its total mass divided by the mass of one group: n = m/M.</p><p>The units confirm it: g ÷ (g/mol) = g × (mol/g) = mol. Because every mole of a given substance has the same mass, the mass of a sample is directly proportional to the number of moles in it: double the moles, double the mass. On a graph of mass against moles, each substance gives a straight line through the origin whose slope is its molar mass. The graph shows water (18.02 g/mol), carbon dioxide (44.01 g/mol) and sodium chloride (58.44 g/mol): a heavier particle gives a steeper line, so a fixed mass (read across horizontally) corresponds to fewer moles of the heavier substance. Point P shows one reading: on the CO<sub>2</sub> line, 2.00 mol corresponds to 2.00 × 44.01 = 88.02 g, and reading back from 88.02 g gives 88.02 ÷ 44.01 = 2.00 mol.</p>",
    "figures": [
     {
      "type": "xy",

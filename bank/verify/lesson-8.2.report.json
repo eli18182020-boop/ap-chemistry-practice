@@ -1,0 +1,14 @@
+{
+  "topic": "8.2",
+  "fixes": [
+    "Hook compared 'concentrated hydrochloric acid' with 'vinegar at the same concentration'. Concentrated HCl is about 12 M and vinegar is about 0.8 M acetic acid, so they are not at the same concentration. Rewrote the hook to compare 1 M HCl with vinegar (close to 1 M acetic acid).",
+    "Section 4 called the strong bases 'the soluble metal hydroxides of group 1 and group 2', then said Ca(OH)2 and Mg(OH)2 are only slightly soluble. Removed 'soluble' so the two statements agree: strength and solubility are different.",
+    "The dilution particle figure showed 10 H3O+ before and 1 after, titled 'After 10× dilution: 0.010 M'. A student could read this as the diluted solution losing 9 of its 10 ions, which contradicts the 'moles stay constant' point. Retitled both boxes as same-size samples. The alt text and the 'why' text now say the other nine ions are spread through the rest of the larger volume."
+  ],
+  "added": [
+    "Detail: 0.10 M H2SO4 has about 0.11 M H3O+, not 0.20 M (Ka2 of HSO4−; checked with Python). This agrees with the unit's review notes.",
+    "Quick check 6, on strength versus concentration: 1.0 M acetic acid (0.42% ionized, pH 2.38) against 1.0 × 10−3 M HCl (pH 3.00). Its wrong choices are 'a strong acid always has the lower pH', 'same pH', and treating acetic acid as fully ionized.",
+    "Checked and kept: all 15 equation setups, 4 examples and 5 original checks were recomputed in Python, including the very-dilute HCl and NaOH points of the dilution graph (6.79, 6.98, 7.21, 7.02 from the exact quadratic). All particle counts in the figures were confirmed (6/6 and 4/4 versus 4/8)."
+  ],
+  "concerns": []
+}

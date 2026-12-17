@@ -50,7 +50,8 @@
                     phase 1 = learning or relearning, 2 = in review. One document per unit keeps each small (about 60 bytes an
                     item; 3,000 items stay far below the platform's size limit).
    A read that fails (Store.load answers sure: false with nothing) marks the review "not loaded": nothing is saved, the
-   dashboard offers Try again, so saved review data is never replaced by an empty state.
+   dashboard offers Try again, so saved review data is never replaced by an empty state. A document whose v is above VERSION
+   (saved by a newer version of the page) is neither normalised nor saved over: the review asks for a reload.
 
    Routes (App.Recall.parseRoute turns the address into a view and its argument; view names 'review' and 'recap'):
      #review               review {}                  the dashboard
@@ -75,6 +76,9 @@
   var EXAMS = [{ key: 'semester', label: 'Semester final', units: [1, 2, 3, 4, 5, 6], unitsText: 'Units 1–6' }, { key: 'ap', label: 'AP exam', units: [1, 2, 3, 4, 5, 6, 7, 8, 9], unitsText: 'every unit' }]
   var DEFAULTS = { newPerDay: 15, sessionSize: 20, maxIvl: 180, auto: true, bankQs: true, exams: { semester: '', ap: '' } }
   var LOG_DAYS = 400, USED_CAP = 10, TRICKY = 4
+  // The format of the saved documents. A document with a higher number was written by a newer version of this page: this one
+  // neither reads nor saves it (it could only drop what it does not understand), and asks for a reload instead.
+  var VERSION = 1
   var KIND = { summary: 'Big picture', eq: 'Equation', setup: 'Set it up', term: 'Key term', example: 'Worked example', mistake: 'Common mistake', check: 'Quick check',
     recall: 'Recall', why: 'Why', apply: 'Apply', picture: 'Picture', connect: 'Connect', question: 'Practice question' }
   var KIND_PLURAL = { summary: 'Big picture', eq: 'Equations', setup: 'Equation setups', term: 'Key terms', example: 'Worked examples', mistake: 'Common mistakes', check: 'Quick checks',
@@ -227,7 +231,7 @@
   function fmtIvl(days) {
     if (!days) return 'In a few cards'
     if (days < 60) return days + (days === 1 ? ' day' : ' days')
-    if (days < 365) return 'about ' + Math.round(days / 30.4) + ' months'
+    if (days < 365 && Math.round(days / 30.4) < 12) return 'about ' + Math.round(days / 30.4) + ' months'
     var y = Math.round(days / 365 * 2) / 2
     return 'about ' + y + (y === 1 ? ' year' : ' years')
   }
@@ -350,11 +354,11 @@
       maxIvl: clamp(int(s.maxIvl, DEFAULTS.maxIvl), 7, 3650), auto: s.auto === undefined ? DEFAULTS.auto : !!s.auto, bankQs: s.bankQs === undefined ? DEFAULTS.bankQs : !!s.bankQs,
       exams: { semester: dayFromISO(ex.semester) !== null ? ex.semester : '', ap: dayFromISO(ex.ap) !== null ? ex.ap : '' } }
   }
-  function emptyMain() { return { v: 1, settings: normSettings(null), topics: {}, removed: {}, log: {}, used: {}, gseq: 1, updated: 0 } }
+  function emptyMain() { return { v: VERSION, settings: normSettings(null), topics: {}, removed: {}, log: {}, used: {}, gseq: 1, updated: 0 } }
   /** Repairs the main document (anything damaged becomes empty; topic entries and log days that are not well formed are dropped). */
   function normMain(d) {
     if (!isObj(d)) d = emptyMain()
-    d.v = 1
+    d.v = VERSION
     d.settings = normSettings(d.settings)
     var tp = isObj(d.topics) ? d.topics : {}
     d.topics = {}
@@ -375,12 +379,17 @@
   function normUnit(d, unit) {
     var s = isObj(d) && isObj(d.s) ? d.s : {}, out = {}
     Object.keys(s).forEach(function (id) { var st = normState(s[id]); if (st) out[id] = st })
-    return { v: 1, unit: unit, s: out, updated: isObj(d) ? +d.updated || 0 : 0 }
+    return { v: VERSION, unit: unit, s: out, updated: isObj(d) ? +d.updated || 0 : 0 }
   }
-  /** Combines a stored document with one kept in this browser by a visit that could not reach the database (Store's merge). */
+  /** True for a document saved by a newer version of the page (its v is above VERSION). */
+  function isNewer(d) { return isObj(d) && typeof d.v === 'number' && d.v > VERSION }
+  /** Combines a stored document with one kept in this browser by a visit that could not reach the database (Store's merge).
+      A document from a newer version of the page is returned untouched (normalising it here would drop what it adds). */
   function mergeDocs(name, stored, local) {
     if (!stored) return local
     if (!local) return stored
+    if (isNewer(stored)) return stored
+    if (isNewer(local)) return local
     var m = /^recall-u(\d+)$/.exec(name)
     if (m) { // per item, the state answered later (more repetitions on the same day)
       var a = normUnit(stored, +m[1]), b = normUnit(local, +m[1])
@@ -400,7 +409,7 @@
     var out = {}
     Object.keys(states).forEach(function (id) {
       var u = (home && home[id]) || unitOfId(id)
-      if (!out[u]) out[u] = { v: 1, unit: u, s: {}, updated: 0 }
+      if (!out[u]) out[u] = { v: VERSION, unit: u, s: {}, updated: 0 }
       out[u].s[id] = states[id]
     })
     return out
@@ -412,14 +421,14 @@
     schedule: schedule, preview: preview, fmtIvl: fmtIvl, retention: retention, strength: strength, strengthLabel: strengthLabel, isTricky: isTricky,
     suggestGrade: suggestGrade, autoGrade: autoGrade, dueItems: dueItems, interleave: interleave, pickNew: pickNew, buildSession: buildSession, againGap: againGap,
     estimateMinutes: estimateMinutes, pickQuestion: pickQuestion, noteUsed: noteUsed, streak: streak, lastDays: lastDays, forecast: forecast, trimLog: trimLog,
-    normSettings: normSettings, emptyMain: emptyMain, normMain: normMain, normUnit: normUnit, mergeDocs: mergeDocs, splitUnits: splitUnits,
+    normSettings: normSettings, emptyMain: emptyMain, normMain: normMain, normUnit: normUnit, mergeDocs: mergeDocs, splitUnits: splitUnits, isNewer: isNewer, VERSION: VERSION,
     IDX: { DUE: DUE, IVL: IVL, EASE: EASE, REPS: REPS, LAPSES: LAPSES, LAST: LAST, PHASE: PHASE, FAILS: FAILS } }
 
   // =====================================================================================================================
   // runtime: loading, saving, items of the added topics (no DOM)
   // =====================================================================================================================
   var MAIN = 'recall', UNITS = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-  var R = { main: null, states: {}, home: {}, loaded: false, failed: false, loadP: null,
+  var R = { main: null, states: {}, home: {}, loaded: false, failed: false /* or 'newer' */, loadP: null,
     data: { lidx: null, lidxP: null, ridx: null, ridxP: null, lessons: {}, cards: {}, unitP: {} }, items: {}, session: null }
   var clock = function () { return Date.now() }
   function now() { return clock() }
@@ -448,6 +457,8 @@
       R.loadP = null
       // a document that could not be read for certain and has no copy here may hold real progress: load nothing, save nothing
       if (res.some(function (r) { return !r || (!r.sure && (r.value === null || r.value === undefined)) })) { R.failed = true; return false }
+      // saved by a newer version of the page (another tab or device already updated): read nothing, save nothing
+      if (res.some(function (r) { return isNewer(r.value) })) { R.failed = 'newer'; return false }
       R.main = normMain(res[0].value)
       R.states = {}; R.home = {}
       res.slice(1).forEach(function (r, i) {
@@ -529,7 +540,7 @@
     if (!R.loaded || !u) return
     var s = {}
     Object.keys(R.states).forEach(function (id) { if ((R.home[id] || unitOfId(id)) === u) s[id] = R.states[id] })
-    Store.save(unitDoc(u), Object.keys(s).length ? { v: 1, unit: u, s: s, updated: now() } : null, delay === undefined ? 800 : delay)
+    Store.save(unitDoc(u), Object.keys(s).length ? { v: VERSION, unit: u, s: s, updated: now() } : null, delay === undefined ? 800 : delay)
   }
   function emit(topic) { if (typeof App.emit === 'function') App.emit('recall', { topic: topic || null }) }
   /** Records one answer: schedules the item, counts it in today's log (first answers of a session only) and saves. Returns the new state. */
@@ -616,7 +627,7 @@
     if (!R.loaded) return { loaded: false, failed: R.failed, due: 0, newToday: 0, streak: 0, nextDueDay: null, addedTopics: 0, minutes: 0 }
     var items = allActiveItems(), d = today(), due = dueItems(items, R.states, d), notYet = items.filter(function (it) { return !R.states[it.id] }).length, next = null
     items.forEach(function (it) { var s = R.states[it.id]; if (s && s[DUE] > d && (next === null || s[DUE] < next)) next = s[DUE] })
-    return { loaded: true, failed: false, due: due.length, newToday: Math.min(newLeft(), notYet), streak: streak(R.main.log, d), nextDueDay: next, addedTopics: addedTopics().length,
+    return { loaded: true, failed: false, due: due.length, newToday: Math.min(newLeft(), notYet), notStarted: notYet, streak: streak(R.main.log, d), nextDueDay: next, addedTopics: addedTopics().length,
       minutes: estimateMinutes(due.slice(0, R.main.settings.sessionSize)) }
   }
   /** Another tab reports an answer on a topic (e.g. a missed Adaptive question): a miss brings the topic's practice question back by tomorrow. */
@@ -656,9 +667,15 @@
     return sc.unit ? a.filter(function (t) { return unitOfTopic(t) === sc.unit }) : a
   }
   /** Builds a new session for a scope { topic?, unit?, early? }. Returns it (items may be empty). */
+  /** The items a new session for the scope would hold. prev: the session just finished ("Keep going"); in an early review of a
+      topic its reviewed items are left out before the session is built, so the next round brings the items not reviewed yet. */
+  function sessionList(sc, prev) {
+    var skip = sc.early && prev ? prev.reviewed : null
+    var topics = scopeTopics(sc).map(function (t) { var l = itemsOf(t); return skip ? l.filter(function (it) { return skip.indexOf(it.id) < 0 }) : l })
+    return buildSession({ topics: topics, states: R.states, today: today(), size: R.main.settings.sessionSize, newLeft: newLeft(), early: !!sc.early })
+  }
   function newSession(sc, prev) {
-    var topics = scopeTopics(sc).map(itemsOf), list = buildSession({ topics: topics, states: R.states, today: today(), size: R.main.settings.sessionSize, newLeft: newLeft(), early: !!sc.early })
-    if (sc.early && prev) list = list.filter(function (it) { return prev.reviewed.indexOf(it.id) < 0 }) // Keep going: the items not yet reviewed in this round
+    var list = sessionList(sc, prev)
     R.session = { key: scopeKey(sc), scope: sc, items: list.map(function (it) { return it.id }), pos: 0, seen: {}, first: {}, reviewed: prev && sc.early ? prev.reviewed.slice() : [], cur: null, again: 0, started: now(), day: today() }
     return R.session
   }
@@ -675,7 +692,7 @@
     _reset: function () { R.main = null; R.states = {}; R.home = {}; R.loaded = false; R.failed = false; R.loadP = null; R.items = {}; R.session = null; R.data = { lidx: null, lidxP: null, ridx: null, ridxP: null, lessons: {}, cards: {}, unitP: {} } },
     _state: function () { return R },
     _grade: function (id, gr, first) { var it = itemById(id); return it ? grade(it, gr, first !== false) : null },
-    _newSession: function (sc) { return newSession(sc || {}) }
+    _newSession: function (sc, prev) { return newSession(sc || {}, prev) }
   }
   /** Turns an address (without '#') into { name, arg } for the review's views, or null when it is not one of them. */
   api.parseRoute = function (hash) {
@@ -735,6 +752,9 @@
   function shell(cls, page) { var p = h('div', { class: 'page review fade-in ' + (cls || '') }); if (page) p.appendChild(page); return p }
   function loadingBox(msg) { return h('div', { class: 'rv-loading', role: 'status' }, h('div', { class: 'spinner' }), h('p', { class: 'muted', text: msg || 'Loading your reviews…' })) }
   function failedBox(retry) {
+    if (R.failed === 'newer') return h('div', { class: 'card rv-failed', role: 'alert' }, h('h2', { text: 'This page is out of date' }),
+      h('p', { class: 'muted', text: 'Your review progress was saved by a newer version of this page. Nothing has been changed here, so your progress is safe. Reload the page to continue.' }),
+      UI.btn('Reload the page', { kind: 'primary', icon: 'refresh', onclick: function () { try { g.location.reload() } catch (e) {} } }))
     return h('div', { class: 'card rv-failed', role: 'alert' }, h('h2', { text: 'Your review progress could not be read just now' }),
       h('p', { class: 'muted', text: 'Nothing has been changed or saved, so your progress is safe. Check your connection and try again.' }),
       UI.btn('Try again', { kind: 'primary', icon: 'refresh', onclick: retry }))
@@ -767,7 +787,8 @@
       h('p', { text: 'Memory fades on a curve: right after you learn something you forget fast, and every time you pull it back out of memory it lasts longer. Daily review uses that. Each idea comes back just before you would forget it, after 1 day, then about 3, 8, 20 and 50 days, and sooner when you struggle with it.' }),
       h('p', { text: 'Every topic you add gives review items from its lesson (key terms, equations and why they work, equation setups, worked examples, common mistakes, quick checks and the big picture), the recall cards written for it, and a practice question with fresh numbers. A few new items join each day (you choose how many), the big picture and the equations first.' }),
       h('p', { text: 'Try to answer from memory before you look. Then grade yourself honestly: Again (you did not remember; it comes back in a few cards and tomorrow), Hard, Good or Easy. Each button shows when you will see the item next. Where an answer has key points, tick the ones you got and the app suggests a grade. Multiple-choice items grade themselves; tick “I guessed” if you were not sure.' }),
-      h('p', { text: 'Days change at 4 am, so a late-night review counts for the day before. If you set an exam date, everything in that exam comes back once before it. Memory strength estimates how much of a topic you would remember today: Strong, Okay or Fading.' })))
+      h('p', { text: 'Days change at 4 am, so a late-night review counts for the day before. If you set an exam date, everything in that exam comes back once before it. Memory strength estimates how much of a topic you would remember today: Strong, Okay or Fading.' }),
+      h('p', { text: 'To come back to a topic later, open its Recap: the big ideas, the key equations and why they work, key terms and common mistakes on one page you can print. Every topic page has one, and the end of each session links the recaps of what you missed.' })))
   }
 
   // ---------- dashboard ----------
@@ -800,6 +821,8 @@
       main.appendChild(h('div', { class: 'rv-main-text' }, h('h2', { id: 'rv-main-h', text: 'All caught up' + (sm.nextDueDay !== null ? ' — next review ' + dayText(sm.nextDueDay, d) : '') }),
         h('p', { class: 'muted', text: newLeft() ? 'Every item of your added topics is in review. Add more topics below when you learn them.' : 'You have started today\'s ' + set.newPerDay + ' new items. More join tomorrow.' })))
     }
+    // how long the items not started yet take to join at the daily limit, so the student can choose a pace (more topics → more days)
+    if (sm.notStarted && set.newPerDay) main.querySelector('.rv-main-text').appendChild(h('p', { class: 'fine rv-pace', text: 'Not started yet: ' + plural(sm.notStarted, 'item') + '. At ' + set.newPerDay + ' a day, they all join in about ' + plural(Math.ceil(sm.notStarted / set.newPerDay), 'day') + '. To go faster or slower, change “New items per day” in Settings.' }))
     var st = h('dl', { class: 'rv-stats' },
       h('div', null, h('dt', { text: 'Streak' }), h('dd', { class: 'num', text: plural(sm.streak, 'day') })),
       h('div', null, h('dt', { text: 'Last 7 days' }), h('dd', { class: 'num', text: plural(lastDays(R.main.log, d, 7), 'review') })),
@@ -942,7 +965,7 @@
             num('rv-set-new', 'New items per day', 'newPerDay', 0, 100, 'About 15 suits most days. Fewer if your reviews pile up.'),
             num('rv-set-size', 'Items per session', 'sessionSize', 5, 200, '20 items take about 10 minutes.'),
             h('div', { class: 'field' }, h('label', { class: 'label', for: 'rv-set-max', text: 'Longest gap between reviews' }), maxSel, h('p', { class: 'hint fine', text: 'No item waits longer than this.' }))),
-          h('fieldset', { class: 'rv-exams' }, h('legend', { text: 'Exam dates (optional)' }), h('p', { class: 'fine', text: 'Until 3 days before an exam, every item of its units is scheduled to come back by the day before it.' }), exams),
+          h('fieldset', { class: 'rv-exams' }, h('legend', { text: 'Exam dates (optional)' }), h('p', { class: 'fine', text: 'Set a date and everything you review from that exam\'s units comes back once more before the exam, at the latest the day before. Reviews in the last 3 days before it are spaced as usual.' }), exams),
           check('rv-set-auto', 'Add topics automatically when I finish a lesson or learn a topic', 'auto'),
           check('rv-set-bank', 'Include bank questions in the practice questions', 'bankQs', 'Off: only questions with freshly generated numbers.'),
           live,
@@ -1039,7 +1062,18 @@
       inDialog ? null : link(R.main && R.main.topics[t] && !R.main.topics[t].p ? '#review-go-' + t : '#review-' + t, 'Review this topic', 'btn btn-sm', 'refresh'),
       inDialog ? null : link('#adaptive-' + t, 'Practise', 'btn btn-sm', 'target'),
       !inDialog && b.notes && b.notes[t] && App.openNote ? UI.btn('Review card', { cls: 'btn-sm', icon: 'list', onclick: function () { App.openNote(t) } }) : null,
+      !inDialog && whyCount(t) ? allWhyBtn() : null,
       inDialog ? null : UI.btn('Print', { cls: 'btn-sm', kind: 'ghost', onclick: function () { try { g.print() } catch (e) {} } }))
+  }
+  function whyCount(t) { var l = lessonOf(t); return l ? arr(l.equations).filter(function (e) { return isObj(e) && e.eq && e.why }).length : 0 }
+  /** Opens (or closes) every "Why it works" of the recap at once, so they can be read in one go and are printed too. */
+  function allWhyBtn() {
+    var b = h('button', { type: 'button', class: 'btn btn-sm rv-allwhy', 'aria-pressed': 'false', onclick: function () {
+      var open = b.getAttribute('aria-pressed') !== 'true'
+      Array.prototype.forEach.call(document.querySelectorAll('.recap .rv-why-btn'), function (x) { if ((x.getAttribute('aria-expanded') === 'true') !== open) x.click() })
+      b.setAttribute('aria-pressed', open ? 'true' : 'false'); b.querySelector('span').textContent = open ? 'Hide the reasons' : 'Show every “why it works”'
+    } }, UI.icon('bulb'), h('span', { text: 'Show every “why it works”' }))
+    return b
   }
   function drawRecap(el, arg) {
     var b = B(), t = arg.topic, tp = b.topic[t], page = h('div', { class: 'page page-narrow recap fade-in' })
@@ -1115,24 +1149,45 @@
     focus(h2)
   }
   function drawEnd(ctl) {
-    var s = R.session, ids = Object.keys(s.first), n = ids.length, rem = ids.filter(function (id) { return s.first[id] >= 2 }).length
+    var s = R.session, sc = ctl.sc, ids = Object.keys(s.first), n = ids.length, rem = ids.filter(function (id) { return s.first[id] >= 2 }).length
     s.ended = true
-    var sm = summary(), more = sm.due + (ctl.sc.early ? 0 : sm.newToday)
-    if (ctl.sc.early) more = itemsOf(ctl.sc.topic).filter(function (it) { return s.reviewed.indexOf(it.id) < 0 }).length
+    if (Store && typeof Store.flushAll === 'function') try { Store.flushAll() } catch (e) {} // a natural moment to make sure the session is saved
+    // what "Keep going" would bring in this scope, and what is due elsewhere (a topic or unit session leaves the rest waiting)
+    var sm = summary(), more = sessionList(sc, s).length, scoped = sc.topic || sc.unit, elsewhere = scoped ? sm.due - topicsDue(scopeTopics(sc)) : 0
+    var missed = ids.filter(function (id) { return s.first[id] === 1 }).map(itemById).filter(Boolean)
     var h1 = h('h1', { text: n ? 'Session done' : 'Nothing was reviewed' })
+    var next = more ? plural(more, 'more item') + ' ' + (more === 1 ? 'is' : 'are') + ' ready if you want to keep going.'
+      : elsewhere > 0 ? plural(elsewhere, 'review') + ' ' + (elsewhere === 1 ? 'is' : 'are') + ' still due today in your other topics.'
+      : sm.due > 0 ? 'The items you missed three times come back in your next review today, after a break.'
+      : sm.nextDueDay !== null ? 'Next review: ' + dayText(sm.nextDueDay) + '. Short daily sessions work better than long, rare ones.' : 'Add more topics when you learn them, and they join your reviews.'
     var box = h('div', { class: 'card rv-end' }, h1,
       h('dl', { class: 'rv-stats rv-end-stats' },
         h('div', null, h('dt', { text: 'Reviewed' }), h('dd', { class: 'num', text: String(n) })),
         h('div', null, h('dt', { text: 'Remembered' }), h('dd', { class: 'num', text: rem + (n ? ' (' + Math.round(rem / n * 100) + '%)' : '') })),
         h('div', null, h('dt', { text: 'Streak' }), h('dd', { class: 'num', text: plural(sm.streak, 'day') }))),
-      h('p', { text: more ? plural(more, 'more item') + ' ' + (more === 1 ? 'is' : 'are') + ' ready if you want to keep going.' : sm.nextDueDay !== null ? 'Next review: ' + dayText(sm.nextDueDay) + '. Short daily sessions work better than long, rare ones.' : 'Add more topics when you learn them, and they join your reviews.' }),
+      h('p', { text: next }),
       h('div', { class: 'rv-acts' },
-        more ? UI.btn('Keep going', { kind: 'primary', icon: 'play', onclick: function () { newSession(ctl.sc, s); drawStep(ctl, true) } }) : null,
-        link('#review', 'Back to Daily review', more ? 'btn' : 'btn btn-primary', 'left'),
-        ctl.sc.topic ? link('#recap-' + ctl.sc.topic, 'Recap', 'btn', 'book') : null))
+        more ? UI.btn('Keep going', { kind: 'primary', icon: 'play', onclick: function () { newSession(sc, s); drawStep(ctl, true) } }) : null,
+        !more && elsewhere > 0 ? link('#review-go', 'Start the daily review', 'btn btn-primary', 'play') : null,
+        link('#review', 'Back to Daily review', more || elsewhere > 0 ? 'btn' : 'btn btn-primary', 'left'),
+        sc.topic && !missed.length ? link('#recap-' + sc.topic, 'Recap', 'btn', 'book') : null))
+    if (missed.length) box.appendChild(missedList(missed))
     ctl.body.appendChild(box)
     say(ctl, 'Session done. ' + n + ' reviewed, ' + rem + ' remembered.')
     focus(h1)
+  }
+  function topicsDue(topics) { var d = today(), n = 0; topics.forEach(function (t) { itemsOf(t).forEach(function (it) { var st = R.states[it.id]; if (st && st[DUE] <= d) n++ }) }); return n }
+  /** "Worth a second look": the items missed on the first try this session, by topic, with the way back to the recap and the lesson. */
+  function missedList(items) {
+    var by = {}, order = []
+    items.forEach(function (it) { if (!by[it.topic]) { by[it.topic] = []; order.push(it.topic) } by[it.topic].push(it) })
+    return h('section', { class: 'rv-missed', 'aria-labelledby': 'rv-missed-h' }, h('h2', { id: 'rv-missed-h', text: 'Worth a second look' }),
+      h('p', { class: 'fine', text: 'You missed these on the first try. They come back soon; a two-minute recap now helps them stick.' }),
+      h('ul', { class: 'rv-missed-list' }, order.map(function (t) {
+        return h('li', null, h('div', { class: 'rv-missed-head' }, h('b', { text: tName(t) }),
+          h('span', { class: 'rv-acts' }, link('#recap-' + t, 'Recap', 'btn btn-sm', 'book', tName(t)), lessonOf(t) ? link('#learn-' + t, 'Lesson', 'btn btn-sm', null, tName(t)) : null)),
+          h('ul', { class: 'rv-missed-items' }, by[t].slice(0, 6).map(function (it) { return h('li', null, h('span', { class: 'chip', text: KIND[it.kind] }), ' ', h('span', { text: shortText(it) })) })))
+      })))
   }
   /** The progress line, topic chip and the small tools above every item. */
   function itemHead(ctl, it) {
@@ -1159,9 +1214,9 @@
     function H2(text, richSrc) { qh = h('h2', { id: 'rv-q-h', class: 'rv-q', text: richSrc ? null : text, rich: richSrc || null }); return qh }
     switch (it.kind) {
       case 'term': prompt.appendChild(H2(null, 'What does <b>' + d.term + '</b> mean?')); break
-      case 'eq': prompt.appendChild(H2(null, 'Write <b>' + (d.name || 'this equation') + '</b>. What does each symbol mean, and when can you use it?')); break
-      case 'setup': prompt.appendChild(H2('Set it up')); prompt.appendChild(h('p', { class: 'fine rv-eqref' }, 'Using ', h('b', { rich: (it.eq && (it.eq.name || it.eq.eq)) || 'the equation' }))); prompt.appendChild(richBlock(d.situation, 'rv-situation')); break
-      case 'example': prompt.appendChild(H2(null, d.title ? 'Worked example: ' + d.title : 'Worked example')); prompt.appendChild(richBlock(d.problem)); UI.add(prompt, figs(d.figures)); break
+      case 'eq': prompt.appendChild(H2(null, d.name ? 'Equation: <b>' + d.name + '</b>' : 'An equation from ' + tName(it.topic))); prompt.appendChild(h('p', { class: 'rv-ask', text: 'From memory: write it, say what each symbol means, why it works and when you can use it.' })); break
+      case 'setup': prompt.appendChild(H2('Set it up')); prompt.appendChild(h('p', { class: 'fine rv-eqref' }, 'Using ', h('b', { rich: (it.eq && (it.eq.name || it.eq.eq)) || 'the equation' }))); prompt.appendChild(richBlock(d.situation, 'rv-situation')); prompt.appendChild(h('p', { class: 'fine', text: 'Write the setup, with numbers and units, before you look.' })); break
+      case 'example': prompt.appendChild(H2(null, d.title ? 'Worked example: ' + d.title : 'Worked example')); prompt.appendChild(richBlock(d.problem)); UI.add(prompt, figs(d.figures)); prompt.appendChild(h('p', { class: 'fine', text: 'Try it on paper first, then check it one step at a time.' })); break
       case 'mistake': prompt.appendChild(H2('What is wrong with this?')); prompt.appendChild(h('blockquote', { class: 'rv-wrong-q', rich: d.wrong })); break
       case 'summary': prompt.appendChild(H2('Without looking, what are the main ideas of ' + tName(it.topic) + '?')); prompt.appendChild(h('p', { class: 'fine', text: 'Say or jot them down, then check them off the list.' })); break
       case 'check': prompt.appendChild(H2('Quick check')); prompt.appendChild(richBlock(d.q)); UI.add(prompt, figs(d.figures)); break
@@ -1208,7 +1263,8 @@
     var points = it.kind === 'summary' ? arr(d.points) : it.src === 'R' ? arr(d.points) : []
     var sug = h('p', { class: 'rv-suggest', 'aria-live': 'polite' })
     var gradeRow = h('div', { class: 'rv-grades', role: 'group', 'aria-label': 'How well did you remember it?' })
-    function suggested() { var got = points.filter(function (p, k) { return c.ticks[k] }).length; return suggestGrade(got, points.length) }
+    // no suggestion until the student has ticked something: an untouched list would otherwise suggest Again before they look
+    function suggested() { var got = points.filter(function (p, k) { return c.ticks[k] }).length; return c.touched ? suggestGrade(got, points.length) : null }
     function drawGrades() {
       UI.clear(gradeRow)
       var sg = suggested(), pv = preview(R.states[it.id] || null, today(), schedOpts(it))
@@ -1221,10 +1277,11 @@
     }
     if (points.length) {
       card.appendChild(h('fieldset', { class: 'rv-points' }, h('legend', { text: it.kind === 'summary' ? 'Tick the ideas you remembered' : 'Tick the key points you got' }),
+        h('p', { class: 'fine rv-points-hint', text: 'Compare with the answer above. A grade is suggested from what you tick.' }),
         h('ul', null, points.map(function (p, k) {
           var cb = h('input', { type: 'checkbox', id: 'rv-pt-' + k })
           cb.checked = !!c.ticks[k]
-          cb.addEventListener('change', function () { c.ticks[k] = cb.checked; drawGrades() })
+          cb.addEventListener('change', function () { c.ticks[k] = cb.checked; c.touched = true; drawGrades() })
           return h('li', null, h('label', { class: 'check', for: 'rv-pt-' + k }, cb, h('span', { rich: p })))
         }))))
     }
@@ -1266,7 +1323,8 @@
   /** Keyboard: Space or Enter runs the main action (unless a control has focus, which handles its own keys); 1–4 grade or choose. */
   function setKeys(ctl, main, onNum, extra) {
     ctl.keys = function (ev) {
-      if (ev.defaultPrevented || ev.altKey || ev.ctrlKey || ev.metaKey || (UI.layerOpen && UI.layerOpen())) return
+      // a held-down key repeats: it must not reveal, grade and skip several cards in one press
+      if (ev.defaultPrevented || ev.repeat || ev.altKey || ev.ctrlKey || ev.metaKey || (UI.layerOpen && UI.layerOpen())) return
       var t = ev.target, tag = t && t.tagName, onControl = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || tag === 'BUTTON' || tag === 'A' || tag === 'SUMMARY' || (t && t.isContentEditable)
       if (tag === 'TEXTAREA' || tag === 'SELECT' || (tag === 'INPUT' && t.type !== 'checkbox' && t.type !== 'radio')) return
       if ((ev.key === ' ' || ev.key === 'Enter') && main && !onControl) { ev.preventDefault(); main(); return }

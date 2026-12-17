@@ -18,7 +18,7 @@
  "sections": [
   {
    "heading": "Bonds break, bonds form",
-   "body": "<p>Almost every elementary step breaks at least one bond and forms at least one new one. Take the step in which a hydrogen atom pulls a chlorine atom away from a Cl<sub>2</sub> molecule:</p><p>H(g) + Cl–Cl(g) → H–Cl(g) + Cl(g)</p><p>One Cl–Cl bond breaks and one H–Cl bond forms. Breaking a bond always <b>costs</b> energy (the Cl–Cl bond enthalpy is about 242 kJ/mol), and forming a bond always <b>releases</b> energy (the H–Cl bond enthalpy is about 431 kJ/mol). Overall this step releases energy, because the new bond is stronger than the old one.</p><p>So why is there a barrier at all? Because the two events do not happen one after the other with perfect timing. As the H atom approaches, the Cl–Cl bond must stretch and weaken <i>before</i> the new H–Cl bond is strong enough to pay for it. Halfway through, the system has two weak, partial bonds instead of one strong one, and its potential energy is higher than at the start. That high-energy halfway arrangement is the top of the hill.</p><p>The Lewis diagrams show the start and the end of the step: the unpaired electron moves from the H atom to the departing Cl atom.</p>",
+   "body": "<p>In nearly every elementary step, at least one old bond comes apart and at least one new bond is made. Take the step in which a hydrogen atom pulls a chlorine atom away from a Cl<sub>2</sub> molecule:</p><p>H(g) + Cl–Cl(g) → H–Cl(g) + Cl(g)</p><p>One Cl–Cl bond breaks and one H–Cl bond forms. Breaking a bond always <b>costs</b> energy (the Cl–Cl bond enthalpy is about 242 kJ/mol), and forming a bond always <b>releases</b> energy (the H–Cl bond enthalpy is about 431 kJ/mol). Overall this step releases energy, because the new bond is stronger than the old one.</p><p>So why is there a barrier at all? Because the two events do not happen one after the other with perfect timing. As the H atom approaches, the Cl–Cl bond must stretch and weaken <i>before</i> the new H–Cl bond is strong enough to pay for it. Halfway through, the system has two weak, partial bonds instead of one strong one, and its potential energy is higher than at the start. That high-energy halfway arrangement is the top of the hill.</p><p>The Lewis diagrams show the start and the end of the step. The unpaired electron of the H atom pairs with one electron of the Cl–Cl bond to make the new H–Cl bond; the other Cl atom leaves with the second electron of the old bond, so the unpaired electron now sits on that Cl atom.</p>",
    "figures": [
     {
      "type": "lewis",
@@ -141,7 +141,7 @@
    "figures": [
     {
      "type": "profile",
-     "alt": "Energy profile of an exothermic elementary step. Reactants at 60 kJ/mol, transition state at 145 kJ/mol, products at 20 kJ/mol. Arrow X spans from 60 to 145 (forward activation energy, 85 kJ/mol). Arrow Y spans from 20 to 145 (reverse activation energy, 125 kJ/mol). Arrow Z spans from 60 down to 20 (ΔH = −40 kJ/mol).",
+     "alt": "Energy profile of an exothermic elementary step; the peak is labeled Transition state. Reactants at 60 kJ/mol, transition state at 145 kJ/mol, products at 20 kJ/mol. Arrow X spans from 60 to 145 (forward activation energy, 85 kJ/mol). Arrow Y spans from 20 to 145 (reverse activation energy, 125 kJ/mol). Arrow Z spans from 60 down to 20 (ΔH = −40 kJ/mol).",
      "yLabel": "Potential energy (kJ/mol)",
      "showValues": true,
      "path": [
@@ -150,7 +150,8 @@
        "label": "Reactants"
       },
       {
-       "ts": 145
+       "ts": 145,
+       "label": "Transition state"
       },
       {
        "e": 20,
@@ -237,7 +238,7 @@
   },
   {
    "heading": "Climbing the hill: collisions and the transition state",
-   "body": "<p>The energy profile and the collision model (topic 5.5) describe the same event from two angles. When two particles collide, their kinetic energy is converted into potential energy as they push together and their bonds distort: in the profile, the system moves uphill. What happens next depends on how much energy the collision brought:</p><ul><li><b>Less than E<sub>a</sub></b>: the system climbs part of the way, stops, and rolls back. The particles fly apart unchanged, and the potential energy turns back into kinetic energy.</li><li><b>At least E<sub>a</sub>, with a suitable orientation</b>: the system reaches the transition state and can continue down the other side to products.</li></ul><p>This is why E<sub>a</sub> controls the rate. The fraction of collisions that can reach the transition state is the fraction with energy ≥ E<sub>a</sub>, the area to the right of E<sub>a</sub> under the Maxwell–Boltzmann curve. A taller barrier means a smaller fraction and a slower reaction.</p><p>A key point for the exam: <b>raising the temperature does not change the profile</b>. The reactant, transition-state and product energies, and therefore E<sub>a</sub> and ΔH, stay the same. What changes is how many collisions arrive with enough energy to get over the unchanged barrier. Only a different pathway (a catalyst, topic 5.11) has a lower hill.</p>",
+   "body": "<p>The energy profile and the collision model (topic 5.5) describe the same event from two angles. When two particles collide, their kinetic energy is converted into potential energy as they push together and their bonds distort: in the profile, the system moves uphill. What happens next depends on how much energy the collision brought:</p><ul><li><b>Less than E<sub>a</sub></b>: the system climbs part of the way, stops, and rolls back. The particles fly apart unchanged, and the potential energy turns back into kinetic energy.</li><li><b>At least E<sub>a</sub>, with a suitable orientation</b>: the system reaches the transition state and can continue down the other side to products.</li></ul><p>This is why E<sub>a</sub> controls the rate. The fraction of collisions that can reach the transition state is the fraction with energy ≥ E<sub>a</sub>, the area to the right of E<sub>a</sub> under the Maxwell–Boltzmann curve. A taller barrier means a smaller fraction and a slower reaction. The figure puts the two pictures together: the dashed line is the barrier height from the profile, and the shaded areas are the collisions that can get over it at two temperatures.</p><p>A key point for the exam: <b>raising the temperature does not change the profile</b>. The reactant, transition-state and product energies, and therefore E<sub>a</sub> and ΔH, stay the same. What changes is how many collisions arrive with enough energy to get over the unchanged barrier. Only a different pathway (a catalyst, topic 5.11) has a lower hill.</p>",
    "callout": {
     "kind": "key",
     "text": "Temperature changes how many collisions can reach the transition state, not the height of the barrier."
@@ -245,6 +246,29 @@
    "covers": [
     "5.6.A.3",
     "5.6.A.4"
+   ],
+   "figures": [
+    {
+     "type": "mb",
+     "alt": "Maxwell–Boltzmann distributions of collision energies at a lower temperature T1 and a higher temperature T2, with a dashed line at the activation energy Ea, the height of the barrier on the energy profile. The shaded areas to the right of Ea, larger for T2, are the collisions that can reach the transition state.",
+     "xLabel": "Kinetic energy",
+     "yLabel": "Number of particles",
+     "curves": [
+      {
+       "label": "T<sub>1</sub>",
+       "peak": 1.0
+      },
+      {
+       "label": "T<sub>2</sub> (higher)",
+       "peak": 1.4
+      }
+     ],
+     "ea": {
+      "at": 2.3,
+      "label": "E<sub>a</sub> (barrier height)",
+      "shade": true
+     }
+    }
    ]
   },
   {
@@ -426,7 +450,7 @@
   },
   {
    "heading": "Drawing and labeling a profile on the exam",
-   "body": "<p>When a question asks you to draw an energy profile for an elementary step, a reader looks for these features:</p><ol><li>Label the axes: potential energy on the vertical axis, reaction progress (reaction coordinate) on the horizontal axis.</li><li>Draw a flat reactant level on the left and a flat product level on the right, placed correctly relative to each other (lower for exothermic, higher for endothermic, with the difference equal to ΔH if a value is given).</li><li>Draw <b>one</b> smooth hump between them for one elementary step. Its height above the reactants is E<sub>a,forward</sub>.</li><li>Label the reactants, the products and the transition state, and add arrows for E<sub>a</sub> and ΔH if asked. Start the E<sub>a</sub> arrow at the reactant level and end it at the peak.</li></ol><p>Two extensions you will meet later in the unit, so you can recognize them now. A catalyzed pathway is drawn as a second, lower hump between the <i>same</i> reactant and product levels (topic 5.11): E<sub>a</sub> is lower in both directions and ΔH is unchanged. A mechanism with several steps has one hump per step, with valleys between them for the intermediates (topic 5.10).</p>",
+   "body": "<p>When a question asks you to draw an energy profile for an elementary step, a reader looks for these features:</p><ol><li>Label the axes: potential energy on the vertical axis, reaction progress (reaction coordinate) on the horizontal axis.</li><li>Draw a flat reactant level on the left and a flat product level on the right, placed correctly relative to each other (lower for exothermic, higher for endothermic, with the difference equal to ΔH if a value is given).</li><li>Draw <b>one</b> smooth hump between them for one elementary step. Its height above the reactants is E<sub>a,forward</sub>.</li><li>Label the reactants, the products and the transition state, and add arrows for E<sub>a</sub> and ΔH if asked. Start the E<sub>a</sub> arrow at the reactant level and end it at the peak.</li></ol><p>Two extensions you will meet later in the unit, so you can recognize them now. A catalyzed pathway is drawn as a second, lower hump between the <i>same</i> reactant and product levels (topic 5.11): E<sub>a</sub> is lower in both directions and ΔH is unchanged (see the figure: forward barriers 85 and 55 kJ/mol, the same ΔH of −40 kJ/mol). A mechanism with several steps has one hump per step, with valleys between them for the intermediates (topic 5.10).</p>",
    "callout": {
     "kind": "tip",
     "text": "Write the three energies (reactants, transition state, products) next to the diagram, subtract, and check that E<sub>a,forward</sub> − E<sub>a,reverse</sub> = ΔH."
@@ -434,6 +458,40 @@
    "covers": [
     "5.6.A.3",
     "5.6.A.2"
+   ],
+   "figures": [
+    {
+     "type": "profile",
+     "alt": "Energy profile with two pathways between the same reactant level (60 kJ/mol) and product level (20 kJ/mol). The uncatalyzed pathway (solid) peaks at 145 kJ/mol; the catalyzed pathway (dashed) peaks at 115 kJ/mol. Both forward activation energies are measured from the reactant level; ΔH = −40 kJ/mol for both.",
+     "yLabel": "Potential energy (kJ/mol)",
+     "showValues": true,
+     "path": [
+      {
+       "e": 60,
+       "label": "Reactants"
+      },
+      {
+       "ts": 145
+      },
+      {
+       "e": 20,
+       "label": "Products"
+      }
+     ],
+     "path2": [
+      {
+       "e": 60
+      },
+      {
+       "ts": 115
+      },
+      {
+       "e": 20
+      }
+     ],
+     "pathLabel": "Uncatalyzed",
+     "path2Label": "Catalyzed"
+    }
    ]
   }
  ],
@@ -599,7 +657,7 @@
      "result": "Both k<sub>forward</sub> and k<sub>reverse</sub> increase; ΔH is unchanged."
     },
     {
-     "situation": "<p>Reactions P and Q have the same E<sub>a</sub> = 60 kJ/mol and the same A, but ΔH(P) = −20 kJ/mol and ΔH(Q) = −200 kJ/mol. Which is faster at the same temperature and concentrations? (Does ΔH matter?)</p>",
+     "situation": "<p>Reactions P and Q have the same E<sub>a</sub> = 60 kJ/mol and the same A, but ΔH(P) = −20 kJ/mol and ΔH(Q) = −200 kJ/mol. Both have the same rate law. Which is faster at the same temperature and concentrations? (Does ΔH matter?)</p>",
      "setup": "<p>ΔH does not appear in k = A e<sup>−E<sub>a</sub>/RT</sup>; same A, same E<sub>a</sub>, same T</p>",
      "result": "Same k: they react at the same rate; ΔH does not set the speed."
     },
@@ -626,11 +684,11 @@
   },
   {
    "term": "activation energy (forward)",
-   "def": "The energy difference between the reactants and the transition state: E<sub>a,forward</sub> = E<sub>TS</sub> − E<sub>reactants</sub>."
+   "def": "The height of the barrier for the forward direction, measured up from the reactant level to the transition state: E<sub>a,forward</sub> = E<sub>TS</sub> − E<sub>reactants</sub>."
   },
   {
    "term": "activation energy (reverse)",
-   "def": "The energy difference between the products and the transition state: E<sub>a,reverse</sub> = E<sub>TS</sub> − E<sub>products</sub>."
+   "def": "The height of the barrier for the reverse direction, measured up from the product level to the same transition state: E<sub>a,reverse</sub> = E<sub>TS</sub> − E<sub>products</sub>."
   },
   {
    "term": "ΔH of reaction (on a profile)",
@@ -796,7 +854,8 @@
   "In the Arrhenius equation k = A e<sup>−E<sub>a</sub>/RT</sup>, E<sub>a</sub> is in J/mol when R = 8.314 J/(mol·K); calculations with it are not assessed on the AP exam.",
   "Reactions with larger E<sub>a</sub> are slower at a given temperature but speed up more when heated.",
   "Energy profile axes: potential energy (kJ/mol) vertically, reaction progress horizontally with no units.",
-  "On profiles the energy change may be labeled ΔH or ΔE; for AP purposes treat them the same way (products minus reactants)."
+  "On profiles the energy change may be labeled ΔH or ΔE; for AP purposes treat them the same way (products minus reactants).",
+  "The transition state is not a substance: it sits at a peak, whereas an intermediate (topic 5.7) sits in a valley between two peaks and has a real, if short, lifetime."
  ],
  "exam": "<p>Energy profiles appear in both sections. Multiple-choice questions show a profile with lettered arrows and ask which arrow is the activation energy of the forward or reverse reaction or ΔH, or they give numbers on the axis and ask you to compute E<sub>a</sub> or ΔH (the trap answer is the peak value read straight off the axis). Others ask what a temperature increase does (k increases; E<sub>a</sub> and ΔH unchanged) or which of two reactions is faster (smaller E<sub>a</sub>, not more negative ΔH).</p><p>Free-response questions ask you to draw a profile consistent with given information (\"the reaction is exothermic\", \"the first step is slow\"), label the transition state, E<sub>a</sub> and ΔH, or explain why a rate constant increases with temperature. To earn the points: label both axes, put the reactant and product levels in the right relative positions, draw one hump per elementary step, and measure E<sub>a</sub> from the reactant level to the peak. In explanations, connect E<sub>a</sub> to the fraction of collisions with enough energy to reach the transition state; say explicitly that temperature does not change E<sub>a</sub>.</p>",
  "checks": [
@@ -870,6 +929,20 @@
     "Correct. The peak is the transition state (activated complex): bonds are partly broken and partly formed, and it lasts only about one vibration.",
     "An intermediate occupies a valley between two peaks in a multistep profile; a one-step profile has no intermediate, and the peak is never a stable species.",
     "The vertical axis is potential energy, not temperature, and the products are the flat level on the right, not the peak."
+   ]
+  },
+  {
+   "q": "<p>An elementary step is endothermic, with ΔH = +50 kJ/mol. Which value could <b>not</b> be its forward activation energy?</p>",
+   "choices": [
+    "30 kJ/mol",
+    "55 kJ/mol",
+    "120 kJ/mol"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. E<sub>a,forward</sub> = ΔH + E<sub>a,reverse</sub>, and E<sub>a,reverse</sub> cannot be negative, so E<sub>a,forward</sub> must be at least 50 kJ/mol. A 30 kJ/mol barrier would put the transition state below the products.",
+    "This is possible: the transition state would be 5 kJ/mol above the products, a small reverse barrier of 5 kJ/mol.",
+    "This is possible: a large barrier is allowed for any step; the reverse barrier would be 120 − 50 = 70 kJ/mol."
    ]
   }
  ],

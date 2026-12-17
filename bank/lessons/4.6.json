@@ -10,12 +10,18 @@
     "Represent a titration with a graph of pH or of moles remaining versus titrant volume, using correct scale and units",
     "Predict and justify the effect of procedural errors on the calculated result"
   ],
-  "builds": ["3.7", "4.2", "4.5"],
+  "builds": [
+    "3.7",
+    "4.2",
+    "4.5"
+  ],
   "sections": [
     {
       "heading": "The idea: count an unknown by reacting it with a known",
       "body": "<p>A <b>titration</b> measures the amount of a dissolved substance, the <b>analyte</b>, by adding a solution of a second substance, the <b>titrant</b>, until the two have reacted in exactly the ratio of the balanced equation. The titrant is a <b>standard solution</b>: its concentration is known accurately. Because you know how many moles of titrant each milliliter carries (n = M × V), measuring the volume needed tells you how many moles of titrant reacted, and the mole ratio tells you how many moles of analyte were there.</p><p>It is stoichiometry (topic 4.5) with a twist: instead of letting the reaction use up whatever you mixed, you stop adding the titrant at the exact moment the analyte runs out. At that moment the analyte is the limiting reactant and the titrant is in neither excess nor shortage.</p><p>For this to work, the titrant must react with the analyte:</p><ul><li><b>Specifically</b>: it reacts only with the analyte, not with other substances in the sample, so every mole of titrant used is counted against the analyte.</li><li><b>Quantitatively</b>: the reaction goes essentially to completion, and quickly, so the amounts follow the balanced equation exactly.</li></ul><p>Reactions that meet both conditions include strong acid with strong base (H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> → 2 H<sub>2</sub>O), any acid with a strong base such as NaOH, and many redox reactions, such as permanganate with iron(II).</p>",
-      "covers": ["4.6.A.1"]
+      "covers": [
+        "4.6.A.1"
+      ]
     },
     {
       "heading": "Equipment and procedure",
@@ -24,12 +30,37 @@
         {
           "type": "table",
           "alt": "Buret readings for three trials. Trial 1: initial 0.45 mL, final 23.80 mL, volume 23.35 mL. Trial 2: initial 0.20, final 23.58, volume 23.38. Trial 3: initial 1.05, final 24.41, volume 23.36. Average volume 23.36 mL.",
-          "headers": ["Trial", "Initial reading (mL)", "Final reading (mL)", "Volume delivered (mL)"],
+          "headers": [
+            "Trial",
+            "Initial reading (mL)",
+            "Final reading (mL)",
+            "Volume delivered (mL)"
+          ],
           "rows": [
-            ["1", "0.45", "23.80", "23.35"],
-            ["2", "0.20", "23.58", "23.38"],
-            ["3", "1.05", "24.41", "23.36"],
-            ["Average", "—", "—", "23.36"]
+            [
+              "1",
+              "0.45",
+              "23.80",
+              "23.35"
+            ],
+            [
+              "2",
+              "0.20",
+              "23.58",
+              "23.38"
+            ],
+            [
+              "3",
+              "1.05",
+              "24.41",
+              "23.36"
+            ],
+            [
+              "Average",
+              "—",
+              "—",
+              "23.36"
+            ]
           ]
         }
       ],
@@ -37,7 +68,9 @@
         "kind": "warning",
         "text": "The final buret reading is not the volume delivered. Always subtract the initial reading."
       },
-      "covers": ["4.6.A.1"]
+      "covers": [
+        "4.6.A.1"
+      ]
     },
     {
       "heading": "The equivalence point, seen at the particle level",
@@ -47,16 +80,112 @@
           "type": "particles",
           "alt": "Four solution boxes for HCl titrated with NaOH, water not drawn. Start: 6 hydronium and 6 chloride ions. Halfway: 3 hydronium, 6 chloride and 3 sodium ions. Equivalence point: 6 chloride and 6 sodium ions only. Past equivalence: 6 chloride, 8 sodium and 2 hydroxide ions.",
           "atoms": {
-            "H3O": { "label": "H<sub>3</sub>O<sup>+</sup>", "size": 1.0, "tone": 1 },
-            "Cl": { "label": "Cl<sup>−</sup>", "size": 1.0, "tone": 4 },
-            "Na": { "label": "Na<sup>+</sup>", "size": 0.8, "tone": 3 },
-            "OH": { "label": "OH<sup>−</sup>", "size": 0.9, "tone": 2 }
+            "H3O": {
+              "label": "H<sub>3</sub>O<sup>+</sup>",
+              "size": 1.0,
+              "tone": 1
+            },
+            "Cl": {
+              "label": "Cl<sup>−</sup>",
+              "size": 1.0,
+              "tone": 4
+            },
+            "Na": {
+              "label": "Na<sup>+</sup>",
+              "size": 0.8,
+              "tone": 3
+            },
+            "OH": {
+              "label": "OH<sup>−</sup>",
+              "size": 0.9,
+              "tone": 2
+            }
           },
           "boxes": [
-            { "title": "Start", "layout": "solution", "items": [{ "mol": ["H3O"], "n": 6 }, { "mol": ["Cl"], "n": 6 }] },
-            { "title": "Halfway", "layout": "solution", "items": [{ "mol": ["H3O"], "n": 3 }, { "mol": ["Cl"], "n": 6 }, { "mol": ["Na"], "n": 3 }] },
-            { "title": "Equivalence", "layout": "solution", "items": [{ "mol": ["Cl"], "n": 6 }, { "mol": ["Na"], "n": 6 }] },
-            { "title": "Past equivalence", "layout": "solution", "items": [{ "mol": ["Cl"], "n": 6 }, { "mol": ["Na"], "n": 8 }, { "mol": ["OH"], "n": 2 }] }
+            {
+              "title": "Start",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "H3O"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "Halfway",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "H3O"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 3
+                }
+              ]
+            },
+            {
+              "title": "Equivalence",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 6
+                }
+              ]
+            },
+            {
+              "title": "Past equivalence",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Na"
+                  ],
+                  "n": 8
+                },
+                {
+                  "mol": [
+                    "OH"
+                  ],
+                  "n": 2
+                }
+              ]
+            }
           ]
         }
       ],
@@ -64,16 +193,20 @@
         "kind": "key",
         "text": "At the equivalence point, moles of titrant added and moles of analyte are in the ratio of the balanced equation. They are equal only when that ratio is 1 : 1."
       },
-      "covers": ["4.6.A.1"]
+      "covers": [
+        "4.6.A.1"
+      ]
     },
     {
       "heading": "The end point: making the equivalence point visible",
-      "body": "<p>You cannot see moles, so a titration needs an observable signal. The <b>end point</b> is the point at which a property of the solution changes in a way you can observe, most often a color. A well-designed titration makes the end point fall at, or extremely close to, the equivalence point, so that the volume at the end point can be used as the volume at equivalence.</p><ul><li><b>Acid–base indicators</b> are weak acids whose two forms have different colors. Phenolphthalein is colorless in acidic solution and turns pink once the solution becomes slightly basic, so in a titration of an acid with NaOH the first lasting faint pink marks the end point. Only a few drops are used, so the indicator consumes a negligible amount of titrant. (Choosing the right indicator for a given titration is part of topic 8.5.)</li><li><b>Self-indicating titrants</b>: in a permanganate titration, MnO<sub>4</sub><sup>−</sup> is deep purple while its product Mn<sup>2+</sup> is nearly colorless. As long as analyte remains, each drop is decolorized. The first drop in excess has nothing to react with and leaves a lasting pale pink: that is the end point.</li><li><b>Instruments</b>: a pH meter or a conductivity probe can show the equivalence point as a sudden change on a graph.</li></ul><p>Keep the two terms distinct. The equivalence point is a theoretical amount; the end point is an experimental observation used to estimate it. If the indicator changed color too early or too late, the end point would miss the equivalence point and the result would carry an error.</p>",
+      "body": "<p>You cannot see moles, so a titration needs an observable signal. The <b>end point</b> is what you actually see: the moment an observable signal, usually a color, changes. A well-designed titration makes the end point fall at, or extremely close to, the equivalence point, so that the volume at the end point can be used as the volume at equivalence.</p><ul><li><b>Acid–base indicators</b> are weak acids whose two forms have different colors. Phenolphthalein is colorless in acidic solution and turns pink once the solution becomes slightly basic, so in a titration of an acid with NaOH the first lasting faint pink marks the end point. Only a few drops are used, so the indicator consumes a negligible amount of titrant. (Choosing the right indicator for a given titration is part of topic 8.5.)</li><li><b>Self-indicating titrants</b>: in a permanganate titration, MnO<sub>4</sub><sup>−</sup> is deep purple while its product Mn<sup>2+</sup> is nearly colorless. As long as analyte remains, each drop is decolorized. The first drop in excess has nothing to react with and leaves a lasting pale pink: that is the end point.</li><li><b>Instruments</b>: a pH meter or a conductivity probe can show the equivalence point as a sudden change on a graph.</li></ul><p>Keep the two terms distinct. The equivalence point is a theoretical amount; the end point is an experimental observation used to estimate it. If the indicator changed color too early or too late, the end point would miss the equivalence point and the result would carry an error.</p>",
       "callout": {
         "kind": "tip",
         "text": "Stop at the first color that lasts for about 30 seconds of swirling. A color that fades means some analyte was still there to react."
       },
-      "covers": ["4.6.A.1"]
+      "covers": [
+        "4.6.A.1"
+      ]
     },
     {
       "heading": "Graphing a titration",
@@ -84,18 +217,129 @@
           "alt": "pH versus volume of 0.100 M NaOH added to 25.00 mL of 0.100 M HCl. The pH starts at 1.00, rises slowly to 1.95 at 20 mL and 2.69 at 24 mL, jumps almost vertically through 7.00 at 25.00 mL (the equivalence point) to about 11.0 at 25.5 mL, and then levels off near 12.5 at 50 mL.",
           "xLabel": "Volume of NaOH added (mL)",
           "yLabel": "pH",
-          "x": { "min": 0, "max": 50, "ticks": [0, 10, 20, 30, 40, 50] },
-          "y": { "min": 0, "max": 14, "ticks": [0, 2, 4, 6, 8, 10, 12, 14] },
+          "x": {
+            "min": 0,
+            "max": 50,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
           "series": [
-            { "name": "pH", "pts": [[0, 1.0], [5, 1.18], [10, 1.37], [15, 1.6], [20, 1.95], [22, 2.19], [24, 2.69], [24.5, 3.0], [24.9, 3.7], [25, 7.0], [25.1, 10.3], [25.5, 11.0], [26, 11.29], [28, 11.75], [30, 11.96], [35, 12.22], [40, 12.36], [45, 12.46], [50, 12.52]], "mode": "line" }
+            {
+              "name": "pH",
+              "pts": [
+                [
+                  0,
+                  1.0
+                ],
+                [
+                  5,
+                  1.18
+                ],
+                [
+                  10,
+                  1.37
+                ],
+                [
+                  15,
+                  1.6
+                ],
+                [
+                  20,
+                  1.95
+                ],
+                [
+                  22,
+                  2.19
+                ],
+                [
+                  24,
+                  2.69
+                ],
+                [
+                  24.5,
+                  3.0
+                ],
+                [
+                  24.9,
+                  3.7
+                ],
+                [
+                  25,
+                  7.0
+                ],
+                [
+                  25.1,
+                  10.3
+                ],
+                [
+                  25.5,
+                  11.0
+                ],
+                [
+                  26,
+                  11.29
+                ],
+                [
+                  28,
+                  11.75
+                ],
+                [
+                  30,
+                  11.96
+                ],
+                [
+                  35,
+                  12.22
+                ],
+                [
+                  40,
+                  12.36
+                ],
+                [
+                  45,
+                  12.46
+                ],
+                [
+                  50,
+                  12.52
+                ]
+              ],
+              "mode": "line"
+            }
           ],
           "marks": [
-            { "x": 25, "y": 7.0, "text": "equivalence point" }
+            {
+              "x": 25,
+              "y": 7.0,
+              "text": "equivalence point"
+            }
           ],
           "grid": true
         }
       ],
-      "covers": ["4.6.A.1"]
+      "covers": [
+        "4.6.A.1"
+      ]
     },
     {
       "heading": "The calculation, step by step",
@@ -104,12 +348,16 @@
         "kind": "exam",
         "text": "Free-response titration answers earn credit for the setup: show the subtraction of buret readings, M × V with V in liters, the mole ratio from the balanced equation, and division by the analyte's own volume."
       },
-      "covers": ["4.6.A.1"]
+      "covers": [
+        "4.6.A.1"
+      ]
     },
     {
       "heading": "Redox titrations",
       "body": "<p>A titration does not have to be acid–base. Any reaction that is specific, fast and complete will do, and redox reactions often are. The most common one on the exam uses potassium permanganate in acidic solution to measure iron(II):</p><p>MnO<sub>4</sub><sup>−</sup>(aq) + 5 Fe<sup>2+</sup>(aq) + 8 H<sup>+</sup>(aq) → Mn<sup>2+</sup>(aq) + 5 Fe<sup>3+</sup>(aq) + 4 H<sub>2</sub>O(l)</p><p>Why the 1 : 5 ratio? Manganese goes from +7 in MnO<sub>4</sub><sup>−</sup> to +2 in Mn<sup>2+</sup>, gaining 5 electrons, while each Fe<sup>2+</sup> loses only 1 electron becoming Fe<sup>3+</sup>. Electrons lost must equal electrons gained, so one MnO<sub>4</sub><sup>−</sup> oxidizes five Fe<sup>2+</sup> (balancing redox equations is topic 4.9). At the equivalence point, moles of Fe<sup>2+</sup> = 5 × moles of MnO<sub>4</sub><sup>−</sup> added.</p><p>The calculation is the same four steps; only the mole ratio comes from a redox equation. Permanganate is its own indicator: the purple color disappears as long as Fe<sup>2+</sup> remains, and the first lasting pale pink shows that MnO<sub>4</sub><sup>−</sup> is in slight excess. Other redox titrants work the same way (for example permanganate with oxalate, 2 MnO<sub>4</sub><sup>−</sup> : 5 C<sub>2</sub>O<sub>4</sub><sup>2−</sup>); the question will give you the balanced equation.</p>",
-      "covers": ["4.6.A.1"]
+      "covers": [
+        "4.6.A.1"
+      ]
     },
     {
       "heading": "Procedural errors: trace them through the calculation",
@@ -118,19 +366,53 @@
         {
           "type": "table",
           "alt": "Effects of procedural errors. Overshooting the end point: titrant volume too large, analyte result too high. Buret rinsed with water: titrant diluted, volume too large, result too high. Air bubble in buret tip that escapes: recorded volume too large, result too high. Stopping before the end point: volume too small, result too low. Pipet wet with water: fewer moles of analyte delivered, less titrant needed, result too low. Extra water added to the flask: no change in moles, no effect.",
-          "headers": ["Error", "Effect on recorded titrant volume", "Calculated amount or concentration of analyte"],
+          "headers": [
+            "Error",
+            "Effect on recorded titrant volume",
+            "Calculated amount or concentration of analyte"
+          ],
           "rows": [
-            ["Titrant added past the end point (overshooting)", "Too large", "Too high"],
-            ["Buret rinsed with water, not titrant (titrant diluted)", "Too large", "Too high"],
-            ["Air bubble in buret tip pushed out during the titration", "Too large (bubble's volume counted as liquid)", "Too high"],
-            ["Stopping at a color that fades (before the end point)", "Too small", "Too low"],
-            ["Pipet wet with water (less analyte delivered)", "Too small", "Too low"],
-            ["Analyte solution splashed out of the flask", "Too small", "Too low"],
-            ["Extra water added to the flask", "No change (moles of analyte unchanged)", "No effect"]
+            [
+              "Titrant added past the end point (overshooting)",
+              "Too large",
+              "Too high"
+            ],
+            [
+              "Buret rinsed with water, not titrant (titrant diluted)",
+              "Too large",
+              "Too high"
+            ],
+            [
+              "Air bubble in buret tip pushed out during the titration",
+              "Too large (bubble's volume counted as liquid)",
+              "Too high"
+            ],
+            [
+              "Stopping at a color that fades (before the end point)",
+              "Too small",
+              "Too low"
+            ],
+            [
+              "Pipet wet with water (less analyte delivered)",
+              "Too small",
+              "Too low"
+            ],
+            [
+              "Analyte solution splashed out of the flask",
+              "Too small",
+              "Too low"
+            ],
+            [
+              "Extra water added to the flask",
+              "No change (moles of analyte unchanged)",
+              "No effect"
+            ]
           ]
         }
       ],
-      "covers": ["4.6.A.1"]
+      "covers": [
+        "4.6.A.1"
+      ]
     }
   ],
   "equations": [
@@ -140,7 +422,10 @@
       "meaning": "n<sub>titrant</sub> moles of titrant added (mol); M<sub>titrant</sub> its molarity (mol/L); V<sub>final</sub> and V<sub>initial</sub> the buret readings, converted to liters",
       "why": "<p>A buret is a measuring tube that reads from 0 at the top downward, so each reading tells you how much liquid has left the buret since it was at the 0 mark. The liquid that went into the flask during the titration is therefore the difference between the reading at the end and the reading at the start: V = V<sub>final</sub> − V<sub>initial</sub>.</p><p>Molarity is moles per liter, so every liter of titrant carries M moles; V liters carry M × V moles. That is the whole reason a titrant must be a standard solution: if M is known accurately, a volume measurement becomes a mole count. With volumes in mL, M × V gives millimoles, which is a convenient check.</p>",
       "when": "Use for the titrant delivered from a buret, with the volume as the difference of the readings in liters. M must be the concentration of the species that reacts (for Ba(OH)<sub>2</sub>, [OH<sup>−</sup>] is twice the molarity of the compound if you work with OH<sup>−</sup>).",
-      "forms": ["V<sub>titrant</sub> = n<sub>titrant</sub> / M<sub>titrant</sub>", "M<sub>titrant</sub> = n<sub>titrant</sub> / V<sub>titrant</sub>"],
+      "forms": [
+        "V<sub>titrant</sub> = n<sub>titrant</sub> / M<sub>titrant</sub>",
+        "M<sub>titrant</sub> = n<sub>titrant</sub> / V<sub>titrant</sub>"
+      ],
       "setups": [
         {
           "situation": "<p><b>From buret readings.</b> A buret of 0.1050 M NaOH reads 0.45 mL at the start and 23.80 mL at the end point. How many moles of NaOH were added?</p>",
@@ -170,25 +455,90 @@
           "alt": "Millimoles versus volume of 0.100 M NaOH added to 2.50 mmol of HCl. HCl remaining falls in a straight line from 2.50 mmol at 0 mL to 0 at 25.00 mL and stays at 0 afterward. Excess OH minus is 0 up to 25.00 mL and then rises in a straight line to 2.50 mmol at 50.00 mL.",
           "xLabel": "Volume of NaOH added (mL)",
           "yLabel": "Amount (mmol)",
-          "x": { "min": 0, "max": 50, "ticks": [0, 10, 20, 30, 40, 50] },
-          "y": { "min": 0, "max": 3, "ticks": [0, 0.5, 1, 1.5, 2, 2.5, 3] },
+          "x": {
+            "min": 0,
+            "max": 50,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 3,
+            "ticks": [
+              0,
+              0.5,
+              1,
+              1.5,
+              2,
+              2.5,
+              3
+            ]
+          },
           "series": [
-            { "name": "HCl remaining", "pts": [[0, 2.5], [25, 0], [50, 0]], "mode": "line" },
-            { "name": "Excess OH<sup>−</sup>", "pts": [[0, 0], [25, 0], [50, 2.5]], "mode": "line", "dash": true }
+            {
+              "name": "HCl remaining",
+              "pts": [
+                [
+                  0,
+                  2.5
+                ],
+                [
+                  25,
+                  0
+                ],
+                [
+                  50,
+                  0
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Excess OH<sup>−</sup>",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  25,
+                  0
+                ],
+                [
+                  50,
+                  2.5
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
           ],
           "marks": [
-            { "x": 25, "y": 0, "text": "equivalence, 25.00 mL" }
+            {
+              "x": 25,
+              "y": 0,
+              "text": "equivalence, 25.00 mL"
+            }
           ],
           "grid": true
         }
       ],
       "when": "Use at the equivalence point (taken as the end point in calculations) for a titration reaction that goes to completion. V<sub>analyte</sub> is the volume of the sample you pipetted, not the total volume in the flask. Use M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub> only for 1 : 1 reactions.",
-      "forms": ["V<sub>titrant</sub> = n<sub>analyte</sub> × (t / a) / M<sub>titrant</sub>", "M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub> (1 : 1 only)"],
+      "forms": [
+        "V<sub>titrant</sub> = n<sub>analyte</sub> × (t / a) / M<sub>titrant</sub>",
+        "M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub> (1 : 1 only)"
+      ],
       "setups": [
         {
           "situation": "<p><b>1 : 1 acid–base.</b> 20.00 mL of HCl requires 18.40 mL of 0.1000 M NaOH. What is [HCl]?</p>",
           "setup": "n(HCl) = n(NaOH) = (0.1000 mol/L)(0.01840 L) = 1.840 × 10<sup>−3</sup> mol; M = 1.840 × 10<sup>−3</sup> mol ÷ 0.02000 L",
-          "result": "[HCl] = 0.0920 M"
+          "result": "[HCl] = 0.09200 M"
         },
         {
           "situation": "<p><b>Diprotic acid, 1 : 2.</b> 25.00 mL of H<sub>2</sub>SO<sub>4</sub> requires 31.40 mL of 0.1014 M NaOH. H<sub>2</sub>SO<sub>4</sub> + 2 NaOH → Na<sub>2</sub>SO<sub>4</sub> + 2 H<sub>2</sub>O. What is [H<sub>2</sub>SO<sub>4</sub>]?</p>",
@@ -203,12 +553,12 @@
         {
           "situation": "<p><b>Redox, 1 : 5.</b> 25.00 mL of an Fe<sup>2+</sup> solution requires 15.20 mL of 0.02000 M KMnO<sub>4</sub>. MnO<sub>4</sub><sup>−</sup> + 5 Fe<sup>2+</sup> + 8 H<sup>+</sup> → Mn<sup>2+</sup> + 5 Fe<sup>3+</sup> + 4 H<sub>2</sub>O. What is [Fe<sup>2+</sup>]?</p>",
           "setup": "n(MnO<sub>4</sub><sup>−</sup>) = (0.02000)(0.01520) = 3.040 × 10<sup>−4</sup> mol; n(Fe<sup>2+</sup>) = 5 × 3.040 × 10<sup>−4</sup> = 1.520 × 10<sup>−3</sup> mol; M = 1.520 × 10<sup>−3</sup> ÷ 0.02500 L",
-          "result": "[Fe<sup>2+</sup>] = 0.0608 M"
+          "result": "[Fe<sup>2+</sup>] = 0.06080 M"
         },
         {
           "situation": "<p><b>A diluted sample.</b> 10.00 mL of vinegar is diluted to 100.0 mL. A 25.00 mL portion of the diluted solution requires 20.85 mL of 0.1000 M NaOH (1 : 1 with acetic acid). What is the acetic acid concentration in the original vinegar?</p>",
-          "setup": "n(CH<sub>3</sub>COOH) = (0.1000)(0.02085) = 2.085 × 10<sup>−3</sup> mol; diluted M = 2.085 × 10<sup>−3</sup> ÷ 0.02500 L = 0.0834 M; original = 0.0834 M × (100.0 mL / 10.00 mL)",
-          "result": "0.834 M acetic acid in the vinegar"
+          "setup": "n(CH<sub>3</sub>COOH) = (0.1000)(0.02085) = 2.085 × 10<sup>−3</sup> mol; diluted M = 2.085 × 10<sup>−3</sup> ÷ 0.02500 L = 0.08340 M; original = 0.08340 M × (100.0 mL / 10.00 mL)",
+          "result": "0.8340 M acetic acid in the vinegar"
         }
       ]
     },
@@ -218,12 +568,15 @@
       "meaning": "n<sub>analyte</sub> moles of analyte from the titration (mol); M<sub>m</sub> molar mass of the analyte (g/mol); m<sub>analyte</sub> its mass (g); m<sub>sample</sub> mass of the whole sample weighed (g)",
       "why": "<p>The titration gives one thing: moles of analyte. Everything else comes from the definition of molar mass, the mass of one mole, which links mass and moles (M<sub>m</sub> = m/n). If you know the identity of the analyte, multiply its moles by its molar mass to get its mass, then compare that mass with the mass of the whole sample for a mass percent (a tablet is not pure iron, so the iron is only part of it).</p><p>If you weighed a pure but unknown substance, you know its mass and the titration gives its moles, so dividing mass by moles gives its molar mass, which can identify it. Notice which quantity is in the denominator: an error that inflates the moles shrinks the molar mass.</p>",
       "when": "The moles must come from the equivalence-point condition with the correct mole ratio. For a molar mass, the sample must be pure and every gram weighed must reach the flask. For a mass percent, use the mass of the entire sample that was dissolved.",
-      "forms": ["n<sub>analyte</sub> = m<sub>analyte</sub> / M<sub>m</sub>", "m<sub>sample</sub> = m<sub>analyte</sub> ÷ (mass % / 100%)"],
+      "forms": [
+        "n<sub>analyte</sub> = m<sub>analyte</sub> / M<sub>m</sub>",
+        "m<sub>sample</sub> = m<sub>analyte</sub> ÷ (mass % / 100%)"
+      ],
       "setups": [
         {
           "situation": "<p><b>Molar mass of an unknown monoprotic acid.</b> 0.3120 g of a pure acid HA requires 25.60 mL of 0.1000 M NaOH. HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O</p>",
           "setup": "n(HA) = n(NaOH) = (0.1000)(0.02560) = 2.560 × 10<sup>−3</sup> mol; M<sub>m</sub> = 0.3120 g ÷ 2.560 × 10<sup>−3</sup> mol",
-          "result": "M<sub>m</sub> = 122 g/mol"
+          "result": "M<sub>m</sub> = 121.9 g/mol"
         },
         {
           "situation": "<p><b>Molar mass of a diprotic acid.</b> 0.2250 g of a pure acid H<sub>2</sub>A requires 30.00 mL of 0.1000 M NaOH to reach its second equivalence point. H<sub>2</sub>A + 2 OH<sup>−</sup> → A<sup>2−</sup> + 2 H<sub>2</sub>O</p>",
@@ -233,7 +586,7 @@
         {
           "situation": "<p><b>Mass percent from a redox titration.</b> A 0.8000 g iron tablet is dissolved in acid, and the Fe<sup>2+</sup> requires 21.45 mL of 0.02000 M KMnO<sub>4</sub> (1 MnO<sub>4</sub><sup>−</sup> : 5 Fe<sup>2+</sup>). What is the mass percent of iron?</p>",
           "setup": "n(MnO<sub>4</sub><sup>−</sup>) = (0.02000)(0.02145) = 4.290 × 10<sup>−4</sup> mol; n(Fe) = 5 × 4.290 × 10<sup>−4</sup> = 2.145 × 10<sup>−3</sup> mol; m(Fe) = 2.145 × 10<sup>−3</sup> × 55.85 = 0.1198 g; % = 0.1198 ÷ 0.8000 × 100%",
-          "result": "15.0% Fe"
+          "result": "14.97% Fe"
         },
         {
           "situation": "<p><b>Planning a standardization.</b> About what mass of KHP (KHC<sub>8</sub>H<sub>4</sub>O<sub>4</sub>, 204.22 g/mol, a monoprotic acid) should be weighed so that about 25 mL of roughly 0.10 M NaOH is needed?</p>",
@@ -244,24 +597,57 @@
     }
   ],
   "terms": [
-    { "term": "titration", "def": "A procedure in which a solution of known concentration is added to a sample until the reaction between them is stoichiometrically complete, in order to find the amount of a substance in the sample." },
-    { "term": "analyte", "def": "The substance whose amount or concentration is being determined; usually in the flask." },
-    { "term": "titrant", "def": "The solution of accurately known concentration added from the buret; it reacts specifically and completely with the analyte." },
-    { "term": "standard solution", "def": "A solution whose concentration is known accurately, used as a titrant." },
-    { "term": "equivalence point", "def": "The point at which the titrant added has reacted with all of the analyte, in the exact mole ratio of the balanced equation." },
-    { "term": "end point", "def": "The point at which an observable change (usually an indicator's color change) occurs; used to estimate the equivalence point." },
-    { "term": "indicator", "def": "A substance added in small amount whose color changes near the equivalence point, such as phenolphthalein (colorless in acid, pink in base)." },
-    { "term": "buret", "def": "A graduated tube with a stopcock that delivers a measured volume of titrant; read from the top down to 0.01 mL." },
-    { "term": "volumetric pipet", "def": "Glassware that delivers one exact volume of liquid, such as 25.00 mL of the analyte solution." },
-    { "term": "standardization", "def": "Titrating a solution against a precisely weighed pure substance (such as KHP) to determine the solution's exact concentration." },
-    { "term": "self-indicating titrant", "def": "A titrant, such as purple MnO<sub>4</sub><sup>−</sup>, whose own color shows the end point because its product is nearly colorless." }
+    {
+      "term": "titration",
+      "def": "A procedure in which a solution of known concentration is added to a sample until the reaction between them is stoichiometrically complete, in order to find the amount of a substance in the sample."
+    },
+    {
+      "term": "analyte",
+      "def": "The substance whose amount or concentration is being determined; usually in the flask."
+    },
+    {
+      "term": "titrant",
+      "def": "The solution of accurately known concentration added from the buret; it reacts specifically and completely with the analyte."
+    },
+    {
+      "term": "standard solution",
+      "def": "A solution whose concentration is known accurately, used as a titrant."
+    },
+    {
+      "term": "equivalence point",
+      "def": "The point at which the titrant added has reacted with all of the analyte, in the exact mole ratio of the balanced equation."
+    },
+    {
+      "term": "end point",
+      "def": "The point at which an observable change (usually an indicator's color change) occurs; used to estimate the equivalence point."
+    },
+    {
+      "term": "indicator",
+      "def": "A substance added in small amount whose color changes near the equivalence point, such as phenolphthalein (colorless in acid, pink in base)."
+    },
+    {
+      "term": "buret",
+      "def": "A graduated tube with a stopcock that delivers a measured volume of titrant; read from the top down to 0.01 mL."
+    },
+    {
+      "term": "volumetric pipet",
+      "def": "Glassware that delivers one exact volume of liquid, such as 25.00 mL of the analyte solution."
+    },
+    {
+      "term": "standardization",
+      "def": "Titrating a solution against a precisely weighed pure substance (such as KHP) to determine the solution's exact concentration."
+    },
+    {
+      "term": "self-indicating titrant",
+      "def": "A titrant, such as purple MnO<sub>4</sub><sup>−</sup>, whose own color shows the end point because its product is nearly colorless."
+    }
   ],
   "examples": [
     {
       "title": "Standardizing a NaOH solution with KHP",
       "problem": "<p>A student weighs 0.5105 g of potassium hydrogen phthalate, KHC<sub>8</sub>H<sub>4</sub>O<sub>4</sub> (KHP, 204.22 g/mol), dissolves it in about 50 mL of water and titrates it with a NaOH solution of unknown concentration. KHP is monoprotic: HC<sub>8</sub>H<sub>4</sub>O<sub>4</sub><sup>−</sup> + OH<sup>−</sup> → C<sub>8</sub>H<sub>4</sub>O<sub>4</sub><sup>2−</sup> + H<sub>2</sub>O. The buret reads 1.20 mL at the start and 25.85 mL at the phenolphthalein end point. Calculate the molarity of the NaOH.</p>",
       "steps": [
-        "<p><b>What do I know, and what plays which role?</b> KHP is the analyte (known mass, so known moles); NaOH is the titrant whose concentration we want. The relationship that connects them is the mole ratio at the equivalence point, 1 : 1.</p>",
+        "<p><b>What do I know, and what plays which role?</b> This is a <b>standardization</b>, so the roles are turned around: the accurately known quantity is the mass of pure KHP in the flask, and the unknown is the concentration of the NaOH in the buret. Once it is found, the NaOH becomes a standard solution for later titrations. The relationship that connects them is the mole ratio at the equivalence point, 1 : 1.</p>",
         "<p>Moles of KHP from its mass: n = 0.5105 g ÷ 204.22 g/mol = 2.4998 × 10<sup>−3</sup> mol.</p>",
         "<p>At the equivalence point, n(OH<sup>−</sup>) = n(KHP) × (1/1) = 2.4998 × 10<sup>−3</sup> mol.</p>",
         "<p>Volume of NaOH delivered: 25.85 mL − 1.20 mL = 24.65 mL = 0.02465 L.</p>",
@@ -289,10 +675,10 @@
         "<p>Moles of titrant: n(MnO<sub>4</sub><sup>−</sup>) = 0.02000 mol/L × 0.02145 L = 4.290 × 10<sup>−4</sup> mol.</p>",
         "<p>Mole ratio from the redox equation (each MnO<sub>4</sub><sup>−</sup> gains 5 electrons; each Fe<sup>2+</sup> loses 1): n(Fe<sup>2+</sup>) = 4.290 × 10<sup>−4</sup> × 5 = 2.145 × 10<sup>−3</sup> mol.</p>",
         "<p>Mass of iron: 2.145 × 10<sup>−3</sup> mol × 55.85 g/mol = 0.1198 g.</p>",
-        "<p><b>(a)</b> Mass percent = 0.1198 g ÷ 0.8000 g × 100% = 14.97%, which rounds to 15.0%.</p>",
+        "<p><b>(a)</b> Mass percent = 0.1198 g ÷ 0.8000 g × 100% = 14.97% (four significant figures, like every measurement given).</p>",
         "<p><b>(b)</b> Before the equivalence point every MnO<sub>4</sub><sup>−</sup> added is reduced by Fe<sup>2+</sup> to nearly colorless Mn<sup>2+</sup>, so the purple disappears. Once all the Fe<sup>2+</sup> is used up, the next drop of MnO<sub>4</sub><sup>−</sup> has nothing to react with and its color remains: the end point.</p>"
       ],
-      "answer": "(a) 15.0% Fe; (b) excess MnO<sub>4</sub><sup>−</sup> stays purple-pink only once no Fe<sup>2+</sup> is left to reduce it."
+      "answer": "(a) 14.97% Fe; (b) excess MnO<sub>4</sub><sup>−</sup> stays purple-pink only once no Fe<sup>2+</sup> is left to reduce it."
     },
     {
       "title": "Justifying the effect of an error",
@@ -307,14 +693,38 @@
     }
   ],
   "mistakes": [
-    { "wrong": "Using the final buret reading as the volume of titrant added.", "right": "Volume delivered = final reading − initial reading." },
-    { "wrong": "Using M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub> for every titration.", "right": "It holds only for a 1 : 1 mole ratio. Go through moles and the coefficients from the balanced equation." },
-    { "wrong": "Dividing the moles of analyte by the titrant volume or by the total volume in the flask.", "right": "Divide by the volume of the original analyte sample that was pipetted." },
-    { "wrong": "The end point and the equivalence point are the same thing by definition.", "right": "The equivalence point is where stoichiometric amounts have reacted; the end point is the observed color change used to estimate it." },
-    { "wrong": "At the equivalence point the moles of acid equal the moles of base.", "right": "They are in the ratio of the balanced equation; equal only for a 1 : 1 reaction (not for H<sub>2</sub>SO<sub>4</sub> + 2 NaOH)." },
-    { "wrong": "Adding water to the flask dilutes the analyte, so the result is too low.", "right": "Water adds no moles of analyte; the volume of titrant needed and the result are unchanged." },
-    { "wrong": "Stating the direction of an error without reasoning.", "right": "Trace it: physical change → recorded volume (or moles in the flask) → calculated quantity." },
-    { "wrong": "Recording buret readings to one decimal place, such as 23.8 mL.", "right": "Estimate one digit beyond the smallest marking: 23.80 mL." }
+    {
+      "wrong": "Using the final buret reading as the volume of titrant added.",
+      "right": "Volume delivered = final reading − initial reading."
+    },
+    {
+      "wrong": "Using M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub> for every titration.",
+      "right": "It holds only for a 1 : 1 mole ratio. Go through moles and the coefficients from the balanced equation."
+    },
+    {
+      "wrong": "Dividing the moles of analyte by the titrant volume or by the total volume in the flask.",
+      "right": "Divide by the volume of the original analyte sample that was pipetted."
+    },
+    {
+      "wrong": "The end point and the equivalence point are the same thing by definition.",
+      "right": "The equivalence point is where stoichiometric amounts have reacted; the end point is the observed color change used to estimate it."
+    },
+    {
+      "wrong": "At the equivalence point the moles of acid equal the moles of base.",
+      "right": "They are in the ratio of the balanced equation; equal only for a 1 : 1 reaction (not for H<sub>2</sub>SO<sub>4</sub> + 2 NaOH)."
+    },
+    {
+      "wrong": "Adding water to the flask dilutes the analyte, so the result is too low.",
+      "right": "Water adds no moles of analyte; the volume of titrant needed and the result are unchanged."
+    },
+    {
+      "wrong": "Stating the direction of an error without reasoning.",
+      "right": "Trace it: physical change → recorded volume (or moles in the flask) → calculated quantity."
+    },
+    {
+      "wrong": "Recording buret readings to one decimal place, such as 23.8 mL.",
+      "right": "Estimate one digit beyond the smallest marking: 23.80 mL."
+    }
   ],
   "details": [
     "A buret reads 0.00 mL at the top and its numbers increase downward; read the bottom of the meniscus at eye level.",
@@ -329,7 +739,9 @@
     "An error that makes the calculated moles of analyte too high makes a calculated molar mass (mass ÷ moles) too low.",
     "An air bubble in the buret tip that escapes during the titration makes the recorded volume larger than the volume of liquid actually delivered.",
     "Concordant trials (agreeing within about 0.10 mL) are averaged; a first rough trial is often used only to locate the end point.",
-    "The titrant must react specifically (only with the analyte) and quantitatively (completely, in the ratio of the balanced equation)."
+    "The titrant must react specifically (only with the analyte) and quantitatively (completely, in the ratio of the balanced equation).",
+    "In a standardization the unknown is the titrant's own concentration (M = moles ÷ volume), so an error that makes the recorded titrant volume too large makes the calculated titrant molarity too low: always trace the error to the quantity actually asked for.",
+    "Rinsing the Erlenmeyer flask with analyte solution (instead of water) leaves extra analyte in it, so more titrant is needed and the calculated analyte amount is too high."
   ],
   "exam": "<p>Titration appears in both sections. Multiple-choice questions give titrant concentration and volume and ask for the analyte's concentration or moles, often with a 1 : 2 or 1 : 5 ratio to catch M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub>; others show a particle diagram and ask which one represents the equivalence point, or ask what happens to the result after a procedural error. Free-response questions frequently describe a lab: \"Calculate the molarity of the NaOH,\" \"Calculate the mass percent of iron,\" \"Determine the molar mass of the acid,\" followed by \"The student overshoots the end point. Will the calculated value be greater than, less than or equal to the actual value? Justify.\" Earn the calculation points by showing V = final − initial, n = M × V with V in liters, the mole ratio, and division by the correct volume or mass. Earn the justification point by connecting the error to the recorded volume (or to the moles of analyte present) and then to the calculated quantity. You may also be asked to identify the equivalence point on a graph or to sketch one with labeled axes.</p>",
   "checks": [
@@ -403,6 +815,136 @@
         "More NaOH does increase the calculated moles, but molar mass = mass ÷ moles, so larger moles make the molar mass smaller, not larger.",
         "Correct. Overshooting makes the recorded NaOH volume and therefore the calculated moles of acid too large; dividing the fixed mass by a larger number of moles gives a molar mass that is too low.",
         "The mass is unchanged, but the moles in the denominator are overestimated, so the result does change."
+      ]
+    },
+    {
+      "q": "<p>A 20.00 mL sample of HCl(aq) is titrated with 0.150 M NaOH(aq). The pH measured during the titration is shown in the graph. What is the concentration of the HCl?</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "pH versus volume of 0.150 M NaOH added to 20.00 mL of HCl. The pH starts near 0.9, rises slowly to about 2.4 at 15 mL, jumps almost vertically at 16.00 mL, and levels off near 12.6 by 32 mL.",
+          "xLabel": "Volume of NaOH added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 32,
+            "ticks": [
+              0,
+              4,
+              8,
+              12,
+              16,
+              20,
+              24,
+              28,
+              32
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "name": "pH",
+              "pts": [
+                [
+                  0,
+                  0.92
+                ],
+                [
+                  4,
+                  1.12
+                ],
+                [
+                  8,
+                  1.37
+                ],
+                [
+                  12,
+                  1.73
+                ],
+                [
+                  14,
+                  2.05
+                ],
+                [
+                  15,
+                  2.37
+                ],
+                [
+                  15.5,
+                  2.68
+                ],
+                [
+                  15.9,
+                  3.38
+                ],
+                [
+                  16,
+                  7.0
+                ],
+                [
+                  16.1,
+                  10.62
+                ],
+                [
+                  16.5,
+                  11.31
+                ],
+                [
+                  17,
+                  11.61
+                ],
+                [
+                  18,
+                  11.9
+                ],
+                [
+                  20,
+                  12.18
+                ],
+                [
+                  24,
+                  12.44
+                ],
+                [
+                  28,
+                  12.57
+                ],
+                [
+                  32,
+                  12.66
+                ]
+              ],
+              "mode": "line"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "choices": [
+        "0.0600 M",
+        "0.120 M",
+        "0.150 M",
+        "0.188 M"
+      ],
+      "answer": 1,
+      "rationales": [
+        "This uses 8.00 mL, half the equivalence volume. The equivalence point is the middle of the steep jump, at 16.00 mL, where all the HCl has reacted.",
+        "Correct. The steep jump is centered at 16.00 mL. n(NaOH) = 0.150 mol/L × 0.01600 L = 2.40 × 10<sup>−3</sup> mol = n(HCl) (1 : 1), and 2.40 × 10<sup>−3</sup> mol ÷ 0.02000 L = 0.120 M.",
+        "This assumes the acid and base have the same concentration. That would be true only if the equivalence volume equaled the 20.00 mL sample volume; it is 16.00 mL.",
+        "This puts the volumes upside down (0.150 × 20.00 ÷ 16.00). Less base than acid volume was needed, so the acid must be less concentrated than the base, not more."
       ]
     }
   ],

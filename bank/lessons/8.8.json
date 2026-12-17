@@ -1,0 +1,1406 @@
+{
+  "kind": "lesson",
+  "topic": "8.8",
+  "minutes": 35,
+  "hook": "One drop of concentrated hydrochloric acid in a glass of pure water drops the pH by several units. The same drop in a glass of blood barely moves it from 7.40, which is lucky, because a change of a few tenths of a unit would be life-threatening. What is in blood (and in many lab solutions) that soaks up acid and base, and how does it work?",
+  "goals": [
+    "Identify a buffer from its components: large amounts of both members of a weak conjugate acid–base pair",
+    "Write the net ionic equations for the reactions of a buffer with added H<sub>3</sub>O<sup>+</sup> and with added OH<sup>−</sup>",
+    "Explain, at the particle level, why the pH of a buffer changes only slightly when a small amount of strong acid or base is added",
+    "Determine the amounts of the buffer components after a strong acid or base is added",
+    "Describe how to prepare a buffer, including by partly neutralizing a weak acid with a strong base or a weak base with a strong acid"
+  ],
+  "builds": [
+    "8.3",
+    "8.4",
+    "8.7"
+  ],
+  "sections": [
+    {
+      "heading": "The problem: water has nothing to resist with",
+      "body": "<p>Pure water at 25 °C contains only 1.0 × 10<sup>−7</sup> M H<sub>3</sub>O<sup>+</sup> and 1.0 × 10<sup>−7</sup> M OH<sup>−</sup>. Add 0.010 mol of HCl to 1.0 L of it and [H<sub>3</sub>O<sup>+</sup>] jumps to 0.010 M, a hundred-thousand-fold increase: the pH falls from 7.00 to 2.00. Add 0.010 mol of NaOH instead and the pH rises to 12.00. Nothing in the water reacts with the added ions, so every one of them stays in solution and counts toward the pH.</p><p>A <b>buffer</b> is a solution that <b>resists a change in pH</b> when a small amount of strong acid or strong base is added. The table compares pure water with an acetic acid–acetate buffer receiving exactly the same additions: the water's pH moves by 5 units, the buffer's by about 0.02.</p><p>The buffer is not magic and it does not stop the pH from changing entirely. It works because it contains particles that <b>react with</b> the added H<sub>3</sub>O<sup>+</sup> or OH<sup>−</sup> and convert them into something much weaker. The rest of this lesson is about those particles and those reactions.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "pH of 1.0 L of solution before and after adding 0.010 mol of strong acid or base. Pure water: starts at 7.00; after 0.010 mol HCl, 2.00; after 0.010 mol NaOH, 12.00. Buffer with 0.50 mol CH3COOH and 0.50 mol CH3COO−: starts at 4.74; after HCl, 4.73; after NaOH, 4.76.",
+          "headers": [
+            "1.0 L of …",
+            "Starting pH",
+            "After 0.010 mol HCl",
+            "After 0.010 mol NaOH"
+          ],
+          "rows": [
+            [
+              "pure water",
+              "7.00",
+              "2.00",
+              "12.00"
+            ],
+            [
+              "buffer: 0.50 mol CH<sub>3</sub>COOH + 0.50 mol CH<sub>3</sub>COO<sup>−</sup>",
+              "4.74",
+              "4.73",
+              "4.76"
+            ]
+          ],
+          "caption": "Same additions, very different results. (The buffer pH values come from topic 8.9; you will not be asked to calculate a pH change like this.)"
+        }
+      ],
+      "covers": []
+    },
+    {
+      "heading": "What a buffer is made of",
+      "body": "<p>A buffer contains <b>large amounts of both members of a conjugate acid–base pair</b>: a weak acid and its conjugate base (or a weak base and its conjugate acid). Each member has a job:</p><ul><li>the <b>acid member</b> (HA) is there to react with any OH<sup>−</sup> that is added;</li><li>the <b>base member</b> (A<sup>−</sup>) is there to react with any H<sub>3</sub>O<sup>+</sup> that is added.</li></ul><p>Common buffer pairs: CH<sub>3</sub>COOH/CH<sub>3</sub>COO<sup>−</sup> (usually made from acetic acid and sodium acetate), NH<sub>4</sub><sup>+</sup>/NH<sub>3</sub> (ammonium chloride and ammonia), H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup> (two sodium phosphate salts), and H<sub>2</sub>CO<sub>3</sub>/HCO<sub>3</sub><sup>−</sup>, the main buffer of blood. The spectator ions that come with the salts (Na<sup>+</sup>, Cl<sup>−</sup>, K<sup>+</sup>) play no part.</p><p>Three conditions follow from the jobs:</p><ol><li><b>Both members must be present.</b> A weak acid alone (left box in the figure) has almost no A<sup>−</sup>, so it has nothing to react with added acid.</li><li><b>The pair must be weak.</b> A strong acid with its salt, such as HCl with NaCl (middle box), is not a buffer: Cl<sup>−</sup> is the conjugate base of a strong acid, so it is far too weak a base to take a proton from H<sub>3</sub>O<sup>+</sup> (topic 8.6). Added acid simply adds to the H<sub>3</sub>O<sup>+</sup> already there.</li><li><b>Both amounts must be large</b> compared with the amount of acid or base that will be added, and not too different from each other. In practice that means the pH of the buffer is within about one unit of the pK<sub>a</sub> of the weak acid, where both forms are abundant (topic 8.7).</li></ol>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Three solution boxes; water molecules and Na+ spectator ions are not drawn. Left, weak acid alone: 9 HA molecules, 1 H3O+ ion and 1 A− ion, so almost no base member. Middle, HCl with NaCl: 4 H3O+ ions and 8 Cl− ions; Cl− cannot accept protons. Right, a buffer: 6 HA molecules and 6 A− ions, large amounts of both members.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 1.0,
+              "tone": 2
+            },
+            "Am": {
+              "label": "A<sup>−</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            },
+            "H3O": {
+              "label": "H<sub>3</sub>O<sup>+</sup>",
+              "size": 0.9,
+              "tone": 4
+            },
+            "OH": {
+              "label": "OH<sup>−</sup>",
+              "size": 0.8,
+              "tone": 5
+            },
+            "Cl": {
+              "label": "Cl<sup>−</sup>",
+              "size": 0.9,
+              "tone": 6
+            }
+          },
+          "boxes": [
+            {
+              "title": "Weak acid alone",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 9
+                },
+                {
+                  "mol": [
+                    "H3O"
+                  ],
+                  "n": 1
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "title": "HCl + NaCl (not a buffer)",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "H3O"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "Cl"
+                  ],
+                  "n": 8
+                }
+              ]
+            },
+            {
+              "title": "Buffer: HA + A<sup>−</sup>",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 6
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 6
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "A buffer = large amounts of a weak acid AND its conjugate base (or a weak base AND its conjugate acid). One member neutralizes added base, the other neutralizes added acid."
+      },
+      "covers": [
+        "8.8.A.1"
+      ]
+    },
+    {
+      "heading": "Adding strong acid: the base member takes the proton",
+      "body": "<p>Suppose a little HCl is added to an acetic acid–acetate buffer. HCl is a strong acid, so what actually arrives is H<sub>3</sub>O<sup>+</sup> (with spectator Cl<sup>−</sup>). The most basic particle present in large amounts is the acetate ion, and it takes the proton:</p><p><b>CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l)</b></p><p>This reaction goes essentially to completion. Its equilibrium constant is the reverse of the acid ionization, K = 1/K<sub>a</sub> = 1/(1.8 × 10<sup>−5</sup>) = 5.6 × 10<sup>4</sup>, a large number (see the equations below). So every H<sub>3</sub>O<sup>+</sup> added is used up, one for one, by an acetate ion.</p><p>What has really happened? A <b>strong</b> acid, which would have stayed completely ionized, has been replaced by an equal number of molecules of a <b>weak</b> acid, which barely ionizes. The particle diagram shows it: two H<sub>3</sub>O<sup>+</sup> ions enter, two A<sup>−</sup> ions become two HA molecules, and the free H<sub>3</sub>O<sup>+</sup> disappears. The buffer now has a little more HA and a little less A<sup>−</sup> than before.</p><p>On the exam you may also write the added acid as H<sup>+</sup>: CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sup>+</sup>(aq) → CH<sub>3</sub>COOH(aq). Both are accepted. What is not accepted is leaving the buffer out (writing only H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O) or splitting acetic acid into ions on the product side: it is a weak acid, so it is written as a molecule.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Before and after adding strong acid to a buffer; water molecules and spectator ions are not drawn. Before: 5 HA molecules, 5 A− ions and 2 added H3O+ ions. After: 7 HA molecules and 3 A− ions, with no free H3O+. Each added H3O+ converted one A− into HA.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 1.0,
+              "tone": 2
+            },
+            "Am": {
+              "label": "A<sup>−</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            },
+            "H3O": {
+              "label": "H<sub>3</sub>O<sup>+</sup>",
+              "size": 0.9,
+              "tone": 4
+            },
+            "OH": {
+              "label": "OH<sup>−</sup>",
+              "size": 0.8,
+              "tone": 5
+            }
+          },
+          "boxes": [
+            {
+              "title": "Buffer + 2 H<sub>3</sub>O<sup>+</sup> added",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 5
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 5
+                },
+                {
+                  "mol": [
+                    "H3O"
+                  ],
+                  "n": 2
+                }
+              ]
+            },
+            {
+              "title": "After reaction",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 7
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 3
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "warning",
+        "text": "Added acid reacts with the BASE member of the buffer (A<sup>−</sup>), not with the acid member. An acid cannot neutralize an acid."
+      },
+      "covers": [
+        "8.8.A.1"
+      ]
+    },
+    {
+      "heading": "Adding strong base: the acid member gives up a proton",
+      "body": "<p>Now add a little NaOH to the same buffer. What arrives is OH<sup>−</sup> (with spectator Na<sup>+</sup>). The most acidic particle present in large amounts is acetic acid, and it gives its proton to the hydroxide ion:</p><p><b>CH<sub>3</sub>COOH(aq) + OH<sup>−</sup>(aq) → CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>2</sub>O(l)</b></p><p>This reaction also goes essentially to completion: K = K<sub>a</sub>/K<sub>w</sub> = (1.8 × 10<sup>−5</sup>)/(1.0 × 10<sup>−14</sup>) = 1.8 × 10<sup>9</sup>. Every OH<sup>−</sup> added is consumed by one acetic acid molecule.</p><p>Again a strong species has been swapped for a weak one: the strong base OH<sup>−</sup> has been replaced by an equal number of acetate ions, a very weak base (K<sub>b</sub> = 5.6 × 10<sup>−10</sup>). The buffer now has a little less HA and a little more A<sup>−</sup>.</p><p>Write the weak acid as a molecule on the reactant side. Writing “H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O” misses the point: in a buffer the proton comes from CH<sub>3</sub>COOH, which is mostly un-ionized.</p><p>Put the two reactions side by side and you can see the whole design of a buffer. Added acid is converted into the buffer's weak acid; added base is converted into the buffer's weak base. Either way, the strong intruder is gone and only the ratio of the pair has shifted a little.</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Before and after adding strong base to a buffer; water molecules and spectator ions are not drawn. Before: 5 HA molecules, 5 A− ions and 2 added OH− ions. After: 3 HA molecules and 7 A− ions, with no free OH−. Each added OH− converted one HA into A−.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 1.0,
+              "tone": 2
+            },
+            "Am": {
+              "label": "A<sup>−</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            },
+            "H3O": {
+              "label": "H<sub>3</sub>O<sup>+</sup>",
+              "size": 0.9,
+              "tone": 4
+            },
+            "OH": {
+              "label": "OH<sup>−</sup>",
+              "size": 0.8,
+              "tone": 5
+            }
+          },
+          "boxes": [
+            {
+              "title": "Buffer + 2 OH<sup>−</sup> added",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 5
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 5
+                },
+                {
+                  "mol": [
+                    "OH"
+                  ],
+                  "n": 2
+                }
+              ]
+            },
+            {
+              "title": "After reaction",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 3
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 7
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "callout": {
+        "kind": "key",
+        "text": "Added H<sub>3</sub>O<sup>+</sup> + base member → acid member + H<sub>2</sub>O. Added OH<sup>−</sup> + acid member → base member + H<sub>2</sub>O. Each reaction is one-to-one and essentially complete."
+      },
+      "covers": [
+        "8.8.A.1"
+      ]
+    },
+    {
+      "heading": "Why the pH changes only slightly (but does change)",
+      "body": "<p>After the buffering reaction, the solution still contains the same weak pair, just in a slightly different ratio. The pH of such a solution is set by that ratio. Rearranging the K<sub>a</sub> expression (topic 8.7):</p><p>[H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × [HA]/[A<sup>−</sup>]</p><p>K<sub>a</sub> does not change, so [H<sub>3</sub>O<sup>+</sup>] changes only as much as the ratio [HA]/[A<sup>−</sup>] changes. When both members are present in large amounts, a small addition barely moves the ratio:</p><ul><li>a buffer with 0.50 mol HA and 0.50 mol A<sup>−</sup> has a ratio of 1.00;</li><li>after 0.010 mol HCl, it has 0.51 mol HA and 0.49 mol A<sup>−</sup>: a ratio of 1.04.</li></ul><p>A 4% change in [H<sub>3</sub>O<sup>+</sup>] is a pH change of about 0.02. In pure water the same acid multiplied [H<sub>3</sub>O<sup>+</sup>] by 100,000.</p><p>The graph makes the comparison visual. Strong acid is added, a little at a time, to 1.0 L of water and to 1.0 L of a buffer containing 0.10 mol of each member. The water's pH plunges with the very first addition. The buffer's pH drifts down slowly, because each H<sub>3</sub>O<sup>+</sup> is converted into HA. Notice the end of the buffer curve: once nearly all 0.10 mol of A<sup>−</sup> has been used up (point X), there is nothing left to react with the added acid, and the pH falls steeply. A buffer resists change only while both members remain; how much it can absorb is its <b>buffer capacity</b> (topic 8.10).</p><p>You will be asked to explain this behavior, not to calculate the size of the pH change; the numbers here are only to show the reason.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "pH versus moles of HCl added to 1.0 L of solution, from 0 to 0.15 mol, assuming no volume change. Pure water (dashed) drops from pH 7.0 to 3.0 after only 0.001 mol and to 2.0 after 0.01 mol, then continues down to 0.8. The buffer with 0.10 mol CH3COOH and 0.10 mol CH3COO− starts at pH 4.74 and falls slowly: 4.66 at 0.01 mol, 4.27 at 0.05 mol, 3.79 at 0.08 mol, then drops steeply near 0.10 mol (point X, pH 2.72) when the acetate is used up, and afterward follows the strong acid.",
+          "xLabel": "HCl added to 1.0 L (mol)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 0.15,
+            "ticks": [
+              0,
+              0.03,
+              0.06,
+              0.09,
+              0.12,
+              0.15
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 8,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8
+            ]
+          },
+          "series": [
+            {
+              "name": "buffer (0.10 mol HA + 0.10 mol A<sup>−</sup>)",
+              "pts": [
+                [
+                  0,
+                  4.74
+                ],
+                [
+                  0.01,
+                  4.66
+                ],
+                [
+                  0.02,
+                  4.57
+                ],
+                [
+                  0.03,
+                  4.48
+                ],
+                [
+                  0.04,
+                  4.38
+                ],
+                [
+                  0.05,
+                  4.27
+                ],
+                [
+                  0.06,
+                  4.14
+                ],
+                [
+                  0.07,
+                  3.99
+                ],
+                [
+                  0.08,
+                  3.79
+                ],
+                [
+                  0.09,
+                  3.48
+                ],
+                [
+                  0.095,
+                  3.21
+                ],
+                [
+                  0.1,
+                  2.72
+                ],
+                [
+                  0.105,
+                  2.25
+                ],
+                [
+                  0.11,
+                  1.99
+                ],
+                [
+                  0.12,
+                  1.7
+                ],
+                [
+                  0.13,
+                  1.52
+                ],
+                [
+                  0.14,
+                  1.4
+                ],
+                [
+                  0.15,
+                  1.3
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "pure water",
+              "pts": [
+                [
+                  0,
+                  7.0
+                ],
+                [
+                  0.0001,
+                  4.0
+                ],
+                [
+                  0.001,
+                  3.0
+                ],
+                [
+                  0.002,
+                  2.7
+                ],
+                [
+                  0.005,
+                  2.3
+                ],
+                [
+                  0.01,
+                  2.0
+                ],
+                [
+                  0.02,
+                  1.7
+                ],
+                [
+                  0.04,
+                  1.4
+                ],
+                [
+                  0.06,
+                  1.22
+                ],
+                [
+                  0.08,
+                  1.1
+                ],
+                [
+                  0.1,
+                  1.0
+                ],
+                [
+                  0.12,
+                  0.92
+                ],
+                [
+                  0.15,
+                  0.82
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.1,
+              "y": 2.72,
+              "text": "X"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "callout": {
+        "kind": "exam",
+        "text": "A full explanation names the reacting species and gives the reason: “The added H<sub>3</sub>O<sup>+</sup> reacts with CH<sub>3</sub>COO<sup>−</sup> to form CH<sub>3</sub>COOH, a weak acid. Because large amounts of both CH<sub>3</sub>COOH and CH<sub>3</sub>COO<sup>−</sup> are present, the ratio [CH<sub>3</sub>COOH]/[CH<sub>3</sub>COO<sup>−</sup>], and so the pH, changes only slightly.”"
+      },
+      "covers": [
+        "8.8.A.1"
+      ]
+    },
+    {
+      "heading": "Buffers built on a weak base, and the buffers of blood",
+      "body": "<p>A weak base with its conjugate acid works exactly the same way. In an ammonia buffer (NH<sub>3</sub> with NH<sub>4</sub>Cl), NH<sub>3</sub> is the base member and NH<sub>4</sub><sup>+</sup> the acid member:</p><ul><li>added acid: <b>NH<sub>3</sub>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → NH<sub>4</sub><sup>+</sup>(aq) + H<sub>2</sub>O(l)</b></li><li>added base: <b>NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq) → NH<sub>3</sub>(aq) + H<sub>2</sub>O(l)</b></li></ul><p>The pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup> is 9.25, so ammonia buffers hold the pH near 9.</p><p>Polyprotic acids give several possible buffers, one for each pK<sub>a</sub>. The H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup> pair (pK<sub>a</sub> 7.21) buffers the inside of cells. In blood, carbonic acid and hydrogen carbonate do the main work:</p><ul><li>added acid: HCO<sub>3</sub><sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → H<sub>2</sub>CO<sub>3</sub>(aq) + H<sub>2</sub>O(l)</li><li>added base: H<sub>2</sub>CO<sub>3</sub>(aq) + OH<sup>−</sup>(aq) → HCO<sub>3</sub><sup>−</sup>(aq) + H<sub>2</sub>O(l)</li></ul><p>Notice that an amphoteric species such as HCO<sub>3</sub><sup>−</sup> or H<sub>2</sub>PO<sub>4</sub><sup>−</sup> can be the base member of one buffer pair and the acid member of another. What matters is which pair is present in large amounts.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Common buffer pairs with their acid member, base member, pKa of the acid member, and buffering reactions. Acetic acid and acetate, pKa 4.74: added acid reacts with CH3COO−, added base with CH3COOH. Carbonic acid and hydrogen carbonate, pKa 6.37: added acid reacts with HCO3−, added base with H2CO3. Dihydrogen phosphate and hydrogen phosphate, pKa 7.21: added acid reacts with HPO4 2−, added base with H2PO4−. Ammonium and ammonia, pKa 9.25: added acid reacts with NH3, added base with NH4+.",
+          "headers": [
+            "Acid member",
+            "Base member",
+            "pK<sub>a</sub> (25 °C)",
+            "Reacts with added H<sub>3</sub>O<sup>+</sup>",
+            "Reacts with added OH<sup>−</sup>"
+          ],
+          "rows": [
+            [
+              "CH<sub>3</sub>COOH",
+              "CH<sub>3</sub>COO<sup>−</sup>",
+              "4.74",
+              "CH<sub>3</sub>COO<sup>−</sup>",
+              "CH<sub>3</sub>COOH"
+            ],
+            [
+              "H<sub>2</sub>CO<sub>3</sub>",
+              "HCO<sub>3</sub><sup>−</sup>",
+              "6.37",
+              "HCO<sub>3</sub><sup>−</sup>",
+              "H<sub>2</sub>CO<sub>3</sub>"
+            ],
+            [
+              "H<sub>2</sub>PO<sub>4</sub><sup>−</sup>",
+              "HPO<sub>4</sub><sup>2−</sup>",
+              "7.21",
+              "HPO<sub>4</sub><sup>2−</sup>",
+              "H<sub>2</sub>PO<sub>4</sub><sup>−</sup>"
+            ],
+            [
+              "NH<sub>4</sub><sup>+</sup>",
+              "NH<sub>3</sub>",
+              "9.25",
+              "NH<sub>3</sub>",
+              "NH<sub>4</sub><sup>+</sup>"
+            ]
+          ],
+          "caption": "The base member always handles added acid; the acid member always handles added base. Each buffer works best within about one unit of its pK<sub>a</sub>."
+        }
+      ],
+      "covers": [
+        "8.8.A.1"
+      ]
+    },
+    {
+      "heading": "Making a buffer",
+      "body": "<p>There are two ways to get large amounts of both members into one solution.</p><p><b>1. Mix the two members directly.</b> Dissolve a weak acid and a salt of its conjugate base (acetic acid + sodium acetate), or a weak base and a salt of its conjugate acid (NH<sub>3</sub> + NH<sub>4</sub>Cl).</p><p><b>2. Make one member from the other by partial neutralization.</b> Start with a weak acid and add a strong base, but <b>less</b> than enough to react with all of it. The strong base reacts completely (topic 8.4) and turns some HA into A<sup>−</sup>; the rest of the HA is left over:</p><p>0.20 mol CH<sub>3</sub>COOH + 0.10 mol NaOH → 0.10 mol CH<sub>3</sub>COOH left + 0.10 mol CH<sub>3</sub>COO<sup>−</sup> formed</p><p>The same works from the other side: a weak base partly neutralized by a strong acid (0.20 mol NH<sub>3</sub> + 0.10 mol HCl → 0.10 mol NH<sub>3</sub> + 0.10 mol NH<sub>4</sub><sup>+</sup>), or a salt of a weak acid's conjugate base partly protonated by a strong acid (NaF + less HCl gives F<sup>−</sup> + HF).</p><p>The key condition: <b>the strong acid or base must be the limiting reactant.</b> If the moles are equal, all of the weak species is converted, and only one member of the pair remains: a solution of a weak base (or weak acid), not a buffer. If the strong reagent is in excess, the leftover strong acid or base controls the pH. The table sorts several mixtures.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Is it a buffer? Each mixture is in water. 0.20 mol CH3COOH + 0.20 mol NaCH3COO: yes, both members. 0.20 mol HCl + 0.20 mol NaCl: no, HCl is strong and Cl− is not a base. 0.20 mol CH3COOH + 0.10 mol NaOH: yes, 0.10 mol each after reaction. 0.20 mol CH3COOH + 0.20 mol NaOH: no, only 0.20 mol CH3COO− remains. 0.10 mol CH3COOH + 0.20 mol NaOH: no, 0.10 mol excess OH−. 0.20 mol NH3 + 0.10 mol HCl: yes, 0.10 mol NH3 and 0.10 mol NH4+. 0.20 mol NH4Cl + 0.10 mol NaOH: yes, 0.10 mol NH4+ and 0.10 mol NH3. 0.20 mol NaF + 0.10 mol HCl: yes, 0.10 mol F− and 0.10 mol HF.",
+          "headers": [
+            "Mixture",
+            "After any reaction",
+            "Buffer?"
+          ],
+          "rows": [
+            [
+              "0.20 mol CH<sub>3</sub>COOH + 0.20 mol NaCH<sub>3</sub>COO",
+              "0.20 mol HA, 0.20 mol A<sup>−</sup>",
+              "yes"
+            ],
+            [
+              "0.20 mol HCl + 0.20 mol NaCl",
+              "H<sub>3</sub>O<sup>+</sup> and Cl<sup>−</sup> (Cl<sup>−</sup> is not a base)",
+              "no"
+            ],
+            [
+              "0.20 mol CH<sub>3</sub>COOH + 0.10 mol NaOH",
+              "0.10 mol HA, 0.10 mol A<sup>−</sup>",
+              "yes"
+            ],
+            [
+              "0.20 mol CH<sub>3</sub>COOH + 0.20 mol NaOH",
+              "0.20 mol A<sup>−</sup> only",
+              "no (weak base solution)"
+            ],
+            [
+              "0.10 mol CH<sub>3</sub>COOH + 0.20 mol NaOH",
+              "0.10 mol A<sup>−</sup> + 0.10 mol excess OH<sup>−</sup>",
+              "no (strong base sets pH)"
+            ],
+            [
+              "0.20 mol NH<sub>3</sub> + 0.10 mol HCl",
+              "0.10 mol NH<sub>3</sub>, 0.10 mol NH<sub>4</sub><sup>+</sup>",
+              "yes"
+            ],
+            [
+              "0.20 mol NH<sub>4</sub>Cl + 0.10 mol NaOH",
+              "0.10 mol NH<sub>4</sub><sup>+</sup>, 0.10 mol NH<sub>3</sub>",
+              "yes"
+            ],
+            [
+              "0.20 mol NaF + 0.10 mol HCl",
+              "0.10 mol F<sup>−</sup>, 0.10 mol HF",
+              "yes"
+            ]
+          ],
+          "caption": "React any strong acid or base completely first, then ask: are both members of one weak conjugate pair left in large amounts?"
+        }
+      ],
+      "callout": {
+        "kind": "tip",
+        "text": "For any mixture with a strong acid or base: write a before–change–after line in moles, let the strong species react completely, then look at what is left."
+      },
+      "covers": [
+        "8.8.A.1"
+      ]
+    },
+    {
+      "heading": "Seeing a buffer on a titration curve",
+      "body": "<p>You have already met a buffer working, in the titration of a weak acid with a strong base (topic 8.5). As soon as some NaOH has been added, the flask contains both HA and the A<sup>−</sup> made from it: a buffer made by partial neutralization. That is why the weak-acid curve has a long, gently sloping <b>buffer region</b>, centered on the half-equivalence point (pH = pK<sub>a</sub>).</p><p>On the graph, between points B and C (2.5 mL to 22.5 mL, 10% to 90% of the way to equivalence), 20 mL of NaOH raise the pH by less than 2 units. Each drop of OH<sup>−</sup> is consumed by HA, so the ratio changes gradually. Compare the strong acid (dashed curve): HCl and Cl<sup>−</sup> are not a buffer pair, but there is so much H<sub>3</sub>O<sup>+</sup> at first that its pH also changes slowly; then, near equivalence, the H<sub>3</sub>O<sup>+</sup> runs out and the pH shoots up.</p><p>At the equivalence point of the weak-acid titration, all the HA is gone: only A<sup>−</sup> remains, the buffer is finished, and the pH jumps. The buffer region exists only while both members are present.</p>",
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Titration curves for 25.0 mL of 0.100 M acid with 0.100 M NaOH. Acetic acid (solid) starts at pH 2.88; its buffer region runs from point B (2.5 mL, pH 3.80) through the half-equivalence point at 12.5 mL (pH 4.74) to point C (22.5 mL, pH 5.70), rising less than 2 pH units over 20 mL; at 25.0 mL it jumps to 8.72. HCl (dashed) starts at pH 1.00 and jumps through pH 7.00 at 25.0 mL.",
+          "xLabel": "Volume of 0.100 M NaOH added (mL)",
+          "yLabel": "pH",
+          "x": {
+            "min": 0,
+            "max": 50,
+            "ticks": [
+              0,
+              10,
+              20,
+              30,
+              40,
+              50
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 14,
+            "ticks": [
+              0,
+              2,
+              4,
+              6,
+              8,
+              10,
+              12,
+              14
+            ]
+          },
+          "series": [
+            {
+              "name": "acetic acid (weak)",
+              "pts": [
+                [
+                  0,
+                  2.88
+                ],
+                [
+                  1,
+                  3.41
+                ],
+                [
+                  2.5,
+                  3.8
+                ],
+                [
+                  5,
+                  4.14
+                ],
+                [
+                  7.5,
+                  4.38
+                ],
+                [
+                  10,
+                  4.57
+                ],
+                [
+                  12.5,
+                  4.75
+                ],
+                [
+                  15,
+                  4.92
+                ],
+                [
+                  17.5,
+                  5.11
+                ],
+                [
+                  20,
+                  5.35
+                ],
+                [
+                  22,
+                  5.61
+                ],
+                [
+                  22.5,
+                  5.7
+                ],
+                [
+                  23,
+                  5.81
+                ],
+                [
+                  24,
+                  6.13
+                ],
+                [
+                  24.5,
+                  6.44
+                ],
+                [
+                  24.9,
+                  7.14
+                ],
+                [
+                  25,
+                  8.72
+                ],
+                [
+                  25.1,
+                  10.3
+                ],
+                [
+                  25.5,
+                  11.0
+                ],
+                [
+                  26,
+                  11.29
+                ],
+                [
+                  27,
+                  11.59
+                ],
+                [
+                  28,
+                  11.75
+                ],
+                [
+                  30,
+                  11.96
+                ],
+                [
+                  35,
+                  12.22
+                ],
+                [
+                  40,
+                  12.36
+                ],
+                [
+                  45,
+                  12.46
+                ],
+                [
+                  50,
+                  12.52
+                ]
+              ],
+              "mode": "curve"
+            },
+            {
+              "name": "HCl (strong)",
+              "pts": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  2.5,
+                  1.09
+                ],
+                [
+                  5,
+                  1.18
+                ],
+                [
+                  7.5,
+                  1.27
+                ],
+                [
+                  10,
+                  1.37
+                ],
+                [
+                  12.5,
+                  1.48
+                ],
+                [
+                  15,
+                  1.6
+                ],
+                [
+                  17.5,
+                  1.75
+                ],
+                [
+                  20,
+                  1.95
+                ],
+                [
+                  22,
+                  2.19
+                ],
+                [
+                  23,
+                  2.38
+                ],
+                [
+                  24,
+                  2.69
+                ],
+                [
+                  24.5,
+                  3
+                ],
+                [
+                  24.9,
+                  3.7
+                ],
+                [
+                  25,
+                  7
+                ],
+                [
+                  25.1,
+                  10.3
+                ],
+                [
+                  25.5,
+                  11
+                ],
+                [
+                  26,
+                  11.29
+                ],
+                [
+                  27,
+                  11.59
+                ],
+                [
+                  28,
+                  11.75
+                ],
+                [
+                  30,
+                  11.96
+                ],
+                [
+                  35,
+                  12.22
+                ],
+                [
+                  40,
+                  12.36
+                ],
+                [
+                  45,
+                  12.46
+                ],
+                [
+                  50,
+                  12.52
+                ]
+              ],
+              "mode": "curve",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 2.5,
+              "y": 3.8,
+              "text": "B"
+            },
+            {
+              "x": 22.5,
+              "y": 5.7,
+              "text": "C"
+            }
+          ],
+          "grid": true
+        }
+      ],
+      "covers": [
+        "8.8.A.1"
+      ]
+    },
+    {
+      "heading": "The limits of a buffer",
+      "body": "<p>Two facts keep you from overestimating what a buffer can do:</p><ul><li><b>It can run out.</b> Each A<sup>−</sup> can neutralize one H<sub>3</sub>O<sup>+</sup>, and each HA one OH<sup>−</sup>. When the member that reacts is used up, the next addition of acid or base is not neutralized and the pH changes sharply (point X in the graph of section 5). The amount a buffer can absorb is its capacity, and it depends on the amounts of HA and A<sup>−</sup> present (topic 8.10).</li><li><b>It does not hold the pH exactly.</b> Each addition shifts the ratio a little, so the pH drifts a little. The pH change is small, not zero.</li></ul><p>Diluting a buffer with water is a special case. Both members are diluted by the same factor, so their ratio, and therefore the pH, stays essentially the same. But each milliliter now contains fewer moles of HA and A<sup>−</sup>, so a given volume of the diluted buffer can absorb less acid or base before it fails.</p>",
+      "callout": {
+        "kind": "warning",
+        "text": "“A buffer keeps the pH constant” is wrong on the exam. Say that the pH changes only slightly, and say why."
+      },
+      "covers": [
+        "8.8.A.1"
+      ]
+    }
+  ],
+  "equations": [
+    {
+      "name": "Bookkeeping for a buffering reaction",
+      "eq": "Added acid: n(A<sup>−</sup>, after) = n(A<sup>−</sup>) − n(H<sub>3</sub>O<sup>+</sup>, added), n(HA, after) = n(HA) + n(H<sub>3</sub>O<sup>+</sup>, added). Added base: n(HA, after) = n(HA) − n(OH<sup>−</sup>, added), n(A<sup>−</sup>, after) = n(A<sup>−</sup>) + n(OH<sup>−</sup>, added)",
+      "meaning": "n = amount in moles (or millimoles) of each species in the whole solution; n(H<sub>3</sub>O<sup>+</sup>, added) and n(OH<sup>−</sup>, added) are the moles of strong acid or strong base added (for a monoprotic strong acid or a hydroxide that gives one OH<sup>−</sup> per formula unit)",
+      "why": "<p>Each buffering reaction is a 1 : 1 proton transfer, A<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HA + H<sub>2</sub>O or HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O, and each goes essentially to completion. So the logic is the same as any limiting-reactant problem from Unit 4: the added strong acid or base is the limiting reactant (as long as the buffer has not run out), it is used up completely, and every mole of it converts exactly one mole of one buffer member into the other.</p><p>That is why one member goes down by the added amount and the other goes up by exactly the same amount: protons are only moved, never lost. A useful check is that the <b>total</b> n(HA) + n(A<sup>−</sup>) never changes; it is the number of particles of the weak acid in either form.</p><p>Work in moles, not concentrations, because the volume changes when a solution is added; both members are always in the same volume, so their mole ratio equals their concentration ratio. The before–change–after table in the figure is the standard layout.</p>",
+      "figures": [
+        {
+          "type": "table",
+          "alt": "Before–change–after table for adding 0.010 mol HCl to a buffer with 0.050 mol CH3COOH and 0.050 mol CH3COO−. Reaction CH3COO− + H3O+ → CH3COOH + H2O. Before: 0.050 mol CH3COO−, 0.010 mol H3O+, 0.050 mol CH3COOH. Change: −0.010, −0.010, +0.010. After: 0.040 mol CH3COO−, about 0 H3O+, 0.060 mol CH3COOH.",
+          "headers": [
+            "Amount",
+            "CH<sub>3</sub>COO<sup>−</sup>",
+            "+ H<sub>3</sub>O<sup>+</sup>",
+            "→ CH<sub>3</sub>COOH",
+            "+ H<sub>2</sub>O"
+          ],
+          "rows": [
+            [
+              "Before (mol)",
+              "0.050",
+              "0.010",
+              "0.050",
+              "—"
+            ],
+            [
+              "Change (mol)",
+              "−0.010",
+              "−0.010",
+              "+0.010",
+              "—"
+            ],
+            [
+              "After (mol)",
+              "0.040",
+              "≈ 0",
+              "0.060",
+              "—"
+            ]
+          ],
+          "caption": "The total, 0.050 + 0.050 = 0.040 + 0.060 = 0.100 mol, is unchanged: the proton only moved."
+        }
+      ],
+      "when": "Whenever a strong acid or strong base is added to a solution containing a weak conjugate pair, as long as the added amount is less than the amount of the member it reacts with. If it is more, that member is used up, the buffer is destroyed, and the excess strong acid or base remains. It describes the amounts after the reaction; calculating the resulting pH change is not required in this topic.",
+      "forms": [
+        "maximum strong acid the buffer can neutralize = n(A<sup>−</sup>)",
+        "maximum strong base the buffer can neutralize = n(HA)",
+        "n(HA) + n(A<sup>−</sup>) = constant"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A buffer contains 0.050 mol CH<sub>3</sub>COOH and 0.050 mol CH<sub>3</sub>COO<sup>−</sup>. 0.010 mol HCl is added. Find the amounts afterward.</p>",
+          "setup": "CH<sub>3</sub>COO<sup>−</sup>: 0.050 − 0.010; CH<sub>3</sub>COOH: 0.050 + 0.010",
+          "result": "0.040 mol CH<sub>3</sub>COO<sup>−</sup> and 0.060 mol CH<sub>3</sub>COOH; still a buffer"
+        },
+        {
+          "situation": "<p>The same original buffer (0.050 mol of each member) receives 0.020 mol NaOH instead.</p>",
+          "setup": "CH<sub>3</sub>COOH: 0.050 − 0.020; CH<sub>3</sub>COO<sup>−</sup>: 0.050 + 0.020",
+          "result": "0.030 mol CH<sub>3</sub>COOH and 0.070 mol CH<sub>3</sub>COO<sup>−</sup>"
+        },
+        {
+          "situation": "<p>100.0 mL of a buffer is 0.200 M in HA and 0.150 M in A<sup>−</sup>. 5.0 mL of 1.00 M HCl is added. Find the millimoles of each member afterward.</p>",
+          "setup": "n(HA) = 100.0 mL × 0.200 M = 20.0 mmol; n(A<sup>−</sup>) = 100.0 mL × 0.150 M = 15.0 mmol; n(H<sub>3</sub>O<sup>+</sup>) = 5.0 mL × 1.00 M = 5.0 mmol; A<sup>−</sup>: 15.0 − 5.0; HA: 20.0 + 5.0",
+          "result": "10.0 mmol A<sup>−</sup> and 25.0 mmol HA (in 105.0 mL)"
+        },
+        {
+          "situation": "<p>An ammonia buffer contains 0.12 mol NH<sub>3</sub> and 0.08 mol NH<sub>4</sub><sup>+</sup>. 0.03 mol NaOH is added. Which member reacts, and what are the amounts afterward?</p>",
+          "setup": "NH<sub>4</sub><sup>+</sup> + OH<sup>−</sup> → NH<sub>3</sub> + H<sub>2</sub>O; NH<sub>4</sub><sup>+</sup>: 0.08 − 0.03; NH<sub>3</sub>: 0.12 + 0.03",
+          "result": "NH<sub>4</sub><sup>+</sup> reacts; 0.05 mol NH<sub>4</sub><sup>+</sup> and 0.15 mol NH<sub>3</sub>"
+        },
+        {
+          "situation": "<p>A buffer has 0.030 mol HA and 0.050 mol A<sup>−</sup>. What is the most HCl it can neutralize, and the most NaOH?</p>",
+          "setup": "HCl reacts with A<sup>−</sup>: limit = n(A<sup>−</sup>); NaOH reacts with HA: limit = n(HA)",
+          "result": "0.050 mol HCl; 0.030 mol NaOH (it has more protection against acid)"
+        },
+        {
+          "situation": "<p>0.060 mol HCl is added to a buffer containing 0.050 mol CH<sub>3</sub>COOH and 0.050 mol CH<sub>3</sub>COO<sup>−</sup>. Is it still a buffer?</p>",
+          "setup": "CH<sub>3</sub>COO<sup>−</sup> available 0.050 mol &lt; 0.060 mol H<sub>3</sub>O<sup>+</sup>; all acetate reacts; excess H<sub>3</sub>O<sup>+</sup> = 0.060 − 0.050",
+          "result": "No: 0.100 mol CH<sub>3</sub>COOH and 0.010 mol excess H<sub>3</sub>O<sup>+</sup>; the strong acid now sets the pH"
+        }
+      ]
+    },
+    {
+      "name": "Making a buffer by partial neutralization",
+      "eq": "weak acid + strong base: n(A<sup>−</sup>) = n(OH<sup>−</sup>), n(HA, left) = n(HA, initial) − n(OH<sup>−</sup>); a buffer forms only if 0 &lt; n(OH<sup>−</sup>) &lt; n(HA, initial)",
+      "meaning": "n(HA, initial) = moles of weak acid at the start; n(OH<sup>−</sup>) = moles of strong base added; n(A<sup>−</sup>) = moles of conjugate base formed. The mirror image holds for a weak base B with a strong acid: n(BH<sup>+</sup>) = n(H<sub>3</sub>O<sup>+</sup>), n(B, left) = n(B, initial) − n(H<sub>3</sub>O<sup>+</sup>)",
+      "why": "<p>A strong base reacts completely with a weak acid: HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O, K = K<sub>a</sub>/K<sub>w</sub>, a very large number for any weak acid. So this is a limiting-reactant problem. If the OH<sup>−</sup> is the limiting reactant, all of it is consumed, it makes exactly that many moles of A<sup>−</sup>, and the HA it did not reach is left over. The result contains both members of the pair, which is a buffer.</p><p>The condition comes straight from the three possible outcomes. If n(OH<sup>−</sup>) &lt; n(HA), both HA and A<sup>−</sup> remain: buffer. If n(OH<sup>−</sup>) = n(HA), all the HA is converted and only A<sup>−</sup> remains: one member, not a buffer (this is the equivalence point of a titration). If n(OH<sup>−</sup>) &gt; n(HA), only A<sup>−</sup> and excess OH<sup>−</sup> remain: the strong base sets the pH.</p><p>Choosing n(OH<sup>−</sup>) = ½ n(HA) gives equal amounts of both members, the half-equivalence point, where the buffer has pH = pK<sub>a</sub> and equal protection against acid and base.</p>",
+      "when": "For a weak acid with a strong base, or a weak base with a strong acid (or a salt such as NaF or NH<sub>4</sub>Cl with a strong acid or base that converts part of it). It does not work with a strong acid and a strong base: they produce only water and spectator ions. The amounts must be large enough that the buffer can do its job.",
+      "forms": [
+        "n(OH<sup>−</sup>) needed for a chosen ratio r = n(A<sup>−</sup>)/n(HA): n(OH<sup>−</sup>) = n(HA, initial) × r/(1 + r)",
+        "n(OH<sup>−</sup>) for equal amounts = ½ n(HA, initial)",
+        "volume of base = n(OH<sup>−</sup>)/M(base)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>0.10 mol CH<sub>3</sub>COOH is mixed with 0.050 mol NaOH. What is in the solution after reaction?</p>",
+          "setup": "n(A<sup>−</sup>) = 0.050 mol; n(HA) = 0.10 − 0.050",
+          "result": "0.050 mol CH<sub>3</sub>COOH and 0.050 mol CH<sub>3</sub>COO<sup>−</sup>: a buffer with equal amounts"
+        },
+        {
+          "situation": "<p>What volume of 0.500 M NaOH must be added to 100.0 mL of 0.400 M acetic acid to make a buffer with equal moles of acid and conjugate base?</p>",
+          "setup": "n(HA) = 0.1000 L × 0.400 M = 0.0400 mol; n(OH<sup>−</sup>) = ½ × 0.0400 = 0.0200 mol; V = 0.0200 mol/0.500 M",
+          "result": "V = 0.0400 L = 40.0 mL"
+        },
+        {
+          "situation": "<p>A student mixes 50.0 mL of 0.20 M NH<sub>3</sub> with 25.0 mL of 0.20 M HCl. Is the result a buffer?</p>",
+          "setup": "n(NH<sub>3</sub>) = 50.0 mL × 0.20 M = 10.0 mmol; n(H<sub>3</sub>O<sup>+</sup>) = 25.0 mL × 0.20 M = 5.0 mmol; NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O",
+          "result": "Yes: 5.0 mmol NH<sub>3</sub> and 5.0 mmol NH<sub>4</sub><sup>+</sup>"
+        },
+        {
+          "situation": "<p>0.30 mol of a weak acid HA is to be converted into a buffer with twice as much A<sup>−</sup> as HA. How many moles of NaOH are needed?</p>",
+          "setup": "x/(0.30 − x) = 2 → x = 0.60 − 2x → 3x = 0.60",
+          "result": "x = 0.20 mol NaOH (leaving 0.10 mol HA and 0.20 mol A<sup>−</sup>)"
+        },
+        {
+          "situation": "<p>0.30 mol NaF (F<sup>−</sup> is the conjugate base of weak HF) is mixed with 0.10 mol HCl. What forms?</p>",
+          "setup": "F<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HF + H<sub>2</sub>O; F<sup>−</sup>: 0.30 − 0.10; HF: 0 + 0.10",
+          "result": "0.20 mol F<sup>−</sup> and 0.10 mol HF: a buffer"
+        },
+        {
+          "situation": "<p>25.0 mL of 0.100 M HCOOH is mixed with 25.0 mL of 0.100 M NaOH. Is it a buffer?</p>",
+          "setup": "n(HA) = 2.50 mmol; n(OH<sup>−</sup>) = 2.50 mmol: equal",
+          "result": "No: only 2.50 mmol HCOO<sup>−</sup> remains (a weak base solution, pH above 7)"
+        }
+      ]
+    },
+    {
+      "name": "Why the ratio, not the amount added, sets the pH change",
+      "eq": "[H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × n(HA)/n(A<sup>−</sup>)",
+      "meaning": "K<sub>a</sub> of the weak acid member (unitless); n(HA) and n(A<sup>−</sup>) the moles of the two members in the same solution (their ratio equals the concentration ratio); [H<sub>3</sub>O<sup>+</sup>] in M",
+      "why": "<p>Start from K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA] and solve for [H<sub>3</sub>O<sup>+</sup>]: [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × [HA]/[A<sup>−</sup>]. Both members are in the same volume V, so [HA]/[A<sup>−</sup>] = (n(HA)/V)/(n(A<sup>−</sup>)/V) = n(HA)/n(A<sup>−</sup>): the volume cancels.</p><p>This explains the buffer in one line. K<sub>a</sub> is constant, so [H<sub>3</sub>O<sup>+</sup>] can change only if the ratio changes. Adding acid moves a small number of moles from A<sup>−</sup> to HA; if both amounts are large, the ratio barely moves, and [H<sub>3</sub>O<sup>+</sup>] barely moves. If the amounts are small, the same addition changes the ratio a lot. And because the volume cancels, diluting the buffer changes neither the ratio nor [H<sub>3</sub>O<sup>+</sup>].</p><p>This relationship, written with logarithms, is the Henderson–Hasselbalch equation of topic 8.9. In this topic it is used only to see <i>why</i> the change is small; calculating the pH change of a buffer is not assessed.</p>",
+      "when": "For a solution that contains substantial amounts of both members of a weak conjugate pair (a buffer). It does not apply to a weak acid alone, a conjugate base alone, or a mixture with excess strong acid or base; use the methods of topics 8.2–8.4 for those.",
+      "forms": [
+        "n(HA)/n(A<sup>−</sup>) = [H<sub>3</sub>O<sup>+</sup>]/K<sub>a</sub>",
+        "factor by which [H<sub>3</sub>O<sup>+</sup>] changes = (new ratio)/(old ratio)"
+      ],
+      "setups": [
+        {
+          "situation": "<p>A buffer with 0.50 mol HA and 0.50 mol A<sup>−</sup> receives 0.010 mol HCl. By what factor does [H<sub>3</sub>O<sup>+</sup>] change?</p>",
+          "setup": "old ratio = 0.50/0.50 = 1.00; new ratio = 0.51/0.49 = 1.04; factor = 1.04/1.00",
+          "result": "[H<sub>3</sub>O<sup>+</sup>] rises by only 4% (pH 4.74 → 4.73 for acetic acid)"
+        },
+        {
+          "situation": "<p>A much smaller buffer, 0.010 mol HA and 0.010 mol A<sup>−</sup>, receives 0.005 mol HCl. By what factor does [H<sub>3</sub>O<sup>+</sup>] change?</p>",
+          "setup": "new ratio = (0.010 + 0.005)/(0.010 − 0.005) = 0.015/0.005 = 3.0; factor = 3.0/1.00",
+          "result": "[H<sub>3</sub>O<sup>+</sup>] triples (pH drops by about 0.48): small amounts give poor resistance"
+        },
+        {
+          "situation": "<p>The 0.50 mol/0.50 mol buffer receives 0.010 mol NaOH instead. Find the new ratio n(HA)/n(A<sup>−</sup>) and the change in [H<sub>3</sub>O<sup>+</sup>].</p>",
+          "setup": "new ratio = 0.49/0.51 = 0.96",
+          "result": "[H<sub>3</sub>O<sup>+</sup>] falls by about 4% (pH 4.74 → 4.76)"
+        },
+        {
+          "situation": "<p>A buffer of 0.20 M CH<sub>3</sub>COOH and 0.20 M CH<sub>3</sub>COO<sup>−</sup> is diluted to twice its volume with water. What happens to [H<sub>3</sub>O<sup>+</sup>]?</p>",
+          "setup": "n(HA)/n(A<sup>−</sup>) is unchanged by adding water; [H<sub>3</sub>O<sup>+</sup>] = (1.8 × 10<sup>−5</sup>) × 1.0",
+          "result": "[H<sub>3</sub>O<sup>+</sup>] stays 1.8 × 10<sup>−5</sup> M (pH 4.74); only the capacity per milliliter decreases"
+        }
+      ]
+    },
+    {
+      "name": "Why the buffering reactions go to completion",
+      "eq": "A<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HA + H<sub>2</sub>O: K = 1/K<sub>a</sub>;   HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O: K = K<sub>a</sub>/K<sub>w</sub> = 1/K<sub>b</sub>",
+      "meaning": "K<sub>a</sub> of the weak acid member, K<sub>b</sub> of the weak base member, K<sub>w</sub> = 1.0 × 10<sup>−14</sup> at 25 °C (all unitless on the AP exam)",
+      "why": "<p>The reaction of the base member with H<sub>3</sub>O<sup>+</sup> is the ionization of HA written backward: HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup> has constant K<sub>a</sub>, so the reverse has constant 1/K<sub>a</sub> (Unit 7: reversing a reaction inverts K). For any weak acid K<sub>a</sub> is small, so 1/K<sub>a</sub> is large: the reaction lies far to the right.</p><p>The reaction of the acid member with OH<sup>−</sup> is the sum of two reactions: HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup> (K<sub>a</sub>) and H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> ⇌ 2 H<sub>2</sub>O (1/K<sub>w</sub>). Adding reactions multiplies their constants: K = K<sub>a</sub>/K<sub>w</sub>, which is huge because K<sub>w</sub> is so small. Since K<sub>a</sub>K<sub>b</sub> = K<sub>w</sub>, this equals 1/K<sub>b</sub>, the reverse of the base reaction of A<sup>−</sup>.</p><p>These large K values are why we write the buffering reactions with a single arrow and treat them as complete. They also explain why the pair must be <i>weak</i>: for Cl<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HCl + H<sub>2</sub>O, K = 1/K<sub>a</sub>(HCl), which is tiny because K<sub>a</sub> of HCl is enormous. Cl<sup>−</sup> does not react, so HCl/Cl<sup>−</sup> cannot buffer.</p>",
+      "when": "For any weak conjugate pair at a known temperature (K<sub>w</sub> = 1.0 × 10<sup>−14</sup> only at 25 °C). The large K means essentially complete reaction for the amounts used in buffers.",
+      "forms": [
+        "K(acid added) = 1/K<sub>a</sub>",
+        "K(base added) = K<sub>a</sub>/K<sub>w</sub> = 1/K<sub>b</sub>"
+      ],
+      "setups": [
+        {
+          "situation": "<p>Find K for CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → CH<sub>3</sub>COOH + H<sub>2</sub>O (K<sub>a</sub> = 1.8 × 10<sup>−5</sup>).</p>",
+          "setup": "K = 1/(1.8 × 10<sup>−5</sup>)",
+          "result": "K = 5.6 × 10<sup>4</sup>: essentially complete"
+        },
+        {
+          "situation": "<p>Find K for CH<sub>3</sub>COOH + OH<sup>−</sup> → CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O at 25 °C.</p>",
+          "setup": "K = K<sub>a</sub>/K<sub>w</sub> = (1.8 × 10<sup>−5</sup>)/(1.0 × 10<sup>−14</sup>)",
+          "result": "K = 1.8 × 10<sup>9</sup>"
+        },
+        {
+          "situation": "<p>Find K for NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O, given K<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 5.6 × 10<sup>−10</sup>.</p>",
+          "setup": "K = 1/K<sub>a</sub>(NH<sub>4</sub><sup>+</sup>) = 1/(5.6 × 10<sup>−10</sup>)",
+          "result": "K = 1.8 × 10<sup>9</sup>"
+        },
+        {
+          "situation": "<p>Find K for NH<sub>4</sub><sup>+</sup> + OH<sup>−</sup> → NH<sub>3</sub> + H<sub>2</sub>O, given K<sub>b</sub>(NH<sub>3</sub>) = 1.8 × 10<sup>−5</sup>.</p>",
+          "setup": "K = 1/K<sub>b</sub> = 1/(1.8 × 10<sup>−5</sup>)",
+          "result": "K = 5.6 × 10<sup>4</sup>"
+        },
+        {
+          "situation": "<p>Why can Cl<sup>−</sup> not buffer against acid? Take K<sub>a</sub> of HCl to be at least 1 × 10<sup>6</sup>.</p>",
+          "setup": "K = 1/K<sub>a</sub>(HCl) ≤ 1/(1 × 10<sup>6</sup>)",
+          "result": "K ≤ 1 × 10<sup>−6</sup>: Cl<sup>−</sup> essentially does not react with H<sub>3</sub>O<sup>+</sup>"
+        }
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "buffer",
+      "def": "A solution containing large amounts of both members of a weak conjugate acid–base pair, which changes pH only slightly when a small amount of strong acid or strong base is added."
+    },
+    {
+      "term": "acid member (of a buffer)",
+      "def": "The weak acid of the pair (HA, NH<sub>4</sub><sup>+</sup>, H<sub>2</sub>PO<sub>4</sub><sup>−</sup>); it reacts with added OH<sup>−</sup>."
+    },
+    {
+      "term": "base member (of a buffer)",
+      "def": "The weak base of the pair (A<sup>−</sup>, NH<sub>3</sub>, HPO<sub>4</sub><sup>2−</sup>); it reacts with added H<sub>3</sub>O<sup>+</sup>."
+    },
+    {
+      "term": "conjugate acid–base pair",
+      "def": "Two species that differ by exactly one H<sup>+</sup>, such as CH<sub>3</sub>COOH/CH<sub>3</sub>COO<sup>−</sup> or NH<sub>4</sub><sup>+</sup>/NH<sub>3</sub>."
+    },
+    {
+      "term": "net ionic equation",
+      "def": "An equation showing only the species that change, with strong electrolytes written as ions, weak acids and bases written as molecules (or ions as they exist), and spectator ions omitted."
+    },
+    {
+      "term": "partial neutralization",
+      "def": "Adding less strong base than weak acid (or less strong acid than weak base) so that some of the weak species is converted to its conjugate and some is left, producing a buffer."
+    },
+    {
+      "term": "spectator ion",
+      "def": "An ion present in the solution that takes no part in the reaction, such as Na<sup>+</sup> from NaOH or Cl<sup>−</sup> from HCl."
+    },
+    {
+      "term": "buffer region",
+      "def": "The gently sloping part of a weak acid–strong base (or weak base–strong acid) titration curve before the equivalence point, where both members of the pair are present."
+    },
+    {
+      "term": "buffer capacity",
+      "def": "The amount of strong acid or strong base a buffer can neutralize before its pH changes significantly; it depends on the amounts of the two members (topic 8.10)."
+    }
+  ],
+  "examples": [
+    {
+      "title": "A formate buffer responds to acid and to base (free-response style)",
+      "problem": "<p>A buffer is made from formic acid, HCOOH (K<sub>a</sub> = 1.8 × 10<sup>−4</sup>), and sodium formate, HCOONa, in roughly equal amounts. (a) Write the net ionic equation for the reaction that occurs when a small amount of HCl is added. (b) Write the net ionic equation for the reaction that occurs when a small amount of NaOH is added. (c) Explain why the pH of the buffer changes only slightly in (a).</p>",
+      "steps": [
+        "<p>Identify the members. The acid member is HCOOH (a weak acid, written as a molecule). The base member is HCOO<sup>−</sup>; Na<sup>+</sup> is a spectator.</p>",
+        "<p>(a) HCl supplies H<sub>3</sub>O<sup>+</sup>. Acid reacts with the <i>base</i> member: <b>HCOO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → HCOOH(aq) + H<sub>2</sub>O(l)</b>. (Writing H<sup>+</sup> in place of H<sub>3</sub>O<sup>+</sup>, without the water, is also acceptable.)</p>",
+        "<p>(b) NaOH supplies OH<sup>−</sup>. Base reacts with the <i>acid</i> member: <b>HCOOH(aq) + OH<sup>−</sup>(aq) → HCOO<sup>−</sup>(aq) + H<sub>2</sub>O(l)</b>.</p>",
+        "<p>(c) Claim: the pH decreases only slightly. Evidence: the added H<sub>3</sub>O<sup>+</sup> is consumed by reaction (a), which goes essentially to completion (K = 1/K<sub>a</sub> = 5.6 × 10<sup>3</sup>). Reasoning: the strong acid is replaced by an equal amount of HCOOH, a weak acid that ionizes only slightly. Because large amounts of both HCOOH and HCOO<sup>−</sup> are present, the small conversion changes the ratio [HCOOH]/[HCOO<sup>−</sup>] only a little, and since [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × [HCOOH]/[HCOO<sup>−</sup>], the pH changes only a little.</p>"
+      ],
+      "answer": "(a) HCOO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HCOOH + H<sub>2</sub>O; (b) HCOOH + OH<sup>−</sup> → HCOO<sup>−</sup> + H<sub>2</sub>O; (c) the added H<sub>3</sub>O<sup>+</sup> is converted to weak HCOOH, and with large amounts of both members the ratio, and so the pH, changes only slightly."
+    },
+    {
+      "title": "Which mixtures are buffers?",
+      "problem": "<p>Which of these mixtures is a buffer? For each, find the species left after any reaction. (a) 50.0 mL of 0.20 M HNO<sub>2</sub> + 25.0 mL of 0.20 M NaOH; (b) 50.0 mL of 0.20 M NH<sub>3</sub> + 50.0 mL of 0.20 M HCl; (c) 50.0 mL of 0.20 M HCl + 50.0 mL of 0.20 M KCl; (d) 40.0 mL of 0.10 M NaF + 10.0 mL of 0.20 M HCl.</p>",
+      "steps": [
+        "<p>What do I need? For each mixture, whether both members of one weak conjugate pair remain in large amounts. Method: convert to millimoles (mL × M), let any strong acid or base react completely, look at what is left.</p>",
+        "<p>(a) HNO<sub>2</sub>: 50.0 × 0.20 = 10.0 mmol; OH<sup>−</sup>: 25.0 × 0.20 = 5.0 mmol. HNO<sub>2</sub> + OH<sup>−</sup> → NO<sub>2</sub><sup>−</sup> + H<sub>2</sub>O; OH<sup>−</sup> is limiting. Left: 5.0 mmol HNO<sub>2</sub> and 5.0 mmol NO<sub>2</sub><sup>−</sup>. <b>Buffer.</b></p>",
+        "<p>(b) NH<sub>3</sub>: 10.0 mmol; H<sub>3</sub>O<sup>+</sup>: 10.0 mmol. Equal amounts, so all the NH<sub>3</sub> becomes NH<sub>4</sub><sup>+</sup>: 10.0 mmol NH<sub>4</sub><sup>+</sup> and no NH<sub>3</sub>. Only one member: <b>not a buffer</b> (a weakly acidic solution of NH<sub>4</sub><sup>+</sup>).</p>",
+        "<p>(c) HCl is a strong acid and Cl<sup>−</sup> is its conjugate base, too weak to accept protons. No weak pair: <b>not a buffer</b>.</p>",
+        "<p>(d) F<sup>−</sup>: 40.0 × 0.10 = 4.0 mmol; H<sub>3</sub>O<sup>+</sup>: 10.0 × 0.20 = 2.0 mmol. F<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HF + H<sub>2</sub>O; H<sub>3</sub>O<sup>+</sup> is limiting. Left: 2.0 mmol F<sup>−</sup> and 2.0 mmol HF. <b>Buffer.</b></p>"
+      ],
+      "answer": "(a) and (d) are buffers; (b) contains only NH<sub>4</sub><sup>+</sup>; (c) has no weak conjugate pair."
+    },
+    {
+      "title": "Preparing a buffer, then testing it",
+      "problem": "<p>A student has 250.0 mL of 0.200 M CH<sub>3</sub>COOH and a bottle of 1.00 M NaOH. (a) What volume of NaOH should be added to make a buffer with equal moles of CH<sub>3</sub>COOH and CH<sub>3</sub>COO<sup>−</sup>? (b) 10.0 mL of 0.100 M HCl is then added to the buffer. Write the net ionic equation and find the moles of each member afterward. Is it still a buffer?</p>",
+      "steps": [
+        "<p>Moles of acid to start: 0.2500 L × 0.200 M = 0.0500 mol CH<sub>3</sub>COOH.</p>",
+        "<p>(a) Equal amounts means converting half of it: n(OH<sup>−</sup>) = ½ × 0.0500 = 0.0250 mol. Volume of NaOH = 0.0250 mol ÷ 1.00 M = 0.0250 L = <b>25.0 mL</b>. After reaction: 0.0250 mol CH<sub>3</sub>COOH and 0.0250 mol CH<sub>3</sub>COO<sup>−</sup>.</p>",
+        "<p>(b) Added acid: 0.0100 L × 0.100 M = 0.00100 mol H<sub>3</sub>O<sup>+</sup>. It reacts with the base member: CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l).</p>",
+        "<p>Bookkeeping: CH<sub>3</sub>COO<sup>−</sup> 0.0250 − 0.00100 = 0.0240 mol; CH<sub>3</sub>COOH 0.0250 + 0.00100 = 0.0260 mol. Check: the total is still 0.0500 mol.</p>",
+        "<p>Both members are still present in large amounts (the ratio moved only from 1.00 to 0.0260/0.0240 = 1.08), so it is still a buffer and its pH has fallen only slightly.</p>"
+      ],
+      "answer": "(a) 25.0 mL of 1.00 M NaOH; (b) CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → CH<sub>3</sub>COOH + H<sub>2</sub>O; 0.0240 mol CH<sub>3</sub>COO<sup>−</sup> and 0.0260 mol CH<sub>3</sub>COOH; still a buffer."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Added H<sub>3</sub>O<sup>+</sup> reacts with HA, and added OH<sup>−</sup> reacts with A<sup>−</sup>.",
+      "right": "Acid reacts with the base member: A<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HA + H<sub>2</sub>O. Base reacts with the acid member: HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O."
+    },
+    {
+      "wrong": "The buffering reaction is H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O.",
+      "right": "Write the reaction with the buffer component that actually reacts, with the weak acid as a molecule: CH<sub>3</sub>COOH + OH<sup>−</sup> → CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O."
+    },
+    {
+      "wrong": "A buffer keeps the pH constant.",
+      "right": "The pH changes slightly. The added strong acid or base is converted into a weak one, and the ratio of the pair, which sets the pH, changes only a little."
+    },
+    {
+      "wrong": "HCl mixed with NaCl (or HNO<sub>3</sub> with NaNO<sub>3</sub>) is a buffer because it contains an acid and its conjugate base.",
+      "right": "The pair must be weak. Cl<sup>−</sup> and NO<sub>3</sub><sup>−</sup> are conjugate bases of strong acids and are far too weak to react with added H<sub>3</sub>O<sup>+</sup>."
+    },
+    {
+      "wrong": "Mixing equal moles of acetic acid and NaOH makes a buffer.",
+      "right": "Equal moles convert all the acid to acetate, leaving one member only. The strong base must be the limiting reactant (fewer moles than the weak acid)."
+    },
+    {
+      "wrong": "Any solution of a weak acid is a buffer.",
+      "right": "A weak acid alone contains very little of its conjugate base, so it cannot neutralize added acid. Both members must be present in large amounts."
+    },
+    {
+      "wrong": "Writing CH<sub>3</sub>COO<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → H<sup>+</sup> + CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O, or leaving the weak acid ionized among the products.",
+      "right": "The product is the weak acid as a molecule: CH<sub>3</sub>COO<sup>−</sup>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → CH<sub>3</sub>COOH(aq) + H<sub>2</sub>O(l)."
+    },
+    {
+      "wrong": "Diluting a buffer with water raises its pH toward 7.",
+      "right": "Both members are diluted equally, so the ratio and the pH stay essentially the same; only the capacity per milliliter decreases."
+    },
+    {
+      "wrong": "A buffer can absorb any amount of acid or base.",
+      "right": "Once the member that reacts is used up, further acid or base is not neutralized and the pH changes sharply."
+    }
+  ],
+  "details": [
+    "Both buffering reactions go essentially to completion (K = 1/K<sub>a</sub> for added acid and K<sub>a</sub>/K<sub>w</sub> for added base), so they are written with a single arrow.",
+    "Each buffering reaction is 1 : 1: one A<sup>−</sup> per H<sub>3</sub>O<sup>+</sup>, one HA per OH<sup>−</sup>. The total moles of HA + A<sup>−</sup> never change.",
+    "Spectator ions from the salts and the strong reagents (Na<sup>+</sup>, K<sup>+</sup>, Cl<sup>−</sup>, NO<sub>3</sub><sup>−</sup>) do not appear in the net ionic equations.",
+    "H<sup>+</sup>(aq) may be written in place of H<sub>3</sub>O<sup>+</sup>(aq) in a net ionic equation (then omit the H<sub>2</sub>O product).",
+    "A buffer works best when its pH is within about one unit of the pK<sub>a</sub> of its weak acid, where both members are abundant.",
+    "A weak-base buffer has the base (e.g. NH<sub>3</sub>) as the base member and its conjugate acid (NH<sub>4</sub><sup>+</sup>) as the acid member; the same two reactions apply.",
+    "A salt of a weak acid's conjugate base plus a smaller amount of strong acid (NaF + HCl) also makes a buffer.",
+    "In a weak acid–strong base titration, the region between the start and the equivalence point is a buffer; the half-equivalence point is the buffer with equal amounts.",
+    "Blood is buffered mainly by H<sub>2</sub>CO<sub>3</sub>/HCO<sub>3</sub><sup>−</sup>; the inside of cells largely by H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup>.",
+    "Diluting a buffer does not change its pH (the ratio is unchanged) but lowers its capacity per unit volume.",
+    "Calculating how much the pH of a buffer changes when acid or base is added is not assessed; explaining why it changes only slightly is.",
+    "Amphoteric species (such as HCO<sub>3</sub><sup>−</sup>, H<sub>2</sub>PO<sub>4</sub><sup>−</sup>) can be the base member of one buffer pair and the acid member of another."
+  ],
+  "exam": "<p>Multiple-choice questions ask which mixture is a buffer (watch for a strong acid with its salt, and for equal moles of weak acid and strong base), which net ionic equation shows the buffer reacting with added acid or base, or which particle diagram shows a buffer after an addition (count: one A<sup>−</sup> becomes one HA for each H<sub>3</sub>O<sup>+</sup> added). Some give volumes and molarities, so you must compute millimoles and find the limiting reactant before deciding.</p><p>In free-response questions the typical tasks are: <b>write</b> the net ionic equation for the reaction when HCl or NaOH is added to a named buffer (use the specific species, the weak acid as a molecule, a single arrow); <b>explain</b> why the pH changes only slightly (name the reacting member, say the strong acid or base becomes a weak one, and that the ratio of the large amounts changes little); and <b>describe</b> how to prepare a buffer (“add NaOH to the weak acid until half of it is neutralized”, or “mix the weak acid with its sodium salt”). Answers that say only “the buffer absorbs the acid” or “the pH stays the same” do not earn the point.</p>",
+  "checks": [
+    {
+      "q": "<p>Each mixture is dissolved in 1.0 L of water. Which one is a buffer?</p>",
+      "choices": [
+        "0.10 mol HCl and 0.10 mol NaCl",
+        "0.10 mol CH<sub>3</sub>COOH and 0.10 mol NaOH",
+        "0.10 mol CH<sub>3</sub>COOH and 0.05 mol NaOH",
+        "0.10 mol NaOH and 0.10 mol NaCl"
+      ],
+      "answer": 2,
+      "rationales": [
+        "HCl is a strong acid; Cl<sup>−</sup> is too weak a base to react with added H<sub>3</sub>O<sup>+</sup>, so there is no weak pair.",
+        "Equal moles convert all the acetic acid to acetate; with only one member left, this is a weak base solution, not a buffer.",
+        "Correct. The NaOH is limiting: it leaves 0.05 mol CH<sub>3</sub>COOH and makes 0.05 mol CH<sub>3</sub>COO<sup>−</sup>, both members of a weak pair.",
+        "A strong base with a neutral salt contains no weak conjugate pair at all."
+      ]
+    },
+    {
+      "q": "<p>A buffer contains NH<sub>3</sub> and NH<sub>4</sub>Cl. Which net ionic equation shows what happens when a small amount of NaOH is added?</p>",
+      "choices": [
+        "NH<sub>3</sub>(aq) + OH<sup>−</sup>(aq) → NH<sub>2</sub><sup>−</sup>(aq) + H<sub>2</sub>O(l)",
+        "NH<sub>4</sub><sup>+</sup>(aq) + OH<sup>−</sup>(aq) → NH<sub>3</sub>(aq) + H<sub>2</sub>O(l)",
+        "H<sup>+</sup>(aq) + OH<sup>−</sup>(aq) → H<sub>2</sub>O(l)",
+        "NH<sub>3</sub>(aq) + H<sub>3</sub>O<sup>+</sup>(aq) → NH<sub>4</sub><sup>+</sup>(aq) + H<sub>2</sub>O(l)"
+      ],
+      "answer": 1,
+      "rationales": [
+        "Added base reacts with the acid member, and NH<sub>3</sub> is the base member; NH<sub>3</sub> does not give up a proton to OH<sup>−</sup> in water.",
+        "Correct. Added OH<sup>−</sup> reacts with the acid member, NH<sub>4</sub><sup>+</sup>, converting it into NH<sub>3</sub>.",
+        "This leaves out the buffer. In a buffer the proton comes from the acid member, NH<sub>4</sub><sup>+</sup>, which must appear in the equation.",
+        "This is the reaction with added <i>acid</i>, not added base."
+      ]
+    },
+    {
+      "q": "<p>The diagram shows a buffer (water and spectator ions not drawn). Two H<sub>3</sub>O<sup>+</sup> ions are added. After reaction, what does the box contain?</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "One solution box showing a buffer: 4 HA molecules and 4 A− ions. Water molecules and spectator ions are not drawn.",
+          "atoms": {
+            "A": {
+              "label": "A",
+              "size": 1.0,
+              "tone": 2
+            },
+            "Am": {
+              "label": "A<sup>−</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "H": {
+              "label": "H",
+              "size": 0.5,
+              "tone": 1
+            },
+            "H3O": {
+              "label": "H<sub>3</sub>O<sup>+</sup>",
+              "size": 0.9,
+              "tone": 4
+            },
+            "OH": {
+              "label": "OH<sup>−</sup>",
+              "size": 0.8,
+              "tone": 5
+            }
+          },
+          "boxes": [
+            {
+              "title": "Buffer",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "A",
+                    "H"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "Am"
+                  ],
+                  "n": 4
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "choices": [
+        "6 HA and 2 A<sup>−</sup>",
+        "2 HA and 6 A<sup>−</sup>",
+        "4 HA, 4 A<sup>−</sup> and 2 H<sub>3</sub>O<sup>+</sup>",
+        "4 HA, 2 A<sup>−</sup> and 2 H<sub>3</sub>O<sup>+</sup>"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Each H<sub>3</sub>O<sup>+</sup> reacts with one A<sup>−</sup> to form one HA: A<sup>−</sup> goes from 4 to 2 and HA from 4 to 6.",
+        "This is what adding two OH<sup>−</sup> ions would do; added acid converts A<sup>−</sup> into HA, not the reverse.",
+        "This assumes no reaction. The base member A<sup>−</sup> reacts essentially completely with added H<sub>3</sub>O<sup>+</sup>.",
+        "This removes A<sup>−</sup> without forming HA and leaves the H<sub>3</sub>O<sup>+</sup>; the proton must end up on the A<sup>−</sup>, making HA."
+      ]
+    },
+    {
+      "q": "<p>Why does adding a small amount of NaOH to an acetic acid–acetate buffer change the pH only slightly?</p>",
+      "choices": [
+        "The OH<sup>−</sup> is converted to CH<sub>3</sub>COO<sup>−</sup>, a weak base, and the ratio of the large amounts of CH<sub>3</sub>COOH and CH<sub>3</sub>COO<sup>−</sup> changes only a little.",
+        "The Na<sup>+</sup> ions react with OH<sup>−</sup> and remove it from solution.",
+        "Buffers keep the pH exactly constant because K<sub>a</sub> does not change.",
+        "The acetate ions react with the added OH<sup>−</sup>."
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. CH<sub>3</sub>COOH + OH<sup>−</sup> → CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O replaces the strong base with a weak one, and with large amounts present the ratio, which sets the pH, shifts only slightly.",
+        "Na<sup>+</sup> is a spectator ion; it does not react with OH<sup>−</sup>.",
+        "K<sub>a</sub> is constant, but the ratio [CH<sub>3</sub>COOH]/[CH<sub>3</sub>COO<sup>−</sup>] changes a little, so the pH changes a little; it is not exactly constant.",
+        "Acetate is the base member; added base reacts with the acid member, CH<sub>3</sub>COOH."
+      ]
+    },
+    {
+      "q": "<p>A buffer of 0.10 M CH<sub>3</sub>COOH and 0.10 M CH<sub>3</sub>COO<sup>−</sup> is diluted with an equal volume of water. How does its pH change?</p>",
+      "choices": [
+        "It increases toward 7.",
+        "It decreases.",
+        "It stays essentially the same."
+      ],
+      "answer": 2,
+      "rationales": [
+        "This treats the buffer like a solution of a single acid. Both members are diluted by the same factor, so their ratio, which sets the pH, is unchanged.",
+        "Dilution does not add acid; neither the ratio nor K<sub>a</sub> changes.",
+        "Correct. [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × [CH<sub>3</sub>COOH]/[CH<sub>3</sub>COO<sup>−</sup>], and dilution leaves the ratio at 1. The diluted buffer has less capacity per milliliter, but the same pH."
+      ]
+    }
+  ],
+  "summary": [
+    "A buffer contains large amounts of both members of a weak conjugate acid–base pair, such as CH<sub>3</sub>COOH/CH<sub>3</sub>COO<sup>−</sup> or NH<sub>4</sub><sup>+</sup>/NH<sub>3</sub>.",
+    "Added acid reacts with the base member: A<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HA + H<sub>2</sub>O. Added base reacts with the acid member: HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O. Both go essentially to completion.",
+    "The pH changes only slightly because the strong acid or base is replaced by a weak one and the ratio of the two large amounts changes only a little; the pH does change, a little.",
+    "A strong acid with its salt (HCl + NaCl) is not a buffer, because the conjugate base of a strong acid does not react with H<sub>3</sub>O<sup>+</sup>.",
+    "A buffer can be made by mixing a weak acid with its conjugate base, or by partly neutralizing a weak acid with a strong base (or a weak base with a strong acid), with the strong reagent as the limiting reactant.",
+    "A buffer has limits: when the member that reacts is used up, the pH changes sharply; diluting a buffer keeps its pH but lowers its capacity."
+  ]
+}

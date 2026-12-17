@@ -92,7 +92,9 @@ await step('lesson page sections', async () => {
   ok(/why does a balloon shrink/.test(await text(page, '.ln-hook')), 'the hook is shown')
   ok(await page.locator('#ln-goals h2').innerText() === 'By the end you can' && await page.locator('#ln-goals li').count() === 3, '“By the end you can” lists the goals')
   const secs = await page.$$eval('.ln-sec > h2', hs => hs.map(x => x.textContent))
-  ok(secs.join('|') === 'Particles in motion|Counting particles|Watch the units|How the exam asks', 'the teaching sections are drawn in order')
+  ok(secs.join('|') === 'Particles in motion|Counting particles|Watch the units of Pgas|How the exam asks', 'the teaching sections are drawn in order')
+  // headings are label fields: their <sub> is drawn as a subscript (never as visible tags), here and in "On this page"
+  ok(await page.locator('#ln-s-3 > h2 sub').innerText() === 'gas' && await page.locator('.ln-toc a[data-target="ln-s-3"] sub').count() === 1, 'a heading with <sub> is drawn as a subscript in the section and in “On this page”')
   const kinds = await page.$$eval('.ln-callout', cs => cs.map(c => c.className.replace(/.*ln-callout-/, '') + ':' + c.querySelector('.ln-callout-h').textContent))
   ok(kinds.join() === 'key:Key idea,tip:Tip,warning:Watch out,exam:On the exam', 'callouts are styled and labelled by kind: ' + kinds.join(', '))
   ok(await page.locator('#ln-s-1 .fig table').count() === 1, 'section figures are drawn')

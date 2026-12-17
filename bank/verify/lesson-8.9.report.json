@@ -1,0 +1,25 @@
+{
+  "topic": "8.9",
+  "fixes": [
+    "Section 2 table gave pH 2.88 for 0.10 M acetic acid alone (the exact quadratic value), but topic 8.3 teaches the small-x value 2.87. The table now shows 2.87, and the caption explains that the quadratic gives 2.88. The titration-curve alt text now says that the curve's 2.88 is the exact value.",
+    "pKa rounding was never explained, so several results looked one digit off to a student using a calculator: 4.26 vs 4.27 for the partial-neutralization table, 5.69 vs the curve's 5.70 at 22.5 mL. Added a 'note on rounding' paragraph to section 3. Section 6 now gives 4.74 + 0.95 = 5.69 and says that the curve reads 5.70.",
+    "Buffer-design table listed NH4+ with Ka 5.6 × 10−10 and pKa 9.26, but −log(5.6 × 10−10) = 9.25 (and the u8 notes card uses 9.25). Kept 9.26, which is consistent with 14.00 − 4.74 and with the rest of the lesson. The caption now explains the 0.01 rounding difference, and a new detail says that both values are accepted.",
+    "Example 3 (ammonia buffer) reported 9.73 g of NH4Cl. pH 9.00 supports only two significant figures, and the unrounded pKa gives 9.63 g. The answer is now 9.7 g, with a sig-fig explanation and a note that the unrounded pKa gives 9.6 g.",
+    "HH setup 5 reported 2.36 g of sodium acetate to three significant figures from a pH with two decimal places. It is now 2.4 g, with the reason.",
+    "Section 9 said a pKa 9.26 acid at pH 5.00 needs a ratio of 'about 10−4'. The value is 10^(5.00−9.26) ≈ 5 × 10−5, and the text now says so.",
+    "Section 1 particle diagram showed 1 of 10 acid molecules ionized with no warning. The alt text now says the ionized fraction is exaggerated (the real fraction is about 1 in 75).",
+    "The significant-figures detail was vague ('as the data allow'). It now states the rule: decimal places in pH = significant figures in [H3O+] or Ka, with an example.",
+    "Section 8's closing sentence and a summary sentence closely followed the CED 8.9.A.1 wording ('much less than ... in the absence of the buffer'). Rewrote both."
+  ],
+  "added": [
+    "Section 5: making a buffer from the conjugate-base side (0.30 mol CH3COONa + 0.10 mol HCl → 0.20/0.10, pH 5.04). This is a standard AP case that the lesson did not teach.",
+    "Equation 2: a new setup (sodium acetate + HCl, pH 5.04) and a new rearranged form for conjugate base + strong acid.",
+    "Quick check 6: sodium acetate + HCl. Its wrong choices are an inverted ratio (4.44), forgetting to react first (5.22) and treating HCl as unreacted (1.00).",
+    "Details: the NH4+ 9.25/9.26 and acetic 4.74/4.745 rounding note; the three ways to make a buffer.",
+    "Verified unchanged: all 17 equation setups, 4 examples and 5 original checks recomputed in Python. The titration curve was re-solved from the charge balance and matches every plotted point to ±0.01."
+  ],
+  "concerns": [
+    "The equation's 'why' derives Henderson–Hasselbalch from Ka, although the derivation is not assessed. Kept it, because the student's learning style requires a derivation, and section 3 says that it will not be asked. Section 8 also keeps the 0.010 mol HCl illustration of a pH change (labeled as not assessed), because it supports the EK statement that the change is much smaller than without the buffer.",
+    "Lessons 8.7 and 8.8 use pKa(NH4+) = 9.25, while 8.5 and this lesson use 9.26. They are now explained, but they are not unified across lessons."
+  ]
+}

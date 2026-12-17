@@ -1,0 +1,23 @@
+{
+  "topic": "8.3",
+  "fixes": [
+    "Inconsistent factor between HF and acetic acid: section 2 said 38 times, the pKa setup said 37. The section now shows both Ka values and explains that 10^1.57 ≈ 37–38. The setup's result explains that the rounded pKa values give 37 and dividing the Ka values gives 38.",
+    "Example 2 (Ka from pH) reported Ka = 1.2 × 10−5 and pKa = 4.93, but −log(1.2 × 10−5) = 4.92. The steps now carry guard digits ([HA] = 0.04924 M, Ka = 1.17 × 10−5, reported as 1.2 × 10−5) and take pKa = −log(1.17 × 10−5) = 4.93. A note says that rounding first gives 4.92.",
+    "Section 7 said acetic acid at 0.20 M is 0.94% ionized (the exact quadratic value); example 4 and the same section later said 0.95% (the small-x value). The graph alt text said 12.6% at 0.0010 M, but the plotted point is 12.55% (exact 12.5%). Now the section text gives 0.94% and 12.5% and says the graph plots exact values, the later 0.95% → 3.0% sentence is marked as small-x values, and the alt text says 12.5% and 'exact values'.",
+    "NaF setup: it showed Kb rounded to 1.5 × 10−11 but reported pH 8.43. A student who carries 1.5 × 10−11 through gets 8.44. The setup now carries 1.47 × 10−11, x = 2.71 × 10−6 M, pOH 5.567 and pH 8.43.",
+    "Percent-ionization setup 4 multiplied 1.3% by 3.16 and reported 'about 4.2%', but 1.3 × 3.16 = 4.1. The result now reads about 4.1% and explains the 4.2% small-x value from Ka.",
+    "Section 1 wording '[H3O+] ... is much less than the initial acid concentration' closely followed CED 8.3.A.1. Section 4's sentence that 'the equilibrium concentration of any one species... is enough' closely followed CED 8.3.A.5. Rewrote both in original wording. Section 1 now gives 1.3% (not 'about 1%') for 0.10 M acetic acid.",
+    "The exam callout said both Kw = Ka × Kb and pKw = pKa + pKb are on the equation sheet. Reworded: Kw = Ka × Kb is on the sheet, and taking −log gives pKa + pKb = 14.00; the sheet does not say it applies only to one conjugate pair.",
+    "The table of percent ionization at 0.10 M mixed exact values (HF 7.9%, HNO2 6.5%) with small-x values without saying so. The caption now says the values are exact (quadratic) values."
+  ],
+  "added": [
+    "Weak-acid setup 5: pH of 0.10 M NH4Cl from Kb of NH3 (Ka = Kw/Kb = 5.56 × 10−10, x = 7.45 × 10−6 M, pH 5.13). This is the acidic-salt case the lesson mentioned but never calculated. A guard digit is kept so that −log gives 5.13 and not 5.12.",
+    "Particle diagram of aqueous ammonia in the weak-base section (10 NH3, 1 NH4+, 1 OH−). Its alt text notes that the real fraction in 0.25 M NH3 is under 1 in 100. It parallels the HCl/HF picture for acids.",
+    "Quick check 6: percent ionization from a measured pH (0.020 M HA at pH 3.00 → 5.0%). Its wrong choices: forgetting to divide by C0 (0.10%), reporting the fraction as a percent (0.050%), and giving the percent un-ionized (95%).",
+    "Checked and kept: all 25 equation setups, 4 examples and 5 original checks were recomputed in Python (small-x and quadratic), including the HNO2 case where the 5% check fails (2.19 versus 2.17) and the Ka from pH 1.95 (1.4 × 10−3)."
+  ],
+  "concerns": [
+    "p-values come from unrounded K values (NH4+ pKa 9.26 from Kw/Kb, but −log(5.6 × 10−10) = 9.25; acetic acid 4.74 from 4.745). The table captions say so. On the AP exam a 0.01 difference earns the point either way.",
+    "The ammonium/ammonia label on the pKa–pKb graph (equation 6) is drawn partly over the line by the renderer. It is readable, and the xy figure type has no way to move a label."
+  ]
+}

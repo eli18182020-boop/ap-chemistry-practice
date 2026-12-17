@@ -172,7 +172,7 @@
   },
   {
    "heading": "Writing the rate law when the first step is slow",
-   "body": "<p>When the <b>first</b> step is the slow one, its reactants are all substances you actually put in the flask. Then the procedure is short:</p><ol><li>Find the step labeled slow (rate-determining).</li><li>Write the rate law of that elementary step from its coefficients: each reactant of the step, raised to its coefficient in the step. This is the step's <b>molecularity</b> turned into math: a unimolecular step A → … gives rate = k[A]; a bimolecular step A + B → … gives rate = k[A][B]; a bimolecular step 2A → … (or A + A →) gives rate = k[A]<sup>2</sup>.</li><li>That is the predicted rate law of the overall reaction. Its k is the rate constant of the slow step.</li></ol><p>For the NO<sub>2</sub> + CO mechanism, step 1 is slow: rate = k[NO<sub>2</sub>]<sup>2</sup>. The reaction is predicted to be second order in NO<sub>2</sub>, zero order in CO and second order overall, and that is exactly what experiments find.</p><p>The table shows the pattern for several mechanisms. Look at what decides the rate law: only the slow step. The overall equation does not; neither do the fast steps that follow.</p><p>Why do the coefficients of the slow step work as exponents when the coefficients of the overall equation do not? Because an elementary step is a real collision. For 2 NO<sub>2</sub> → …, doubling [NO<sub>2</sub>] doubles the number of molecules that can be hit <i>and</i> the number doing the hitting, so the collision frequency rises 2 × 2 = 4 times: rate ∝ [NO<sub>2</sub>]<sup>2</sup>. An overall equation is only bookkeeping of the net change; it says nothing about which molecules collide.</p>",
+   "body": "<p>When the <b>first</b> step is the slow one, its reactants are all substances you actually put in the flask. Then the procedure is short:</p><ol><li>Find the step labeled slow (rate-determining).</li><li>Write the rate law of that elementary step from its coefficients: each reactant of the step, raised to its coefficient in the step. This is the step's <b>molecularity</b> turned into math: a unimolecular step A → … gives rate = k[A]; a bimolecular step A + B → … gives rate = k[A][B]; a bimolecular step 2A → … (or A + A →) gives rate = k[A]<sup>2</sup>.</li><li>That is the predicted rate law of the overall reaction. Its k is the rate constant of the slow step.</li></ol><p>Why does the slow step have to be <i>first</i> for this shortcut? Because then nothing happens before the bottleneck. No earlier step can run backward and no intermediate has to be made first, so the reactants of the slow step are exactly the substances you mixed, at the concentrations you chose. (The same shortcut works if every step runs one way only and the slow step involves only starting materials.) If a reversible fast step comes before the slow step, you need the method of topic 5.9.</p><p>For the NO<sub>2</sub> + CO mechanism, step 1 is slow: rate = k[NO<sub>2</sub>]<sup>2</sup>. The reaction is predicted to be second order in NO<sub>2</sub>, zero order in CO and second order overall, and that is exactly what experiments find.</p><p>The table shows the pattern for several mechanisms. Look at what decides the rate law: only the slow step. The overall equation does not; neither do the fast steps that follow.</p><p>Why do the coefficients of the slow step work as exponents when the coefficients of the overall equation do not? Because an elementary step is a real collision. For 2 NO<sub>2</sub> → …, doubling [NO<sub>2</sub>] doubles the number of molecules that can be hit <i>and</i> the number doing the hitting, so the collision frequency rises 2 × 2 = 4 times: rate ∝ [NO<sub>2</sub>]<sup>2</sup>. An overall equation is only bookkeeping of the net change; it says nothing about which molecules collide.</p>",
    "figures": [
     {
      "type": "table",
@@ -550,6 +550,11 @@
      "situation": "<p>For the NO<sub>2</sub> + CO mechanism, the initial rate is 3.2 × 10<sup>−3</sup> M/s when [NO<sub>2</sub>] = 0.080 M (and CO is present). Find k with units. (Unknown: k.)</p>",
      "setup": "<p>k = rate/[NO<sub>2</sub>]<sup>2</sup> = (3.2 × 10<sup>−3</sup> M/s)/(0.080 M)<sup>2</sup> = (3.2 × 10<sup>−3</sup> M/s)/(6.4 × 10<sup>−3</sup> M<sup>2</sup>)</p>",
      "result": "k = 0.50 M<sup>−1</sup>·s<sup>−1</sup> (second order overall)"
+    },
+    {
+     "situation": "<p>For the NO<sub>2</sub> + CO mechanism (slow step 2 NO<sub>2</sub> → NO<sub>3</sub> + NO, k = 0.50 M<sup>−1</sup>·s<sup>−1</sup>), [NO<sub>2</sub>] is followed over time while CO is always present. Which plot of the data should be a straight line, and what is [NO<sub>2</sub>] after 40 s if [NO<sub>2</sub>]<sub>0</sub> = 0.10 M? (Combine with the integrated rate laws of topic 5.3. NO<sub>2</sub> has a coefficient of 1 in the overall equation, so −Δ[NO<sub>2</sub>]/Δt equals the rate of reaction.)</p>",
+     "setup": "<p>rate = k[NO<sub>2</sub>]<sup>2</sup> is second order in NO<sub>2</sub> (zero order in CO), so 1/[NO<sub>2</sub>] vs t is linear with slope +k: 1/[NO<sub>2</sub>] = 1/(0.10 M) + (0.50 M<sup>−1</sup>·s<sup>−1</sup>)(40 s) = 10 M<sup>−1</sup> + 20 M<sup>−1</sup> = 30 M<sup>−1</sup></p>",
+     "result": "1/[NO<sub>2</sub>] vs t is linear (slope 0.50 M<sup>−1</sup>·s<sup>−1</sup>); [NO<sub>2</sub>] = 0.033 M after 40 s"
     }
    ]
   },
@@ -712,7 +717,7 @@
   },
   {
    "wrong": "Using the rate law of the first step even when the first step is labeled fast.",
-   "right": "The rate law comes from the slow step, wherever it is in the mechanism."
+   "right": "The rate law comes from the slow step, wherever it is in the mechanism; if that slow step contains an intermediate, replace it using the fast step before it (topic 5.9)."
   },
   {
    "wrong": "Declaring a mechanism consistent because its rate law matches, without checking that the steps add up to the overall equation.",
@@ -741,7 +746,8 @@
   "A reactant can be zero order and still be consumed; the reaction stops when it runs out.",
   "The overall order predicted by a slow first step equals that step's molecularity: 1 for a unimolecular step, 2 for a bimolecular step.",
   "A third-order rate law can come from a termolecular slow step, but because three-body collisions are rare, a mechanism with a fast equilibrium followed by a bimolecular slow step is usually preferred (topic 5.9).",
-  "The slowest step is the one with the largest activation energy, so its rate constant is the smallest; raising the temperature speeds up every step but the slow step still limits the rate.",
+  "A slow first step gives the rate law directly. If a fast, reversible step comes before the slow step, the slow step's rate law contains an intermediate and must be corrected with the pre-equilibrium approximation (topic 5.9).",
+  "On the AP exam the slowest step is taken to be the one with the largest activation energy (measured from the level where that step starts), so its rate constant is the smallest; raising the temperature speeds up every step, but the slow step still limits the rate.",
   "Data on detecting intermediates (spectroscopy and so on) is not assessed; you will be given the mechanism and asked to reason about it."
  ],
  "exam": "<p>This is one of the most frequently tested ideas of Unit 5, in multiple-choice and free-response questions alike. Typical multiple-choice setups give a mechanism with one step marked slow and ask for the rate law, ask which of several mechanisms is consistent with a given rate law, or ask what happens to the rate when the concentration of a reactant in a fast later step is changed (nothing). Free-response questions often first ask you to find the rate law from initial-rate data or from a linear plot (topics 5.2 and 5.3), then show a proposed mechanism and ask whether it is consistent with that rate law, with a justification. To earn the point, name the slow step, write the rate law it predicts and compare it explicitly with the experimental rate law; if asked about the overall equation, show that the steps add up. Say “consistent” or “not consistent”, not “proved”. Task verbs: identify, determine, justify, explain.</p>",
@@ -822,6 +828,22 @@
     "Correct. Products form only as fast as the bottleneck lets the intermediate through; fast steps wait for their supply, so the overall rate equals the slow step's rate.",
     "The slow step can be anywhere in a mechanism; topic 5.9 deals with a slow step that comes after a fast one.",
     "The fast steps occur every time an intermediate reaches them; they are needed to complete the reaction but do not limit its rate."
+   ]
+  },
+  {
+   "q": "<p>For NO<sub>2</sub> + CO → NO + CO<sub>2</sub>, the proposed mechanism has the slow first step 2 NO<sub>2</sub> → NO<sub>3</sub> + NO followed by a fast step that uses CO. A student measures [NO<sub>2</sub>] over time with CO always present. If the mechanism is correct, which plot of the data will be a straight line?</p>",
+   "choices": [
+    "[NO<sub>2</sub>] versus time",
+    "ln[NO<sub>2</sub>] versus time",
+    "1/[NO<sub>2</sub>] versus time",
+    "1/[CO] versus time"
+   ],
+   "answer": 2,
+   "rationales": [
+    "A straight [A] vs t plot means zero order; the slow step is a collision of two NO<sub>2</sub>, so the reaction is second order in NO<sub>2</sub>.",
+    "A straight ln[A] vs t plot means first order; that would need a slow step with only one NO<sub>2</sub>, such as a unimolecular decomposition.",
+    "Correct. The slow step predicts rate = k[NO<sub>2</sub>]<sup>2</sup>, second order in NO<sub>2</sub>, and a second-order reaction gives a straight line for 1/[NO<sub>2</sub>] vs t with slope +k (topic 5.3).",
+    "CO enters only after the slow step, so the reaction is zero order in CO; the CO data would not follow a second-order plot."
    ]
   }
  ],
