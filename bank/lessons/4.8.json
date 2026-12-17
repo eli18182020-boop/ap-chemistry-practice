@@ -650,7 +650,7 @@
       "eq": "conjugate base = acid − H<sup>+</sup>  and  conjugate acid = base + H<sup>+</sup>",
       "meaning": "removing H<sup>+</sup> takes away one H atom and lowers the charge by 1; adding H<sup>+</sup> adds one H atom and raises the charge by 1",
       "why": "<p>A proton is a hydrogen nucleus with a charge of +1 and no electrons. When an acid donates it, the acid loses exactly one H from its formula; the electrons that bonded that H stay behind, so the remaining species is left with one more unit of negative charge (its charge drops by 1). When a base accepts a proton, it gains one H and the +1 charge comes with it (its charge rises by 1). Mass and charge are both conserved: the H and the +1 just move from one species to the other.</p><p>So for any acid you can write the conjugate base mechanically: delete one acidic H and subtract 1 from the charge. For any base, add one H and add 1 to the charge. Because the proton is the only thing exchanged, the two members of a pair have the same skeleton of other atoms.</p>",
-      "when": "Works for every Brønsted–Lowry pair. Remove only an acidic H (one bonded to O, N or a halogen, not one bonded to C in a molecule such as CH<sub>3</sub>COOH). Move one proton at a time: species differing by two protons, such as H<sub>3</sub>PO<sub>4</sub> and HPO<sub>4</sub><sup>2−</sup>, are not a conjugate pair.",
+      "when": "Works for every Brønsted–Lowry pair. Remove only an acidic H. In the acids you will meet it is almost always bonded to O, N or a halogen (HCN is a notable exception); the H atoms bonded to carbon in a molecule such as CH<sub>3</sub>COOH are not acidic. Move one proton at a time: species differing by two protons, such as H<sub>3</sub>PO<sub>4</sub> and HPO<sub>4</sub><sup>2−</sup>, are not a conjugate pair.",
       "forms": [
         "acid = conjugate base + H<sup>+</sup>",
         "base = conjugate acid − H<sup>+</sup>"
@@ -691,7 +691,7 @@
       "figures": [
         {
           "type": "table",
-          "alt": "Values of a and b for common acids and bases. HCl, HNO3, CH3COOH: a equals 1. H2SO4: a equals 2. NaOH, KOH: b equals 1. Ba(OH)2, Ca(OH)2: b equals 2. NH3: b equals 1, one proton accepted per molecule.",
+          "alt": "Values of a and b for common acids and bases. HCl, HNO3, HF, CH3COOH: a equals 1. H2SO4: a equals 2. NaOH, KOH: b equals 1. Ba(OH)2, Ca(OH)2: b equals 2. NH3: b equals 1, one proton accepted per molecule.",
           "headers": [
             "Species",
             "Protons donated (<i>a</i>) or accepted (<i>b</i>) per formula unit"
@@ -761,8 +761,8 @@
     },
     {
       "name": "Ion concentrations from a strong acid or strong base",
-      "eq": "[H<sub>3</sub>O<sup>+</sup>] = <i>a</i> × c<sub>acid</sub> (strong acid);  [OH<sup>−</sup>] = <i>b</i> × c<sub>base</sub> (strong base)",
-      "meaning": "c = the concentration of acid or base as dissolved (mol/L); <i>a</i> = ionizable protons released completely (1 for HCl, HBr, HI, HNO<sub>3</sub>, HClO<sub>4</sub>); <i>b</i> = OH<sup>−</sup> ions per formula unit (1 for NaOH, 2 for Ba(OH)<sub>2</sub>)",
+      "eq": "[H<sub>3</sub>O<sup>+</sup>] = c<sub>acid</sub> (strong monoprotic acid);  [OH<sup>−</sup>] = <i>b</i> × c<sub>base</sub> (strong base)",
+      "meaning": "c = the concentration of acid or base as dissolved (mol/L), before any ionization; the strong acids HCl, HBr, HI, HNO<sub>3</sub> and HClO<sub>4</sub> each release one proton per molecule; <i>b</i> = OH<sup>−</sup> ions per formula unit of the strong base (1 for NaOH and KOH, 2 for Ca(OH)<sub>2</sub>, Sr(OH)<sub>2</sub> and Ba(OH)<sub>2</sub>)",
       "why": "<p>\"Strong\" means the proton transfer to water (or the dissociation of a hydroxide) goes to completion. If every HNO<sub>3</sub> molecule gives its proton to water, then each mole of HNO<sub>3</sub> dissolved becomes exactly one mole of H<sub>3</sub>O<sup>+</sup> and one mole of NO<sub>3</sub><sup>−</sup>: the ion concentrations are simply the stoichiometric multiples of the concentration you dissolved. For Ba(OH)<sub>2</sub>, each formula unit releases one Ba<sup>2+</sup> and two OH<sup>−</sup>, so [OH<sup>−</sup>] is twice the barium hydroxide concentration.</p><p>For a <b>weak</b> acid this shortcut fails, and the reason is the particle picture: most molecules stay intact, so [H<sub>3</sub>O<sup>+</sup>] is much smaller than the acid's concentration. Finding it requires an equilibrium constant (Unit 8). Comparing the two cases is a quick way to tell strong from weak in data: equal concentrations of a strong and a weak acid give very different [H<sub>3</sub>O<sup>+</sup>] and very different conductivities.</p>",
       "when": "Use only for strong acids and strong bases. For H<sub>2</sub>SO<sub>4</sub>, only the first proton ionizes completely, so do not simply double its concentration. For weak acids and bases, [H<sub>3</sub>O<sup>+</sup>] or [OH<sup>−</sup>] is much less than the concentration dissolved.",
       "setups": [
@@ -785,7 +785,16 @@
           "situation": "<p>A student says 0.10 M HF contains 0.10 M H<sub>3</sub>O<sup>+</sup>. Is this right?</p>",
           "setup": "<p>HF is a weak acid: HF + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + F<sup>−</sup> goes only partway, so most HF stays as molecules.</p>",
           "result": "No: [H<sub>3</sub>O<sup>+</sup>] is much less than 0.10 M"
+        },
+        {
+          "situation": "<p>A solution of barium hydroxide has [OH<sup>−</sup>] = 0.0500 M. What concentration of Ba(OH)<sub>2</sub> was dissolved, and what is [Ba<sup>2+</sup>]? (Solve for the other variable.)</p>",
+          "setup": "<p>c<sub>base</sub> = [OH<sup>−</sup>] ÷ <i>b</i> = 0.0500 M ÷ 2; each Ba(OH)<sub>2</sub> releases one Ba<sup>2+</sup></p>",
+          "result": "c = 0.0250 M Ba(OH)<sub>2</sub>, so [Ba<sup>2+</sup>] = 0.0250 M"
         }
+      ],
+      "forms": [
+        "c<sub>acid</sub> = [H<sub>3</sub>O<sup>+</sup>] (strong monoprotic acid)",
+        "c<sub>base</sub> = [OH<sup>−</sup>] ÷ <i>b</i>"
       ]
     }
   ],
@@ -949,7 +958,7 @@
     "Amphoteric ions usually have both a removable H and a negative charge: HCO<sub>3</sub><sup>−</sup>, HSO<sub>4</sub><sup>−</sup> (as an acid it is far more important), H<sub>2</sub>PO<sub>4</sub><sup>−</sup>, HPO<sub>4</sub><sup>2−</sup>.",
     "Pure water autoionizes very slightly: 2 H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>, producing equal tiny amounts of each ion.",
     "A neutralization does not have to produce water: H<sup>+</sup> + NH<sub>3</sub> → NH<sub>4</sub><sup>+</sup> is a neutralization.",
-    "\"Neutralized\" means stoichiometrically equivalent amounts reacted; the resulting solution is neutral only for a strong acid with a strong base (at 25 °C).",
+    "\"Neutralized\" means stoichiometrically equivalent amounts have reacted. The resulting solution is neutral (pH 7 at 25 °C) for a strong acid with a strong base; a weak acid neutralized by a strong base gives a basic solution, and a weak base neutralized by a strong acid gives an acidic one.",
     "Polyprotic acids give up their protons one at a time: H<sub>3</sub>PO<sub>4</sub> → H<sub>2</sub>PO<sub>4</sub><sup>−</sup> → HPO<sub>4</sub><sup>2−</sup> → PO<sub>4</sub><sup>3−</sup>, each step forming a new conjugate pair.",
     "Lewis acid–base theory (electron-pair acceptors and donors) is not assessed on the AP exam; AP acid–base chemistry is proton transfer in aqueous solution."
   ],
@@ -1027,6 +1036,116 @@
         "This divides by 2 instead of multiplying: each Ba(OH)<sub>2</sub> supplies two OH<sup>−</sup>, so more acid is needed, not less.",
         "This assumes a 1 : 1 ratio, but each Ba(OH)<sub>2</sub> releases two OH<sup>−</sup> ions, so twice as many moles of H<sup>+</sup> are needed.",
         "Correct. mol OH<sup>−</sup> = 2 × 0.0200 L × 0.100 M = 0.00400 mol, which requires 0.00400 mol HCl: 0.00400 mol ÷ 0.100 M = 0.0400 L."
+      ]
+    },
+    {
+      "q": "<p>The two boxes show equal volumes of two acid solutions, each made by dissolving the same number of acid molecules, HX in Solution 1 and HY in Solution 2. Water molecules are not drawn. Which statement is correct?</p>",
+      "figures": [
+        {
+          "type": "particles",
+          "alt": "Two boxes; water molecules are not drawn. Solution 1: 5 H3O+ ions and 5 X− ions and no intact HX molecules. Solution 2: 4 intact HY molecules, 1 H3O+ ion and 1 Y− ion.",
+          "atoms": {
+            "H3O": {
+              "label": "H<sub>3</sub>O<sup>+</sup>",
+              "size": 1.0,
+              "tone": 3
+            },
+            "Xm": {
+              "label": "X<sup>−</sup>",
+              "size": 1.05,
+              "tone": 5
+            },
+            "Y": {
+              "label": "Y",
+              "size": 0.95,
+              "tone": 4
+            },
+            "Ym": {
+              "label": "Y<sup>−</sup>",
+              "size": 1.0,
+              "tone": 6
+            },
+            "H": {
+              "label": "H",
+              "size": 0.55,
+              "tone": 1
+            }
+          },
+          "boxes": [
+            {
+              "title": "Solution 1 (HX)",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "H3O"
+                  ],
+                  "n": 5
+                },
+                {
+                  "mol": [
+                    "Xm"
+                  ],
+                  "n": 5
+                }
+              ]
+            },
+            {
+              "title": "Solution 2 (HY)",
+              "layout": "solution",
+              "items": [
+                {
+                  "mol": [
+                    "Y",
+                    "H"
+                  ],
+                  "n": 4
+                },
+                {
+                  "mol": [
+                    "H3O"
+                  ],
+                  "n": 1
+                },
+                {
+                  "mol": [
+                    "Ym"
+                  ],
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "choices": [
+        "HX is a strong acid, and X<sup>−</sup> is a weaker base than Y<sup>−</sup>",
+        "HY is the stronger acid, because its solution still contains more acid molecules",
+        "The two acids are equally strong, because the same number of acid molecules was dissolved in each",
+        "HX is a strong acid, and X<sup>−</sup> is a stronger base than Y<sup>−</sup>"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Every HX has given its proton to water, so HX is strong; that happens because X<sup>−</sup> has almost no pull on the proton, so X<sup>−</sup> is the weaker conjugate base. Most HY stays intact, so HY is weak and Y<sup>−</sup> is the stronger base.",
+        "Intact molecules show that HY holds on to its protons; an acid that keeps its protons is weak. Strength is measured by how many molecules have donated, not by how many remain.",
+        "Both solutions have the same concentration of acid as dissolved, but strength is the fraction that ionizes: all of HX ionized and only one in five HY molecules did.",
+        "HX is strong, but this reverses the conjugate rule: the stronger the acid, the weaker its conjugate base, so X<sup>−</sup> is the weaker base of the two."
+      ]
+    },
+    {
+      "q": "<p>Which species can act as both a Brønsted–Lowry acid and a Brønsted–Lowry base in water?</p>",
+      "choices": [
+        "SO<sub>4</sub><sup>2−</sup>",
+        "NH<sub>4</sub><sup>+</sup>",
+        "HPO<sub>4</sub><sup>2−</sup>",
+        "Na<sup>+</sup>"
+      ],
+      "answer": 2,
+      "rationales": [
+        "Sulfate can accept a proton (becoming HSO<sub>4</sub><sup>−</sup>), but it has no hydrogen to donate, so it can act only as a base.",
+        "Ammonium can donate a proton (becoming NH<sub>3</sub>), but its nitrogen has no lone pair left to accept another proton, so it acts only as an acid.",
+        "Correct. HPO<sub>4</sub><sup>2−</sup> can donate its H (becoming PO<sub>4</sub><sup>3−</sup>) and can accept a proton on an oxygen lone pair (becoming H<sub>2</sub>PO<sub>4</sub><sup>−</sup>), so it is amphoteric.",
+        "Na<sup>+</sup> has no hydrogen to donate and no lone pair to accept a proton; it is a spectator ion in acid–base reactions, not an acid or a base."
       ]
     }
   ],

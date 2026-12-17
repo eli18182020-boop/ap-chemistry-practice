@@ -1,0 +1,16 @@
+{
+ "topic": "3.3",
+ "fixes": [
+  "Crystalline vs amorphous figure: the 'amorphous' box used the renderer's liquid layout. That drew the 20 particles in slightly jittered rows with visible gaps, looser than the crystalline box, which contradicted the alt text ('packed just as closely') and did not look amorphous. Replaced it with one lattice figure: a 4 × 5 crystalline block on the left and 20 touching particles in a disordered packing on the right (computer-generated, no overlaps). Updated the section text to say which block is which, and rewrote the alt text.",
+  "Gas compression figure: in the 'half the volume' box two N2 molecules overlapped. Also, because the renderer sizes atoms by the number in each box, the 12-molecule box drew the N atoms smaller than the 6-molecule box, contradicting the lesson's own point that compression never changes particle size. Changed the counts to 5 → 10 molecules (both boxes now use the same atom radius) and the atom size to 0.75 (no overlaps). Updated the alt text.",
+  "Section 'Solids': the sharp melting point was explained as 'the attractions are all broken at one temperature', which is wrong because a melted solid keeps most of its attractions. Rewrote it: every particle in a crystal has the same surroundings and needs the same energy to leave its fixed position. Rewrote the amorphous explanation the same way: different surroundings, so the loosely held particles break free first.",
+  "'Most plastics' are amorphous was an overstatement, since many common plastics (polyethylene, nylon) are partly crystalline. Changed it to 'many plastics' in the section text and the table."
+ ],
+ "added": [
+  "Spacing equation: a new setup for the temperature effect (3.3.A.4). At 25°C and 1 atm, V_m = 24.5 L/mol gives s = 3.44 nm, only 3% farther apart than at STP (3.34 nm), because spacing follows the cube root of the volume."
+ ],
+ "concerns": [
+  "Every number was recomputed and is correct: molar volumes 19.6/18.0/18.8 mL (water), 14.1/14.8 mL (Hg), 10.0/11.4 mL (Al); steam 30.6 L and Hg vapor 51.7 L (ideal); setups 18.1 mL/mol, 9%, 2.70 g/mL, 1.25 g/L (×650), 1.63 L; spacings 0.31 nm, 3.34 nm (×11), 0.08%, 2.65 nm, ×1,600/×12; N2 example 34.7 mL/mol, ×183, ×5.7. The writer's uncertain values (liquid Al 2.375 g/mL at its melting point, solid Hg about 14.18 g/mL) match standard references.",
+  "In the three-states figure (8 water molecules), the renderer's liquid layout leaves small gaps between molecules. They are close, disordered and at the bottom of the box, so it is acceptable, but they do not touch as clearly as the text says. The renderer leaves no way to tighten this."
+ ]
+}

@@ -19,7 +19,7 @@
   "sections": [
     {
       "heading": "Mixing an acid with a base: a proton changes hands",
-      "body": "<p>From topic 8.1 you know the Brønsted–Lowry picture: an acid is a proton (H<sup>+</sup>) donor, a base is a proton acceptor, and every acid–base reaction is a proton moving from one particle to another. When you pour an acid solution into a base solution, the question is always the same: <b>which particle gives up a proton, which particle takes it, and how far does the transfer go?</b></p><p>Two rules answer it.</p><ul><li><b>The strongest acid present gives its proton to the strongest base present.</b> In water a strong acid exists entirely as H<sub>3</sub>O<sup>+</sup> (the strongest acid that can survive in water) and a strong base entirely as OH<sup>−</sup> (the strongest base that can survive in water). Weak acids and weak bases exist mostly as intact molecules.</li><li><b>How far the transfer goes is set by K of the reaction.</b> A huge K means the reaction runs until one reactant is used up, exactly like a limiting-reactant problem from Unit 4. A K near 1 means a genuine equilibrium mixture with plenty of everything.</li></ul><p>The table lists K for the kinds of mixtures you will meet (25 °C values; the equations part of this lesson shows where each K comes from). The pattern is the whole lesson in one picture: whenever a strong acid or a strong base is involved, K is 10<sup>9</sup> or more, so the strong species reacts <b>quantitatively</b> (completely, in exact mole-to-mole amounts). Only when both partners are weak is the reaction an equilibrium that has to be reasoned about with K.</p>",
+      "body": "<p>From topic 8.1 you know the Brønsted–Lowry picture: an acid is a proton (H<sup>+</sup>) donor, a base is a proton acceptor, and every acid–base reaction is a proton moving from one particle to another. When you pour an acid solution into a base solution, the question is always the same: <b>which particle gives up a proton, which particle takes it, and how far does the transfer go?</b></p><p>Two rules answer it.</p><ul><li><b>The strongest acid present gives its proton to the strongest base present.</b> In water a strong acid exists entirely as H<sub>3</sub>O<sup>+</sup> (the strongest acid that can survive in water) and a strong base entirely as OH<sup>−</sup> (the strongest base that can survive in water). Weak acids and weak bases exist mostly as intact molecules.</li><li><b>How far the transfer goes is set by K of the reaction.</b> A huge K means the reaction runs until one reactant is used up, exactly like a limiting-reactant problem from Unit 4. A K near 1 means a genuine equilibrium mixture with plenty of everything.</li></ul><p>The table lists K for the kinds of mixtures you will meet (25 °C values; the equations part of this lesson shows where each K comes from). The pattern is the whole lesson in one picture: whenever a strong acid or a strong base is involved, K is enormous (1.8 × 10<sup>9</sup> for acetic acid or ammonia, and still 6.2 × 10<sup>4</sup> for an acid as weak as HCN), so the strong species reacts <b>quantitatively</b> (completely, in exact mole-to-mole amounts). Only when both partners are weak is the reaction an equilibrium that has to be reasoned about with K.</p>",
       "figures": [
         {
           "type": "table",
@@ -522,7 +522,7 @@
       "figures": [
         {
           "type": "table",
-          "alt": "Decision map. Excess H3O+ (for example HCl with less NaOH): pH from excess moles over total volume. Excess OH−: same with OH−. Weak acid and its conjugate base left: buffer, Henderson–Hasselbalch. Conjugate base only (weak acid plus equal moles of strong base): Kb = Kw/Ka, pH above 7. Conjugate acid only (weak base plus equal moles of strong acid): Ka = Kw/Kb, pH below 7. Only spectator ions and water (strong acid plus equal strong base): pH 7.00 at 25 °C. Weak acid plus weak base: equilibrium with K = Ka(HA)/Ka(HB+).",
+          "alt": "Decision map. Excess H3O+ (for example HCl with less NaOH): pH from excess moles over total volume. Excess OH−: same with OH−. Weak acid and its conjugate base left (acetic acid with less NaOH, or acetic acid mixed with sodium acetate): buffer, Henderson–Hasselbalch. Weak base and its conjugate acid left (NH3 with less HCl, or NH3 mixed with NH4Cl): buffer using the pKa of NH4+. Conjugate base only (weak acid plus equal moles of strong base): Kb = Kw/Ka, pH above 7. Conjugate acid only (weak base plus equal moles of strong acid): Ka = Kw/Kb, pH below 7. Only spectator ions and water (strong acid plus equal strong base): pH 7.00 at 25 °C. Weak acid plus weak base: equilibrium with K = Ka(HA)/Ka(HB+).",
           "headers": [
             "What is left after reaction",
             "Example",
@@ -541,8 +541,13 @@
             ],
             [
               "weak acid + its conjugate base",
-              "CH<sub>3</sub>COOH + less NaOH",
+              "CH<sub>3</sub>COOH + less NaOH; or CH<sub>3</sub>COOH + NaCH<sub>3</sub>COO mixed directly",
               "buffer: pH = pK<sub>a</sub> + log(n<sub>A<sup>−</sup></sub>/n<sub>HA</sub>)"
+            ],
+            [
+              "weak base + its conjugate acid",
+              "NH<sub>3</sub> + less HCl; or NH<sub>3</sub> + NH<sub>4</sub>Cl mixed directly",
+              "buffer: pH = pK<sub>a</sub>(HB<sup>+</sup>) + log(n<sub>B</sub>/n<sub>HB<sup>+</sup></sub>)"
             ],
             [
               "conjugate base only",
@@ -565,7 +570,7 @@
               "equilibrium: K = K<sub>a</sub>(HA)/K<sub>a</sub>(HB<sup>+</sup>)"
             ]
           ],
-          "caption": "C is the concentration of the conjugate in the total volume."
+          "caption": "C is the concentration of the conjugate in the total volume. Comparisons with pH 7 are for 25 °C."
         }
       ],
       "callout": {
@@ -689,6 +694,11 @@
           "situation": "<p>25.0 mL of 0.200 M HCl is mixed with 50.0 mL of 0.100 M KOH at 25 °C. Find the pH.</p>",
           "setup": "n<sub>H<sub>3</sub>O<sup>+</sup></sub> = (0.0250 L)(0.200 M) = 0.00500 mol; n<sub>OH<sup>−</sup></sub> = (0.0500 L)(0.100 M) = 0.00500 mol; excess = 0",
           "result": "Only K<sup>+</sup>, Cl<sup>−</sup> and water remain: pH = 7.00"
+        },
+        {
+          "situation": "<p>A weak base with the strong acid in excess: 20.0 mL of 0.100 M NH<sub>3</sub> is mixed with 30.0 mL of 0.100 M HCl at 25 °C. Find the pH.</p>",
+          "setup": "NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O is complete: n<sub>NH<sub>3</sub></sub> = 0.00200 mol, n<sub>H<sub>3</sub>O<sup>+</sup></sub> = 0.00300 mol; excess H<sub>3</sub>O<sup>+</sup> = 0.00100 mol in 0.0500 L = 0.0200 M (the 0.00200 mol NH<sub>4</sub><sup>+</sup> adds a negligible amount of H<sub>3</sub>O<sup>+</sup>)",
+          "result": "pH = 1.70"
         }
       ]
     },
@@ -696,8 +706,8 @@
       "name": "K of a neutralization reaction",
       "eq": "K = 1/K<sub>w</sub> (strong + strong); K = K<sub>a</sub>/K<sub>w</sub> (weak acid + OH<sup>−</sup>); K = K<sub>b</sub>/K<sub>w</sub> (weak base + H<sub>3</sub>O<sup>+</sup>); K = K<sub>a</sub>(HA)/K<sub>a</sub>(HB<sup>+</sup>) (weak + weak)",
       "meaning": "K<sub>w</sub> = 1.0 × 10<sup>−14</sup> at 25 °C; K<sub>a</sub> of the weak acid HA; K<sub>b</sub> of the weak base B; K<sub>a</sub>(HB<sup>+</sup>) = K<sub>w</sub>/K<sub>b</sub>, the K<sub>a</sub> of the conjugate acid of the weak base; all K values are written without units on the AP exam",
-      "why": "<p>Two facts from Unit 7 do all the work: when you add two reactions you multiply their K values, and when you reverse a reaction you take 1/K. Every neutralization can be assembled from reactions whose K you already know.</p><p><b>Strong + strong.</b> H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> → 2 H<sub>2</sub>O is the reverse of autoionization (2 H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>, K<sub>w</sub>), so K = 1/K<sub>w</sub> = 1.0 × 10<sup>14</sup>.</p><p><b>Weak acid + OH<sup>−</sup>.</b> Add HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup> (K<sub>a</sub>) to H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> ⇌ 2 H<sub>2</sub>O (1/K<sub>w</sub>). H<sub>3</sub>O<sup>+</sup> and one H<sub>2</sub>O cancel, leaving HA + OH<sup>−</sup> ⇌ A<sup>−</sup> + H<sub>2</sub>O with K = K<sub>a</sub> × (1/K<sub>w</sub>). Even a very weak acid such as HCN (K<sub>a</sub> = 6.2 × 10<sup>−10</sup>) gives K = 6.2 × 10<sup>4</sup>: the factor of 10<sup>14</sup> from water overwhelms the small K<sub>a</sub>.</p><p><b>Weak base + H<sub>3</sub>O<sup>+</sup>.</b> Add B + H<sub>2</sub>O ⇌ HB<sup>+</sup> + OH<sup>−</sup> (K<sub>b</sub>) to H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> ⇌ 2 H<sub>2</sub>O (1/K<sub>w</sub>): K = K<sub>b</sub>/K<sub>w</sub>, which is the same as 1/K<sub>a</sub>(HB<sup>+</sup>).</p><p><b>Weak + weak.</b> Add HA ⇌ H<sup>+</sup> + A<sup>−</sup> (K<sub>a</sub> of HA) to the reverse of HB<sup>+</sup> ⇌ H<sup>+</sup> + B (1/K<sub>a</sub> of HB<sup>+</sup>). The protons cancel: HA + B ⇌ A<sup>−</sup> + HB<sup>+</sup>, with K = K<sub>a</sub>(HA)/K<sub>a</sub>(HB<sup>+</sup>). It is a contest between two acids, and the ratio says which one wins.</p><p>The graph puts the comparison in one picture. For a weak acid HA, log K for its reaction with OH<sup>−</sup> is 14.00 − pK<sub>a</sub> (upper line); for its reaction with NH<sub>3</sub> it is 9.26 − pK<sub>a</sub> (lower line). The two lines are parallel, 4.74 units apart: OH<sup>−</sup> is that much stronger a base than NH<sub>3</sub>. Every acid on the upper line has K of 10<sup>4</sup> or more, so the strong base always wins; on the lower line K drops to about 1 for HCN, and the reaction becomes a true equilibrium.</p>",
-      "when": "Use these to decide how far a mixing reaction goes. Any reaction of a strong acid or strong base has K of about 10<sup>4</sup> to 10<sup>14</sup> and is treated as complete. A weak acid + weak base reaction is treated as an equilibrium; K &gt; 1 means products are favored and K &lt; 1 means reactants are favored. The values use 25 °C constants; on the exam the K<sub>a</sub> and K<sub>b</sub> values are always given.",
+      "why": "<p>Two facts from Unit 7 do all the work: when you add two reactions you multiply their K values, and when you reverse a reaction you take 1/K. Every neutralization can be assembled from reactions whose K you already know.</p><p><b>Strong + strong.</b> H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> → 2 H<sub>2</sub>O is the reverse of autoionization (2 H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>, K<sub>w</sub>), so K = 1/K<sub>w</sub> = 1.0 × 10<sup>14</sup>.</p><p><b>Weak acid + OH<sup>−</sup>.</b> Add HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup> (K<sub>a</sub>) to H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> ⇌ 2 H<sub>2</sub>O (1/K<sub>w</sub>). H<sub>3</sub>O<sup>+</sup> and one H<sub>2</sub>O cancel, leaving HA + OH<sup>−</sup> ⇌ A<sup>−</sup> + H<sub>2</sub>O with K = K<sub>a</sub> × (1/K<sub>w</sub>). Even a very weak acid such as HCN (K<sub>a</sub> = 6.2 × 10<sup>−10</sup>) gives K = 6.2 × 10<sup>4</sup>: the factor of 10<sup>14</sup> from water overwhelms the small K<sub>a</sub>.</p><p><b>Weak base + H<sub>3</sub>O<sup>+</sup>.</b> Add B + H<sub>2</sub>O ⇌ HB<sup>+</sup> + OH<sup>−</sup> (K<sub>b</sub>) to H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> ⇌ 2 H<sub>2</sub>O (1/K<sub>w</sub>): K = K<sub>b</sub>/K<sub>w</sub>, which is the same as 1/K<sub>a</sub>(HB<sup>+</sup>).</p><p><b>Weak + weak.</b> Add HA ⇌ H<sup>+</sup> + A<sup>−</sup> (K<sub>a</sub> of HA) to the reverse of HB<sup>+</sup> ⇌ H<sup>+</sup> + B (1/K<sub>a</sub> of HB<sup>+</sup>). The protons cancel: HA + B ⇌ A<sup>−</sup> + HB<sup>+</sup>, with K = K<sub>a</sub>(HA)/K<sub>a</sub>(HB<sup>+</sup>). It is a contest between two acids, and the ratio says which one wins.</p><p>The graph puts the comparison in one picture. For a weak acid HA, log K for its reaction with OH<sup>−</sup> is 14.00 − pK<sub>a</sub> (upper line); for its reaction with NH<sub>3</sub> it is 9.26 − pK<sub>a</sub> (lower line). The two lines are parallel, 4.74 units apart, so for any acid K with OH<sup>−</sup> is 10<sup>4.74</sup> ≈ 5 × 10<sup>4</sup> times K with NH<sub>3</sub>: OH<sup>−</sup> is by far the stronger base. Every common weak acid (pK<sub>a</sub> below about 10) sits at log K ≥ 4 on the upper line, so the strong base always wins; on the lower line log K falls to about 0 (K ≈ 1) for HCN, and the reaction becomes a true equilibrium.</p>",
+      "when": "Use these to decide how far a mixing reaction goes. Any reaction of a strong acid or strong base with a common weak acid or base (pK<sub>a</sub> or pK<sub>b</sub> below about 10) has K of about 10<sup>4</sup> to 10<sup>14</sup> and is treated as complete. A weak acid + weak base reaction is treated as an equilibrium; K &gt; 1 means products are favored and K &lt; 1 means reactants are favored. The values use 25 °C constants; on the exam the K<sub>a</sub> and K<sub>b</sub> values are always given.",
       "forms": [
         "K<sub>a</sub>(HB<sup>+</sup>) = K<sub>w</sub>/K<sub>b</sub>(B)",
         "K(weak acid + OH<sup>−</sup>) = 1/K<sub>b</sub>(A<sup>−</sup>)",
@@ -931,7 +941,7 @@
       "name": "Buffer made by partial neutralization",
       "eq": "n<sub>A<sup>−</sup></sub> = n<sub>OH<sup>−</sup> added</sub>; n<sub>HA</sub> = n<sub>HA, start</sub> − n<sub>OH<sup>−</sup> added</sub>; pH = pK<sub>a</sub> + log(n<sub>A<sup>−</sup></sub>/n<sub>HA</sub>)",
       "meaning": "moles (mol) of conjugate base formed and of weak acid left after the complete reaction with OH<sup>−</sup>; pK<sub>a</sub> = −log K<sub>a</sub> of HA. For a weak base partly neutralized by H<sub>3</sub>O<sup>+</sup>: n<sub>HB<sup>+</sup></sub> = n<sub>H<sub>3</sub>O<sup>+</sup> added</sub>, n<sub>B</sub> = n<sub>B, start</sub> − n<sub>H<sub>3</sub>O<sup>+</sup> added</sub>, and pH = pK<sub>a</sub>(HB<sup>+</sup>) + log(n<sub>B</sub>/n<sub>HB<sup>+</sup></sub>)",
-      "why": "<p>Each OH<sup>−</sup> takes exactly one proton from one HA and turns it into one A<sup>−</sup>. So when OH<sup>−</sup> is the limiting reactant, the moles of A<sup>−</sup> formed equal the moles of OH<sup>−</sup> added, and the moles of HA left equal the starting moles minus that same number. The flask now holds a weak acid and its conjugate base in comparable amounts.</p><p>Rearranging K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA] gives [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub>[HA]/[A<sup>−</sup>], and taking −log of both sides gives the Henderson–Hasselbalch equation of topic 8.9 (you will not be asked to derive it). Both species share one total volume, so the volume cancels from the ratio and moles can be used directly. The small amount of HA that ionizes, and of A<sup>−</sup> that reacts with water, barely changes these amounts, because each member of the pair holds back the other's reaction (common-ion effect). A built-in check: if exactly half the acid has been neutralized, the ratio is 1, log 1 = 0, and pH = pK<sub>a</sub>.</p>",
+      "why": "<p>Each OH<sup>−</sup> takes exactly one proton from one HA and turns it into one A<sup>−</sup>. So when OH<sup>−</sup> is the limiting reactant, the moles of A<sup>−</sup> formed equal the moles of OH<sup>−</sup> added, and the moles of HA left equal the starting moles minus that same number. The flask now holds a weak acid and its conjugate base in comparable amounts.</p><p>Rearranging K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA] gives [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub>[HA]/[A<sup>−</sup>], and taking −log of both sides gives the Henderson–Hasselbalch equation of topic 8.9 (you will not be asked to derive it). Both species share one total volume, so the volume cancels from the ratio and moles can be used directly. The small amount of HA that ionizes, and of A<sup>−</sup> that reacts with water, barely changes these amounts, because each member of the pair holds back the other's reaction (common-ion effect). A built-in check: if exactly half the acid has been neutralized, the ratio is 1, log 1 = 0, and pH = pK<sub>a</sub> (point H on the graph). The graph also shows why a partly neutralized acid resists pH change: between 10% and 90% neutralized, the ratio runs from 1/9 to 9 but the pH moves by only 1.9 units.</p>",
       "when": "Use it after the reaction, when both the weak acid and its conjugate are present in substantial amounts (ratio between about 0.1 and 10). Do not put the starting amounts into the ratio, and do not use it at equal moles (only the conjugate is left) or with excess strong base or acid. Calculating how much the pH of an existing buffer changes when acid or base is added is not assessed.",
       "forms": [
         "n<sub>A<sup>−</sup></sub>/n<sub>HA</sub> = 10<sup>(pH − pK<sub>a</sub>)</sup>",
@@ -957,6 +967,104 @@
           "situation": "<p>Unknown K<sub>a</sub>: 0.0100 mol of a weak acid HZ and 0.00500 mol of NaOH are dissolved together in water. The pH is 6.20. Find K<sub>a</sub> of HZ.</p>",
           "setup": "after: HZ 0.00500 mol, Z<sup>−</sup> 0.00500 mol, ratio 1, so pH = pK<sub>a</sub> = 6.20; K<sub>a</sub> = 10<sup>−6.20</sup>",
           "result": "K<sub>a</sub> = 6.3 × 10<sup>−7</sup>"
+        }
+      ],
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "pH of acetic acid (pKa 4.74) after part of it has been neutralized by strong base, from the Henderson–Hasselbalch equation, versus the fraction of the acid neutralized. The curve rises from pH 3.46 at 5% neutralized through 3.79 at 10%, 4.74 at 50% (point H, ratio 1, pH = pKa), 5.69 at 90% and 6.02 at 95%. Between 10% and 90% the pH changes by only 1.9 units.",
+          "xLabel": "Fraction of the weak acid neutralized by OH<sup>−</sup>",
+          "yLabel": "pH (pK<sub>a</sub> = 4.74)",
+          "x": {
+            "min": 0,
+            "max": 1,
+            "ticks": [
+              0,
+              0.1,
+              0.2,
+              0.3,
+              0.4,
+              0.5,
+              0.6,
+              0.7,
+              0.8,
+              0.9,
+              1
+            ]
+          },
+          "y": {
+            "min": 3,
+            "max": 6.5,
+            "ticks": [
+              3,
+              3.5,
+              4,
+              4.5,
+              5,
+              5.5,
+              6,
+              6.5
+            ]
+          },
+          "series": [
+            {
+              "pts": [
+                [
+                  0.05,
+                  3.46
+                ],
+                [
+                  0.1,
+                  3.79
+                ],
+                [
+                  0.2,
+                  4.14
+                ],
+                [
+                  0.3,
+                  4.37
+                ],
+                [
+                  0.4,
+                  4.56
+                ],
+                [
+                  0.5,
+                  4.74
+                ],
+                [
+                  0.6,
+                  4.92
+                ],
+                [
+                  0.7,
+                  5.11
+                ],
+                [
+                  0.8,
+                  5.34
+                ],
+                [
+                  0.9,
+                  5.69
+                ],
+                [
+                  0.95,
+                  6.02
+                ]
+              ],
+              "mode": "curve"
+            }
+          ],
+          "marks": [
+            {
+              "x": 0.5,
+              "y": 4.74,
+              "text": "H"
+            }
+          ],
+          "grid": true
         }
       ]
     }
@@ -1005,6 +1113,14 @@
     {
       "term": "conjugate acid",
       "def": "The species formed when a base gains H<sup>+</sup>; the conjugate acid of a weak base is a weak acid."
+    },
+    {
+      "term": "common-ion effect",
+      "def": "The suppression of a weak acid's (or weak base's) ionization by a species already in solution that is one of its ionization products, such as H<sub>3</sub>O<sup>+</sup> from HCl or A<sup>−</sup> in a buffer (Le Châtelier's principle)."
+    },
+    {
+      "term": "amphoteric",
+      "def": "Able to act as either a Brønsted–Lowry acid or a Brønsted–Lowry base, such as H<sub>2</sub>O, HCO<sub>3</sub><sup>−</sup> or H<sub>2</sub>PO<sub>4</sub><sup>−</sup>."
     }
   ],
   "examples": [
@@ -1101,6 +1217,8 @@
     "Spectators that never affect pH: the cations of strong bases (Li<sup>+</sup>, Na<sup>+</sup>, K<sup>+</sup>, Ca<sup>2+</sup>, Ba<sup>2+</sup>, …) and the anions of strong acids (Cl<sup>−</sup>, Br<sup>−</sup>, I<sup>−</sup>, NO<sub>3</sub><sup>−</sup>, ClO<sub>4</sub><sup>−</sup>).",
     "Salt from strong acid + strong base (NaCl, KNO<sub>3</sub>): neutral. From weak acid + strong base (NaF, NaCH<sub>3</sub>COO): basic. From weak base + strong acid (NH<sub>4</sub>Cl): acidic.",
     "Only the first proton of H<sub>2</sub>SO<sub>4</sub> counts as strong on the AP exam, and a group 2 hydroxide such as Ba(OH)<sub>2</sub> supplies two OH<sup>−</sup> per formula unit.",
+    "The amount of strong base needed to neutralize an acid depends only on the moles of acid, not on its strength: 25.0 mL of 0.10 M CH<sub>3</sub>COOH and 25.0 mL of 0.10 M HCl each use up exactly 0.0025 mol OH<sup>−</sup>.",
+    "Mixing a weak acid with a salt of its own conjugate base (CH<sub>3</sub>COOH + NaCH<sub>3</sub>COO, or NH<sub>3</sub> + NH<sub>4</sub>Cl) involves no complete reaction: the two are already a conjugate pair, so the mixture is a buffer as soon as it is made.",
     "An amphoteric species such as HCO<sub>3</sub><sup>−</sup> reacts completely with either strong partner: HCO<sub>3</sub><sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → H<sub>2</sub>CO<sub>3</sub> + H<sub>2</sub>O with a strong acid, and HCO<sub>3</sub><sup>−</sup> + OH<sup>−</sup> → CO<sub>3</sub><sup>2−</sup> + H<sub>2</sub>O with a strong base.",
     "The conjugate base of a weak acid is a weak base, and the conjugate acid of a weak base is a weak acid; the conjugates of strong acids and bases (Cl<sup>−</sup>, Na<sup>+</sup>) have negligible acid–base strength.",
     "Strong acid + strong base neutralization is exothermic, roughly −56 kJ per mole of water formed, which is why the mixture warms up.",
@@ -1203,6 +1321,22 @@
         "Exact neutralization means equal moles reacted, not pH 7. Each flask is left holding the conjugate base of a weak acid, which makes OH<sup>−</sup> from water.",
         "Correct. Each flask now holds only the conjugate base, at the same concentration. HCN is the weaker acid, so CN<sup>−</sup> is the stronger base (K<sub>b</sub> = 1.6 × 10<sup>−5</sup> versus 5.6 × 10<sup>−10</sup> for acetate) and makes more OH<sup>−</sup>.",
         "This reverses the conjugate relationship. The stronger acid, CH<sub>3</sub>COOH, has the weaker conjugate base, so the acetate solution is less basic."
+      ]
+    },
+    {
+      "q": "<p>40.0 mL of 0.200 M NH<sub>3</sub> (K<sub>b</sub> = 1.8 × 10<sup>−5</sup>, so pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup> = 9.26) is mixed with 20.0 mL of 0.100 M HCl at 25 °C. What is the pH of the mixture?</p>",
+      "choices": [
+        "5.22",
+        "8.78",
+        "9.74",
+        "9.86"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This puts pK<sub>b</sub> of NH<sub>3</sub> (4.74) where pK<sub>a</sub> belongs. The Henderson–Hasselbalch equation uses pK<sub>a</sub> of the acid member, NH<sub>4</sub><sup>+</sup>, and a mixture rich in NH<sub>3</sub> must be basic.",
+        "This inverts the ratio, using n<sub>NH<sub>4</sub><sup>+</sup></sub>/n<sub>NH<sub>3</sub></sub>. The base member goes on top: more NH<sub>3</sub> than NH<sub>4</sub><sup>+</sup> must give a pH above pK<sub>a</sub>, not below it.",
+        "Correct. The 0.00200 mol H<sub>3</sub>O<sup>+</sup> converts 0.00200 mol of the 0.00800 mol NH<sub>3</sub> into NH<sub>4</sub><sup>+</sup>, leaving 0.00600 mol NH<sub>3</sub>: pH = 9.26 + log(0.00600/0.00200) = 9.26 + 0.48 = 9.74.",
+        "This uses the starting amounts (0.00800 mol NH<sub>3</sub> over 0.00200 mol HCl) in the ratio. The HCl must react first: the after-reaction amounts are 0.00600 mol NH<sub>3</sub> and 0.00200 mol NH<sub>4</sub><sup>+</sup>."
       ]
     }
   ],

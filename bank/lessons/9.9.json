@@ -20,13 +20,83 @@
   "sections": [
     {
       "heading": "What a cell potential measures",
-      "body": "<p>In topic 9.8 a galvanic cell pushed electrons through a wire from the anode to the cathode, and a voltmeter on the wire read 1.10 V for the standard zinc–copper cell. This lesson is about that number: where it comes from, what its sign means and how it connects to free energy.</p><p>Start with the unit. A <b>volt</b> is energy per unit of charge: <b>1 V = 1 J/C</b>. A cell potential of 1.10 V means that every coulomb of charge the reaction drives through the wire from the anode to the cathode can deliver up to 1.10 J of energy to a bulb or motor on the way. A good picture is a waterfall: the voltage is the <i>height</i> of the drop, and the charge is the <i>amount of water</i> that goes over. Each liter of water releases energy in proportion to the height; more water releases more total energy, but the height stays the same.</p><p>What sets the height? Zinc metal gives up electrons more readily than copper metal does, and Cu<sup>2+</sup> ions accept electrons more readily than Zn<sup>2+</sup> ions do. So an electron that leaves a zinc atom and ends up on a Cu<sup>2+</sup> ion moves to a lower-energy situation, and the energy difference is what the cell releases. The larger the difference in electron pull between the two half-cells, the larger the voltage.</p><p>The <b>cell potential</b>, E<sub>cell</sub>, is this push on the electrons, in volts. When every dissolved species is 1 M and every gas is 1 atm (<b>standard conditions</b>, with tables usually listed at 25 °C), it is the <b>standard cell potential</b>, E°<sub>cell</sub>. Its sign carries the chemistry:</p><ul><li><b>E°<sub>cell</sub> &gt; 0</b>: electrons really do flow on their own from the anode to the cathode. The reaction as written is <b>thermodynamically favored</b> and can run as a galvanic cell.</li><li><b>E°<sub>cell</sub> &lt; 0</b>: the electrons would rather flow the other way. The reaction as written is <b>thermodynamically unfavored</b>; it runs only if an external power supply pushes with a larger voltage the other way (an electrolytic cell).</li></ul>",
+      "body": "<p>In topic 9.8 a galvanic cell pushed electrons through a wire from the anode to the cathode, and a voltmeter on the wire read 1.10 V for the standard zinc–copper cell. This lesson is about that number: where it comes from, what its sign means and how it connects to free energy.</p><p>Start with the unit. A <b>volt</b> is energy per unit of charge: <b>1 V = 1 J/C</b>. A cell potential of 1.10 V means that every coulomb of charge the reaction drives through the wire from the anode to the cathode can deliver up to 1.10 J of energy to a bulb or motor on the way. A good picture is a waterfall: the voltage is the <i>height</i> of the drop, and the charge is the <i>amount of water</i> that goes over. Each liter of water releases energy in proportion to the height; more water releases more total energy, but the height stays the same.</p><p>What sets the height? Zinc metal gives up electrons more readily than copper metal does, and Cu<sup>2+</sup> ions accept electrons more readily than Zn<sup>2+</sup> ions do. So an electron that leaves a zinc atom and ends up on a Cu<sup>2+</sup> ion moves to a lower-energy situation, and the energy difference is what the cell releases. The larger the difference in electron pull between the two half-cells, the larger the voltage.</p><p>The <b>cell potential</b>, E<sub>cell</sub>, is this push on the electrons, in volts. When every dissolved species is 1 M and every gas is 1 atm (<b>standard conditions</b>, with tables usually listed at 25 °C), it is the <b>standard cell potential</b>, E°<sub>cell</sub>. Its sign carries the chemistry:</p><ul><li><b>E°<sub>cell</sub> &gt; 0</b>: with every species in its standard state, electrons really do flow on their own from the anode to the cathode. The reaction as written is <b>thermodynamically favored</b> and can run as a galvanic cell.</li><li><b>E°<sub>cell</sub> &lt; 0</b>: the electrons would rather flow the other way. The reaction as written is <b>thermodynamically unfavored</b>; under standard conditions it runs only if an external power supply pushes with a larger voltage the other way (an electrolytic cell).</li></ul><p>The graph turns the waterfall into numbers. Energy delivered rises in a straight line as charge passes, and the <i>slope</i> of the line, joules per coulomb, is the voltage. A 1.10 V cell and a 0.46 V cell both start at zero, but each coulomb through the steeper cell delivers more energy. Running a cell longer moves you farther along its line; it never changes the slope.</p>",
       "callout": {
         "kind": "key",
         "text": "A volt is a joule per coulomb. The cell potential is the energy each coulomb of charge releases on its way from the anode to the cathode; a positive value means the reaction is thermodynamically favored."
       },
       "covers": [
         "9.9.A.1"
+      ],
+      "figures": [
+        {
+          "type": "xy",
+          "alt": "Graph of electrical energy delivered, in kJ, against charge passed through the wire, in coulombs, from 0 to 200,000 C. Two straight lines start at the origin. The zinc–copper cell (1.10 V) rises to 220 kJ at 200,000 C; the copper–silver cell (0.46 V) rises to 92 kJ at 200,000 C. A marked point on the zinc–copper line at 192,970 C (2 mol of electrons, one mole of reaction) and 212 kJ. The slope of each line, energy divided by charge, is the cell voltage.",
+          "xLabel": "Charge passed through the wire (C)",
+          "yLabel": "Electrical energy delivered (kJ)",
+          "x": {
+            "min": 0,
+            "max": 200000,
+            "ticks": [
+              0,
+              50000,
+              100000,
+              150000,
+              200000
+            ]
+          },
+          "y": {
+            "min": 0,
+            "max": 250,
+            "ticks": [
+              0,
+              50,
+              100,
+              150,
+              200,
+              250
+            ]
+          },
+          "series": [
+            {
+              "name": "Zn/Cu cell: slope 1.10 J/C = 1.10 V",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  200000,
+                  220
+                ]
+              ],
+              "mode": "line"
+            },
+            {
+              "name": "Cu/Ag cell: slope 0.46 J/C = 0.46 V",
+              "pts": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  200000,
+                  92
+                ]
+              ],
+              "mode": "line",
+              "dash": true
+            }
+          ],
+          "marks": [
+            {
+              "x": 192970,
+              "y": 212.3,
+              "text": "1 mol of Zn/Cu reaction: 212 kJ"
+            }
+          ],
+          "grid": true
+        }
       ]
     },
     {
@@ -271,7 +341,7 @@
     },
     {
       "heading": "Reading the sign: favored, unfavored, and what a power supply must provide",
-      "body": "<p>Any redox reaction can be split into two half-reactions, so you can calculate E° for any reaction written in any direction, whether or not anyone builds a cell from it. Use the same rule: the half-reaction that is a <i>reduction in the equation as written</i> is the cathode.</p><ul><li><b>E° &gt; 0: favored as written.</b> Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s) has E° = +1.10 V. Put a zinc strip in copper(II) solution and copper coats the zinc; separate the halves and you have a galvanic cell.</li><li><b>E° &lt; 0: unfavored as written.</b> The reverse, Cu(s) + Zn<sup>2+</sup>(aq) → Cu<sup>2+</sup>(aq) + Zn(s), has E° = (−0.76 V) − (+0.34 V) = −1.10 V. A copper strip in zinc nitrate solution shows no reaction.</li><li><b>Reversing a reaction changes the sign of E°, not its size.</b> The favored direction and the unfavored direction always have potentials of equal size and opposite sign.</li></ul><p><b>Driving an unfavored reaction.</b> A reaction with a negative E° can still be made to happen in an electrolytic cell (topic 9.8): an external power supply pushes electrons the \"wrong\" way. It must push harder than the reaction pushes back, so the applied voltage must be <b>greater than the size of E°</b>: more than 1.10 V to force Cu + Zn<sup>2+</sup> → Cu<sup>2+</sup> + Zn under standard conditions (in practice somewhat more, because real electrodes need some extra push).</p><p><b>Predicting reactions in a beaker.</b> Since the higher half-reaction runs as a reduction, a metal reduces the ions of any metal <i>above</i> it in the table, and does not react with the ions of a metal below it. This is the activity series from Unit 4, now with numbers. The table works through common cases.</p>",
+      "body": "<p>Any redox reaction can be split into two half-reactions, so you can calculate E° for any reaction written in any direction, whether or not anyone builds a cell from it. Use the same rule: the half-reaction that is a <i>reduction in the equation as written</i> is the cathode.</p><ul><li><b>E° &gt; 0: favored as written.</b> Zn(s) + Cu<sup>2+</sup>(aq) → Zn<sup>2+</sup>(aq) + Cu(s) has E° = +1.10 V. Put a zinc strip in copper(II) solution and copper coats the zinc; separate the halves and you have a galvanic cell.</li><li><b>E° &lt; 0: unfavored as written.</b> The reverse, Cu(s) + Zn<sup>2+</sup>(aq) → Cu<sup>2+</sup>(aq) + Zn(s), has E° = (−0.76 V) − (+0.34 V) = −1.10 V. A copper strip in zinc nitrate solution shows no reaction.</li><li><b>Reversing a reaction changes the sign of E°, not its size.</b> The favored direction and the unfavored direction always have potentials of equal size and opposite sign.</li></ul><p><b>Driving an unfavored reaction.</b> A reaction with a negative E° can still be made to happen in an electrolytic cell (topic 9.8): an external power supply pushes electrons the \"wrong\" way. It must push harder than the reaction pushes back, so the applied voltage must be <b>greater than the size of E°</b>: more than 1.10 V to force Cu + Zn<sup>2+</sup> → Cu<sup>2+</sup> + Zn under standard conditions (in practice somewhat more, because real electrodes need some extra push).</p><p><b>Predicting reactions in a beaker.</b> Since the higher half-reaction runs as a reduction, a metal reduces the ions of any metal <i>above</i> it in the table, and does not react with the ions of a metal below it (with 1 M solutions; very active metals such as Li and Mg also react with the water itself). This is the activity series from Unit 4, now with numbers. The table works through common cases.</p>",
       "figures": [
         {
           "type": "table",
@@ -327,7 +397,7 @@
     },
     {
       "heading": "From volts to free energy: ΔG° = −nFE°",
-      "body": "<p>A positive E° and a negative ΔG° both mean \"favored\". That is no coincidence: they measure the same thing in different units, and you can build the connection from the definition of a volt.</p><ol><li><b>Energy = charge × voltage.</b> Since 1 V = 1 J/C, multiplying a charge in coulombs by a potential in volts gives joules: 1 C·V = 1 J.</li><li><b>Charge per mole of reaction = nF.</b> The balanced equation tells you n, the moles of electrons transferred per mole of reaction. Each mole of electrons carries a charge of F = 96,485 C, the <b>Faraday constant</b> (it is Avogadro's number times the charge of one electron: 6.022 × 10<sup>23</sup> × 1.602 × 10<sup>−19</sup> C ≈ 96,500 C).</li><li><b>Maximum electrical work per mole of reaction = nFE°.</b> That is the energy the reaction can deliver to whatever is on the wire.</li><li><b>Free energy is that available work.</b> ΔG° is the maximum useful work a reaction can do; when the cell delivers that energy, the system's free energy goes down by the same amount. So ΔG° = −nFE°. The minus sign says that a positive potential (the system can push electrons) goes with a decrease in free energy.</li></ol><p>The table follows one cell, Zn/Cu at E° = 1.10 V, from a single electron up to a mole of reaction. One electron releases a tiny 1.76 × 10<sup>−19</sup> J; a mole of reaction (2 mol of electrons) releases 2.12 × 10<sup>5</sup> J, so ΔG° = −212 kJ per mole of reaction.</p><p><b>Finding n.</b> n is the number of electrons that cancel when you add the balanced half-reactions: 2 for Zn + Cu<sup>2+</sup>; 2 for Cu + 2Ag<sup>+</sup> (one copper atom gives 2, two silver ions take 1 each); 6 for 2Al + 3Ni<sup>2+</sup> → 2Al<sup>3+</sup> + 3Ni (2 Al atoms × 3 e<sup>−</sup> = 3 Ni<sup>2+</sup> × 2 e<sup>−</sup> = 6). It is not the charge on one ion. Unlike E°, n and ΔG° scale with the equation.</p><p><b>Units.</b> With F in C/mol e<sup>−</sup> and E° in V, ΔG° comes out in <b>joules</b> per mole of reaction. Divide by 1000 for kJ before comparing with tabulated ΔG° values.</p>",
+      "body": "<p>A positive E° and a negative ΔG° both mean \"favored\". That is no coincidence: they measure the same thing in different units, and you can build the connection from the definition of a volt.</p><ol><li><b>Energy = charge × voltage.</b> Since 1 V = 1 J/C, multiplying a charge in coulombs by a potential in volts gives joules: 1 C·V = 1 J.</li><li><b>Charge per mole of reaction = nF.</b> The balanced equation tells you n, the moles of electrons transferred per mole of reaction. Each mole of electrons carries a charge of F = 96,485 C, the <b>Faraday constant</b> (it is Avogadro's number times the charge of one electron: 6.022 × 10<sup>23</sup> × 1.602 × 10<sup>−19</sup> C ≈ 96,500 C).</li><li><b>Maximum electrical work per mole of reaction = nFE°.</b> That is the energy the reaction can deliver to whatever is on the wire.</li><li><b>Free energy is that available work.</b> ΔG° is the maximum useful work a reaction can do at constant temperature and pressure; when the cell delivers that energy, the system's free energy goes down by the same amount. So ΔG° = −nFE°. The minus sign says that a positive potential (the system can push electrons) goes with a decrease in free energy.</li></ol><p>The table follows one cell, Zn/Cu at E° = 1.10 V, from a single electron up to a mole of reaction. One electron releases a tiny 1.76 × 10<sup>−19</sup> J; a mole of reaction (2 mol of electrons) releases 2.12 × 10<sup>5</sup> J, so ΔG° = −212 kJ per mole of reaction.</p><p><b>Finding n.</b> n is the number of electrons that cancel when you add the balanced half-reactions: 2 for Zn + Cu<sup>2+</sup>; 2 for Cu + 2Ag<sup>+</sup> (one copper atom gives 2, two silver ions take 1 each); 6 for 2Al + 3Ni<sup>2+</sup> → 2Al<sup>3+</sup> + 3Ni (2 Al atoms × 3 e<sup>−</sup> = 3 Ni<sup>2+</sup> × 2 e<sup>−</sup> = 6). It is not the charge on one ion. Unlike E°, n and ΔG° scale with the equation.</p><p><b>Units.</b> With F in C/mol e<sup>−</sup> and E° in V, ΔG° comes out in <b>joules</b> per mole of reaction. Divide by 1000 for kJ before comparing with tabulated ΔG° values.</p>",
       "figures": [
         {
           "type": "table",
@@ -465,26 +535,26 @@
             "Cell (anode / cathode)",
             "Method A: E°<sub>cathode</sub> − E°<sub>anode</sub>",
             "Method B: E°<sub>red</sub>(cathode) + E°<sub>ox</sub>(anode)",
-            "Error: flip AND subtract"
+            "Error: flip AND subtract (wrong)"
           ],
           "rows": [
             [
               "Zn / Cu",
               "0.34 − (−0.76) = +1.10 V",
               "0.34 + 0.76 = +1.10 V",
-              "0.34 − 0.76 = −0.42 V ✗"
+              "0.34 − 0.76 = −0.42 V"
             ],
             [
               "Cu / Ag",
               "0.80 − 0.34 = +0.46 V",
               "0.80 + (−0.34) = +0.46 V",
-              "0.80 − (−0.34) = +1.14 V ✗"
+              "0.80 − (−0.34) = +1.14 V"
             ],
             [
               "Al / Zn",
               "−0.76 − (−1.66) = +0.90 V",
               "−0.76 + 1.66 = +0.90 V",
-              "−0.76 − 1.66 = −2.42 V ✗"
+              "−0.76 − 1.66 = −2.42 V"
             ]
           ],
           "caption": "E°<sub>ox</sub> is the oxidation potential, the reduction potential with its sign changed. Use Method A or Method B, never both at once."
@@ -739,7 +809,7 @@
           "grid": true
         }
       ],
-      "when": "Use it for the standard cell potential and K at the same temperature (E° tables are for 298 K). It gives K, the ratio at equilibrium; it says nothing about the rate. A cell whose reaction has reached equilibrium has E = 0 (not E° = 0); that is topic 9.10.",
+      "when": "Use it for the standard cell potential and K at the same temperature (E° tables are for 298 K). It gives K, the ratio at equilibrium; it says nothing about the rate. A cell whose reaction has reached equilibrium has E = 0 (not E° = 0); that is topic 9.10. Only ΔG° = −nFE° and ΔG° = −RT ln K are on the formula sheet; the combined form and the 298 K shortcut log K = nE°/(0.0592 V) are not, so on the exam you can always go E° → ΔG° → K in two steps.",
       "forms": [
         "K = e<sup>nFE°/(RT)</sup>",
         "E° = (RT/nF) ln K",
@@ -913,10 +983,10 @@
     "A negative reduction potential does not mean a species cannot be reduced; it means it pulls electrons less strongly than H<sup>+</sup> does.",
     "Two negative potentials can still make a working cell: Al/Zn gives −0.76 − (−1.66) = +0.90 V.",
     "Reversing a reaction changes the sign of E° and ΔG°; multiplying it by a coefficient changes ΔG° (through n) but never E°.",
-    "A correctly identified galvanic cell always has E°<sub>cell</sub> &gt; 0; a negative E°<sub>cell</sub> means either the reaction is written backward or it needs a power supply.",
+    "Under standard conditions a correctly identified galvanic cell always has E°<sub>cell</sub> &gt; 0; a negative E°<sub>cell</sub> means either the reaction is written backward or it needs a power supply. (Away from 1 M, the actual E can differ from E°; topic 9.10.)",
     "The voltage of a cell does not depend on the size of the electrodes or the volume of solution; a bigger cell of the same chemistry lasts longer but has the same voltage.",
     "Strongest oxidizing agent in a typical table: F<sub>2</sub> (+2.87 V); strongest reducing agent: Li (−3.04 V).",
-    "A metal reduces the ions of any metal above it in the table (Zn displaces Cu<sup>2+</sup>) and does not react with the ions of a metal below it (Cu does not displace Zn<sup>2+</sup>).",
+    "With 1 M solutions, a metal reduces the ions of any metal above it in the table (Zn displaces Cu<sup>2+</sup>) and does not react with the ions of a metal below it (Cu does not displace Zn<sup>2+</sup>).",
     "Copper dissolves in nitric acid even though Cu + 2H<sup>+</sup> is unfavored: the oxidizing agent there is nitrate, NO<sub>3</sub><sup>−</sup> + 4H<sup>+</sup> + 3e<sup>−</sup> → NO + 2H<sub>2</sub>O (E° = +0.96 V), not H<sup>+</sup>.",
     "To drive an unfavored reaction electrolytically, the applied voltage must exceed the size of its E°<sub>cell</sub> (more than 1.23 V to split water); in practice a little more is needed.",
     "E° describes standard conditions only; with other concentrations the cell potential E differs from E° (topic 9.10)."
@@ -997,7 +1067,7 @@
       "answer": 2,
       "rationales": [
         "For Ag + Ni<sup>2+</sup>, E° = −0.25 − 0.80 = −1.05 V &lt; 0, so the reaction is not favored. Silver is a weak reducing agent (high on the table).",
-        "For Cu + Ni<sup>2+</sup>, E° = −0.25 − 0.34 = −0.59 V &lt; 0, not favored: Cu<sup>2+</sup> holds electrons more strongly than Ni<sup>2+</sup>.",
+        "For Cu + Ni<sup>2+</sup>, E° = −0.25 − 0.34 = −0.59 V &lt; 0, not favored: Ni<sup>2+</sup> pulls electrons less strongly than Cu<sup>2+</sup> does, so it cannot take electrons from copper. Picking Cu confuses \"lower on the table\" with \"higher\".",
         "Correct. For Zn + Ni<sup>2+</sup> → Zn<sup>2+</sup> + Ni, E° = −0.25 − (−0.76) = +0.51 V &gt; 0, so ΔG° &lt; 0: zinc is below nickel in the table and reduces Ni<sup>2+</sup>."
       ]
     },
@@ -1015,6 +1085,38 @@
         "Correct. Positive E° means ΔG° &lt; 0 and K &gt; 1, but the rate depends on the activation energy, which the potential does not reveal (kinetic control, topic 9.4).",
         "Favorability is decided by the sign of E° (or ΔG°), not by whether a change is observed in a short time; +1.20 V means favored.",
         "A power supply is needed only for a reaction with negative E°; this reaction is already favored."
+      ]
+    },
+    {
+      "q": "<p>The reaction Cu(s) + Zn<sup>2+</sup>(aq) → Cu<sup>2+</sup>(aq) + Zn(s) is to be driven in an electrolytic cell under standard conditions. E°(Cu<sup>2+</sup>/Cu) = +0.34 V and E°(Zn<sup>2+</sup>/Zn) = −0.76 V. What is the smallest voltage the power supply must exceed?</p>",
+      "choices": [
+        "0.42 V",
+        "0.76 V",
+        "1.10 V",
+        "2.20 V"
+      ],
+      "answer": 2,
+      "rationales": [
+        "This subtracts 0.76 from 0.34 as if the zinc value had already been flipped, counting the reversal twice. The gap between the two reduction potentials is 0.34 − (−0.76) = 1.10 V.",
+        "This uses only the zinc half-reaction. The supply must overcome the whole cell reaction pushing back, which depends on both half-reactions.",
+        "Correct. For the reaction as written, Zn<sup>2+</sup> is reduced (cathode) and Cu is oxidized (anode): E° = (−0.76 V) − (+0.34 V) = −1.10 V. The supply must push harder than the 1.10 V the reaction pushes back with.",
+        "This doubles the potential because 2 electrons are transferred. Potentials are energy per coulomb and are never multiplied by n or by coefficients."
+      ]
+    },
+    {
+      "q": "<p>A galvanic cell is built from a silver strip in 1.0 M AgNO<sub>3</sub> (E°(Ag<sup>+</sup>/Ag) = +0.80 V) and a strip of an unknown metal X in 1.0 M X(NO<sub>3</sub>)<sub>2</sub>. The voltmeter reads 1.05 V and the silver strip gains mass. What is E°(X<sup>2+</sup>/X)?</p>",
+      "choices": [
+        "−0.25 V",
+        "+0.25 V",
+        "+0.55 V",
+        "+1.85 V"
+      ],
+      "answer": 0,
+      "rationales": [
+        "Correct. Silver gains mass, so Ag<sup>+</sup> is reduced and silver is the cathode; X is the anode. E°<sub>anode</sub> = E°<sub>cathode</sub> − E°<sub>cell</sub> = 0.80 V − 1.05 V = −0.25 V (nickel).",
+        "This subtracts in the wrong order (1.05 − 0.80). X must lie below silver on the table to be oxidized, so its potential must be lower than +0.80 V by the full 1.05 V.",
+        "This doubles the silver potential because two Ag<sup>+</sup> ions react per X atom (2 × 0.80 − 1.05). Potentials are never multiplied by coefficients.",
+        "This adds the cell voltage to the silver potential, which would put X above silver; then X would be the cathode and silver would lose mass, the opposite of what was observed."
       ]
     }
   ],

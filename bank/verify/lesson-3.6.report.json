@@ -1,0 +1,29 @@
+{
+  "topic": "3.6",
+  "fixes": [
+    "Hook: 'Cool a tank of nitrogen enough, or squeeze it hard enough, and it turns into a liquid' is false for the squeezing part, because N2 at room temperature is far above its critical temperature (126 K). It now uses N2 at −196°C for cooling and butane in a lighter for compression at room temperature.",
+    "Section 1: 'every real gas condenses … if it is cooled or compressed enough' had the same error. It is now 'cooled enough, and many (propane, butane, CO2) also liquefy at room temperature when compressed'.",
+    "Section 3 table and alt: at 500 atm, 0.015 L / 0.0448 L = 33.5%, which the table showed as 34%. It now shows 33%.",
+    "EQ0 setup 5 (N2, 300 K, 600 atm): the van der Waals model gives PV/(nRT) = 1.60 (1.596–1.605 with either standard constant set), not 1.61. V_real was given as 0.0659 L, which does not even equal 1.61 × 0.0410. It is now 1.60 and 0.0656 L ('60% larger').",
+    "STP molar-volume table: the ideal value of 22.41 made the N2 ratio inconsistent (22.40/22.41 rounds to 1.000, but the table showed 0.999). The ideal value is now RT/P = 22.414 L/mol throughout (table, alt, caption, section text, EQ0 setups, worked example 3, details), and every ratio in the table recomputes correctly.",
+    "STP table, He: 22.41 L (ratio 1.000) is replaced by 22.43 L (ratio 1.001). He's second virial coefficient at 273 K is about +12 cm³/mol, which gives 22.426 L. This resolves the writer's 'borderline' He value and agrees with the lesson's claim that for He only the volume effect shows.",
+    "Section 4 graph: the CO2 curve had a flat-bottomed kink, because points spaced 25 atm apart were too sparse near the minimum. It was recomputed every 10 atm up to 250 atm (a = 3.59, b = 0.0427). The alt and text now say the minimum is about 0.50 near 140 atm and the curve crosses 1 near 440 atm (computed minimum 0.495 at 138 atm; crossing at 443 atm). The N2 crossing is now 'near 145 atm'.",
+    "Section 4 text now says the curves come from a simple real-gas model (the van der Waals equation, not assessed) and that measured curves differ in detail. Before, only the alt text said so. The CO2 sentence 'at 350 K it is much closer to the conditions where it condenses' was vague. It now says CO2 liquefies under pressure at room temperature (fire extinguisher), which N2 never does.",
+    "Section 5 CH4 200 K curve: recomputed on a finer grid. The alt said 'about 0.40 near 75 atm', but the model minimum is 0.376 at 64 atm, so it now says 'about 0.38 near 65 atm'. The 300 K minimum is now 'near 145 atm'.",
+    "Section 5 particle figure: the renderer drew the 24-molecule box with smaller atoms than the 4-molecule box, which misleads in a lesson about particle volume. The alt also claimed 'many nearly touching', which was not drawn. The right box now has 11 molecules with an atom size chosen so that both boxes draw the same radius (11.5 × 0.8 = 10 × 0.92). The new render shows no overlaps, and the alt and body text now describe it accurately.",
+    "Reading time raised from 30 to 35 minutes."
+  ],
+  "added": [
+    "Section 2 figure: a table of what attractions change and what they do not, comparing ideal and real gas at the same n, V and T. Average KE is the same; wall collisions are fewer and softer; pressure is lower than nRT/V.",
+    "EQ0 figure: PV/(nRT) for CH4 at 300 K with one point marked on each side of 1 (0.788 at 150 atm, attractions win; 1.37 at 500 atm, volume wins).",
+    "EQ0 'why' paragraph and a new setup on a lab consequence the AP exam tests. When attractions dominate, n = PV/(RT) is too small and M = dRT/P is too large. Setup: NH3 density at STP gives M = 17.29 g/mol, 1.5% high.",
+    "EQ1 figure: the estimated percent of volume filled by N2 molecules against pressure at 0°C, a straight line (6.7% at 100 atm, 33.5% at 500 atm). The 'why' refers to it.",
+    "A quick check: Dumas-style molar mass of a vapor near condensation comes out too high, with rationales for the reversed and the 'mass measured directly' misconceptions.",
+    "Details: the lab-bias fact, and a one-sentence note that the van der Waals equation corrects for both effects but is not calculated on the AP exam.",
+    "Exam section: now mentions lab questions on how non-ideal behavior biases n and M."
+  ],
+  "concerns": [
+    "The PV/(nRT) curves and the 150 atm and 600 atm setups are van der Waals model values, labelled as such. Real N2 has a Boyle temperature near 327 K, so measured N2 at 350 K would not dip below 1 at all, while the model shows a 1.3% dip. The text only claims the dip is tiny and that real curves differ in detail, so I left it.",
+    "The NH3 (22.08 L) and Cl2 (22.06 L) STP molar volumes are consistent with second virial coefficients of about −0.33 to −0.35 L/mol at 273 K. I could not check them against a handbook offline; literature values vary by about ±0.01 L."
+  ]
+}

@@ -693,7 +693,8 @@
     an.topics.forEach(function (t) { stats[t.id] = t })
     var page = h('div', { class: 'page fade-in' })
     page.appendChild(h('header', { class: 'hero' }, h('p', { class: 'eyebrow', text: 'Review' }), h('h1', { text: 'Topics and review cards' }),
-      h('p', { class: 'lede', text: 'Every topic from ' + App.unitsText(Engine.allUnits()) + '. Open one for what you must know, the formulas, and the mistakes that cost points, then practice it.' })))
+      h('p', { class: 'lede', text: 'Every topic from ' + App.unitsText(Engine.allUnits()) + '. Open one for what you must know, the formulas, and the mistakes that cost points, then practice it.' }),
+      App.Track ? h('p', { class: 'fine trk-legend' }, 'Each topic shows how your answers are going (Strong, Getting there, Needs work) and, with an icon, its ', h('a', { href: '#tracker', text: 'course tracker' }), ' status (Learned, Practising, Lesson read, Not started).') : null))
     an.units.forEach(function (u) {
       var sec = h('section', { class: 'section', id: 'unit-sec-' + u.unit, 'aria-labelledby': 'h-unit-' + u.unit })
       // a unit whose questions are still being written: its topics and cards are listed, and the quiz waits for questions

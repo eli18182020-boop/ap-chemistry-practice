@@ -1,0 +1,21 @@
+{
+ "topic": "3.2",
+ "fixes": [
+  "Figure in 'Molecular solids' (solid I2 vs I2 vapor): in the vapor box two I2 molecules were drawn on top of each other (the renderer failed to place one), so the vapor looked like it held an I3 cluster and the 12 molecules could not be counted. Changed the I atom size from 1.0 to 0.95. Checked with a copy of the renderer's placement code (no overlaps) and by re-rendering: rows of 4 in the solid, 12 separate molecules in the vapor.",
+  "Graph of melting point against q1q2/r² (Coulomb's law equation): the NaBr and NaCl points had no labels, and once labeled their labels overlapped. Split the data into two labeled series: sodium halides (NaI, NaBr, NaCl, NaF from left to right) and oxides (CaO, MgO). Updated the alt text.",
+  "Coulomb's law equation, 'when': it said to use the force ratio for 'later lattice energies'. Lattice energy scales as q1q2/r, not q1q2/r², so a student would get wrong factors. Added the distinction: same ranking, different factors (MgO/NaCl is about 7.1× the force but about 5.3× the energy).",
+  "Detail said iodine and naphthalene 'sublime at 1 atm' like dry ice. Iodine and naphthalene melt at 114°C and 80°C when heated at 1 atm, and naphthalene's 80°C melting point appears in worked example 1. Rewrote the detail: dry ice sublimes at −78°C and never melts at 1 atm; iodine and naphthalene sublime slowly at room temperature but melt when heated.",
+  "Detail said molecular compounds that dissolve do not conduct in solution, with no exception. Added that molecular acids such as HCl react with water to form ions, so their solutions conduct.",
+  "Section 'Molecular solids' closely paraphrased CED 3.2.A.5 ('valence electrons held tightly in the covalent bonds and lone pairs'). Rewrote it in original words.",
+  "Section 'Properties come from what has to be overcome' echoed the CED wording 'interactions are only rearranged'. Reworded it: on melting, the attractions are weakened and shuffled, but most are still present."
+ ],
+ "added": [
+  "Quick check: which of CO2(s), H2O(s), NaCl(s) and SiO2(s) melts highest. It compares molecular, ionic and covalent network solids, and each rationale names the attraction that must be overcome. The NaCl rationale notes that some ionic solids (MgO) still melt above quartz."
+ ],
+ "concerns": [
+  "The bond-counting equation (2 mol C–C per mol C; about 690 kJ vs about 25 kJ for dry ice) goes slightly beyond the CED. It is correct (2 × 347 = 694; measured atomization of diamond 717 kJ/mol; ΔH_sub of CO2 about 25–26 kJ/mol) and is not listed as excluded, so I kept it.",
+  "Ionic radii (Shannon, six-coordinate) and melting points were checked. Recomputed Coulomb factors 0.77, 0.90, 1.00, 1.45, 5.56, 7.13 and setup results 7.1, 1.9, 7.1, 106 pm are all correct.",
+  "Lesson is 3,814 teaching words, above the 3,000 guideline but below the validator's warning limit.",
+  "In the solid-I2 and metallic figures, molecules in a row touch end to end, so individual I2 pairs are hard to pick out in the solid. This is how the renderer draws solid rows, and the alt text gives the count of 12 molecules."
+ ]
+}

@@ -1,8 +1,8 @@
 {
  "kind": "lesson",
  "topic": "3.6",
- "minutes": 30,
- "hook": "Cool a tank of nitrogen enough, or squeeze it hard enough, and it turns into a liquid, something an ideal gas could never do. Where does PV = nRT start to fail, for which gases, and which way do the real numbers come out?",
+ "minutes": 35,
+ "hook": "Cool nitrogen to −196°C and it turns into a liquid; squeeze butane at room temperature and it liquefies too (that is the liquid sloshing inside a lighter). An ideal gas could never do either. Where does PV = nRT start to fail, for which gases, and which way do the real numbers come out?",
  "goals": [
   "Explain, using the assumptions of kinetic molecular theory, why real gases deviate from the ideal gas law",
   "Predict the conditions (high pressure, low temperature) under which deviations are largest, and justify the prediction at the particle level",
@@ -18,7 +18,7 @@
  "sections": [
   {
    "heading": "Ideal is a model with two simplifications",
-   "body": "<p>PV = nRT is the gas law of a model, the ideal gas of kinetic molecular theory (topic 3.5). The model makes two simplifications that are never exactly true:</p><ol><li><b>The particles have no volume.</b> They are treated as points, so the whole container volume is free space for them to move in.</li><li><b>The particles do not attract one another.</b> Between collisions each one moves in a straight line, unaffected by its neighbors.</li></ol><p>Real particles do take up space, and they always attract one another: at least by London dispersion forces, and more strongly if they are polar or can hydrogen bond (topic 3.1). The proof that attractions exist is simple: every real gas condenses to a liquid if it is cooled or compressed enough. Ideal particles, with no attractions, would never stick together.</p><p>So why does PV = nRT work so well most of the time? At ordinary conditions the particles are far apart. In a gas at 1 atm and 0°C, the molecules themselves fill less than 0.1% of the container, and the typical distance between them is about ten molecular diameters, too far for the short-range intermolecular forces to matter much. Both simplifications are excellent approximations. Real gases deviate when those conditions are lost: when the particles are <b>crowded close together</b> or <b>moving slowly</b>.</p>",
+   "body": "<p>PV = nRT is the gas law of a model, the ideal gas of kinetic molecular theory (topic 3.5). The model makes two simplifications that are never exactly true:</p><ol><li><b>The particles have no volume.</b> They are treated as points, so the whole container volume is free space for them to move in.</li><li><b>The particles do not attract one another.</b> Between collisions each one moves in a straight line, unaffected by its neighbors.</li></ol><p>Real particles do take up space, and they always attract one another: at least by London dispersion forces, and more strongly if they are polar or can hydrogen bond (topic 3.1). The proof that attractions exist is simple: every real gas condenses to a liquid if it is cooled enough, and many (propane, butane, CO<sub>2</sub>) also liquefy at room temperature when compressed. Ideal particles, with no attractions, would never stick together.</p><p>So why does PV = nRT work so well most of the time? At ordinary conditions the particles are far apart. In a gas at 1 atm and 0°C, the molecules themselves fill less than 0.1% of the container, and the typical distance between them is about ten molecular diameters, too far for the short-range intermolecular forces to matter much. Both simplifications are excellent approximations. Real gases deviate when those conditions are lost: when the particles are <b>crowded close together</b> or <b>moving slowly</b>.</p>",
    "figures": [
     {
      "type": "table",
@@ -62,6 +62,39 @@
    },
    "covers": [
     "3.6.A.1"
+   ],
+   "figures": [
+    {
+     "type": "table",
+     "alt": "What attractions between particles change, comparing a real gas with an ideal gas at the same n, V and T. Average kinetic energy: the same, because it is set by the temperature. How often particles hit the walls: less often. How hard each particle hits the wall: less hard. Measured pressure: lower than nRT/V.",
+     "headers": [
+      "Quantity (same n, V, T)",
+      "Ideal gas",
+      "Real gas with attractions"
+     ],
+     "rows": [
+      [
+       "Average kinetic energy",
+       "set by T",
+       "the same (set by T)"
+      ],
+      [
+       "Wall collisions per second",
+       "as predicted",
+       "fewer"
+      ],
+      [
+       "Force of each wall collision",
+       "as predicted",
+       "smaller (tugged back by neighbors)"
+      ],
+      [
+       "Measured pressure",
+       "nRT/V",
+       "lower than nRT/V"
+      ]
+     ]
+    }
    ]
   },
   {
@@ -70,7 +103,7 @@
    "figures": [
     {
      "type": "table",
-     "alt": "Estimated fraction of the volume occupied by the N2 molecules themselves in one mole of gas at 0°C, using about 0.015 L per mole for the molecules: at 1 atm the ideal volume is 22.4 L and the molecules fill 0.07%; at 10 atm, 2.24 L and 0.7%; at 100 atm, 0.224 L and 7%; at 500 atm, 0.0448 L and 34%.",
+     "alt": "Estimated fraction of the volume occupied by the N2 molecules themselves in one mole of gas at 0°C, using about 0.015 L per mole for the molecules: at 1 atm the ideal volume is 22.4 L and the molecules fill 0.07%; at 10 atm, 2.24 L and 0.7%; at 100 atm, 0.224 L and 7%; at 500 atm, 0.0448 L and 33%.",
      "headers": [
       "Pressure (atm)",
       "Ideal volume of 1 mol at 0°C (L)",
@@ -95,7 +128,7 @@
       [
        "500",
        "0.0448",
-       "34%"
+       "33%"
       ]
      ],
      "caption": "Estimate for N<sub>2</sub>, treating each molecule as a sphere 0.36 nm across (about 0.015 L per mole of molecules)."
@@ -107,11 +140,11 @@
   },
   {
    "heading": "Measuring the deviation: the ratio PV/(nRT)",
-   "body": "<p>To see both effects on one graph, chemists plot the ratio <b>PV/(nRT)</b> against pressure. For an ideal gas this ratio is exactly 1 at every pressure, a horizontal line. A real gas wanders away from the line:</p><ul><li><b>Below 1:</b> the gas has a smaller PV than predicted. Attractions are winning.</li><li><b>Above 1:</b> the gas has a larger PV than predicted. Particle volume is winning.</li></ul><p>The graph shows the typical pattern for three gases at 350 K. Near zero pressure every gas starts at 1: the particles are so far apart that both simplifications are perfect. As pressure rises, CO<sub>2</sub> dips far below 1 (to about 0.5 near 150 atm), because its molecules are now close enough to feel their attractions. At still higher pressure, the molecules are so crowded that their volume dominates, and the ratio climbs back above 1. N<sub>2</sub> shows the same pattern, but its dip is tiny (to about 0.99). He, whose atoms have only 2 electrons and attract each other extremely weakly, never dips at all: for helium the volume effect is the only one that shows.</p><p>The deeper the dip, the stronger the attractions. CO<sub>2</sub> has 22 electrons in a larger, more polarizable electron cloud than N<sub>2</sub> (14 electrons), so its London dispersion forces are stronger, and at 350 K it is much closer to the conditions where it condenses. Both are nonpolar; the difference is entirely in the strength of the dispersion forces and the size of the molecules.</p>",
+   "body": "<p>To see both effects on one graph, chemists plot the ratio <b>PV/(nRT)</b> against pressure. For an ideal gas this ratio is exactly 1 at every pressure, a horizontal line. A real gas wanders away from the line:</p><ul><li><b>Below 1:</b> the gas has a smaller PV than predicted. Attractions are winning.</li><li><b>Above 1:</b> the gas has a larger PV than predicted. Particle volume is winning.</li></ul><p>The graph shows the typical pattern for three gases at 350 K. (The curves were computed with a simple real-gas model, the van der Waals equation, which you will not be asked to use; measured curves differ in detail but show the same pattern.) Near zero pressure every gas starts at 1: the particles are so far apart that both simplifications are perfect. As pressure rises, CO<sub>2</sub> dips far below 1 (to about 0.5 near 140 atm), because its molecules are now close enough to feel their attractions. At still higher pressure, the molecules are so crowded that their volume dominates, and the ratio climbs back above 1. N<sub>2</sub> shows the same pattern, but its dip is tiny (to about 0.99). He, whose atoms have only 2 electrons and attract each other extremely weakly, never dips at all: for helium the volume effect is the only one that shows.</p><p>The deeper the dip, the stronger the attractions. CO<sub>2</sub> has 22 electrons in a larger, more polarizable electron cloud than N<sub>2</sub> (14 electrons), so its London dispersion forces are stronger. That is also why CO<sub>2</sub> is much easier to liquefy: squeezed at room temperature it becomes a liquid (as in a CO<sub>2</sub> fire extinguisher), which N<sub>2</sub> never does. Both are nonpolar; the difference is entirely in the strength of the dispersion forces and the size of the molecules.</p>",
    "figures": [
     {
      "type": "xy",
-     "alt": "PV/(nRT) against pressure from 0 to 600 atm at 350 K, computed with a real-gas model. The ideal gas is a horizontal line at 1. Helium rises steadily above 1, reaching 1.48 at 600 atm. Nitrogen dips very slightly to 0.99 near 75 atm, crosses 1 near 150 atm and rises to 1.51. Carbon dioxide dips deeply, to 0.50 near 150 atm, crosses 1 near 450 atm and rises to 1.28.",
+     "alt": "PV/(nRT) against pressure from 0 to 600 atm at 350 K, computed with a real-gas model. The ideal gas is a horizontal line at 1. Helium rises steadily above 1, reaching 1.48 at 600 atm. Nitrogen dips very slightly to 0.99 near 75 atm, crosses 1 near 145 atm and rises to 1.51. Carbon dioxide dips deeply, to about 0.50 near 140 atm, crosses 1 near 440 atm and rises to 1.28.",
      "xLabel": "Pressure (atm)",
      "yLabel": "PV/(nRT)",
      "x": {
@@ -376,40 +409,100 @@
          1.0
         ],
         [
-         25,
-         0.924
+         10,
+         0.971
+        ],
+        [
+         20,
+         0.94
+        ],
+        [
+         30,
+         0.908
+        ],
+        [
+         40,
+         0.874
         ],
         [
          50,
          0.838
         ],
         [
-         75,
-         0.735
+         60,
+         0.799
+        ],
+        [
+         70,
+         0.757
+        ],
+        [
+         80,
+         0.711
+        ],
+        [
+         90,
+         0.661
         ],
         [
          100,
          0.608
         ],
         [
-         125,
-         0.505
+         110,
+         0.555
+        ],
+        [
+         120,
+         0.517
+        ],
+        [
+         130,
+         0.498
+        ],
+        [
+         140,
+         0.495
         ],
         [
          150,
          0.5
         ],
         [
-         175,
-         0.529
+         160,
+         0.509
+        ],
+        [
+         170,
+         0.522
+        ],
+        [
+         180,
+         0.536
+        ],
+        [
+         190,
+         0.551
         ],
         [
          200,
          0.567
         ],
         [
-         225,
-         0.61
+         210,
+         0.584
+        ],
+        [
+         220,
+         0.601
+        ],
+        [
+         230,
+         0.618
+        ],
+        [
+         240,
+         0.636
         ],
         [
          250,
@@ -488,11 +581,11 @@
   },
   {
    "heading": "Temperature: why cold gases deviate more",
-   "body": "<p>Now hold the gas fixed and change the temperature. The graph shows CH<sub>4</sub> at 200 K, 300 K and 500 K. The colder the gas, the deeper the dip below 1; at 500 K the curve barely dips at all.</p><p>The particle explanation: at low temperature the molecules move slowly (low average kinetic energy), so when two of them pass close to each other, the attraction has time to deflect them and hold them together briefly. Fast molecules at high temperature zip past each other before the attraction can do much; their kinetic energy is large compared with the energy of attraction. At 200 K, methane is close to the conditions under which pressure alone can turn it into a liquid: its attractions are almost strong enough to condense it, and the deviation is huge.</p><p>The particle diagrams show the two extremes. On the left, a gas at high temperature and low pressure: few particles, far apart, moving fast; this is where a gas is most ideal. On the right, a gas at low temperature and high pressure: crowded, slow particles, close enough for attractions to matter and taking up a noticeable share of the space; this is where deviations are largest.</p>",
+   "body": "<p>Now hold the gas fixed and change the temperature. The graph shows CH<sub>4</sub> at 200 K, 300 K and 500 K. The colder the gas, the deeper the dip below 1; at 500 K the curve barely dips at all.</p><p>The particle explanation: at low temperature the molecules move slowly (low average kinetic energy), so when two of them pass close to each other, the attraction has time to deflect them and hold them together briefly. Fast molecules at high temperature zip past each other before the attraction can do much; their kinetic energy is large compared with the energy of attraction. At 200 K, methane is close to the conditions under which pressure alone can turn it into a liquid: its attractions are almost strong enough to condense it, and the deviation is huge.</p><p>The particle diagrams show the two extremes. On the left, a gas at high temperature and low pressure: few particles, far apart, moving fast; this is where a gas is most ideal. On the right, a gas at low temperature and high pressure (the molecules are drawn the same size, but there are many more of them in the same space): crowded, slow particles, close enough for attractions to matter and taking up a noticeable share of the space; this is where deviations are largest.</p>",
    "figures": [
     {
      "type": "xy",
-     "alt": "PV/(nRT) against pressure for methane at three temperatures, computed with a real-gas model. At 500 K the curve stays close to 1, dipping only to 0.98. At 300 K it dips to 0.79 near 150 atm. At 200 K it dips sharply to about 0.40 near 75 atm before rising steeply. All curves start at 1 at zero pressure; the ideal gas is a horizontal line at 1.",
+     "alt": "PV/(nRT) against pressure for methane at three temperatures, computed with a real-gas model. At 500 K the curve stays close to 1, dipping only to 0.98. At 300 K it dips to 0.79 near 145 atm. At 200 K it dips sharply to about 0.38 near 65 atm before rising steeply. All curves start at 1 at zero pressure; the ideal gas is a horizontal line at 1.",
      "xLabel": "Pressure (atm)",
      "yLabel": "PV/(nRT)",
      "x": {
@@ -756,40 +849,112 @@
          1.0
         ],
         [
-         25,
-         0.834
+         10,
+         0.94
+        ],
+        [
+         20,
+         0.872
+        ],
+        [
+         30,
+         0.794
+        ],
+        [
+         40,
+         0.696
         ],
         [
          50,
          0.554
         ],
         [
+         55,
+         0.438
+        ],
+        [
+         60,
+         0.382
+        ],
+        [
+         65,
+         0.377
+        ],
+        [
+         70,
+         0.384
+        ],
+        [
          75,
          0.395
+        ],
+        [
+         80,
+         0.408
+        ],
+        [
+         90,
+         0.438
         ],
         [
          100,
          0.47
         ],
         [
-         125,
-         0.552
+         110,
+         0.502
+        ],
+        [
+         120,
+         0.535
+        ],
+        [
+         130,
+         0.568
+        ],
+        [
+         140,
+         0.601
         ],
         [
          150,
          0.634
         ],
         [
-         175,
-         0.716
+         160,
+         0.667
+        ],
+        [
+         170,
+         0.7
+        ],
+        [
+         180,
+         0.732
+        ],
+        [
+         190,
+         0.765
         ],
         [
          200,
          0.797
         ],
         [
-         225,
-         0.877
+         210,
+         0.829
+        ],
+        [
+         220,
+         0.861
+        ],
+        [
+         230,
+         0.893
+        ],
+        [
+         240,
+         0.925
         ],
         [
          250,
@@ -859,11 +1024,16 @@
     },
     {
      "type": "particles",
-     "alt": "Two boxes of the same gas. Left, labeled high T and low P: 4 diatomic molecules far apart. Right, labeled low T and high P: 24 diatomic molecules crowded close together, many nearly touching.",
+     "alt": "Two boxes of the same size holding the same gas, with the molecules drawn the same size in both. Left, labeled high T and low P: 4 diatomic molecules far apart. Right, labeled low T and high P: 11 diatomic molecules, nearly three times as many in the same space, so they are much closer together and their own volume is a bigger share of the box.",
      "atoms": {
       "N": {
        "label": "N",
        "size": 0.8,
+       "tone": 1
+      },
+      "M": {
+       "label": "N",
+       "size": 0.92,
        "tone": 1
       }
      },
@@ -887,10 +1057,10 @@
        "items": [
         {
          "mol": [
-          "N",
-          "N"
+          "M",
+          "M"
          ],
-         "n": 24
+         "n": 11
         }
        ]
       }
@@ -903,11 +1073,11 @@
   },
   {
    "heading": "Which gases deviate more?",
-   "body": "<p>Since the deviations come from attractions and particle size, the gases that deviate most are those with <b>stronger intermolecular forces</b> and <b>larger particles</b>:</p><ul><li><b>Polar molecules</b> (dipole–dipole forces, such as SO<sub>2</sub> and HCl) and especially molecules that <b>hydrogen bond</b> (NH<sub>3</sub>, H<sub>2</sub>O) attract one another strongly and deviate a lot.</li><li><b>Large nonpolar molecules with many electrons</b> (Cl<sub>2</sub>, CCl<sub>4</sub>, Xe) have large, polarizable electron clouds and strong London dispersion forces; they are also big, so both effects are large.</li><li><b>Small particles with few electrons</b> (He, Ne, H<sub>2</sub>) have the weakest dispersion forces and the smallest volumes. They are the most nearly ideal gases.</li></ul><p>Real data at STP (0°C and 1 atm) show the pattern. An ideal gas occupies 22.41 L/mol there. Every deviation is small at this low pressure (at most about 1.6%), which is why PV = nRT is so useful, but its direction and size track the forces. Look at NH<sub>3</sub>: with only 10 electrons, its dispersion forces are weaker than those of Cl<sub>2</sub> (34 electrons), yet it deviates almost as much, because NH<sub>3</sub> molecules also hydrogen bond to one another.</p>",
+   "body": "<p>Since the deviations come from attractions and particle size, the gases that deviate most are those with <b>stronger intermolecular forces</b> and <b>larger particles</b>:</p><ul><li><b>Polar molecules</b> (dipole–dipole forces, such as SO<sub>2</sub> and HCl) and especially molecules that <b>hydrogen bond</b> (NH<sub>3</sub>, H<sub>2</sub>O) attract one another strongly and deviate a lot.</li><li><b>Large nonpolar molecules with many electrons</b> (Cl<sub>2</sub>, CCl<sub>4</sub>, Xe) have large, polarizable electron clouds and strong London dispersion forces; they are also big, so both effects are large.</li><li><b>Small particles with few electrons</b> (He, Ne, H<sub>2</sub>) have the weakest dispersion forces and the smallest volumes. They are the most nearly ideal gases.</li></ul><p>Real data at STP (0°C and 1 atm) show the pattern. An ideal gas occupies RT/P = 22.414 L/mol there (the 22.4 L/mol of topic 3.4, to more digits). Every deviation is small at this low pressure (at most about 1.6%), which is why PV = nRT is so useful, but its direction and size track the forces. Look at NH<sub>3</sub>: with only 10 electrons, its dispersion forces are weaker than those of Cl<sub>2</sub> (34 electrons), yet it deviates almost as much, because NH<sub>3</sub> molecules also hydrogen bond to one another.</p>",
    "figures": [
     {
      "type": "table",
-     "alt": "Measured molar volumes at STP (0°C, 1 atm) compared with the ideal value of 22.41 L/mol, with the intermolecular forces of each gas: H2 22.43 L, ratio 1.001, London dispersion only with 2 electrons; He 22.41 L, ratio 1.000, dispersion only with 2 electrons; N2 22.40 L, ratio 0.999, dispersion with 14 electrons; O2 22.39 L, ratio 0.999, dispersion with 16 electrons; CO2 22.26 L, ratio 0.993, dispersion with 22 electrons; NH3 22.08 L, ratio 0.985, hydrogen bonding, dipole–dipole and dispersion with 10 electrons; Cl2 22.06 L, ratio 0.984, dispersion with 34 electrons.",
+     "alt": "Measured molar volumes at STP (0°C, 1 atm) compared with the ideal value of 22.414 L/mol, with the intermolecular forces of each gas: H2 22.43 L, ratio 1.001, London dispersion only with 2 electrons; He 22.43 L, ratio 1.001, dispersion only with 2 electrons; N2 22.40 L, ratio 0.999, dispersion with 14 electrons; O2 22.39 L, ratio 0.999, dispersion with 16 electrons; CO2 22.26 L, ratio 0.993, dispersion with 22 electrons; NH3 22.08 L, ratio 0.985, hydrogen bonding, dipole–dipole and dispersion with 10 electrons; Cl2 22.06 L, ratio 0.984, dispersion with 34 electrons.",
      "headers": [
       "Gas",
       "Molar volume at STP (L/mol)",
@@ -917,7 +1087,7 @@
      "rows": [
       [
        "Ideal gas",
-       "22.41",
+       "22.414",
        "1.000",
        "none (by assumption)"
       ],
@@ -929,8 +1099,8 @@
       ],
       [
        "He",
-       "22.41",
-       "1.000",
+       "22.43",
+       "1.001",
        "London dispersion only; 2 electrons"
       ],
       [
@@ -964,7 +1134,7 @@
        "London dispersion only; 34 electrons"
       ]
      ],
-     "caption": "Molar volumes from measured gas densities at 0°C and 1 atm. Values below 22.41 L/mol mean attractions pull the gas into a smaller volume than predicted."
+     "caption": "Molar volumes from measured gas densities at 0°C and 1 atm, rounded to 0.01 L; the ideal value is RT/P = 22.414 L/mol. Values below the ideal value mean attractions pull the gas into a smaller volume than predicted; H<sub>2</sub> and He lie slightly above it."
     }
    ],
    "callout": {
@@ -992,7 +1162,7 @@
    "name": "The ideality ratio PV/(nRT)",
    "eq": "PV/(nRT) = V<sub>measured</sub>/V<sub>ideal</sub> (same n, T, P) = P<sub>measured</sub>/P<sub>ideal</sub> (same n, T, V); = 1 for an ideal gas",
    "meaning": "P, V measured pressure and volume of the real gas; n moles; T temperature (K); R gas constant; V<sub>ideal</sub> = nRT/P and P<sub>ideal</sub> = nRT/V are the values the ideal gas law predicts; the ratio has no units",
-   "why": "<p>The ideal gas law predicts PV = nRT exactly, so dividing a real gas's measured PV by nRT asks one question: how far is this gas from the model? If the gas were ideal, the answer would be 1, always.</p><p>Why do the two other forms follow? Keep n, T and P fixed: nRT/P is the ideal volume, so PV/(nRT) = V/(nRT/P) = V<sub>measured</sub>/V<sub>ideal</sub>. Keep n, T and V fixed instead: nRT/V is the ideal pressure, so the same ratio is P<sub>measured</sub>/P<sub>ideal</sub>. A ratio of 0.98 means the gas fills 2% less volume than predicted (or exerts 2% less pressure).</p><p>Now connect each direction to its cause. Attractions pull particles together and soften their wall collisions, so they make P or V smaller than predicted: ratio below 1. Particle volume leaves less free space than the container, so the gas cannot be compressed as far as predicted: ratio above 1. Whichever effect is larger under the conditions decides which side of 1 the gas falls on. The graph in section 4 is simply this ratio plotted against pressure.</p>",
+   "why": "<p>The ideal gas law predicts PV = nRT exactly, so dividing a real gas's measured PV by nRT asks one question: how far is this gas from the model? If the gas were ideal, the answer would be 1, always.</p><p>Why do the two other forms follow? Keep n, T and P fixed: nRT/P is the ideal volume, so PV/(nRT) = V/(nRT/P) = V<sub>measured</sub>/V<sub>ideal</sub>. Keep n, T and V fixed instead: nRT/V is the ideal pressure, so the same ratio is P<sub>measured</sub>/P<sub>ideal</sub>. A ratio of 0.98 means the gas fills 2% less volume than predicted (or exerts 2% less pressure).</p><p>Now connect each direction to its cause. Attractions pull particles together and soften their wall collisions, so they make P or V smaller than predicted: ratio below 1. Particle volume leaves less free space than the container, so the gas cannot be compressed as far as predicted: ratio above 1. Whichever effect is larger under the conditions decides which side of 1 the gas falls on. The graph in section 4 is simply this ratio plotted against pressure; the graph here marks one point on each side of 1 for methane at 300 K.</p><p>The ratio also tells you how the ideal gas law will mislead you in the lab. When attractions dominate (ratio below 1), the measured pressure is lower than ideal, so n = PV/(RT) gives too few moles, and a molar mass found with M = dRT/P or M = mRT/(PV) comes out too high, by the factor 1/ratio.</p>",
    "when": "Use it to describe and compare the non-ideal behavior of real gases from data or graphs. You will not calculate the ratio from a real-gas equation on the AP exam (calculations with the van der Waals equation are not assessed); you interpret measured values or graphs.",
    "forms": [
     "V<sub>measured</sub> = (ratio) × nRT/P",
@@ -1001,18 +1171,18 @@
    ],
    "setups": [
     {
-     "situation": "<p><b>Real data, hydrogen-bonding gas.</b> One mole of NH<sub>3</sub> at STP occupies 22.08 L; the ideal value is 22.41 L. Find the ratio and identify the dominant effect.</p>",
-     "setup": "PV/(nRT) = V<sub>measured</sub>/V<sub>ideal</sub> = 22.08 L / 22.41 L",
+     "situation": "<p><b>Real data, hydrogen-bonding gas.</b> One mole of NH<sub>3</sub> at STP occupies 22.08 L; the ideal value is 22.414 L. Find the ratio and identify the dominant effect.</p>",
+     "setup": "PV/(nRT) = V<sub>measured</sub>/V<sub>ideal</sub> = 22.08 L / 22.414 L",
      "result": "0.985, below 1: attractions (hydrogen bonding between NH<sub>3</sub> molecules) dominate; 1.5% smaller than ideal"
     },
     {
      "situation": "<p><b>Real data, the smallest molecule.</b> One mole of H<sub>2</sub> at STP occupies 22.43 L. Ratio and dominant effect?</p>",
-     "setup": "PV/(nRT) = 22.43 L / 22.41 L",
+     "setup": "PV/(nRT) = 22.43 L / 22.414 L",
      "result": "1.001, slightly above 1: H<sub>2</sub>'s attractions (2 electrons, very weak dispersion) are so small that the particle-volume effect shows instead"
     },
     {
      "situation": "<p><b>Percent deviation.</b> One mole of Cl<sub>2</sub> at STP occupies 22.06 L. By what percent does it deviate from ideal?</p>",
-     "setup": "% deviation = (22.06 − 22.41)/22.41 × 100%",
+     "setup": "% deviation = (22.06 − 22.414)/22.414 × 100%",
      "result": "−1.6%: the largest deviation in the table, from strong dispersion forces among Cl<sub>2</sub>'s 34 electrons"
     },
     {
@@ -1021,9 +1191,183 @@
      "result": "V<sub>real</sub> = 0.129 L, 21% less than ideal: attractions dominate"
     },
     {
-     "situation": "<p><b>Extreme pressure, model data.</b> 1.00 mol of N<sub>2</sub> at 300 K and 600 atm. A real-gas model gives PV/(nRT) = 1.61. Compare the real volume with the ideal volume.</p>",
-     "setup": "V<sub>ideal</sub> = (1.00)(0.08206)(300)/(600) = 0.0410 L; V<sub>real</sub> = 1.61 × 0.0410 L",
-     "result": "V<sub>real</sub> = 0.0659 L, much larger than ideal: particle volume dominates at extreme pressure"
+     "situation": "<p><b>Extreme pressure, model data.</b> 1.00 mol of N<sub>2</sub> at 300 K and 600 atm. A real-gas model gives PV/(nRT) = 1.60. Compare the real volume with the ideal volume.</p>",
+     "setup": "V<sub>ideal</sub> = (1.00)(0.08206)(300)/(600) = 0.0410 L; V<sub>real</sub> = 1.60 × 0.0410 L",
+     "result": "V<sub>real</sub> = 0.0656 L, 60% larger than ideal: particle volume dominates at extreme pressure"
+    },
+    {
+     "situation": "<p><b>Consequence for a molar-mass measurement.</b> NH<sub>3</sub> (true molar mass 17.03 g/mol) has a measured molar volume of 22.08 L at STP, so its density there is 17.03 g ÷ 22.08 L = 0.7713 g/L. A student uses this density in M = dRT/P. What molar mass does the student get?</p>",
+     "setup": "M = dRT/P = (0.7713 g/L)(0.08206 L·atm/(mol·K))(273.15 K)/(1.000 atm) = (0.7713 g/L)(22.414 L/mol)",
+     "result": "M = 17.29 g/mol, 1.5% too high (= 17.03 ÷ 0.985): attractions pack more gas into each liter than the ideal gas law expects"
+    }
+   ],
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "PV/(nRT) against pressure for methane at 300 K, computed with a real-gas model, with the ideal value 1 shown as a dashed line. Below the line, at 150 atm, the ratio is 0.788: attractions dominate and the gas fills 21% less volume than predicted. Above the line, at 500 atm, the ratio is 1.37: particle volume dominates.",
+     "xLabel": "Pressure (atm)",
+     "yLabel": "PV/(nRT)",
+     "x": {
+      "min": 0,
+      "max": 600,
+      "ticks": [
+       0,
+       100,
+       200,
+       300,
+       400,
+       500,
+       600
+      ]
+     },
+     "y": {
+      "min": 0.6,
+      "max": 1.6,
+      "ticks": [
+       0.6,
+       0.8,
+       1.0,
+       1.2,
+       1.4,
+       1.6
+      ]
+     },
+     "series": [
+      {
+       "name": "Ideal gas",
+       "pts": [
+        [
+         0,
+         1.0
+        ],
+        [
+         600,
+         1.0
+        ]
+       ],
+       "mode": "line",
+       "dash": true
+      },
+      {
+       "name": "CH<sub>4</sub> at 300 K",
+       "pts": [
+        [
+         0,
+         1.0
+        ],
+        [
+         25,
+         0.95
+        ],
+        [
+         50,
+         0.901
+        ],
+        [
+         75,
+         0.854
+        ],
+        [
+         100,
+         0.816
+        ],
+        [
+         125,
+         0.792
+        ],
+        [
+         150,
+         0.788
+        ],
+        [
+         175,
+         0.801
+        ],
+        [
+         200,
+         0.827
+        ],
+        [
+         225,
+         0.862
+        ],
+        [
+         250,
+         0.901
+        ],
+        [
+         275,
+         0.944
+        ],
+        [
+         300,
+         0.989
+        ],
+        [
+         325,
+         1.036
+        ],
+        [
+         350,
+         1.083
+        ],
+        [
+         375,
+         1.131
+        ],
+        [
+         400,
+         1.179
+        ],
+        [
+         425,
+         1.227
+        ],
+        [
+         450,
+         1.276
+        ],
+        [
+         475,
+         1.325
+        ],
+        [
+         500,
+         1.373
+        ],
+        [
+         525,
+         1.422
+        ],
+        [
+         550,
+         1.471
+        ],
+        [
+         575,
+         1.519
+        ],
+        [
+         600,
+         1.568
+        ]
+       ],
+       "mode": "curve"
+      }
+     ],
+     "marks": [
+      {
+       "x": 150,
+       "y": 0.788,
+       "text": "0.788: attractions win"
+      },
+      {
+       "x": 500,
+       "y": 1.373,
+       "text": "1.37: volume wins"
+      }
+     ],
+     "grid": true
     }
    ]
   },
@@ -1031,7 +1375,7 @@
    "name": "Share of the container filled by the particles",
    "eq": "fraction filled ≈ (n × V<sub>particles per mole</sub>) / V,  with V ≈ nRT/P, so fraction ∝ P/T",
    "meaning": "n moles of gas; V<sub>particles per mole</sub> the volume taken up by one mole of the particles themselves (L/mol; about 0.015 L/mol for N<sub>2</sub>); V container volume (L); P pressure (atm); T temperature (K)",
-   "why": "<p>The ideal gas law treats the container volume as entirely free space. How wrong is that? Compare the space the particles fill with the space available. One mole of particles fills n × V<sub>particles per mole</sub>; the gas occupies about V = nRT/P. Divide: the n cancels, and fraction ≈ V<sub>particles per mole</sub> × P/(RT).</p><p>This tells you, without any memorization, when the no-volume assumption fails: the fraction grows in direct proportion to pressure (squeezing the same particles into less space) and falls as temperature rises (at fixed pressure, a hotter gas spreads into more volume). At 1 atm it is a tiny fraction of a percent, so particle volume only matters at extremely high pressures, hundreds of atmospheres. It also grows with V<sub>particles per mole</sub>, which is why larger molecules deviate sooner.</p>",
+   "why": "<p>The ideal gas law treats the container volume as entirely free space. How wrong is that? Compare the space the particles fill with the space available. One mole of particles fills n × V<sub>particles per mole</sub>; the gas occupies about V = nRT/P. Divide: the n cancels, and fraction ≈ V<sub>particles per mole</sub> × P/(RT).</p><p>This tells you, without any memorization, when the no-volume assumption fails: the fraction grows in direct proportion to pressure (squeezing the same particles into less space) and falls as temperature rises (at fixed pressure, a hotter gas spreads into more volume). At 1 atm it is a tiny fraction of a percent, so particle volume only matters at extremely high pressures, hundreds of atmospheres. The graph shows the straight-line growth with pressure for N<sub>2</sub> at 0°C. The fraction also grows with V<sub>particles per mole</sub>, which is why larger molecules deviate sooner.</p>",
    "when": "It is an estimate for reasoning, not an exam formula: use it to judge whether particle volume can be ignored. It treats molecules as hard spheres and uses the ideal volume, so it is rough at very high pressure.",
    "setups": [
     {
@@ -1048,6 +1392,82 @@
      "situation": "<p><b>Effect of temperature.</b> How does the fraction change if the 100 atm sample is instead at 300 K rather than 273 K?</p>",
      "setup": "V = (1.00 mol)(0.08206 L·atm/(mol·K))(300 K)/(100 atm) = 0.246 L; fraction = 0.015 L / 0.246 L (or 6.7% × 273/300)",
      "result": "about 6%, down from about 7%: a hotter gas at the same pressure spreads into more volume"
+    }
+   ],
+   "figures": [
+    {
+     "type": "xy",
+     "alt": "Estimated percent of the volume filled by N2 molecules themselves at 0°C, against pressure from 0 to 500 atm. It is a straight line through the origin: 0.07% at 1 atm, 6.7% at 100 atm, 20.1% at 300 atm and 33.5% at 500 atm.",
+     "xLabel": "Pressure (atm)",
+     "yLabel": "Volume filled by molecules (%)",
+     "x": {
+      "min": 0,
+      "max": 500,
+      "ticks": [
+       0,
+       100,
+       200,
+       300,
+       400,
+       500
+      ]
+     },
+     "y": {
+      "min": 0,
+      "max": 40,
+      "ticks": [
+       0,
+       10,
+       20,
+       30,
+       40
+      ]
+     },
+     "series": [
+      {
+       "name": "N<sub>2</sub> at 0°C (estimate)",
+       "pts": [
+        [
+         0,
+         0.0
+        ],
+        [
+         100,
+         6.7
+        ],
+        [
+         200,
+         13.4
+        ],
+        [
+         300,
+         20.1
+        ],
+        [
+         400,
+         26.8
+        ],
+        [
+         500,
+         33.5
+        ]
+       ],
+       "mode": "line+points"
+      }
+     ],
+     "marks": [
+      {
+       "x": 100,
+       "y": 6.7,
+       "text": "6.7%"
+      },
+      {
+       "x": 500,
+       "y": 33.5,
+       "text": "33.5%"
+      }
+     ],
+     "grid": true
     }
    ]
   }
@@ -1107,11 +1527,11 @@
   },
   {
    "title": "Reading real data: which effect wins?",
-   "problem": "<p>At STP, one mole of an ideal gas occupies 22.41 L. Measured molar volumes at STP are 22.06 L for Cl<sub>2</sub> and 22.43 L for H<sub>2</sub>. For each gas, calculate PV/(nRT) and identify which assumption of the ideal model accounts for the deviation.</p>",
+   "problem": "<p>At STP, one mole of an ideal gas occupies 22.414 L. Measured molar volumes at STP are 22.06 L for Cl<sub>2</sub> and 22.43 L for H<sub>2</sub>. For each gas, calculate PV/(nRT) and identify which assumption of the ideal model accounts for the deviation.</p>",
    "steps": [
     "<p><b>Which relationship?</b> At the same n, P and T, PV/(nRT) = V<sub>measured</sub>/V<sub>ideal</sub>.</p>",
-    "<p><b>Cl<sub>2</sub>:</b> 22.06/22.41 = 0.984. Below 1, so the gas occupies less volume than predicted: attractions dominate. Cl<sub>2</sub> has 34 electrons in a large, polarizable electron cloud, so its London dispersion forces are relatively strong.</p>",
-    "<p><b>H<sub>2</sub>:</b> 22.43/22.41 = 1.001. Slightly above 1: the particle-volume effect outweighs the attractions. With only 2 electrons, H<sub>2</sub>'s dispersion forces are extremely weak, so the (small) volume of the molecules is the larger effect.</p>",
+    "<p><b>Cl<sub>2</sub>:</b> 22.06/22.414 = 0.984. Below 1, so the gas occupies less volume than predicted: attractions dominate. Cl<sub>2</sub> has 34 electrons in a large, polarizable electron cloud, so its London dispersion forces are relatively strong.</p>",
+    "<p><b>H<sub>2</sub>:</b> 22.43/22.414 = 1.001. Slightly above 1: the particle-volume effect outweighs the attractions. With only 2 electrons, H<sub>2</sub>'s dispersion forces are extremely weak, so the (small) volume of the molecules is the larger effect.</p>",
     "<p><b>Keep it in proportion.</b> Both deviations are under 2%: at 1 atm every common gas is close to ideal. The differences grow at high pressure and low temperature.</p>"
    ],
    "answer": "Cl<sub>2</sub>: 0.984, attractions (strong dispersion forces); H<sub>2</sub>: 1.001, particle volume (attractions negligible)."
@@ -1167,11 +1587,13 @@
   "For an ideal gas PV/(nRT) = 1 at all pressures; for real gases a dip below 1 means attractions dominate and a rise above 1 means particle volume dominates.",
   "He, Ne and H<sub>2</sub> (small, few electrons, weak dispersion forces) are the most nearly ideal gases; polar and hydrogen-bonding gases (NH<sub>3</sub>, H<sub>2</sub>O, SO<sub>2</sub>, HCl) deviate the most for their size.",
   "Raising the temperature makes a real gas more ideal, because faster particles are less affected by their attractions.",
-  "Even at 1 atm, gases deviate slightly from ideal; at STP the measured molar volumes range from about 22.06 L (Cl<sub>2</sub>) to 22.43 L (H<sub>2</sub>), against 22.41 L for an ideal gas.",
+  "Even at 1 atm, gases deviate slightly from ideal; at STP the measured molar volumes range from about 22.06 L (Cl<sub>2</sub>) to 22.43 L (H<sub>2</sub>), against 22.414 L for an ideal gas.",
   "Attractions do not change the temperature or the average kinetic energy of the gas; they change how often and how hard particles hit the walls.",
-  "Calculations with the van der Waals equation are not assessed on the AP exam; explanations are."
+  "Calculations with the van der Waals equation are not assessed on the AP exam; explanations are.",
+  "In the lab, a gas whose attractions matter (ratio below 1) gives too few moles from n = PV/(RT) and too high a molar mass from M = dRT/P; the error grows near condensation.",
+  "The van der Waals equation corrects PV = nRT for both effects (a term for attractions, a term for particle volume); you only need to know why each correction exists."
  ],
- "exam": "<p>Multiple-choice questions ask under which conditions a gas behaves most (or least) ideally, which of several gases deviates most from ideal behavior, or why a measured pressure is lower than the ideal-gas value; the trap answers reverse the conditions, blame particle volume for a low pressure, or say the particles lose kinetic energy. Free-response questions usually follow an ideal gas law calculation: \"the measured pressure was lower than the value calculated in part (a); explain\", or \"which gas, X or Y, would show the larger deviation? Justify.\" To earn the point, name the ideal-gas assumption that fails (no attractions, or no particle volume), tie it to the specific intermolecular forces or particle size of the gas and to the conditions (low temperature, high pressure), and state the direction of the effect (fewer and less forceful wall collisions, so lower pressure; or less free space, so larger volume). In comparisons, name the forces in each gas.</p>",
+ "exam": "<p>Multiple-choice questions ask under which conditions a gas behaves most (or least) ideally, which of several gases deviates most from ideal behavior, or why a measured pressure is lower than the ideal-gas value; the trap answers reverse the conditions, blame particle volume for a low pressure, or say the particles lose kinetic energy. Free-response questions usually follow an ideal gas law calculation: \"the measured pressure was lower than the value calculated in part (a); explain\", or \"which gas, X or Y, would show the larger deviation? Justify.\" To earn the point, name the ideal-gas assumption that fails (no attractions, or no particle volume), tie it to the specific intermolecular forces or particle size of the gas and to the conditions (low temperature, high pressure), and state the direction of the effect (fewer and less forceful wall collisions, so lower pressure; or less free space, so larger volume). In comparisons, name the forces in each gas. A lab question may also ask how non-ideal behavior biases a result: attractions make n = PV/(RT) too small and a molar mass from M = dRT/P too large.</p>",
  "checks": [
   {
    "q": "<p>Under which conditions does a sample of N<sub>2</sub>(g) behave most like an ideal gas?</p>",
@@ -1259,6 +1681,20 @@
     "Correct. Faster molecules at higher temperature are less affected by their dipole–dipole and dispersion attractions, and at constant pressure they also spread further apart.",
     "Slower molecules feel their attractions more strongly, moving the gas toward condensation and greater deviation.",
     "Higher pressure crowds the molecules together, so attractions (and eventually particle volume) matter more."
+   ]
+  },
+  {
+   "q": "<p>A student finds the molar mass of a volatile liquid by vaporizing it in a flask at 100°C and 1 atm, then using M = mRT/(PV). At 100°C the vapor is close to condensing, so attractions between its molecules are significant. How does the student's molar mass compare with the true value?</p>",
+   "choices": [
+    "Too high",
+    "Too low",
+    "Equal, because the mass of the vapor is measured directly"
+   ],
+   "answer": 0,
+   "rationales": [
+    "Correct. Attractions let more vapor fit in the flask at 1 atm than an ideal gas would (PV/(nRT) &lt; 1). The student's n = PV/(RT) is too small, so M = m/n is too large.",
+    "This reverses the effect: attractions make the real gas occupy less volume (exert less pressure) than ideal, so the ideal gas law underestimates the moles, which raises the calculated molar mass.",
+    "The mass is right, but the moles come from PV/(RT), which assumes ideal behavior; for a gas with significant attractions that undercounts the moles."
    ]
   }
  ],

@@ -269,6 +269,8 @@
   /** One unit of the tracker: a fold-out card whose topics are drawn when it opens. */
   function unitCard(u, open) {
     var body = h('div', { class: 'trk-unit-body' }), filled = false
+    // the count is beside the bar, so the line under the name keeps the rest of the reason
+    var sub = u.why.replace(/^\d+ of \d+ topics? learned( · )?/, '') || (u.status === 'learned' ? 'At least 80% of its topics learned' : u.why)
     function fill() {
       if (filled) return
       filled = true
@@ -278,7 +280,7 @@
     var d = h('details', { class: 'card trk-unit', id: 'trk-u' + u.unit, 'data-unit': u.unit, 'data-status': u.status, ontoggle: function () { if (d.open) fill() } },
       h('summary', { class: 'trk-unit-sum' },
         h('span', { class: 'unit-sym', text: (App.UNIT_SYM && App.UNIT_SYM[u.unit]) || String(u.unit), 'aria-hidden': 'true' }),
-        h('span', { class: 'trk-unit-title' }, h('b', { text: 'Unit ' + u.unit + ': ' + u.name }), h('span', { class: 'fine trk-why', text: u.why })),
+        h('span', { class: 'trk-unit-title' }, h('b', { text: 'Unit ' + u.unit + ': ' + u.name }), h('span', { class: 'fine trk-why', text: sub })),
         h('span', { class: 'trk-unit-prog' }, chip(u.status), bar(u.learned, u.topics, 'Unit ' + u.unit + ' topics learned'), h('span', { class: 'fine num trk-count', text: u.learned + ' of ' + u.topics + ' learned' }))),
       body)
     if (open) { d.open = true; fill() }

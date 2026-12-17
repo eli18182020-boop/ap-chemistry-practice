@@ -450,7 +450,7 @@
     var d = (x.details || []).slice(0, 3)
     if (d.length) {
       entry.querySelector('.gd-lx-slot').appendChild(fold('h4', 'Little things to remember', String(d.length),
-        [h('ul', { class: 'gd-points gd-details' }, d.map(function (y) { return h('li', { rich: y }) })),
+        [h('ul', { class: 'gd-details' }, d.map(function (y) { return h('li', { rich: y }) })),
           h('p', { class: 'fine gd-more-note' }, 'From the lesson. ', lessonLink(t.id, 'ln-details', [h('span', { text: 'See them all' })], null, full))], 'gd-fold-details'))
     }
   }
@@ -607,8 +607,11 @@
         e.classList.toggle('gd-learned', r.learned)
         UI.clear(slot)
         if (r.status === 'new' || !r.label) return
-        var c = h('span', { class: 'chip gd-st gd-st-' + r.status + (r.learned ? ' chip-good' : r.status === 'practising' ? ' chip-accent' : ''), title: r.why || null },
-          r.learned ? UI.icon('check', 14) : null, h('span', { text: r.label }), r.why ? h('span', { class: 'sr-only', text: ': ' + r.why }) : null)
+        // the tracker's own chip where there is one, so a status looks the same in every tab
+        var c = App.Track && typeof App.Track.chip === 'function' && App.Track.LABELS && App.Track.LABELS[r.status] === r.label ? App.Track.chip(r.status) : null
+        if (!c) c = h('span', { class: 'chip' + (r.learned ? ' chip-good' : ' chip-accent') }, UI.icon(r.learned ? 'check' : 'book', 13), h('span', { text: r.label }))
+        c.classList.add('gd-st', 'gd-st-' + r.status)
+        if (r.why) { c.setAttribute('title', r.why); c.appendChild(h('span', { class: 'sr-only', text: ': ' + r.why })) }
         slot.appendChild(c)
       })
       B.units.forEach(function (u) {

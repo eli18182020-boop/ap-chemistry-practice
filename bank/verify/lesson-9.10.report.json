@@ -1,0 +1,17 @@
+{
+  "topic": "9.10",
+  "fixes": [
+    "Section 'Farther from equilibrium or closer' and a detail said 'For a galvanic cell E° > 0, so K > 1'. A cell can run as a galvanic cell with E° < 0 when its conditions are nonstandard, so I reworded both to 'the usual galvanic cell is built from a reaction with E° > 0, so K > 1'.",
+    "The Q < 1 and Q > 1 bullets said Q < 1 means 'more reactant ion or less product ion than standard'. That is not true in general: for example, 0.50 M reactant with 0.10 M product also gives Q < 1. I changed both to examples ('for example, the reactant ion above 1 M or the product ion below 1 M').",
+    "The dying-battery section said E reaches 0 when [Cu2+] is about 10^-37 M but did not say what that number means. I added that this is far less than one ion in the beaker, so in practice the cell dies when its Cu2+ is used up. A student could otherwise take 10^-37 M as a real, measurable concentration."
+  ],
+  "added": [
+    "Nernst 'why', step 1: added the logical reason for the logarithm. Every tenfold dilution raises a solute's entropy by the same R ln 10 per mole and lowers its free energy by RT ln 10 per mole, so free energy goes with ln(concentration). This replaces taking ΔG = ΔG° + RT ln Q on trust.",
+    "Nernst section bullet 'More electrons, smaller effect': added why. The same correction, RT ln Q per mole of reaction, is spread over nF coulombs, so the change in voltage is smaller.",
+    "Detail: in a concentration cell, making the two concentrations more different raises E; evening them out lowers E."
+  ],
+  "concerns": [
+    "The 50 °C setup holds E° at 1.10 V. The setup says this is a simplification, which is acceptable because the aim is to practice using kelvin in RT/nF. I left it as it is.",
+    "Rechecked with python3: every number in the sections, figures, setups, examples and checks (RT/F, the 0.0592/n steps, K = 1.6 × 10^37, the battery-life table, the Q table, the concentration-cell values, ΔG for Ni/Ag). All were correct. All 10 figures were rendered and match their alt text."
+  ]
+}

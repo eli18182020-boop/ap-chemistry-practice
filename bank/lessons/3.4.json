@@ -1,7 +1,7 @@
 {
  "kind": "lesson",
  "topic": "3.4",
- "minutes": 45,
+ "minutes": 50,
  "hook": "A bag of chips bought at the beach puffs up like a pillow on a mountain road, a car tire looks softer on a freezing morning, and a basketball left in a hot car feels harder. One equation, built from four simple experiments, explains all three and lets you calculate exactly how much.",
  "goals": [
   "Explain, with the particle picture and with proportional reasoning, how P, V, n and T of a gas depend on one another when one variable changes",
@@ -641,7 +641,7 @@
        "Charles",
        "n, P",
        "V ∝ T (K)",
-       "V vs T: line through origin (K) or through −273°C"
+       "V vs T (K): line through origin; V vs T (°C): line reaching V = 0 at −273°C"
       ],
       [
        "Gay-Lussac",
@@ -736,7 +736,7 @@
    "name": "Dalton's law and mole fraction",
    "eq": "P<sub>total</sub> = P<sub>A</sub> + P<sub>B</sub> + …;  P<sub>A</sub> = X<sub>A</sub> × P<sub>total</sub>, with X<sub>A</sub> = n<sub>A</sub>/n<sub>total</sub>",
    "meaning": "P<sub>A</sub> partial pressure of gas A (any pressure unit); P<sub>total</sub> total pressure of the mixture (same unit); X<sub>A</sub> mole fraction of A (no units, between 0 and 1); n<sub>A</sub> moles of A; n<sub>total</sub> total moles of gas",
-   "why": "<p>Ideal gas particles neither attract nor repel each other and occupy negligible space, so each gas in a mixture hits the walls exactly as it would alone. Its partial pressure is therefore P<sub>A</sub> = n<sub>A</sub>RT/V. The total pressure is the total force of all the hits, so add them: P<sub>total</sub> = n<sub>A</sub>RT/V + n<sub>B</sub>RT/V + … = (n<sub>A</sub> + n<sub>B</sub> + …)RT/V = n<sub>total</sub>RT/V. The mixture obeys PV = nRT with the total moles.</p><p>Now divide one gas's partial pressure by the total: P<sub>A</sub>/P<sub>total</sub> = (n<sub>A</sub>RT/V)/(n<sub>total</sub>RT/V). Everything cancels except n<sub>A</sub>/n<sub>total</sub> = X<sub>A</sub>. So P<sub>A</sub> = X<sub>A</sub>P<sub>total</sub>: each gas's share of the pressure is its share of the particles. Because the shares must add to the whole, the mole fractions add to 1.</p><p>This argument also shows why masses cannot be used: a heavy molecule does not push harder on average than a light one at the same temperature (it moves more slowly, topic 3.5), so pressure counts particles, not grams.</p>",
+   "why": "<p>Ideal gas particles neither attract nor repel each other and occupy negligible space, so each gas in a mixture hits the walls exactly as it would alone. Its partial pressure is therefore P<sub>A</sub> = n<sub>A</sub>RT/V. The total pressure is the total force of all the hits, so add them: P<sub>total</sub> = n<sub>A</sub>RT/V + n<sub>B</sub>RT/V + … = (n<sub>A</sub> + n<sub>B</sub> + …)RT/V = n<sub>total</sub>RT/V. The mixture obeys PV = nRT with the total moles. The figure shows the idea: a rigid flask holds 4 N<sub>2</sub> molecules (0.80 atm); adding 3 Ar atoms adds 0.60 atm of new collisions, so the total becomes 1.40 atm while the N<sub>2</sub> still supplies 0.80 atm.</p><p>Now divide one gas's partial pressure by the total: P<sub>A</sub>/P<sub>total</sub> = (n<sub>A</sub>RT/V)/(n<sub>total</sub>RT/V). Everything cancels except n<sub>A</sub>/n<sub>total</sub> = X<sub>A</sub>. So P<sub>A</sub> = X<sub>A</sub>P<sub>total</sub>: each gas's share of the pressure is its share of the particles. Because the shares must add to the whole, the mole fractions add to 1.</p><p>This argument also shows why masses cannot be used. At the same temperature, a heavy molecule hits the wall harder than a light one, but it moves more slowly and so hits less often; the two effects cancel exactly (topic 3.5). Pressure therefore counts particles, not grams.</p>",
    "when": "Use it for mixtures of gases that do not react with each other, at one temperature and volume. For gases collected over water, water vapor is one component: P<sub>gas</sub> = P<sub>total</sub> − P<sub>H<sub>2</sub>O</sub>. It assumes ideal behavior.",
    "forms": [
     "X<sub>A</sub> = P<sub>A</sub>/P<sub>total</sub>",
@@ -774,6 +774,58 @@
      "situation": "<p><b>Adding a gas to a rigid container.</b> A rigid flask holds N<sub>2</sub> at 1.20 atm. An equal number of moles of Ar is added at the same temperature. New P<sub>N<sub>2</sub></sub> and P<sub>total</sub>?</p>",
      "setup": "P<sub>N<sub>2</sub></sub> = n<sub>N<sub>2</sub></sub>RT/V: n, T, V unchanged, so 1.20 atm; P<sub>Ar</sub> = 1.20 atm (same moles); P<sub>total</sub> = 1.20 + 1.20",
      "result": "P<sub>N<sub>2</sub></sub> = 1.20 atm (unchanged); P<sub>total</sub> = 2.40 atm; X<sub>N<sub>2</sub></sub> falls from 1 to 0.500"
+    }
+   ],
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "Two identical rigid flasks at the same temperature. Left: 4 N2 molecules only, with a partial pressure of N2 of 0.80 atm. Right: the same 4 N2 molecules plus 3 Ar atoms; the N2 partial pressure is still 0.80 atm, the Ar partial pressure is 0.60 atm and the total pressure is 1.40 atm. The mole fraction of N2 is 4/7 = 0.57.",
+     "atoms": {
+      "N": {
+       "label": "N",
+       "size": 0.8,
+       "tone": 1
+      },
+      "Ar": {
+       "label": "Ar",
+       "size": 1.0,
+       "tone": 4
+      }
+     },
+     "boxes": [
+      {
+       "title": "Before: P<sub>N<sub>2</sub></sub> = 0.80 atm",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "N",
+          "N"
+         ],
+         "n": 4
+        }
+       ]
+      },
+      {
+       "title": "After: P<sub>total</sub> = 1.40 atm",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "N",
+          "N"
+         ],
+         "n": 4
+        },
+        {
+         "mol": [
+          "Ar"
+         ],
+         "n": 3
+        }
+       ]
+      }
+     ]
     }
    ]
   },
@@ -885,7 +937,7 @@
     {
      "situation": "<p><b>Identify a gas from its density.</b> An unknown gas has a density of 2.86 g/L at STP (273 K, 1.00 atm). Which is it: SO<sub>2</sub>, CO<sub>2</sub> or Cl<sub>2</sub>?</p>",
      "setup": "M = dRT/P = (2.86 g/L)(0.08206 L·atm/(mol·K))(273 K) / (1.00 atm)",
-     "result": "M = 64.1 g/mol, which matches SO<sub>2</sub> (64.07 g/mol)"
+     "result": "M = 64.1 g/mol, which matches SO<sub>2</sub> (64.06 g/mol)"
     },
     {
      "situation": "<p><b>Find a density.</b> Density of Cl<sub>2</sub> gas at 25°C and 1.00 atm?</p>",
@@ -908,12 +960,13 @@
    "name": "Molar volume and gas stoichiometry",
    "eq": "V = n × 22.4 L/mol (ideal gas at STP);  V<sub>A</sub>/V<sub>B</sub> = n<sub>A</sub>/n<sub>B</sub> (same T and P)",
    "meaning": "V volume of gas (L); n moles; STP = 273 K (0°C) and 1 atm; V<sub>A</sub>, V<sub>B</sub> volumes of two gases measured at the same T and P",
-   "why": "<p>Solve the ideal gas law for the volume per mole: V/n = RT/P. Nothing in that expression depends on which gas it is, so at a given T and P every ideal gas has the same molar volume. At STP: V/n = (0.08206 L·atm/(mol·K))(273.15 K)/(1.00 atm) = 22.4 L/mol. At 25°C (298 K) and 1 atm: (0.08206)(298)/1 = 24.5 L/mol. The molar volume grows in proportion to T and shrinks as P rises.</p><p>The same fact gives the volume-ratio rule. At one T and P, V = n(RT/P), so volume is proportional to moles. Coefficients in a balanced equation are mole ratios, so for gases at the same T and P they are also volume ratios. That is why 1 L of N<sub>2</sub> needs exactly 3 L of H<sub>2</sub> to make 2 L of NH<sub>3</sub>: the 22.4 L (or any volume) per mole cancels from the ratio.</p><p>For any other stoichiometry, keep the chain in moles: n = PV/(RT) converts a gas volume to moles and back.</p>",
-   "when": "Use 22.4 L/mol only at STP (0°C and 1 atm) and only for gases. Use volume ratios only when every gas volume is measured at the same T and P. In all other cases convert with n = PV/(RT).",
+   "why": "<p>Solve the ideal gas law for the volume per mole: V/n = RT/P. Nothing in that expression depends on which gas it is, so at a given T and P every ideal gas has the same molar volume. At STP: V/n = (0.08206 L·atm/(mol·K))(273.15 K)/(1.00 atm) = 22.4 L/mol. At 25°C (298 K) and 1 atm: (0.08206)(298)/1 = 24.5 L/mol. The molar volume grows in proportion to T and shrinks as P rises.</p><p>The same fact gives the volume-ratio rule. At one T and P, V = n(RT/P), so volume is proportional to moles. Coefficients in a balanced equation are mole ratios, so for gases at the same T and P they are also volume ratios. That is why 1 L of N<sub>2</sub> needs exactly 3 L of H<sub>2</sub> to make 2 L of NH<sub>3</sub>: the 22.4 L (or any volume) per mole cancels from the ratio.</p><p>The same logic works with pressures. In one rigid container at constant temperature, P = n(RT/V), so each partial pressure is proportional to that gas's moles, and partial pressures can be put straight into the mole ratio. If a reaction changes the number of gas molecules, the total pressure changes with it. The figure shows CO burning in a sealed flask, 2 CO(g) + O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g): 6 CO and 4 O<sub>2</sub> (10 molecules, 1.00 atm) become 6 CO<sub>2</sub> and 1 leftover O<sub>2</sub> (7 molecules), so the pressure falls to 0.70 atm.</p><p>For any other stoichiometry, keep the chain in moles: n = PV/(RT) converts a gas volume to moles and back.</p>",
+   "when": "Use 22.4 L/mol only at STP (0°C and 1 atm) and only for gases. Use volume ratios only when every gas volume is measured at the same T and P. In all other cases convert with n = PV/(RT). Partial pressures can stand in for moles only when every gas is in the same container at the same temperature.",
    "forms": [
     "n = V/(22.4 L/mol) at STP",
     "V<sub>B</sub> = V<sub>A</sub> × (coefficient of B / coefficient of A)",
-    "n = PV/(RT) at any conditions"
+    "n = PV/(RT) at any conditions",
+    "P<sub>B</sub> = P<sub>A</sub> × (coefficient of B / coefficient of A) (same V and T)"
    ],
    "setups": [
     {
@@ -940,6 +993,73 @@
      "situation": "<p><b>Why not 22.4 at room temperature?</b> Volume of 1.00 mol of ideal gas at 25°C and 1.00 atm?</p>",
      "setup": "V = nRT/P = (1.00 mol)(0.08206 L·atm/(mol·K))(298 K) / (1.00 atm)",
      "result": "V = 24.5 L, about 9% more than 22.4 L"
+    },
+    {
+     "situation": "<p><b>A reaction in a rigid container changes the total pressure.</b> A rigid flask at constant temperature holds CO at 0.60 atm and O<sub>2</sub> at 0.40 atm. The reaction 2 CO(g) + O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g) goes to completion. Find each final partial pressure and the final total pressure.</p>",
+     "setup": "<p>Same V and T, so P ∝ n: use the partial pressures like moles.</p><p>Limiting reactant: 0.60 atm CO needs ½ × 0.60 = 0.30 atm O<sub>2</sub>; 0.40 atm is present, so CO runs out first.</p><p>CO<sub>2</sub> formed = 0.60 atm × (2/2) = 0.60 atm; O<sub>2</sub> left = 0.40 − 0.30 = 0.10 atm; CO left = 0</p>",
+     "result": "P<sub>CO<sub>2</sub></sub> = 0.60 atm, P<sub>O<sub>2</sub></sub> = 0.10 atm, P<sub>total</sub> = 0.70 atm (down from 1.00 atm, because every 3 gas molecules become 2)"
+    }
+   ],
+   "figures": [
+    {
+     "type": "particles",
+     "alt": "A rigid flask at constant temperature before and after 2 CO + O2 → 2 CO2 goes to completion. Before: 6 CO molecules and 4 O2 molecules, 10 molecules in all, total pressure 1.00 atm. After: 6 CO2 molecules and 1 leftover O2 molecule, 7 molecules in all, total pressure 0.70 atm.",
+     "atoms": {
+      "C": {
+       "label": "C",
+       "size": 0.8,
+       "tone": 6
+      },
+      "O": {
+       "label": "O",
+       "size": 0.8,
+       "tone": 2
+      }
+     },
+     "boxes": [
+      {
+       "title": "Before: 1.00 atm",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "C",
+          "O"
+         ],
+         "n": 6
+        },
+        {
+         "mol": [
+          "O",
+          "O"
+         ],
+         "n": 4
+        }
+       ]
+      },
+      {
+       "title": "After: 0.70 atm",
+       "layout": "gas",
+       "items": [
+        {
+         "mol": [
+          "C",
+          "O",
+          "O"
+         ],
+         "n": 6,
+         "shape": "linear"
+        },
+        {
+         "mol": [
+          "O",
+          "O"
+         ],
+         "n": 1
+        }
+       ]
+      }
+     ]
     }
    ]
   }
@@ -1076,6 +1196,10 @@
   {
    "wrong": "A heavier gas exerts more pressure than a lighter one with the same moles, volume and temperature.",
    "right": "PV = nRT has no molar mass in it: equal moles at the same V and T give equal pressures, whatever the gas."
+  },
+  {
+   "wrong": "The total pressure in a rigid container stays the same during a reaction because the volume is fixed.",
+   "right": "At constant V and T, P ∝ n: if the reaction changes the number of moles of gas, the total pressure changes in the same proportion."
   }
  ],
  "details": [
@@ -1084,16 +1208,18 @@
   "Use the R that matches the pressure unit: 0.08206 L·atm/(mol·K) or 62.36 L·torr/(mol·K); 8.314 J/(mol·K) is for energy calculations (or kPa with L).",
   "In the combined gas law any pressure or volume unit works as long as both sides use the same one, but temperature must be in kelvins.",
   "PV = nRT contains no molar mass and no identity of the gas: equal moles of any ideal gases at the same T and V exert equal pressures.",
-  "At constant T, P and V, equal volumes of gases contain equal numbers of particles (Avogadro), so at the same T and P, density is proportional to molar mass.",
+  "Equal volumes of gases at the same T and P contain equal numbers of particles (Avogadro), so at the same T and P, density is proportional to molar mass.",
   "The mole fractions of all components of a mixture add to exactly 1, and the partial pressures add to the total pressure.",
   "A gas expands to fill its whole container, so the volume of each gas in a mixture is the volume of the container.",
   "On a P–T graph at constant n, the line for the smaller volume is steeper (slope = nR/V).",
   "A plot of PV against P for an ideal gas at constant T is a horizontal line; a plot of P against 1/V is a straight line through the origin.",
   "The vapor pressure of water depends only on temperature (about 24 torr at 25°C), so it is given in gas-over-water questions.",
   "Gas volumes in a reaction are in the ratio of the coefficients only if they are measured at the same temperature and pressure.",
-  "Molar volume at STP is 22.4 L/mol; at 25°C and 1 atm it is 24.5 L/mol."
+  "Molar volume at STP is 22.4 L/mol; at 25°C and 1 atm it is 24.5 L/mol.",
+  "In one rigid container at constant temperature, partial pressures are proportional to moles, so they can be used directly in mole ratios and limiting-reactant reasoning.",
+  "The AP exam defines STP as 273 K and 1 atm (molar volume 22.4 L/mol); some textbooks use 1 bar instead, which gives 22.7 L/mol."
  ],
- "exam": "<p>Multiple-choice questions ask you to calculate one variable with PV = nRT (watch for °C, mL and torr), to predict a change by factors (\"the volume is halved and the Kelvin temperature doubled; the pressure is multiplied by what?\"), to find a partial pressure from masses or a mole fraction, to rank densities or identify a gas from M = dRT/P, and to recognize which graph shows P against V or V against T. Free-response questions often embed gas laws in a larger problem: a gas produced by a reaction (stoichiometry through n = PV/(RT)), a gas collected over water, a gas mixture in a rigid flask, or an equilibrium in which partial pressures appear. To earn the points, show the setup with units, convert to kelvins, carry the units through, and report the answer with sensible significant figures. When asked to justify how a variable changes, name the variables that are constant and the proportionality that remains (P = nRT/V with n, T and V unchanged, so P is unchanged), and add the particle-level reason when asked to explain.</p>",
+ "exam": "<p>Multiple-choice questions ask you to calculate one variable with PV = nRT (watch for °C, mL and torr), to predict a change by factors (\"the volume is halved and the Kelvin temperature doubled; the pressure is multiplied by what?\"), to find a partial pressure from masses or a mole fraction, to rank densities or identify a gas from M = dRT/P, and to recognize which graph shows P against V or V against T. Free-response questions often embed gas laws in a larger problem: a gas produced by a reaction (stoichiometry through n = PV/(RT)), a gas collected over water, a gas mixture in a rigid flask, a reaction in a rigid flask whose total pressure changes as moles of gas are used up or made, or an equilibrium in which partial pressures appear. To earn the points, show the setup with units, convert to kelvins, carry the units through, and report the answer with sensible significant figures. When asked to justify how a variable changes, name the variables that are constant and the proportionality that remains (P = nRT/V with n, T and V unchanged, so P is unchanged), and add the particle-level reason when asked to explain.</p>",
  "checks": [
   {
    "q": "<p>A sealed rigid container of gas is heated from 25°C to 50°C. By what factor does the pressure change?</p>",
@@ -1183,6 +1309,22 @@
     "This multiplies by 3 and divides by 2; halving the volume doubles the pressure (P ∝ 1/V), it does not halve it.",
     "Correct. P = nRT/V: tripling T multiplies P by 3, and halving V multiplies P by 2, so P is multiplied by 6.",
     "This inverts the effect of temperature: P ∝ T, so tripling T triples P."
+   ]
+  },
+  {
+   "q": "<p>A rigid flask at 400 K contains CO(g) at 1.20 atm and O<sub>2</sub>(g) at 0.80 atm. The reaction 2 CO(g) + O<sub>2</sub>(g) → 2 CO<sub>2</sub>(g) goes to completion at constant temperature. What is the final total pressure?</p>",
+   "choices": [
+    "2.00 atm",
+    "1.40 atm",
+    "1.20 atm",
+    "3.20 atm"
+   ],
+   "answer": 1,
+   "rationales": [
+    "A fixed volume does not fix the pressure: at constant V and T, P ∝ n, and the reaction turns 3 gas molecules into 2, so the pressure must fall.",
+    "Correct. P ∝ n here, so use pressures like moles: 1.20 atm CO uses 0.60 atm O<sub>2</sub> and makes 1.20 atm CO<sub>2</sub>; 0.20 atm O<sub>2</sub> is left over. Total = 1.20 + 0.20 = 1.40 atm.",
+    "This counts only the CO<sub>2</sub> and forgets the excess O<sub>2</sub> (0.80 − 0.60 = 0.20 atm), which still contributes its partial pressure.",
+    "This adds the product's pressure to the starting pressures without removing the reactants that were used up."
    ]
   }
  ],
