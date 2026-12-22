@@ -8,7 +8,7 @@
     "figures": [
      {
       "type": "lewis",
-      "alt": "The same two particles, a Cl atom and a NOCl molecule, about to collide in two ways. Left: the Cl atom points at the Cl end of NOCl. This can react. Right: the Cl atom points at the O end of NOCl. These bounce apart.",
+      "alt": "The same two particles, a Cl atom and a NOCl molecule (its atoms are joined Cl–N–O), about to collide in two ways. First: the Cl atom points at the Cl end of NOCl. This can react. Second: the Cl atom points at the O end of NOCl. These bounce apart.",
       "structures": [
        {
         "label": "Cl meets Cl: can react",
@@ -97,15 +97,15 @@
       ]
      }
     ],
-    "say": "The same Cl atom and NOCl molecule, about to collide. First picture: Cl meets Cl, so Cl + NOCl → Cl<sub>2</sub> + NO can happen. Second picture: Cl meets O, so they just bounce apart. Most collisions fail."
+    "say": "The same Cl atom and NOCl molecule, about to collide in two ways. Cl meets Cl: Cl + NOCl → Cl<sub>2</sub> + NO can happen. Cl meets O: they just bounce apart."
    },
    "steps": [
-    "Bonds are shared electrons. The electrons of two particles can only regroup when the particles touch. So two particles must <b>collide</b> before old bonds can break and new ones can form.",
-    "Touching is not enough. In a gas, each molecule collides billions of times a second. Yet H<sub>2</sub> and O<sub>2</sub> can sit together for years. So almost every collision must fail. There are two reasons.",
-    "First, energy. The old bonds must stretch before new ones can form, and that costs energy. A soft hit does not have it, so the particles bounce apart. The least energy that a collision needs is the <b>activation energy</b>, E<sub>a</sub>.",
+    "Bonds are shared electrons. Two particles can only regroup their electrons when they touch. So they must collide before old bonds can break and new ones can form. (A particle that breaks apart on its own got its energy from earlier collisions.)",
+    "Touching is not enough. In a gas, each molecule collides billions of times a second. Yet H<sub>2</sub> and O<sub>2</sub> can sit together for years at room temperature. So almost every collision must fail. There are two reasons.",
+    "First, energy. Old bonds must stretch before new ones can form, and that costs energy. After a soft hit, the particles just bounce apart. The least energy that a collision needs is the <b>activation energy</b>, E<sub>a</sub>.",
     "Second, <b>orientation</b>: how the particles are turned when they meet. In the picture, Cl must meet Cl. The wrong way round, even a very hard hit fails. A collision with enough energy and the right orientation is an <b>effective collision</b>.",
     {
-     "say": "How many have enough energy? This is the Maxwell–Boltzmann curve from topic 3.5. Kinetic energy runs along the bottom. The height counts the particles with that energy. The dashed line is E<sub>a</sub>. The shaded area to its right is the particles with enough energy. Shaded area ÷ whole area = the fraction with enough energy, for particles and roughly for collisions too. For most reactions it is far smaller than drawn here.",
+     "say": "How many have enough energy? This is the <b>Maxwell–Boltzmann curve</b> (topic 3.5): kinetic energy across, number of particles up. The dashed line is E<sub>a</sub>. The particles in the shaded part have enough energy. Shaded area ÷ whole area = the fraction with enough energy. It is about the same for collisions. In most reactions, far less is shaded than here.",
      "figures": [
       {
        "type": "mb",
@@ -127,7 +127,7 @@
      ]
     },
     {
-     "say": "Now heat it. The curve gets lower and wider and reaches farther right. The area under it stays the same, because it is the same particles. E<sub>a</sub> does not move. So a much larger part of the area is past E<sub>a</sub>: a larger fraction of the collisions has enough energy.",
+     "say": "Now heat it. Hotter means a higher average kinetic energy, so the curve moves right and spreads out. The number of particles is the same, so the area is too, and the peak gets lower. E<sub>a</sub> does not move. So a larger fraction of the collisions has enough energy.",
      "figures": [
       {
        "type": "mb",
@@ -152,42 +152,37 @@
       }
      ]
     },
-    "How much larger? Take E<sub>a</sub> = 50 kJ/mol and go from 25°C to 35°C. The particles collide only about 2% more often. But the fraction with enough energy goes from 1.7 × 10<sup>−9</sup> to 3.3 × 10<sup>−9</sup>, almost double. So the rate almost doubles, and the fraction does nearly all of it.",
+    "How much larger? Take E<sub>a</sub> = 50 kJ/mol and go from 25°C to 35°C. The particles collide only about 2% more often. But the fraction with enough energy goes from 1.7 × 10<sup>−9</sup> to 3.3 × 10<sup>−9</sup>, almost double. So the rate almost doubles, and nearly all of that comes from the larger fraction. (You do not have to calculate these.)",
     {
-     "say": "Concentration works in another way. Put more particles in the same space (for a gas, a higher partial pressure). They collide more often. But the hits are no harder than before, so the same fraction works. The table compares the changes.",
+     "say": "Concentration works in another way. Put twice as much A in the same space (for a gas, twice the partial pressure). A and B collide twice as often. But the hits are no harder, so the same fraction is effective. Grinding a solid is similar: more of its particles can be hit, but no harder.",
      "figures": [
       {
        "type": "table",
-       "alt": "What each change does. Higher concentration: more collisions, same fraction works, same k. Solid as a powder: more collisions, same fraction, same k. Higher temperature: slightly more collisions, a much larger fraction works, larger k. Catalyst, which lowers Ea: same number of collisions, a larger fraction works, larger k.",
+       "alt": "What each change does. Higher concentration: more collisions per second, same fraction effective. Solid as a powder: more collisions, same fraction. Higher temperature: slightly more collisions, a much larger fraction. Catalyst, which lowers Ea: same number of collisions, a larger fraction.",
        "headers": [
         "Change",
         "Collisions per second",
-        "Fraction that works",
-        "k"
+        "Fraction effective"
        ],
        "rows": [
         [
          "Higher concentration",
          "more",
-         "same",
          "same"
         ],
         [
          "Solid as a powder",
-         "more (more surface)",
-         "same",
+         "more",
          "same"
         ],
         [
          "Higher temperature",
          "slightly more",
-         "much larger",
-         "larger"
+         "much larger"
         ],
         [
          "Catalyst (lower E<sub>a</sub>)",
          "same",
-         "larger",
          "larger"
         ]
        ]
@@ -196,16 +191,17 @@
     }
    ],
    "together": {
-    "say": "The rate is the number of effective collisions per second. So take all collisions and keep the part that has the energy and the part that is turned right.",
+    "say": "The rate is the number of effective collisions per second. So take all collisions, keep the part with enough energy, and of those the part turned the right way.",
     "eqs": [
      {
       "eq": "rate ∝ collisions per second × fraction with energy ≥ E<sub>a</sub> × fraction turned the right way",
-      "means": "∝ means “is proportional to”; you reason with this, you do not calculate it"
+      "means": "∝ means “is proportional to”; use it to reason, not to calculate"
      }
     ],
     "forms": [
-     "In rate = k[A][B], [A][B] counts the collisions",
-     "k holds the two fractions, so temperature changes k and concentration does not"
+     "In rate = k[A][B], [A][B] says how crowded the particles are",
+     "k holds everything else, such as the two fractions",
+     "So temperature or a catalyst changes k. Concentration does not"
     ]
    },
    "setups": [
@@ -218,26 +214,25 @@
      "answer": "A larger fraction of the collisions has energy ≥ E<sub>a</sub>. That makes more effective collisions per second, so the rate is higher."
     },
     {
-     "q": "Of 10,000 gas particles, 73 have 15 kJ/mol or more at 300 K. At 400 K, 290 do. E<sub>a</sub> is 15 kJ/mol. Compare the fractions and the average kinetic energies.",
+     "q": "E<sub>a</sub> is 15 kJ/mol (15 kJ for a whole mole of particles). At 300 K, 73 of 10,000 gas particles have at least that energy. At 400 K, 290 do. Compare the fractions and the average kinetic energies.",
      "steps": [
       "Fractions: 73/10,000 = 0.0073 and 290/10,000 = 0.0290",
       "0.0290/0.0073 = 4.0",
-      "Average KE goes with the kelvins: 400/300 = 1.33"
+      "Average kinetic energy is proportional to the kelvins (topic 3.5): 400/300 = 1.33"
      ],
      "answer": "The average rises only 1.33 times, but the fraction with enough energy rises 4.0 times."
     }
    ],
    "watch": [
     "Heating does not lower E<sub>a</sub>. The line stays and the curve moves.",
-    "For temperature, “the particles move faster” or “they collide more” does not earn the point. Say that a larger fraction of collisions has energy ≥ E<sub>a</sub>.",
+    "For temperature, “they move faster” or “they collide more” is true, but not enough on the exam. Say that a larger fraction of collisions has energy ≥ E<sub>a</sub>.",
     "What makes a collision effective? Name both: enough energy and the right orientation."
    ],
    "little": [
-    "A <b>catalyst</b> gives the reaction another way to go, with a lower E<sub>a</sub>. The curve stays, and the E<sub>a</sub> line moves left (topic 5.11).",
-    "A larger E<sub>a</sub> makes a reaction slower. It also makes the rate change more when you heat it.",
+    "A <b>catalyst</b> gives the reaction another way to go, with a lower E<sub>a</sub>. The curve stays, and the E<sub>a</sub> line moves left, so more is shaded (topic 5.11).",
+    "A larger E<sub>a</sub> usually makes a reaction slower. It also makes heating matter more. In step 7 the fraction grew 1.9 times. For 100 kJ/mol it grows 3.7 times.",
     "Near room temperature, many reactions go about twice as fast for every 10°C. That is only a rough rule.",
-    "Orientation does not matter when two single atoms meet. It matters most for big molecules, where only one small spot reacts.",
-    "A particle that breaks apart on its own needs E<sub>a</sub> too. It gets it from earlier collisions."
+    "Orientation does not matter when two single atoms meet. It matters most for big molecules, where only one small spot reacts."
    ],
    "checks": [
     4,
@@ -249,7 +244,7 @@
  ],
  "covers": {
   "5.5.A.1": [
-   "two particles must collide before old bonds can break and new ones can form"
+   "they must collide before old bonds can break and new ones can form"
   ],
   "5.5.A.2": [
    "almost every collision must fail",
@@ -257,7 +252,7 @@
   ],
   "5.5.A.3": [
    "Shaded area ÷ whole area = the fraction with enough energy",
-   "a much larger part of the area is past Ea: a larger fraction of the collisions has enough energy"
+   "a larger fraction of the collisions has enough energy"
   ]
  }
 }

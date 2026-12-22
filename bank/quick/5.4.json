@@ -69,13 +69,13 @@
       ]
      }
     ],
-    "say": "One NO molecule hits one O<sub>3</sub> molecule. One O atom jumps across, and it is over. That is an <b>elementary reaction</b>, also called an <b>elementary step</b>: one single event."
+    "say": "One NO molecule hits one O<sub>3</sub> molecule. One O atom jumps across, and it is over. That is an <b>elementary reaction</b>, or <b>elementary step</b>: one single event."
    },
    "steps": [
-    "A whole reaction is usually not one event. Burning C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> in one go would need six molecules to meet at the same instant. So the balanced equation only gives the totals. The molecules get there in several small steps.",
-    "The equation of one step is different. It shows exactly which particles meet. So count the particles on its left side. Two that <b>collide</b> (crash): the step is <b>bimolecular</b>, like NO + O<sub>3</sub>.",
+    "A whole reaction is usually not one event. Burning C<sub>3</sub>H<sub>8</sub> + 5 O<sub>2</sub> in one go would need six molecules to meet at the same instant. So the molecules get there in several small steps. The balanced equation only gives the totals.",
+    "The equation of one step is different: it shows exactly which particles meet. So count the particles on its left side. Two that <b>collide</b> (crash): the step is <b>bimolecular</b>, like NO + O<sub>3</sub>.",
     {
-     "say": "One particle that breaks apart or changes shape on its own: the step is <b>unimolecular</b>. Here one O<sub>3</sub> falls apart.",
+     "say": "One particle that breaks apart or changes shape on its own: the step is <b>unimolecular</b>. Here one O<sub>3</sub> falls apart. The number of particles that go in is the <b>molecularity</b>: 1 here, 2 for NO + O<sub>3</sub>.",
      "figures": [
       {
        "type": "particles",
@@ -126,9 +126,9 @@
       }
      ]
     },
-    "Now the rate. Suppose each O<sub>3</sub> has a 1 in 10 chance to break apart in the next second. Then 100 of 1,000 molecules break. With 2,000 in the same space, 200 break. Twice the concentration, twice the rate. So rate = k[O<sub>3</sub>].",
+    "Now the rate. Suppose each O<sub>3</sub> has a 1 in 10 chance to break apart in the next second. Then 100 of 1,000 break. With 2,000 in the same space, 200 break. Twice the concentration, twice the rate. So rate = k[O<sub>3</sub>]. That chance is the <b>rate constant</b> k: here about 0.1 per second (0.1 s<sup>−1</sup>).",
     {
-     "say": "Two particles have to find each other, so count the possible pairs. With 2 A and 2 B, each A can meet 2 B’s: 4 pairs. Double A and you get 8 pairs. Double both and you get 16. More pairs, more collisions. The number of pairs is A × B, so rate = k[A][B].",
+     "say": "Two particles have to find each other, so count the possible pairs. With 2 A and 2 B, each A can meet 2 B’s: 4 pairs. Double A and you get 8. Double both and you get 16. More pairs, more collisions. Pairs = A × B, so rate = k[A][B].",
      "figures": [
       {
        "type": "particles",
@@ -204,8 +204,9 @@
       }
      ]
     },
+    "What if A must hit another A? Among 1,000 A’s, each has 999 partners. Among 2,000, each has 1,999: about twice as many. Twice the A’s, each with twice the partners: 4 times the pairs. So rate = k[A]<sup>2</sup>.",
     {
-     "say": "What if A crashes into another A? Double A: twice as many A’s, and each has twice as many partners. That is 4 times the pairs, so rate = k[A]<sup>2</sup>. In the graph, [A] runs along the bottom and the rate goes up the side (1 = the start). One A alone gives a line. Two A’s that must meet give a curve that gets steeper.",
+     "say": "In the graph, [A] is across and the rate is up (1 = the start). A → products is the straight line: twice the A, twice the rate. 2 A → products is the curve: twice the A, 4 times the rate.",
      "figures": [
       {
        "type": "xy",
@@ -325,11 +326,11 @@
     "Three at once is <b>termolecular</b>. A collision is over in about 10<sup>−13</sup> s. A third particle must arrive in that instant, hit hard enough and be turned the right way (the right <b>orientation</b>). That is very unlikely, so such steps are rare."
    ],
    "together": {
-    "say": "Every particle in the event puts its concentration into the rate law once. Two A’s put [A] in twice, and that is [A]<sup>2</sup>. So in an elementary step, the coefficients become the exponents.",
+    "say": "Every particle in the event puts its concentration into the rate law once. So in an elementary step, the coefficients become the exponents.",
     "eqs": [
      {
       "eq": "a A + b B → products: rate = k[A]<sup>a</sup>[B]<sup>b</sup>",
-      "means": "only for one elementary step; a and b are its coefficients; the units of k make the rate come out in M/s"
+      "means": "only for one elementary step; a and b are its coefficients; rate in M/s"
      }
     ],
     "forms": [
@@ -350,9 +351,9 @@
     {
      "q": "The step in the first picture, NO + O<sub>3</sub> → NO<sub>2</sub> + O<sub>2</sub>, runs at 6.6 × 10<sup>−11</sup> M/s. [NO] is 3.0 × 10<sup>−9</sup> M and [O<sub>3</sub>] is 2.0 × 10<sup>−9</sup> M. Find k.",
      "steps": [
-      "One of each: rate = k[NO][O<sub>3</sub>]",
-      "Divide by both: k = rate/([NO][O<sub>3</sub>])",
-      "k = (6.6 × 10<sup>−11</sup>)/(6.0 × 10<sup>−18</sup>)"
+      "One of each: rate = k[NO][O<sub>3</sub>], so k = rate/([NO][O<sub>3</sub>])",
+      "k = (6.6 × 10<sup>−11</sup>)/(3.0 × 10<sup>−9</sup> × 2.0 × 10<sup>−9</sup>)",
+      "Units: (M/s) ÷ (M × M) = M<sup>−1</sup>·s<sup>−1</sup>"
      ],
      "answer": "k = 1.1 × 10<sup>7</sup> M<sup>−1</sup>·s<sup>−1</sup>"
     },
@@ -368,15 +369,14 @@
    "watch": [
     "Use coefficients as exponents only when the question says “elementary” or gives you one step. For an overall reaction, the orders come from experiments.",
     "Look only at the left side. O<sub>3</sub> → O<sub>2</sub> + O makes two particles, but one went in: unimolecular. Products never go into the rate law of a step.",
-    "Three-particle steps are rare because the meeting is unlikely. Do not say that they need more energy (a larger <b>activation energy</b>, topic 5.5)."
+    "Three-particle steps are rare because the meeting is unlikely. Do not say that they need a larger activation energy (topic 5.5)."
    ],
    "little": [
-    "The number of particles that go in is the <b>molecularity</b>. It equals the overall order of the step.",
-    "The measured rate law matches the coefficients? Then one step is possible, but not proven.",
+    "Molecularity = the <b>overall order</b> of the step (its exponents added up). A bimolecular step is second order.",
+    "The measured rate law matches the coefficients? Then one step is possible, but not proven. Several steps can give the same rate law.",
     "Four or more particles on the left: never one step.",
-    "In O + O<sub>2</sub> + M → O<sub>3</sub> + M, M is any molecule that carries energy away. It has to be there, so it counts: three particles.",
-    "A step can also run backward. That is an elementary step too, with its own k.",
-    "A particle that breaks apart on its own got the energy from earlier collisions."
+    "In O + O<sub>2</sub> + M → O<sub>3</sub> + M, M is any molecule (not molarity). It takes extra energy away. Otherwise the O<sub>3</sub> falls apart again. So it counts: three particles.",
+    "A step can also run backward. That is an elementary step too, with its own k."
    ],
    "checks": [
     4,

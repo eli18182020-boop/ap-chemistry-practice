@@ -33,14 +33,14 @@
       ]
      }
     ],
-    "say": "A turns into B in two steps: A → X, then X → B. This graph is the <b>energy profile</b>. From left to right: up a hill, down into a dip, up a second hill, down to B."
+    "say": "A turns into B in two steps: A → X, then X → B. This graph is the <b>energy profile</b>. Left to right: a hill, a dip, a second hill, then down to B."
    },
    "steps": [
-    "Look at the first hill. A starts at 0. Old bonds must stretch before new ones form, so the energy goes up. The top, at 80, is the <b>transition state</b>. The climb to it is the <b>activation energy</b> (E<sub>a</sub>). This is topic 5.6.",
-    "That hill ends at X, at 30. Step 2 starts from X, so its hill starts right there. That is how you draw a <b>mechanism</b> (a list of steps): join the hills end to end. Each step gets one hill.",
-    "X is an <b>intermediate</b>: step 1 makes it and step 2 uses it up. It is a real particle and can rest for a moment, in a <b>valley</b> (the dip). At a <b>peak</b> (a hilltop), bonds are only half made. Nothing can stay there, so you never write a transition state in a step.",
+    "Start at A, at 0. Old bonds must stretch before new ones form, so the energy goes up. The top, at 80, is the <b>transition state</b>. The climb to it is the <b>activation energy</b>, E<sub>a</sub> (topic 5.6).",
+    "That hill ends at X, at 30. Step 2 starts from X, so its hill starts there. That is how you draw a <b>mechanism</b> (a list of steps): join the hills end to end. Each step gets one hill.",
+    "X is an <b>intermediate</b>: step 1 makes it and step 2 uses it up. It is a real particle that can rest for a moment, in a <b>valley</b> (the dip). At a <b>peak</b> (a hilltop), bonds are only half made. Nothing can stay there, so a transition state is never written in a step.",
     {
-     "say": "How big is the climb in step 2? X is already up at 30. It only climbs from 30 to 60. So E<sub>a</sub> for step 2 is 60 − 30 = 30, not 60. The arrows E1 and E2 are the two climbs.",
+     "say": "How big is the climb in step 2? It starts at X, already up at 30. So its E<sub>a</sub> is 60 − 30 = 30, not 60. Below, arrows E1 and E2 show the two climbs.",
      "figures": [
       {
        "type": "profile",
@@ -84,9 +84,9 @@
       }
      ]
     },
-    "Which step is slow? Only collisions with enough energy get over the hill, and few have a lot. So the biggest climb is the slowest step, the <b>rate-determining step</b>. Here it is step 1: 80 beats 30.",
+    "Which step is slow? A collision needs enough energy to get over the hill. The bigger the climb, the fewer collisions have that much. So the step with the biggest climb is the slowest: the <b>rate-determining step</b>. Here it is step 1: 80 beats 30.",
     {
-     "say": "The highest peak does not always win. Below, the first peak is higher. But X is down at −40. Its climb is 30 − (−40) = 70, and step 1 climbs only 50. So step 2 is the slow one.",
+     "say": "The highest peak does not always mean the slowest step. Below, peak 1 is higher. But step 2 starts from X, down at −40. It climbs 30 − (−40) = 70, and step 1 only 50. So step 2 is slow.",
      "figures": [
       {
        "type": "profile",
@@ -130,14 +130,15 @@
       }
      ]
     },
-    "Now the total energy change, ΔE. In the first picture, step 1 goes from 0 to 30: +30. Step 2 goes from 30 to −40: −70. That adds up to −40, which is B minus A. What you climb to a peak, you come down again. So peaks do not count here."
+    "A step can also run backward, over the same peak. In the first picture, the climb from X back to A is 80 − 30 = 50.",
+    "Now the total energy change, ΔE (often written ΔH). In the first picture, step 1 goes from 0 to 30: +30. Step 2 goes from 30 to −40: −70. Together: −40, which is B minus A. You go up to each peak and down from it, so its height cancels out."
    ],
    "together": {
-    "say": "Every answer is a difference between two heights in the picture. A climb is a peak minus a level. A change is the end minus the start.",
+    "say": "Every answer is a difference between two heights: up to a peak, or from the start to the end.",
     "eqs": [
      {
       "eq": "E<sub>a</sub> of a step = peak − level just before it",
-      "means": "in kJ/mol; the level before is the reactants (step 1) or a valley (later steps)"
+      "means": "in kJ/mol; the level before is the reactants or a valley"
      },
      {
       "eq": "ΔE = products − reactants",
@@ -147,7 +148,7 @@
     "forms": [
      "Find the next peak: level before + E<sub>a</sub>",
      "Find the next level: level before + ΔE of that step",
-     "Climb for the reverse step: peak − level just after it"
+     "E<sub>a</sub> of a step run backward: peak − level just after it"
     ]
    },
    "setups": [
@@ -187,20 +188,20 @@
       }
      ],
      "steps": [
-      "3 peaks, so 3 steps. 2 valleys between them, so 2 intermediates",
+      "3 peaks: 3 steps. 2 valleys between them: 2 intermediates",
       "Step 1: 40 − 0 = 40",
       "Step 2: 80 − (−20) = 100",
       "Step 3: 40 − 20 = 20",
       "ΔE = −60 − 0 = −60"
      ],
-     "answer": "Step 2, because its activation energy, 100 kJ/mol, is the largest. ΔE = −60 kJ/mol: exothermic."
+     "answer": "3 steps, 2 intermediates. Step 2 is rate determining: its activation energy (100 kJ/mol) is the largest. ΔE = −60 kJ/mol, exothermic."
     },
     {
-     "q": "Draw a profile. Step 1 has E<sub>a</sub> = 40 and ΔE = +20. Step 2 has E<sub>a</sub> = 60 and ΔE = −80 (all in kJ/mol). It should look like this.",
+     "q": "Step 1 has E<sub>a</sub> = 40 and ΔE = +20. Step 2 has E<sub>a</sub> = 60 and ΔE = −80 (all in kJ/mol). Step 1 is drawn for you. Draw step 2.",
      "figures": [
       {
        "type": "profile",
-       "alt": "The finished profile in kJ/mol: reactants at 0, peak at 40, valley at 20, peak at 80, products at −60.",
+       "alt": "Only step 1 is drawn, in kJ/mol: reactants at 0, a peak at 40, then the next level at 20, which is labeled Intermediate.",
        "yLabel": "Potential energy (kJ/mol)",
        "showValues": true,
        "path": [
@@ -212,37 +213,31 @@
          "ts": 40
         },
         {
-         "e": 20
-        },
-        {
-         "ts": 80
-        },
-        {
-         "e": -60,
-         "label": "Products"
+         "e": 20,
+         "label": "Intermediate"
         }
        ]
       }
      ],
      "steps": [
-      "Start at 0. Peak 1: 0 + 40 = 40. Valley: 0 + 20 = 20",
-      "Go on from 20. Peak 2: 20 + 60 = 80. Products: 20 − 80 = −60"
+      "Step 1, from 0. Peak: 0 + 40 = 40. Next level: 0 + 20 = 20",
+      "Step 2, from 20. Peak: 20 + 60 = 80. Products: 20 − 80 = −60"
      ],
-     "answer": "0, up to 40, down to 20, up to 80, down to −60. Step 2 is the slow one (60 beats 40)."
+     "answer": "From 20, up to 80, then down to −60. Step 2 is the slow one (60 beats 40)."
     }
    ],
    "watch": [
     "Do not measure every climb from the reactants. Start just before the peak.",
-    "Do not add up the E<sub>a</sub> values to get ΔE. Only the first and last levels matter."
+    "Do not add up E<sub>a</sub> values to get ΔE. Only the first and last levels matter."
    ],
    "little": [
     "Valleys between peaks = peaks − 1. The two ends are not valleys.",
-    "A valley can be higher or lower than the reactants. It is always lower than the peaks beside it.",
+    "A valley can be above or below the reactants, but always below the peaks beside it.",
     "The bottom axis is reaction progress, not time. A wide hill is not a slow step.",
     "One step can be endothermic in an exothermic reaction, like step 1 in the first picture.",
-    "A fast first step that easily runs backward (topic 5.9): a small hill, then a bigger climb.",
-    "On the AP exam, treat ΔE from a profile as ΔH.",
-    "Heating does not change the picture. More collisions just have enough energy to get over."
+    "If a fast step 1 easily runs backward (topic 5.9), its hill is small. From the valley, the climb back is shorter than the climb on.",
+    "For the rate law, start from the step with the biggest climb (topics 5.8 and 5.9).",
+    "Heating does not change the hills. More collisions just get over them."
    ],
    "checks": [
     0,
@@ -255,7 +250,7 @@
  "covers": {
   "5.10.A.1": [
    "join the hills end to end. Each step gets one hill",
-   "Step 2 starts from X, so its hill starts right there",
+   "Step 2 starts from X, so its hill starts there",
    "Find the next level: level before + ΔE of that step"
   ]
  }

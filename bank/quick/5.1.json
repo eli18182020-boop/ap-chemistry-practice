@@ -77,9 +77,9 @@
     "say": "A turns into B. Count the A. In the first 10 s, 6 of them react. In the next 10 s, only 3 do. With fewer A left, fewer react each second, so the reaction slows down."
    },
    "steps": [
-    "Count in molarity, the moles in each liter (M). Here, square brackets mean “molarity of”, so [A] is the molarity of A.",
+    "Measure the <b>concentration</b> in molarity, the moles in each liter (M). [A] means “the molarity of A”.",
     {
-     "say": "This graph follows the same flask: time across, molarity up. (Each particle in the picture is 0.10 M.) [A] falls while [B] climbs.",
+     "say": "Here is the same flask as a graph. The bottom axis is time and the side axis is molarity. Each particle drawn stands for 0.10 M, so 12 A means 1.20 M.",
      "figures": [
       {
        "type": "xy",
@@ -205,11 +205,11 @@
       }
      ]
     },
-    "The <b>rate</b> is how fast A turns into B: the change in molarity each second. In the first 10 s, [A] falls by 0.60 M, so the rate is 0.60/10 = 0.060 M/s. In the next 10 s it is 0.30/10 = 0.030 M/s. These are <b>average rates</b>.",
-    "Change up ÷ change across is a slope. So steep means fast, and flat means that nothing changes any more.",
-    "What is the rate at one moment? Draw a straight line that just touches the curve there. This is the <b>tangent</b>. Its slope is the rate at that moment. At 0 s that is the <b>initial rate</b>. It is usually the fastest, because the most A is there.",
+    "The <b>rate</b> is how fast A turns into B: the change in molarity each second. In the first 10 s, [A] falls by 0.60 M. That is 0.60/10 = 0.060 M/s (molarity per second). In the next 10 s it is 0.30/10 = 0.030 M/s. These are <b>average rates</b>: the reaction slows down during those 10 s.",
+    "Change up ÷ change across is the slope of a graph. So steep means fast, and flat means that nothing changes any more.",
+    "What is the rate at one moment? Draw a straight line that just touches the curve there: the <b>tangent</b>. Its steepness is the rate. At 0 s that is the <b>initial rate</b>. It is usually the fastest, because the most A is there.",
     {
-     "say": "Now take N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub>. Each N<sub>2</sub> uses up 3 H<sub>2</sub> and makes 2 NH<sub>3</sub>. So in the first 10 s of this graph, N<sub>2</sub> falls by 0.5 M, H<sub>2</sub> falls by 1.5 M and NH<sub>3</sub> climbs by 1.0 M. The rates follow the coefficients: 1 to 3 to 2.",
+     "say": "Now take N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub>. Each N<sub>2</sub> uses up 3 H<sub>2</sub> and makes 2 NH<sub>3</sub>. In the first 10 s of this graph, N<sub>2</sub> falls by 0.5 M (0.050 M/s). H<sub>2</sub> falls by 1.5 M (0.15 M/s). NH<sub>3</sub> climbs by 1.0 M (0.10 M/s). The rates follow the coefficients: 1 to 3 to 2.",
      "figures": [
       {
        "type": "xy",
@@ -359,14 +359,15 @@
        ]
       }
      ]
-    }
+    },
+    "Three rates for one reaction? To get one number, divide each rate by its coefficient: 0.050/1, 0.15/3 and 0.10/2. All three give 0.050 M/s, the <b>rate of reaction</b>."
    ],
    "together": {
-    "say": "Rate is change ÷ time. A reactant goes down, so its change is negative. The minus sign in front makes the rate positive. So A disappears (is consumed) at 0.060 M/s, never at −0.060.",
+    "say": "A reactant goes down, so its change is negative. The minus sign in front makes the rate positive. A disappears (is consumed) at 0.060 M/s, never at −0.060. A product appears (forms), so it needs no minus sign.",
     "eqs": [
      {
       "eq": "rate = −Δ[A]/Δt",
-      "means": "Δ = end − start, A = a reactant, t = time. For a product, leave out the −"
+      "means": "Δ = end − start, A = a reactant, t = time"
      },
      {
       "eq": "rate wanted = rate known × (coefficient wanted ÷ coefficient known)",
@@ -380,13 +381,13 @@
    },
    "setups": [
     {
-     "q": "2 N<sub>2</sub>O<sub>5</sub> → 4 NO<sub>2</sub> + O<sub>2</sub>. In 200 s, [N<sub>2</sub>O<sub>5</sub>] falls from 0.0500 M to 0.0340 M. Find the rates of N<sub>2</sub>O<sub>5</sub> and NO<sub>2</sub>, and the rate of reaction.",
+     "q": "2 N<sub>2</sub>O<sub>5</sub> → 4 NO<sub>2</sub> + O<sub>2</sub>. In 200 s, [N<sub>2</sub>O<sub>5</sub>] falls from 0.050 M to 0.034 M. Find the rates of N<sub>2</sub>O<sub>5</sub> and NO<sub>2</sub>, and the rate of reaction.",
      "steps": [
-      "N<sub>2</sub>O<sub>5</sub> disappears: −(0.0340 − 0.0500)/200 = 0.0160/200 = 8.0 × 10<sup>−5</sup> M/s",
+      "N<sub>2</sub>O<sub>5</sub> disappears: −(0.034 − 0.050)/200 = 0.016/200 = 8.0 × 10<sup>−5</sup> M/s",
       "NO<sub>2</sub> forms: 8.0 × 10<sup>−5</sup> × 4/2 = 1.6 × 10<sup>−4</sup> M/s",
-      "Reaction: take N<sub>2</sub>O<sub>5</sub> and divide by its 2"
+      "Reaction: N<sub>2</sub>O<sub>5</sub> has a 2 in front, so (8.0 × 10<sup>−5</sup>)/2"
      ],
-     "answer": "rate of reaction = 4.0 × 10<sup>−5</sup> M/s"
+     "answer": "rate of reaction = 4.0 × 10<sup>−5</sup> M/s. Check with NO<sub>2</sub>: (1.6 × 10<sup>−4</sup>)/4 is the same."
     },
     {
      "q": "The dashed line is the tangent at 10 s. How fast does A disappear at 10 s?",
@@ -496,20 +497,20 @@
       }
      ],
      "steps": [
-      "Take two points far apart on the dashed line, not on the curve: 0.85 M at 4 s, and 0 M at 24.4 s",
+      "Take two points on the dashed line, not on the curve: 0.85 M at 4 s, and 0 M at 24.4 s",
       "Slope = (0 − 0.85)/(24.4 − 4) = −0.85/20.4 = −0.042"
      ],
-     "answer": "0.042 M/s. That fits: the average was 0.060 before 10 s and 0.030 after."
+     "answer": "0.042 M/s. That fits between the two averages, 0.060 and 0.030."
     }
    ],
    "watch": [
     "The bigger coefficient gets the bigger rate. If yours does not, you turned the ratio upside down.",
-    "“How fast does H<sub>2</sub> disappear?” and “What is the rate of reaction?” are different questions. For the second, divide by the 3."
+    "The rate of H<sub>2</sub> is not the rate of reaction. For the rate of reaction, divide by the 3."
    ],
    "little": [
     "The study of how fast reactions go is called <b>kinetics</b>.",
     "To follow a reaction, measure something that changes: color (absorbance, topic 3.13), gas volume or pressure, mass, or pH.",
-    "M/min ÷ 60 = M/s."
+    "M/min ÷ 60 = M/s. For a gas, atm/s works too: its partial pressure follows its molarity."
    ],
    "checks": [
     0,
@@ -599,8 +600,8 @@
     "say": "Change one thing in the first box. More crowded: the particles hit each other more often. Hotter: they move faster (long arrows), so they hit harder."
    },
    "steps": [
-    "Particles must hit each other to react. A hit is called a <b>collision</b>. Most of the time they just bounce off. So there are two ways to get a faster reaction. Get more collisions each second, or get a larger share of them to work.",
-    "Raise the concentration, and there are more collisions each second. For gases, squeezing them into less space does the same. (It raises each partial pressure.)",
+    "Particles must hit each other to react. A hit is called a <b>collision</b>. Most of the time they just bounce off. So there are two ways to go faster: more collisions each second, or a larger share (fraction) that work.",
+    "Raise the concentration, and there are more collisions each second. Squeezing gases into less space does the same: it raises each partial pressure.",
     {
      "say": "Other particles can only hit the outside of a solid (blue). On the left, that is 12 of the 16. Cut the block in four, and it is all 16. More <b>surface area</b> means more collisions each second.",
      "figures": [
@@ -630,7 +631,7 @@
      ]
     },
     {
-     "say": "Which collisions work? Those with enough energy. The least that is enough is the <b>activation energy</b> (E<sub>a</sub>). This graph shows energy across and the number of particles up. The shaded ones have enough.",
+     "say": "Which collisions work? They need the right angle (topic 5.5) and enough energy. The least that is enough is the <b>activation energy</b> (E<sub>a</sub>). In this graph, the bottom axis is energy and the side axis is the number of particles. The shaded ones are fast enough: their hits can reach E<sub>a</sub>.",
      "figures": [
       {
        "type": "mb",
@@ -655,10 +656,10 @@
       }
      ]
     },
-    "Heat the mix from T<sub>1</sub> to T<sub>2</sub>, and much more is shaded. So a larger share of the collisions work. That is the main reason why heat speeds up a reaction.",
-    "A <b>catalyst</b> is an extra substance that opens an easier path, with a lower E<sub>a</sub>. So more collisions have enough energy, without any heat. It is not used up.",
+    "Heat the mix from T<sub>1</sub> to T<sub>2</sub>. The same particles spread over more energies, so the curve is lower and wider. Much more is shaded, so a larger share of the collisions has enough energy. That is the main reason why heat speeds up a reaction. (Faster particles also hit more often, but that helps only a little.)",
+    "A <b>catalyst</b> is an extra substance that opens an easier path, with a lower E<sub>a</sub>. So more collisions have enough energy at the same temperature. It is not used up.",
     {
-     "say": "Faster does not mean more. The graph shows product (up) against time (across) for two runs with the same amounts. The steep one is done sooner, but both end at the same height. The limiting reactant (topic 4.3) decides how much you get.",
+     "say": "Faster does not mean more. This graph shows the product made over time, for two runs with the same amounts. The steep one is done sooner, but both end at the same height. The limiting reactant (topic 4.3) decides how much you get.",
      "figures": [
       {
        "type": "xy",
@@ -790,14 +791,13 @@
     }
    ],
    "together": {
-    "say": "On the exam, say what changed, and then what that does to the collisions. Concentration and surface area give more collisions each second. Temperature and a catalyst give a larger fraction of collisions with energy of at least E<sub>a</sub>."
+    "say": "On the exam, say what changed, and then what that does to the collisions. More concentration or surface area: more collisions each second. Higher temperature: a larger fraction of collisions with energy of at least E<sub>a</sub>. A catalyst: a lower E<sub>a</sub>, so again a larger fraction has enough."
    },
    "setups": [
     {
-     "q": "Two flasks hold the same acid, more than enough. One gets a 1.00 g lump of zinc, the other 1.00 g of zinc powder. Which one makes H<sub>2</sub> faster? Which makes more?",
+     "q": "Two flasks hold the same acid in excess (more than enough). One gets a 1.00 g lump of zinc, the other 1.00 g of zinc powder. Zn + 2 H<sup>+</sup> → Zn<sup>2+</sup> + H<sub>2</sub>. Which one makes H<sub>2</sub> faster? Which makes more?",
      "steps": [
-      "What changed? The powder has more surface area",
-      "So H<sup>+</sup> hits zinc more often each second",
+      "What changed? The powder has more surface area, so H<sup>+</sup> hits zinc more often",
       "How much? Zinc is limiting, and both got 1.00 g"
      ],
      "answer": "The powder is faster: more collisions each second. Both make the same amount of H<sub>2</sub>."
@@ -806,18 +806,18 @@
      "q": "Milk goes bad in days on the table, but it lasts for weeks in the fridge. Explain.",
      "steps": [
       "What changed? The temperature is lower",
-      "E<sub>a</sub> is the same, but the particles have less energy"
+      "E<sub>a</sub> is the same, but the particles are slower on average"
      ],
      "answer": "In the cold, a smaller fraction of the collisions has at least E<sub>a</sub>. So fewer work each second, and the milk spoils more slowly."
     }
    ],
    "watch": [
-    "More concentration or more surface does not make harder hits. Only heat does.",
+    "More concentration or more surface does not make harder hits. Only a higher temperature does.",
     "“The particles move faster” is not enough. Add what follows: a larger fraction of collisions has at least E<sub>a</sub>."
    ],
    "little": [
-    "Heat does not lower E<sub>a</sub>. A catalyst does.",
-    "Put a gas that does not react (such as argon) into a rigid tank, and the rate stays the same. The reactants are no more crowded than before.",
+    "Heating does not lower E<sub>a</sub>. A catalyst does.",
+    "Add argon (it does not react) to a rigid tank, and the rate stays the same. The reactants are no more crowded than before.",
     "Other things count too. Stirring brings fresh particles to a solid. Light starts some reactions.",
     "Ions in water often react at once. Reactions that must break strong bonds are often slow."
    ],
@@ -838,8 +838,9 @@
    "The rates follow the coefficients: 1 to 3 to 2"
   ],
   "5.1.A.3": [
-   "Concentration and surface area give more collisions each second",
-   "Temperature and a catalyst give a larger fraction of collisions with energy of at least E<sub>a</sub>",
+   "More concentration or surface area: more collisions each second",
+   "Higher temperature: a larger fraction of collisions with energy of at least E<sub>a</sub>",
+   "A catalyst: a lower E<sub>a</sub>",
    "Other things count too. Stirring brings fresh particles to a solid. Light starts some reactions"
   ]
  }

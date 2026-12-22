@@ -8,7 +8,7 @@
     "figures": [
      {
       "type": "profile",
-      "alt": "Energy against reaction progress. Step 1 goes over a small hill to a valley with NOBr2. From the valley, the climb back over the small hill (arrow X) is short. The climb on over the second hill, step 2 (arrow Y), is tall. Then the curve goes down to 2 NOBr.",
+      "alt": "Energy against reaction progress. Step 1 goes over a small hill to a valley with NOBr2. From the valley, the climb back over the small hill (arrow 1) is short. The climb on over the second hill, step 2 (arrow 2), is tall. Then the curve goes down to 2 NOBr.",
       "yLabel": "Potential energy",
       "path": [
        {
@@ -34,13 +34,13 @@
       ],
       "arrows": [
        {
-        "label": "X",
+        "label": "1",
         "from": 15,
         "to": 35,
         "at": 0.42
        },
        {
-        "label": "Y",
+        "label": "2",
         "from": 15,
         "to": 90,
         "at": 0.56
@@ -48,13 +48,13 @@
       ]
      }
     ],
-    "say": "2 NO + Br<sub>2</sub> → 2 NOBr takes two steps, one hill each. Step 1 makes NOBr<sub>2</sub>, in the valley. From there it can go back (small climb X) or on (big climb Y). Nearly every time, it goes back."
+    "say": "2 NO + Br<sub>2</sub> → 2 NOBr takes two steps, one hill each. Step 1 makes NOBr<sub>2</sub>, in the valley. From there it can go back (arrow 1, small climb) or on (arrow 2, big climb). Nearly every time, it goes back."
    },
    "steps": [
     "Here are the steps. The arrow ⇌ means that a step is <b>reversible</b>: it runs both ways.<br>Step 1 (fast): NO + Br<sub>2</sub> ⇌ NOBr<sub>2</sub><br>Step 2 (slow): NOBr<sub>2</sub> + NO → 2 NOBr",
-    "The slow step sets the rate (topic 5.8), so rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO]. Here k<sub>2</sub> is the rate constant of step 2. But NOBr<sub>2</sub> is an intermediate. You cannot put it in the flask, so it cannot stay in the rate law. You must swap it for NO and Br<sub>2</sub>.",
+    "The slow step sets the rate (topic 5.8), so rate = k<sub>2</sub>[NOBr<sub>2</sub>][NO]. Here k<sub>2</sub> is the rate constant of step 2. But NOBr<sub>2</sub> is an intermediate. You cannot choose how much there is, so it cannot stay in the rate law. You must swap it for NO and Br<sub>2</sub>.",
     {
-     "say": "The graph shows the rates (up) just after mixing (time goes across). At first there is no NOBr<sub>2</sub>, so none can fall apart (step 1 backward). As it builds up, more of it falls apart each second. Soon it falls apart as fast as it forms. This balance is called <b>equilibrium</b>.",
+     "say": "The graph shows the rates (up) just after mixing (time goes across). At first there is no NOBr<sub>2</sub>, so none can fall apart (step 1 backward). As it builds up, more of it falls apart each second. Soon it falls apart as fast as it forms. This balance is called <b>equilibrium</b>. (The forward line stays flat, because hardly any NO or Br<sub>2</sub> is used up yet.)",
      "figures": [
       {
        "type": "xy",
@@ -234,28 +234,29 @@
       }
      ]
     },
-    "Step 2 takes some NOBr<sub>2</sub> away, but hardly any. The graph is for 0.10 M NO and 0.050 M Br<sub>2</sub>. There 30 M/s forms, 30 M/s falls apart, and only 0.0020 M/s goes on. It is like a busy shop. Thousands go in and out by the front door, and one leaves by the back door. The crowd inside stays the same. So you can act as if step 1 stays in balance. That is the <b>pre-equilibrium approximation</b>.",
-    "Write the balance as an equation: forward rate = backward (reverse) rate. Forward, NO hits Br<sub>2</sub>: k<sub>1</sub>[NO][Br<sub>2</sub>]. Backward, one NOBr<sub>2</sub> falls apart: k<sub>−1</sub>[NOBr<sub>2</sub>]. Both have their own rate constant. So k<sub>1</sub>[NO][Br<sub>2</sub>] = k<sub>−1</sub>[NOBr<sub>2</sub>].",
+    "Now look at the numbers, for 0.10 M NO and 0.050 M Br<sub>2</sub>. NOBr<sub>2</sub> forms at 30 M/s and falls apart at 30 M/s. (The same particles join and split again and again.) Step 2 uses up NOBr<sub>2</sub> at only 0.0020 M/s.",
+    "It is like a busy shop. Thousands go in and out by the front door, and one leaves by the back door. The crowd inside stays the same. So you can act as if step 1 stays in balance. That is the <b>pre-equilibrium approximation</b>: the balance comes before the slow step, and it is almost exact.",
+    "Write the balance as an equation: forward rate = backward (reverse) rate. Forward, NO hits Br<sub>2</sub>: k<sub>1</sub>[NO][Br<sub>2</sub>]. Backward, one NOBr<sub>2</sub> falls apart: k<sub>−1</sub>[NOBr<sub>2</sub>]. Here k<sub>1</sub> is the rate constant of step 1 forward, and k<sub>−1</sub> (“k minus one”) the one backward. The −1 is only a label. So k<sub>1</sub>[NO][Br<sub>2</sub>] = k<sub>−1</sub>[NOBr<sub>2</sub>].",
     "Divide both sides by k<sub>−1</sub>: [NOBr<sub>2</sub>] = (k<sub>1</sub>/k<sub>−1</sub>)[NO][Br<sub>2</sub>]. So more NO or more Br<sub>2</sub> makes more NOBr<sub>2</sub>.",
     "Put that into the slow step: rate = k<sub>2</sub> × (k<sub>1</sub>/k<sub>−1</sub>)[NO][Br<sub>2</sub>] × [NO]. There are two [NO], so they make [NO]<sup>2</sup>. The three constants make one number, k. So rate = k[NO]<sup>2</sup>[Br<sub>2</sub>]."
    ],
    "together": {
-    "say": "It always takes the same four lines. Here they are with letters, for A + B ⇌ I (fast), then I + C → D (slow):",
+    "say": "It always takes the same four lines. Here they are with letters, for X + Y ⇌ I (fast), then I + Z → P (slow):",
     "eqs": [
      {
-      "eq": "rate = k<sub>2</sub>[I][C]",
+      "eq": "rate = k<sub>2</sub>[I][Z]",
       "means": "the slow step, with the intermediate I still in it"
      },
      {
-      "eq": "k<sub>1</sub>[A][B] = k<sub>−1</sub>[I]",
+      "eq": "k<sub>1</sub>[X][Y] = k<sub>−1</sub>[I]",
       "means": "the fast step: forward rate = backward rate"
      },
      {
-      "eq": "[I] = (k<sub>1</sub>/k<sub>−1</sub>)[A][B]",
+      "eq": "[I] = (k<sub>1</sub>/k<sub>−1</sub>)[X][Y]",
       "means": "solve for the intermediate"
      },
      {
-      "eq": "rate = k[A][B][C]",
+      "eq": "rate = k[X][Y][Z]",
       "means": "put it in; k = k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub> is the k you measure"
      }
     ]
@@ -274,19 +275,19 @@
     {
      "q": "In the Br<sub>2</sub> mechanism, k<sub>1</sub> = 6.0 × 10<sup>3</sup> M<sup>−1</sup>·s<sup>−1</sup>, k<sub>−1</sub> = 3.0 × 10<sup>5</sup> s<sup>−1</sup> and k<sub>2</sub> = 2.0 × 10<sup>2</sup> M<sup>−1</sup>·s<sup>−1</sup>. Find k, and the rate at 0.10 M NO and 0.050 M Br<sub>2</sub>.",
      "steps": [
-      "k = k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub> = (6.0 × 10<sup>3</sup>)(2.0 × 10<sup>2</sup>)/(3.0 × 10<sup>5</sup>) = 4.0 M<sup>−2</sup>·s<sup>−1</sup>",
+      "k = k<sub>1</sub>k<sub>2</sub>/k<sub>−1</sub> = (6.0 × 10<sup>3</sup>)(2.0 × 10<sup>2</sup>)/(3.0 × 10<sup>5</sup>) = 4.0",
+      "Units: (M<sup>−1</sup>·s<sup>−1</sup>)(M<sup>−1</sup>·s<sup>−1</sup>)/(s<sup>−1</sup>) = M<sup>−2</sup>·s<sup>−1</sup>",
       "rate = k[NO]<sup>2</sup>[Br<sub>2</sub>] = (4.0)(0.10)<sup>2</sup>(0.050)"
      ],
-     "answer": "2.0 × 10<sup>−3</sup> M/s, the same as the 0.0020 M/s in step 4"
+     "answer": "k = 4.0 M<sup>−2</sup>·s<sup>−1</sup>. The rate is 2.0 × 10<sup>−3</sup> M/s, the same as the 0.0020 M/s in step 4."
     },
     {
-     "q": "In an experiment with NO and Br<sub>2</sub>, twice the [NO] gives 4 times the rate, and twice the [Br<sub>2</sub>] gives twice the rate. Could step 1 be the slow step?",
+     "q": "In an experiment with NO and Br<sub>2</sub>, twice the [NO] gives 4 times the rate, and twice the [Br<sub>2</sub>] gives twice the rate. Could step 1 (NO + Br<sub>2</sub>) be the slow step?",
      "steps": [
       "Data: 4 = 2<sup>2</sup> and 2 = 2<sup>1</sup>, so rate = k[NO]<sup>2</sup>[Br<sub>2</sub>]",
-      "If step 1 were slow: rate = k[NO][Br<sub>2</sub>], which does not match",
-      "Fast step 1, slow step 2: rate = k[NO]<sup>2</sup>[Br<sub>2</sub>], which matches"
+      "If step 1 were slow: rate = k[NO][Br<sub>2</sub>]. It does not match"
      ],
-     "answer": "No. Only the mechanism with a fast step 1 and a slow step 2 is consistent with the data."
+     "answer": "No. A slow step 1 does not fit the data. A fast step 1 with a slow step 2 gives k[NO]<sup>2</sup>[Br<sub>2</sub>], so it is consistent with the data."
     }
    ],
    "watch": [
@@ -295,9 +296,10 @@
    ],
    "little": [
     "First step slow? Then skip all this. Its rate law is the answer (topic 5.8).",
-    "Only what reacts up to the slow step counts. If a second H<sub>2</sub> reacts in a later step, it is not in the rate law.",
-    "This rate law is third order, yet no three particles had to meet at once. Each step needs only two, so chemists prefer it to one three-particle hit.",
-    "A catalyst in the fast step, such as H<sup>+</sup>, ends up in the rate law too."
+    "What reacts only after the slow step does not count. One A in the slow step and one A after it give [A], not [A]<sup>2</sup>.",
+    "rate = k[NO]<sup>2</sup>[Br<sub>2</sub>] is third order. One hit of three particles would give it too, but such hits are rare (topic 5.4). So chemists prefer these two-particle steps.",
+    "A catalyst in the fast step, such as H<sup>+</sup>, ends up in the rate law too.",
+    "You may see K for k<sub>1</sub>/k<sub>−1</sub>. It is the equilibrium constant of step 1 (Unit 7)."
    ],
    "checks": [
     0,

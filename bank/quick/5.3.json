@@ -1,0 +1,721 @@
+{
+ "kind": "quick",
+ "topic": "5.3",
+ "big": "Each order runs down in its own way, so the graph that comes out straight tells you the order.",
+ "parts": [
+  {
+   "title": "Which graph is straight?",
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "[A] against time for three reactions that start at 1.00 M. All three are at 0.50 M after 10 s. Order 0 is a straight line that reaches zero at 20 s. Order 1 is a curve: 0.25 M at 20 s and 0.125 M at 30 s. Order 2 is a curve that flattens more: 0.33 M at 20 s and 0.25 M at 30 s.",
+      "xLabel": "Time (s)",
+      "yLabel": "[A] (M)",
+      "x": {
+       "min": 0,
+       "max": 30,
+       "ticks": [
+        0,
+        10,
+        20,
+        30
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 1,
+       "ticks": [
+        0,
+        0.25,
+        0.5,
+        0.75,
+        1
+       ]
+      },
+      "grid": true,
+      "series": [
+       {
+        "name": "Order 0",
+        "pts": [
+         [
+          0,
+          1
+         ],
+         [
+          20,
+          0
+         ],
+         [
+          30,
+          0
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "Order 1",
+        "pts": [
+         [
+          0,
+          1.0
+         ],
+         [
+          2.5,
+          0.8409
+         ],
+         [
+          5,
+          0.7071
+         ],
+         [
+          7.5,
+          0.5946
+         ],
+         [
+          10,
+          0.5
+         ],
+         [
+          12.5,
+          0.4204
+         ],
+         [
+          15,
+          0.3536
+         ],
+         [
+          17.5,
+          0.2973
+         ],
+         [
+          20,
+          0.25
+         ],
+         [
+          22.5,
+          0.2102
+         ],
+         [
+          25,
+          0.1768
+         ],
+         [
+          27.5,
+          0.1487
+         ],
+         [
+          30,
+          0.125
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "Order 2",
+        "pts": [
+         [
+          0,
+          1.0
+         ],
+         [
+          2.5,
+          0.8
+         ],
+         [
+          5,
+          0.6667
+         ],
+         [
+          7.5,
+          0.5714
+         ],
+         [
+          10,
+          0.5
+         ],
+         [
+          12.5,
+          0.4444
+         ],
+         [
+          15,
+          0.4
+         ],
+         [
+          17.5,
+          0.3636
+         ],
+         [
+          20,
+          0.3333
+         ],
+         [
+          22.5,
+          0.3077
+         ],
+         [
+          25,
+          0.2857
+         ],
+         [
+          27.5,
+          0.2667
+         ],
+         [
+          30,
+          0.25
+         ]
+        ],
+        "mode": "curve"
+       }
+      ]
+     }
+    ],
+    "say": "Three reactions start with 1.00 M of A. After 10 s, each has half left. Order 0 (blue) runs straight down to zero. Orders 1 and 2 bend, and order 2 flattens most."
+   },
+   "steps": [
+    "Order 0 (zeroth order) means rate = k. The rate never changes, so [A] loses the same <b>amount</b> each second: a straight line. Here it falls by 0.50 M in 10 s. The slope is −0.050 M/s, so k = 0.050 M/s. When A is gone, the reaction stops.",
+    "Order 1 (first order) means rate = k[A]. With half the A left, the rate is half. But the next halving is also half as big. So it takes 10 s again: 1.00, 0.50, 0.25. Every 10 s, A loses the same <b>fraction</b>.",
+    {
+     "say": "The <b>natural log</b> (the ln key) turns multiplying into adding. ln 1.00 = 0, ln 0.50 = −0.693 and ln 0.25 = −1.386. Each halving takes off 0.693. Equal steps in equal times: ln[A] against time is a straight line.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "ln[A] against time for the order 1 reaction: a straight line that falls from 0 at 0 s through −0.693 at 10 s and −1.386 at 20 s to −2.079 at 30 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "ln[A]",
+       "x": {
+        "min": 0,
+        "max": 30,
+        "ticks": [
+         0,
+         10,
+         20,
+         30
+        ]
+       },
+       "y": {
+        "min": -2.5,
+        "max": 0,
+        "ticks": [
+         -2.5,
+         -2,
+         -1.5,
+         -1,
+         -0.5,
+         0
+        ]
+       },
+       "grid": true,
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           10,
+           -0.6931
+          ],
+          [
+           20,
+           -1.3863
+          ],
+          [
+           30,
+           -2.0794
+          ]
+         ],
+         "mode": "line+points"
+        }
+       ],
+       "marks": [
+        {
+         "x": 10,
+         "y": -0.6931,
+         "text": "10 s, −0.693"
+        },
+        {
+         "x": 20,
+         "y": -1.3863,
+         "text": "20 s, −1.386"
+        }
+       ]
+      }
+     ]
+    },
+    "A bigger k makes the line fall faster. Calculus shows that the slope is exactly −k. (You can just use that.) Here it is −0.693/10 = −0.0693 s<sup>−1</sup>, so k = 0.0693 s<sup>−1</sup>.",
+    "Order 2 (second order) means rate = k[A]<sup>2</sup>. At half the A, the rate is only ¼. The next halving removes ½ as much A at ¼ of the rate. Time is amount ÷ rate, and ½ ÷ ¼ = 2. So it takes 2 times as long: 20 s. (See 0.25 M at 30 s in the first graph.)",
+    {
+     "say": "Now look at 1/[A]. In the first 10 s it goes from 1/1.00 = 1 to 1/0.50 = 2. In the next 20 s it goes to 1/0.25 = 4. Twice the climb in twice the time is a straight line. It goes up, so its slope is +k. That is (2 − 1)/10, so k = 0.10 M<sup>−1</sup>·s<sup>−1</sup>.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "1/[A] against time for the order 2 reaction: a straight line that climbs from 1 per M at 0 s through 2 at 10 s and 3 at 20 s to 4 at 30 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "1/[A] (M<sup>−1</sup>)",
+       "x": {
+        "min": 0,
+        "max": 30,
+        "ticks": [
+         0,
+         10,
+         20,
+         30
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "grid": true,
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           1.0
+          ],
+          [
+           10,
+           2.0
+          ],
+          [
+           20,
+           3.0
+          ],
+          [
+           30,
+           4.0
+          ]
+         ],
+         "mode": "line+points"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Plot all three. The one that is straight tells you the order, and its slope gives you k. On a straight line, value = start + slope × t. Subtract the start from both sides, and you have three equations that link [A] and time: the <b>integrated rate laws</b>.",
+    "eqs": [
+     {
+      "eq": "[A]<sub>t</sub> − [A]<sub>0</sub> = −kt",
+      "means": "order 0: [A] is straight, slope −k. [A]<sub>0</sub> = at the start, [A]<sub>t</sub> = at time t"
+     },
+     {
+      "eq": "ln[A]<sub>t</sub> − ln[A]<sub>0</sub> = −kt",
+      "means": "order 1: ln[A] is straight, slope −k"
+     },
+     {
+      "eq": "1/[A]<sub>t</sub> − 1/[A]<sub>0</sub> = kt",
+      "means": "order 2: 1/[A] is straight, slope +k"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "Times and [A] are data. The last two columns are worked out from [A]. Find the order and k.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Data for one reaction. At 0, 20, 40 and 60 s, [A] is 0.800, 0.400, 0.267 and 0.200 M. ln[A] is −0.223, −0.916, −1.321 and −1.609. 1/[A] is 1.25, 2.50, 3.75 and 5.00 per M.",
+       "headers": [
+        "Time (s)",
+        "[A] (M)",
+        "ln[A]",
+        "1/[A] (M<sup>−1</sup>)"
+       ],
+       "rows": [
+        [
+         "0",
+         "0.800",
+         "−0.223",
+         "1.25"
+        ],
+        [
+         "20",
+         "0.400",
+         "−0.916",
+         "2.50"
+        ],
+        [
+         "40",
+         "0.267",
+         "−1.321",
+         "3.75"
+        ],
+        [
+         "60",
+         "0.200",
+         "−1.609",
+         "5.00"
+        ]
+       ]
+      }
+     ],
+     "steps": [
+      "[A] falls by 0.400, then by 0.133: not equal, so not order 0",
+      "ln[A] falls by 0.693, then by 0.405: not order 1",
+      "1/[A] climbs by 1.25 every time: straight, so order 2",
+      "k = slope = 1.25/20"
+     ],
+     "answer": "rate = k[A]<sup>2</sup>, with k = 0.0625 M<sup>−1</sup>·s<sup>−1</sup>"
+    },
+    {
+     "q": "A reaction is first order with k = 0.0300 s<sup>−1</sup>. It starts at 0.400 M. What is [A] after 50.0 s?",
+     "steps": [
+      "ln[A]<sub>t</sub> = ln[A]<sub>0</sub> − kt = ln(0.400) − (0.0300)(50.0)",
+      "= −0.916 − 1.50 = −2.416",
+      "Undo ln with the e<sup>x</sup> key: [A]<sub>t</sub> = e<sup>−2.416</sup>"
+     ],
+     "answer": "0.0893 M"
+    }
+   ],
+   "watch": [
+    "A bent [A] graph does not prove order 1. It only rules out order 0. Check ln[A] and 1/[A].",
+    "k is never negative. If the slope of ln[A] is −0.020 s<sup>−1</sup>, then k = +0.020 s<sup>−1</sup>."
+   ],
+   "little": [
+    "Two reactants? Use far more of B: 1.00 M B with 0.010 M A. Then [B] hardly changes, and the graphs show the order in A.",
+    "If rate = k[A][B], the slope of that ln[A] graph is −k[B]. Divide its size by [B] to get k.",
+    "Absorbance or the partial pressure of A can replace [A] in the order 1 equation. They halve when [A] halves."
+   ],
+   "checks": [
+    0,
+    1,
+    4
+   ]
+  },
+  {
+   "title": "Half-life",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "The same sample at three times. Start: 16 C-14. After 1 half-life: 8 C-14 and 8 N-14. After 2 half-lives: 4 C-14 and 12 N-14.",
+      "atoms": {
+       "C": {
+        "label": "C",
+        "size": 0.75,
+        "tone": 1
+       },
+       "N": {
+        "label": "N",
+        "size": 0.75,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "Start",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "C"
+          ],
+          "n": 16
+         }
+        ]
+       },
+       {
+        "title": "1 half-life",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "C"
+          ],
+          "n": 8
+         },
+         {
+          "mol": [
+           "N"
+          ],
+          "n": 8
+         }
+        ]
+       },
+       {
+        "title": "2 half-lives",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "C"
+          ],
+          "n": 4
+         },
+         {
+          "mol": [
+           "N"
+          ],
+          "n": 12
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "These are carbon-14 atoms (C). Their nuclei are unstable: each one turns into nitrogen (N) at some moment. Half of the C are gone after one half-life. Then half of the rest go, not all of them."
+   },
+   "steps": [
+    "Each C has the same chance to change in the next year, however many others there are. Twice as many atoms, twice as many changes. So rate = k × amount: this is first order.",
+    "This is <b>radioactive decay</b>: an unstable nucleus changes by itself and sends out radiation. All radioactive decay is first order. It needs no collisions, so heat does not make it faster.",
+    {
+     "say": "Half as much A means half as many changes each second. So a first-order reactant always needs the same time to halve. That time is the <b>half-life</b>, t<sub>½</sub>. This graph shows two runs of the order 1 reaction from part 1. One starts at 1.00 M and one at 0.50 M. Both halve in 10 s, then again in the next 10 s.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "[A] against time for two runs of the same first-order reaction. One starts at 1.00 M and is at 0.50 M after 10 s and 0.25 M after 20 s. The other starts at 0.50 M and is at 0.25 M after 10 s and 0.125 M after 20 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "[A] (M)",
+       "x": {
+        "min": 0,
+        "max": 30,
+        "ticks": [
+         0,
+         10,
+         20,
+         30
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1,
+        "ticks": [
+         0,
+         0.25,
+         0.5,
+         0.75,
+         1
+        ]
+       },
+       "grid": true,
+       "series": [
+        {
+         "name": "Start at 1.00 M",
+         "pts": [
+          [
+           0,
+           1.0
+          ],
+          [
+           2.5,
+           0.8409
+          ],
+          [
+           5,
+           0.7071
+          ],
+          [
+           7.5,
+           0.5946
+          ],
+          [
+           10,
+           0.5
+          ],
+          [
+           12.5,
+           0.4204
+          ],
+          [
+           15,
+           0.3536
+          ],
+          [
+           17.5,
+           0.2973
+          ],
+          [
+           20,
+           0.25
+          ],
+          [
+           22.5,
+           0.2102
+          ],
+          [
+           25,
+           0.1768
+          ],
+          [
+           27.5,
+           0.1487
+          ],
+          [
+           30,
+           0.125
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "Start at 0.50 M",
+         "pts": [
+          [
+           0,
+           0.5
+          ],
+          [
+           2.5,
+           0.4204
+          ],
+          [
+           5,
+           0.3536
+          ],
+          [
+           7.5,
+           0.2973
+          ],
+          [
+           10,
+           0.25
+          ],
+          [
+           12.5,
+           0.2102
+          ],
+          [
+           15,
+           0.1768
+          ],
+          [
+           17.5,
+           0.1487
+          ],
+          [
+           20,
+           0.125
+          ],
+          [
+           22.5,
+           0.1051
+          ],
+          [
+           25,
+           0.0884
+          ],
+          [
+           27.5,
+           0.0743
+          ],
+          [
+           30,
+           0.0625
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 10,
+         "y": 0.5,
+         "text": "0.50"
+        },
+        {
+         "x": 10,
+         "y": 0.25,
+         "text": "0.25"
+        }
+       ]
+      }
+     ]
+    },
+    "How long is it? In part 1, each halving took 0.693 off ln[A], and ln[A] falls by k each second. So the time is 0.693 ÷ k.",
+    "Each half-life multiplies what is left by ½. After 1 half-life ½ is left, after 2 it is ¼, and after 3 it is ⅛.",
+    "Only order 1 has a half-life that stays the same. In part 1, order 2 needed 10 s and then 20 s. Order 0 needed 10 s and then only 5 s (from 0.50 to 0.25 M at 0.050 M/s). So if the half-life stays the same, the reaction is first order."
+   ],
+   "together": {
+    "say": "Only k is in the half-life equation. The start amount is not. So more reactant does not change the half-life of a first-order reaction.",
+    "eqs": [
+     {
+      "eq": "t<sub>½</sub> = 0.693/k",
+      "means": "first order only; if k is in s<sup>−1</sup>, t<sub>½</sub> is in s"
+     },
+     {
+      "eq": "fraction left = (½)<sup>n</sup>",
+      "means": "n = number of half-lives = time ÷ t<sub>½</sub>"
+     }
+    ],
+    "forms": [
+     "Find k: k = 0.693/t<sub>½</sub>",
+     "Any time or fraction: ln[A]<sub>t</sub> − ln[A]<sub>0</sub> = −kt"
+    ]
+   },
+   "setups": [
+    {
+     "q": "A first-order reaction has k = 0.0231 min<sup>−1</sup>. Find its half-life. What percent has reacted after 90.0 min?",
+     "steps": [
+      "t<sub>½</sub> = 0.693/0.0231 = 30.0 min",
+      "n = 90.0/30.0 = 3 half-lives",
+      "Left: ½ × ½ × ½ = ⅛ = 12.5%",
+      "Reacted: 100 − 12.5"
+     ],
+     "answer": "30.0 min, and 87.5% has reacted"
+    },
+    {
+     "q": "Old wood has 40.0% of its C-14 left. The half-life of C-14 is 5,730 years. How old is the wood?",
+     "steps": [
+      "k = 0.693/5,730 = 1.209 × 10<sup>−4</sup> per year",
+      "Only the fraction left matters, so call the start 1. Now it is 0.400",
+      "ln(0.400) − ln(1) = −0.916 − 0 = −kt, so kt = 0.916",
+      "t = 0.916/(1.209 × 10<sup>−4</sup>)"
+     ],
+     "answer": "about 7,580 years. That fits: 50% is one half-life (5,730 years), and 25% is two (11,460)."
+    }
+   ],
+   "watch": [
+    "Three half-lives do not leave ⅓ or ⅙. Halve three times: ⅛.",
+    "“How much is left?” and “How much has reacted?” are different. The two add up to 100%."
+   ],
+   "little": [
+    "For decay you can use atoms, moles, grams or decays per second in place of [A]. They all halve together.",
+    "k and t must use the same time unit.",
+    "Heat a chemical reaction and k gets bigger, so t<sub>½</sub> gets shorter. The half-life of a radioactive atom does not change.",
+    "Your body removes many medicines by first order. A short half-life means that you take the next pill sooner."
+   ],
+   "checks": [
+    2,
+    3,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "5.3.A.1": [
+   "The one that is straight tells you the order",
+   "It only rules out order 0"
+  ],
+  "5.3.A.2": [
+   "Equal steps in equal times: ln[A] against time is a straight line",
+   "order 1: ln[A] is straight, slope −k"
+  ],
+  "5.3.A.3": [
+   "Twice the climb in twice the time is a straight line",
+   "order 2: 1/[A] is straight, slope +k"
+  ],
+  "5.3.A.4": [
+   "its slope gives you k",
+   "order 0: [A] is straight, slope −k"
+  ],
+  "5.3.A.5": [
+   "A first-order reactant always needs the same time to halve",
+   "So the time is 0.693 ÷ k"
+  ],
+  "5.3.A.6": "All radioactive decay is first order"
+ }
+}
