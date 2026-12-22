@@ -1,0 +1,296 @@
+{
+ "kind": "quick",
+ "topic": "4.1",
+ "big": "Ask one question about any change: are the particles at the end the same as before (physical), or new (chemical)?",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes with the same 8 H atoms and 4 O atoms. Liquid water: 4 H2O molecules close together at the bottom. After boiling: the same 4 H2O molecules, far apart. After electricity: 4 H2 molecules and 2 O2 molecules, and no H2O.",
+      "atoms": {
+       "O": {
+        "label": "O",
+        "size": 1.0,
+        "tone": 4
+       },
+       "H": {
+        "label": "H",
+        "size": 0.65,
+        "tone": 5
+       }
+      },
+      "boxes": [
+       {
+        "title": "Liquid water",
+        "layout": "liquid",
+        "items": [
+         {
+          "mol": [
+           "O",
+           "H",
+           "H"
+          ],
+          "n": 4,
+          "shape": "bent"
+         }
+        ]
+       },
+       {
+        "title": "After boiling",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "O",
+           "H",
+           "H"
+          ],
+          "n": 4,
+          "shape": "bent"
+         }
+        ]
+       },
+       {
+        "title": "After electricity",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 4
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Each box holds the same 8 H and 4 O atoms. Boil the water, and you still have H<sub>2</sub>O, just far apart. Run electricity through it, and you get H<sub>2</sub> and O<sub>2</sub>."
+   },
+   "steps": [
+    "A pure substance has a fixed <b>composition</b>: which atoms, and how many of each. Water is always 2 H for 1 O, as ice, liquid or steam.",
+    "Steam does not act like liquid water. But boiling only moved the molecules apart. Each one is still H<sub>2</sub>O, so the composition is the same. That is a <b>physical change</b>. So is every other change of state, such as melting.",
+    "Stirring sugar into water is physical too: both keep their own molecules. Making a mixture, or separating it again by letting the water evaporate, gives no new substance.",
+    "Electricity does more. It breaks the bonds inside the H<sub>2</sub>O molecules, and the atoms join in new groups. New particles are new substances, with new properties. That is a <b>chemical change</b>, or reaction. It turns the <b>reactants</b> (start) into <b>products</b> (end).",
+    {
+     "say": "You cannot see molecules, so look for signs of a new substance. There are four. The table gives a real reaction for each one, then a look-alike: the same sign, but no new substance.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "The four signs of a chemical change, each with a real reaction and a physical look-alike. Heat or light: wood burns; a light bulb glows. Gas: zinc in acid makes H2; water boils. Solid: two clear solutions make a yellow solid; hot sugar water cools and sugar crystals form. New color: iron rusts; a blue solution gets paler when water is added.",
+       "headers": [
+        "Sign",
+        "New substance",
+        "Look-alike"
+       ],
+       "rows": [
+        [
+         "Heat or light",
+         "Wood burns",
+         "A light bulb glows"
+        ],
+        [
+         "Gas",
+         "Zinc in acid makes H<sub>2</sub>",
+         "Water boils"
+        ],
+        [
+         "Solid",
+         "Two clear solutions make a yellow solid",
+         "Hot sugar water cools: sugar crystals"
+        ],
+        [
+         "New color",
+         "Iron rusts",
+         "Water makes a blue solution paler"
+        ]
+       ]
+      }
+     ]
+    },
+    "Breaking bonds takes energy, and forming bonds gives it off. If the new bonds are stronger, energy is left over: heat or light. If they are weaker, the reaction takes in heat, and the mixture gets colder.",
+    "A new gas like H<sub>2</sub> or CO<sub>2</sub> attracts water only weakly, so it bubbles out. When + and − ions meet, some hold each other too tightly for water to keep apart. They drop out as a solid, a <b>precipitate</b>. A new substance can have a new color, because its electrons absorb different light.",
+    {
+     "say": "Atoms only change partners. None are lost, so the total mass stays the same. But gas can leave an open flask. The graph shows the mass while baking soda and vinegar make CO<sub>2</sub>. The open flask falls from 100.0 g to 99.1 g: 0.9 g of CO<sub>2</sub> got out. The line goes flat when no more gas forms. The sealed flask stays at 100.0 g.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Mass on the balance against time for baking soda in vinegar. Sealed flask: a flat line at 100.0 g. Open flask: the curve falls from 100.0 g, fast at first, and levels off at 99.1 g after about 4 minutes.",
+       "xLabel": "Time (min)",
+       "yLabel": "Mass on the balance (g)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6
+        ]
+       },
+       "y": {
+        "min": 98.8,
+        "max": 100.2,
+        "ticks": [
+         98.8,
+         99.0,
+         99.2,
+         99.4,
+         99.6,
+         99.8,
+         100.0,
+         100.2
+        ]
+       },
+       "series": [
+        {
+         "name": "Sealed flask",
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           6,
+           100
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        },
+        {
+         "name": "Open flask",
+         "pts": [
+          [
+           0,
+           100.0
+          ],
+          [
+           0.25,
+           99.787
+          ],
+          [
+           0.5,
+           99.625
+          ],
+          [
+           1,
+           99.41
+          ],
+          [
+           1.5,
+           99.286
+          ],
+          [
+           2,
+           99.215
+          ],
+          [
+           3,
+           99.151
+          ],
+          [
+           4,
+           99.13
+          ],
+          [
+           5,
+           99.123
+          ],
+          [
+           6,
+           99.121
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "A sign is a clue, not proof, because look-alikes show it too. So ask: what is there now that was not there before? A new substance means chemical. Nothing new means physical.",
+    "eqs": [
+     {
+      "eq": "total mass before = total mass after",
+      "means": "also count any gas that got out or came in"
+     }
+    ],
+    "forms": [
+     "Gas that left an open container: mass before − mass after",
+     "Gas that joined from the air: mass after − mass before"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Zinc metal is dropped into hydrochloric acid (HCl: H<sup>+</sup> and Cl<sup>−</sup> ions in water). Bubbles rise, and the zinc disappears. Physical or chemical? Justify your answer.",
+     "steps": [
+      "Before: Zn metal, water, H<sup>+</sup> and Cl<sup>−</sup>. No H<sub>2</sub>",
+      "Each Zn atom gives 2 electrons to two H<sup>+</sup> ions. The two H join: the bubbles are H<sub>2</sub>",
+      "The zinc is left as Zn<sup>2+</sup> ions in the water, so the metal disappears"
+     ],
+     "answer": "Chemical, because a new substance formed: H<sub>2</sub> gas, which was not there before"
+    },
+    {
+     "q": "1.22 g of magnesium burns in an open dish. The white powder left weighs 2.02 g. Where did the extra mass come from?",
+     "steps": [
+      "Gain: 2.02 − 1.22 = 0.80 g",
+      "Atoms cannot come from nothing. Something from the air joined in"
+     ],
+     "answer": "0.80 g of O<sub>2</sub> joined from the air. The powder is MgO (magnesium oxide), a new substance."
+    }
+   ],
+   "watch": [
+    "“It made bubbles, so it is chemical” is not enough. Boiling water bubbles too. Name the new substance.",
+    "“You can undo it” is not the test. Torn paper is hard to fix, but it is still paper. Charging a battery undoes its reaction, but that reaction is chemical.",
+    "Never write that mass was lost or made. Say which gas got out or joined."
+   ],
+   "little": [
+    "A reaction may show only one sign. Mixed HCl and NaOH solutions only warm up. Still chemical: H<sup>+</sup> and OH<sup>−</sup> join into new H<sub>2</sub>O.",
+    "Getting colder has a look-alike too: ammonium nitrate, the salt in cold packs, cools water when it just dissolves.",
+    "Chemical: burning, rusting, cooking an egg and tarnishing (silver turning black in air). Physical: cutting, bending and crushing.",
+    "Soda fizzes because CO<sub>2</sub> that was already in it escapes: physical. A fizzy antacid tablet makes new CO<sub>2</sub>: chemical.",
+    "A spark turns O<sub>2</sub> into O<sub>3</sub> (ozone). Both have only O atoms, but O<sub>3</sub> is a new particle with new properties: chemical.",
+    "Dissolving salt is usually called physical: its ions were there before. Topic 4.4 shows the other side."
+   ],
+   "checks": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "covers": {
+  "4.1.A.1": [
+   "Steam does not act like liquid water",
+   "Each one is still H<sub>2</sub>O, so the composition is the same. That is a <b>physical change</b>",
+   "So is every other change of state",
+   "Making a mixture, or separating it again by letting the water evaporate, gives no new substance"
+  ],
+  "4.1.A.2": [
+   "New particles are new substances, with new properties. That is a <b>chemical change</b>",
+   "look for signs of a new substance. There are four",
+   "energy is left over: heat or light",
+   "attracts water only weakly, so it bubbles out",
+   "They drop out as a solid, a <b>precipitate</b>",
+   "A new substance can have a new color",
+   "A sign is a clue, not proof"
+  ]
+ }
+}

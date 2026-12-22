@@ -1,0 +1,435 @@
+{
+ "kind": "quick",
+ "topic": "4.3",
+ "big": "A drawing of a reaction is its equation in pictures, plus the particles that were left over.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Hydrogen burning. Before: 4 H2 molecules and 3 O2 molecules. After: 4 H2O molecules and 1 leftover O2 molecule. Each box holds 8 H atoms and 6 O atoms.",
+      "atoms": {
+       "O": {
+        "label": "O",
+        "size": 1.0,
+        "tone": 4
+       },
+       "H": {
+        "label": "H",
+        "size": 0.65,
+        "tone": 5
+       }
+      },
+      "boxes": [
+       {
+        "title": "Before: 4 H<sub>2</sub>, 3 O<sub>2</sub>",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 4
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 3
+         }
+        ]
+       },
+       {
+        "title": "After: 4 H<sub>2</sub>O, 1 O<sub>2</sub>",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "O",
+           "H",
+           "H"
+          ],
+          "n": 4,
+          "shape": "bent"
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Hydrogen burns: 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O. We start with 4 H<sub>2</sub> and 3 O<sub>2</sub>. We end with 4 H<sub>2</sub>O, and one O<sub>2</sub> that found no H<sub>2</sub>."
+   },
+   "steps": [
+    {
+     "say": "Each circle is one atom. Circles that touch are bonded: one molecule. The subscripts tell you what is in it. The coefficient tells you how many separate molecules there are. So 2 H<sub>2</sub> is two pairs, not four H atoms in one clump.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Two ways to draw 2 H2. Right: two separate pairs of H atoms. Wrong: four H atoms stuck together in one clump, which would be H4.",
+       "atoms": {
+        "H": {
+         "label": "H",
+         "size": 0.9,
+         "tone": 5
+        }
+       },
+       "boxes": [
+        {
+         "title": "Right: 2 H<sub>2</sub>",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "H",
+            "H"
+           ],
+           "n": 2
+          }
+         ]
+        },
+        {
+         "title": "Wrong: H<sub>4</sub>",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "H",
+            "H",
+            "H",
+            "H"
+           ],
+           "n": 1,
+           "shape": "trigonal"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "Read the equation as one <b>run</b>: 2 H<sub>2</sub> and 1 O<sub>2</sub> go in, and 2 H<sub>2</sub>O come out. The reaction does this again and again. A drawing may show several runs.",
+    "How many runs can we do? One run needs 2 H<sub>2</sub>, so 4 H<sub>2</sub> allow 4 ÷ 2 = 2 runs. One run needs 1 O<sub>2</sub>, so 3 O<sub>2</sub> allow 3 ÷ 1 = 3 runs.",
+    "After 2 runs the H<sub>2</sub> is gone, and the reaction stops. The reactant that runs out first is the <b>limiting reactant</b>. It limits how much product you get. The other one is in <b>excess</b>: some is left. (“React completely” means until one of them is gone.)",
+    {
+     "say": "Keep count in a table. The change is one run, times 2 runs: 4 H<sub>2</sub> and 2 O<sub>2</sub> used, 4 H<sub>2</sub>O made. Draw the last row in the “after” box.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Counting table for 2 H2 + O2 → 2 H2O. Start: 4 H2, 3 O2, 0 H2O. Change: minus 4, minus 2, plus 4. End: 0, 1, 4.",
+       "headers": [
+        "Count",
+        "H<sub>2</sub>",
+        "O<sub>2</sub>",
+        "H<sub>2</sub>O"
+       ],
+       "rows": [
+        [
+         "Start",
+         "4",
+         "3",
+         "0"
+        ],
+        [
+         "Change",
+         "−4",
+         "−2",
+         "+4"
+        ],
+        [
+         "End",
+         "0",
+         "1",
+         "4"
+        ]
+       ]
+      }
+     ]
+    },
+    "Check by counting atoms. H: 8 before and 8 after. O: 6 before, and 4 + 2 = 6 after. Molecules may change in number (7 before, 5 after). Atoms may not.",
+    {
+     "say": "In water, draw what the complete ionic equation says (topic 4.2), one circle for each ion. Say 4 Ag<sup>+</sup> and 4 NO<sub>3</sub><sup>−</sup> meet 3 Na<sup>+</sup> and 3 Cl<sup>−</sup>. Ag<sup>+</sup>(aq) + Cl<sup>−</sup>(aq) → AgCl(s) runs 3 times, so one Ag<sup>+</sup> is left. It floats with the spectators. The solid is packed in rows: a crystal, not one molecule.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "After mixing, water not drawn. In the water: 1 Ag+, 3 Na+ and 4 NO3− ions, all apart. The solid: 3 Ag+ and 3 Cl− ions packed together.",
+       "atoms": {
+        "Ag": {
+         "label": "Ag<sup>+</sup>",
+         "size": 1.0,
+         "tone": 1
+        },
+        "N": {
+         "label": "NO<sub>3</sub><sup>−</sup>",
+         "size": 1.35,
+         "tone": 4
+        },
+        "Na": {
+         "label": "Na<sup>+</sup>",
+         "size": 0.85,
+         "tone": 2
+        },
+        "Cl": {
+         "label": "Cl<sup>−</sup>",
+         "size": 1.1,
+         "tone": 3
+        }
+       },
+       "boxes": [
+        {
+         "title": "After: in the water",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "Ag"
+           ],
+           "n": 1
+          },
+          {
+           "mol": [
+            "Na"
+           ],
+           "n": 3
+          },
+          {
+           "mol": [
+            "N"
+           ],
+           "n": 4
+          }
+         ]
+        },
+        {
+         "title": "After: the solid",
+         "layout": "solid",
+         "size": 0.6,
+         "items": [
+          {
+           "mol": [
+            "Ag"
+           ],
+           "n": 3
+          },
+          {
+           "mol": [
+            "Cl"
+           ],
+           "n": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "Check the charge too. Both solutions started neutral, and so is the solid. So the ions left in the water add up to zero: +1 + 3 − 4 = 0."
+   ],
+   "together": {
+    "say": "So: write the equation, find the runs, find what is made and what is left, then count to check. Moles work the same way: a mole is just a huge group of particles, so you count moles of runs.",
+    "eqs": [
+     {
+      "eq": "runs = amount ÷ coefficient",
+      "means": "do this for each reactant and take the smallest answer. Use particles or moles; change grams to moles first"
+     },
+     {
+      "eq": "used or made = coefficient × runs",
+      "means": "left over = start − used"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "The boxes show NO reacting with O<sub>2</sub> to make NO<sub>2</sub>. Write the balanced equation.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Before: 4 NO molecules and 4 O2 molecules. After: 4 NO2 molecules and 2 O2 molecules. Each box holds 4 N atoms and 12 O atoms.",
+       "atoms": {
+        "N": {
+         "label": "N",
+         "size": 0.95,
+         "tone": 1
+        },
+        "O": {
+         "label": "O",
+         "size": 0.9,
+         "tone": 4
+        }
+       },
+       "boxes": [
+        {
+         "title": "Before",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "N",
+            "O"
+           ],
+           "n": 4
+          },
+          {
+           "mol": [
+            "O",
+            "O"
+           ],
+           "n": 4
+          }
+         ]
+        },
+        {
+         "title": "After",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "N",
+            "O",
+            "O"
+           ],
+           "n": 4,
+           "shape": "bent"
+          },
+          {
+           "mol": [
+            "O",
+            "O"
+           ],
+           "n": 2
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "NO: 4 before, 0 after, so 4 used",
+      "O<sub>2</sub>: 4 before, 2 after, so 2 used",
+      "NO<sub>2</sub>: 4 made",
+      "Smallest whole numbers: 4 : 2 : 4 becomes 2 : 1 : 2"
+     ],
+     "answer": "2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g). The 2 leftover O<sub>2</sub> did not react, so leave them out."
+    },
+    {
+     "q": "These two solutions are mixed (water not drawn). Mg<sup>2+</sup>(aq) + 2 OH<sup>−</sup>(aq) → Mg(OH)<sub>2</sub>(s). Which ions are left in the water?",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Two solutions before mixing, water not drawn. Magnesium chloride: 2 Mg2+ and 4 Cl− ions. Sodium hydroxide: 6 Na+ and 6 OH− ions.",
+       "atoms": {
+        "Mg": {
+         "label": "Mg<sup>2+</sup>",
+         "size": 1.1,
+         "tone": 1
+        },
+        "Cl": {
+         "label": "Cl<sup>−</sup>",
+         "size": 1.1,
+         "tone": 3
+        },
+        "Na": {
+         "label": "Na<sup>+</sup>",
+         "size": 0.85,
+         "tone": 2
+        },
+        "OH": {
+         "label": "OH<sup>−</sup>",
+         "size": 1.0,
+         "tone": 5
+        }
+       },
+       "boxes": [
+        {
+         "title": "MgCl<sub>2</sub>(aq)",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "Mg"
+           ],
+           "n": 2
+          },
+          {
+           "mol": [
+            "Cl"
+           ],
+           "n": 4
+          }
+         ]
+        },
+        {
+         "title": "NaOH(aq)",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "Na"
+           ],
+           "n": 6
+          },
+          {
+           "mol": [
+            "OH"
+           ],
+           "n": 6
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Runs: Mg<sup>2+</sup> allows 2 ÷ 1 = 2, and OH<sup>−</sup> allows 6 ÷ 2 = 3. So 2 runs: Mg<sup>2+</sup> is limiting",
+      "OH<sup>−</sup>: 2 per run × 2 runs = 4 used, so 6 − 4 = 2 left",
+      "Spectators stay: 6 Na<sup>+</sup> and 4 Cl<sup>−</sup>",
+      "Charge: +6 − 4 − 2 = 0"
+     ],
+     "answer": "6 Na<sup>+</sup>, 4 Cl<sup>−</sup> and 2 OH<sup>−</sup>, all apart. (The solid holds 2 Mg<sup>2+</sup> and 4 OH<sup>−</sup>.)"
+    },
+    {
+     "q": "0.50 mol of N<sub>2</sub> and 0.60 mol of H<sub>2</sub> react completely: N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub>. How much NH<sub>3</sub> forms? What is left?",
+     "steps": [
+      "N<sub>2</sub>: 0.50 ÷ 1 = 0.50 mol of runs. H<sub>2</sub>: 0.60 ÷ 3 = 0.20 mol of runs, so H<sub>2</sub> is limiting",
+      "NH<sub>3</sub> made: 2 × 0.20 = 0.40 mol",
+      "N<sub>2</sub> left: 0.50 − 0.20 = 0.30 mol"
+     ],
+     "answer": "0.40 mol of NH<sub>3</sub> (0.30 mol of N<sub>2</sub> is left)"
+    }
+   ],
+   "watch": [
+    "The smaller pile is not always limiting. We had more H<sub>2</sub> than O<sub>2</sub>, and H<sub>2</sub> still ran out. Divide by the coefficient first.",
+    "Draw the leftovers. Without them, atoms are missing, and you lose the point."
+   ],
+   "little": [
+    "Physical changes can be drawn too: the same particles, just new spacing. When CaCl<sub>2</sub> dissolves, its Ca<sup>2+</sup> and Cl<sup>−</sup> (1 to 2) move apart.",
+    "Ions like NO<sub>3</sub><sup>−</sup> stay in one piece. A weak acid is drawn as mostly whole molecules.",
+    "Draw a gas all over the box, a liquid close together and a solid in neat rows. Label the circles.",
+    "If both reactants allow the same number of runs, nothing is left over."
+   ],
+   "checks": [
+    0,
+    1,
+    4,
+    6
+   ]
+  }
+ ],
+ "covers": {
+  "4.3.A.1": [
+   "A drawing of a reaction is its equation in pictures",
+   "The coefficient tells you how many separate molecules there are",
+   "In water, draw what the complete ionic equation says",
+   "Physical changes can be drawn too"
+  ]
+ }
+}

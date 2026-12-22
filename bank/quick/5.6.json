@@ -1,0 +1,222 @@
+{
+ "kind": "quick",
+ "topic": "5.6",
+ "big": "A reaction step climbs an energy hill first, and a higher hill means a slower reaction.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "profile",
+      "alt": "Potential energy against reaction progress. The reactants, X and a Y–Z molecule, are on a flat level at the left. The energy climbs to a top labeled X···Y···Z, then falls to a lower flat level: X–Y and Z.",
+      "yLabel": "Potential energy",
+      "path": [
+       {
+        "e": 60,
+        "label": "X + Y–Z"
+       },
+       {
+        "ts": 145,
+        "label": "X···Y···Z"
+       },
+       {
+        "e": 20,
+        "label": "X–Y + Z"
+       }
+      ]
+     }
+    ],
+    "say": "Atom X hits a Y–Z molecule and takes Y away. The height of the curve is the potential (stored) energy on the way: first up a hill, then down. At the top, both bonds are only half there (written ···). This graph is an <b>energy profile</b>."
+   },
+   "steps": [
+    "In most elementary steps, old bonds break and new bonds form. Here Y–Z breaks and X–Y forms. Breaking a bond costs energy. Forming one gives energy back.",
+    "Why is there a hill? The cost comes first. Y–Z must stretch before X–Y is finished. Halfway you have two weak half-bonds, so the potential energy is at its highest. That arrangement is the <b>transition state</b>, also called the <b>activated complex</b>.",
+    "The bottom axis is the <b>reaction coordinate</b> (or reaction progress). It goes from how the atoms are arranged in the reactants to how they are arranged in the products. It is not time, and it has no units.",
+    {
+     "say": "Think of a collision as a ball rolling at the hill. Its energy of motion turns into stored energy as it climbs. Too slow, and it rolls back: no reaction. It must have at least the height of the hill, from the reactants up to the top. That height is the activation energy, E<sub>a,forward</sub> (arrow 1): 145 − 60 = 85 kJ/mol.",
+     "figures": [
+      {
+       "type": "profile",
+       "alt": "The same hill with numbers. Reactants at 60 kJ/mol, top at 145 kJ/mol, products at 20 kJ/mol. Arrow 1 goes from 60 up to 145. Arrow 2 goes from 20 up to 145. Arrow 3 goes from 60 down to 20.",
+       "yLabel": "Potential energy (kJ/mol)",
+       "showValues": true,
+       "path": [
+        {
+         "e": 60,
+         "label": "Reactants: 60"
+        },
+        {
+         "ts": 145,
+         "label": "Top: 145"
+        },
+        {
+         "e": 20,
+         "label": "Products: 20"
+        }
+       ],
+       "arrows": [
+        {
+         "label": "1",
+         "from": 60,
+         "to": 145,
+         "at": 0.3
+        },
+        {
+         "label": "2",
+         "from": 20,
+         "to": 145,
+         "at": 0.72
+        },
+        {
+         "label": "3",
+         "from": 60,
+         "to": 20,
+         "at": 0.92
+        }
+       ]
+      }
+     ]
+    },
+    "The step can run backward too. It goes over the same top, but it starts at the products. So the <b>reverse</b> activation energy, E<sub>a,reverse</sub> (arrow 2), is 145 − 20 = 125 kJ/mol.",
+    "Now compare the two ends (arrow 3). Products minus reactants is the energy change, <b>ΔH</b>: 20 − 60 = −40 kJ/mol. The minus means that energy goes out to the surroundings: the step is <b>exothermic</b>. If the products are higher, ΔH is positive and energy goes in: <b>endothermic</b>.",
+    {
+     "say": "At the same temperature, why is one reaction fast and another slow? Mostly because of the hill. If it is higher, a smaller fraction of the collisions gets to the top. So the rate constant k is smaller. How low the products are does not matter.",
+     "figures": [
+      {
+       "type": "profile",
+       "alt": "Two reactions drawn with the same reactant level and the same product level. One has a low hill and is fast. The other, dashed, has a high hill and is slow.",
+       "yLabel": "Potential energy",
+       "path": [
+        {
+         "e": 60,
+         "label": "Reactants"
+        },
+        {
+         "ts": 100
+        },
+        {
+         "e": 20,
+         "label": "Products"
+        }
+       ],
+       "path2": [
+        {
+         "e": 60
+        },
+        {
+         "ts": 160
+        },
+        {
+         "e": 20
+        }
+       ],
+       "pathLabel": "Low hill: fast",
+       "path2Label": "High hill: slow"
+      }
+     ]
+    },
+    "Heating does not change the hill. But a larger fraction of the collisions now has enough energy to reach the top (topic 5.5). So k gets larger."
+   ],
+   "together": {
+    "say": "Both climbs end at the same top, so E<sub>a</sub> is always top − start. ΔH is end − start. Go up one side and down the other, and what is left is ΔH.",
+    "eqs": [
+     {
+      "eq": "E<sub>a,forward</sub> = top − reactants",
+      "means": "top = energy of the transition state; for E<sub>a,reverse</sub>, subtract the products"
+     },
+     {
+      "eq": "ΔH = products − reactants = E<sub>a,forward</sub> − E<sub>a,reverse</sub>",
+      "means": "all in kJ/mol; an E<sub>a</sub> is always positive, ΔH can be + or −"
+     },
+     {
+      "eq": "k = A e<sup>−E<sub>a</sub>/(RT)</sup>",
+      "means": "the <b>Arrhenius equation</b>. The e part is about the fraction of collisions with enough energy. A stands for how often particles collide the right way round. e = 2.718; T is in kelvins."
+     }
+    ],
+    "forms": [
+     "Larger E<sub>a</sub>: the power of e is more negative, so k is smaller",
+     "Higher T: the power is less negative, so k is larger",
+     "On the AP exam you only compare. You never calculate with this equation."
+    ]
+   },
+   "setups": [
+    {
+     "q": "Find both activation energies and ΔH.",
+     "figures": [
+      {
+       "type": "profile",
+       "alt": "Energy profile with reactants at 30 kJ/mol, the top at 125 kJ/mol and products at 75 kJ/mol. The products are higher than the reactants.",
+       "yLabel": "Potential energy (kJ/mol)",
+       "showValues": true,
+       "path": [
+        {
+         "e": 30,
+         "label": "Reactants: 30"
+        },
+        {
+         "ts": 125,
+         "label": "Top: 125"
+        },
+        {
+         "e": 75,
+         "label": "Products: 75"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Forward: 125 − 30 = 95 kJ/mol",
+      "Reverse: 125 − 75 = 50 kJ/mol",
+      "ΔH = 75 − 30 = +45 kJ/mol"
+     ],
+     "answer": "95, 50 and +45 kJ/mol, so endothermic. Check: 95 − 50 = 45."
+    },
+    {
+     "q": "A step has E<sub>a,forward</sub> = 70 kJ/mol and ΔH = −95 kJ/mol. What is E<sub>a,reverse</sub>?",
+     "steps": [
+      "ΔH = E<sub>a,forward</sub> − E<sub>a,reverse</sub>",
+      "So E<sub>a,reverse</sub> = E<sub>a,forward</sub> − ΔH = 70 − (−95)"
+     ],
+     "answer": "165 kJ/mol. The products are lower, so the climb back is longer."
+    }
+   ],
+   "watch": [
+    "E<sub>a</sub> is not the number at the top. Subtract the level where you start.",
+    "A very negative ΔH does not mean fast. H<sub>2</sub> + O<sub>2</sub> gives off a lot of energy, but its hill is so high that it waits for a spark.",
+    "Heating does not lower E<sub>a</sub> or change ΔH."
+   ],
+   "little": [
+    "The transition state lasts about 10<sup>−13</sup> s. You cannot put it in a bottle.",
+    "Some graphs write ΔE instead of ΔH. Read it the same way.",
+    "One hump = one elementary step (topic 5.10).",
+    "The top is never below the products. So in an endothermic step, E<sub>a,forward</sub> is at least as big as ΔH.",
+    "The larger E<sub>a</sub> is, the more k grows when you heat.",
+    "A catalyst gives a lower top. Both activation energies drop, and ΔH stays the same (topic 5.11).",
+    "Asked to draw one? Label both axes. Draw two flat levels and one hump."
+   ],
+   "checks": [
+    0,
+    3,
+    5,
+    2
+   ]
+  }
+ ],
+ "covers": {
+  "5.6.A.1": [
+   "In most elementary steps, old bonds break and new bonds form"
+  ],
+  "5.6.A.2": [
+   "It goes from how the atoms are arranged in the reactants to how they are arranged in the products"
+  ],
+  "5.6.A.3": [
+   "The height of the curve is the potential (stored) energy on the way: first up a hill, then down",
+   "from the reactants up to the top. That height is the activation energy, Ea,forward"
+  ],
+  "5.6.A.4": [
+   "a larger fraction of the collisions now has enough energy to reach the top",
+   "The e part is about the fraction of collisions with enough energy",
+   "Larger Ea: the power of e is more negative, so k is smaller"
+  ]
+ }
+}

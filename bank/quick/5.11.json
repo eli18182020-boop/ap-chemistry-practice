@@ -1,0 +1,374 @@
+{
+ "kind": "quick",
+ "topic": "5.11",
+ "big": "A catalyst opens a new path with lower hills, so more collisions have enough energy to get over.",
+ "parts": [
+  {
+   "title": "A new path with lower hills",
+   "look": {
+    "figures": [
+     {
+      "type": "profile",
+      "alt": "Two paths from the reactants at 0 to the products at −40 kJ/mol. Without a catalyst: one hill up to 100. With a catalyst, dashed: a hill up to 60, a valley at 20, and a hill up to 40.",
+      "yLabel": "Potential energy (kJ/mol)",
+      "showValues": true,
+      "path": [
+       {
+        "e": 0,
+        "label": "Reactants"
+       },
+       {
+        "ts": 100
+       },
+       {
+        "e": -40,
+        "label": "Products"
+       }
+      ],
+      "path2": [
+       {
+        "e": 0
+       },
+       {
+        "ts": 60
+       },
+       {
+        "e": 20
+       },
+       {
+        "ts": 40
+       },
+       {
+        "e": -40
+       }
+      ],
+      "pathLabel": "No catalyst",
+      "path2Label": "With catalyst"
+     }
+    ],
+    "say": "Both paths start and end at the same place. The solid path has one tall hill. A catalyst opens the dashed path: two hills, both much lower."
+   },
+   "steps": [
+    "Hydrogen peroxide, H<sub>2</sub>O<sub>2</sub>, turns into water and O<sub>2</sub>. In the bottle this takes months. The hill, its <b>activation energy</b> (E<sub>a</sub>), is tall. So very few collisions have enough energy to get over it.",
+    "Add some iodide, I<sup>−</sup>, and it foams in seconds. Now there is a new mechanism:<br>1 (slow): H<sub>2</sub>O<sub>2</sub> + I<sup>−</sup> → H<sub>2</sub>O + IO<sup>−</sup><br>2 (fast): H<sub>2</sub>O<sub>2</sub> + IO<sup>−</sup> → H<sub>2</sub>O + O<sub>2</sub> + I<sup>−</sup>",
+    "Follow the I<sup>−</sup>. Step 1 uses it up. Step 2 gives it back. So the amount of I<sup>−</sup> stays the same, and each one works again and again. That is a <b>catalyst</b>: it speeds up a reaction but is not used up overall.",
+    {
+     "say": "Why is a lower hill faster? Each graph (Maxwell–Boltzmann, topic 5.5) shows how many molecules have each kinetic energy. The shaded ones have enough to react. A catalyst heats nothing, so the curve stays the same. Only the E<sub>a</sub> line moves left. Far more are past it.",
+     "figures": [
+      {
+       "type": "mb",
+       "alt": "Number of molecules against kinetic energy, without a catalyst. The Ea line is far to the right. Only a small part of the curve past it is shaded.",
+       "xLabel": "Kinetic energy",
+       "yLabel": "Number of molecules",
+       "curves": [
+        {
+         "label": "No catalyst",
+         "peak": 1.0
+        }
+       ],
+       "ea": {
+        "at": 2.05,
+        "label": "E<sub>a</sub>",
+        "shade": true
+       }
+      },
+      {
+       "type": "mb",
+       "alt": "The same curve with a catalyst. The Ea line is further left, so a much larger part past it is shaded.",
+       "xLabel": "Kinetic energy",
+       "yLabel": "Number of molecules",
+       "curves": [
+        {
+         "label": "With catalyst",
+         "peak": 1.0
+        }
+       ],
+       "ea": {
+        "at": 1.5,
+        "label": "E<sub>a</sub>",
+        "shade": true
+       }
+      }
+     ]
+    },
+    "I<sup>−</sup> is used in the slow step, as catalysts often are. So it is in the rate law (topic 5.8): rate = k[H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>]. Twice the I<sup>−</sup> gives twice the rate, even though none is used up.",
+    "In the first picture, the two ends did not move. So ΔH is the same. You get the same amount of product, only sooner. The climb back is lower too, so the reverse reaction also gets faster."
+   ],
+   "together": {
+    "say": "AP wants the full reason. A catalyst gives a new mechanism with a lower activation energy. So at the same temperature, a larger fraction of collisions has enough energy to react. More <b>effective collisions</b> (ones that work) each second means a faster reaction.",
+    "eqs": [
+     {
+      "eq": "rate = k[reactant][catalyst]",
+      "means": "when these two meet in the slow step; [catalyst] stays constant during the reaction"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "Use the first picture. Find each activation energy, the slow step with the catalyst, and ΔH.",
+     "steps": [
+      "No catalyst: 100 − 0 = 100",
+      "With catalyst: step 1: 60 − 0 = 60. Step 2: 40 − 20 = 20",
+      "ΔH = −40 − 0 = −40 on both paths"
+     ],
+     "answer": "100 without, 60 and 20 with (kJ/mol). Step 1 is slow. ΔH = −40 kJ/mol either way."
+    },
+    {
+     "q": "With [I<sup>−</sup>] = 0.010 M, the rate is 6.0 × 10<sup>−5</sup> M/s. What is it with 0.030 M I<sup>−</sup> and the same [H<sub>2</sub>O<sub>2</sub>]?",
+     "steps": [
+      "0.030 ÷ 0.010 = 3 times the catalyst, so 3 times the rate",
+      "3 × 6.0 × 10<sup>−5</sup>"
+     ],
+     "answer": "1.8 × 10<sup>−4</sup> M/s"
+    }
+   ],
+   "watch": [
+    "A catalyst does not give molecules energy or make them collide more often. It lowers the energy they need.",
+    "Catalyst or intermediate? Used first, made later: catalyst (I<sup>−</sup>). Made first, used later: intermediate (IO<sup>−</sup>)."
+   ],
+   "little": [
+    "The catalyst cancels out of the overall equation, but is often written over the arrow.",
+    "A catalyst does not change the <b>equilibrium</b> (how far the reaction goes). It only gets there sooner.",
+    "A catalyst used only after the slow step is not in the rate law.",
+    "If each path has just one hill, both climbs (forward and reverse) drop by the same amount.",
+    "Heating is different: the curve moves right, and the E<sub>a</sub> line stays.",
+    "I<sup>−</sup> cuts E<sub>a</sub> from about 75 to 56 kJ/mol. That alone makes the reaction about 2000 times faster."
+   ],
+   "checks": [
+    0,
+    1,
+    3,
+    6
+   ]
+  },
+  {
+   "title": "How a catalyst holds the reactants",
+   "look": {
+    "figures": [
+     {
+      "type": "lattice",
+      "alt": "A nickel surface seen from the side: two rows of Ni atoms. Left: an H2 molecule above the metal. Middle: two separate H atoms, each touching the metal, beside a C2H4 molecule. Right: a C2H6 molecule moving away from the metal.",
+      "atoms": {
+       "M": {
+        "label": "Ni",
+        "size": 1.0,
+        "tone": 6
+       },
+       "H": {
+        "label": "H",
+        "size": 0.5,
+        "tone": 1
+       },
+       "C": {
+        "label": "C",
+        "size": 0.66,
+        "tone": 4
+       }
+      },
+      "rows": [
+       ". . . . . . . . .",
+       "M M M M M M M M M",
+       "M M M M M M M M M"
+      ],
+      "interstitial": [
+       {
+        "r": -0.75,
+        "c": 0.59,
+        "a": "H"
+       },
+       {
+        "r": -0.75,
+        "c": 1.01,
+        "a": "H"
+       },
+       {
+        "r": 0.44,
+        "c": 2.5,
+        "a": "H"
+       },
+       {
+        "r": 0.44,
+        "c": 3.5,
+        "a": "H"
+       },
+       {
+        "r": -0.44,
+        "c": 4.38,
+        "a": "H"
+       },
+       {
+        "r": 0.28,
+        "c": 4.38,
+        "a": "H"
+       },
+       {
+        "r": -0.44,
+        "c": 5.62,
+        "a": "H"
+       },
+       {
+        "r": 0.28,
+        "c": 5.62,
+        "a": "H"
+       },
+       {
+        "r": -0.08,
+        "c": 4.71,
+        "a": "C"
+       },
+       {
+        "r": -0.08,
+        "c": 5.29,
+        "a": "C"
+       },
+       {
+        "r": -1.65,
+        "c": 7.28,
+        "a": "H"
+       },
+       {
+        "r": -0.65,
+        "c": 7.28,
+        "a": "H"
+       },
+       {
+        "r": -1.65,
+        "c": 7.92,
+        "a": "H"
+       },
+       {
+        "r": -0.65,
+        "c": 7.92,
+        "a": "H"
+       },
+       {
+        "r": -1.15,
+        "c": 6.84,
+        "a": "H"
+       },
+       {
+        "r": -1.15,
+        "c": 8.36,
+        "a": "H"
+       },
+       {
+        "r": -1.15,
+        "c": 7.31,
+        "a": "C"
+       },
+       {
+        "r": -1.15,
+        "c": 7.89,
+        "a": "C"
+       }
+      ]
+     }
+    ],
+    "say": "This is nickel metal (Ni) from the side. Left: H<sub>2</sub> comes down. Middle: its two H atoms are now held by the metal, next to a C<sub>2</sub>H<sub>4</sub> that is held too. Right: the finished C<sub>2</sub>H<sub>6</sub> leaves."
+   },
+   "steps": [
+    "Take C<sub>2</sub>H<sub>4</sub> + H<sub>2</sub> → C<sub>2</sub>H<sub>6</sub>. The gases alone hardly react. The H–H bond is strong, and few collisions can break it.",
+    "On nickel, each H bonds to the metal while the H–H bond breaks. The new bonds give back most of the energy that breaking takes. So the hill is lower.",
+    "The H atoms on the metal are a new intermediate. They join the C<sub>2</sub>H<sub>4</sub> beside them, one at a time. Then C<sub>2</sub>H<sub>6</sub> lets go, and the metal is free again. This is <b>surface catalysis</b>.",
+    {
+     "say": "An <b>enzyme</b> (E, not energy here) is a catalyst in living things: a big protein with a pocket, the <b>active site</b>. The reactant that fits is the <b>substrate</b> (S). First E + S ⇌ ES, then ES → E + P (the product). ES is the <b>enzyme–substrate complex</b>: S held in the pocket. It is the new intermediate, in the valley of the dashed path.",
+     "figures": [
+      {
+       "type": "profile",
+       "alt": "Two paths from E + S at 0 to E + P at −40 kJ/mol. Without the enzyme: one hill up to 100. With the enzyme, dashed: a small hill up to 20, a valley at −20 where ES is, and a hill up to 40.",
+       "yLabel": "Potential energy (kJ/mol)",
+       "showValues": true,
+       "path": [
+        {
+         "e": 0,
+         "label": "E + S"
+        },
+        {
+         "ts": 100
+        },
+        {
+         "e": -40,
+         "label": "E + P"
+        }
+       ],
+       "path2": [
+        {
+         "e": 0
+        },
+        {
+         "ts": 20
+        },
+        {
+         "e": -20,
+         "label": "ES"
+        },
+        {
+         "ts": 40
+        },
+        {
+         "e": -40
+        }
+       ],
+       "pathLabel": "No enzyme",
+       "path2Label": "With enzyme"
+      }
+     ]
+    },
+    "Why does holding S help? The pocket turns it the right way (good <b>orientation</b>), so more collisions work. It also pulls on the bond that must break, so E<sub>a</sub> is lower.",
+    "In <b>acid–base catalysis</b>, an acid gives H<sup>+</sup> to a reactant. The H<sup>+</sup> makes a real bond, so there is a new intermediate, and it reacts more easily. A later step gives the H<sup>+</sup> back. A base takes an H<sup>+</sup> first and returns it later."
+   ],
+   "together": {
+    "say": "All three do the same thing. The catalyst holds a reactant or bonds to it. That makes a new intermediate, and new steps with lower hills. Then the catalyst lets go and starts again."
+   },
+   "setups": [
+    {
+     "q": "HCOOH (formic acid) → CO + H<sub>2</sub>O is faster with a strong acid. Find the catalyst and the intermediates. Why does H<sup>+</sup> help?<br>1 (fast): HCOOH + H<sup>+</sup> ⇌ HCOOH<sub>2</sub><sup>+</sup><br>2 (slow): HCOOH<sub>2</sub><sup>+</sup> → HCO<sup>+</sup> + H<sub>2</sub>O<br>3 (fast): HCO<sup>+</sup> → CO + H<sup>+</sup>",
+     "steps": [
+      "H<sup>+</sup> is used in step 1 and made again in step 3: catalyst",
+      "HCOOH<sub>2</sub><sup>+</sup> is made in 1 and used in 2. HCO<sup>+</sup> is made in 2 and used in 3: intermediates",
+      "The H<sup>+</sup> sits on the OH part. Now that part can leave as H<sub>2</sub>O. That takes less energy than leaving as OH<sup>−</sup>"
+     ],
+     "answer": "H<sup>+</sup> is the catalyst. It gives a new path, through HCOOH<sub>2</sub><sup>+</sup> and HCO<sup>+</sup>, with a lower activation energy."
+    }
+   ],
+   "watch": [
+    "A catalyst does take part. It bonds, reacts and comes back. Name the new intermediate in your answer.",
+    "More enzyme makes the product faster. It does not make more product."
+   ],
+   "little": [
+    "Only the surface atoms of a solid catalyst can hold (bind) reactants. A powder has far more of them than a block, so it works faster.",
+    "Some substances, like lead, stick to a surface and block it. They <b>poison</b> the catalyst.",
+    "Each enzyme fits only certain substrates. Too much heat or the wrong pH changes its shape and stops it.",
+    "With an acid catalyst the rate depends on [H<sup>+</sup>], so on the pH.",
+    "<b>Homogeneous</b> catalyst: same phase as the reactants, like I<sup>−</sup> in water. <b>Heterogeneous</b>: another phase, like solid Ni with gases.",
+    "In a car’s exhaust, solid platinum turns CO and NO into CO<sub>2</sub> and N<sub>2</sub>."
+   ],
+   "checks": [
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "5.11.A.1": [
+   "A catalyst gives a new mechanism with a lower activation energy",
+   "More effective collisions (ones that work) each second means a faster reaction"
+  ],
+  "5.11.A.2": [
+   "So the amount of I− stays the same, and each one works again and again",
+   "I− is used in the slow step, as catalysts often are. So it is in the rate law",
+   "Step 1 uses it up. Step 2 gives it back"
+  ],
+  "5.11.A.3": [
+   "The pocket turns it the right way (good orientation), so more collisions work",
+   "ES is the enzyme–substrate complex: S held in the pocket. It is the new intermediate"
+  ],
+  "5.11.A.4": [
+   "an acid gives H+ to a reactant. The H+ makes a real bond, so there is a new intermediate"
+  ],
+  "5.11.A.5": [
+   "The H atoms on the metal are a new intermediate",
+   "each H bonds to the metal while the H–H bond breaks"
+  ]
+ }
+}

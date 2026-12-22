@@ -1,0 +1,846 @@
+{
+ "kind": "quick",
+ "topic": "5.1",
+ "big": "Particles must hit each other to react, so more hits that work each second means a faster reaction.",
+ "parts": [
+  {
+   "title": "How fast? Read the slope",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "The same flask at three times. At 0 s: 12 A. At 10 s: 6 A and 6 B. At 20 s: 3 A and 9 B.",
+      "atoms": {
+       "A": {
+        "label": "A",
+        "size": 0.8,
+        "tone": 1
+       },
+       "B": {
+        "label": "B",
+        "size": 0.8,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "0 s",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 12
+         }
+        ]
+       },
+       {
+        "title": "10 s",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 6
+         }
+        ]
+       },
+       {
+        "title": "20 s",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 3
+         },
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 9
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "A turns into B. Count the A. In the first 10 s, 6 of them react. In the next 10 s, only 3 do. With fewer A left, fewer react each second, so the reaction slows down."
+   },
+   "steps": [
+    "Count in molarity, the moles in each liter (M). Here, square brackets mean “molarity of”, so [A] is the molarity of A.",
+    {
+     "say": "This graph follows the same flask: time across, molarity up. (Each particle in the picture is 0.10 M.) [A] falls while [B] climbs.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Molarity against time for A turning into B. [A] falls from 1.20 M at 0 s to 0.60 M at 10 s, 0.30 M at 20 s and 0.15 M at 30 s. [B] climbs from 0 to 0.60, 0.90 and 1.05 M. Both curves are steep at first and then flatten.",
+       "xLabel": "Time (s)",
+       "yLabel": "Molarity (M)",
+       "x": {
+        "min": 0,
+        "max": 30,
+        "ticks": [
+         0,
+         10,
+         20,
+         30
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1.2,
+        "ticks": [
+         0,
+         0.3,
+         0.6,
+         0.9,
+         1.2
+        ]
+       },
+       "grid": true,
+       "series": [
+        {
+         "name": "[A]",
+         "pts": [
+          [
+           0,
+           1.2
+          ],
+          [
+           2.5,
+           1.009
+          ],
+          [
+           5,
+           0.849
+          ],
+          [
+           7.5,
+           0.714
+          ],
+          [
+           10,
+           0.6
+          ],
+          [
+           12.5,
+           0.505
+          ],
+          [
+           15,
+           0.424
+          ],
+          [
+           20,
+           0.3
+          ],
+          [
+           25,
+           0.212
+          ],
+          [
+           30,
+           0.15
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "[B]",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           2.5,
+           0.191
+          ],
+          [
+           5,
+           0.351
+          ],
+          [
+           7.5,
+           0.486
+          ],
+          [
+           10,
+           0.6
+          ],
+          [
+           12.5,
+           0.695
+          ],
+          [
+           15,
+           0.776
+          ],
+          [
+           20,
+           0.9
+          ],
+          [
+           25,
+           0.988
+          ],
+          [
+           30,
+           1.05
+          ]
+         ],
+         "mode": "curve"
+        }
+       ]
+      }
+     ]
+    },
+    "The <b>rate</b> is how fast A turns into B: the change in molarity each second. In the first 10 s, [A] falls by 0.60 M, so the rate is 0.60/10 = 0.060 M/s. In the next 10 s it is 0.30/10 = 0.030 M/s. These are <b>average rates</b>.",
+    "Change up ÷ change across is a slope. So steep means fast, and flat means that nothing changes any more.",
+    "What is the rate at one moment? Draw a straight line that just touches the curve there. This is the <b>tangent</b>. Its slope is the rate at that moment. At 0 s that is the <b>initial rate</b>. It is usually the fastest, because the most A is there.",
+    {
+     "say": "Now take N<sub>2</sub> + 3 H<sub>2</sub> → 2 NH<sub>3</sub>. Each N<sub>2</sub> uses up 3 H<sub>2</sub> and makes 2 NH<sub>3</sub>. So in the first 10 s of this graph, N<sub>2</sub> falls by 0.5 M, H<sub>2</sub> falls by 1.5 M and NH<sub>3</sub> climbs by 1.0 M. The rates follow the coefficients: 1 to 3 to 2.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Molarity against time for N2 + 3 H2 makes 2 NH3. In the first 10 s, H2 falls from 3.0 to 1.5 M, N2 falls from 1.0 to 0.5 M and NH3 climbs from 0 to 1.0 M. The H2 curve is the steepest and the N2 curve the least steep.",
+       "xLabel": "Time (s)",
+       "yLabel": "Molarity (M)",
+       "x": {
+        "min": 0,
+        "max": 20,
+        "ticks": [
+         0,
+         5,
+         10,
+         15,
+         20
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 3,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2,
+         2.5,
+         3
+        ]
+       },
+       "grid": true,
+       "series": [
+        {
+         "name": "H<sub>2</sub>",
+         "pts": [
+          [
+           0,
+           3.0
+          ],
+          [
+           2.5,
+           2.523
+          ],
+          [
+           5,
+           2.121
+          ],
+          [
+           7.5,
+           1.784
+          ],
+          [
+           10,
+           1.5
+          ],
+          [
+           12.5,
+           1.261
+          ],
+          [
+           15,
+           1.061
+          ],
+          [
+           20,
+           0.75
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "NH<sub>3</sub>",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           2.5,
+           0.318
+          ],
+          [
+           5,
+           0.586
+          ],
+          [
+           7.5,
+           0.811
+          ],
+          [
+           10,
+           1.0
+          ],
+          [
+           12.5,
+           1.159
+          ],
+          [
+           15,
+           1.293
+          ],
+          [
+           20,
+           1.5
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "N<sub>2</sub>",
+         "pts": [
+          [
+           0,
+           1.0
+          ],
+          [
+           2.5,
+           0.841
+          ],
+          [
+           5,
+           0.707
+          ],
+          [
+           7.5,
+           0.595
+          ],
+          [
+           10,
+           0.5
+          ],
+          [
+           12.5,
+           0.42
+          ],
+          [
+           15,
+           0.354
+          ],
+          [
+           20,
+           0.25
+          ]
+         ],
+         "mode": "curve"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Rate is change ÷ time. A reactant goes down, so its change is negative. The minus sign in front makes the rate positive. So A disappears (is consumed) at 0.060 M/s, never at −0.060.",
+    "eqs": [
+     {
+      "eq": "rate = −Δ[A]/Δt",
+      "means": "Δ = end − start, A = a reactant, t = time. For a product, leave out the −"
+     },
+     {
+      "eq": "rate wanted = rate known × (coefficient wanted ÷ coefficient known)",
+      "means": "coefficients come from the balanced equation"
+     },
+     {
+      "eq": "rate of reaction = rate of one substance ÷ its coefficient",
+      "means": "the same number, whichever substance you pick"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "2 N<sub>2</sub>O<sub>5</sub> → 4 NO<sub>2</sub> + O<sub>2</sub>. In 200 s, [N<sub>2</sub>O<sub>5</sub>] falls from 0.0500 M to 0.0340 M. Find the rates of N<sub>2</sub>O<sub>5</sub> and NO<sub>2</sub>, and the rate of reaction.",
+     "steps": [
+      "N<sub>2</sub>O<sub>5</sub> disappears: −(0.0340 − 0.0500)/200 = 0.0160/200 = 8.0 × 10<sup>−5</sup> M/s",
+      "NO<sub>2</sub> forms: 8.0 × 10<sup>−5</sup> × 4/2 = 1.6 × 10<sup>−4</sup> M/s",
+      "Reaction: take N<sub>2</sub>O<sub>5</sub> and divide by its 2"
+     ],
+     "answer": "rate of reaction = 4.0 × 10<sup>−5</sup> M/s"
+    },
+    {
+     "q": "The dashed line is the tangent at 10 s. How fast does A disappear at 10 s?",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "The [A] curve again: 1.20 M at 0 s, 0.60 M at 10 s, 0.30 M at 20 s. A dashed straight line touches it at 10 s. The dashed line goes through 0.85 M at 4 s and reaches 0 M at 24.4 s.",
+       "xLabel": "Time (s)",
+       "yLabel": "[A] (M)",
+       "x": {
+        "min": 0,
+        "max": 30,
+        "ticks": [
+         0,
+         10,
+         20,
+         30
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1.2,
+        "ticks": [
+         0,
+         0.3,
+         0.6,
+         0.9,
+         1.2
+        ]
+       },
+       "grid": true,
+       "series": [
+        {
+         "name": "[A]",
+         "pts": [
+          [
+           0,
+           1.2
+          ],
+          [
+           2.5,
+           1.009
+          ],
+          [
+           5,
+           0.849
+          ],
+          [
+           7.5,
+           0.714
+          ],
+          [
+           10,
+           0.6
+          ],
+          [
+           12.5,
+           0.505
+          ],
+          [
+           15,
+           0.424
+          ],
+          [
+           20,
+           0.3
+          ],
+          [
+           25,
+           0.212
+          ],
+          [
+           30,
+           0.15
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "Tangent at 10 s",
+         "pts": [
+          [
+           0,
+           1.016
+          ],
+          [
+           24.43,
+           0
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "marks": [
+        {
+         "x": 4,
+         "y": 0.85,
+         "text": "4 s, 0.85 M"
+        },
+        {
+         "x": 24.43,
+         "y": 0,
+         "text": "24.4 s, 0 M"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Take two points far apart on the dashed line, not on the curve: 0.85 M at 4 s, and 0 M at 24.4 s",
+      "Slope = (0 − 0.85)/(24.4 − 4) = −0.85/20.4 = −0.042"
+     ],
+     "answer": "0.042 M/s. That fits: the average was 0.060 before 10 s and 0.030 after."
+    }
+   ],
+   "watch": [
+    "The bigger coefficient gets the bigger rate. If yours does not, you turned the ratio upside down.",
+    "“How fast does H<sub>2</sub> disappear?” and “What is the rate of reaction?” are different questions. For the second, divide by the 3."
+   ],
+   "little": [
+    "The study of how fast reactions go is called <b>kinetics</b>.",
+    "To follow a reaction, measure something that changes: color (absorbance, topic 3.13), gas volume or pressure, mass, or pH.",
+    "M/min ÷ 60 = M/s."
+   ],
+   "checks": [
+    0,
+    5
+   ]
+  },
+  {
+   "title": "What makes it faster?",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes of the same size. Start: 3 A and 3 B with short arrows (slow). More crowded: 6 A and 6 B with short arrows. Hotter: 3 A and 3 B with long arrows (fast).",
+      "atoms": {
+       "A": {
+        "label": "A",
+        "size": 0.75,
+        "tone": 1
+       },
+       "B": {
+        "label": "B",
+        "size": 0.75,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "Start",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 3
+         },
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 3
+         }
+        ],
+        "speed": 1
+       },
+       {
+        "title": "More crowded",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 6
+         }
+        ],
+        "speed": 1
+       },
+       {
+        "title": "Hotter",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 3
+         },
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 3
+         }
+        ],
+        "speed": 3
+       }
+      ]
+     }
+    ],
+    "say": "Change one thing in the first box. More crowded: the particles hit each other more often. Hotter: they move faster (long arrows), so they hit harder."
+   },
+   "steps": [
+    "Particles must hit each other to react. A hit is called a <b>collision</b>. Most of the time they just bounce off. So there are two ways to get a faster reaction. Get more collisions each second, or get a larger share of them to work.",
+    "Raise the concentration, and there are more collisions each second. For gases, squeezing them into less space does the same. (It raises each partial pressure.)",
+    {
+     "say": "Other particles can only hit the outside of a solid (blue). On the left, that is 12 of the 16. Cut the block in four, and it is all 16. More <b>surface area</b> means more collisions each second.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "Left: one block of 4 by 4 particles; 12 of the 16 are on the outside (blue). Right: the same 16 particles in four blocks of 2 by 2; all 16 are on the outside.",
+       "atoms": {
+        "O": {
+         "label": "",
+         "size": 1,
+         "tone": 1
+        },
+        "I": {
+         "label": "",
+         "size": 1,
+         "tone": 4
+        }
+       },
+       "rows": [
+        "O O O O . O O . O O",
+        "O I I O . O O . O O",
+        "O I I O . . . . . .",
+        "O O O O . O O . O O",
+        ". . . . . O O . O O"
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Which collisions work? Those with enough energy. The least that is enough is the <b>activation energy</b> (E<sub>a</sub>). This graph shows energy across and the number of particles up. The shaded ones have enough.",
+     "figures": [
+      {
+       "type": "mb",
+       "alt": "Number of particles against energy at a lower temperature T1 and a higher temperature T2. The T2 curve is lower and reaches farther right. A dashed line marks the activation energy Ea. The shaded area to the right of the line is much larger for T2.",
+       "xLabel": "Kinetic energy",
+       "yLabel": "Number of particles",
+       "curves": [
+        {
+         "label": "T<sub>1</sub> (cooler)",
+         "peak": 1.0
+        },
+        {
+         "label": "T<sub>2</sub> (hotter)",
+         "peak": 1.5
+        }
+       ],
+       "ea": {
+        "at": 2.6,
+        "label": "E<sub>a</sub>",
+        "shade": true
+       }
+      }
+     ]
+    },
+    "Heat the mix from T<sub>1</sub> to T<sub>2</sub>, and much more is shaded. So a larger share of the collisions work. That is the main reason why heat speeds up a reaction.",
+    "A <b>catalyst</b> is an extra substance that opens an easier path, with a lower E<sub>a</sub>. So more collisions have enough energy, without any heat. It is not used up.",
+    {
+     "say": "Faster does not mean more. The graph shows product (up) against time (across) for two runs with the same amounts. The steep one is done sooner, but both end at the same height. The limiting reactant (topic 4.3) decides how much you get.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Product made against time for two runs with the same amounts. With a catalyst the curve is steep and levels off early. Without a catalyst it is less steep and levels off later. Both level off at the same height.",
+       "xLabel": "Time",
+       "yLabel": "Product made",
+       "x": {
+        "min": 0,
+        "max": 12,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 6,
+        "ticks": "none"
+       },
+       "series": [
+        {
+         "name": "With a catalyst",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           0.5,
+           2.32
+          ],
+          [
+           1,
+           3.57
+          ],
+          [
+           1.5,
+           4.23
+          ],
+          [
+           2,
+           4.59
+          ],
+          [
+           3,
+           4.88
+          ],
+          [
+           4,
+           4.97
+          ],
+          [
+           5,
+           4.99
+          ],
+          [
+           6,
+           5.0
+          ],
+          [
+           8,
+           5.0
+          ],
+          [
+           10,
+           5.0
+          ],
+          [
+           12,
+           5.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "Without",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           0.5,
+           0.94
+          ],
+          [
+           1,
+           1.7
+          ],
+          [
+           1.5,
+           2.32
+          ],
+          [
+           2,
+           2.83
+          ],
+          [
+           3,
+           3.57
+          ],
+          [
+           4,
+           4.06
+          ],
+          [
+           5,
+           4.38
+          ],
+          [
+           6,
+           4.59
+          ],
+          [
+           8,
+           4.82
+          ],
+          [
+           10,
+           4.92
+          ],
+          [
+           12,
+           4.97
+          ]
+         ],
+         "mode": "curve"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "On the exam, say what changed, and then what that does to the collisions. Concentration and surface area give more collisions each second. Temperature and a catalyst give a larger fraction of collisions with energy of at least E<sub>a</sub>."
+   },
+   "setups": [
+    {
+     "q": "Two flasks hold the same acid, more than enough. One gets a 1.00 g lump of zinc, the other 1.00 g of zinc powder. Which one makes H<sub>2</sub> faster? Which makes more?",
+     "steps": [
+      "What changed? The powder has more surface area",
+      "So H<sup>+</sup> hits zinc more often each second",
+      "How much? Zinc is limiting, and both got 1.00 g"
+     ],
+     "answer": "The powder is faster: more collisions each second. Both make the same amount of H<sub>2</sub>."
+    },
+    {
+     "q": "Milk goes bad in days on the table, but it lasts for weeks in the fridge. Explain.",
+     "steps": [
+      "What changed? The temperature is lower",
+      "E<sub>a</sub> is the same, but the particles have less energy"
+     ],
+     "answer": "In the cold, a smaller fraction of the collisions has at least E<sub>a</sub>. So fewer work each second, and the milk spoils more slowly."
+    }
+   ],
+   "watch": [
+    "More concentration or more surface does not make harder hits. Only heat does.",
+    "“The particles move faster” is not enough. Add what follows: a larger fraction of collisions has at least E<sub>a</sub>."
+   ],
+   "little": [
+    "Heat does not lower E<sub>a</sub>. A catalyst does.",
+    "Put a gas that does not react (such as argon) into a rigid tank, and the rate stays the same. The reactants are no more crowded than before.",
+    "Other things count too. Stirring brings fresh particles to a solid. Light starts some reactions.",
+    "Ions in water often react at once. Reactions that must break strong bonds are often slow."
+   ],
+   "checks": [
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "5.1.A.1": [
+   "The rate is how fast A turns into B: the change in molarity each second",
+   "A reactant goes down, so its change is negative"
+  ],
+  "5.1.A.2": [
+   "Each N2 uses up 3 H2 and makes 2 NH3",
+   "The rates follow the coefficients: 1 to 3 to 2"
+  ],
+  "5.1.A.3": [
+   "Concentration and surface area give more collisions each second",
+   "Temperature and a catalyst give a larger fraction of collisions with energy of at least E<sub>a</sub>",
+   "Other things count too. Stirring brings fresh particles to a solid. Light starts some reactions"
+  ]
+ }
+}

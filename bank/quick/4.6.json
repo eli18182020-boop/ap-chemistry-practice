@@ -1,0 +1,527 @@
+{
+ "kind": "quick",
+ "topic": "4.6",
+ "big": "A titration counts particles you cannot see: add a known solution until the unknown is exactly used up.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes of the same flask; water is not drawn. Start: 6 H3O+ and 6 Cl−. After adding 3 NaOH: 3 H3O+, 6 Cl− and 3 Na+. After adding 6 NaOH: no H3O+ left, only 6 Cl− and 6 Na+.",
+      "atoms": {
+       "A": {
+        "label": "H<sub>3</sub>O<sup>+</sup>",
+        "size": 1.3,
+        "tone": 2
+       },
+       "Cl": {
+        "label": "Cl<sup>−</sup>",
+        "size": 0.9,
+        "tone": 4
+       },
+       "Na": {
+        "label": "Na<sup>+</sup>",
+        "size": 0.75,
+        "tone": 3
+       }
+      },
+      "boxes": [
+       {
+        "title": "Start: acid",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "Cl"
+          ],
+          "n": 6
+         }
+        ]
+       },
+       {
+        "title": "3 NaOH added",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 3
+         },
+         {
+          "mol": [
+           "Cl"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "Na"
+          ],
+          "n": 3
+         }
+        ]
+       },
+       {
+        "title": "6 NaOH added",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "Cl"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "Na"
+          ],
+          "n": 6
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "A flask holds an acid: 6 H<sub>3</sub>O<sup>+</sup> and 6 Cl<sup>−</sup> (water not drawn). You add NaOH, which gives Na<sup>+</sup> and OH<sup>−</sup>. Each OH<sup>−</sup> turns one H<sub>3</sub>O<sup>+</sup> into water. After 6 NaOH, no H<sub>3</sub>O<sup>+</sup> is left. You counted what you added, so you know what was there."
+   },
+   "steps": [
+    "Now say the amount of acid is unknown. The acid is the <b>analyte</b>, the thing you measure. The NaOH you add is the <b>titrant</b>. You know its molarity.",
+    "The titrant must react only with the analyte, and completely. If not, your count is wrong. Here H<sub>3</sub>O<sup>+</sup> hands an H<sup>+</sup> to OH<sup>−</sup>, and both become water: H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> → 2 H<sub>2</sub>O.",
+    "The titrant drips from a <b>buret</b>, a long glass tube with mL marks and a tap. Its 0 is at the top, so the reading goes up as liquid runs out. The volume added is the last reading minus the first.",
+    {
+     "say": "The graph shows acid left (up) against NaOH added (across). Each mL removes the same amount, so the line falls straight. At 20 mL it hits zero. That is the <b>equivalence point</b>: the analyte is just used up. The two amounts now fit the balanced equation (<b>stoichiometric amounts</b>).",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Percent of the acid left against mL of NaOH added. A straight line falls from 100 percent at 0 mL through 50 percent at 10 mL to zero at 20 mL, then stays at zero.",
+       "xLabel": "NaOH added (mL)",
+       "yLabel": "Acid left (%)",
+       "x": {
+        "min": 0,
+        "max": 40,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 100,
+        "ticks": [
+         0,
+         25,
+         50,
+         75,
+         100
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           2,
+           90
+          ],
+          [
+           4,
+           80
+          ],
+          [
+           6,
+           70
+          ],
+          [
+           8,
+           60
+          ],
+          [
+           10,
+           50
+          ],
+          [
+           12,
+           40
+          ],
+          [
+           14,
+           30
+          ],
+          [
+           16,
+           20
+          ],
+          [
+           18,
+           10
+          ],
+          [
+           20,
+           0
+          ],
+          [
+           22,
+           0
+          ],
+          [
+           24,
+           0
+          ],
+          [
+           26,
+           0
+          ],
+          [
+           28,
+           0
+          ],
+          [
+           30,
+           0
+          ],
+          [
+           32,
+           0
+          ],
+          [
+           34,
+           0
+          ],
+          [
+           36,
+           0
+          ],
+          [
+           38,
+           0
+          ],
+          [
+           40,
+           0
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 20,
+         "y": 0,
+         "text": "all used up"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    {
+     "say": "This is the same titration with a pH meter. <b>pH</b> says how acidic a solution is. Below 7 is acid, 7 is neutral, above 7 is base. It goes up by 1 only when the H<sub>3</sub>O<sup>+</sup> drops to a tenth, so losing half the acid barely moves it. Near 20 mL, only a trace is left. One more drop uses it up and leaves extra OH<sup>−</sup>, so the pH jumps. The middle of the jump is the equivalence point.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "pH against mL of NaOH added. The pH starts at 1.1 and stays below 3 until just before 20 mL. At 20 mL it jumps almost straight up through 7 to about 11. Then it levels off near 12.5.",
+       "xLabel": "NaOH added (mL)",
+       "yLabel": "pH",
+       "x": {
+        "min": 0,
+        "max": 40,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 14,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10,
+         12,
+         14
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           1.1
+          ],
+          [
+           2,
+           1.18
+          ],
+          [
+           4,
+           1.26
+          ],
+          [
+           6,
+           1.35
+          ],
+          [
+           8,
+           1.44
+          ],
+          [
+           10,
+           1.54
+          ],
+          [
+           12,
+           1.67
+          ],
+          [
+           14,
+           1.81
+          ],
+          [
+           16,
+           2.01
+          ],
+          [
+           17,
+           2.15
+          ],
+          [
+           18,
+           2.33
+          ],
+          [
+           19,
+           2.64
+          ],
+          [
+           19.5,
+           2.95
+          ],
+          [
+           19.8,
+           3.35
+          ],
+          [
+           19.9,
+           3.65
+          ],
+          [
+           20,
+           7.0
+          ],
+          [
+           20.1,
+           10.35
+          ],
+          [
+           20.2,
+           10.65
+          ],
+          [
+           20.5,
+           11.04
+          ],
+          [
+           21,
+           11.34
+          ],
+          [
+           22,
+           11.63
+          ],
+          [
+           23,
+           11.8
+          ],
+          [
+           24,
+           11.91
+          ],
+          [
+           26,
+           12.07
+          ],
+          [
+           28,
+           12.18
+          ],
+          [
+           30,
+           12.26
+          ],
+          [
+           32,
+           12.32
+          ],
+          [
+           34,
+           12.38
+          ],
+          [
+           36,
+           12.42
+          ],
+          [
+           38,
+           12.46
+          ],
+          [
+           40,
+           12.49
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 20,
+         "y": 7,
+         "text": "equivalence point"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "No meter? Add an <b>indicator</b>, a dye that changes color. Phenolphthalein is colorless in acid and pink in base. Each drop flashes pink, then fades while acid is left. When a pale pink stays, stop. That is the <b>end point</b>: the change you see. It comes during the pH jump, so almost exactly at the equivalence point.",
+    "Other reactions work too. In a redox titration, electrons move instead of H<sup>+</sup>. Purple MnO<sub>4</sub><sup>−</sup> (permanganate) loses its color when it reacts with Fe<sup>2+</sup>. Once the Fe<sup>2+</sup> is gone, the next drop keeps its color and turns the flask pale pink. No dye needed.",
+    {
+     "say": "Lab mistakes? Ask what each one does to V, the volume you read. V too big gives too many moles, so the molarity comes out too high. (The pipet is the tube that measures the sample.)",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Five lab mistakes and what each does to the molarity you find. Going past the end point: V too big, too high. A bubble leaves the buret tip: V too big, too high. Water in the buret: weaker titrant, so V too big, too high. Water in the pipet: less acid goes in, V too small, too low. Water in the flask: same moles of acid, no change.",
+       "headers": [
+        "Mistake",
+        "What it does",
+        "Acid molarity"
+       ],
+       "rows": [
+        [
+         "Past the end point",
+         "V too big",
+         "too high"
+        ],
+        [
+         "Bubble leaves the buret tip",
+         "counts as liquid: V too big",
+         "too high"
+        ],
+        [
+         "Water in the buret",
+         "weaker titrant: V too big",
+         "too high"
+        ],
+        [
+         "Water in the pipet",
+         "less acid: V too small",
+         "too low"
+        ],
+        [
+         "Water in the flask",
+         "same moles of acid",
+         "no change"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "At the equivalence point, this is topic 4.5 again: moles of titrant, mole ratio, moles of analyte.",
+    "eqs": [
+     {
+      "eq": "moles of titrant = M × V",
+      "means": "M = its molarity, V in liters"
+     },
+     {
+      "eq": "moles of analyte = moles of titrant × (analyte coefficient ÷ titrant coefficient)",
+      "means": "true at the equivalence point"
+     }
+    ],
+    "forms": [
+     "Find V on a pH graph: read straight down from the middle of the jump",
+     "Find its molarity: moles of analyte ÷ liters of the sample",
+     "Find its mass: moles × molar mass (÷ grams of sample × 100 = mass percent)",
+     "Find its molar mass: grams weighed ÷ moles"
+    ]
+   },
+   "setups": [
+    {
+     "q": "The titration in the graphs: 25.00 mL of HCl is titrated with 0.1000 M NaOH. The buret goes from 1.20 mL to 21.20 mL. What is the molarity of the HCl? (HCl + NaOH → NaCl + H<sub>2</sub>O)",
+     "steps": [
+      "V = 21.20 − 1.20 = 20.00 mL = 0.02000 L",
+      "NaOH: 0.1000 × 0.02000 = 0.002000 mol",
+      "1 to 1, so 0.002000 mol of HCl",
+      "Divide by the sample: 0.002000/0.02500"
+     ],
+     "answer": "0.08000 M"
+    },
+    {
+     "q": "20.00 mL of Fe<sup>2+</sup> solution needs 16.00 mL of 0.0200 M MnO<sub>4</sub><sup>−</sup>. What is the molarity of Fe<sup>2+</sup>? (MnO<sub>4</sub><sup>−</sup> + 5 Fe<sup>2+</sup> + 8 H<sup>+</sup> → Mn<sup>2+</sup> + 5 Fe<sup>3+</sup> + 4 H<sub>2</sub>O)",
+     "steps": [
+      "MnO<sub>4</sub><sup>−</sup>: 0.0200 × 0.01600 = 0.000320 mol",
+      "Ratio: 0.000320 × 5/1 = 0.00160 mol of Fe<sup>2+</sup>",
+      "Divide by the sample: 0.00160/0.02000"
+     ],
+     "answer": "0.0800 M"
+    },
+    {
+     "q": "0.244 g of a pure <b>monoprotic</b> acid (it gives one H<sup>+</sup>) needs 20.00 mL of 0.100 M NaOH. Find its molar mass. How would going past the end point change it?",
+     "steps": [
+      "0.100 × 0.02000 = 0.00200 mol of NaOH, so 0.00200 mol of acid",
+      "0.244/0.00200 = 122 g/mol",
+      "Past the end point: V too big, so moles too big"
+     ],
+     "answer": "122 g/mol. Going past makes it too low: the same grams ÷ too many moles."
+    }
+   ],
+   "watch": [
+    "The shortcut M<sub>acid</sub>V<sub>acid</sub> = M<sub>base</sub>V<sub>base</sub> works only for a 1 to 1 ratio. H<sub>2</sub>SO<sub>4</sub> needs 2 NaOH, so use the mole ratio.",
+    "For molarity, divide by the liters of sample, not by the total in the flask."
+   ],
+   "little": [
+    "Rinse the buret with titrant and the pipet with sample. Water left inside would dilute them.",
+    "At the equivalence point, the volumes need not be equal. The pH is 7 only for a strong acid with a strong base (at 25°C).",
+    "Weak or strong, equal moles of acid need the same NaOH (if each gives one H<sup>+</sup>).",
+    "Titrate a weighed pure acid, and you find the NaOH’s molarity instead. That is <b>standardizing</b> the NaOH.",
+    "Read a buret to 0.01 mL. Repeat until the volumes agree, then average."
+   ],
+   "checks": [
+    1,
+    0,
+    5,
+    3
+   ]
+  }
+ ],
+ "covers": {
+  "4.6.A.1": [
+   "The NaOH you add is the titrant. You know its molarity",
+   "The titrant must react only with the analyte, and completely",
+   "That is the equivalence point: the analyte is just used up. The two amounts now fit the balanced equation",
+   "That is the end point: the change you see",
+   "Find its molarity: moles of analyte ÷ liters of the sample"
+  ]
+ }
+}

@@ -219,7 +219,10 @@ for (const t of new Set(figs.map(f => f.spec.type))) { const L = figs.filter(f =
 const boxes = w => sample.map((f, i) => ({ i, w: w || WIDTH[f.place], spec: f.spec, compact: f.compact }))
 /** The markup of every figure on the page; clip ids count up, and an emptied style attribute means nothing, so both are left out. */
 const markup = page => page.evaluate(() => [...document.querySelectorAll('#m figure')].map(f => f.outerHTML.replace(/\bfgc\d+|^(<figure[^>]*) style=""/g, '$1')))
-const differ = (a, b) => a.length !== b.length ? 'count ' + a.length + ' / ' + b.length : a.map((x, i) => x === b[i] ? '' : sample[i].name).filter(Boolean).join(', ')
+/** The same drawing: equal but for numbers up to 0.25 px apart (text measured before or after a font part arrived can differ by a rounding step). */
+const NUM = /-?\d+(?:\.\d+)?/g, same = (x, y) => { if (x === y) return true; const p = x.match(NUM) || [], q = y.match(NUM) || []; return x.replace(NUM, '#') === y.replace(NUM, '#') && p.every((v, i) => Math.abs(v - q[i]) <= 0.25) }
+const differ = (a, b) => a.length !== b.length ? 'count ' + a.length + ' / ' + b.length : a.map((x, i) => same(x, b[i]) ? '' : sample[i].name).filter(Boolean).join(', ')
+if (!same('<g x="1.2" y="-3">', '<g x="1.3" y="-3">') || same('<g x="1.2">', '<g x="2.2">') || same('<g x="1">', '<g y="1">')) { fails++; console.log('FAIL  the comparison of drawings itself is wrong') }
 {
   const phone = await open(390), wide = await open(1000)
   await draw(phone, boxes()); await frames(phone); const asPhone = await markup(phone)

@@ -684,11 +684,16 @@
       el('path', { d: 'M' + r1(x0) + ' ' + r1(y0) + 'L' + r1(xe) + ' ' + r1(ye) + 'M' + r1(xe - 4 * c + 3 * sn) + ' ' + r1(ye - 4 * sn - 3 * c) + 'L' + r1(xe) + ' ' + r1(ye) + 'L' + r1(xe - 4 * c - 3 * sn) + ' ' + r1(ye - 4 * sn + 3 * c), class: 'fg-inkline' }, grp)
     })
   }
-  /** The order in which the particles of a solid or liquid box fill its rows: kinds alternating in a solid, mixed in a liquid. */
-  function rowOrder(b, list, rand, geom) {
+  /** The order in which the particles of a solid or liquid box fill its rows of cols: kinds alternating in a solid, mixed in a liquid. */
+  function rowOrder(b, list, rand, geom, cols) {
     var order = list.slice()
     if (b.layout === 'solid' && b.items.length > 1) { order = []; var qs = b.items.map(function (it) { var gm = geom(it), a = []; for (var k = 0; k < it.n; k++) a.push(gm); return a }), any = true; while (any) { any = false; qs.forEach(function (q) { if (q.length) { order.push(q.pop()); any = true } }) } }
     else if (b.layout === 'liquid') for (var z = order.length - 1; z > 0; z--) { var j = Math.floor(rand() * (z + 1)), tmp = order[z]; order[z] = order[j]; order[j] = tmp }
+    // a 1:1 solid in rows of an even length: a row starts with the other kind when it would put ions above their own kind (a short top row is centred)
+    if (b.layout === 'solid' && b.items.length === 2 && b.items[0].n === b.items[1].n && cols % 2 === 0) order = order.map(function (gm, i) {
+      var row = Math.floor(i / cols), left = Math.min(cols, order.length - row * cols)
+      return (row + (cols - left) / 2) % 2 ? order[i % 2 ? i - 1 : i + 1] : gm
+    })
     return order
   }
   /** Phone: boxes share the width of the card, and go on more rows when they would get too small. Three boxes stand side by side or one
@@ -723,7 +728,7 @@
       var brm = Math.max.apply(null, list.map(function (gm) { return gm.br })), cell = 2 * brm + (b.layout === 'liquid' ? 3.5 : 0.6)
       var cols = Math.floor((Math.min(BW, 210) - 2 * pad) / cell), rows = Math.ceil(list.length / cols) // as many to a row as in the normal box: one long row does not look like a solid
       if (cols < 1 || rows * cell > (BH - pad) * (b.layout === 'liquid' ? 0.8 : 0.9)) return null
-      rowOrder(b, list, rand, geom).forEach(function (gm, k) {
+      rowOrder(b, list, rand, geom, cols).forEach(function (gm, k) {
         var row = Math.floor(k / cols), inRow = row === rows - 1 ? list.length - row * cols : cols, x = (BW - inRow * cell) / 2 + cell / 2 + (k % cols) * cell, y = BH - pad - brm - row * cell
         if (b.layout === 'liquid') { x += (rand() - 0.5) * 3; y += (rand() - 0.5) * 3 }
         out.push({ gm: gm, x: x, y: y, br: gm.br, rot: b.layout === 'liquid' ? rand() * Math.PI * 2 : 0 })
@@ -800,7 +805,7 @@
         speedArrows(grp, b, placed, rand, bx, by, BW, BH)
       } else {
         var brm = Math.max.apply(null, list.map(function (gm) { return gm.br })), cell = 2 * brm + (b.layout === 'liquid' ? 3.5 : 0.6)
-        var cols = Math.max(1, Math.floor((BW - 2 * pad) / cell)), order = rowOrder(b, list, rand, function (it) { return molGeom(it, s.atoms, R0) })
+        var cols = Math.max(1, Math.floor((BW - 2 * pad) / cell)), order = rowOrder(b, list, rand, function (it) { return molGeom(it, s.atoms, R0) }, cols)
         var rowsN = Math.ceil(order.length / cols)
         order.forEach(function (gm, idx) {
           var row = Math.floor(idx / cols), col = idx % cols, inRow = row === rowsN - 1 ? order.length - row * cols : cols
@@ -831,6 +836,12 @@
     function px(r, c) { return [m + c * sp + (s.offset && Math.round(r) % 2 === 1 ? sp / 2 : 0), m + r * rs] }
     rows.forEach(function (r, ri) { r.forEach(function (k, ci) { if (k === '.') return; var p = px(ri, ci); drawAtom(svg, s.atoms, k, p[0], p[1], R0 * ((s.atoms[k] && s.atoms[k].size) || 1)) }) })
     ;(s.interstitial || []).forEach(function (q) { var x = m + q.c * sp, y = m + q.r * rs; drawAtom(svg, s.atoms, q.a, x, y, R0 * ((s.atoms[q.a] && s.atoms[q.a].size) || 0.45)) })
+    if (!over) { // wide: an atom placed past the edge gets the room it needs, and any other picture keeps its size
+      over = [0, 0, 0, 0]
+      ;(s.interstitial || []).forEach(function (q) { var x = m + q.c * sp, y = m + q.r * rs, r = R0 * ((s.atoms[q.a] && s.atoms[q.a].size) || 0.45) + 1.5; over = [Math.max(over[0], r - x), Math.max(over[1], x + r - W), Math.max(over[2], r - y), Math.max(over[3], y + r - H)] })
+      over = over.map(function (v) { return Math.ceil(v) })
+      if (!over.some(Boolean)) over = null
+    }
     if (over) { W += over[0] + over[1]; svg.setAttribute('viewBox', -over[0] + ' ' + -over[2] + ' ' + r1(W) + ' ' + r1(H + over[2] + over[3])) }
     return wrap(s, svg, W)
   }

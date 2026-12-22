@@ -1,0 +1,447 @@
+{
+ "kind": "quick",
+ "topic": "5.7",
+ "big": "Most reactions go in small steps, and some particles exist only between one step and the next.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes. Start: one Cl atom, one O3 molecule and one O atom. After step 1: one ClO molecule, one O2 molecule and the O atom. After step 2: the Cl atom is back, with two O2 molecules.",
+      "atoms": {
+       "Cl": {
+        "label": "Cl",
+        "size": 1.1,
+        "tone": 3
+       },
+       "O": {
+        "label": "O",
+        "size": 0.85,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "Start",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "Cl"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "O",
+           "O",
+           "O"
+          ],
+          "n": 1,
+          "shape": "bent"
+         },
+         {
+          "mol": [
+           "O"
+          ],
+          "n": 1
+         }
+        ]
+       },
+       {
+        "title": "After step 1",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "Cl",
+           "O"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "O"
+          ],
+          "n": 1
+         }
+        ]
+       },
+       {
+        "title": "After step 2",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "Cl"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "High in the air, a Cl atom meets ozone (O<sub>3</sub>). Follow the Cl: it is alone, then it holds an O (ClO), then it is alone again. ClO is there only in the middle."
+   },
+   "steps": [
+    "Particles must hit each other to react. Two can meet easily. Four almost never meet at the same instant. So most reactions go in small steps.",
+    "Each small step is one single event, an <b>elementary step</b> (topic 5.4). The whole chain of steps is the <b>reaction mechanism</b>. Here it is:<br>Step 1: Cl + O<sub>3</sub> → ClO + O<sub>2</sub><br>Step 2: ClO + O → Cl + O<sub>2</sub>",
+    {
+     "say": "ClO is an <b>intermediate</b>: one step makes it, and a later step uses it up (consumes it). So there is none at the start and none at the end. The graph shows amount (up) against time (across) for A → I → P. I climbs while A makes it. It falls back to zero as it turns into P.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Amount against time for A → I → P. A starts high and falls to almost zero. I starts at zero, climbs to a small peak early on, then falls back to almost zero. P starts at zero and climbs to the height where A began.",
+       "xLabel": "Time",
+       "yLabel": "Amount",
+       "x": {
+        "min": 0,
+        "max": 14,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 1,
+        "ticks": "none"
+       },
+       "series": [
+        {
+         "name": "A (reactant)",
+         "pts": [
+          [
+           0,
+           1.0
+          ],
+          [
+           0.4,
+           0.852
+          ],
+          [
+           0.8,
+           0.726
+          ],
+          [
+           1.2,
+           0.619
+          ],
+          [
+           1.6,
+           0.527
+          ],
+          [
+           2,
+           0.449
+          ],
+          [
+           2.5,
+           0.368
+          ],
+          [
+           3,
+           0.301
+          ],
+          [
+           4,
+           0.202
+          ],
+          [
+           5,
+           0.135
+          ],
+          [
+           6,
+           0.091
+          ],
+          [
+           8,
+           0.041
+          ],
+          [
+           10,
+           0.018
+          ],
+          [
+           12,
+           0.008
+          ],
+          [
+           14,
+           0.004
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "I (intermediate)",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           0.4,
+           0.126
+          ],
+          [
+           0.8,
+           0.199
+          ],
+          [
+           1.2,
+           0.236
+          ],
+          [
+           1.6,
+           0.249
+          ],
+          [
+           2,
+           0.247
+          ],
+          [
+           2.5,
+           0.233
+          ],
+          [
+           3,
+           0.21
+          ],
+          [
+           4,
+           0.161
+          ],
+          [
+           5,
+           0.117
+          ],
+          [
+           6,
+           0.082
+          ],
+          [
+           8,
+           0.039
+          ],
+          [
+           10,
+           0.018
+          ],
+          [
+           12,
+           0.008
+          ],
+          [
+           14,
+           0.004
+          ]
+         ],
+         "mode": "curve",
+         "dash": true
+        },
+        {
+         "name": "P (product)",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           0.4,
+           0.022
+          ],
+          [
+           0.8,
+           0.075
+          ],
+          [
+           1.2,
+           0.145
+          ],
+          [
+           1.6,
+           0.223
+          ],
+          [
+           2,
+           0.303
+          ],
+          [
+           2.5,
+           0.4
+          ],
+          [
+           3,
+           0.488
+          ],
+          [
+           4,
+           0.637
+          ],
+          [
+           5,
+           0.748
+          ],
+          [
+           6,
+           0.827
+          ],
+          [
+           8,
+           0.92
+          ],
+          [
+           10,
+           0.964
+          ],
+          [
+           12,
+           0.984
+          ],
+          [
+           14,
+           0.993
+          ]
+         ],
+         "mode": "curve"
+        }
+       ]
+      }
+     ]
+    },
+    "Cl is a <b>catalyst</b>: one step uses it, and a later step gives it back. It speeds up the reaction but is not used up. So one Cl atom can go around again and destroy thousands of O<sub>3</sub>.",
+    "What changed in total? Add the steps: all the left sides together, then all the right sides.<br>Cl + O<sub>3</sub> + ClO + O → ClO + O<sub>2</sub> + Cl + O<sub>2</sub><br>Cross out what is on both sides: Cl and ClO. The <b>overall equation</b> is left: O<sub>3</sub> + O → 2 O<sub>2</sub>.",
+    {
+     "say": "Cross out one for one. Take these two steps:<br>Step 1: NO<sub>2</sub> + NO<sub>2</sub> → NO<sub>3</sub> + NO<br>Step 2: NO<sub>3</sub> + CO → NO<sub>2</sub> + CO<sub>2</sub><br>Two NO<sub>2</sub> are used, but only one comes back. So NO<sub>2</sub> is a reactant, not a catalyst. Overall: NO<sub>2</sub> + CO → NO + CO<sub>2</sub>. The table counts each <b>species</b> (kind of particle).",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Counting for the two steps. NO2: used 2, made 1, so it is a reactant. CO: used 1, made 0, reactant. NO3: used 1, made 1, intermediate. NO and CO2: used 0, made 1 each, products.",
+       "headers": [
+        "Species",
+        "Used",
+        "Made",
+        "So it is"
+       ],
+       "rows": [
+        [
+         "NO<sub>2</sub>",
+         "2",
+         "1",
+         "a reactant"
+        ],
+        [
+         "CO",
+         "1",
+         "0",
+         "a reactant"
+        ],
+        [
+         "NO<sub>3</sub>",
+         "1",
+         "1",
+         "an intermediate"
+        ],
+        [
+         "NO",
+         "0",
+         "1",
+         "a product"
+        ],
+        [
+         "CO<sub>2</sub>",
+         "0",
+         "1",
+         "a product"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "The mechanism is the route. The overall equation is only the start and the end. So the steps must add up to the overall equation.",
+    "eqs": [
+     {
+      "eq": "step 1 + step 2 + … = overall equation",
+      "means": "cross out what is on both sides, one for one"
+     }
+    ],
+    "forms": [
+     "Intermediate: made first (on the right), used up later (on the left)",
+     "Catalyst: used first (on the left), given back later (on the right)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Step 1: H<sub>2</sub>O<sub>2</sub> + I<sup>−</sup> → H<sub>2</sub>O + IO<sup>−</sup>. Step 2: H<sub>2</sub>O<sub>2</sub> + IO<sup>−</sup> → H<sub>2</sub>O + O<sub>2</sub> + I<sup>−</sup>. Find the overall equation, the catalyst and the intermediate. Give reasons.",
+     "steps": [
+      "Add: 2 H<sub>2</sub>O<sub>2</sub> + I<sup>−</sup> + IO<sup>−</sup> → 2 H<sub>2</sub>O + O<sub>2</sub> + I<sup>−</sup> + IO<sup>−</sup>",
+      "Cross out I<sup>−</sup> and IO<sup>−</sup>: 2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub>"
+     ],
+     "answer": "I<sup>−</sup> is the catalyst: step 1 uses it and step 2 gives it back. IO<sup>−</sup> is the intermediate: step 1 makes it and step 2 uses it up."
+    },
+    {
+     "q": "2 NO + 2 H<sub>2</sub> → N<sub>2</sub> + 2 H<sub>2</sub>O takes three steps. Step 1: 2 NO → N<sub>2</sub>O<sub>2</sub>. Step 2: N<sub>2</sub>O<sub>2</sub> + H<sub>2</sub> → N<sub>2</sub>O + H<sub>2</sub>O. What is step 3?",
+     "steps": [
+      "Add steps 1 and 2: 2 NO + H<sub>2</sub> → N<sub>2</sub>O + H<sub>2</sub>O",
+      "Still to use up: N<sub>2</sub>O (not in the overall equation) and one more H<sub>2</sub>",
+      "Still to make: N<sub>2</sub> and one more H<sub>2</sub>O"
+     ],
+     "answer": "Step 3: N<sub>2</sub>O + H<sub>2</sub> → N<sub>2</sub> + H<sub>2</sub>O"
+    },
+    {
+     "q": "Do these steps add up to 2 NO + Br<sub>2</sub> → 2 NOBr? Step 1: Br<sub>2</sub> → 2 Br. Step 2: NO + Br → NOBr.",
+     "steps": [
+      "Step 1 makes 2 Br, step 2 uses 1. So step 2 must happen twice: 2 NO + 2 Br → 2 NOBr",
+      "Add step 1 and cross out 2 Br: 2 NO + Br<sub>2</sub> → 2 NOBr"
+     ],
+     "answer": "Yes, when step 2 happens twice."
+    }
+   ],
+   "watch": [
+    "“It cancels” is not a reason: catalysts and intermediates both cancel. Say which step makes it and which uses it.",
+    "Step 1 of the Cl steps makes O<sub>2</sub>, but no later step uses it. So O<sub>2</sub> is a product, not an intermediate."
+   ],
+   "little": [
+    "A mechanism is an idea, not a fact. If its steps do not add up, it is wrong. If they do, it may be right.",
+    "Two mechanisms can give the same overall equation. Suppose only one of them has the intermediate X. Finding X during the reaction is evidence for that one.",
+    "An intermediate is a real particle. It is not a transition state, the top of the energy hill inside one step (topic 5.6).",
+    "Each step has its own rate law, from its own coefficients. For Cl + O<sub>3</sub> → ClO + O<sub>2</sub>, rate = k[Cl][O<sub>3</sub>]."
+   ],
+   "checks": [
+    0,
+    1,
+    2,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "5.7.A.1": [
+   "The whole chain of steps is the reaction mechanism",
+   "Cl is a catalyst: one step uses it, and a later step gives it back"
+  ],
+  "5.7.A.2": "the steps must add up to the overall equation",
+  "5.7.A.3": [
+   "one step makes it, and a later step uses it up",
+   "there is none at the start and none at the end"
+  ],
+  "5.7.A.4": "Finding X during the reaction is evidence for that one"
+ }
+}

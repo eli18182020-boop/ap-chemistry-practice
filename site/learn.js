@@ -757,22 +757,27 @@
 
   // ---------- what the quick and the full lesson share ----------
   /** The chips under a lesson's title (minutes, quick checks, "Lesson done", the course tracker's status, the memory in the Daily
-      review) and "Builds on". o: { minutes, checks, builds, full (true on a full lesson that has a quick one) }. Returns { done: the
+      review) and "Builds on". o: { minutes, parts (how many, of a quick lesson in parts), checks, builds, full (true on a full lesson that has a quick one) }. Returns { done: the
       "Lesson done" chip, track: paints the tracker's status again, memory: paints the review's memory again }. */
   function lessonHero(hero, topicId, prog, o) {
     var done = h('span', { class: 'chip chip-good ln-learned-chip', hidden: !prog.done[topicId] }, UI.icon('check', 14), h('span', { text: 'Lesson done' }))
     if (o.full) hero.meta.appendChild(h('span', { class: 'chip chip-accent ln-full-chip', text: 'Full lesson' }))
-    hero.meta.appendChild(h('span', { class: 'chip', text: 'about ' + o.minutes + ' min' }))
+    hero.meta.appendChild(h('span', { class: 'chip', text: (o.parts > 1 ? o.parts + ' short parts, ' : '') + 'about ' + o.minutes + ' min' }))
     if (o.checks) hero.meta.appendChild(h('span', { class: 'chip', text: plural(o.checks, 'quick check') }))
     hero.meta.appendChild(done)
     var track = trackHero(hero, topicId), slot = App.Recall ? App.Recall.memSlot(topicId) : null
     function memory() { if (slot) App.Recall.fillMemory(hero.meta) }
     if (slot) hero.meta.appendChild(slot)
     memory()
-    var bl = (o.builds || []).filter(function (x) { return B().topic[x] })
-    if (bl.length) hero.el.appendChild(h('p', { class: 'ln-builds' }, h('span', { class: 'ln-label-inline', text: 'Builds on' }),
-      bl.map(function (x, i) { return [i ? h('span', { class: 'ln-sep', 'aria-hidden': 'true', text: '·' }) : null, h('a', { href: '#learn-' + x, text: topicName(x) })] })))
+    var bl = buildsOn(o.builds, 'Builds on')
+    if (bl) hero.el.appendChild(bl)
     return { done: done, track: track, memory: memory }
+  }
+  /** The line of links to the earlier topics a lesson relies on, or null. */
+  function buildsOn(ids, label) {
+    var bl = (ids || []).filter(function (x) { return B().topic[x] })
+    return bl.length ? h('p', { class: 'ln-builds' }, h('span', { class: 'ln-label-inline', text: label }),
+      bl.map(function (x, i) { return [i ? h('span', { class: 'ln-sep', 'aria-hidden': 'true', text: '·' }) : null, h('a', { href: '#learn-' + x, text: topicName(x) })] })) : null
   }
   /** Finishing a lesson: the "Mark lesson as done" button with its note, and the end card's line about the Daily review. top: what
       lessonHero returned; todo(): the note while the lesson is not done. Returns { mark, note, rv: the elements; set(on); paint(); start():
@@ -848,7 +853,7 @@
     var all = [], mine = places(P)
     Q.parts.forEach(function (p) { all = all.concat(places(p)) })
     var answers = quickAnswers(outline, Q, prog)
-    var top = lessonHero(hero, topicId, prog, { minutes: Q.minutes, checks: all.length, builds: Q.builds })
+    var top = lessonHero(hero, topicId, prog, { minutes: Q.minutes, parts: count, checks: all.length })
     var full = path(topicId, 'full'), hasEqs = Q.parts.some(function (p) { return p.together.eqs && p.together.eqs.length })
     hero.el.appendChild(h('p', { class: 'ln-switch' }, link(full, 'Go deeper: full lesson', null, null), h('span', { class: 'fine', text: ' about ' + outline.minutes + ' min' })))
     page.classList.add('ln-quick-page')
@@ -933,16 +938,19 @@
     var card = h('section', { class: 'card ln-end', id: 'ln-end', 'aria-labelledby': 'ln-end-h' }, h('h2', { id: 'ln-end-h', text: 'Next steps' }))
     main.appendChild(card)
     body.appendChild(main)
+    var before = buildsOn(Q.builds, 'Something not clear? This builds on') // down here, so that the big idea is the first thing on the page
     if (!last) {
       var np = Q.parts[n]
       card.appendChild(h('div', { class: 'ln-acts' }, h('a', { class: 'btn btn-primary ln-next-part', href: path(topicId, n + 1) }, h('span', { rich: 'Next part: ' + (np.title || 'part ' + (n + 1)) }), UI.icon('right'))))
       card.appendChild(h('p', { class: 'fine ln-end-note', text: 'Part ' + (n + 1) + ' of ' + count + ' · about ' + np.minutes + ' min' }))
+      if (before) card.appendChild(before)
     } else {
       card.appendChild(h('div', { class: 'ln-acts' }, end.mark))
       card.appendChild(end.note)
       card.appendChild(h('div', { class: 'ln-deeper' }, link(full, 'Go deeper: full lesson', 'btn', 'bulb'),
         h('p', { class: 'fine', text: (hasEqs ? 'More equation setups, worked examples' : 'More detail, worked examples') + ', key terms and common mistakes. About ' + outline.minutes + ' min.' })))
       card.appendChild(h('div', { class: 'ln-acts' }, practiseLink(topicId), recapLink(topicId), reviewLink(topicId), noteBtn(topicId), guideLink(topicId)))
+      if (before) card.appendChild(before)
       card.appendChild(end.rv)
       main.appendChild(pager(neighbours(B().topics, idx, topicId), unitOf(t.unit)))
     }

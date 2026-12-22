@@ -1,0 +1,323 @@
+{
+ "kind": "quick",
+ "topic": "4.9",
+ "big": "Every electron that one particle gives, another must take, so matching the electrons balances the equation.",
+ "parts": [
+  {
+   "title": "Two halves",
+   "look": {
+    "figures": [
+     {
+      "type": "lewis",
+      "alt": "Before: one Cu atom with two dots (electrons) and two Ag+ ions with none.",
+      "structures": [
+       {
+        "label": "before: Cu",
+        "atoms": [
+         {
+          "el": "Cu",
+          "x": 0,
+          "y": 0,
+          "lp": 1
+         }
+        ],
+        "bonds": []
+       },
+       {
+        "label": "before: Ag<sup>+</sup>",
+        "atoms": [
+         {
+          "el": "Ag",
+          "x": 0,
+          "y": 0
+         }
+        ],
+        "bonds": [],
+        "bracket": "+"
+       },
+       {
+        "label": "before: Ag<sup>+</sup>",
+        "atoms": [
+         {
+          "el": "Ag",
+          "x": 0,
+          "y": 0
+         }
+        ],
+        "bonds": [],
+        "bracket": "+"
+       }
+      ]
+     },
+     {
+      "type": "lewis",
+      "alt": "After: a Cu2+ ion with no dots and two Ag atoms with one dot each. Each Ag+ took one electron.",
+      "structures": [
+       {
+        "label": "after: Cu<sup>2+</sup>",
+        "atoms": [
+         {
+          "el": "Cu",
+          "x": 0,
+          "y": 0
+         }
+        ],
+        "bonds": [],
+        "bracket": "2+"
+       },
+       {
+        "label": "after: Ag",
+        "atoms": [
+         {
+          "el": "Ag",
+          "x": 0,
+          "y": 0,
+          "dots": 1
+         }
+        ],
+        "bonds": []
+       },
+       {
+        "label": "after: Ag",
+        "atoms": [
+         {
+          "el": "Ag",
+          "x": 0,
+          "y": 0,
+          "dots": 1
+         }
+        ],
+        "bonds": []
+       }
+      ]
+     }
+    ],
+    "say": "The dots are the electrons that move. Before, Cu has two to give. After, each Ag has one of them. So one Cu needs two Ag<sup>+</sup>."
+   },
+   "steps": [
+    "Put a copper wire in water with Ag<sup>+</sup> (topic 4.2). Silver grows on the wire. Cu<sup>2+</sup> goes into the water and turns it blue. So electrons moved from Cu to Ag<sup>+</sup>. To count them, write one small equation for Cu and one for Ag.",
+    "Cu → Cu<sup>2+</sup> + 2 e<sup>−</sup> (e<sup>−</sup> is one electron). Electrons are lost: they come out, so they are on the right. This is the <b>oxidation half-reaction</b>.",
+    "Ag<sup>+</sup> + e<sup>−</sup> → Ag. Electrons are gained: they go in, so they are on the left. This is the <b>reduction half-reaction</b>.",
+    "Each half must have the same atoms and the same total charge on both sides. For Cu: 0 on the left, +2 − 2 = 0 on the right. For Ag: +1 − 1 = 0 on the left, 0 on the right.",
+    "Electrons do not stay loose in water. Every one that comes out must go in. Cu gives 2, but Ag<sup>+</sup> takes 1. So double everything in the silver half: 2 Ag<sup>+</sup> + 2 e<sup>−</sup> → 2 Ag.",
+    "Now add the halves. There are 2 e<sup>−</sup> on each side, so they cancel: Cu + 2 Ag<sup>+</sup> → Cu<sup>2+</sup> + 2 Ag. The charge is +2 on both sides."
+   ],
+   "together": {
+    "say": "That is where the 2 in front of Ag<sup>+</sup> comes from: the electrons had to match. It works for any redox equation. Split it into halves. Multiply until the electrons match. Add, and cancel them.",
+    "eqs": [
+     {
+      "eq": "electrons lost = electrons gained",
+      "means": "this is the number of electrons transferred: 2 in the equation above"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "Combine Al → Al<sup>3+</sup> + 3 e<sup>−</sup> and Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu.",
+     "steps": [
+      "3 and 2 both go into 6: multiply the Al half by 2 and the Cu half by 3",
+      "2 Al → 2 Al<sup>3+</sup> + 6 e<sup>−</sup> and 3 Cu<sup>2+</sup> + 6 e<sup>−</sup> → 3 Cu",
+      "Add, and cancel 6 e<sup>−</sup>. Charge: left 3(+2) = +6, right 2(+3) = +6"
+     ],
+     "answer": "2 Al + 3 Cu<sup>2+</sup> → 2 Al<sup>3+</sup> + 3 Cu (6 electrons transferred)"
+    },
+    {
+     "q": "What is wrong with Fe<sup>3+</sup> + Sn<sup>2+</sup> → Fe<sup>2+</sup> + Sn<sup>4+</sup>? Fix it.",
+     "steps": [
+      "The atoms match, but the charge does not: +5 on the left, +6 on the right",
+      "Split it: Sn<sup>2+</sup> → Sn<sup>4+</sup> + 2 e<sup>−</sup> and Fe<sup>3+</sup> + e<sup>−</sup> → Fe<sup>2+</sup>",
+      "Double the Fe half, so both have 2 e<sup>−</sup>. Add, and cancel them"
+     ],
+     "answer": "2 Fe<sup>3+</sup> + Sn<sup>2+</sup> → 2 Fe<sup>2+</sup> + Sn<sup>4+</sup> (+8 on both sides)"
+    }
+   ],
+   "watch": [
+    "Balanced atoms are not enough. Check the charge too.",
+    "The final equation never shows e<sup>−</sup>. If some are left, the halves did not match."
+   ],
+   "little": [
+    "Leave spectator ions out, like the NO<sub>3</sub><sup>−</sup> that came with the Ag<sup>+</sup>.",
+    "One element can be both oxidized and reduced. In 2 Cu<sup>+</sup> → Cu + Cu<sup>2+</sup>, one Cu<sup>+</sup> falls to 0 and the other climbs to +2.",
+    "No ions to read the charge from? Compare oxidation numbers (topic 4.7). Remember that O is −1 in H<sub>2</sub>O<sub>2</sub>.",
+    "You may read “oxidizing agent” (the reactant that is reduced) and “reducing agent” (the one that is oxidized). The exam does not test these names."
+   ],
+   "checks": [
+    3,
+    5
+   ]
+  },
+  {
+   "title": "Halves with O: add H<sub>2</sub>O and H<sup>+</sup>",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Before: one MnO4− ion, a Mn atom with four O atoms attached, and 8 H+ ions. After: one Mn2+ ion and 4 H2O molecules. The rest of the water is not drawn.",
+      "atoms": {
+       "Mn": {
+        "label": "Mn",
+        "size": 1.0,
+        "tone": 5
+       },
+       "Mn2": {
+        "label": "Mn<sup>2+</sup>",
+        "size": 0.95,
+        "tone": 5
+       },
+       "O": {
+        "label": "O",
+        "size": 0.85,
+        "tone": 4
+       },
+       "Hp": {
+        "label": "H<sup>+</sup>",
+        "size": 0.6,
+        "tone": 1
+       },
+       "H": {
+        "label": "H",
+        "size": 0.55,
+        "tone": 1
+       }
+      },
+      "boxes": [
+       {
+        "title": "MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup>",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "Mn",
+           "O",
+           "O",
+           "O",
+           "O"
+          ],
+          "n": 1,
+          "shape": "tetra"
+         },
+         {
+          "mol": [
+           "Hp"
+          ],
+          "n": 8
+         }
+        ]
+       },
+       {
+        "title": "Mn<sup>2+</sup> + 4 H<sub>2</sub>O",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "Mn2"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "O",
+           "H",
+           "H"
+          ],
+          "n": 4,
+          "shape": "bent"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Purple MnO<sub>4</sub><sup>−</sup> turns into Mn<sup>2+</sup>, which has almost no color. Where do the four O atoms go? Each one leaves with two H<sup>+</sup>, as H<sub>2</sub>O. (The rest of the water is not drawn.) Now the atoms match, but the charge does not: +7 before, +2 after. The picture leaves out the electrons. Step 5 finds them."
+   },
+   "steps": [
+    "“In acidic solution” means that there is plenty of H<sub>2</sub>O and H<sup>+</sup> around. So you may add both to balance O and H. Start with MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup>.",
+    "First the main atom, the one that is not O or H. Here it is Mn: one on each side. Good.",
+    "Then O. The left has 4, so add 4 H<sub>2</sub>O on the right.",
+    "Then H. Those 4 H<sub>2</sub>O hold 8 H, so add 8 H<sup>+</sup> on the left.",
+    {
+     "say": "Charge last. Left: −1 + 8 = +7. Right: +2. The left is 7 − 2 = 5 too high. Each e<sup>−</sup> brings −1, so add 5 e<sup>−</sup> on the left: +7 − 5 = +2. The table shows the half growing.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "The half-reaction grows. Mn is already balanced: MnO4− gives Mn2+. O, add H2O: MnO4− gives Mn2+ plus 4 H2O. H, add H+: MnO4− plus 8 H+ gives Mn2+ plus 4 H2O. Charge, add electrons: MnO4− plus 8 H+ plus 5 e− gives Mn2+ plus 4 H2O.",
+       "headers": [
+        "Fix",
+        "Half-reaction so far"
+       ],
+       "rows": [
+        [
+         "Mn",
+         "MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup>"
+        ],
+        [
+         "O: add H<sub>2</sub>O",
+         "MnO<sub>4</sub><sup>−</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O"
+        ],
+        [
+         "H: add H<sup>+</sup>",
+         "MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O"
+        ],
+        [
+         "charge: add e<sup>−</sup>",
+         "MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> + 5 e<sup>−</sup> → Mn<sup>2+</sup> + 4 H<sub>2</sub>O"
+        ]
+       ]
+      }
+     ]
+    },
+    "Check with oxidation numbers (topic 4.7). Mn goes from +7 to +2. It fell by 5, so it gained 5 electrons. Both ways agree."
+   ],
+   "together": {
+    "say": "Why this order? H<sub>2</sub>O fixes O but brings in H. H<sup>+</sup> fixes H but brings in charge. e<sup>−</sup> fixes the charge and brings in no atoms, so it comes last.",
+    "eqs": [
+     {
+      "eq": "electrons = change in oxidation number × number of atoms that change",
+      "means": "use it to check any half; the change is for one atom"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "Combine the MnO<sub>4</sub><sup>−</sup> half with Fe<sup>2+</sup> → Fe<sup>3+</sup> + e<sup>−</sup>.",
+     "steps": [
+      "MnO<sub>4</sub><sup>−</sup> takes 5 electrons and Fe<sup>2+</sup> gives 1: multiply the Fe half by 5",
+      "Add, and cancel 5 e<sup>−</sup>",
+      "Charge: left 5(+2) − 1 + 8 = +17, right 5(+3) + 2 = +17"
+     ],
+     "answer": "5 Fe<sup>2+</sup> + MnO<sub>4</sub><sup>−</sup> + 8 H<sup>+</sup> → 5 Fe<sup>3+</sup> + Mn<sup>2+</sup> + 4 H<sub>2</sub>O"
+    },
+    {
+     "q": "Balance SO<sub>2</sub> → SO<sub>4</sub><sup>2−</sup> in acidic solution.",
+     "steps": [
+      "S is fine. O: 2 on the left, 4 on the right. Add 2 H<sub>2</sub>O on the left",
+      "H: now 4 on the left. Add 4 H<sup>+</sup> on the right",
+      "Charge: 0 on the left, −2 + 4 = +2 on the right. Add 2 e<sup>−</sup> on the right"
+     ],
+     "answer": "SO<sub>2</sub> + 2 H<sub>2</sub>O → SO<sub>4</sub><sup>2−</sup> + 4 H<sup>+</sup> + 2 e<sup>−</sup> (S goes from +4 to +6: oxidized)"
+    }
+   ],
+   "watch": [
+    "Two main atoms? Balance them first. C<sub>2</sub>O<sub>4</sub><sup>2−</sup> has 2 C, so write 2 CO<sub>2</sub>. From 2x + 4(−2) = −2, each C is +3. It climbs to +4, so the two C atoms lose 2 electrons.",
+    "An oxidation number is for one atom. In Cr<sub>2</sub>O<sub>7</sub><sup>2−</sup>, 2x + 7(−2) = −2, so 2x = 12. Each Cr is +6, not +12."
+   ],
+   "little": [
+    "H<sup>+</sup> and H<sub>2</sub>O only balance atoms here. H stays +1 and O stays −2.",
+    "After you add two halves, H<sub>2</sub>O or H<sup>+</sup> may be on both sides. Cancel what they share.",
+    "To count the electrons in a full equation, use one half. Above, 5 Fe<sup>2+</sup> × 1 electron each = 5.",
+    "MnO<sub>4</sub><sup>−</sup> often comes from the salt KMnO<sub>4</sub>. The K<sup>+</sup> is a spectator, so leave it out."
+   ],
+   "checks": [
+    2,
+    4,
+    0
+   ]
+  }
+ ],
+ "covers": {
+  "4.9.A.1": [
+   "Split it into halves. Multiply until the electrons match. Add, and cancel them",
+   "Each half must have the same atoms and the same total charge on both sides"
+  ]
+ }
+}

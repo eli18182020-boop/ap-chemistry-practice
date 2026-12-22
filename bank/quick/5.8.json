@@ -1,0 +1,254 @@
+{
+ "kind": "quick",
+ "topic": "5.8",
+ "big": "A reaction goes only as fast as its slowest step, so the slowest step decides the rate law.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Rate against concentration. When NO2 is added, the rate curves upward: 0 at 0 M, 5 at 0.10 M and 20 at 0.20 M (in 10^−3 M/s). When CO is added, the rate stays at 5: a flat line.",
+      "xLabel": "Concentration of the one you change (M)",
+      "yLabel": "Rate (10<sup>−3</sup> M/s)",
+      "x": {
+       "min": 0,
+       "max": 0.2,
+       "ticks": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 20,
+       "ticks": [
+        0,
+        5,
+        10,
+        15,
+        20
+       ]
+      },
+      "series": [
+       {
+        "name": "more NO<sub>2</sub>",
+        "pts": [
+         [
+          0,
+          0.0
+         ],
+         [
+          0.025,
+          0.312
+         ],
+         [
+          0.05,
+          1.25
+         ],
+         [
+          0.075,
+          2.812
+         ],
+         [
+          0.1,
+          5.0
+         ],
+         [
+          0.125,
+          7.812
+         ],
+         [
+          0.15,
+          11.25
+         ],
+         [
+          0.175,
+          15.312
+         ],
+         [
+          0.2,
+          20.0
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "more CO",
+        "pts": [
+         [
+          0.025,
+          5
+         ],
+         [
+          0.05,
+          5
+         ],
+         [
+          0.075,
+          5
+         ],
+         [
+          0.1,
+          5
+         ],
+         [
+          0.125,
+          5
+         ],
+         [
+          0.15,
+          5
+         ],
+         [
+          0.175,
+          5
+         ],
+         [
+          0.2,
+          5
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "NO<sub>2</sub> + CO → NO + CO<sub>2</sub> uses up both reactants. The graph shows the rate (up) when you change one of them (across). The other stays at 0.10 M. More NO<sub>2</sub>: the rate shoots up. More CO: nothing changes. Why?"
+   },
+   "steps": [
+    "The reaction goes in two steps, and one of them is slow:<br>Step 1 (slow): NO<sub>2</sub> + NO<sub>2</sub> → NO<sub>3</sub> + NO<br>Step 2 (fast): NO<sub>3</sub> + CO → NO<sub>2</sub> + CO<sub>2</sub>",
+    {
+     "say": "Think of two people doing dishes. One washes 10 plates a minute. The other can dry 100 a minute, but has to wait for washed plates. So only 10 plates a minute get done.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Washing dishes. Washing, the slow job, can do 10 plates a minute and really does 10. Drying, the fast job, can do 100 a minute but really does only 10.",
+       "headers": [
+        "Job",
+        "Can do",
+        "Really does"
+       ],
+       "rows": [
+        [
+         "Wash (slow)",
+         "10 a minute",
+         "10 a minute"
+        ],
+        [
+         "Dry (fast)",
+         "100 a minute",
+         "10 a minute"
+        ]
+       ]
+      }
+     ]
+    },
+    "NO<sub>3</sub> is like a washed plate. Step 1 makes one only now and then, and step 2 takes it at once. So CO<sub>2</sub> forms only as often as step 1 happens.",
+    "So the slowest step sets the rate of the whole reaction. It is called the <b>rate-determining step</b> (or rate-limiting step).",
+    "Now the rate law. A step is one real event, so its coefficients are its exponents (topic 5.4). In step 1, two NO<sub>2</sub> hit each other: rate = k[NO<sub>2</sub>]<sup>2</sup>. Check the graph: from 0.10 to 0.20 M NO<sub>2</sub>, the rate goes from 5 to 20. Twice the NO<sub>2</sub> gives 2<sup>2</sup> = 4 times the rate.",
+    "CO comes in after the slow step. More CO is like a faster dryer: still 10 plates a minute. So CO is <b>zero order</b>: how much there is does not change the rate. You still need some, because step 2 uses it up.",
+    {
+     "say": "Why is step 1 slow? In the picture, each hill is one step. Step 1 has the bigger climb (the larger activation energy). Few hits have that much energy, so step 1 rarely works.",
+     "figures": [
+      {
+       "type": "profile",
+       "alt": "Energy against reaction progress for the two steps. From 2 NO2 + CO there is a big climb over the first hill, step 1. It leads to a valley with the intermediate NO3. From there a small climb over the second hill, step 2, leads down to the products.",
+       "yLabel": "Potential energy",
+       "path": [
+        {
+         "e": 40,
+         "label": "start"
+        },
+        {
+         "ts": 120,
+         "label": "Step 1 (slow)"
+        },
+        {
+         "e": 75,
+         "label": "NO<sub>3</sub>"
+        },
+        {
+         "ts": 95,
+         "label": "Step 2 (fast)"
+        },
+        {
+         "e": 0,
+         "label": "end"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "So if the first step is the slow one, its rate law is the rate law of the whole reaction. Everything in it is something you put in the flask, so you can test it.",
+    "eqs": [
+     {
+      "eq": "rate = k[X]<sup>x</sup>[Y]<sup>y</sup>",
+      "means": "X, Y = what reacts in the slow step; x, y = their coefficients in that step; k = its rate constant"
+     }
+    ],
+    "forms": [
+     "Slow step A → …: rate = k[A]",
+     "Slow step A + B → …: rate = k[A][B]",
+     "Slow step 2 A → …: rate = k[A]<sup>2</sup>"
+    ]
+   },
+   "setups": [
+    {
+     "q": "For 2 NO<sub>2</sub> + F<sub>2</sub> → 2 NO<sub>2</sub>F, experiments give rate = k[NO<sub>2</sub>][F<sub>2</sub>]. Is this mechanism <b>consistent</b> with that (does it fit)? Step 1 (slow): NO<sub>2</sub> + F<sub>2</sub> → NO<sub>2</sub>F + F. Step 2 (fast): F + NO<sub>2</sub> → NO<sub>2</sub>F.",
+     "steps": [
+      "Test 1, add the steps and cross out F: 2 NO<sub>2</sub> + F<sub>2</sub> → 2 NO<sub>2</sub>F. It adds up",
+      "Test 2, the slow step: one NO<sub>2</sub> hits one F<sub>2</sub>, so rate = k[NO<sub>2</sub>][F<sub>2</sub>]"
+     ],
+     "answer": "Yes, it is consistent: the steps add up to the overall equation, and the slow step gives the measured rate law."
+    },
+    {
+     "q": "I<sup>−</sup> speeds up 2 H<sub>2</sub>O<sub>2</sub> → 2 H<sub>2</sub>O + O<sub>2</sub>. Step 1 (slow): H<sub>2</sub>O<sub>2</sub> + I<sup>−</sup> → H<sub>2</sub>O + IO<sup>−</sup>. Step 2 (fast): H<sub>2</sub>O<sub>2</sub> + IO<sup>−</sup> → H<sub>2</sub>O + O<sub>2</sub> + I<sup>−</sup>. The rate is 6.0 × 10<sup>−4</sup> M/s. You triple [I<sup>−</sup>]. What is the new rate?",
+     "steps": [
+      "Slow step: rate = k[H<sub>2</sub>O<sub>2</sub>][I<sup>−</sup>]",
+      "[I<sup>−</sup>] has exponent 1, so the rate triples: 3 × 6.0 × 10<sup>−4</sup>"
+     ],
+     "answer": "1.8 × 10<sup>−3</sup> M/s. A catalyst can be in the rate law, even though it is not in the overall equation."
+    },
+    {
+     "q": "For NO<sub>2</sub> + CO, the rate is 5.0 × 10<sup>−3</sup> M/s at [NO<sub>2</sub>] = 0.10 M. What is k?",
+     "steps": [
+      "rate = k[NO<sub>2</sub>]<sup>2</sup>, so k = rate/[NO<sub>2</sub>]<sup>2</sup>",
+      "k = (5.0 × 10<sup>−3</sup> M/s)/(0.10 M)<sup>2</sup> = (5.0 × 10<sup>−3</sup> M/s)/(0.010 M<sup>2</sup>)"
+     ],
+     "answer": "k = 0.50 M<sup>−1</sup>·s<sup>−1</sup>"
+    }
+   ],
+   "watch": [
+    "Do not take exponents from the overall equation. 2 NO<sub>2</sub> + F<sub>2</sub> looks like [NO<sub>2</sub>]<sup>2</sup>[F<sub>2</sub>], but only one NO<sub>2</sub> is in the slow step.",
+    "A match does not prove a mechanism, because another one could give the same rate law. A mismatch does rule it out."
+   ],
+   "little": [
+    "The number of particles in the slow step (its <b>molecularity</b>) is the overall order. Two particles: second order.",
+    "One step, NO<sub>2</sub> + CO → NO + CO<sub>2</sub>, would give rate = k[NO<sub>2</sub>][CO]. The flat CO line rules that out.",
+    "The final rate law never has an intermediate such as NO<sub>3</sub> in it. You cannot choose how much of it there is.",
+    "The slow step also sets the rate law when it is not first. If the step before it is fast and runs both ways, use topic 5.9."
+   ],
+   "checks": [
+    0,
+    1,
+    3,
+    2
+   ]
+  }
+ ],
+ "covers": {
+  "5.8.A.1": [
+   "if the first step is the slow one, its rate law is the rate law of the whole reaction",
+   "The number of particles in the slow step (its molecularity) is the overall order",
+   "The slow step also sets the rate law when it is not first"
+  ]
+ }
+}
