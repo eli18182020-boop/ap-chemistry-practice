@@ -1,0 +1,533 @@
+{
+ "kind": "quick",
+ "topic": "7.1",
+ "big": "At equilibrium a reaction still runs both ways, but equally fast, so nothing you can see changes.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "The same sealed flask three times. Start: 5 blue pairs of NO2, each pair one N2O4. Later: 3 blue pairs and 4 single orange NO2. Much later: again 3 pairs and 4 single NO2.",
+      "atoms": {
+       "P": {
+        "label": "NO<sub>2</sub>",
+        "size": 1.0,
+        "tone": 1
+       },
+       "N": {
+        "label": "NO<sub>2</sub>",
+        "size": 1.0,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "Start",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "P",
+           "P"
+          ],
+          "n": 5
+         }
+        ]
+       },
+       {
+        "title": "Later",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "P",
+           "P"
+          ],
+          "n": 3
+         },
+         {
+          "mol": [
+           "N"
+          ],
+          "n": 4
+         }
+        ]
+       },
+       {
+        "title": "Much later",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "P",
+           "P"
+          ],
+          "n": 3
+         },
+         {
+          "mol": [
+           "N"
+          ],
+          "n": 4
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "A blue pair is one N<sub>2</sub>O<sub>4</sub>: two NO<sub>2</sub> stuck together. An orange ball is one NO<sub>2</sub> on its own. (The colors are only labels.) The flask goes from 5 pairs to 3 pairs and 4 singles. Much later it still has 3 and 4. Did everything stop? No."
+   },
+   "steps": [
+    "Real N<sub>2</sub>O<sub>4</sub> is a gas with no color. If a molecule is hit hard enough, it splits into two NO<sub>2</sub>, a brown gas.",
+    "Two NO<sub>2</sub> that meet can stick together again. So this change is <b>reversible</b>: it runs both ways. We write N<sub>2</sub>O<sub>4</sub> ⇌ 2 NO<sub>2</sub>. Left to right is the <b>forward</b> reaction. Right to left is the <b>reverse</b> reaction.",
+    {
+     "say": "Seal 0.100 M N<sub>2</sub>O<sub>4</sub> in a flask. This is a <b>closed system</b>: nothing gets in or out. (Gas that got out could never turn back.) The graph shows molarity (up) against time (across). N<sub>2</sub>O<sub>4</sub> falls by 0.040 M. NO<sub>2</sub> climbs by 0.080 M, twice as much, because each N<sub>2</sub>O<sub>4</sub> makes two. Then both lines go flat. Why?",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Molarity against time, starting with only N2O4. N2O4 falls from 0.100 M and goes flat at 0.060 M. NO2 climbs from 0 and goes flat at 0.080 M at the same moment. The two lines cross long before they are flat.",
+       "xLabel": "Time",
+       "yLabel": "Molarity (M)",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 0.12,
+        "ticks": [
+         0,
+         0.02,
+         0.04,
+         0.06,
+         0.08,
+         0.1,
+         0.12
+        ]
+       },
+       "series": [
+        {
+         "name": "[N<sub>2</sub>O<sub>4</sub>]",
+         "pts": [
+          [
+           0,
+           0.1
+          ],
+          [
+           0.2,
+           0.0942
+          ],
+          [
+           0.4,
+           0.0889
+          ],
+          [
+           0.7,
+           0.0819
+          ],
+          [
+           1,
+           0.0763
+          ],
+          [
+           1.5,
+           0.0696
+          ],
+          [
+           2,
+           0.0655
+          ],
+          [
+           2.5,
+           0.0631
+          ],
+          [
+           3,
+           0.0617
+          ],
+          [
+           4,
+           0.0605
+          ],
+          [
+           5,
+           0.0602
+          ],
+          [
+           6,
+           0.06
+          ],
+          [
+           7,
+           0.06
+          ],
+          [
+           8,
+           0.06
+          ],
+          [
+           10,
+           0.06
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "[NO<sub>2</sub>]",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.2,
+           0.0116
+          ],
+          [
+           0.4,
+           0.0222
+          ],
+          [
+           0.7,
+           0.0361
+          ],
+          [
+           1,
+           0.0474
+          ],
+          [
+           1.5,
+           0.0608
+          ],
+          [
+           2,
+           0.069
+          ],
+          [
+           2.5,
+           0.0738
+          ],
+          [
+           3,
+           0.0766
+          ],
+          [
+           4,
+           0.079
+          ],
+          [
+           5,
+           0.0797
+          ],
+          [
+           6,
+           0.0799
+          ],
+          [
+           7,
+           0.08
+          ],
+          [
+           8,
+           0.08
+          ],
+          [
+           10,
+           0.08
+          ]
+         ],
+         "mode": "curve",
+         "dash": true
+        }
+       ],
+       "marks": [
+        {
+         "x": 6,
+         "y": 0.0799,
+         "text": "both flat"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "Look at the rates. At the start there is plenty of N<sub>2</sub>O<sub>4</sub>, so many molecules split each second. The forward rate is high. There is no NO<sub>2</sub> yet, so the reverse rate is zero.",
+    {
+     "say": "Soon less N<sub>2</sub>O<sub>4</sub> is left, so fewer split each second. More NO<sub>2</sub> is around, so more of them meet and join. This graph shows the two rates (up) against time. One falls and one climbs, until they are equal.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Rate against time for the same flask. The forward rate starts high and falls. The reverse rate starts at zero and climbs. They meet and then stay together as one flat line, well above zero.",
+       "xLabel": "Time",
+       "yLabel": "Rate",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 33,
+        "ticks": "none"
+       },
+       "series": [
+        {
+         "name": "Forward: N<sub>2</sub>O<sub>4</sub> splits",
+         "pts": [
+          [
+           0,
+           30.0
+          ],
+          [
+           0.2,
+           28.26
+          ],
+          [
+           0.4,
+           26.66
+          ],
+          [
+           0.7,
+           24.58
+          ],
+          [
+           1,
+           22.9
+          ],
+          [
+           1.5,
+           20.89
+          ],
+          [
+           2,
+           19.65
+          ],
+          [
+           2.5,
+           18.93
+          ],
+          [
+           3,
+           18.52
+          ],
+          [
+           4,
+           18.16
+          ],
+          [
+           5,
+           18.05
+          ],
+          [
+           6,
+           18.01
+          ],
+          [
+           7,
+           18.0
+          ],
+          [
+           8,
+           18.0
+          ],
+          [
+           10,
+           18.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "Reverse: NO<sub>2</sub> joins",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           0.2,
+           0.38
+          ],
+          [
+           0.4,
+           1.39
+          ],
+          [
+           0.7,
+           3.67
+          ],
+          [
+           1,
+           6.31
+          ],
+          [
+           1.5,
+           10.38
+          ],
+          [
+           2,
+           13.39
+          ],
+          [
+           2.5,
+           15.32
+          ],
+          [
+           3,
+           16.49
+          ],
+          [
+           4,
+           17.53
+          ],
+          [
+           5,
+           17.86
+          ],
+          [
+           6,
+           17.96
+          ],
+          [
+           7,
+           17.99
+          ],
+          [
+           8,
+           18.0
+          ],
+          [
+           10,
+           18.0
+          ]
+         ],
+         "mode": "curve",
+         "dash": true
+        }
+       ],
+       "marks": [
+        {
+         "x": 6,
+         "y": 18.01,
+         "text": "equal rates"
+        }
+       ]
+      }
+     ]
+    },
+    "From then on, N<sub>2</sub>O<sub>4</sub> forms exactly as fast as it splits. So the amounts stay the same. This is <b>equilibrium</b>. It is <b>dynamic</b>: both reactions keep going, so the rates end above zero.",
+    "From outside, nothing changes: not the color, the pressure or any concentration. N<sub>2</sub>O<sub>4</sub> and NO<sub>2</sub> are both there. Their amounts are constant, but not equal: 0.060 M and 0.080 M.",
+    "Now start from the other side: 0.200 M NO<sub>2</sub> and no N<sub>2</sub>O<sub>4</sub>. These are the same atoms, because 0.100 M N<sub>2</sub>O<sub>4</sub> can split into 0.200 M NO<sub>2</sub>. In this flask at this temperature, only one mixture of these atoms makes the two rates equal. So you end at the same 0.060 M and 0.080 M."
+   ],
+   "together": {
+    "say": "Equilibrium means equal rates, not equal amounts. On the exam, name both directions and say that their rates are equal. So there is no <b>net</b> change: one direction cancels the other.",
+    "eqs": [
+     {
+      "eq": "forward rate = reverse rate",
+      "means": "true at equilibrium, and neither rate is zero"
+     }
+    ],
+    "forms": [
+     "On a graph of concentration or partial pressure: equilibrium starts where every line goes flat, above zero",
+     "On a graph of rates: equilibrium starts where the two lines meet and stay together"
+    ]
+   },
+   "setups": [
+    {
+     "q": "2 SO<sub>2</sub> + O<sub>2</sub> ⇌ 2 SO<sub>3</sub> in a sealed tank. The table shows the partial pressures. When does it reach equilibrium? Did it go to <b>completion</b> (one reactant all used up)?",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Partial pressures in atm. At 0 min: SO2 1.00, O2 0.50, SO3 0. At 20 min: 0.40, 0.20, 0.60. At 40 min: 0.30, 0.15, 0.70. At 60 min: 0.30, 0.15, 0.70.",
+       "headers": [
+        "Time (min)",
+        "SO<sub>2</sub> (atm)",
+        "O<sub>2</sub> (atm)",
+        "SO<sub>3</sub> (atm)"
+       ],
+       "rows": [
+        [
+         "0",
+         "1.00",
+         "0.50",
+         "0"
+        ],
+        [
+         "20",
+         "0.40",
+         "0.20",
+         "0.60"
+        ],
+        [
+         "40",
+         "0.30",
+         "0.15",
+         "0.70"
+        ],
+        [
+         "60",
+         "0.30",
+         "0.15",
+         "0.70"
+        ]
+       ]
+      }
+     ],
+     "steps": [
+      "Find where nothing changes: the rows for 40 and 60 min are the same",
+      "At 20 min the numbers were still changing",
+      "SO<sub>2</sub> and O<sub>2</sub> are both still there"
+     ],
+     "answer": "It is at equilibrium by 40 min. It did not go to completion."
+    },
+    {
+     "q": "Water in a closed jar stays at the same level for months. Water in an open dish dries out. Explain.",
+     "steps": [
+      "Two directions: water <b>evaporates</b> (liquid to gas) and <b>condenses</b> (gas to liquid)",
+      "Jar: water evaporates at a steady rate. The vapor cannot leave. It builds up and condenses faster, until the two rates are equal",
+      "Dish: the vapor drifts away, so condensing never catches up"
+     ],
+     "answer": "In the jar both go on at equal rates, so there is no net change. The dish is not a closed system, so it never reaches equilibrium."
+    }
+   ],
+   "watch": [
+    "“At equilibrium the reactions stop.” No. Both go on at equal rates. Only the net change is zero.",
+    "The place where two concentration lines cross is not equilibrium. The amounts are equal for a moment, but still changing. Look for flat."
+   ],
+   "little": [
+    "Many changes are reversible. A gas dissolves in water and leaves it. An acid gives H<sup>+</sup> away and gets it back. Electrons move from one particle to another and back.",
+    "A <b>saturated</b> solution (it holds all it can) with solid salt left is at equilibrium. Ions leave the solid (dissolving) and join it again (crystallizing) at equal rates.",
+    "Is a reactant’s line flat at zero? It is used up. That is completion, not equilibrium.",
+    "Which line is which? The changes follow the coefficients, as in step 3.",
+    "No change can also mean very slow, not equilibrium. H<sub>2</sub> and O<sub>2</sub> can sit together for years, until one spark sets them off."
+   ],
+   "checks": [
+    0,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "7.1.A.1": [
+   "So this change is reversible: it runs both ways",
+   "water evaporates (liquid to gas) and condenses (gas to liquid)",
+   "A gas dissolves in water and leaves it. An acid gives H<sup>+</sup> away and gets it back. Electrons move from one particle to another and back",
+   "Ions leave the solid (dissolving) and join it again (crystallizing) at equal rates"
+  ],
+  "7.1.A.2": [
+   "nothing changes: not the color, the pressure or any concentration. N<sub>2</sub>O<sub>4</sub> and NO<sub>2</sub> are both there. Their amounts are constant, but not equal"
+  ],
+  "7.1.A.3": [
+   "both reactions keep going",
+   "Both go on at equal rates. Only the net change is zero"
+  ],
+  "7.1.A.4": [
+   "equilibrium starts where every line goes flat, above zero",
+   "On a graph of rates: equilibrium starts where the two lines meet and stay together"
+  ]
+ }
+}

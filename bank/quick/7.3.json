@@ -1,0 +1,448 @@
+{
+ "kind": "quick",
+ "topic": "7.3",
+ "big": "Divide products by reactants to get one number: at one temperature, the reaction always takes that number to the same value.",
+ "parts": [
+  {
+   "title": "One number: Q and K",
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Q against time for N2O4 ⇌ 2 NO2. Flask 1 starts at Q = 0 and climbs. Flask 2 starts at Q = 0.36 and falls. Both become flat on the same dashed line, K = 0.107.",
+      "xLabel": "Time",
+      "yLabel": "Q",
+      "x": {
+       "min": 0,
+       "max": 10,
+       "ticks": "none"
+      },
+      "y": {
+       "min": 0,
+       "max": 0.4,
+       "ticks": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4
+       ]
+      },
+      "series": [
+       {
+        "name": "Flask 1",
+        "pts": [
+         [
+          0,
+          0.0
+         ],
+         [
+          0.2,
+          0.0014
+         ],
+         [
+          0.4,
+          0.0056
+         ],
+         [
+          0.7,
+          0.0159
+         ],
+         [
+          1,
+          0.0294
+         ],
+         [
+          1.5,
+          0.053
+         ],
+         [
+          2,
+          0.0727
+         ],
+         [
+          2.5,
+          0.0864
+         ],
+         [
+          3,
+          0.095
+         ],
+         [
+          4,
+          0.103
+         ],
+         [
+          5,
+          0.1055
+         ],
+         [
+          6,
+          0.1063
+         ],
+         [
+          7,
+          0.1066
+         ],
+         [
+          8,
+          0.1066
+         ],
+         [
+          10,
+          0.1067
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "Flask 2",
+        "pts": [
+         [
+          0,
+          0.36
+         ],
+         [
+          0.2,
+          0.2709
+         ],
+         [
+          0.4,
+          0.2194
+         ],
+         [
+          0.7,
+          0.1751
+         ],
+         [
+          1,
+          0.1503
+         ],
+         [
+          1.5,
+          0.1286
+         ],
+         [
+          2,
+          0.1181
+         ],
+         [
+          2.5,
+          0.1128
+         ],
+         [
+          3,
+          0.11
+         ],
+         [
+          4,
+          0.1077
+         ],
+         [
+          5,
+          0.107
+         ],
+         [
+          6,
+          0.1068
+         ],
+         [
+          7,
+          0.1067
+         ],
+         [
+          8,
+          0.1067
+         ],
+         [
+          10,
+          0.1067
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "K = 0.107",
+        "pts": [
+         [
+          0,
+          0.1067
+         ],
+         [
+          10,
+          0.1067
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "Q is a score for a mixture: products divided by reactants. The graph shows Q (up) against time for N<sub>2</sub>O<sub>4</sub> ⇌ 2 NO<sub>2</sub>. Flask 1 starts with no NO<sub>2</sub>, so Q is 0. Flask 2 starts with a lot, so Q is high. Both end on the same number: K."
+   },
+   "steps": [
+    "The products are on top of the fraction. So it grows when products form, and it shrinks when they turn back. Its name is the <b>reaction quotient</b>, Q.",
+    "Which fraction exactly? Equal rates tell you (topic 7.2). Take H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI, and say it is one step. Forward, an H<sub>2</sub> meets an I<sub>2</sub>: rate = k<sub>f</sub>[H<sub>2</sub>][I<sub>2</sub>]. Reverse, two HI meet: rate = k<sub>r</sub>[HI]<sup>2</sup>.",
+    "At equilibrium these are equal: k<sub>r</sub>[HI]<sup>2</sup> = k<sub>f</sub>[H<sub>2</sub>][I<sub>2</sub>]. Divide both sides by k<sub>r</sub> and by [H<sub>2</sub>][I<sub>2</sub>]. So [HI]<sup>2</sup>/([H<sub>2</sub>][I<sub>2</sub>]) = k<sub>f</sub>/k<sub>r</sub>. At one temperature k<sub>f</sub>/k<sub>r</sub> is a fixed number, so the fraction is fixed too.",
+    {
+     "say": "The table shows three flasks at equilibrium, at one temperature (in M). They started very differently, so the amounts differ. But the fraction in the last column is always about 50.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Equilibrium amounts in M for three flasks. Flask 1: H2 0.0220, I2 0.0220, HI 0.156, fraction 50.3. Flask 2: H2 0.107, I2 0.00656, HI 0.187, fraction 49.8. Flask 3: H2 0.0331, I2 0.0331, HI 0.234, fraction 50.0.",
+       "headers": [
+        "[H<sub>2</sub>]",
+        "[I<sub>2</sub>]",
+        "[HI]",
+        "[HI]<sup>2</sup> ÷ ([H<sub>2</sub>][I<sub>2</sub>])"
+       ],
+       "rows": [
+        [
+         "0.0220",
+         "0.0220",
+         "0.156",
+         "50.3"
+        ],
+        [
+         "0.107",
+         "0.00656",
+         "0.187",
+         "49.8"
+        ],
+        [
+         "0.0331",
+         "0.0331",
+         "0.234",
+         "50.0"
+        ]
+       ]
+      }
+     ]
+    },
+    "That fixed number is the <b>equilibrium constant</b>, K. Q is for any moment. K is the value of Q at equilibrium. For one reaction, only a new temperature changes K.",
+    "The 2 in 2 HI became an exponent, because two HI take part. For K this works even with many steps: at equilibrium every step is tied, and together they give the same fraction. (For a rate law it works only with one single step.)",
+    "So N<sub>2</sub>O<sub>4</sub> ⇌ 2 NO<sub>2</sub> has Q = [NO<sub>2</sub>]<sup>2</sup>/[N<sub>2</sub>O<sub>4</sub>]. At equilibrium in topic 7.1, that was (0.0800)<sup>2</sup>/0.0600 = 0.107, the dashed line in the first graph."
+   ],
+   "together": {
+    "say": "Products on top, reactants below. Multiply, never add. The coefficients (a, b, c, d) become exponents. This is the <b>law of mass action</b>. Q always moves toward K.",
+    "eqs": [
+     {
+      "eq": "Q = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>)",
+      "means": "for a A + b B ⇌ c C + d D, concentrations right now, in M"
+     },
+     {
+      "eq": "at equilibrium: Q = K",
+      "means": "the same fraction, with the equilibrium concentrations"
+     }
+    ],
+    "forms": [
+     "Q &lt; K: too little product. The forward rate is greater, so Q climbs to K (net change to the right)",
+     "Q &gt; K: too much product. The reverse rate is greater, so Q falls to K (net change to the left)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "At 400°C, N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub> has K = 0.50. A flask holds 0.20 M N<sub>2</sub>, 0.50 M H<sub>2</sub> and 0.20 M NH<sub>3</sub>. Which way does it go?",
+     "steps": [
+      "Q = [NH<sub>3</sub>]<sup>2</sup>/([N<sub>2</sub>][H<sub>2</sub>]<sup>3</sup>) = (0.20)<sup>2</sup>/(0.20 × (0.50)<sup>3</sup>)",
+      "= 0.040/(0.20 × 0.125) = 0.040/0.025 = 1.6",
+      "1.6 &gt; 0.50, so Q &gt; K"
+     ],
+     "answer": "Net change in reverse. NH<sub>3</sub> breaks down until Q = 0.50."
+    },
+    {
+     "q": "At 250°C, PCl<sub>5</sub> ⇌ PCl<sub>3</sub> + Cl<sub>2</sub> has K = 0.042. A 2.0 L flask holds 0.40 mol PCl<sub>5</sub>, 0.080 mol PCl<sub>3</sub> and 0.10 mol Cl<sub>2</sub>. Which way does it go?",
+     "steps": [
+      "Moles ÷ 2.0 L: [PCl<sub>5</sub>] = 0.20 M, [PCl<sub>3</sub>] = 0.040 M, [Cl<sub>2</sub>] = 0.050 M",
+      "Q = [PCl<sub>3</sub>][Cl<sub>2</sub>]/[PCl<sub>5</sub>] = (0.040)(0.050)/0.20 = 0.010",
+      "0.010 &lt; 0.042, so Q &lt; K"
+     ],
+     "answer": "Net change forward. More PCl<sub>3</sub> and Cl<sub>2</sub> form until Q = 0.042."
+    }
+   ],
+   "watch": [
+    "The coefficient goes up as an exponent, never in front: [NH<sub>3</sub>]<sup>2</sup>, not 2[NH<sub>3</sub>].",
+    "Brackets mean moles per liter. Given moles? Divide by the liters first."
+   ],
+   "little": [
+    "No product yet means Q = 0, so the net change must be forward.",
+    "In AP Chemistry, Q and K have no units.",
+    "K<sub>c</sub> is K with concentrations (part 2 has another kind).",
+    "K does not tell you how fast."
+   ],
+   "checks": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "title": "What goes in, and which K",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes of the same size. Left: 5 gas particles. Right: 10 gas particles, twice as crowded.",
+      "atoms": {
+       "G": {
+        "label": "",
+        "size": 0.7,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "Some gas",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "G"
+          ],
+          "n": 5
+         }
+        ]
+       },
+       {
+        "title": "Twice the gas",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "G"
+          ],
+          "n": 10
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "lattice",
+      "alt": "Left: a small lump of solid, 3 by 3 particles. Right: a lump twice as big, 3 by 6 particles. The particles are packed equally close in both.",
+      "atoms": {
+       "S": {
+        "label": "",
+        "size": 1.0,
+        "tone": 1
+       }
+      },
+      "rows": [
+       "S S S . S S S S S S",
+       "S S S . S S S S S S",
+       "S S S . S S S S S S"
+      ]
+     }
+    ],
+    "say": "Put twice the gas into the same box, and it is twice as crowded. Take twice as much of a solid (blue), and you just get a bigger lump. Its particles are no closer together."
+   },
+   "steps": [
+    "Q compares how crowded the substances are: the moles in each liter. For a gas or a dissolved substance, that number changes as the reaction runs.",
+    "Twice as much solid has twice the moles, but it also fills twice the space. So the moles in each liter of solid never change. The same is true for a pure liquid. The water in a solution counts as a pure liquid too. There is so much of it that this number hardly changes.",
+    "A number that never changes cannot show how far the reaction has gone. So leave solids (s) and pure liquids (l) out of Q and K. Nothing is lost: that fixed number is already inside the value of K. Only gases (g) and dissolved substances (aq) go in.",
+    "Example: CaCO<sub>3</sub>(s) ⇌ CaO(s) + CO<sub>2</sub>(g). Cross out the two solids. Only CO<sub>2</sub> is left, so K = [CO<sub>2</sub>].",
+    "For a gas, pressure also tells you how crowded it is. In P = (n/V)RT (topic 3.4), n/V is the concentration. At one temperature, twice the concentration means twice the pressure.",
+    "So for gases you may put partial pressures in the fraction. Then we write Q<sub>p</sub> and K<sub>p</sub>. With concentrations we write Q<sub>c</sub> and K<sub>c</sub>.",
+    {
+     "say": "The table shows the N<sub>2</sub>O<sub>4</sub> flask of topic 7.1 at 343 K, both ways. Different numbers go in, so K<sub>c</sub> and K<sub>p</sub> come out different. Both are right.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "The same flask two ways. In M: N2O4 0.0600, NO2 0.0800, Kc = 0.107. In atm: N2O4 1.69, NO2 2.25, Kp = 3.00.",
+       "headers": [
+        "Unit",
+        "N<sub>2</sub>O<sub>4</sub>",
+        "NO<sub>2</sub>",
+        "NO<sub>2</sub> squared ÷ N<sub>2</sub>O<sub>4</sub>"
+       ],
+       "rows": [
+        [
+         "M",
+         "0.0600",
+         "0.0800",
+         "K<sub>c</sub> = 0.107"
+        ],
+        [
+         "atm",
+         "1.69",
+         "2.25",
+         "K<sub>p</sub> = 3.00"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "First cross out every (s) and (l). Then use the numbers that match the K in the question.",
+    "eqs": [
+     {
+      "eq": "K<sub>p</sub> = (P<sub>C</sub>)<sup>c</sup>(P<sub>D</sub>)<sup>d</sup> / ((P<sub>A</sub>)<sup>a</sup>(P<sub>B</sub>)<sup>b</sup>)",
+      "means": "P = partial pressure in atm at equilibrium, gases only. Q<sub>p</sub> is the same fraction at any moment"
+     }
+    ],
+    "forms": [
+     "Given M, or moles and liters: use K<sub>c</sub>",
+     "Given atm: use K<sub>p</sub>",
+     "Only solids or liquids on the product side: write 1 on top"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Write K<sub>p</sub> for 3 Fe(s) + 4 H<sub>2</sub>O(g) ⇌ Fe<sub>3</sub>O<sub>4</sub>(s) + 4 H<sub>2</sub>(g).",
+     "steps": [
+      "Fe and Fe<sub>3</sub>O<sub>4</sub> are solids: cross them out",
+      "Here H<sub>2</sub>O is a gas, so it stays. Both 4s become exponents"
+     ],
+     "answer": "K<sub>p</sub> = (P<sub>H<sub>2</sub></sub>)<sup>4</sup>/(P<sub>H<sub>2</sub>O</sub>)<sup>4</sup>"
+    },
+    {
+     "q": "At 1000 K, C(s) + H<sub>2</sub>O(g) ⇌ CO(g) + H<sub>2</sub>(g) has K<sub>p</sub> = 2.5. A tank holds solid C, 2.0 atm H<sub>2</sub>O, 1.0 atm CO and 1.0 atm H<sub>2</sub>. Which way does it go?",
+     "steps": [
+      "C is a solid, so Q<sub>p</sub> = (P<sub>CO</sub>)(P<sub>H<sub>2</sub></sub>)/P<sub>H<sub>2</sub>O</sub>",
+      "Q<sub>p</sub> = (1.0)(1.0)/2.0 = 0.50, less than 2.5"
+     ],
+     "answer": "Net change forward, until Q<sub>p</sub> = 2.5."
+    },
+    {
+     "q": "CaCO<sub>3</sub>(s), CaO(s) and CO<sub>2</sub>(g) are at equilibrium in a sealed tank. You add more CaCO<sub>3</sub> at the same temperature. Does the pressure of CO<sub>2</sub> rise? Justify.",
+     "steps": [
+      "K<sub>p</sub> = P<sub>CO<sub>2</sub></sub>. The solids are not in it"
+     ],
+     "answer": "No. Q<sub>p</sub> still equals K<sub>p</sub>, so there is no net change and the pressure stays the same."
+    }
+   ],
+   "watch": [
+    "Water is out as H<sub>2</sub>O(l), but in as H<sub>2</sub>O(g). Look at the state symbol.",
+    "Never mix brackets and pressures in one fraction. Compare Q<sub>p</sub> only with K<sub>p</sub>, and Q<sub>c</sub> only with K<sub>c</sub>."
+   ],
+   "little": [
+    "You never have to turn K<sub>c</sub> into K<sub>p</sub> on the exam.",
+    "K<sub>c</sub> and K<sub>p</sub> are equal only when both sides have the same moles of gas. (Each P is concentration × RT, and then the RTs cancel.)",
+    "Ions in water have no partial pressure. So a reaction in solution has a K<sub>c</sub>, not a K<sub>p</sub>.",
+    "A solid forms: Pb<sup>2+</sup>(aq) + 2 Cl<sup>−</sup>(aq) ⇌ PbCl<sub>2</sub>(s) has K<sub>c</sub> = 1/([Pb<sup>2+</sup>][Cl<sup>−</sup>]<sup>2</sup>).",
+    "The solids must still be there, or there is no equilibrium.",
+    "Spectator ions stay out too: use the net ionic equation."
+   ],
+   "checks": [
+    1,
+    3,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "7.3.A.1": [
+   "Q is for any moment. K is the value of Q at equilibrium",
+   "Products on top, reactants below. Multiply, never add. The coefficients (a, b, c, d) become exponents",
+   "Q always moves toward K",
+   "for gases you may put partial pressures in the fraction. Then we write Q<sub>p</sub> and K<sub>p</sub>. With concentrations we write Q<sub>c</sub> and K<sub>c</sub>"
+  ],
+  "7.3.A.2": [
+   "the moles in each liter of solid never change. The same is true for a pure liquid",
+   "leave solids (s) and pure liquids (l) out of Q and K"
+  ]
+ }
+}

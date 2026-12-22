@@ -1,0 +1,251 @@
+{
+ "kind": "quick",
+ "topic": "7.6",
+ "big": "K belongs to the equation you write: write the same reaction another way, and K changes by a simple rule.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "One settled 1.00 L flask with 4 blue pairs, each one N2O4, and 2 single orange balls, each one NO2.",
+      "atoms": {
+       "P": {
+        "label": "",
+        "size": 0.75,
+        "tone": 1
+       },
+       "N": {
+        "label": "",
+        "size": 0.75,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "1.00 L, settled",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "P",
+           "P"
+          ],
+          "n": 4
+         },
+         {
+          "mol": [
+           "N"
+          ],
+          "n": 2
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "table",
+      "alt": "Four ways to write the same flask. N2O4 ⇌ 2 NO2: K = 0.20^2/0.40 = 0.10. Turned around, 2 NO2 ⇌ N2O4: K = 0.40/0.20^2 = 10. Doubled, 2 N2O4 ⇌ 4 NO2: K = 0.20^4/0.40^2 = 0.010. Halved, ½ N2O4 ⇌ NO2: K = 0.20/√0.40 = 0.32.",
+      "headers": [
+       "Equation",
+       "K"
+      ],
+      "rows": [
+       [
+        "N<sub>2</sub>O<sub>4</sub> ⇌ 2 NO<sub>2</sub>",
+        "0.20<sup>2</sup>/0.40 = 0.10"
+       ],
+       [
+        "2 NO<sub>2</sub> ⇌ N<sub>2</sub>O<sub>4</sub>",
+        "0.40/0.20<sup>2</sup> = 10"
+       ],
+       [
+        "2 N<sub>2</sub>O<sub>4</sub> ⇌ 4 NO<sub>2</sub>",
+        "0.20<sup>4</sup>/0.40<sup>2</sup> = 0.010"
+       ],
+       [
+        "½ N<sub>2</sub>O<sub>4</sub> ⇌ NO<sub>2</sub>",
+        "0.20/√0.40 = 0.32"
+       ]
+      ]
+     }
+    ],
+    "say": "This is one flask at equilibrium, a bit cooler than in topic 7.4 (there K was 0.107). Each blue pair (N<sub>2</sub>O<sub>4</sub>) and each orange ball (NO<sub>2</sub>) is 0.10 mol. So [N<sub>2</sub>O<sub>4</sub>] = 0.40 M and [NO<sub>2</sub>] = 0.20 M. The table writes the reaction in four ways. All are right, but each gives a different K."
+   },
+   "steps": [
+    "Why? The equation tells you how to build K (topic 7.3): products on top, coefficients as exponents. Write it another way, and you build another fraction. The gases in the flask did not change.",
+    "Turn the equation around. Now N<sub>2</sub>O<sub>4</sub> is the product, so it goes on top. Top and bottom swap places. So the new K is 1/K, here 1/0.10 = 10. Both say the same: more N<sub>2</sub>O<sub>4</sub> than NO<sub>2</sub>.",
+    "Double the equation. Each coefficient doubles, so each exponent doubles: [NO<sub>2</sub>]<sup>4</sup>/[N<sub>2</sub>O<sub>4</sub>]<sup>2</sup>. That is the old fraction times itself. So the new K is K<sup>2</sup>, here 0.10<sup>2</sup> = 0.010.",
+    "Halve the equation, and each exponent is halved: 2 becomes 1, and 1 becomes ½. A power of ½ is a square root. So the new K is √K, here √0.10 = 0.32. In general: multiply all coefficients by n, and K becomes K<sup>n</sup>.",
+    {
+     "say": "Many reactions go in steps. Step 1: A ⇌ B, K<sub>1</sub> = [B]/[A] = 2. Step 2: B ⇌ C, K<sub>2</sub> = [C]/[B] = 3. Look at the box, at equilibrium: 2 B for each A, and 3 C for each B. So there are 2 × 3 = 6 C for each A.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "One settled box with 1 A, 2 B and 6 C.",
+       "atoms": {
+        "A": {
+         "label": "A",
+         "size": 0.9,
+         "tone": 1
+        },
+        "B": {
+         "label": "B",
+         "size": 0.9,
+         "tone": 2
+        },
+        "C": {
+         "label": "C",
+         "size": 0.9,
+         "tone": 3
+        }
+       },
+       "boxes": [
+        {
+         "title": "1 A, 2 B, 6 C",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "A"
+           ],
+           "n": 1
+          },
+          {
+           "mol": [
+            "B"
+           ],
+           "n": 2
+          },
+          {
+           "mol": [
+            "C"
+           ],
+           "n": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "Add the two equations, left to left and right to right: A + B ⇌ B + C. B is on both sides, so it cancels: A ⇌ C. Multiply the fractions, and B cancels too: [B]/[A] × [C]/[B] = [C]/[A]. So when you add equations, you multiply their K values.",
+    {
+     "say": "Hess’s law (topic 6.9) uses the same moves: turn around, double or halve, and add. You stop at the <b>target</b>, the equation you want. But K follows other rules than ΔH.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "ΔH compared with K. Turn around: ΔH changes its sign, K becomes 1/K. Double: ΔH × 2, K squared. Add: ΔH values add, K values multiply.",
+       "headers": [
+        "You…",
+        "ΔH",
+        "K"
+       ],
+       "rows": [
+        [
+         "turn it around",
+         "−ΔH",
+         "1/K"
+        ],
+        [
+         "double it",
+         "2 × ΔH",
+         "K<sup>2</sup>"
+        ],
+        [
+         "add equations",
+         "add them",
+         "multiply them"
+        ]
+       ]
+      }
+     ]
+    },
+    "Q is built like K, only with the amounts you have right now. So Q follows the same rules. Say X ⇌ Y has K = 4 and Q = 0.5. Q &lt; K, so more Y forms. Turned around, K′ = 0.25 and Q′ = 2 (′ means new). Now Q′ &gt; K′, so Y ⇌ X runs in reverse, from X to Y. Again more Y."
+   ],
+   "together": {
+    "say": "All rules come from the fraction: swap it, raise it to a power, or multiply two of them.",
+    "eqs": [
+     {
+      "eq": "K′ = 1/K",
+      "means": "the equation is turned around"
+     },
+     {
+      "eq": "K′ = K<sup>n</sup>",
+      "means": "all coefficients × n: K<sup>2</sup> for double, √K for half"
+     },
+     {
+      "eq": "K = K<sub>1</sub> × K<sub>2</sub>",
+      "means": "equations added; all K at the same temperature"
+     }
+    ],
+    "forms": [
+     "Turned around and halved: 1/√K",
+     "Turned around and doubled: 1/K<sup>2</sup>",
+     "Find a missing step: K<sub>2</sub> = K/K<sub>1</sub>"
+    ]
+   },
+   "setups": [
+    {
+     "q": "2 SO<sub>2</sub> + O<sub>2</sub> ⇌ 2 SO<sub>3</sub> has K = 280. Find K for SO<sub>3</sub> ⇌ SO<sub>2</sub> + ½ O<sub>2</sub> at the same temperature.",
+     "steps": [
+      "SO<sub>3</sub> is now on the left: turned around, so 1/K",
+      "2 SO<sub>3</sub> became 1 SO<sub>3</sub>: halved, so take the square root"
+     ],
+     "answer": "K′ = 1/√280 = 1/16.7 = 0.060"
+    },
+    {
+     "q": "Find K for the target 2 SO<sub>2</sub> + 2 NO<sub>2</sub> ⇌ 2 SO<sub>3</sub> + 2 NO.<br>(1) SO<sub>2</sub> + ½ O<sub>2</sub> ⇌ SO<sub>3</sub>, K<sub>1</sub> = 17<br>(2) 2 NO + O<sub>2</sub> ⇌ 2 NO<sub>2</sub>, K<sub>2</sub> = 1.2",
+     "steps": [
+      "You need 2 SO<sub>2</sub>, so double (1): 2 SO<sub>2</sub> + O<sub>2</sub> ⇌ 2 SO<sub>3</sub>, K = 17<sup>2</sup> = 289",
+      "You need NO<sub>2</sub> on the left, so turn (2) around: 2 NO<sub>2</sub> ⇌ 2 NO + O<sub>2</sub>, K = 1/1.2",
+      "Add: one has O<sub>2</sub> on the left, one on the right, so it cancels. The target remains"
+     ],
+     "answer": "K = 289 × 1/1.2 = 240 (two significant figures)"
+    },
+    {
+     "q": "Step 1: 2 NO ⇌ N<sub>2</sub>O<sub>2</sub>. Step 2: N<sub>2</sub>O<sub>2</sub> + O<sub>2</sub> ⇌ 2 NO<sub>2</sub>. Write K for the <b>overall</b> reaction (all steps added), using the K of each step.",
+     "steps": [
+      "K<sub>1</sub> = [N<sub>2</sub>O<sub>2</sub>]/[NO]<sup>2</sup> and K<sub>2</sub> = [NO<sub>2</sub>]<sup>2</sup>/([N<sub>2</sub>O<sub>2</sub>][O<sub>2</sub>])",
+      "Multiply. [N<sub>2</sub>O<sub>2</sub>] is on top in K<sub>1</sub> and below in K<sub>2</sub>, so it cancels"
+     ],
+     "answer": "K = K<sub>1</sub> × K<sub>2</sub> = [NO<sub>2</sub>]<sup>2</sup>/([NO]<sup>2</sup>[O<sub>2</sub>]), just what 2 NO + O<sub>2</sub> ⇌ 2 NO<sub>2</sub> gives."
+    }
+   ],
+   "watch": [
+    "Turned around is never −K, doubled is never 2K, and halved is never K/2. K is always positive, and coefficients are exponents.",
+    "Add equations, but never add their K values. Multiply them.",
+    "Never compare Q for one equation with K for another. Make them match first."
+   ],
+   "little": [
+    "Q and K change by the same rule. So a mixture at equilibrium (Q = K) is still at equilibrium, whatever you write.",
+    "N<sub>2</sub>O<sub>2</sub> in the last example is an <b>intermediate</b> (topic 5.7). It never shows up in the overall K.",
+    "The rules work for K<sub>c</sub>, K<sub>p</sub> and every other K. Do not mix K<sub>c</sub> and K<sub>p</sub>.",
+    "To subtract an equation, turn it around and add it. So divide by its K."
+   ],
+   "checks": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "7.6.A.1": [
+   "Top and bottom swap places. So the new K is 1/K",
+   "the equation is turned around"
+  ],
+  "7.6.A.2": [
+   "multiply all coefficients by n, and K becomes Kn",
+   "That is the old fraction times itself. So the new K is K2"
+  ],
+  "7.6.A.3": [
+   "So when you add equations, you multiply their K values",
+   "equations added; all K at the same temperature"
+  ],
+  "7.6.A.4": [
+   "Q is built like K, only with the amounts you have right now. So Q follows the same rules"
+  ]
+ }
+}

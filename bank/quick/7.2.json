@@ -1,0 +1,543 @@
+{
+ "kind": "quick",
+ "topic": "7.2",
+ "big": "The faster direction wins, but winning slows it down, until both directions tie.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes with 40 particles each. Left: 20 A and 20 B; each second 6 A change into B and 2 B change back. Right: 10 A and 30 B; each second 3 change each way.",
+      "atoms": {
+       "A": {
+        "label": "A",
+        "size": 0.75,
+        "tone": 1
+       },
+       "B": {
+        "label": "B",
+        "size": 0.75,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "20 A, 20 B: 6 → and 2 ←",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 20
+         },
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 20
+         }
+        ]
+       },
+       {
+        "title": "10 A, 30 B: 3 → and 3 ←",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 10
+         },
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 30
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "A turns into B, and B turns back into A. Here, 3 of every 10 A change each second, but only 1 of every 10 B. Left: 6 A change and 2 B change back, so B grows. Right: 3 change each way. That is a tie."
+   },
+   "steps": [
+    "A reversible reaction is two reactions in one flask, each with its own rate. With more A, more A change each second. With more B, more B change back.",
+    "You only see the difference between the two: the <b>net</b> change. In the left box, 6 B are made and 2 are lost each second: 4 more B. So the faster reaction decides the direction, but the slower one still runs.",
+    {
+     "say": "The table shows how many change each second in four mixtures. (The rows are not one second apart.) Start with only A (first row). A is used up, so the forward rate falls: 12, 6, 3. B builds up, so the reverse rate climbs: 0, 2, 3. Then they tie: equilibrium. Start with only B (last row), and you reach the same tie from the other side.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Four mixtures of 40 particles. 40 A and 0 B: 12 change forward, 0 back, net 12 more B. 20 A and 20 B: 6 forward, 2 back, net 4 more B. 10 A and 30 B: 3 forward, 3 back, no net change. 0 A and 40 B: 0 forward, 4 back, net 4 more A.",
+       "headers": [
+        "A, B",
+        "A → B",
+        "B → A",
+        "Net change"
+       ],
+       "rows": [
+        [
+         "40, 0",
+         "12",
+         "0",
+         "+12 B"
+        ],
+        [
+         "20, 20",
+         "6",
+         "2",
+         "+4 B"
+        ],
+        [
+         "10, 30",
+         "3",
+         "3",
+         "0"
+        ],
+        [
+         "0, 40",
+         "0",
+         "4",
+         "+4 A"
+        ]
+       ]
+      }
+     ]
+    },
+    "Why is the tie at 10 and 30, not at 20 and 20? A single B changes back only a third as often as an A changes. So it takes three times as many B to keep up.",
+    "“3 of every 10 each second” is a rate constant: k<sub>f</sub> = 0.30 s<sup>−1</sup> (f for forward). For the reverse, k<sub>r</sub> = 0.10 s<sup>−1</sup>. This change is one single step (elementary, topic 5.4), so forward rate = k<sub>f</sub>[A] and reverse rate = k<sub>r</sub>[B]. The box keeps its size, so here we can count particles in place of [A] and [B].",
+    "At the tie, k<sub>f</sub>[A] = k<sub>r</sub>[B]. Divide both sides by k<sub>r</sub> and by [A]: [B]/[A] = k<sub>f</sub>/k<sub>r</sub> = 0.30/0.10 = 3. At this temperature, the ratio at equilibrium is always 3.",
+    "Now upset the tie: add 40 A to the right box. That makes 10 + 40 = 50 A. The forward rate jumps at once: 0.30 × 50 = 15. The reverse rate is still 3, because there is no extra B yet. So the net change makes B.",
+    {
+     "say": "The graph shows both rates (up) against time (across). The forward rate falls and the reverse rate climbs, until both are 6. The ratio is 3 again: 60 B to 20 A.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Rates against time. For the first 5 s both rates are 3 per second. At 5 s, 40 A are added: the forward rate jumps to 15 and then falls, while the reverse rate climbs slowly from 3. They meet at 6 per second and stay together.",
+       "xLabel": "Time (s)",
+       "yLabel": "Particles each second",
+       "x": {
+        "min": 0,
+        "max": 20,
+        "ticks": [
+         0,
+         5,
+         10,
+         15,
+         20
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 16,
+        "ticks": [
+         0,
+         3,
+         6,
+         9,
+         12,
+         15
+        ]
+       },
+       "series": [
+        {
+         "name": "Forward: A → B",
+         "pts": [
+          [
+           0,
+           3
+          ],
+          [
+           5,
+           3
+          ],
+          [
+           5,
+           15
+          ],
+          [
+           5.25,
+           14.144
+          ],
+          [
+           5.5,
+           13.369
+          ],
+          [
+           5.75,
+           12.667
+          ],
+          [
+           6.0,
+           12.033
+          ],
+          [
+           6.25,
+           11.459
+          ],
+          [
+           6.5,
+           10.939
+          ],
+          [
+           6.75,
+           10.469
+          ],
+          [
+           7.0,
+           10.044
+          ],
+          [
+           7.25,
+           9.659
+          ],
+          [
+           7.5,
+           9.311
+          ],
+          [
+           7.75,
+           8.996
+          ],
+          [
+           8.0,
+           8.711
+          ],
+          [
+           8.25,
+           8.453
+          ],
+          [
+           8.5,
+           8.219
+          ],
+          [
+           8.75,
+           8.008
+          ],
+          [
+           9.0,
+           7.817
+          ],
+          [
+           9.25,
+           7.644
+          ],
+          [
+           9.5,
+           7.488
+          ],
+          [
+           9.75,
+           7.346
+          ],
+          [
+           10.0,
+           7.218
+          ],
+          [
+           10.25,
+           7.102
+          ],
+          [
+           10.5,
+           6.997
+          ],
+          [
+           10.75,
+           6.902
+          ],
+          [
+           11.0,
+           6.816
+          ],
+          [
+           11.5,
+           6.668
+          ],
+          [
+           12,
+           6.547
+          ],
+          [
+           12.5,
+           6.448
+          ],
+          [
+           13,
+           6.367
+          ],
+          [
+           14,
+           6.246
+          ],
+          [
+           15,
+           6.165
+          ],
+          [
+           16,
+           6.11
+          ],
+          [
+           17,
+           6.074
+          ],
+          [
+           18,
+           6.05
+          ],
+          [
+           19,
+           6.033
+          ],
+          [
+           20,
+           6.022
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "Reverse: B → A",
+         "pts": [
+          [
+           0,
+           3
+          ],
+          [
+           5,
+           3
+          ],
+          [
+           5.25,
+           3.285
+          ],
+          [
+           5.5,
+           3.544
+          ],
+          [
+           5.75,
+           3.778
+          ],
+          [
+           6.0,
+           3.989
+          ],
+          [
+           6.25,
+           4.18
+          ],
+          [
+           6.5,
+           4.354
+          ],
+          [
+           6.75,
+           4.51
+          ],
+          [
+           7.0,
+           4.652
+          ],
+          [
+           7.25,
+           4.78
+          ],
+          [
+           7.5,
+           4.896
+          ],
+          [
+           7.75,
+           5.001
+          ],
+          [
+           8.0,
+           5.096
+          ],
+          [
+           8.25,
+           5.182
+          ],
+          [
+           8.5,
+           5.26
+          ],
+          [
+           8.75,
+           5.331
+          ],
+          [
+           9.0,
+           5.394
+          ],
+          [
+           9.25,
+           5.452
+          ],
+          [
+           9.5,
+           5.504
+          ],
+          [
+           9.75,
+           5.551
+          ],
+          [
+           10.0,
+           5.594
+          ],
+          [
+           10.25,
+           5.633
+          ],
+          [
+           10.5,
+           5.668
+          ],
+          [
+           10.75,
+           5.699
+          ],
+          [
+           11.0,
+           5.728
+          ],
+          [
+           11.5,
+           5.777
+          ],
+          [
+           12,
+           5.818
+          ],
+          [
+           12.5,
+           5.851
+          ],
+          [
+           13,
+           5.878
+          ],
+          [
+           14,
+           5.918
+          ],
+          [
+           15,
+           5.945
+          ],
+          [
+           16,
+           5.963
+          ],
+          [
+           17,
+           5.975
+          ],
+          [
+           18,
+           5.983
+          ],
+          [
+           19,
+           5.989
+          ],
+          [
+           20,
+           5.993
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "marks": [
+        {
+         "x": 5,
+         "y": 15,
+         "text": "40 A added"
+        },
+        {
+         "x": 18,
+         "y": 6,
+         "text": "equal"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "To explain a change, first say which rate is greater, then which way the net change goes. “It shifts right” (toward the products) alone does not earn the point.",
+    "eqs": [
+     {
+      "eq": "net change = forward rate − reverse rate",
+      "means": "both at the same moment"
+     }
+    ],
+    "forms": [
+     "Forward rate greater: net change of reactants into products",
+     "Reverse rate greater: net change of products into reactants",
+     "Rates equal: no net change, so it is at equilibrium",
+     "One step A ⇌ B at equilibrium: [B]/[A] = k<sub>f</sub>/k<sub>r</sub>"
+    ]
+   },
+   "setups": [
+    {
+     "q": "At one moment, NH<sub>3</sub> forms at 0.012 M/s and breaks down at 0.020 M/s. What happens to [NH<sub>3</sub>]?",
+     "steps": [
+      "Net = 0.012 − 0.020 = −0.008 M/s"
+     ],
+     "answer": "At this moment [NH<sub>3</sub>] is falling by 0.008 M per second: it breaks down faster than it forms."
+    },
+    {
+     "q": "2 A ⇌ A<sub>2</sub> takes one step each way. k<sub>f</sub> = 0.50 M<sup>−1</sup>·s<sup>−1</sup> and k<sub>r</sub> = 0.20 s<sup>−1</sup>. Now [A] = 0.40 M and [A<sub>2</sub>] = 0.50 M. Which way does it go?",
+     "steps": [
+      "Two A must meet: forward rate = k<sub>f</sub>[A]<sup>2</sup> = 0.50 × (0.40)<sup>2</sup> = 0.080 M/s",
+      "One A<sub>2</sub> splits: reverse rate = k<sub>r</sub>[A<sub>2</sub>] = 0.20 × 0.50 = 0.10 M/s"
+     ],
+     "answer": "The reverse rate is greater. So A<sub>2</sub> turns into A (net) until the rates are equal."
+    },
+    {
+     "q": "N<sub>2</sub>O<sub>4</sub> ⇌ 2 NO<sub>2</sub> is at equilibrium. Only NO<sub>2</sub> is brown. You add more NO<sub>2</sub>. The gas gets darker at once, then fades part of the way back. Explain the fading.",
+     "steps": [
+      "More NO<sub>2</sub>, so more of them meet each second: the reverse rate jumps",
+      "The forward rate has not changed yet, so the reverse rate is greater"
+     ],
+     "answer": "The net change turns NO<sub>2</sub> into N<sub>2</sub>O<sub>4</sub>, so the brown fades. It stops when the two rates are equal again."
+    }
+   ],
+   "watch": [
+    "Compare rates, not rate constants. In every row of the table k<sub>f</sub> is bigger than k<sub>r</sub>, but in the last row reverse wins.",
+    "Equal amounts do not mean a tie. Only equal rates do."
+   ],
+   "little": [
+    "Take product away, and the reverse rate drops at once. Now the forward rate is greater, so more product forms.",
+    "On a concentration graph, a climbing line means that substance forms faster than it is used up. Flat means equal rates.",
+    "A catalyst makes both rates bigger by the same factor. The tie comes sooner, at the same amounts.",
+    "Heat makes both rates bigger, but almost never by the same factor. So the tie moves to different amounts."
+   ],
+   "checks": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "7.2.A.1": [
+   "So the faster reaction decides the direction",
+   "Forward rate greater: net change of reactants into products",
+   "Reverse rate greater: net change of products into reactants",
+   "Rates equal: no net change, so it is at equilibrium"
+  ]
+ }
+}

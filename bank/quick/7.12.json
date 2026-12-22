@@ -1,0 +1,301 @@
+{
+ "kind": "quick",
+ "topic": "7.12",
+ "big": "If one of a salt’s ions is in the water first, less of the salt can dissolve.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two saturated AgCl solutions of the same size; water is not drawn. In pure water: 3 Ag+ and 3 Cl−. In NaCl solution: 1 Ag+, 9 Cl− and 8 Na+.",
+      "atoms": {
+       "Ag": {
+        "label": "Ag<sup>+</sup>",
+        "size": 1.0,
+        "tone": 1
+       },
+       "Cl": {
+        "label": "Cl<sup>−</sup>",
+        "size": 1.0,
+        "tone": 2
+       },
+       "Na": {
+        "label": "Na<sup>+</sup>",
+        "size": 0.9,
+        "tone": 6
+       }
+      },
+      "boxes": [
+       {
+        "title": "AgCl in pure water",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "Ag"
+          ],
+          "n": 3
+         },
+         {
+          "mol": [
+           "Cl"
+          ],
+          "n": 3
+         }
+        ]
+       },
+       {
+        "title": "AgCl in NaCl solution",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "Ag"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "Cl"
+          ],
+          "n": 9
+         },
+         {
+          "mol": [
+           "Na"
+          ],
+          "n": 8
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "The boxes are the same size, and both are saturated (full): no more AgCl can dissolve. (Water is not drawn.) Multiply Ag<sup>+</sup> by Cl<sup>−</sup>. Left: 3 × 3 = 9. Right: 1 × 9 = 9. Same limit, but 8 of the Cl<sup>−</sup> came from NaCl. So only 1 AgCl fits instead of 3."
+   },
+   "steps": [
+    "NaCl brings Cl<sup>−</sup>, and AgCl is made of Cl<sup>−</sup> too. An ion that the salt shares with the solution is a <b>common ion</b>. The Na<sup>+</sup> is not in AgCl, so it is only a spectator (topic 4.2).",
+    "AgCl(s) ⇌ Ag<sup>+</sup> + Cl<sup>−</sup>. With more Cl<sup>−</sup> in the water, more ions hit the solid and stick to it again. In the words of topic 7.9: Cl<sup>−</sup> is a product. Add a product, and the reaction shifts back to the solid.",
+    {
+     "say": "So less salt dissolves. This is the <b>common-ion effect</b>. The graph shows it for AgCl, worked out from K<sub>sp</sub>. Across: the Cl<sup>−</sup> that was there first. Up: the molar solubility s (topic 7.11). More Cl<sup>−</sup>, less AgCl.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Molar solubility of AgCl (up) against Cl− that is already in the water (across), both in 10^−5 M, worked out from Ksp. It falls from 1.34 with no Cl− to 0.67 at 2, 0.41 at 4 and 0.18 at 10.",
+       "xLabel": "Cl<sup>−</sup> already there (10<sup>−5</sup> M)",
+       "yLabel": "s of AgCl (10<sup>−5</sup> M)",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1.5,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           1.3416
+          ],
+          [
+           0.25,
+           1.2225
+          ],
+          [
+           0.5,
+           1.1147
+          ],
+          [
+           0.75,
+           1.0181
+          ],
+          [
+           1,
+           0.9318
+          ],
+          [
+           1.5,
+           0.787
+          ],
+          [
+           2,
+           0.6733
+          ],
+          [
+           2.5,
+           0.5837
+          ],
+          [
+           3,
+           0.5125
+          ],
+          [
+           4,
+           0.4083
+          ],
+          [
+           5,
+           0.3373
+          ],
+          [
+           6,
+           0.2863
+          ],
+          [
+           7,
+           0.2483
+          ],
+          [
+           8,
+           0.219
+          ],
+          [
+           9,
+           0.1957
+          ],
+          [
+           10,
+           0.1769
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 0,
+         "y": 1.34,
+         "text": "pure water"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "K<sub>sp</sub> itself does not change. Only temperature changes K. The product [Ag<sup>+</sup>][Cl<sup>−</sup>] still has to end at 1.8 × 10<sup>−10</sup>. If one ion is plentiful, the other must be rare.",
+    {
+     "say": "How rare? Take 0.10 M NaCl, far past the right edge of the graph. Now the ICE table does not start at 0 for Cl<sup>−</sup>.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "AgCl dissolving in 0.10 M NaCl. Initial: Ag+ 0, Cl− 0.10. Change: Ag+ plus s, Cl− plus s. Equilibrium: Ag+ s, Cl− 0.10 plus s.",
+       "headers": [
+        "in M",
+        "Ag<sup>+</sup>",
+        "Cl<sup>−</sup>"
+       ],
+       "rows": [
+        [
+         "<b>I</b>nitial",
+         "0",
+         "0.10"
+        ],
+        [
+         "<b>C</b>hange",
+         "+s",
+         "+s"
+        ],
+        [
+         "<b>E</b>quilibrium",
+         "s",
+         "0.10 + s"
+        ]
+       ]
+      }
+     ]
+    },
+    "Put in the last row: K<sub>sp</sub> = (s)(0.10 + s) = 1.8 × 10<sup>−10</sup>. In pure water, s was only 1.3 × 10<sup>−5</sup> M, and now it is even less. Next to 0.10 that is nothing, so 0.10 + s ≈ 0.10. This is the small-x shortcut of topic 7.7.",
+    "Now it is easy: s × 0.10 = 1.8 × 10<sup>−10</sup>. Divide by 0.10: s = 1.8 × 10<sup>−9</sup> M. 5% of 0.10 is 0.005, and s is far less, so the shortcut was fine (the 5% test). In pure water, s is over 7000 times larger."
+   ],
+   "together": {
+    "say": "AgCl adds almost no Cl<sup>−</sup>. So nearly all the Cl<sup>−</sup> comes from the NaCl. Call that concentration C. Put C into K<sub>sp</sub> and solve for s.",
+    "eqs": [
+     {
+      "eq": "K<sub>sp</sub> ≈ s × C",
+      "means": "one of each ion, such as AgCl or BaSO<sub>4</sub>. C = the common ion, in M"
+     },
+     {
+      "eq": "K<sub>sp</sub> ≈ s × C<sup>2</sup>",
+      "means": "CaF<sub>2</sub> in NaF: [Ca<sup>2+</sup>] = s, and [F<sup>−</sup>] = C is squared, as always"
+     }
+    ],
+    "forms": [
+     "AgCl in NaCl: s = K<sub>sp</sub>/C",
+     "CaF<sub>2</sub> in NaF: s = K<sub>sp</sub>/C<sup>2</sup>",
+     "Know s and C? Multiply to get K<sub>sp</sub>: s × C for AgCl in NaCl, s × C<sup>2</sup> for CaF<sub>2</sub> in NaF"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Find the molar solubility of AgCl in 0.020 M CaCl<sub>2</sub>.",
+     "steps": [
+      "Each CaCl<sub>2</sub> gives 2 Cl<sup>−</sup>, so C = 2 × 0.020 = 0.040 M",
+      "s = K<sub>sp</sub>/C = 1.8 × 10<sup>−10</sup>/0.040"
+     ],
+     "answer": "s = 4.5 × 10<sup>−9</sup> M"
+    },
+    {
+     "q": "Find the molar solubility of CaF<sub>2</sub> (K<sub>sp</sub> = 3.9 × 10<sup>−11</sup>) in 0.10 M NaF.",
+     "steps": [
+      "Each NaF gives one F<sup>−</sup>, so C = 0.10 M",
+      "CaF<sub>2</sub> adds 2s more, but that is tiny: 0.10 + 2s ≈ 0.10",
+      "K<sub>sp</sub> = [Ca<sup>2+</sup>][F<sup>−</sup>]<sup>2</sup> = s(0.10)<sup>2</sup>, so s = 3.9 × 10<sup>−11</sup>/0.010"
+     ],
+     "answer": "s = 3.9 × 10<sup>−9</sup> M. In pure water it is 2.1 × 10<sup>−4</sup> M."
+    },
+    {
+     "q": "NaCl is stirred into a saturated AgCl solution with solid AgCl at the bottom. What do you see? Explain with Q and K<sub>sp</sub>.",
+     "steps": [
+      "Before: Q = K<sub>sp</sub>",
+      "[Cl<sup>−</sup>] goes up, so Q goes up. K<sub>sp</sub> stays the same: Q &gt; K<sub>sp</sub>",
+      "Ag<sup>+</sup> and Cl<sup>−</sup> leave the water until Q = K<sub>sp</sub> again"
+     ],
+     "answer": "More white solid AgCl forms."
+    }
+   ],
+   "watch": [
+    "“The common ion lowers K<sub>sp</sub>.” No. It lowers s. K<sub>sp</sub> stays the same.",
+    "Get C from the formula of what brings it. NaF has one F<sup>−</sup>, so 0.10 M NaF gives 0.10 M F<sup>−</sup>. The 2 in CaF<sub>2</sub> does not double it.",
+    "Do not use s<sup>2</sup> or 4s<sup>3</sup> here. They are for pure water only."
+   ],
+   "little": [
+    "Either ion works. AgNO<sub>3</sub> brings Ag<sup>+</sup>, so AgCl dissolves less in it too. NaNO<sub>3</sub> shares no ion with AgCl, so it has no common-ion effect.",
+    "Your answer must be smaller than the solubility in pure water. If not, look for a mistake.",
+    "CaF<sub>2</sub> in Ca(NO<sub>3</sub>)<sub>2</sub>: now Ca<sup>2+</sup> is the common ion. So [Ca<sup>2+</sup>] = C and [F<sup>−</sup>] = 2s: K<sub>sp</sub> ≈ C(2s)<sup>2</sup>.",
+    "OH<sup>−</sup> can be the common ion too. Mg(OH)<sub>2</sub> dissolves less in a basic solution.",
+    "Lab: rinse a solid with water, and a little dissolves, so you weigh too little. Rinse with a common-ion solution (NaCl for AgCl): less dissolves, so less is lost.",
+    "Lab: if your “pure” water already held a common ion, less salt dissolves, so your s is too low. Then s<sup>2</sup> or 4s<sup>3</sup> gives a K<sub>sp</sub> that is too low too."
+   ],
+   "checks": [
+    1,
+    0,
+    5,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "7.12.A.1": [
+   "So less salt dissolves. This is the common-ion effect",
+   "Add a product, and the reaction shifts back to the solid",
+   "Put C into Ksp and solve for s"
+  ]
+ }
+}

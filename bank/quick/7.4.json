@@ -1,0 +1,401 @@
+{
+ "kind": "quick",
+ "topic": "7.4",
+ "big": "If you know the start and one amount at the end, the balanced equation gives you every number in K.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes, both 1.00 L. Start: 10 blue pairs, each one N2O4. Settled: 6 blue pairs and 8 single orange balls, each one NO2.",
+      "atoms": {
+       "P": {
+        "label": "",
+        "size": 0.75,
+        "tone": 1
+       },
+       "N": {
+        "label": "",
+        "size": 0.75,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "Start: 10 N<sub>2</sub>O<sub>4</sub>",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "P",
+           "P"
+          ],
+          "n": 10
+         }
+        ]
+       },
+       {
+        "title": "Settled: 6 N<sub>2</sub>O<sub>4</sub>, 8 NO<sub>2</sub>",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "P",
+           "P"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "N"
+          ],
+          "n": 8
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "This is N<sub>2</sub>O<sub>4</sub> ⇌ 2 NO<sub>2</sub> again (topic 7.1). A blue pair is N<sub>2</sub>O<sub>4</sub>, an orange ball is NO<sub>2</sub>. You start with 10 pairs and end with 8 NO<sub>2</sub>. Each pair makes 2 NO<sub>2</sub>, so 4 pairs split, and 6 are left. Counting one gas told you the other."
+   },
+   "steps": [
+    "K is products over reactants at <b>equilibrium</b>, each concentration raised to its coefficient (topic 7.3). So first wait until nothing changes any more. Then find out what is there.",
+    "Say each pair and each ball stands for 0.0100 mol. Then 8 NO<sub>2</sub> are 0.0800 mol. Divide by the liters of the box, 1.00 L: [NO<sub>2</sub>] = 0.0800 M. In the same way, [N<sub>2</sub>O<sub>4</sub>] = 0.0600 M. So K = [NO<sub>2</sub>]<sup>2</sup>/[N<sub>2</sub>O<sub>4</sub>] = 0.0800<sup>2</sup>/0.0600 = 0.107.",
+    "In a real flask you can often measure only one gas. Say it is NO<sub>2</sub>: 0.0800 M. But you know what you put in, and each N<sub>2</sub>O<sub>4</sub> that splits makes 2 NO<sub>2</sub>. So you can work out how much N<sub>2</sub>O<sub>4</sub> is left.",
+    {
+     "say": "Here is the same flask as a graph: time goes across, concentration goes up. The left edge is what you put in (<b>I</b>, initial). Each line climbs or falls (<b>C</b>, change). The flat part is <b>E</b>, equilibrium.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Concentration against time. N2O4 starts at 0.100 M, falls and goes flat at 0.0600 M. NO2 starts at 0, climbs and goes flat at 0.0800 M.",
+       "xLabel": "Time",
+       "yLabel": "Concentration (M)",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 0.12,
+        "ticks": [
+         0,
+         0.02,
+         0.04,
+         0.06,
+         0.08,
+         0.1,
+         0.12
+        ]
+       },
+       "series": [
+        {
+         "name": "N<sub>2</sub>O<sub>4</sub>",
+         "pts": [
+          [
+           0,
+           0.1
+          ],
+          [
+           0.2,
+           0.0897
+          ],
+          [
+           0.4,
+           0.0812
+          ],
+          [
+           0.7,
+           0.0721
+          ],
+          [
+           1.0,
+           0.0666
+          ],
+          [
+           1.5,
+           0.0623
+          ],
+          [
+           2.0,
+           0.0608
+          ],
+          [
+           3.0,
+           0.0601
+          ],
+          [
+           4.0,
+           0.06
+          ],
+          [
+           5.0,
+           0.06
+          ],
+          [
+           6.0,
+           0.06
+          ],
+          [
+           8.0,
+           0.06
+          ],
+          [
+           10.0,
+           0.06
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "NO<sub>2</sub>",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           0.2,
+           0.0205
+          ],
+          [
+           0.4,
+           0.0375
+          ],
+          [
+           0.7,
+           0.0557
+          ],
+          [
+           1.0,
+           0.0667
+          ],
+          [
+           1.5,
+           0.0754
+          ],
+          [
+           2.0,
+           0.0784
+          ],
+          [
+           3.0,
+           0.0798
+          ],
+          [
+           4.0,
+           0.08
+          ],
+          [
+           5.0,
+           0.08
+          ],
+          [
+           6.0,
+           0.08
+          ],
+          [
+           8.0,
+           0.08
+          ],
+          [
+           10.0,
+           0.08
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 8,
+         "y": 0.06,
+         "text": "0.0600"
+        },
+        {
+         "x": 8,
+         "y": 0.08,
+         "text": "0.0800"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    {
+     "say": "An <b>ICE table</b> writes that down. Call the N<sub>2</sub>O<sub>4</sub> that split x, in moles per liter. Then N<sub>2</sub>O<sub>4</sub> changes by −x (used up) and NO<sub>2</sub> by +2x (made). The changes follow the coefficients.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "ICE table for N2O4 ⇌ 2 NO2. Initial: 0.100 and 0. Change: −x and +2x. Equilibrium: 0.100 − x and 0 + 2x = 0.0800, the measured value.",
+       "headers": [
+        "(M)",
+        "N<sub>2</sub>O<sub>4</sub>",
+        "NO<sub>2</sub>"
+       ],
+       "rows": [
+        [
+         "<b>I</b>nitial",
+         "0.100",
+         "0"
+        ],
+        [
+         "<b>C</b>hange",
+         "−x",
+         "+2x"
+        ],
+        [
+         "<b>E</b>quilibrium",
+         "0.100 − x",
+         "0 + 2x = 0.0800"
+        ]
+       ]
+      }
+     ]
+    },
+    "Each column adds up: I + C = E. For NO<sub>2</sub>, 0 + 2x = 0.0800, the amount you measured. So x = 0.0400. Put that x in the other column: 0.100 − 0.0400 = 0.0600 M. Only row E goes into K.",
+    {
+     "say": "Start with other amounts, or with only NO<sub>2</sub>, at the same temperature. Row E is new, but K is the same. Why? Too much N<sub>2</sub>O<sub>4</sub>, and the forward direction is faster. Too much NO<sub>2</sub>, and the reverse is faster. So every mixture moves to the same ratio, K.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Three flasks at the same temperature. Start with 0.100 M N2O4: settled at 0.0600 and 0.0800, K = 0.107. Start with 0.320 M N2O4: 0.240 and 0.160, K = 0.107. Start with 0.0700 M NO2: 0.0150 and 0.0400, K = 0.107.",
+       "headers": [
+        "Start (M)",
+        "[N<sub>2</sub>O<sub>4</sub>]",
+        "[NO<sub>2</sub>]",
+        "K"
+       ],
+       "rows": [
+        [
+         "0.100 N<sub>2</sub>O<sub>4</sub>",
+         "0.0600",
+         "0.0800",
+         "0.107"
+        ],
+        [
+         "0.320 N<sub>2</sub>O<sub>4</sub>",
+         "0.240",
+         "0.160",
+         "0.107"
+        ],
+        [
+         "0.0700 NO<sub>2</sub>",
+         "0.0150",
+         "0.0400",
+         "0.107"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "You find x in the column where you know both the start and the end. If you know only the total pressure, add up row E instead (second example). For a A + b B ⇌ c C + d D:",
+    "eqs": [
+     {
+      "eq": "K<sub>c</sub> = [C]<sup>c</sup>[D]<sup>d</sup> / ([A]<sup>a</sup>[B]<sup>b</sup>)",
+      "means": "[ ] = mol/L (M) at equilibrium. The c in K<sub>c</sub> is only a label for concentration. No solids, no pure liquids, no units"
+     },
+     {
+      "eq": "K<sub>p</sub> = (P<sub>C</sub>)<sup>c</sup>(P<sub>D</sub>)<sup>d</sup> / ((P<sub>A</sub>)<sup>a</sup>(P<sub>B</sub>)<sup>b</sup>)",
+      "means": "p for pressure: P = partial pressure at equilibrium, in atm"
+     },
+     {
+      "eq": "Equilibrium = Initial + Change",
+      "means": "change = coefficient × x: minus if used up, plus if made"
+     }
+    ],
+    "forms": [
+     "Find x: change ÷ coefficient",
+     "Partial pressure: mole fraction × P<sub>total</sub>, or nRT/V"
+    ]
+   },
+   "setups": [
+    {
+     "q": "2 SO<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 SO<sub>3</sub>(g). A 2.00 L flask starts with 0.800 mol SO<sub>2</sub> and 0.500 mol O<sub>2</sub>. At equilibrium it holds 0.600 mol SO<sub>3</sub>. Find K<sub>c</sub>.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "ICE table in M. Initial: SO2 0.400, O2 0.250, SO3 0. Change: −2x, −x, +2x. Equilibrium: 0.400 − 2x, 0.250 − x, and 2x = 0.300 for SO3, the measured value.",
+       "headers": [
+        "(M)",
+        "SO<sub>2</sub>",
+        "O<sub>2</sub>",
+        "SO<sub>3</sub>"
+       ],
+       "rows": [
+        [
+         "<b>I</b>",
+         "0.400",
+         "0.250",
+         "0"
+        ],
+        [
+         "<b>C</b>",
+         "−2x",
+         "−x",
+         "+2x"
+        ],
+        [
+         "<b>E</b>",
+         "0.400 − 2x",
+         "0.250 − x",
+         "2x = 0.300"
+        ]
+       ]
+      }
+     ],
+     "steps": [
+      "Divide all moles by 2.00 L. Then fill in the table",
+      "SO<sub>3</sub>: 2x = 0.300, so x = 0.150",
+      "SO<sub>2</sub> = 0.400 − 0.300 = 0.100. O<sub>2</sub> = 0.250 − 0.150 = 0.100",
+      "K<sub>c</sub> = [SO<sub>3</sub>]<sup>2</sup>/([SO<sub>2</sub>]<sup>2</sup>[O<sub>2</sub>]) = 0.300<sup>2</sup>/(0.100<sup>2</sup> × 0.100)"
+     ],
+     "answer": "K<sub>c</sub> = 90.0"
+    },
+    {
+     "q": "PCl<sub>5</sub>(g) ⇌ PCl<sub>3</sub>(g) + Cl<sub>2</sub>(g). A rigid tank starts with 2.00 atm PCl<sub>5</sub>. The total pressure settles at 2.60 atm. Find K<sub>p</sub>.",
+     "steps": [
+      "Rigid: the volume is fixed. So pressures count like moles (topic 3.4). Use atm in the table",
+      "E: PCl<sub>5</sub> = 2.00 − x, PCl<sub>3</sub> = x, Cl<sub>2</sub> = x",
+      "Add them up. Total: 2.00 − x + x + x = 2.00 + x",
+      "2.00 + x = 2.60, so x = 0.60",
+      "PCl<sub>5</sub> = 1.40, PCl<sub>3</sub> = Cl<sub>2</sub> = 0.60",
+      "K<sub>p</sub> = (P<sub>PCl3</sub>)(P<sub>Cl2</sub>)/P<sub>PCl5</sub> = (0.60)(0.60)/1.40"
+     ],
+     "answer": "K<sub>p</sub> = 0.26"
+    }
+   ],
+   "watch": [
+    "Starting amounts do not go into K. They give Q (topic 7.3).",
+    "Brackets mean moles per liter. In a 2.00 L flask, halve the moles first. Grams? Change them to moles before that.",
+    "Never put the total pressure into K<sub>p</sub>. Split it into partial pressures first."
+   ],
+   "little": [
+    "Only a new temperature changes K, not more reactant, another volume or a catalyst.",
+    "NH<sub>4</sub>HS(s) ⇌ NH<sub>3</sub>(g) + H<sub>2</sub>S(g) in an evacuated (empty) flask: the gases form 1:1. Total 0.80 atm is 0.40 each: K<sub>p</sub> = 0.40 × 0.40 = 0.16. The solid stays out.",
+    "Only products at the start? Then the products get the minus.",
+    "A colored substance? Beer’s law gives its concentration: c = A/(εb), with A = absorbance (topic 3.13).",
+    "Mixing two solutions dilutes both. For row I: M × its volume ÷ total volume.",
+    "“25% of it has reacted” gives you its change: 0.25 × its start.",
+    "H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI has 2 moles of gas on each side. So in a rigid tank the total pressure never changes. It cannot give you x."
+   ],
+   "checks": [
+    1,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "7.4.A.1": [
+   "So first wait until nothing changes any more. Then find out what is there",
+   "Only row E goes into K",
+   "[ ] = mol/L (M) at equilibrium",
+   "P = partial pressure at equilibrium, in atm"
+  ]
+ }
+}

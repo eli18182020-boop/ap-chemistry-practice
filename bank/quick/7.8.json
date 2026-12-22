@@ -1,0 +1,346 @@
+{
+ "kind": "quick",
+ "topic": "7.8",
+ "big": "Count the particles in a picture and you can find Q or K, and tell whether the picture shows equilibrium.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three snapshots of one sealed box. Start: 3 H2, 3 I2 and 2 HI. Later: 1 H2, 1 I2 and 6 HI. Still later: again 1 H2, 1 I2 and 6 HI.",
+      "atoms": {
+       "H": {
+        "label": "H",
+        "size": 0.6,
+        "tone": 1
+       },
+       "I": {
+        "label": "I",
+        "size": 1.05,
+        "tone": 3
+       }
+      },
+      "boxes": [
+       {
+        "title": "Start",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 3
+         },
+         {
+          "mol": [
+           "I",
+           "I"
+          ],
+          "n": 3
+         },
+         {
+          "mol": [
+           "I",
+           "H"
+          ],
+          "n": 2
+         }
+        ]
+       },
+       {
+        "title": "Later",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "I",
+           "I"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "I",
+           "H"
+          ],
+          "n": 6
+         }
+        ]
+       },
+       {
+        "title": "Still later",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "I",
+           "I"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "I",
+           "H"
+          ],
+          "n": 6
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Three snapshots of one sealed box of gas: H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI, with K = 36. Count the H<sub>2</sub>, I<sub>2</sub> and HI molecules. First 3, 3, 2. Later 1, 1, 6. Still later, 1, 1, 6 again. The counts have stopped changing. That is equilibrium."
+   },
+   "steps": [
+    "Circles that touch are one molecule. So an H<sub>2</sub> counts as one particle, not two. Each particle in the picture stands for many: the question says how many moles. Here it is 0.10 mol.",
+    "The box is sealed, so no atom gets in or out. Count the H atoms: 3 × 2 + 2 = 8 at the start, and 1 × 2 + 6 = 8 later. Count the I atoms the same way: 8 and 8. If any element has a different total, it is not the same box.",
+    "The changes follow the coefficients. H<sub>2</sub> and I<sub>2</sub> each lose 2, and HI gains 4. That is 1 : 1 : 2, as in the equation.",
+    "Now turn counts into concentrations. Say the box holds 1.0 L. In the last picture, HI is 6 × 0.10 mol ÷ 1.0 L = 0.60 M. H<sub>2</sub> and I<sub>2</sub> are 0.10 M each.",
+    {
+     "say": "Put those into Q = [HI]<sup>2</sup>/([H<sub>2</sub>][I<sub>2</sub>]). The last picture gives 0.60<sup>2</sup>/(0.10 × 0.10) = 36. That is K. The start gives 0.20<sup>2</sup>/(0.30 × 0.30) = 0.44. Too little product, so more HI formed until Q was 36. The table shows all three boxes.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "The same three boxes with Q. Start: 3 H2, 3 I2, 2 HI, Q = 0.44. Later: 1, 1, 6, Q = 36, which is K. Still later: 1, 1, 6, Q = 36.",
+       "headers": [
+        "Box",
+        "H<sub>2</sub>, I<sub>2</sub>, HI",
+        "Q"
+       ],
+       "rows": [
+        [
+         "Start",
+         "3, 3, 2",
+         "0.44"
+        ],
+        [
+         "Later",
+         "1, 1, 6",
+         "36 = K"
+        ],
+        [
+         "Still later",
+         "1, 1, 6",
+         "36 = K"
+        ]
+       ]
+      }
+     ]
+    },
+    "Did we need the 0.10 mol and the 1.0 L? Every concentration has the same 0.10/1.0 in it. Here it is in Q twice on top (HI squared) and twice on the bottom (H<sub>2</sub> and I<sub>2</sub>). So it cancels, and plain counts work: 6<sup>2</sup>/(1 × 1) = 36.",
+    "Compare the last two pictures. The counts are the same, but the molecules have not stopped. Some HI splits while new HI forms, at the same rate.",
+    "There is still some H<sub>2</sub> and I<sub>2</sub>, too. A mixture at equilibrium always has some of both sides. With only HI, the bottom of Q would be 0, and Q could not equal 36."
+   ],
+   "together": {
+    "say": "So a picture is a set of numbers. Count, change to M, find Q, and compare it with K. If Q = K, the picture shows equilibrium. If Q &lt; K, the next picture has more product. If Q &gt; K, it has less.",
+    "eqs": [
+     {
+      "eq": "[X] = (number of X × moles per particle)/V",
+      "means": "number of X = the X particles you count; V = volume of the box in L"
+     }
+    ],
+    "forms": [
+     "Do the exponents add up to the same number on top and bottom? Then plain counts work in Q. If not, change to M first"
+    ]
+   },
+   "setups": [
+    {
+     "q": "2 B ⇌ B<sub>2</sub> is at equilibrium in this 0.50 L box. Each particle is 0.10 mol. What is K<sub>c</sub>?",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "One box with 4 single B atoms and 3 B2 molecules.",
+       "atoms": {
+        "B": {
+         "label": "B",
+         "size": 0.8,
+         "tone": 2
+        }
+       },
+       "boxes": [
+        {
+         "title": "0.50 L",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "B"
+           ],
+           "n": 4
+          },
+          {
+           "mol": [
+            "B",
+            "B"
+           ],
+           "n": 3
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Count: 4 B and 3 B<sub>2</sub>",
+      "[B] = 4 × 0.10/0.50 = 0.80 M, and [B<sub>2</sub>] = 3 × 0.10/0.50 = 0.60 M",
+      "K<sub>c</sub> = [B<sub>2</sub>]/[B]<sup>2</sup> = 0.60/0.80<sup>2</sup>"
+     ],
+     "answer": "K<sub>c</sub> = 0.94. Plain counts give 3/4<sup>2</sup> = 0.19. That is wrong: the exponents are 1 on top and 2 on the bottom, so 0.10/0.50 does not cancel."
+    },
+    {
+     "q": "A sealed box starts with 8 HI and nothing else. K = 36 for H<sub>2</sub> + I<sub>2</sub> ⇌ 2 HI. Which picture shows it at equilibrium?",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Three boxes. Box 1: 2 H2, 2 I2 and 6 HI. Box 2: 2 H2, 2 I2 and 4 HI. Box 3: 1 H2, 1 I2 and 6 HI.",
+       "atoms": {
+        "H": {
+         "label": "H",
+         "size": 0.6,
+         "tone": 1
+        },
+        "I": {
+         "label": "I",
+         "size": 1.05,
+         "tone": 3
+        }
+       },
+       "boxes": [
+        {
+         "title": "Box 1",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "H",
+            "H"
+           ],
+           "n": 2
+          },
+          {
+           "mol": [
+            "I",
+            "I"
+           ],
+           "n": 2
+          },
+          {
+           "mol": [
+            "I",
+            "H"
+           ],
+           "n": 6
+          }
+         ]
+        },
+        {
+         "title": "Box 2",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "H",
+            "H"
+           ],
+           "n": 2
+          },
+          {
+           "mol": [
+            "I",
+            "I"
+           ],
+           "n": 2
+          },
+          {
+           "mol": [
+            "I",
+            "H"
+           ],
+           "n": 4
+          }
+         ]
+        },
+        {
+         "title": "Box 3",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "H",
+            "H"
+           ],
+           "n": 1
+          },
+          {
+           "mol": [
+            "I",
+            "I"
+           ],
+           "n": 1
+          },
+          {
+           "mol": [
+            "I",
+            "H"
+           ],
+           "n": 6
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Atoms first: 8 HI has 8 H atoms. Box 1 has 2 × 2 + 6 = 10, so it is out",
+      "Boxes 2 and 3 both have 8. Now find Q (plain counts work for this one)",
+      "Box 2: 4<sup>2</sup>/(2 × 2) = 4. Box 3: 6<sup>2</sup>/(1 × 1) = 36"
+     ],
+     "answer": "Box 3: the atoms match, and Q = K."
+    }
+   ],
+   "watch": [
+    "Equal numbers of each substance do not mean equilibrium. Equilibrium means the counts stop changing.",
+    "Equal numbers do not mean K = 1 either. With 3 B and 3 B<sub>2</sub> in that 0.50 L box, K would be 0.60/0.60<sup>2</sup> = 1.7.",
+    "One picture alone does not prove equilibrium. You need K, or a later picture with the same counts."
+   ],
+   "little": [
+    "Volume in mL? Divide by 1000 first.",
+    "The question gives K<sub>p</sub> and the total pressure? P of HI = its share of the gas particles × P<sub>total</sub>. With 6 of 8 particles at 4.0 atm, that is 3.0 atm.",
+    "Asked to draw the equilibrium box? Make an ICE table with counts. Exponents not equal? Change the last row to M before you use K.",
+    "Two reactions with the same coefficients and the same start: at equilibrium, the box with more product has the larger K.",
+    "In a picture of a solution, the water is usually not drawn. Solids do not count in Q.",
+    "Plot these counts against time and you get the graph of mixture 1 in topic 7.7, with flat lines at equilibrium."
+   ],
+   "checks": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "7.8.A.1": [
+   "First 3, 3, 2. Later 1, 1, 6. Still later, 1, 1, 6 again. The counts have stopped changing. That is equilibrium",
+   "The last picture gives 0.60<sup>2</sup>/(0.10 × 0.10) = 36. That is K",
+   "Count, change to M, find Q, and compare it with K"
+  ]
+ }
+}
