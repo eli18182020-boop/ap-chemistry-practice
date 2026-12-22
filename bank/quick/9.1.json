@@ -1,0 +1,295 @@
+{
+ "kind": "quick",
+ "topic": "9.1",
+ "big": "Things spread out because that can happen in far more ways, and entropy measures how spread out they are.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes. First, a small box holds 8 gas particles close together. Second, the wall is gone, and the same 8 particles are spread through a box twice as wide.",
+      "atoms": {
+       "A": {
+        "label": "",
+        "size": 0.7,
+        "tone": 1
+       }
+      },
+      "boxes": [
+       {
+        "title": "Wall in",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 8
+         }
+        ],
+        "speed": 2,
+        "size": 0.5
+       },
+       {
+        "title": "Wall gone",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 8
+         }
+        ],
+        "speed": 2
+       }
+      ]
+     }
+    ],
+    "say": "Pull out the wall, and the gas soon fills the whole box. It never goes back by itself. No force pulls it. So why does it spread?"
+   },
+   "steps": [
+    {
+     "say": "Take 4 molecules: a, b, c and d. They fly around at random. So each one is equally likely to be in the left or the right half. That makes 2 × 2 × 2 × 2 = 16 equally likely ways.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "The 16 ways to place four molecules a, b, c, d. All four on the left: 1 way. Three on the left: 4 ways. Two on the left: 6 ways. One on the left: 4 ways. None on the left: 1 way.",
+       "headers": [
+        "On the left",
+        "Which ones",
+        "Ways"
+       ],
+       "rows": [
+        [
+         "4",
+         "abcd",
+         "1"
+        ],
+        [
+         "3",
+         "abc, abd, acd, bcd",
+         "4"
+        ],
+        [
+         "2",
+         "ab, ac, ad, bc, bd, cd",
+         "6"
+        ],
+        [
+         "1",
+         "a, b, c, d",
+         "4"
+        ],
+        [
+         "0",
+         "none",
+         "1"
+        ]
+       ]
+      }
+     ]
+    },
+    "Only 1 way has all four on the left. But 6 ways are half and half. With 100 molecules, all on the left is 1 way out of about 10<sup>30</sup>. Nearly all the ways are close to half and half. So the gas spreads out by pure chance.",
+    "<b>Entropy</b> (S) measures how spread out the matter (the particles) and the energy are. More possible ways means more entropy. Its unit is J/K (topic 9.3 shows why). ΔS is the end minus the start: + means more spread out, − means less.",
+    {
+     "say": "Melt and boil water. In a solid, each particle keeps its place. In a liquid, they slide past each other. In a gas, they fly anywhere, in a much bigger space. Each step gives more possible ways, so S goes up, most of all when gas forms. For 1 mole, melting at 0°C adds 22 J/K and boiling at 100°C adds 109 J/K.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Three boxes with 15 particles each. Solid: neat rows at the bottom. Liquid: touching but jumbled at the bottom. Gas: far apart, all over the box.",
+       "atoms": {
+        "A": {
+         "label": "",
+         "size": 0.7,
+         "tone": 1
+        }
+       },
+       "boxes": [
+        {
+         "title": "Solid",
+         "layout": "solid",
+         "items": [
+          {
+           "mol": [
+            "A"
+           ],
+           "n": 15
+          }
+         ]
+        },
+        {
+         "title": "Liquid",
+         "layout": "liquid",
+         "items": [
+          {
+           "mol": [
+            "A"
+           ],
+           "n": 15
+          }
+         ]
+        },
+        {
+         "title": "Gas",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "A"
+           ],
+           "n": 15
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A gas usually has far more entropy than a solid or a liquid. So in a reaction, count the gas. N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g) goes from 4 moles of gas to 2. Fewer separate particles fly around, so there are fewer ways to arrange them. ΔS is −. When the moles of gas go up, ΔS is almost always +.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Before: 1 N2 molecule and 3 H2 molecules, 4 gas molecules in all. After: 2 NH3 molecules.",
+       "atoms": {
+        "N": {
+         "label": "N",
+         "size": 0.9,
+         "tone": 2
+        },
+        "H": {
+         "label": "H",
+         "size": 0.55,
+         "tone": 1
+        }
+       },
+       "boxes": [
+        {
+         "title": "Before: 4 molecules",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "N",
+            "N"
+           ],
+           "n": 1
+          },
+          {
+           "mol": [
+            "H",
+            "H"
+           ],
+           "n": 3
+          }
+         ]
+        },
+        {
+         "title": "After: 2 molecules",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "N",
+            "H",
+            "H",
+            "H"
+           ],
+           "n": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Energy can spread out too. The graph (one gas, topic 3.5) shows how many particles (up) have each kinetic energy (across). Cold: nearly all have a small energy. Hot: the curve (the distribution) is wider, or broader. A particle can have a little, some or a lot. That gives more ways to share the energy. So heating raises S, even in a rigid container (its volume cannot change).",
+     "figures": [
+      {
+       "type": "mb",
+       "alt": "Number of particles against kinetic energy for one gas, cold and hot. The cold curve is tall and narrow. The hot curve is lower and wider: its energies cover a wider range.",
+       "xLabel": "Kinetic energy",
+       "yLabel": "Number of particles",
+       "curves": [
+        {
+         "label": "cold",
+         "peak": 1
+        },
+        {
+         "label": "hot",
+         "peak": 1.8
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Two questions give the sign. Did the particles get more freedom or room? Did the energies spread over a wider range? One yes makes ΔS +, if nothing else got less spread out. The opposite makes ΔS −.",
+    "eqs": [
+     {
+      "eq": "ΔS = S<sub>end</sub> − S<sub>start</sub>",
+      "means": "in J/K, or in J/(mol·K) for 1 mole"
+     }
+    ],
+    "forms": [
+     "More moles of gas: ΔS is +. Fewer: −",
+     "Same moles of gas: ΔS is small, and counting cannot tell its sign"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Is ΔS + or −?<br>(a) H<sub>2</sub>O(g) → H<sub>2</sub>O(l)<br>(b) 2 H<sub>2</sub>O<sub>2</sub>(l) → 2 H<sub>2</sub>O(l) + O<sub>2</sub>(g)<br>(c) KBr(s) → K<sup>+</sup>(aq) + Br<sup>−</sup>(aq)",
+     "steps": [
+      "(a) Gas to liquid: the molecules lose room and freedom",
+      "(b) 0 moles of gas become 1",
+      "(c) The ions leave their fixed places and spread through the water"
+     ],
+     "answer": "(a) −, (b) +, (c) +"
+    },
+    {
+     "q": "2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g). Is ΔS + or −? Explain.",
+     "steps": [
+      "Count the gas: 2 + 1 = 3 moles before, 2 after"
+     ],
+     "answer": "ΔS is −. 3 moles of gas become 2. Fewer gas particles can be arranged in fewer ways, so the matter is less spread out."
+    }
+   ],
+   "watch": [
+    "Count only the (g). In 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(l), gas goes from 3 moles to 0.",
+    "“More disorder” is not a full reason. Name what changed: moles of gas, phase, volume or temperature. Then say what is more spread out.",
+    "A gas that dissolves loses its room. So O<sub>2</sub>(g) → O<sub>2</sub>(aq) has a − ΔS."
+   ],
+   "little": [
+    "At one temperature, a gas with more volume (or less pressure) has more S: more room, more ways.",
+    "Mixing two gases (or two liquids) raises S: each kind now has more places to be.",
+    "Dissolving a solid usually raises S. But small ions with a big charge, like Mg<sup>2+</sup>, hold water molecules in place, so ΔS can be −.",
+    "Ions in water that join into a solid (a precipitate): ΔS is usually −.",
+    "Run a change backward: ΔS has the same size but the opposite sign.",
+    "In the same phase, molecules with more atoms have more S: CH<sub>4</sub> &lt; C<sub>2</sub>H<sub>6</sub> &lt; C<sub>3</sub>H<sub>8</sub>. They can turn and vibrate in more ways.",
+    "Similar particles: the heavier one has more S (He &lt; Ne &lt; Ar). Its possible energies lie closer together, so it has more of them to use.",
+    "To compare substances, tables give S for 1 mole: the standard molar entropy (topic 9.2). Stiff solids, like diamond, have very little."
+   ],
+   "checks": [
+    4,
+    1,
+    3,
+    2
+   ]
+  }
+ ],
+ "covers": {
+  "9.1.A.1": [
+   "In a gas, they fly anywhere, in a much bigger space. Each step gives more possible ways, so S goes up",
+   "a gas with more volume (or less pressure) has more S",
+   "When the moles of gas go up, ΔS is almost always +"
+  ],
+  "9.1.A.2": [
+   "Hot: the curve (the distribution) is wider, or broader",
+   "That gives more ways to share the energy. So heating raises S"
+  ]
+ }
+}

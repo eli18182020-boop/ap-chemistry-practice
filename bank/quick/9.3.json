@@ -1,0 +1,411 @@
+{
+ "kind": "quick",
+ "topic": "9.3",
+ "big": "A change can happen by itself only if it and its surroundings together gain entropy. The number ΔG tells you if they do.",
+ "parts": [
+  {
+   "title": "ΔG: one number decides",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "The water before and after freezing. Before: 20 molecules, touching but jumbled. After: the same 20 molecules in neat rows. The water lost entropy.",
+      "atoms": {
+       "A": {
+        "label": "",
+        "size": 0.75,
+        "tone": 1
+       }
+      },
+      "boxes": [
+       {
+        "title": "Water: liquid",
+        "layout": "liquid",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 20
+         }
+        ]
+       },
+       {
+        "title": "Water: ice",
+        "layout": "solid",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 20
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "particles",
+      "alt": "The air around the water, before and after. Before: 7 particles with short arrows, slow. After: the same 7 particles with longer arrows, faster. The air gained entropy.",
+      "atoms": {
+       "B": {
+        "label": "",
+        "size": 0.6,
+        "tone": 3
+       }
+      },
+      "boxes": [
+       {
+        "title": "Air: before",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 7
+         }
+        ],
+        "speed": 1
+       },
+       {
+        "title": "Air: gets the heat",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 7
+         }
+        ],
+        "speed": 2
+       }
+      ]
+     }
+    ],
+    "say": "A puddle freezes at −10°C. The water molecules end up in fixed places, so the water loses entropy. Yet it happens by itself. Now look at the air. Freezing gives off heat, and the air particles speed up."
+   },
+   "steps": [
+    "Take 1 mole of water. When it freezes, its ΔS is −22.0 J/K. It gives off 6010 J of heat, so its ΔH is −6010 J.",
+    "The heat spreads into the <b>surroundings</b>, everything around the water. Their entropy goes up by heat ÷ T (T in kelvins, so S is in J/K). Why divide? Cold surroundings have little energy, so the same heat changes more. (10 dollars mean more to someone with 20 than to someone with 2000.)",
+    {
+     "say": "At −10°C (263 K) the gain is 6010/263 = 22.9 J/K. At +10°C (283 K) it is only 6010/283 = 21.2 J/K. Add the water’s −22.0. The total is +0.9 at −10°C, but −0.8 at +10°C.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Entropy changes when 1 mole of water freezes, in J/K. At −10 °C: water −22.0, surroundings +22.9, total +0.9. At +10 °C: water −22.0, surroundings +21.2, total −0.8.",
+       "headers": [
+        "ΔS (J/K)",
+        "at −10°C",
+        "at +10°C"
+       ],
+       "rows": [
+        [
+         "water",
+         "−22.0",
+         "−22.0"
+        ],
+        [
+         "surroundings",
+         "+22.9",
+         "+21.2"
+        ],
+        [
+         "<b>total</b>",
+         "<b>+0.9</b>",
+         "<b>−0.8</b>"
+        ]
+       ]
+      }
+     ]
+    },
+    "So at −10°C water freezes, and at +10°C it does not. Every change follows this rule: it can happen by itself only if the <b>total</b> entropy goes up.",
+    "Now in symbols. The heat given off is −ΔH, so the surroundings gain −ΔH/T. The total is ΔS − ΔH/T. To get rid of the division, multiply it all by −T. You get ΔH − TΔS. This is ΔG, the change in <b>Gibbs free energy</b>. It needs only the numbers of the water.",
+    "We multiplied by a minus, so the sign flips: total up means ΔG is −. Check at −10°C: ΔG = −6010 − (263)(−22.0) = −224 J, and the water does freeze.",
+    "A change with a − ΔG is <b>thermodynamically favored</b>: it tends to go forward. If ΔG is +, the reverse is favored. If ΔG is 0, the two are in balance, like ice and water at 0°C."
+   ],
+   "together": {
+    "say": "ΔG° is ΔG with every substance in its standard state: pure solids and liquids, gases at 1 atm, solutions at 1 M. The sign rule is the same: − means favored. Two ways to get it:",
+    "eqs": [
+     {
+      "eq": "ΔG° = ΔH° − TΔS°",
+      "means": "T in kelvins, ΔH° in kJ, ΔS° in kJ/K (divide the J by 1000)"
+     },
+     {
+      "eq": "ΔG°<sub>rxn</sub> = ΣΔG°<sub>f</sub>(products) − ΣΔG°<sub>f</sub>(reactants)",
+      "means": "ΔG°<sub>f</sub> = the ΔG° for making 1 mole from its elements, like ΔH°<sub>f</sub> (topic 6.8). Elements in standard states are 0. Only for 298 K, the T of the tables"
+     }
+    ],
+    "forms": [
+     "Find ΔS°: ΔS° = (ΔH° − ΔG°)/T"
+    ]
+   },
+   "setups": [
+    {
+     "q": "2 NO<sub>2</sub>(g) → N<sub>2</sub>O<sub>4</sub>(g) has ΔH° = −57.2 kJ/mol and ΔS° = −175.8 J/(mol·K). Is it favored at 25°C?",
+     "steps": [
+      "T = 25 + 273 = 298 K, and ΔS° = −0.1758 kJ/(mol·K)",
+      "ΔG° = −57.2 − (298)(−0.1758) = −57.2 + 52.4"
+     ],
+     "answer": "ΔG° = −4.8 kJ/mol. It is −, so yes, favored."
+    },
+    {
+     "q": "Find ΔG° at 298 K for CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l). ΔG°<sub>f</sub> in kJ/mol: CH<sub>4</sub> −50.7, CO<sub>2</sub> −394.4, H<sub>2</sub>O(l) −237.1.",
+     "steps": [
+      "Products: −394.4 + 2(−237.1) = −868.6",
+      "Reactants: −50.7 + 2(0) = −50.7",
+      "ΔG° = −868.6 − (−50.7)"
+     ],
+     "answer": "−817.9 kJ/mol: favored"
+    }
+   ],
+   "watch": [
+    "J and kJ do not mix. With −175.8 instead of −0.1758, you would get +52,331.",
+    "Favored does not mean fast. 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O(l) has ΔG° = −474.2 kJ/mol. But its activation energy is high: without a spark, nothing happens for years."
+   ],
+   "little": [
+    "Older books say <b>spontaneous</b> for favored. AP dropped that word, because people wrongly hear “fast” in it.",
+    "“Per mol” here means for the amounts in the equation. Reverse the equation: change the sign of ΔG°. Double it: double ΔG°. Add two: add their ΔG°.",
+    "Only the most stable form of an element has ΔG°<sub>f</sub> = 0. Graphite is 0, diamond is +2.9 kJ/mol.",
+    "On the exam you never calculate the surroundings."
+   ],
+   "checks": [
+    1,
+    6,
+    2
+   ]
+  },
+  {
+   "title": "High or low temperature?",
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "ΔG° against temperature for 1 mole of water. The melting line falls from +0.88 at 233 K to −0.88 kJ/mol at 313 K. The freezing line rises from −0.88 to +0.88. Both cross the dashed line, ΔG° = 0, at 273 K.",
+      "xLabel": "Temperature (K)",
+      "yLabel": "ΔG° (kJ/mol)",
+      "x": {
+       "min": 233,
+       "max": 313,
+       "ticks": [
+        233,
+        253,
+        273,
+        293,
+        313
+       ]
+      },
+      "y": {
+       "min": -1,
+       "max": 1,
+       "ticks": [
+        -1,
+        -0.5,
+        0,
+        0.5,
+        1
+       ]
+      },
+      "grid": true,
+      "series": [
+       {
+        "name": "melting",
+        "pts": [
+         [
+          233,
+          0.88
+         ],
+         [
+          313,
+          -0.88
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "freezing",
+        "pts": [
+         [
+          233,
+          -0.88
+         ],
+         [
+          313,
+          0.88
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "ΔG° = 0",
+        "pts": [
+         [
+          233,
+          0
+         ],
+         [
+          313,
+          0
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ]
+     }
+    ],
+    "say": "The graph shows ΔG° (up) at each temperature (across), for melting ice and for freezing water. The dashed line is ΔG° = 0. A line below it means favored. Left of 273 K (0°C), the freezing line is below. Right of it, the melting line is. Why does the temperature decide?"
+   },
+   "steps": [
+    "ΔG° = ΔH° − TΔS° has two parts. ΔH° and ΔS° hardly change with temperature, but TΔS° grows with T. So at low T, ΔH° decides. At high T, ΔS° decides.",
+    "Which signs help? You want ΔG° to be −. So a − ΔH° helps. A + ΔS° helps too, because you subtract it.",
+    "<b>Melting</b>: pulling the molecules apart takes in energy, so ΔH° is + and works against it (opposes it). But they get free, so ΔS° is + and helps. The help wins only if T is high. A change favored only because of its + ΔS° is <b>entropy-driven</b>.",
+    "<b>Freezing</b> is the reverse: ΔH° is − and helps, ΔS° is − and works against it. The help wins only if T is low. A change favored only because of its − ΔH° is <b>enthalpy-driven</b>.",
+    "Where is the switch for ice? Where ΔG° = 0. So 0 = ΔH° − TΔS°. Add TΔS° on both sides: TΔS° = ΔH°. Divide by ΔS°: T = ΔH°/ΔS° = 6.01 kJ ÷ 0.0220 kJ/K = 273 K. That is the melting point.",
+    "On the graph, ΔG° is a straight line. At T = 0, TΔS° is 0, so the line starts at ΔH°. Its slope is −ΔS°: it falls if ΔS° is +, and rises if ΔS° is −.",
+    {
+     "say": "What if both help, or both work against it? In this sketch, the low line starts below 0 and falls: always favored. The high line starts above 0 and rises: never favored.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Sketch of ΔG° against temperature. Line 1, ΔH° negative and ΔS° positive, starts below 0 and falls: always favored. Line 2, ΔH° positive and ΔS° negative, starts above 0 and rises: never favored.",
+       "xLabel": "Temperature",
+       "yLabel": "ΔG°",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": "none"
+       },
+       "y": {
+        "min": -10,
+        "max": 10,
+        "ticks": "none"
+       },
+       "series": [
+        {
+         "name": "ΔH° −, ΔS° +: always",
+         "pts": [
+          [
+           0,
+           -3
+          ],
+          [
+           10,
+           -8
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "ΔH° +, ΔS° −: never",
+         "pts": [
+          [
+           0,
+           3
+          ],
+          [
+           10,
+           8
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "ΔG° = 0",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           10,
+           0
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Look at the signs first. Same sign: the temperature decides, so find the switch. Different signs: no calculation needed.",
+    "eqs": [
+     {
+      "eq": "T = ΔH°/ΔS°",
+      "means": "the temperature where ΔG° = 0. Use kJ and kJ/K. Only if the signs are the same"
+     }
+    ],
+    "forms": [
+     "ΔH° −, ΔS° +: favored at every T",
+     "ΔH° +, ΔS° −: favored at no T",
+     "ΔH° +, ΔS° +: favored at high T, above the switch",
+     "ΔH° −, ΔS° −: favored at low T, below the switch"
+    ]
+   },
+   "setups": [
+    {
+     "q": "CaCO<sub>3</sub>(s) → CaO(s) + CO<sub>2</sub>(g) has ΔH° = +178.3 kJ/mol and ΔS° = +160.6 J/(mol·K). At which temperatures is it favored?",
+     "steps": [
+      "Both are +: at high T",
+      "ΔS° = 0.1606 kJ/(mol·K)",
+      "T = 178.3 ÷ 0.1606 = 1110 K"
+     ],
+     "answer": "Above 1110 K"
+    },
+    {
+     "q": "2 NO<sub>2</sub>(g) → N<sub>2</sub>O<sub>4</sub>(g), with ΔH° = −57.2 kJ/mol and ΔS° = −175.8 J/(mol·K), is favored at 298 K. Explain why it is not at 400 K.",
+     "steps": [
+      "ΔH° is − (a bond forms): it helps",
+      "ΔS° is − (2 moles of gas become 1): it works against it",
+      "At 400 K: ΔG° = −57.2 − (400)(−0.1758) = −57.2 + 70.3 = +13.1 kJ/mol"
+     ],
+     "answer": "At 400 K, the part that works against it (TΔS°, size 70.3) is larger than the part that helps (ΔH°, size 57.2). So ΔG° is +: not favored."
+    }
+   ],
+   "watch": [
+    "Write “ΔH° and ΔS° both help” only for ΔH° − and ΔS° +. Same sign? Say which one helps, which works against it, and which is larger at this T.",
+    "Different signs? Then there is no switch: ΔH°/ΔS° comes out below 0 K, which cannot exist."
+   ],
+   "little": [
+    "NaNO<sub>3</sub> dissolves by itself, and the water gets colder: it loses heat to the change. So ΔH° is +. Then ΔS° must be +, and TΔS° larger than ΔH°: entropy-driven.",
+    "T = ΔH°/ΔS° also gives the boiling point, for liquid → gas.",
+    "Never favored? The reverse always is."
+   ],
+   "checks": [
+    4,
+    5,
+    7
+   ]
+  }
+ ],
+ "covers": {
+  "9.3.A.1": "ΔG° is ΔG with every substance in its standard state: pure solids and liquids, gases at 1 atm, solutions at 1 M",
+  "9.3.A.2": [
+   "A change with a − ΔG is thermodynamically favored: it tends to go forward",
+   "Older books say spontaneous for favored"
+  ],
+  "9.3.A.3": [
+   "ΔG°f = the ΔG° for making 1 mole from its elements",
+   "Products: −394.4 + 2(−237.1) = −868.6"
+  ],
+  "9.3.A.4": [
+   "Freezing is the reverse: ΔH° is − and helps, ΔS° is − and works against it",
+   "NaNO3 dissolves by itself, and the water gets colder"
+  ],
+  "9.3.A.5": [
+   "T in kelvins, ΔH° in kJ, ΔS° in kJ/K",
+   "ΔG° = −57.2 − (298)(−0.1758) = −57.2 + 52.4"
+  ],
+  "9.3.A.6": [
+   "ΔH° −, ΔS° +: favored at every T",
+   "ΔH° +, ΔS° −: favored at no T",
+   "ΔH° +, ΔS° +: favored at high T, above the switch",
+   "ΔH° −, ΔS° −: favored at low T, below the switch",
+   "Different signs: no calculation needed"
+  ]
+ }
+}

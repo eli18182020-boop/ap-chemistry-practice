@@ -1,0 +1,366 @@
+{
+ "kind": "quick",
+ "topic": "9.2",
+ "big": "You can look up the entropy of every substance, so ΔS is what you have after minus what you had before.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Measured entropy of 1 mole of bromine against temperature. It starts at 0 at 0 K and climbs to 104 as a solid. At 266 K it melts and jumps to 143. As a liquid it passes 152.2 at 298 K and reaches 160. At 332 K it boils and jumps to 249.",
+      "xLabel": "Temperature (K)",
+      "yLabel": "Entropy (J/K)",
+      "x": {
+       "min": 0,
+       "max": 400,
+       "ticks": [
+        0,
+        100,
+        200,
+        300,
+        400
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 300,
+       "ticks": [
+        0,
+        50,
+        100,
+        150,
+        200,
+        250,
+        300
+       ]
+      },
+      "grid": true,
+      "series": [
+       {
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          5,
+          0.1
+         ],
+         [
+          10,
+          0.5
+         ],
+         [
+          15,
+          1.6
+         ],
+         [
+          20,
+          3.6
+         ],
+         [
+          30,
+          9.6
+         ],
+         [
+          40,
+          16.8
+         ],
+         [
+          50,
+          24.0
+         ],
+         [
+          60,
+          30.7
+         ],
+         [
+          70,
+          37.0
+         ],
+         [
+          80,
+          42.7
+         ],
+         [
+          90,
+          48.0
+         ],
+         [
+          100,
+          53.8
+         ],
+         [
+          120,
+          61.7
+         ],
+         [
+          140,
+          69.4
+         ],
+         [
+          160,
+          76.3
+         ],
+         [
+          180,
+          82.5
+         ],
+         [
+          200,
+          87.4
+         ],
+         [
+          250,
+          100.0
+         ],
+         [
+          265.9,
+          103.7
+         ],
+         [
+          265.9,
+          143.4
+         ],
+         [
+          298.15,
+          152.2
+         ],
+         [
+          332,
+          160.3
+         ],
+         [
+          332,
+          249.3
+         ],
+         [
+          400,
+          256.1
+         ]
+        ],
+        "mode": "line"
+       }
+      ],
+      "marks": [
+       {
+        "x": 298.15,
+        "y": 152.2,
+        "text": "S° = 152.2"
+       }
+      ]
+     }
+    ],
+    "say": "This is 1 mole of bromine, Br<sub>2</sub>, warmed up from 0 K. The graph shows its entropy (up) at each temperature (across), worked out from the heat it takes in. The line climbs slowly while it warms. It jumps when the solid melts (266 K), and again when the liquid boils (332 K)."
+   },
+   "steps": [
+    "Why does the line start at 0? At 0 K it is as cold as it gets. In a <b>perfect crystal</b>, every particle is in its place, with no energy to share. That is only 1 possible way. Nothing is spread out at all, so S = 0.",
+    "From there, heat adds more and more ways to share the energy, so S climbs. Melting and boiling set the particles free, so S jumps (topic 9.1).",
+    "Read the height at 298 K (25°C): 152.2 J/(mol·K). This is the <b>standard molar entropy</b>, S°: the entropy of 1 mole. The ° means standard state: a pure solid or liquid, a gas at 1 atm or a solution at 1 M.",
+    {
+     "say": "Every substance climbs up from 0 in this way. So at 298 K, S° is never 0, even for an element: O<sub>2</sub>(g) has 205.1. The table has a few more, in J/(mol·K). S° is called an <b>absolute entropy</b>, because it starts from a real zero. For ΔH°<sub>f</sub> (topic 6.8), people only agreed to call the elements 0.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Standard molar entropies at 298 K in J/(mol·K). H2(g) 130.7, N2(g) 191.6, O2(g) 205.1, NH3(g) 192.5, CO2(g) 213.7. H2O(l) 69.9, CaCO3(s) 92.9, carbon as graphite 5.7 and as diamond 2.4, Br2(l) 152.2.",
+       "headers": [
+        "Gas",
+        "S°",
+        "Other",
+        "S°"
+       ],
+       "rows": [
+        [
+         "CO<sub>2</sub>(g)",
+         "213.7",
+         "H<sub>2</sub>O(l)",
+         "69.9"
+        ],
+        [
+         "O<sub>2</sub>(g)",
+         "205.1",
+         "CaCO<sub>3</sub>(s)",
+         "92.9"
+        ],
+        [
+         "N<sub>2</sub>(g)",
+         "191.6",
+         "C, graphite",
+         "5.7"
+        ],
+        [
+         "H<sub>2</sub>(g)",
+         "130.7",
+         "C, diamond",
+         "2.4"
+        ],
+        [
+         "NH<sub>3</sub>(g)",
+         "192.5",
+         "Br<sub>2</sub>(l)",
+         "152.2"
+        ]
+       ]
+      }
+     ]
+    },
+    "Now a reaction: N<sub>2</sub>(g) + 3 H<sub>2</sub>(g) → 2 NH<sub>3</sub>(g). First add up the entropy before. S° is for 1 mole, so multiply by the number in the equation. For H<sub>2</sub>, 3 mol × 130.7 J/(mol·K) = 392.1 J/K: the mol cancels. With N<sub>2</sub>, 191.6 + 392.1 = 583.7 J/K.",
+    {
+     "say": "After: 2(192.5) = 385.0 J/K. The change is the end minus the start: 385.0 − 583.7 = −198.7 J/K. Does − make sense? Yes: 4 moles of gas became 2.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Two levels of total entropy. Before: 583.7 J/K for 1 mole of N2 and 3 moles of H2. After: 385.0 J/K for 2 moles of NH3. The step down is 198.7 J/K.",
+       "xLabel": "Before → after",
+       "yLabel": "Total S° (J/K)",
+       "x": {
+        "min": 0,
+        "max": 10,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 700,
+        "ticks": [
+         0,
+         100,
+         200,
+         300,
+         400,
+         500,
+         600,
+         700
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.5,
+           583.7
+          ],
+          [
+           4.3,
+           583.7
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "pts": [
+          [
+           5.7,
+           385
+          ],
+          [
+           9.5,
+           385
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "pts": [
+          [
+           4.3,
+           583.7
+          ],
+          [
+           5.7,
+           385
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "marks": [
+        {
+         "x": 2.4,
+         "y": 583.7,
+         "text": "N<sub>2</sub> + 3 H<sub>2</sub>: 583.7"
+        },
+        {
+         "x": 7.6,
+         "y": 385,
+         "text": "2 NH<sub>3</sub>: 385.0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "You need only the start and the end. The way from one to the other does not matter, as with ΔH.",
+    "eqs": [
+     {
+      "eq": "ΔS°<sub>rxn</sub> = ΣS°(products) − ΣS°(reactants)",
+      "means": "Σ = add them all up, each one times its number in the equation. In J/K for the amounts in the equation, also written J/(mol·K) or J/(mol<sub>rxn</sub>·K)"
+     }
+    ],
+    "forms": [
+     "Reverse the reaction: change the sign",
+     "Half the amounts: half of ΔS°",
+     "Add two reactions: add their ΔS°"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Find ΔS° for CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l). S° of CH<sub>4</sub> is 186.3. The rest is in the table of step 4.",
+     "steps": [
+      "Products: 213.7 + 2(69.9) = 353.5",
+      "Reactants: 186.3 + 2(205.1) = 596.5",
+      "ΔS° = 353.5 − 596.5"
+     ],
+     "answer": "−243.0 J/K. It fits: 3 moles of gas become 1."
+    },
+    {
+     "q": "2 NO(g) + O<sub>2</sub>(g) → 2 NO<sub>2</sub>(g) has ΔS° = −146.5 J/K. S° of NO is 210.8 and of O<sub>2</sub> 205.1. Find S° of NO<sub>2</sub>, x.",
+     "steps": [
+      "Products: 2x. Reactants: 2(210.8) + 205.1 = 626.7",
+      "−146.5 = 2x − 626.7",
+      "Add 626.7 on both sides: 480.2 = 2x",
+      "Divide by 2, because x is for 1 mole"
+     ],
+     "answer": "x = 240.1 J/(mol·K)"
+    },
+    {
+     "q": "32.0 g of liquid bromine evaporates at 298 K. What is ΔS°? (S° of Br<sub>2</sub>(g) is 245.5.)",
+     "steps": [
+      "Br<sub>2</sub>(l) → Br<sub>2</sub>(g): 245.5 − 152.2 = +93.3 J/K for 1 mole",
+      "32.0 g ÷ 159.8 g/mol = 0.200 mol",
+      "0.200 × 93.3"
+     ],
+     "answer": "+18.7 J/K"
+    }
+   ],
+   "watch": [
+    "Do not leave out O<sub>2</sub>, N<sub>2</sub> or H<sub>2</sub>. They are 0 in a ΔH°<sub>f</sub> table, but not here.",
+    "Check your sign with the moles of gas. Less gas, but your ΔS° is +? You probably did reactants − products.",
+    "S° is in J, but ΔH is in kJ. Divide by 1000 before you use them together: −198.7 J/K = −0.1987 kJ/K."
+   ],
+   "little": [
+    "Same moles of gas on both sides: ΔS° is small. N<sub>2</sub> + O<sub>2</sub> → 2 NO has +24.9 J/K.",
+    "Read the state. H<sub>2</sub>O(g) has almost 3 times the S° of H<sub>2</sub>O(l).",
+    "Heating raises S of the reactants and of the products by about the same amount. So ΔS° hardly changes, and AP uses the 298 K value at other temperatures too.",
+    "“A perfect crystal at 0 K has S = 0” is the third law of thermodynamics.",
+    "One exception: ions in water. For them people did choose a zero, H<sup>+</sup>(aq) = 0. So some ions have a negative S°. Use these numbers in the same way.",
+    "The equation is on the formula sheet. The question gives you the S° values."
+   ],
+   "checks": [
+    1,
+    4,
+    2,
+    6
+   ]
+  }
+ ],
+ "covers": {
+  "9.2.A.1": [
+   "The change is the end minus the start: 385.0 − 583.7 = −198.7 J/K",
+   "S° is for 1 mole, so multiply by the number in the equation",
+   "S° is called an absolute entropy, because it starts from a real zero"
+  ]
+ }
+}

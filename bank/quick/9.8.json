@@ -1,0 +1,325 @@
+{
+ "kind": "quick",
+ "topic": "9.8",
+ "big": "In an electrochemical cell, electrons travel through a wire: either a redox reaction pushes them, or a power supply does.",
+ "parts": [
+  {
+   "title": "Galvanic cells: the reaction pushes",
+   "look": {
+    "figures": [
+     {
+      "type": "cell",
+      "alt": "Two beakers. Left: a Zn strip in Zn(NO3)2 solution, the anode. Right: a Cu strip in Cu(NO3)2 solution, the cathode. A wire with a glowing bulb joins the strips, and electrons move through it from left to right. A salt bridge joins the two solutions.",
+      "mode": "galvanic",
+      "left": {
+       "electrode": "Zn",
+       "solution": "Zn(NO<sub>3</sub>)<sub>2</sub>",
+       "label": "Anode"
+      },
+      "right": {
+       "electrode": "Cu",
+       "solution": "Cu(NO<sub>3</sub>)<sub>2</sub>",
+       "label": "Cathode"
+      },
+      "bridge": "salt bridge",
+      "device": "bulb",
+      "electrons": "left-to-right"
+     }
+    ],
+    "say": "This is a battery, opened up. Left: zinc metal in water with Zn<sup>2+</sup>. Right: copper metal in water with Cu<sup>2+</sup>. Electrons (e<sup>−</sup>) run through the wire and light the bulb (the circle). Steps 3 and 7 explain the labels."
+   },
+   "steps": [
+    "Put Zn straight into Cu<sup>2+</sup> solution, and each Zn atom hands 2 electrons to a Cu<sup>2+</sup> (topic 4.7). The reaction is favored, so it goes by itself. Its energy leaves as heat.",
+    "In the picture, Zn and Cu<sup>2+</sup> cannot touch. Electrons cannot swim through water, so the wire is their only way across. Moving electrons are a current, and it lights a bulb. This is a <b>galvanic cell</b> (also called voltaic).",
+    "The two solids are the <b>electrodes</b>. Left: Zn → Zn<sup>2+</sup> + 2 e<sup>−</sup>. Electrons are lost: oxidation. The electrode where oxidation happens is the <b>anode</b>. Right: Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu. Electrons are gained: reduction. That electrode is the <b>cathode</b>.",
+    "Electrons come out at the anode and are used up at the cathode. So in the wire they go from anode to cathode.",
+    "Zn atoms leave the anode as ions, so it loses mass. Cu<sup>2+</sup> ions become Cu atoms and stick to the cathode, so it gains mass. In the water, [Zn<sup>2+</sup>] rises, [Cu<sup>2+</sup>] falls, and the blue of Cu<sup>2+</sup> fades.",
+    {
+     "say": "Without the salt bridge, charge builds up. On the left, nothing balances the new Zn<sup>2+</sup>, so that side becomes positive (first box). It pulls the electrons back. On the right, Cu<sup>2+</sup> leaves but its two NO<sub>3</sub><sup>−</sup> stay. That side becomes negative and pushes electrons away. The current would stop almost at once.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "The left beaker after one Zn atom became an ion; water is not drawn. No bridge: 3 Zn2+ and 4 NO3−, total charge +2. With bridge: 3 Zn2+ and 6 NO3−, total charge 0.",
+       "atoms": {
+        "Z": {
+         "label": "Zn<sup>2+</sup>",
+         "size": 0.95,
+         "tone": 1
+        },
+        "N": {
+         "label": "NO<sub>3</sub><sup>−</sup>",
+         "size": 1.05,
+         "tone": 2
+        }
+       },
+       "boxes": [
+        {
+         "title": "No bridge: +2",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "Z"
+           ],
+           "n": 3
+          },
+          {
+           "mol": [
+            "N"
+           ],
+           "n": 4
+          }
+         ]
+        },
+        {
+         "title": "With bridge: 0",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "Z"
+           ],
+           "n": 3
+          },
+          {
+           "mol": [
+            "N"
+           ],
+           "n": 6
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "The <b>salt bridge</b> fixes this. It is a tube of salt solution, here KNO<sub>3</sub>. Its negative ions (<b>anions</b>) move to the anode side, where + charge builds up (second box). Its positive ions (<b>cations</b>) move to the cathode side, where + charge is lost.",
+     "figures": [
+      {
+       "type": "cell",
+       "alt": "The same cell with the ions in the salt bridge. NO3− ions move to the left beaker with the Zn anode. K+ ions move to the right beaker with the Cu cathode. Electrons move through the wire from left to right.",
+       "mode": "galvanic",
+       "left": {
+        "electrode": "Zn",
+        "solution": "Zn(NO<sub>3</sub>)<sub>2</sub>",
+        "label": "Anode"
+       },
+       "right": {
+        "electrode": "Cu",
+        "solution": "Cu(NO<sub>3</sub>)<sub>2</sub>",
+        "label": "Cathode"
+       },
+       "bridge": "KNO<sub>3</sub>",
+       "device": "bulb",
+       "electrons": "left-to-right",
+       "ions": {
+        "anions": "left",
+        "cations": "right",
+        "anionLabel": "NO<sub>3</sub><sup>−</sup>",
+        "cationLabel": "K<sup>+</sup>"
+       }
+      }
+     ]
+    },
+    "Why is Cu the cathode, not Zn? Each half-reaction has a number in volts (V), <b>E°</b>: how hard its ion pulls on electrons (topic 9.9). The higher one wins them. Cu<sup>2+</sup> (+0.34 V) beats Zn<sup>2+</sup> (−0.76 V), so Cu is the cathode."
+   ],
+   "together": {
+    "say": "The current is one loop: electrons in the metal, ions in the water and the bridge. Break the loop anywhere, and it stops everywhere.",
+    "forms": [
+     "Anode: oxidation. Cathode: reduction. (An Ox, Red Cat)",
+     "Wire: electrons go from anode to cathode",
+     "Bridge: anions to the anode side, cations to the cathode side",
+     "Galvanic cell: the higher E° is the cathode (−0.5 is higher than −2)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "A Cu strip in Cu(NO<sub>3</sub>)<sub>2</sub> and a silver (Ag) strip in AgNO<sub>3</sub> are joined by a wire and a KNO<sub>3</sub> bridge. E° is +0.34 V for Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu (short: Cu<sup>2+</sup>/Cu) and +0.80 V for Ag<sup>+</sup>/Ag. What does each part do?",
+     "steps": [
+      "Ag<sup>+</sup> has the higher E°, so it is reduced: Ag<sup>+</sup> + e<sup>−</sup> → Ag. Ag is the cathode and gains mass",
+      "So Cu is oxidized: Cu → Cu<sup>2+</sup> + 2 e<sup>−</sup>. Cu is the anode and loses mass",
+      "Wire: electrons go from Cu to Ag. Each Cu gives 2, and each Ag<sup>+</sup> takes 1: 2 Ag form for each Cu",
+      "Bridge: NO<sub>3</sub><sup>−</sup> goes to the Cu side, K<sup>+</sup> to the Ag side"
+     ],
+     "answer": "Cu is the anode here. With Zn it was the cathode."
+    }
+   ],
+   "watch": [
+    "Electrons never swim. In the water and in the salt bridge, only ions move.",
+    "The anode is not always on the left. Find the oxidation."
+   ],
+   "little": [
+    "Take out the salt bridge: the bulb goes out, and a voltmeter reads 0. Pure water in the bridge also stops the current: it has almost no ions.",
+    "A <b>voltmeter</b> in the wire measures how hard the reaction pushes, in volts.",
+    "The bridge salt must not react with anything in the cell. With Ag<sup>+</sup>, a KCl bridge would make solid AgCl."
+   ],
+   "checks": [
+    3,
+    1,
+    2,
+    6
+   ]
+  },
+  {
+   "title": "Electrolytic cells: you push",
+   "look": {
+    "figures": [
+     {
+      "type": "cell",
+      "alt": "One container of molten NaCl with two graphite electrodes. A power supply on the wire moves electrons from the left electrode, the anode, to the right electrode, the cathode.",
+      "mode": "electrolytic",
+      "single": true,
+      "left": {
+       "electrode": "graphite",
+       "solution": "molten NaCl",
+       "label": "Anode: Cl<sub>2</sub> forms"
+      },
+      "right": {
+       "electrode": "graphite",
+       "label": "Cathode: Na forms"
+      },
+      "device": "power",
+      "electrons": "left-to-right"
+     }
+    ],
+    "say": "This is molten (melted) NaCl, so Na<sup>+</sup> and Cl<sup>−</sup> can move. The long and the short line on the wire are a <b>power supply</b>, such as a battery. It pushes the electrons from left to right."
+   },
+   "steps": [
+    "Na metal and Cl<sub>2</sub> gas make NaCl by themselves: favored. So the way back, 2 NaCl → 2 Na + Cl<sub>2</sub>, is unfavored: ΔG° &gt; 0. Left alone, molten NaCl does nothing.",
+    "Electricity can pay for an unfavored reaction (topic 9.7). The power supply is a pump for electrons. It pulls them out of one electrode and pushes them into the other. This is an <b>electrolytic cell</b>.",
+    "Where electrons are pulled out, something must give them up. Here it is Cl<sup>−</sup>, which has an extra one: 2 Cl<sup>−</sup> → Cl<sub>2</sub> + 2 e<sup>−</sup>. That is oxidation, so this is the anode.",
+    "Where electrons are pushed in, something must take them. Here it is Na<sup>+</sup>, which is missing one: Na<sup>+</sup> + e<sup>−</sup> → Na. That is reduction, so this is the cathode.",
+    "Ions still close the loop. Cl<sup>−</sup> moves to the anode, and Na<sup>+</sup> moves to the cathode. In solid NaCl they are stuck, so no current can flow.",
+    {
+     "say": "The names work exactly as before. Only the push is new.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Galvanic and electrolytic cells compared. The reaction: favored; unfavored. On the wire: bulb or voltmeter; power supply. Energy: comes out; goes in. Anode: oxidation in both. Cathode: reduction in both. Electrons: anode to cathode in both.",
+       "headers": [
+        "Cell",
+        "Galvanic",
+        "Electrolytic"
+       ],
+       "rows": [
+        [
+         "Reaction",
+         "favored",
+         "unfavored"
+        ],
+        [
+         "On the wire",
+         "bulb or voltmeter",
+         "power supply"
+        ],
+        [
+         "Energy",
+         "comes out",
+         "goes in"
+        ],
+        [
+         "Anode",
+         "oxidation",
+         "oxidation"
+        ],
+        [
+         "Cathode",
+         "reduction",
+         "reduction"
+        ],
+        [
+         "Electrons",
+         "anode → cathode",
+         "anode → cathode"
+        ]
+       ]
+      }
+     ]
+    },
+    "These electrodes are graphite (carbon). They pass electrons along but do not react: they are <b>inert</b>. Platinum (Pt) is inert too. You need one when the half-reaction has no solid metal, as with Cl<sub>2</sub> or H<sub>2</sub> gas.",
+    "A gas does not stick. It bubbles away, so an inert electrode with only gas keeps its mass. If a metal forms on it, it gains mass."
+   ],
+   "together": {
+    "say": "Read every cell picture in the same order.",
+    "forms": [
+     "1. What is on the wire? Bulb or voltmeter: galvanic. Power supply: electrolytic",
+     "2. Where are electrons lost? That is the anode. The other one is the cathode",
+     "3. Electrons: anode → cathode, through the wire",
+     "4. Mass: metal that dissolves is lost, metal that forms is gained, and gas changes nothing"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Cl<sub>2</sub> bubbles at X, and Cu metal grows on Y. Which is the anode? Which way do the electrons go? Which one gains mass?",
+     "figures": [
+      {
+       "type": "cell",
+       "alt": "One container of CuCl2 solution with two graphite electrodes. X, on the left, is labeled “bubbles of Cl2”. Y, on the right, is labeled “Cu metal grows”. A power supply is on the wire. No arrows are drawn.",
+       "mode": "electrolytic",
+       "single": true,
+       "left": {
+        "electrode": "graphite",
+        "solution": "CuCl<sub>2</sub> solution",
+        "label": "X: bubbles of Cl<sub>2</sub>"
+       },
+       "right": {
+        "electrode": "graphite",
+        "label": "Y: Cu metal grows"
+       },
+       "device": "power",
+       "electrons": "none"
+      }
+     ],
+     "steps": [
+      "Cu forms on Y: Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu. Electrons are gained, so Y is the cathode",
+      "Cl<sub>2</sub> forms at X: 2 Cl<sup>−</sup> → Cl<sub>2</sub> + 2 e<sup>−</sup>. Electrons are lost, so X is the anode"
+     ],
+     "answer": "X is the anode. Electrons go from anode to cathode: X to Y. Y gains mass. X does not: Cl<sub>2</sub> bubbles away."
+    },
+    {
+     "q": "You want to cover a steel key with silver. The key and a silver bar hang in AgNO<sub>3</sub> solution, joined to a power supply. Which one must be the cathode?",
+     "steps": [
+      "Silver must form on the key: Ag<sup>+</sup> + e<sup>−</sup> → Ag",
+      "That is reduction, and reduction is always at the cathode"
+     ],
+     "answer": "The key. The bar is the anode: Ag → Ag<sup>+</sup> + e<sup>−</sup>. It loses mass."
+    }
+   ],
+   "watch": [
+    "“The reaction runs backward, so oxidation is at the cathode.” No. Oxidation is at the anode in every cell.",
+    "Not every cathode gains mass. A metal must form on it, not a gas."
+   ],
+   "little": [
+    "Using a battery: galvanic. Recharging it: electrolytic. The reaction runs backward, so the anode and the cathode trade places.",
+    "Covering a thing with metal this way is <b>plating</b>: the metal is “deposited” on it.",
+    "These cells need no salt bridge. The reactants do not react by themselves, so one container is fine.",
+    "“Higher E° = cathode” is only for galvanic cells. In an electrolytic cell, the cathode is the electrode the power supply pushes electrons into.",
+    "The exam does not ask which electrode is “+” or “−”."
+   ],
+   "checks": [
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "9.8.A.1": [
+   "Electrons cannot swim through water, so the wire is their only way across",
+   "The salt bridge fixes this",
+   "Zn atoms leave the anode as ions, so it loses mass",
+   "A voltmeter in the wire measures how hard the reaction pushes",
+   "A gas does not stick. It bubbles away",
+   "Ions still close the loop"
+  ],
+  "9.8.A.2": [
+   "The reaction is favored, so it goes by itself",
+   "Electricity can pay for an unfavored reaction",
+   "What is on the wire? Bulb or voltmeter: galvanic. Power supply: electrolytic"
+  ],
+  "9.8.A.3": [
+   "Anode: oxidation. Cathode: reduction",
+   "Oxidation is at the anode in every cell"
+  ]
+ }
+}

@@ -1,0 +1,455 @@
+{
+ "kind": "quick",
+ "topic": "9.11",
+ "big": "A power supply pushes electrons through a cell. Count them to know how much forms. See who takes and gives them most easily to know what forms.",
+ "parts": [
+  {
+   "title": "How much forms?",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "What six electrons make. Ag+ needs 1 electron for each atom: 6 silver atoms. Cu2+ needs 2: 3 copper atoms. Al3+ needs 3: 2 aluminum atoms.",
+      "atoms": {
+       "Ag": {
+        "label": "Ag",
+        "size": 1,
+        "tone": 1
+       },
+       "Cu": {
+        "label": "Cu",
+        "size": 1,
+        "tone": 2
+       },
+       "Al": {
+        "label": "Al",
+        "size": 1,
+        "tone": 3
+       }
+      },
+      "boxes": [
+       {
+        "title": "Ag<sup>+</sup>: 1 e<sup>−</sup> each",
+        "layout": "solid",
+        "items": [
+         {
+          "mol": [
+           "Ag"
+          ],
+          "n": 6
+         }
+        ]
+       },
+       {
+        "title": "Cu<sup>2+</sup>: 2 e<sup>−</sup> each",
+        "layout": "solid",
+        "items": [
+         {
+          "mol": [
+           "Cu"
+          ],
+          "n": 3
+         }
+        ]
+       },
+       {
+        "title": "Al<sup>3+</sup>: 3 e<sup>−</sup> each",
+        "layout": "solid",
+        "items": [
+         {
+          "mol": [
+           "Al"
+          ],
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Six electrons go into each box. An Ag<sup>+</sup> needs 1 to become an atom, a Cu<sup>2+</sup> needs 2, and an Al<sup>3+</sup> needs 3. So you get 6, 3 or 2 atoms. Count electrons, and you know the atoms."
+   },
+   "steps": [
+    {
+     "say": "In <b>electrolysis</b>, a power supply forces a reaction that would not go alone (topic 9.8). Here it coats a spoon with silver: Ag<sup>+</sup> + e<sup>−</sup> → Ag. That is reduction, so the spoon is the cathode. The silver bar dissolves: Ag → Ag<sup>+</sup> + e<sup>−</sup>. That is oxidation, so the bar is the anode. It loses the mass that the spoon gains.",
+     "figures": [
+      {
+       "type": "cell",
+       "alt": "Silver plating in one container of AgNO3 solution. A power supply pushes electrons through the wire from the silver bar on the left, the anode, to the spoon on the right, the cathode.",
+       "mode": "electrolytic",
+       "single": true,
+       "left": {
+        "electrode": "Silver bar",
+        "solution": "AgNO<sub>3</sub>(aq)",
+        "label": "Anode"
+       },
+       "right": {
+        "electrode": "Spoon",
+        "label": "Cathode"
+       },
+       "device": "power",
+       "electrons": "left-to-right"
+      }
+     ]
+    },
+    "To count electrons, we measure their charge in coulombs (C). The <b>current</b> (I) is the charge that passes each second, in amperes: 1 A = 1 C/s. So 2.00 A for 600 s brings 2.00 × 600 = 1200 C.",
+    "One mole of electrons carries 96,485 C. That is F, the Faraday constant (topic 9.9). So 1200/96,485 = 0.01244 mol of electrons.",
+    "Now send these electrons into a copper solution instead: Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu. Each atom costs 2 electrons, so there are half as many atoms: 0.01244/2 = 0.00622 mol Cu.",
+    "Moles to grams: 0.00622 mol × 63.55 g/mol = 0.395 g Cu.",
+    {
+     "say": "The graph shows mass (up) against charge (across), worked out for three metals. Twice the charge brings twice the electrons, so twice the mass. Silver is steepest: heavy atoms, and only 1 electron each.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Mass of metal against charge, worked out for three metals. Straight lines from zero. At 4000 C: silver 4.47 g, copper 1.32 g, aluminum 0.37 g.",
+       "xLabel": "Charge (C)",
+       "yLabel": "Mass (g)",
+       "x": {
+        "min": 0,
+        "max": 4000,
+        "ticks": [
+         0,
+         1000,
+         2000,
+         3000,
+         4000
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 5,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "series": [
+        {
+         "name": "Ag",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           1000,
+           1.118
+          ],
+          [
+           2000,
+           2.236
+          ],
+          [
+           3000,
+           3.354
+          ],
+          [
+           4000,
+           4.472
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "Cu",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           1000,
+           0.329
+          ],
+          [
+           2000,
+           0.659
+          ],
+          [
+           3000,
+           0.988
+          ],
+          [
+           4000,
+           1.317
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "Al",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           1000,
+           0.093
+          ],
+          [
+           2000,
+           0.186
+          ],
+          [
+           3000,
+           0.28
+          ],
+          [
+           4000,
+           0.373
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "It is one chain: amperes and seconds → coulombs → moles of electrons → moles of product → grams. For a time or a current, go backward.",
+    "eqs": [
+     {
+      "eq": "I = q/t, so q = It",
+      "means": "q = charge in C (not heat here), I = current in A, t = time in s"
+     },
+     {
+      "eq": "moles of electrons = q/F",
+      "means": "F = 96,485 C/mol"
+     },
+     {
+      "eq": "mass = ItM/(nF)",
+      "means": "the chain at once. M = molar mass. n = electrons for each atom (2 for Cu<sup>2+</sup>), not moles of metal"
+     }
+    ],
+    "forms": [
+     "Find the time: t = q/I",
+     "Find the charge of an ion: n = moles of electrons/moles of metal"
+    ]
+   },
+   "setups": [
+    {
+     "q": "How long must 2.00 A run to put 5.00 g of silver on a spoon?",
+     "steps": [
+      "Ag: 5.00 g ÷ 107.87 g/mol = 0.04635 mol. At 1 electron each, 0.04635 mol of electrons",
+      "q = 0.04635 × 96,485 = 4472 C",
+      "t = q/I = 4472/2.00 = 2236 s"
+     ],
+     "answer": "2240 s, about 37.3 min"
+    },
+    {
+     "q": "1.00 A runs for 965 s through a solution of chromium ions, and 0.173 g of Cr forms. What is the charge of the ion?",
+     "steps": [
+      "Electrons: q/F = (1.00 × 965)/96,485 = 0.0100 mol",
+      "Cr: 0.173 g ÷ 52.00 g/mol = 0.00333 mol",
+      "Electrons for each atom: 0.0100/0.00333 = 3.00"
+     ],
+     "answer": "3+: Cr<sup>3+</sup> + 3 e<sup>−</sup> → Cr"
+    }
+   ],
+   "watch": [
+    "Time must be in seconds (1 A = 1 C/s). 1.00 h is 3600 s.",
+    "Divide by n. More electrons per atom means fewer atoms. For a metal ion, n is its charge: 3 for Al<sup>3+</sup> in <b>molten</b> (melted) Al<sub>2</sub>O<sub>3</sub>."
+   ],
+   "little": [
+    "For one metal, only I × t counts. 4 A for 5 min makes the same mass as 1 A for 20 min.",
+    "Cells <b>in series</b> sit in one loop, so the same electrons pass through each. 0.060 mol of electrons makes 0.060 mol Ag in one and 0.030 mol Cu in the next.",
+    "With the same current and time, electrode size and concentration do not change the mass.",
+    "The setup of step 1 also purifies copper. The impure slab is the anode and dissolves. Pure copper forms on the cathode."
+   ],
+   "checks": [
+    1,
+    3,
+    0,
+    4
+   ]
+  },
+  {
+   "title": "What forms?",
+   "look": {
+    "figures": [
+     {
+      "type": "cell",
+      "alt": "Electrolysis of melted KI, with no water. Electrons go through the wire from left to right. The left electrode, the anode, makes I2. The right electrode, the cathode, makes potassium, K.",
+      "mode": "electrolytic",
+      "single": true,
+      "left": {
+       "electrode": "Graphite",
+       "solution": "Melted KI",
+       "label": "Anode: I<sub>2</sub>"
+      },
+      "right": {
+       "electrode": "Graphite",
+       "label": "Cathode: K"
+      },
+      "device": "power",
+      "electrons": "left-to-right"
+     },
+     {
+      "type": "cell",
+      "alt": "Electrolysis of KI dissolved in water. Electrons go through the wire from left to right. The left electrode, the anode, makes I2. The right electrode, the cathode, makes hydrogen gas, H2.",
+      "mode": "electrolytic",
+      "single": true,
+      "left": {
+       "electrode": "Graphite",
+       "solution": "KI in water",
+       "label": "Anode: I<sub>2</sub>"
+      },
+      "right": {
+       "electrode": "Graphite",
+       "label": "Cathode: H<sub>2</sub>"
+      },
+      "device": "power",
+      "electrons": "left-to-right"
+     }
+    ],
+    "say": "Same salt, two results. Melted KI makes potassium metal at the cathode. KI in water makes hydrogen bubbles there. Why? Water can react too."
+   },
+   "steps": [
+    "In solid KI the ions are locked in place, so no current flows. Melt it, and they can move. Now only K<sup>+</sup> and I<sup>−</sup> are there. The cathode gives electrons: K<sup>+</sup> + e<sup>−</sup> → K. The anode takes them: 2 I<sup>−</sup> → I<sub>2</sub> + 2 e<sup>−</sup>.",
+    "In a solution, water is there too. At the cathode it can gain electrons: 2 H<sub>2</sub>O + 2 e<sup>−</sup> → H<sub>2</sub> + 2 OH<sup>−</sup>. At the anode it can lose them: 2 H<sub>2</sub>O → O<sub>2</sub> + 4 H<sup>+</sup> + 4 e<sup>−</sup>. Two different reactions, so two E° values: −0.83 V (makes H<sub>2</sub>) and +1.23 V (makes O<sub>2</sub>).",
+    "Who competes with water? At the cathode, the positive ion: it can gain electrons. At the anode, the negative ion: it can lose them.",
+    {
+     "say": "At the cathode, the one with the higher reduction potential, E° (topic 9.9), wins. It takes electrons more easily. In the table, Ag<sup>+</sup> and Cu<sup>2+</sup> are above water, so the metal forms. Al<sup>3+</sup>, Na<sup>+</sup> and K<sup>+</sup> are below, so water makes H<sub>2</sub>.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Who takes electrons at the cathode, highest reduction potential first. Ag+ makes Ag, +0.80 V. Cu2+ makes Cu, +0.34 V. Water makes H2, −0.83 V. Al3+ makes Al, −1.66 V. Na+ makes Na, −2.71 V. K+ makes K, −2.92 V.",
+       "headers": [
+        "At the cathode",
+        "Makes",
+        "E° (V)"
+       ],
+       "rows": [
+        [
+         "Ag<sup>+</sup>",
+         "Ag",
+         "+0.80"
+        ],
+        [
+         "Cu<sup>2+</sup>",
+         "Cu",
+         "+0.34"
+        ],
+        [
+         "<b>H<sub>2</sub>O</b>",
+         "<b>H<sub>2</sub></b>",
+         "<b>−0.83</b>"
+        ],
+        [
+         "Al<sup>3+</sup>",
+         "Al",
+         "−1.66"
+        ],
+        [
+         "Na<sup>+</sup>",
+         "Na",
+         "−2.71"
+        ],
+        [
+         "K<sup>+</sup>",
+         "K",
+         "−2.92"
+        ]
+       ]
+      }
+     ]
+    },
+    {
+     "say": "At the anode, the lower E° wins. Why? E° is always listed for gaining electrons: I<sub>2</sub> + 2 e<sup>−</sup> → 2 I<sup>−</sup>, +0.54 V. That is lower than water’s +1.23 V. So I<sub>2</sub> pulls on electrons less than O<sub>2</sub> does, and I<sup>−</sup> lets them go more easily than water. I<sup>−</sup> and Br<sup>−</sup> win.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Who loses electrons at the anode, lowest reduction potential first. I− makes I2, +0.54 V. Br− makes Br2, +1.07 V. Water makes O2, +1.23 V. Cl− makes Cl2, +1.36 V.",
+       "headers": [
+        "At the anode",
+        "Makes",
+        "E° (V)"
+       ],
+       "rows": [
+        [
+         "I<sup>−</sup>",
+         "I<sub>2</sub>",
+         "+0.54"
+        ],
+        [
+         "Br<sup>−</sup>",
+         "Br<sub>2</sub>",
+         "+1.07"
+        ],
+        [
+         "<b>H<sub>2</sub>O</b>",
+         "<b>O<sub>2</sub></b>",
+         "<b>+1.23</b>"
+        ],
+        [
+         "Cl<sup>−</sup>",
+         "Cl<sub>2</sub>",
+         "+1.36"
+        ]
+       ]
+      }
+     ]
+    },
+    "NO<sub>3</sub><sup>−</sup> and SO<sub>4</sub><sup>2−</sup> do not compete at the anode. Their N and S are at their highest oxidation numbers (+5 and +6), with no more electrons to give. So water makes O<sub>2</sub>."
+   ],
+   "together": {
+    "say": "List what is there: the positive ion, the negative ion, and water if it is a solution. Then find each winner.",
+    "forms": [
+     "Cathode (reduction): positive ion or water, the higher E° wins",
+     "Anode (oxidation): negative ion or water, the lower E° wins",
+     "Molten (melted) salt: no water, so you get the metal and the nonmetal"
+    ]
+   },
+   "setups": [
+    {
+     "q": "CuSO<sub>4</sub>(aq) is electrolyzed with <b>inert</b> electrodes (like graphite, topic 9.8: they do not react). What forms at each one? Justify.",
+     "steps": [
+      "Cathode: Cu<sup>2+</sup> (+0.34 V) beats water (−0.83 V)",
+      "Anode: SO<sub>4</sub><sup>2−</sup> has no more electrons to give, so water reacts"
+     ],
+     "answer": "Cu at the cathode: Cu<sup>2+</sup> has a more positive E° than water. O<sub>2</sub> at the anode: SO<sub>4</sub><sup>2−</sup> cannot be oxidized, so water is."
+    },
+    {
+     "q": "1.50 A runs through KI(aq) for 1800 s. How many liters of H<sub>2</sub> form at STP?",
+     "steps": [
+      "Electrons: (1.50 × 1800)/96,485 = 0.02798 mol",
+      "Each H<sub>2</sub> costs 2 electrons: 0.02798/2 = 0.01399 mol H<sub>2</sub>",
+      "At STP, 1 mol fills 22.4 L (topic 3.4): 0.01399 × 22.4"
+     ],
+     "answer": "0.313 L of H<sub>2</sub>"
+    }
+   ],
+   "watch": [
+    "Never write Na or K metal from a water solution. Water wins. These metals, and Al, come from molten compounds."
+   ],
+   "little": [
+    "Chloride (Cl<sup>−</sup>) is an exception. By E°, water should win, but O<sub>2</sub> forms slowly. So concentrated NaCl(aq) gives Cl<sub>2</sub>. Follow the data in the question.",
+    "If neither ion reacts, as in KNO<sub>3</sub>(aq), only water does: 2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>. That is 2 H<sub>2</sub> for each O<sub>2</sub>.",
+    "Making H<sub>2</sub> leaves OH<sup>−</sup>, so the cathode side turns basic (pink with phenolphthalein). Making O<sub>2</sub> leaves H<sup>+</sup>, so the anode side turns acidic.",
+    "How big a push? For KI(aq), E° = −0.83 − 0.54 = −1.37 V. Negative means it will not go alone, so the supply must give more than 1.37 V.",
+    "A Cu or Ag anode is not inert. The metal itself loses electrons more easily than water, so it dissolves."
+   ],
+   "checks": [
+    2,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "9.11.A.1": [
+   "the charge that passes each second, in amperes",
+   "1200/96,485 = 0.01244 mol of electrons",
+   "Each atom costs 2 electrons, so there are half as many atoms",
+   "It loses the mass that the spoon gains",
+   "Find the time: t = q/I",
+   "Find the charge of an ion: n = moles of electrons/moles of metal"
+  ]
+ }
+}

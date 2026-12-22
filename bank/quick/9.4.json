@@ -1,0 +1,251 @@
+{
+ "kind": "quick",
+ "topic": "9.4",
+ "big": "A reaction can be favored and still not happen, because a high energy hill stands in its way.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes. Day 1: 8 H2 and 4 O2 molecules. One year later: the same 8 H2 and 4 O2, nothing has changed. After a spark: 8 H2O molecules, no H2 or O2 left.",
+      "atoms": {
+       "H": {
+        "label": "H",
+        "size": 0.55,
+        "tone": 1
+       },
+       "O": {
+        "label": "O",
+        "size": 0.9,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "Day 1",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 8
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 4
+         }
+        ]
+       },
+       {
+        "title": "1 year later",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 8
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 4
+         }
+        ]
+       },
+       {
+        "title": "After a spark",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "O",
+           "H",
+           "H"
+          ],
+          "n": 8,
+          "shape": "bent"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Hydrogen and oxygen in a flask at 25°C. A year later, nothing has changed. One spark, and it is all water. The reaction was favored all along. Why did it wait?"
+   },
+   "steps": [
+    "For 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O(l), ΔG° = −474 kJ/mol. So the reaction is strongly <b>thermodynamically favored</b> (topic 9.3): once it has settled, almost everything is water (K is huge).",
+    "But ΔG° compares only the two ends, the reactants and the products. It knows nothing about the way between them, so it cannot tell you how fast.",
+    {
+     "say": "On the way there is a hill. Its height, from the reactants up to the top, is the <b>activation energy</b>, E<sub>a</sub> (topic 5.6). H–H and O=O bonds must start to break before new O–H bonds can pay that energy back. That makes this hill very high. (The graph is not to scale.)",
+     "figures": [
+      {
+       "type": "profile",
+       "alt": "Energy hill for 2 H2 + O2 going to 2 H2O, not to scale. The products are far below the reactants, but a very high top lies between them. An arrow, Ea, goes from the reactants up to the top.",
+       "yLabel": "Potential energy",
+       "path": [
+        {
+         "e": 60,
+         "label": "H<sub>2</sub> and O<sub>2</sub>"
+        },
+        {
+         "ts": 125
+        },
+        {
+         "e": 0,
+         "label": "H<sub>2</sub>O"
+        }
+       ],
+       "arrows": [
+        {
+         "label": "Ea",
+         "from": 60,
+         "to": 125,
+         "at": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    "How high is too high? A gas molecule has billions of collisions each second. With a hill of 50 kJ/mol, about 2 in a billion collisions have enough energy at 25°C. That is a few good hits every second. With 200 kJ/mol, it is about 1 in 10<sup>35</sup>. One molecule would wait longer than the age of the universe. H<sub>2</sub> and O<sub>2</sub> are like this second case.",
+    "So the reaction is favored, but too slow to see. It is under <b>kinetic control</b>: the speed decides what you see, not ΔG°. (With a low hill, the mixture soon settles where ΔG° says: <b>thermodynamic control</b>.)",
+    {
+     "say": "Does a bigger drop in ΔG° mean a faster reaction? Look at the table: no. The fast ones have almost no hill: two NO<sub>2</sub> simply join, and H<sub>3</sub>O<sup>+</sup> hands an H<sup>+</sup> to OH<sup>−</sup>. Sugar and diamond must break strong bonds first.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Four favored reactions at 25°C. H3O+ + OH− → 2 H2O: ΔG° −80 kJ/mol, fast. Sugar burning in air to CO2 and H2O: −5797, no change. 2 NO2 → N2O4: −5, fast. Diamond → graphite: −2.9, no change.",
+       "headers": [
+        "Reaction (25°C)",
+        "ΔG° (kJ/mol)",
+        "You see"
+       ],
+       "rows": [
+        [
+         "H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> → 2 H<sub>2</sub>O",
+         "−80",
+         "fast"
+        ],
+        [
+         "sugar + 12 O<sub>2</sub> → 12 CO<sub>2</sub> + 11 H<sub>2</sub>O",
+         "−5797",
+         "no change"
+        ],
+        [
+         "2 NO<sub>2</sub> → N<sub>2</sub>O<sub>4</sub>",
+         "−5",
+         "fast"
+        ],
+        [
+         "diamond → graphite",
+         "−2.9",
+         "no change"
+        ]
+       ]
+      }
+     ]
+    },
+    "To get it going, help it over the hill. Heat gives more collisions enough energy. A spark does that in one spot. Then the heat given off sets off the molecules next to it. A <b>catalyst</b> opens a new path with a lower hill (topic 5.11). It does not move the two ends, so ΔG° and K stay the same.",
+    {
+     "say": "“Nothing changes” does not mean equilibrium. At equilibrium, both directions run, equally fast, and Q = K (topic 7.3). In our flask, neither one really runs. How can you tell? Add a catalyst. It speeds up both directions equally, so at equilibrium nothing changes. A stuck mixture starts to react.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Equilibrium or stuck? Both directions: equally fast at equilibrium, almost stopped when stuck. Q and K: equal at equilibrium, far apart when stuck. Add a catalyst: no change at equilibrium, it reacts when stuck.",
+       "headers": [
+        "Check",
+        "Equilibrium",
+        "Stuck"
+       ],
+       "rows": [
+        [
+         "Both directions",
+         "equally fast",
+         "almost stopped"
+        ],
+        [
+         "Q and K",
+         "Q = K",
+         "Q far from K"
+        ],
+        [
+         "Add a catalyst",
+         "no change",
+         "it reacts"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Two questions, two tools. ΔG° says which way and how far. E<sub>a</sub> says how fast. If ΔG° is negative but nothing happens, your answer needs both:",
+    "eqs": [
+     {
+      "eq": "ΔG° &lt; 0, but no change you can measure → kinetic control",
+      "means": "“ΔG° &lt; 0, so it is favored. But E<sub>a</sub> is very high. At this temperature too few collisions have enough energy, so it is too slow to see.”"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "Diamond → graphite has ΔH° = −1.9 kJ/mol and ΔS° = +3.36 J/(mol·K). Is it favored at 298 K? If so, why does a diamond ring not change in a lifetime?",
+     "steps": [
+      "ΔS° in kJ: 3.36 ÷ 1000 = 0.00336 kJ/(mol·K)",
+      "ΔG° = ΔH° − TΔS° = −1.9 − (298)(0.00336) = −1.9 − 1.0 = −2.9 kJ/mol",
+      "Below zero, so it is favored. Then the reason must be the speed"
+     ],
+     "answer": "Favored, but under kinetic control. Many strong C–C bonds must break first, so E<sub>a</sub> is very high. Almost no atoms get over the hill."
+    },
+    {
+     "q": "A flask holds H<sub>2</sub> at 0.667 atm and O<sub>2</sub> at 0.333 atm. For 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) ⇌ 2 H<sub>2</sub>O(l), K is about 10<sup>83</sup>. The pressures stay the same for weeks. Is it at equilibrium?",
+     "steps": [
+      "H<sub>2</sub>O is a liquid, so it is left out: Q = 1/((P<sub>H2</sub>)<sup>2</sup>(P<sub>O2</sub>))",
+      "Q = 1/((0.667)<sup>2</sup>(0.333)) = 6.75",
+      "6.75 is far below 10<sup>83</sup>, so Q is not K"
+     ],
+     "answer": "No. It should run forward, but it is stuck behind its hill."
+    }
+   ],
+   "watch": [
+    "“Nothing happened, so ΔG° must be positive.” No. A favored reaction can be stuck behind a high hill. Only ΔG° or K can tell you if it is favored.",
+    "“A more negative ΔG° means faster.” No. Sugar in air has −5797 kJ/mol and just sits there. For speed, look at E<sub>a</sub>.",
+    "“The spark (or the catalyst) makes it favored.” No. It was favored before."
+   ],
+   "little": [
+    "A catalyst cannot rescue a reaction with ΔG° far above 0. Its K is tiny: almost no product at equilibrium. You only get there sooner.",
+    "Wood, gasoline and your own body are all favored to burn in air. High hills keep them safe.",
+    "<b>Enzymes</b> are catalysts in living things. With them, your cells can use sugar at 37°C.",
+    "In car exhaust, 2 NO → N<sub>2</sub> + O<sub>2</sub> is favored (−173 kJ/mol) but far too slow. Cars need a catalyst for it."
+   ],
+   "checks": [
+    0,
+    2,
+    3,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "9.4.A.1": [
+   "So the reaction is favored, but too slow to see",
+   "Does a bigger drop in ΔG° mean a faster reaction? Look at the table: no"
+  ],
+  "9.4.A.2": [
+   "It is under kinetic control: the speed decides what you see, not ΔG°",
+   "But Ea is very high. At this temperature too few collisions have enough energy, so it is too slow to see",
+   "“Nothing changes” does not mean equilibrium",
+   "In our flask, neither one really runs",
+   "Below zero, so it is favored. Then the reason must be the speed"
+  ]
+ }
+}

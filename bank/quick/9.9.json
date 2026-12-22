@@ -1,0 +1,368 @@
+{
+ "kind": "quick",
+ "topic": "9.9",
+ "big": "A cell’s voltage is how hard its reaction pushes electrons: the free energy each bit of charge can give.",
+ "parts": [
+  {
+   "title": "Cell voltage from a table",
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "A ladder of standard reduction potentials in volts: Cu2+ to Cu +0.34, H+ to H2 0.00, Zn2+ to Zn −0.76. A dashed line marks the gap of 1.10 V between Zn and Cu.",
+      "xLabel": "Higher = pulls harder on electrons",
+      "yLabel": "E° (V)",
+      "x": {
+       "min": 0,
+       "max": 10,
+       "ticks": "none"
+      },
+      "y": {
+       "min": -1,
+       "max": 0.6,
+       "ticks": [
+        -1,
+        -0.5,
+        0,
+        0.5
+       ]
+      },
+      "series": [
+       {
+        "name": "Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu",
+        "pts": [
+         [
+          0.5,
+          0.34
+         ],
+         [
+          6.5,
+          0.34
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "2 H<sup>+</sup> + 2 e<sup>−</sup> → H<sub>2</sub>",
+        "pts": [
+         [
+          0.5,
+          0
+         ],
+         [
+          6.5,
+          0
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "Zn<sup>2+</sup> + 2 e<sup>−</sup> → Zn",
+        "pts": [
+         [
+          0.5,
+          -0.76
+         ],
+         [
+          6.5,
+          -0.76
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "gap Zn to Cu: 1.10 V",
+        "pts": [
+         [
+          8,
+          -0.76
+         ],
+         [
+          8,
+          0.34
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 3.5,
+        "y": 0.34,
+        "text": "Cu<sup>2+</sup>: +0.34"
+       },
+       {
+        "x": 3.5,
+        "y": 0,
+        "text": "H<sup>+</sup>: 0.00"
+       },
+       {
+        "x": 3.5,
+        "y": -0.76,
+        "text": "Zn<sup>2+</sup>: −0.76"
+       }
+      ],
+      "grid": false
+     }
+    ],
+    "say": "Each flat line is a half-reaction. The higher it is, the harder it pulls on electrons. The gap between Zn and Cu is 1.10 V. A voltmeter on the Zn/Cu cell of topic 9.8 shows just that."
+   },
+   "steps": [
+    "In that cell, electrons run from Zn to Cu<sup>2+</sup>. Why? Both Zn<sup>2+</sup> and Cu<sup>2+</sup> pull on electrons. Cu<sup>2+</sup> pulls harder, so it wins.",
+    "The <b>standard reduction potential</b>, E°, is the strength of that pull in volts (V). It is always listed for a reduction: Cu<sup>2+</sup> + 2 e<sup>−</sup> → Cu (short: Cu<sup>2+</sup>/Cu), +0.34 V. (Standard: 1 M solutions, 1 atm gases.)",
+    "Zero is only a starting point, like sea level for mountains. Chemists chose H<sup>+</sup>/H<sub>2</sub> for it (the <b>standard hydrogen electrode</b>). So −0.76 V for Zn<sup>2+</sup> does not mean no pull. It means a weaker pull than H<sup>+</sup>.",
+    "Now connect two half-reactions. The higher one gets the electrons. It runs as listed, as a reduction: cathode. The lower one must give electrons. It runs backward, as an oxidation: anode.",
+    "The voltmeter reads how much harder the winner pulls. That is the gap: from −0.76 up to +0.34 is 1.10 V. This gap is the <b>cell potential</b>, E°<sub>cell</sub>.",
+    "What is a volt? Charge is counted in <b>coulombs</b> (C). One volt is one joule for each coulomb. So each coulomb that runs through this cell can give 1.10 J.",
+    "Twice as much Zn and Cu<sup>2+</sup> gives twice the energy, but also moves twice the charge. The joules for each coulomb stay the same. So never multiply E° by a coefficient."
+   ],
+   "together": {
+    "say": "The gap is the cathode minus the anode. Left alone, the higher one is the cathode, so E°<sub>cell</sub> is positive: favored, a galvanic cell. But an equation can also be written the other way. The cathode is still what the equation reduces. Now that is the lower one, so E°<sub>cell</sub> is negative: unfavored. A power supply must push harder than that: more than 1.10 V for −1.10 V.",
+    "eqs": [
+     {
+      "eq": "E°<sub>cell</sub> = E°<sub>cathode</sub> − E°<sub>anode</sub>",
+      "means": "both numbers straight from the table, in V"
+     }
+    ],
+    "forms": [
+     "Find the anode: E°<sub>anode</sub> = E°<sub>cathode</sub> − E°<sub>cell</sub>",
+     "Turn the equation around: E°<sub>cell</sub> changes its sign",
+     "Will a metal react? It gives electrons only to ions above it on the ladder (at 1 M). So Zn reacts with Cu<sup>2+</sup>, but Cu does not react with Zn<sup>2+</sup>"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Find E°<sub>cell</sub> for Cu + 2 Ag<sup>+</sup> → Cu<sup>2+</sup> + 2 Ag. For Ag<sup>+</sup> + e<sup>−</sup> → Ag, E° is +0.80 V.",
+     "steps": [
+      "Ag<sup>+</sup> gains electrons: cathode, +0.80 V. Cu loses them: anode, +0.34 V",
+      "E°<sub>cell</sub> = 0.80 − 0.34. (Do not double the 0.80.)"
+     ],
+     "answer": "+0.46 V: favored"
+    },
+    {
+     "q": "Does copper react with 1 M HCl? Cu + 2 H<sup>+</sup> → Cu<sup>2+</sup> + H<sub>2</sub>",
+     "steps": [
+      "H<sup>+</sup> would gain electrons: cathode, 0.00 V. Cu would lose them: anode, +0.34 V",
+      "E°<sub>cell</sub> = 0.00 − 0.34 = −0.34 V"
+     ],
+     "answer": "No, it is unfavored. Zn does react: 0.00 − (−0.76) = +0.76 V."
+    },
+    {
+     "q": "A cell joins Cu<sup>2+</sup>/Cu with an unknown metal, X<sup>2+</sup>/X. It reads 0.47 V, and X loses mass. Find E° of X.",
+     "steps": [
+      "X loses mass, so it is oxidized: anode. Cu is the cathode",
+      "E°<sub>anode</sub> = 0.34 − 0.47"
+     ],
+     "answer": "−0.13 V (X is lead, Pb)"
+    }
+   ],
+   "watch": [
+    "Do not change the sign of the anode and also subtract. 0.34 − 0.76 is wrong. 0.34 − (−0.76) is right.",
+    "With negative numbers, higher means closer to zero: −0.25 is higher than −0.76."
+   ],
+   "little": [
+    "Two negative numbers can make a good cell. For Al and Zn: −0.76 − (−1.66) = +0.90 V.",
+    "For the most volts, pair the highest half-reaction with the lowest.",
+    "The exam gives you the E° values."
+   ],
+   "checks": [
+    0,
+    4,
+    6
+   ]
+  },
+  {
+   "title": "From volts to ΔG°",
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Energy the cell can give, in kJ, against moles of electrons through the wire. Two straight lines from zero: the Zn/Cu cell with 1.10 V reaches 212 kJ at 2 moles, the Cu/Ag cell with 0.46 V reaches 89 kJ.",
+      "xLabel": "Moles of electrons through the wire",
+      "yLabel": "Energy it can give (kJ)",
+      "x": {
+       "min": 0,
+       "max": 2.5,
+       "ticks": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 300,
+       "ticks": [
+        0,
+        100,
+        200,
+        300
+       ]
+      },
+      "series": [
+       {
+        "name": "Zn/Cu cell: 1.10 V",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          2.5,
+          265.3
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "Cu/Ag cell: 0.46 V",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          2.5,
+          111.0
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 2,
+        "y": 212.3,
+        "text": "212 kJ"
+       },
+       {
+        "x": 2,
+        "y": 88.8,
+        "text": "89 kJ"
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "Across: moles of electrons through the wire. Up: the most energy the cell can give, worked out from E°<sub>cell</sub>. More volts, steeper line. After 2 moles, Zn/Cu can give 212 kJ and Cu/Ag only 89 kJ."
+   },
+   "steps": [
+    "A volt is a joule for each coulomb (part 1). So energy = charge × volts.",
+    "How much charge? One mole of electrons carries 96,485 C. This is F, the <b>Faraday constant</b> (on the exam sheet). So n moles of electrons carry n × F. Each mole adds the same charge, so it adds the same energy. That is why the lines are straight.",
+    "So the most energy that can come out is nFE°<sub>cell</sub>. In Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu, 2 electrons move: 2 × 96,485 × 1.10 ≈ 212,000 J, or 212 kJ.",
+    "That energy comes out of the chemicals. Their free energy, G, falls by 212 kJ. So ΔG° = −212 kJ. This is where the minus sign comes from.",
+    "n is the number of electrons that cancel when you add the two halves (topic 4.9). In 2 Al + 3 Ni<sup>2+</sup> → 2 Al<sup>3+</sup> + 3 Ni, 2 Al give 3 each and 3 Ni<sup>2+</sup> take 2 each, so n = 6.",
+    {
+     "say": "Remember topic 9.5: ΔG° &lt; 0 goes with K &gt; 1. So E°<sub>cell</sub>, ΔG° and K always tell the same story.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Signs that go together. E° cell positive: ΔG° negative, K above 1, favored. E° cell zero: ΔG° zero, K = 1, neither side. E° cell negative: ΔG° positive, K below 1, unfavored.",
+       "headers": [
+        "E°<sub>cell</sub>",
+        "ΔG°",
+        "K",
+        "Reaction"
+       ],
+       "rows": [
+        [
+         "+",
+         "−",
+         "&gt; 1",
+         "favored"
+        ],
+        [
+         "0",
+         "0",
+         "= 1",
+         "neither"
+        ],
+        [
+         "−",
+         "+",
+         "&lt; 1",
+         "unfavored"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "The most energy the cell can give is nFE°<sub>cell</sub>. Its free energy drops by just that much. The exam often writes just E°. For a whole reaction, that means E°<sub>cell</sub>.",
+    "eqs": [
+     {
+      "eq": "ΔG° = −nFE°<sub>cell</sub>",
+      "means": "n = moles of electrons, F = 96,485 C/mol, E°<sub>cell</sub> in V. ΔG° comes out in J: divide by 1000 for kJ"
+     }
+    ],
+    "forms": [
+     "Find the voltage: E°<sub>cell</sub> = −ΔG°/(nF)",
+     "Find K: get ΔG° in joules, then ln K = −ΔG°/(RT) (topic 9.5)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Find ΔG° for 2 Al + 3 Ni<sup>2+</sup> → 2 Al<sup>3+</sup> + 3 Ni. E° is −0.25 V for Ni<sup>2+</sup>/Ni and −1.66 V for Al<sup>3+</sup>/Al.",
+     "steps": [
+      "Ni<sup>2+</sup> is reduced: cathode. E°<sub>cell</sub> = −0.25 − (−1.66) = +1.41 V",
+      "n = 6 (the coefficients count here, but not in E°)",
+      "ΔG° = −(6)(96,485)(1.41) ≈ −816,000 J"
+     ],
+     "answer": "ΔG° = −816 kJ: favored"
+    },
+    {
+     "q": "2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub> has ΔG° = +474.2 kJ and n = 4. How many volts does it take to split water?",
+     "steps": [
+      "Joules first: 474.2 kJ = 474,200 J",
+      "E°<sub>cell</sub> = −ΔG°/(nF) = −474,200/(4 × 96,485) = −1.23 V",
+      "Negative: unfavored, so a power supply must push"
+     ],
+     "answer": "More than 1.23 V"
+    },
+    {
+     "q": "Find K at 298 K for Cu + 2 Ag<sup>+</sup> → Cu<sup>2+</sup> + 2 Ag. E°<sub>cell</sub> is +0.46 V.",
+     "steps": [
+      "n = 2: ΔG° = −(2)(96,485)(0.46) ≈ −88,800 J. Stay in joules, because R is in joules",
+      "ln K = −ΔG°/(RT) = 88,800/(8.314 × 298) = 35.8"
+     ],
+     "answer": "K = e<sup>35.8</sup> ≈ 4 × 10<sup>15</sup>. Half a volt already makes K huge."
+    }
+   ],
+   "watch": [
+    "Double the equation, and n doubles, so ΔG° doubles too. E°<sub>cell</sub> stays the same.",
+    "E°<sub>cell</sub> says nothing about speed. A favored reaction can still be very slow, because of a high activation energy (topic 9.4)."
+   ],
+   "little": [
+    "A big and a small battery of the same kind both give 1.5 V. The big one holds more chemicals, so it lasts longer.",
+    "K is never 0. Even with a negative E°<sub>cell</sub>, a tiny bit of product forms.",
+    "Asked to justify “favored”? Write: E°<sub>cell</sub> is positive, so ΔG° = −nFE°<sub>cell</sub> is negative."
+   ],
+   "checks": [
+    2,
+    3,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "9.9.A.1": [
+   "Left alone, the higher one is the cathode, so E°cell is positive: favored, a galvanic cell",
+   "Now that is the lower one, so E°cell is negative: unfavored. A power supply must push harder than that"
+  ],
+  "9.9.A.2": [
+   "The gap is the cathode minus the anode",
+   "The higher one gets the electrons. It runs as listed, as a reduction: cathode"
+  ],
+  "9.9.A.3": [
+   "Its free energy drops by just that much",
+   "E°cell is positive, so ΔG° = −nFE°cell is negative",
+   "E°cell, ΔG° and K always tell the same story"
+  ]
+ }
+}

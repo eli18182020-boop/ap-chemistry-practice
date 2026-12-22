@@ -1,0 +1,388 @@
+{
+ "kind": "quick",
+ "topic": "9.5",
+ "big": "A mixture reacts until its free energy G is at its lowest, and ΔG° tells you where that point is.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Free energy G of the mixture against the percent of A turned into B, at 298 K. Both curves start at 0 for all A and sag in between. Solid curve: ends at −2 kJ for all B, lowest at 69% B. Dashed curve: ends at +2 kJ for all B, lowest at 31% B.",
+      "xLabel": "A turned into B (%)",
+      "yLabel": "Free energy G (kJ)",
+      "x": {
+       "min": 0,
+       "max": 100,
+       "ticks": [
+        0,
+        25,
+        50,
+        75,
+        100
+       ]
+      },
+      "y": {
+       "min": -4,
+       "max": 3,
+       "ticks": [
+        -4,
+        -3,
+        -2,
+        -1,
+        0,
+        1,
+        2,
+        3
+       ]
+      },
+      "series": [
+       {
+        "name": "ΔG° = −2 kJ/mol",
+        "pts": [
+         [
+          0,
+          0.0
+         ],
+         [
+          1.0,
+          -0.159
+         ],
+         [
+          3.0,
+          -0.394
+         ],
+         [
+          6.0,
+          -0.682
+         ],
+         [
+          10.0,
+          -1.005
+         ],
+         [
+          15.0,
+          -1.347
+         ],
+         [
+          20.0,
+          -1.64
+         ],
+         [
+          25.0,
+          -1.893
+         ],
+         [
+          31.0,
+          -2.154
+         ],
+         [
+          37.0,
+          -2.373
+         ],
+         [
+          43.0,
+          -2.553
+         ],
+         [
+          50.0,
+          -2.717
+         ],
+         [
+          57.0,
+          -2.833
+         ],
+         [
+          63.0,
+          -2.893
+         ],
+         [
+          69.0,
+          -2.914
+         ],
+         [
+          75.0,
+          -2.893
+         ],
+         [
+          80.0,
+          -2.84
+         ],
+         [
+          85.0,
+          -2.747
+         ],
+         [
+          90.0,
+          -2.605
+         ],
+         [
+          94.0,
+          -2.442
+         ],
+         [
+          97.0,
+          -2.274
+         ],
+         [
+          99.0,
+          -2.119
+         ],
+         [
+          100,
+          -2.0
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "ΔG° = +2 kJ/mol",
+        "pts": [
+         [
+          0,
+          0.0
+         ],
+         [
+          1.0,
+          -0.119
+         ],
+         [
+          3.0,
+          -0.274
+         ],
+         [
+          6.0,
+          -0.442
+         ],
+         [
+          10.0,
+          -0.605
+         ],
+         [
+          15.0,
+          -0.747
+         ],
+         [
+          20.0,
+          -0.84
+         ],
+         [
+          25.0,
+          -0.893
+         ],
+         [
+          31.0,
+          -0.914
+         ],
+         [
+          37.0,
+          -0.893
+         ],
+         [
+          43.0,
+          -0.833
+         ],
+         [
+          50.0,
+          -0.717
+         ],
+         [
+          57.0,
+          -0.553
+         ],
+         [
+          63.0,
+          -0.373
+         ],
+         [
+          69.0,
+          -0.154
+         ],
+         [
+          75.0,
+          0.107
+         ],
+         [
+          80.0,
+          0.36
+         ],
+         [
+          85.0,
+          0.653
+         ],
+         [
+          90.0,
+          0.995
+         ],
+         [
+          94.0,
+          1.318
+         ],
+         [
+          97.0,
+          1.606
+         ],
+         [
+          99.0,
+          1.841
+         ],
+         [
+          100,
+          2.0
+         ]
+        ],
+        "mode": "curve",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 69,
+        "y": -2.91,
+        "text": "69% B"
+       },
+       {
+        "x": 31,
+        "y": -0.91,
+        "text": "31% B"
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "1 mole of gas at 1 atm: A ⇌ B. Left edge: all A. Right edge: all B. The height is the free energy G of the whole mixture. (We set G = 0 for pure A.) Find the lowest point of each curve. It is not at an edge."
+   },
+   "steps": [
+    "ΔG° is the right edge minus the left edge: pure products minus pure reactants. Solid curve: −2 kJ/mol. Dashed curve: +2 kJ/mol.",
+    "Change is favored when G goes down (topic 9.3). So a mixture slides downhill, from either edge, and stops at the lowest point. That is equilibrium.",
+    "Why is the lowest point not at an edge? Entropy (topic 9.1). A mix is more spread out than pure A or pure B, and more entropy lowers G (the −TΔS part of ΔG). The first few molecules of the other gas raise the entropy the most. So the curve goes down from both edges.",
+    "Solid curve: the B side is lower, so the lowest point is nearer to B. There, 69% is B and 31% is A. The pressures have the same ratio, so K = P<sub>B</sub>/P<sub>A</sub> = 69/31 = 2.2, above 1.",
+    "Dashed curve: the B side is higher. Now only 31% is B. So K = 31/69 = 0.45, below 1 but not 0. A reaction that is not favored still makes some product.",
+    {
+     "say": "Now the size of K. In the table, each step of 20 kJ/mol changes K by the same factor, about 3000. Same step, same factor: that is how a power works. We use a power of e (2.718), because then it comes out simple.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "K at 298 K. ΔG° = −40 kJ/mol: K = 1 × 10^7, almost all products. −20: 3 × 10^3, mostly products. 0: 1, neither side favored. +20: 3 × 10^−4, mostly reactants. +40: 1 × 10^−7, almost all reactants.",
+       "headers": [
+        "ΔG° (kJ/mol)",
+        "K (298 K)",
+        "Settled mixture"
+       ],
+       "rows": [
+        [
+         "−40",
+         "1 × 10<sup>7</sup>",
+         "almost all products"
+        ],
+        [
+         "−20",
+         "3 × 10<sup>3</sup>",
+         "mostly products"
+        ],
+        [
+         "0",
+         "1",
+         "neither side favored"
+        ],
+        [
+         "+20",
+         "3 × 10<sup>−4</sup>",
+         "mostly reactants"
+        ],
+        [
+         "+40",
+         "1 × 10<sup>−7</sup>",
+         "almost all reactants"
+        ]
+       ]
+      }
+     ]
+    },
+    "Which power? Count how many RTs fit into ΔG°. R, the gas constant, is 8.314 J/(mol·K). So RT = 8.314 × 298 = 2478 J/mol, or 2.48 kJ/mol. That is about the energy that random motion gives the particles. So −40 kJ/mol is about −16 RTs. A negative ΔG° makes K large, so flip the sign: e<sup>16</sup> is about 10<sup>7</sup>, as in the table.",
+    "If ΔG° is small next to RT, random motion keeps both sides filled: K is near 1. If ΔG° is many times RT (+ or −), one side wins: K is far from 1."
+   ],
+   "together": {
+    "say": "So the power is −ΔG°/(RT). To get ΔG° from K, take ln of both sides: ln K = −ΔG°/(RT). Then multiply by −RT.",
+    "eqs": [
+     {
+      "eq": "K = e<sup>−ΔG°/(RT)</sup>",
+      "means": "ΔG° in J/mol (kJ × 1000), R = 8.314 J/(mol·K), T in kelvins"
+     },
+     {
+      "eq": "ΔG° = −RT ln K",
+      "means": "the same equation, turned around. ln K is the power of e that gives K: use ln, not log"
+     }
+    ],
+    "forms": [
+     "ΔG° &lt; 0: K &gt; 1, products favored. This is what <b>thermodynamically favored</b> means",
+     "ΔG° = 0: K = e<sup>0</sup> = 1",
+     "ΔG° &gt; 0: K &lt; 1, reactants favored",
+     "Estimate at 298 K: each 5.7 kJ/mol is a factor of 10, because ln 10 = 2.30 and 2.30 × 2.48 = 5.7. For −34: 34 ÷ 5.7 = 6, so K is about 10<sup>6</sup>. For +34, about 10<sup>−6</sup>"
+    ]
+   },
+   "setups": [
+    {
+     "q": "N<sub>2</sub>O<sub>4</sub>(g) ⇌ 2 NO<sub>2</sub>(g) has ΔG° = +4.7 kJ/mol at 298 K. Find K.",
+     "steps": [
+      "To joules: +4.7 × 1000 = +4700 J/mol",
+      "−ΔG°/(RT) = −4700/(8.314 × 298) = −4700/2478 = −1.90",
+      "K = e<sup>−1.90</sup> (use the e<sup>x</sup> key)"
+     ],
+     "answer": "K = 0.15. ΔG° is positive, so K is below 1."
+    },
+    {
+     "q": "Acetic acid in water has K<sub>a</sub> = 1.8 × 10<sup>−5</sup> at 298 K. Find ΔG° for its ionization.",
+     "steps": [
+      "ln(1.8 × 10<sup>−5</sup>) = −10.93",
+      "ΔG° = −RT ln K = −(2478)(−10.93) = +27,100 J/mol"
+     ],
+     "answer": "+27.1 kJ/mol. Not favored, but a few molecules do ionize. So vinegar is acidic."
+    },
+    {
+     "q": "N<sub>2</sub> + 3 H<sub>2</sub> ⇌ 2 NH<sub>3</sub> has ΔH° = −92.2 kJ/mol and ΔS° = −0.1987 kJ/(mol·K). Is K above or below 1 at 298 K? At 500 K?",
+     "steps": [
+      "ΔG° = ΔH° − TΔS° (ΔH° and ΔS° hardly change with T)",
+      "298 K: −92.2 − (298)(−0.1987) = −92.2 + 59.2 = −33.0 kJ/mol",
+      "500 K: −92.2 − (500)(−0.1987) = −92.2 + 99.4 = +7.2 kJ/mol"
+     ],
+     "answer": "Above 1 at 298 K, below 1 at 500 K. Heating an exothermic reaction makes K smaller, as in topic 7.9."
+    }
+   ],
+   "watch": [
+    "Forget the × 1000, and the power is almost 0. Then K comes out near 1 every time.",
+    "“ΔG° &gt; 0, so nothing happens.” No. ΔG° is for standard conditions: gases at 1 atm, dissolved substances at 1 M. For any other mixture, compare Q with K. Look at the dashed curve: near the left edge Q &lt; K, so downhill means making B."
+   ],
+   "little": [
+    "K is K<sub>p</sub> for gases. In solution it is K<sub>c</sub>, K<sub>a</sub>, K<sub>b</sub> or K<sub>sp</sub>.",
+    "Tables give ΔG° for 298 K only. At another T, find ΔG° = ΔH° − TΔS° first. Then use the same T in RT.",
+    "Turn the reaction around: ΔG° changes its sign, and K becomes 1/K. Double it: ΔG° doubles, and K is squared.",
+    "At equilibrium, ΔG (without °) is 0. ΔG° is not, unless K = 1."
+   ],
+   "checks": [
+    0,
+    1,
+    3,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "9.5.A.1": [
+   "K > 1, products favored. This is what thermodynamically favored means"
+  ],
+  "9.5.A.2": [
+   "the same equation, turned around. ln K is the power of e that gives K",
+   "ΔG° in J/mol (kJ × 1000), R = 8.314 J/(mol·K), T in kelvins"
+  ],
+  "9.5.A.3": [
+   "If ΔG° is small next to RT, random motion keeps both sides filled: K is near 1. If ΔG° is many times RT (+ or −), one side wins: K is far from 1",
+   "each 5.7 kJ/mol is a factor of 10"
+  ],
+  "9.5.A.4": [
+   "the B side is lower, so the lowest point is nearer to B",
+   "A reaction that is not favored still makes some product",
+   "ΔG° > 0: K < 1, reactants favored"
+  ]
+ }
+}

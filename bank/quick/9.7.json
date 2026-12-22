@@ -1,0 +1,254 @@
+{
+ "kind": "quick",
+ "topic": "9.7",
+ "big": "An uphill (unfavored) reaction can still run if something pays for the climb: electricity, light, or a bigger downhill reaction.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Free energy in kJ/mol. It starts at 0 with glucose and ATP. The climb, glucose getting a phosphate, goes up to +13.8. The drop, ATP losing one, is 30.5 and ends at −16.7. The end is 16.7 below the start.",
+      "xLabel": "The climb and the drop",
+      "yLabel": "Free energy G (kJ/mol)",
+      "x": {
+       "min": 0,
+       "max": 6,
+       "ticks": "none"
+      },
+      "y": {
+       "min": -25,
+       "max": 25,
+       "ticks": [
+        -20,
+        -10,
+        0,
+        10,
+        20
+       ]
+      },
+      "series": [
+       {
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          1.5,
+          0
+         ],
+         [
+          2.1,
+          13.8
+         ],
+         [
+          3.6,
+          13.8
+         ],
+         [
+          4.2,
+          -16.7
+         ],
+         [
+          6,
+          -16.7
+         ]
+        ],
+        "mode": "line"
+       }
+      ],
+      "marks": [
+       {
+        "x": 0.75,
+        "y": 0,
+        "text": "start: 0"
+       },
+       {
+        "x": 2.85,
+        "y": 13.8,
+        "text": "climb: +13.8"
+       },
+       {
+        "x": 5.1,
+        "y": -16.7,
+        "text": "end: −16.7"
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "Height is free energy, G (topic 9.3). Putting a phosphate (P with some O atoms) on glucose, a sugar, is a climb of 13.8 kJ/mol. ATP, the energy carrier of your body, loses a phosphate: a drop of 30.5. Do both: 13.8 − 30.5 = −16.7. You end lower than you started. The order is only for show: in your body, both happen at once."
+   },
+   "steps": [
+    "ΔG° &gt; 0 means <b>unfavored</b>: left alone, the reaction makes only a little product. ΔG° tells you how high the climb is. But the climb can still happen if something else pays for it. Only the <b>total</b> free energy has to fall.",
+    "Electricity can pay. When you use a battery, its reaction sends electrons out through a wire. A charger pushes them back in. So the battery’s reaction (the cell reaction) runs backward, in its unfavored direction. Driving an unfavored reaction with electricity is called <b>electrolysis</b>. It also splits water into H<sub>2</sub> and O<sub>2</sub>.",
+    "Light can pay. In <b>photosynthesis</b>, plants turn CO<sub>2</sub> and H<sub>2</sub>O into glucose and O<sub>2</sub>. That is a climb of 2879 kJ for each mole of glucose. Sunlight pays for it. In the dark, it stops.",
+    {
+     "say": "A favored reaction can pay too. Tying an unfavored reaction to a favored one is called <b>coupling</b>. Here are the graph’s two reactions. P is short for phosphate (HPO<sub>4</sub><sup>2−</sup>). ADP is ATP without one P. Reaction 2 is <b>ATP hydrolysis</b>: water splits ATP.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Reaction 1: glucose + P → glucose–P + H2O, +13.8 kJ/mol. Reaction 2: ATP + H2O → ADP + P, −30.5 kJ/mol. Sum: glucose + ATP → glucose–P + ADP, −16.7 kJ/mol.",
+       "headers": [
+        "No.",
+        "Reaction",
+        "ΔG° (kJ/mol)"
+       ],
+       "rows": [
+        [
+         "1",
+         "glucose + P → glucose–⁠P + H<sub>2</sub>O",
+         "+13.8"
+        ],
+        [
+         "2",
+         "ATP + H<sub>2</sub>O → ADP + P",
+         "−30.5"
+        ],
+        [
+         "<b>Sum</b>",
+         "glucose + ATP → glucose–⁠P + ADP",
+         "<b>−16.7</b>"
+        ]
+       ]
+      }
+     ]
+    },
+    "On paper, reaction 2 makes P and reaction 1 uses it. So P is their <b>shared intermediate</b>. Add the equations: P is on both sides, so it cancels. The sum has a ΔG° below zero. (H<sub>2</sub>O cancels too, but your body is full of water. P is the link.)",
+    {
+     "say": "Why must they share something? Without that, each reaction goes its own way. ATP’s energy leaves as heat, and almost all the glucose stays as it is. Here, your body never sets the P free: ATP hands it straight to glucose. So ATP loses its P only when glucose takes it: no drop without the climb.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Before: 3 glucose molecules and 3 ATP molecules, each drawn as ADP with a P attached. After: 3 glucose molecules with a P attached and 3 ADP. Each P moved from ATP to glucose.",
+       "atoms": {
+        "G": {
+         "label": "gluc",
+         "size": 1.25,
+         "tone": 1
+        },
+        "A": {
+         "label": "ADP",
+         "size": 1.1,
+         "tone": 3
+        },
+        "P": {
+         "label": "P",
+         "size": 0.6,
+         "tone": 4
+        }
+       },
+       "boxes": [
+        {
+         "title": "Glucose + ATP",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "G"
+           ],
+           "n": 3
+          },
+          {
+           "mol": [
+            "A",
+            "P"
+           ],
+           "n": 3
+          }
+         ]
+        },
+        {
+         "title": "Glucose–P + ADP",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "G",
+            "P"
+           ],
+           "n": 3
+          },
+          {
+           "mol": [
+            "A"
+           ],
+           "n": 3
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "This is Hess’s law (topic 6.9) with G instead of H: the route does not matter, so the steps add up. If the sum is negative, the coupled reaction is favored.",
+    "eqs": [
+     {
+      "eq": "ΔG°<sub>overall</sub> = ΔG°<sub>1</sub> + ΔG°<sub>2</sub>",
+      "means": "each with its sign: +13.8 + (−30.5) = −16.7 kJ/mol"
+     },
+     {
+      "eq": "K<sub>overall</sub> = K<sub>1</sub> × K<sub>2</sub>",
+      "means": "K values multiply (topic 7.6). Here K<sub>1</sub> = 3.81 × 10<sup>−3</sup> and K<sub>2</sub> = 2.22 × 10<sup>5</sup>, from K = e<sup>−ΔG°/(RT)</sup> at 298 K. Multiplied: 846, above 1"
+     }
+    ],
+    "forms": [
+     "Turn an equation around: ΔG° changes its sign, and K becomes 1/K",
+     "Multiply it by n: ΔG° × n, and K<sup>n</sup>",
+     "Find a missing step: ΔG°<sub>1</sub> = ΔG°<sub>overall</sub> − ΔG°<sub>2</sub>"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Iron ore is rock rich in Fe<sub>2</sub>O<sub>3</sub>. Can CO gas take the O away?<br>(1) Fe<sub>2</sub>O<sub>3</sub> → 2 Fe + 3/2 O<sub>2</sub>, ΔG° = +742.2 kJ<br>(2) CO + ½ O<sub>2</sub> → CO<sub>2</sub>, ΔG° = −257.2 kJ",
+     "steps": [
+      "(1) makes O<sub>2</sub> and (2) uses it: O<sub>2</sub> is the shared intermediate",
+      "3/2 is three times ½, so take (2) three times: 3 CO + 3/2 O<sub>2</sub> → 3 CO<sub>2</sub>, 3 × (−257.2) = −771.6 kJ",
+      "Add, and cancel O<sub>2</sub>: Fe<sub>2</sub>O<sub>3</sub> + 3 CO → 2 Fe + 3 CO<sub>2</sub>",
+      "ΔG° = +742.2 + (−771.6)"
+     ],
+     "answer": "ΔG° = −29.4 kJ. Yes: favored. This is how iron is made (<b>smelting</b>)."
+    },
+    {
+     "q": "A reaction in your body has ΔG° = +45.0 kJ/mol. How many ATP must be coupled to it? (ATP → ADP: −30.5 kJ/mol)",
+     "steps": [
+      "One ATP: 45.0 − 30.5 = +14.5, still unfavored",
+      "Two ATP: 45.0 − 2(30.5) = −16.0, favored"
+     ],
+     "answer": "At least 2 ATP"
+    }
+   ],
+   "watch": [
+    "“The charger makes ΔG° negative.” No. ΔG° of the climb stays positive. The charger only pays for it. Unplug it, and the reaction stops.",
+    "Coupling does not change the climb: it stays +13.8. And it does not always win. If the drop is smaller than the climb, the sum is still positive: unfavored."
+   ],
+   "little": [
+    "A catalyst cannot pay. It lowers the activation energy (topic 5.11), so a reaction runs faster. ΔG° stays the same.",
+    "A final product is not a shared intermediate. In the iron example, CO<sub>2</sub> is a product, and O<sub>2</sub> is the intermediate.",
+    "Making ATP again is a climb: ADP + P → ATP + H<sub>2</sub>O, +30.5 kJ/mol. Your body couples it to a big drop: glucose reacting with O<sub>2</sub>, −2879 kJ/mol.",
+    "Carbon also pulls O out of ores and leaves as CO gas. More gas means ΔS° &gt; 0, so a hot furnace makes ΔG° lower (topic 9.3)."
+   ],
+   "checks": [
+    2,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "9.7.A.1": [
+   "So the battery’s reaction (the cell reaction) runs backward, in its unfavored direction",
+   "In photosynthesis, plants turn CO2 and H2O into glucose and O2",
+   "Sunlight pays for it"
+  ],
+  "9.7.A.2": [
+   "Tying an unfavored reaction to a favored one is called coupling",
+   "So P is their shared intermediate",
+   "The sum has a ΔG° below zero"
+  ]
+ }
+}

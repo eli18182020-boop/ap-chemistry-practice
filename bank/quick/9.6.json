@@ -1,0 +1,306 @@
+{
+ "kind": "quick",
+ "topic": "9.6",
+ "big": "A salt can dissolve even when that costs energy, because its ions spread out through the water.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes. Solid: 8 NH4+ and 8 NO3− ions packed in rows. Dissolved: the same 16 ions spread through the whole liquid. Water is not drawn.",
+      "atoms": {
+       "P": {
+        "label": "NH<sub>4</sub><sup>+</sup>",
+        "size": 1.15,
+        "tone": 2
+       },
+       "N": {
+        "label": "NO<sub>3</sub><sup>−</sup>",
+        "size": 1.15,
+        "tone": 3
+       }
+      },
+      "boxes": [
+       {
+        "title": "Solid",
+        "layout": "solid",
+        "items": [
+         {
+          "mol": [
+           "P"
+          ],
+          "n": 8
+         },
+         {
+          "mol": [
+           "N"
+          ],
+          "n": 8
+         }
+        ]
+       },
+       {
+        "title": "Dissolved",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "P"
+          ],
+          "n": 8
+         },
+         {
+          "mol": [
+           "N"
+          ],
+          "n": 8
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "This is a cold pack. Solid NH<sub>4</sub>NO<sub>3</sub> dissolves in water, and the water gets very cold. So dissolving takes energy in (topic 6.1). Why does it happen by itself? Look at the ions: stuck in rows, then spread all over. (Water is not drawn.)"
+   },
+   "steps": [
+    "Dissolving is a change like any other, so ΔG° = ΔH° − TΔS° decides it (topic 9.3). First ΔH°. It has two costs: pull the ions apart, and push water molecules apart to make room. Then comes one payback: ions and water attract (<b>ion–dipole attractions</b>), and that gives energy out.",
+    {
+     "say": "Here is NaCl in numbers. Pulling the ions apart costs 787 kJ/mol. The way down shows the other two parts together: −783. (Making room costs some, but the attractions give out much more.) Two huge numbers almost cancel. So ΔH° is only about +4 kJ/mol.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Stored energy for dissolving 1 mole of NaCl, in kJ. The line starts at 0 for the solid, goes up to +787 when the ions are apart, and comes down to +4 when the ions are in water, almost back to the start.",
+       "xLabel": "Pull ions apart, then put them in water",
+       "yLabel": "Stored energy (kJ/mol)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": "none"
+       },
+       "y": {
+        "min": 0,
+        "max": 1000,
+        "ticks": [
+         0,
+         200,
+         400,
+         600,
+         800,
+         1000
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           1.4,
+           0
+          ],
+          [
+           2.1,
+           787
+          ],
+          [
+           3.9,
+           787
+          ],
+          [
+           4.6,
+           4
+          ],
+          [
+           6,
+           4
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 0.7,
+         "y": 0,
+         "text": "Solid: 0"
+        },
+        {
+         "x": 3,
+         "y": 787,
+         "text": "Ions apart: +787"
+        },
+        {
+         "x": 5.3,
+         "y": 4,
+         "text": "In water: +4"
+        }
+       ]
+      }
+     ]
+    },
+    "ΔS° has two parts too. First, the ions. In the solid, each one has a fixed place. In water, it can be anywhere. Matter is more spread out, so entropy goes up.",
+    {
+     "say": "Second, the water. Each ion holds a shell of water molecules (a <b>hydration shell</b>). Their O side turns to a + ion, their H side to a − ion. These molecules were free before. Now they are held in order, so entropy goes down. (W is water. Negative ions are not drawn. A real Mg<sup>2+</sup> holds 6, we drew 4.)",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Two boxes with 12 water molecules each. Pure water: all 12 are free. With 2 Mg2+ ions: each ion holds 4 of the water molecules around it, so only 4 are still free.",
+       "atoms": {
+        "W": {
+         "label": "W",
+         "size": 0.8,
+         "tone": 4
+        },
+        "M": {
+         "label": "Mg<sup>2+</sup>",
+         "size": 0.8,
+         "tone": 2
+        }
+       },
+       "boxes": [
+        {
+         "title": "Pure water: 12 free",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "W"
+           ],
+           "n": 12
+          }
+         ]
+        },
+        {
+         "title": "2 Mg<sup>2+</sup>: 4 free",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "M",
+            "W",
+            "W",
+            "W",
+            "W"
+           ],
+           "n": 2,
+           "shape": "tetra"
+          },
+          {
+           "mol": [
+            "W"
+           ],
+           "n": 4
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "Which part wins? A small ion with a large charge, like Mg<sup>2+</sup> or Ca<sup>2+</sup>, pulls hardest on water. (It gets close, and its charge is large: Coulomb’s law.) It orders the most, so ΔS° can even be negative. K<sup>+</sup>, NH<sub>4</sub><sup>+</sup> and NO<sub>3</sub><sup>−</sup> are larger, with a charge of only 1. They order little, so spreading wins: ΔS° is positive.",
+    {
+     "say": "Now put them together: ΔG° is ΔH° minus TΔS° (all in kJ/mol, at 298 K).<br>NaCl: ΔH° is a small cost, and TΔS° is larger. The spreading makes it happen: <b>entropy-driven</b>.<br>CaCl<sub>2</sub>, a hot-pack salt: TΔS° is − (ordered water), but it gives out 81.4. That energy makes it happen: <b>enthalpy-driven</b>.<br>AgCl: TΔS° is only +9.8, and the cost is 65.5. So ΔG° is +.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Three salts at 298 K, in kJ/mol. NaCl: ΔH° +3.9, TΔS° +12.9, ΔG° −9.0. CaCl2: −81.4, −13.3, −68.1. AgCl: +65.5, +9.8, +55.7.",
+       "headers": [
+        "Salt",
+        "ΔH°",
+        "TΔS°",
+        "ΔG°"
+       ],
+       "rows": [
+        [
+         "NaCl",
+         "+3.9",
+         "+12.9",
+         "−9.0"
+        ],
+        [
+         "CaCl<sub>2</sub>",
+         "−81.4",
+         "−13.3",
+         "−68.1"
+        ],
+        [
+         "AgCl",
+         "+65.5",
+         "+9.8",
+         "+55.7"
+        ]
+       ]
+      }
+     ]
+    },
+    "ΔG° gives you K (topic 9.5). Below zero: K &gt; 1, so a lot dissolves. Above zero: K &lt; 1, so only a little does, but never none. For AgCl, e<sup>−ΔG°/(RT)</sup> is about 2 × 10<sup>−10</sup>. That is its K<sub>sp</sub> (topic 7.11).",
+    "The ions alone do not tell you if a new salt dissolves well. Ions that pull hard on each other cost more to separate. But they also pull hard on water: more payback, and more order. Each part is easy to guess, but together they nearly cancel. So the exam gives you data, or tells you what you would see."
+   ],
+   "together": {
+    "say": "What you see gives you the signs. Then name the particles behind each sign.",
+    "eqs": [
+     {
+      "eq": "ΔG° = ΔH° − TΔS°",
+      "means": "ΔH° = costs minus payback. ΔS° = ions spreading minus water held in order. T in kelvins, ΔS° in kJ (J ÷ 1000). You may see ΔG°<sub>soln</sub>: soln means solution"
+     }
+    ],
+    "forms": [
+     "Water gets colder: ΔH° is +. Water gets warmer: ΔH° is −",
+     "Dissolves well by itself: ΔG° is −",
+     "Both colder and dissolves well: ΔS° must be +, and TΔS° is larger than ΔH°",
+     "Both warmer and dissolves well: ΔS° can be + or −. You need the data"
+    ]
+   },
+   "setups": [
+    {
+     "q": "NH<sub>4</sub>NO<sub>3</sub> dissolves with ΔH° = +25.7 kJ/mol and ΔS° = +108.7 J/(mol·K). Is it favored at 298 K? Explain with the particles.",
+     "steps": [
+      "ΔS° = 108.7 ÷ 1000 = 0.1087 kJ/(mol·K)",
+      "ΔG° = 25.7 − (298)(0.1087) = 25.7 − 32.4 = −6.7 kJ/mol",
+      "ΔH° is +: separating the ions and the water takes in more than the ion–dipole attractions give out"
+     ],
+     "answer": "Favored. The ions leave their fixed places and spread through the water. That gain in entropy (32.4) is larger than the energy cost (25.7)."
+    },
+    {
+     "q": "For O<sub>2</sub>(g) → O<sub>2</sub>(aq), ΔH° = −11.7 kJ/mol and ΔS° = −94.2 J/(mol·K). Which holds more O<sub>2</sub>: water at 298 K or at 310 K?",
+     "steps": [
+      "ΔS° is −, because a gas loses most of its space",
+      "298 K: ΔG° = −11.7 − (298)(−0.0942) = −11.7 + 28.1 = +16.4 kJ/mol",
+      "310 K: ΔG° = −11.7 − (310)(−0.0942) = −11.7 + 29.2 = +17.5 kJ/mol"
+     ],
+     "answer": "Water at 298 K. At 310 K, ΔG° is higher, so dissolving is less favored. (K falls too: its power −ΔG°/(RT) goes from −6.6 to −6.8.)"
+    }
+   ],
+   "watch": [
+    "“It takes in energy, so it cannot be favored.” No. TΔS° can be larger than ΔH°.",
+    "“Dissolving always raises entropy.” No. Around Mg<sup>2+</sup> or Ca<sup>2+</sup>, the order in the water can win.",
+    "“Entropy increases” alone earns no point. Say what spreads out: the ions leave fixed places and move through the whole solution."
+   ],
+   "little": [
+    "Stirring or crushing makes a salt dissolve faster. It does not change ΔG° or how much can dissolve.",
+    "ΔH° is +: usually more dissolves in hot water. ΔH° is −: usually less (topic 7.9).",
+    "Sugar has the same parts. Its molecules hold each other, and water, with hydrogen bonds."
+   ],
+   "checks": [
+    0,
+    2,
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "9.6.A.1": [
+   "It has two costs: pull the ions apart, and push water molecules apart to make room",
+   "ions and water attract (ion–dipole attractions), and that gives energy out",
+   "Each ion holds a shell of water molecules (a hydration shell)",
+   "Now they are held in order, so entropy goes down",
+   "A small ion with a large charge, like Mg2+ or Ca2+, pulls hardest on water",
+   "It orders the most, so ΔS° can even be negative",
+   "Each part is easy to guess, but together they nearly cancel"
+  ]
+ }
+}
