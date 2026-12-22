@@ -427,9 +427,12 @@
   }
   R.particles = function (s, o) {
     var BW = o.compact ? 168 : 196, BH = o.compact ? 140 : 164, gap = 16, n = s.boxes.length, hasTitle = s.boxes.some(function (b) { return b.title })
-    var top = hasTitle ? 22 : 4, W = n * BW + (n - 1) * gap + 4, H = BH + top + 4, svg = svgRoot(W, H), pad = 7
+    var FW = BW // the width of a full-size box; a box with "size" (0.35–1) is that fraction of it, at the same height (a container that shrank)
+    var top = hasTitle ? 22 : 4, W = s.boxes.reduce(function (t, b) { return t + FW * (b.size || 1) }, 0) + (n - 1) * gap + 4, H = BH + top + 4, svg = svgRoot(W, H), pad = 7, left = 2
     s.boxes.forEach(function (b, bi) {
-      var bx = 2 + bi * (BW + gap), by = top, rand = rng(hash(JSON.stringify(b) + bi))
+      BW = FW * (b.size || 1)
+      var bx = left, by = top, rand = rng(hash(JSON.stringify(b) + bi))
+      left += BW + gap
       if (b.title) stext(svg, b.title, bx + BW / 2, 15, { anchor: 'middle', size: 12, cls: 'fg-tp', weight: 600 })
       el('rect', { x: bx, y: by, width: BW, height: BH, rx: 6, class: 'fg-box' }, svg)
       if (b.layout === 'solution') el('path', { d: 'M' + bx + ' ' + (by + BH * 0.13) + 'H' + (bx + BW) + 'V' + (by + BH - 6) + 'Q' + (bx + BW) + ' ' + (by + BH) + ' ' + (bx + BW - 6) + ' ' + (by + BH) + 'H' + (bx + 6) + 'Q' + bx + ' ' + (by + BH) + ' ' + bx + ' ' + (by + BH - 6) + 'Z', class: 'fg-liquid' }, svg)
@@ -448,6 +451,27 @@
           }
           placed.push({ x: x, y: y, br: gm.br })
           drawMol(grp, s.atoms, gm, x, y, rand() * Math.PI * 2)
+        })
+        // "speed" 1–3: an arrow on every particle, longer for faster motion, pointing where there is most room
+        var drawn = [] // points along the arrows drawn so far, so that arrows do not cross
+        if (b.speed) placed.forEach(function (p, pi) {
+          var len = 5 + 8 * b.speed, best = null, start = rand() * Math.PI * 2
+          for (var t = 0; t < 24; t++) {
+            var a = start + t * Math.PI / 12, x1 = p.x + (p.br + len) * Math.cos(a), y1 = p.y + (p.br + len) * Math.sin(a)
+            if (x1 < bx + 4 || x1 > bx + BW - 4 || y1 < by + 4 || y1 > by + BH - 4) continue
+            var room = 99
+            placed.forEach(function (q, qi) {
+              if (qi === pi) return
+              for (var f = 0; f <= 1; f += 0.25) room = Math.min(room, Math.hypot(q.x - p.x - (p.br + len * f) * Math.cos(a), q.y - p.y - (p.br + len * f) * Math.sin(a)) - q.br)
+            })
+            drawn.forEach(function (q) { for (var f = 0; f <= 1; f += 0.25) room = Math.min(room, Math.hypot(q[0] - p.x - (p.br + len * f) * Math.cos(a), q[1] - p.y - (p.br + len * f) * Math.sin(a)) - 2) })
+            if (!best || room > best.room) best = { a: a, room: room }
+            if (room > 4) break
+          }
+          if (!best) return
+          var c = Math.cos(best.a), sn = Math.sin(best.a), x0 = p.x + (p.br + 1.5) * c, y0 = p.y + (p.br + 1.5) * sn, xe = p.x + (p.br + len) * c, ye = p.y + (p.br + len) * sn
+          for (var g1 = 0; g1 <= 1; g1 += 0.2) drawn.push([x0 + (xe - x0) * g1, y0 + (ye - y0) * g1])
+          el('path', { d: 'M' + r1(x0) + ' ' + r1(y0) + 'L' + r1(xe) + ' ' + r1(ye) + 'M' + r1(xe - 4 * c + 3 * sn) + ' ' + r1(ye - 4 * sn - 3 * c) + 'L' + r1(xe) + ' ' + r1(ye) + 'L' + r1(xe - 4 * c - 3 * sn) + ' ' + r1(ye - 4 * sn + 3 * c), class: 'fg-inkline' }, grp)
         })
       } else {
         var brm = Math.max.apply(null, list.map(function (gm) { return gm.br })), cell = 2 * brm + (b.layout === 'liquid' ? 3.5 : 0.6)

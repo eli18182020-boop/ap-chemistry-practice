@@ -4,6 +4,7 @@
 // Output: bank/figs/<question-or-frq-id>.png (one image per question that has figures) and a list of the files written.
 // Lesson files (bank/lessons/<topic>.json) give one image per section, worked example or quick check with figures,
 // named L<unit>_<topic>-s<n>.png, -ex<n>.png, -check<n>.png and -eq<n>.png (e.g. bank/figs/L2_7-s3.png).
+// Quick lessons (bank/quick/<topic>.json) give one image per part with figures: Q<unit>_<topic>-p<n>.png.
 // Recall-card files (bank/recall/u<unit>.json) give one image per card with figures, named by card id.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -39,6 +40,11 @@ if (data.kind === 'lesson') {
   ;(data.checks || []).forEach((c, i) => add(`${T}-check${i + 1}`, [{ title: `quick check ${i + 1}`, figures: c.figures }]))
   ;(data.equations || []).forEach((q, i) => add(`${T}-eq${i + 1}`, [{ title: `equation ${i + 1}: ${String(q.name || '').replace(/<[^>]+>/g, '')} (why it works)`, figures: q.figures }]))
 }
+if (data.kind === 'quick') (data.parts || []).forEach((p, i) => add(`Q${data.topic.replace('.', '_')}-p${i + 1}`, [
+  { title: 'picture', figures: p.look && p.look.figures },
+  ...(p.steps || []).map((s, j) => ({ title: `step ${j + 1}`, figures: s && s.figures })),
+  ...(p.setups || []).map((x, j) => ({ title: `worked ${j + 1}`, figures: x.figures })),
+]))
 // Recall-card files (bank/recall/u<unit>.json): one image per card with figures, named by the card id (e.g. bank/figs/r7.4-3.png)
 if (data.kind === 'recall') for (const c of data.cards || []) add(c.id, [{ title: 'prompt figure(s)', figures: c.figures }, { title: 'ANSWER figure(s)', figures: c.answerFigures }])
 if (data.figures) add(data.id || 'gallery', data.figures.map((f, i) => ({ title: `${i + 1}. ${f.type}`, figures: [f], compact: f.__compact })))

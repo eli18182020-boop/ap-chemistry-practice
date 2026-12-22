@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Validates a question-bank file (kind: mcq | frq | notes | plan) against the format in docs/AUTHOR_GUIDE.md,
 // or a lesson file (kind: lesson | lesson-unit, in bank/lessons/) against docs/LESSON_GUIDE.md,
-// or a recall-card file (kind: recall, bank/recall/u<unit>.json) against docs/RECALL_GUIDE.md.
+// or a recall-card file (kind: recall, bank/recall/u<unit>.json) against docs/RECALL_GUIDE.md,
+// or a quick lesson (kind: quick, bank/quick/<topic>.json) against docs/QUICK_GUIDE.md.
 // Usage: node tools/validate.mjs <file.json> [--summary]
 // On success for mcq/frq files it also writes a "blind" copy (no answers or explanations) to bank/blind/.
 import fs from 'node:fs'
@@ -171,8 +172,10 @@ const FIG = {
     if (arr(f.boxes, `${w}.boxes`, 1, 4)) f.boxes.forEach((b, i) => {
       const bw = `${w}.boxes[${i}]`
       if (!isObj(b)) return E(bw, 'must be an object')
-      keys(b, ['title', 'layout', 'items'], bw)
+      keys(b, ['title', 'layout', 'items', 'size', 'speed'], bw)
       text(b.title, `${bw}.title`, { mode: 'label', required: false })
+      if (b.size !== undefined && !(isNum(b.size) && b.size >= 0.35 && b.size <= 1)) E(`${bw}.size`, 'must be 0.35–1 (the box width as a fraction of a full box)')
+      if (b.speed !== undefined && !([1, 2, 3].includes(b.speed) && ['gas', 'solution'].includes(b.layout))) E(`${bw}.speed`, 'must be 1, 2 or 3 (arrow length), for gas or solution boxes only')
       if (!['gas', 'liquid', 'solid', 'solution'].includes(b.layout)) E(`${bw}.layout`, 'must be gas | liquid | solid | solution')
       let total = 0
       if (arr(b.items, `${bw}.items`, 1, 6)) b.items.forEach((it, j) => {
@@ -644,6 +647,104 @@ function checkLessonUnit(d, file) {
   return n
 }
 
+// ---------- quick lessons (docs/QUICK_GUIDE.md) ----------
+const QUICK = { one: [750, 850], many: [560, 650], partMin: 250, sentence: 26, sentenceWarn: 20, average: 13, grade: 8, gradeWarn: 6.5 } // one/many: [aim, most] words in a part of a one-part / several-part topic
+/** The words a student reads in a sentence: numbers, symbols, formulas and units are left out of sentence length and reading level. */
+const readWords = s => (strip(s).match(/[A-Za-z][A-Za-z’'-]*/g) || []).filter(w => /^(a|i)$/i.test(w) || (w.length > 1 && /[aeiouy]/i.test(w) && !/[A-Z].*[A-Z]/.test(w)))
+const syllables = w => { w = w.toLowerCase().replace(/[^a-z]/g, ''); if (w.length <= 3) return 1; return Math.max(1, (w.replace(/(?:[^laeiouy]es|[^td]ed|[^l]e)$/, '').replace(/^y/, '').match(/[aeiouy]{1,2}/g) || []).length) }
+/** Prose strings → sentences (block tags and line breaks end a sentence). */
+const sentences = list => list.flatMap(s => strip(String(s).replace(/<\/?(?:p|li|ul|ol|br)\s*\/?>/g, ' ¶ ')).split(/¶|(?<=[.!?])\s+(?=[A-Z0-9“"(])/)).map(s => s.trim()).filter(s => readWords(s).length)
+function checkQuick(d, file) {
+  keys(d, ['kind', 'topic', 'big', 'parts', 'covers'], 'file')
+  if (!TOPICS.has(d.topic)) return E('file.topic', `unknown topic code "${d.topic}"`)
+  if (path.basename(file) !== `${d.topic}.json`) E('file', `a quick lesson must be named bank/quick/${d.topic}.json`)
+  const fullFile = path.join(ROOT, 'bank/lessons', `${d.topic}.json`)
+  if (!fs.existsSync(fullFile)) return E('file', `topic ${d.topic} has no full lesson`)
+  const full = JSON.parse(fs.readFileSync(fullFile, 'utf8'))
+  const prose = [], all = []
+  const T = (s, w, o = {}) => { if (typeof s === 'string') { all.push(s); if (!o.math) prose.push(s) } const { math, ...rest } = o; return text(s, w, rest) }
+  if (T(d.big, 'big', { mode: 'inline', min: 5 }) > 30) E('big', 'the big idea is one sentence of at most 30 words')
+  const used = new Set(); let total = 0, figCount = 0, eqCount = 0, setupCount = 0
+  if (arr(d.parts, 'parts', 1, 3)) d.parts.forEach((p, i) => {
+    const w = `parts[${i}]`, [aim, most] = d.parts.length > 1 ? QUICK.many : QUICK.one
+    if (!isObj(p)) return E(w, 'must be an object')
+    keys(p, ['title', 'look', 'steps', 'together', 'setups', 'watch', 'little', 'checks'], w)
+    let n = 0
+    if (d.parts.length > 1 || p.title !== undefined) n += T(p.title, `${w}.title`, { mode: 'label', math: true })
+    if (isObj(p.look)) {
+      keys(p.look, ['figures', 'say'], `${w}.look`)
+      if (arr(p.look.figures, `${w}.look.figures`, 1, 2)) figCount += figures(p.look.figures, `${w}.look.figures`, 2)
+      n += T(p.look.say, `${w}.look.say`, { mode: 'inline', min: 6 })
+    } else E(`${w}.look`, 'must be {figures, say}: every part starts from a picture')
+    if (arr(p.steps, `${w}.steps`, 3, 8)) p.steps.forEach((s, j) => {
+      const sw = `${w}.steps[${j}]`
+      if (typeof s === 'string') { n += T(s, sw, { mode: 'inline', min: 4 }); return }
+      if (!isObj(s)) return E(sw, 'must be a string or {say, figures}')
+      keys(s, ['say', 'figures'], sw)
+      n += T(s.say, `${sw}.say`, { mode: 'inline', min: 4 })
+      if (arr(s.figures, `${sw}.figures`, 1, 2)) figCount += figures(s.figures, `${sw}.figures`, 2)
+    })
+    if (isObj(p.together)) {
+      const t = p.together, tw = `${w}.together`
+      keys(t, ['say', 'eqs', 'forms'], tw)
+      n += T(t.say, `${tw}.say`, { mode: 'inline', min: 8 })
+      if (t.eqs !== undefined && arr(t.eqs, `${tw}.eqs`, 1, 4)) t.eqs.forEach((q, j) => {
+        const qw = `${tw}.eqs[${j}]`
+        if (!isObj(q)) return E(qw, 'must be {eq, means}')
+        keys(q, ['eq', 'means'], qw); eqCount++
+        n += T(q.eq, `${qw}.eq`, { mode: 'inline', math: true }) + T(q.means, `${qw}.means`, { mode: 'inline', min: 4, math: true })
+      })
+      if (t.forms !== undefined && arr(t.forms, `${tw}.forms`, 1, 6)) t.forms.forEach((q, j) => { n += T(q, `${tw}.forms[${j}]`, { mode: 'inline', math: true }) })
+    } else E(`${w}.together`, 'must be {say, eqs?, forms?}')
+    if (arr(p.setups, `${w}.setups`, 1, 3)) p.setups.forEach((x, j) => {
+      const xw = `${w}.setups[${j}]`; setupCount++
+      if (!isObj(x)) return E(xw, 'must be {q, figures?, steps, answer}')
+      keys(x, ['q', 'figures', 'steps', 'answer'], xw)
+      n += T(x.q, `${xw}.q`, { mode: 'inline', min: 5 })
+      if (x.figures !== undefined) figCount += figures(x.figures, `${xw}.figures`, 1)
+      if (arr(x.steps, `${xw}.steps`, 1, 6)) x.steps.forEach((s, k) => { n += T(s, `${xw}.steps[${k}]`, { mode: 'inline', min: 2, math: true }) })
+      n += T(x.answer, `${xw}.answer`, { mode: 'inline', min: 1, math: true })
+    })
+    if (arr(p.watch, `${w}.watch`, 1, 3)) p.watch.forEach((s, j) => { n += T(s, `${w}.watch[${j}]`, { mode: 'inline', min: 5 }) })
+    if (arr(p.little, `${w}.little`, 2, 10)) p.little.forEach((s, j) => { const c = T(s, `${w}.little[${j}]`, { mode: 'inline', min: 3 }); n += c; if (c > 32) E(`${w}.little[${j}]`, `one line each: ${c} words, at most 32`) })
+    if (arr(p.checks, `${w}.checks`, 1, 4)) p.checks.forEach((c, j) => {
+      if (!(isInt(c) && c >= 0 && c < full.checks.length)) E(`${w}.checks[${j}]`, `must be the position (0–${full.checks.length - 1}) of a quick check in bank/lessons/${d.topic}.json`)
+      else if (used.has(c)) E(`${w}.checks[${j}]`, 'the same check is used twice'); else used.add(c)
+    })
+    if (n > most) E(w, `${n} words: at most ${most} here; cut it${d.parts.length < 3 ? ' or split the topic into parts' : ''}`)
+    else if (n > aim) W(w, `${n} words: aim for ${aim} or fewer`)
+    if (n < QUICK.partMin) E(w, `${n} words: too thin to teach from (at least ${QUICK.partMin})`)
+    total += n
+  })
+  if (used.size < 3) E('parts', `the topic needs at least 3 quick checks in all (has ${used.size})`)
+  if (figCount < 2) E('parts', `the topic needs at least 2 figures in all (has ${figCount})`)
+  if (QUANT.has(d.topic) && !eqCount) E('parts', `topic ${d.topic} is quantitative: show its equation(s) in "together.eqs"`)
+  // short, plain sentences
+  const ss = sentences(prose); let nw = 0, ns = 0, syl = 0
+  for (const s of ss) {
+    const rw = readWords(s); nw += rw.length; ns++; for (const x of rw) syl += syllables(x)
+    if (rw.length > QUICK.sentence) E('language', `a sentence of ${rw.length} words (at most ${QUICK.sentence}): “${s.slice(0, 90)}…”`)
+    else if (rw.length > QUICK.sentenceWarn) W('language', `a sentence of ${rw.length} words: “${s.slice(0, 90)}…”`)
+  }
+  const avg = nw / Math.max(1, ns), grade = 0.39 * avg + 11.8 * syl / Math.max(1, nw) - 15.59
+  if (avg > QUICK.average) E('language', `sentences average ${avg.toFixed(1)} words (at most ${QUICK.average}): split them`)
+  if (grade > QUICK.grade) E('language', `reading level is grade ${grade.toFixed(1)} (at most ${QUICK.grade}): use shorter sentences and everyday words`)
+  else if (grade > QUICK.gradeWarn) W('language', `reading level is grade ${grade.toFixed(1)}: aim for ${QUICK.gradeWarn} or lower`)
+  // every Essential Knowledge code points at the words that teach it
+  const hay = all.map(norm).join(' ¶ '), need = CED[d.topic] || []
+  if (!isObj(d.covers)) E('covers', 'must be {code: "the exact words of this lesson that teach it"}')
+  else {
+    for (const c of Object.keys(d.covers)) if (!need.includes(c)) E(`covers.${c}`, `is not a code of topic ${d.topic} (codes: ${need.join(', ')})`)
+    for (const c of need) for (const q of [].concat(d.covers[c] ?? [''])) {
+      if (typeof q !== 'string' || !q.trim()) E('covers', `${c} is missing: quote the words that teach it`)
+      else if (norm(q).split(' ').length < 4) E(`covers.${c}`, 'quote at least 4 words')
+      else if (!hay.includes(norm(q))) E(`covers.${c}`, `these words are not in the lesson: “${q.slice(0, 80)}”`)
+    }
+  }
+  console.log(`quick ${d.topic}: ${d.parts?.length} part(s), ${total} words, ${figCount} figures, ${setupCount} worked, ${used.size} checks, ${avg.toFixed(1)} words a sentence, grade ${grade.toFixed(1)}`)
+  return total
+}
+
 // ---------- recall cards (docs/RECALL_GUIDE.md) ----------
 const RECALL_TYPES = ['recall', 'why', 'apply', 'picture', 'connect']
 function checkRecall(d, file) {
@@ -710,7 +811,8 @@ else if (data.kind === 'plan') count = checkPlan(data)
 else if (data.kind === 'lesson') count = checkLesson(data, file)
 else if (data.kind === 'lesson-unit') count = checkLessonUnit(data, file)
 else if (data.kind === 'recall') count = checkRecall(data, file)
-else E('file.kind', 'must be mcq | frq | notes | plan | lesson | lesson-unit | recall')
+else if (data.kind === 'quick') count = checkQuick(data, file)
+else E('file.kind', 'must be mcq | frq | notes | plan | lesson | lesson-unit | recall | quick')
 
 for (const w of warns) console.log(`warning  ${w}`)
 for (const e of errs) console.log(`ERROR    ${e}`)
@@ -725,4 +827,4 @@ if (process.argv.includes('--summary') && data.kind === 'mcq' && Array.isArray(d
 if (errs.length) { console.log(`FAIL: ${errs.length} error(s), ${warns.length} warning(s) in ${file}`); process.exit(1) }
 const b = blind(data)
 if (b) { const out = path.join(ROOT, 'bank/blind', path.basename(file)); fs.mkdirSync(path.dirname(out), { recursive: true }); fs.writeFileSync(out, JSON.stringify(b, null, 1)) }
-console.log(`PASS: ${file} (${count} ${data.kind === 'mcq' ? 'questions' : data.kind === 'frq' ? 'free-response questions' : data.kind === 'notes' ? 'notes' : data.kind === 'lesson' ? 'teaching words' : data.kind === 'lesson-unit' ? 'overview words' : data.kind === 'recall' ? 'recall cards' : 'planned questions'}, ${warns.length} warning(s))`)
+console.log(`PASS: ${file} (${count} ${data.kind === 'mcq' ? 'questions' : data.kind === 'frq' ? 'free-response questions' : data.kind === 'notes' ? 'notes' : data.kind === 'lesson' || data.kind === 'quick' ? 'teaching words' : data.kind === 'lesson-unit' ? 'overview words' : data.kind === 'recall' ? 'recall cards' : 'planned questions'}, ${warns.length} warning(s))`)

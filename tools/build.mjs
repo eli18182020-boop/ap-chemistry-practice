@@ -6,6 +6,7 @@
 //   bank/u<unit>-notes.json     topic review cards           -> site/data/notes.json
 //   docs/topics.json            units and topics             -> site/data/topics.json
 //   bank/lessons/<topic>.json   Learn-tab lessons            -> site/data/lessons-u<unit>.json (one file per unit)
+//   bank/quick/<topic>.json     quick lessons                -> site/data/quick-u<unit>.json (their quick checks copied in from the full lesson)
 //   bank/lessons/u<unit>.json   unit overviews               -> site/data/lessons.json (index: overviews + lesson outlines)
 //                                                             + site/data/guide.json (the study guide's extract: terms, details, equations)
 //   bank/recall/u<unit>.json    Daily-review recall cards    -> site/data/recall-u<unit>.json + site/data/recall.json (the review index:
@@ -15,7 +16,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
+import os from 'node:os'
 import vm from 'node:vm'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -28,27 +30,40 @@ const skip = new Set(skipArg ? skipArg.slice(7).split(',').map(s => s.trim()).fi
 const files = fs.readdirSync(BANK).filter(f => f.endsWith('.json') && !skip.has(f.replace(/\.json$/, ''))).sort()
 if (skip.size) console.log('  skipping: ' + [...skip].join(', '))
 const problems = []
+const toValidate = [] // [file, name in messages]: every bank file, validated side by side below
 
 for (const f of files) {
-  const res = spawnSync('node', [path.join(ROOT, 'tools/validate.mjs'), path.join(BANK, f)], { encoding: 'utf8' })
-  if (res.status !== 0) problems.push(`${f} does not pass the validator`)
+  toValidate.push([path.join(BANK, f), '' + f])
 }
 
 // ---- lessons (bank/lessons) ----
 const LES = path.join(BANK, 'lessons')
 const lessonFiles = fs.existsSync(LES) ? fs.readdirSync(LES).filter(f => f.endsWith('.json')).sort() : []
 for (const f of lessonFiles) {
-  const res = spawnSync('node', [path.join(ROOT, 'tools/validate.mjs'), path.join(LES, f)], { encoding: 'utf8' })
-  if (res.status !== 0) problems.push(`lessons/${f} does not pass the validator`)
+  toValidate.push([path.join(LES, f), 'lessons/' + f])
+}
+
+// ---- quick lessons (bank/quick): the short version of a topic, opened first; a topic without one opens its full lesson ----
+const QCK = path.join(BANK, 'quick')
+const quickFiles = fs.existsSync(QCK) ? fs.readdirSync(QCK).filter(f => /^\d\.\d+\.json$/.test(f)).sort() : []
+for (const f of quickFiles) {
+  toValidate.push([path.join(QCK, f), 'quick/' + f])
 }
 
 // ---- recall cards (bank/recall) ----
 const REC = path.join(BANK, 'recall')
 const recallFiles = fs.existsSync(REC) ? fs.readdirSync(REC).filter(f => /^u\d\.json$/.test(f)).sort() : []
 for (const f of recallFiles) {
-  const res = spawnSync('node', [path.join(ROOT, 'tools/validate.mjs'), path.join(REC, f)], { encoding: 'utf8' })
-  if (res.status !== 0) problems.push(`recall/${f} does not pass the validator`)
+  toValidate.push([path.join(REC, f), 'recall/' + f])
 }
+
+await Promise.all(Array.from({ length: Math.min(4, os.cpus().length) }, async () => {
+  for (let job; (job = toValidate.shift());) {
+    const code = await new Promise(resolve => spawn('node', [path.join(ROOT, 'tools/validate.mjs'), job[0]], { stdio: 'ignore' }).on('close', resolve).on('error', () => resolve(1)))
+    if (code !== 0) problems.push(`${job[1]} does not pass the validator`)
+  }
+}))
+problems.sort()
 
 const topics = read(path.join(ROOT, 'docs/topics.json'))
 // Unit 6 questions that need a unit conversion: listed by the verifiers in bank/verify/u6*.report.json ("conv": [ids]).
@@ -109,6 +124,23 @@ const missingLessons = topics.topics.filter(t => !haveLesson.has(t.id)).map(t =>
 if (missingLessons.length) problems.push(`${missingLessons.length} topic(s) have no lesson: ${missingLessons.join(' ')}`)
 for (const u of topics.units) if (!overviews.some(o => o.unit === u.unit)) problems.push(`unit ${u.unit} has no lesson overview (bank/lessons/u${u.unit}.json)`)
 
+// A quick lesson as the app reads it: its checks are the full lesson's own ({ i: position there, ... }), so answers and progress are shared.
+const quick = new Map()
+for (const f of quickFiles) {
+  let d
+  try { d = read(path.join(QCK, f)) } catch (e) { continue }
+  const full = lessons.find(l => l.topic === d.topic)
+  if (!full) { problems.push(`quick/${f}: topic ${d.topic} has no full lesson`); continue }
+  const parts = d.parts.map(p => ({ ...p, minutes: quickMinutes(p), checks: p.checks.map(i => ({ i, ...full.checks[i] })) }))
+  quick.set(d.topic, { topic: d.topic, minutes: parts.reduce((t, p) => t + p.minutes, 0), builds: full.builds, big: d.big, parts })
+}
+/** Honest minutes for one part: careful reading at 150 words a minute, plus time to look at each figure, work each example and answer each check. */
+function quickMinutes (p) {
+  const said = JSON.stringify([p.look.say, p.steps.map(s => s.say || s), p.together, p.setups.map(x => [x.q, x.steps, x.answer]), p.watch, p.little]).replace(/<[^>]+>/g, '').match(/[^\s",[\]{}]+/g).length
+  const figs = p.look.figures.length + p.steps.reduce((t, s) => t + (s.figures || []).length, 0) + p.setups.reduce((t, x) => t + (x.figures || []).length, 0)
+  return Math.max(3, Math.round(said / 150 + figs * 0.3 + p.setups.length * 0.75 + p.checks.length * 0.75))
+}
+
 const recall = []
 for (const f of recallFiles) { try { const d = read(path.join(REC, f)); if (d.kind === 'recall') recall.push(d) } catch (e) { /* reported by the validator above */ } }
 for (const u of topics.units) if (!recall.some(r => r.unit === u.unit)) problems.push(`unit ${u.unit} has no recall cards (bank/recall/u${u.unit}.json)`)
@@ -126,15 +158,19 @@ fs.writeFileSync(path.join(OUT, 'frq.json'), lines(frq))
 fs.writeFileSync(path.join(OUT, 'notes.json'), lines(notes))
 fs.writeFileSync(path.join(OUT, 'topics.json'), JSON.stringify(topics))
 // Learn tab: a small index for the course map, then one file per unit loaded when a lesson is opened
-for (const f of fs.readdirSync(OUT).filter(f => /^lessons(-u\d)?\.json$/.test(f))) fs.unlinkSync(path.join(OUT, f))
+for (const f of fs.readdirSync(OUT).filter(f => /^(lessons(-u\d)?|quick-u\d)\.json$/.test(f))) fs.unlinkSync(path.join(OUT, f))
 const plainWords = s => (String(s || '').replace(/<[^>]+>/g, ' ').match(/\S+/g) || []).length
 fs.writeFileSync(path.join(OUT, 'lessons.json'), JSON.stringify({
   units: overviews.sort((a, b) => a.unit - b.unit).map(o => ({ unit: o.unit, overview: o.overview, bigIdeas: o.bigIdeas, path: o.path })),
-  lessons: lessons.map(l => ({ topic: l.topic, unit: l.unit, minutes: l.minutes, hook: l.hook, goals: l.goals, sections: l.sections.map(x => x.heading), checks: l.checks.length, words: l.sections.reduce((t, x) => t + plainWords(x.body), 0) })),
+  lessons: lessons.map(l => ({ topic: l.topic, unit: l.unit, minutes: l.minutes, hook: l.hook, goals: l.goals, sections: l.sections.map(x => x.heading), checks: l.checks.length, words: l.sections.reduce((t, x) => t + plainWords(x.body), 0), ...(quick.has(l.topic) ? { quick: quickOutline(quick.get(l.topic)) } : {}) })),
 }))
+/** What the course map and the tracker need to know of a quick lesson: its minutes and, per part, its title and which checks of the full lesson it asks. */
+function quickOutline (q) { return { minutes: q.minutes, parts: q.parts.map(p => ({ ...(p.title ? { title: p.title } : {}), minutes: p.minutes, checks: p.checks.map(c => c.i) })) } }
 for (const u of topics.units) {
   const ls = lessons.filter(l => l.unit === u.unit)
   if (ls.length) fs.writeFileSync(path.join(OUT, `lessons-u${u.unit}.json`), lines(ls.map(({ kind, ...l }) => l)))
+  const qs = ls.filter(l => quick.has(l.topic)).map(l => quick.get(l.topic))
+  if (qs.length) fs.writeFileSync(path.join(OUT, `quick-u${u.unit}.json`), lines(qs))
 }
 // Study guide: a small extract of the lessons (per topic its key terms, its first three "little things" and the name and form of
 // each equation), so the guide can show a unit's glossary and details without reading every unit's full lesson file
@@ -161,6 +197,7 @@ console.log(`  mcq.json ${kb('mcq.json')}, frq.json ${kb('frq.json')}, notes.jso
 console.log('  per unit: ' + topics.units.map(u => `U${u.unit} ${mcq.filter(q => q.unit === u.unit).length}`).join(', '))
 console.log(`  recall.json ${kb('recall.json')} (review index: ${Object.values(rindex.items).reduce((t, l) => t + l.length, 0)} items of ${Object.keys(rindex.items).length} topics)`)
 console.log(`  lessons: ${lessons.length} of ${topics.topics.length} topics, ${overviews.length} unit overviews` + (lessons.length ? `, lessons.json ${kb('lessons.json')}, guide.json ${kb('guide.json')}` : ''))
+console.log(`  quick lessons: ${quick.size} of ${topics.topics.length} topics` + (quick.size ? ` (${topics.units.map(u => [u.unit, topics.topics.filter(t => t.unit === u.unit && quick.has(t.id)).length]).filter(x => x[1]).map(x => `U${x[0]} ${x[1]}`).join(', ')}), about ${Math.round([...quick.values()].reduce((t, q) => t + q.minutes, 0) / quick.size)} min each` : ''))
 
 /** The Daily review's index (data/recall.json): { v, day, lessons: [topics with a lesson], items: { topic: [compact items] } }, so the
     review counts due and new items without reading the lesson files. The items are derived by site/recall.js itself (App.Recall.core,
