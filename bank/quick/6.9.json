@@ -1,0 +1,223 @@
+{
+ "kind": "quick",
+ "topic": "6.9",
+ "big": "The energy change from start to end is the same by every route, so you can add up the steps.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Enthalpy levels. C + O2 is at 0 kJ. One route drops 110.5 to CO + ½ O2, then 283.0 more to CO2 at −393.5 kJ. A dashed line at the left drops straight from 0 to −393.5 kJ. Both end at the same level.",
+      "xLabel": "Start → end",
+      "yLabel": "Enthalpy (kJ)",
+      "x": {
+       "min": 0,
+       "max": 3.4,
+       "ticks": "none"
+      },
+      "y": {
+       "min": -480,
+       "max": 70,
+       "ticks": [
+        -400,
+        -300,
+        -200,
+        -100,
+        0
+       ]
+      },
+      "series": [
+       {
+        "name": "two steps",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          1.1,
+          0
+         ],
+         [
+          1.1,
+          -110.5
+         ],
+         [
+          2.2,
+          -110.5
+         ],
+         [
+          2.2,
+          -393.5
+         ],
+         [
+          3.4,
+          -393.5
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "one step",
+        "pts": [
+         [
+          0.25,
+          0
+         ],
+         [
+          0.25,
+          -393.5
+         ],
+         [
+          2.2,
+          -393.5
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 0.65,
+        "y": 0,
+        "text": "C + O<sub>2</sub>"
+       },
+       {
+        "x": 1.72,
+        "y": -110.5,
+        "text": "CO + ½ O<sub>2</sub>"
+       },
+       {
+        "x": 2.8,
+        "y": -393.5,
+        "text": "CO<sub>2</sub>"
+       },
+       {
+        "x": 1.1,
+        "y": -40,
+        "text": "−110.5"
+       },
+       {
+        "x": 2.2,
+        "y": -230,
+        "text": "−283.0"
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "Carbon burns to CO<sub>2</sub>. It can go straight down (dashed), or in two steps with a stop at CO. Same start, same end, so the same total drop: 393.5 kJ."
+   },
+   "steps": [
+    "From floor 3 to floor 1, stairs and elevator both take you down two floors. Enthalpy, the stored energy, works the same way: the route does not matter.",
+    "Why must that be true? Suppose the route through CO gave off 400.0 kJ, not 393.5. Go down through CO and get 400.0. Then climb straight back up to C + O<sub>2</sub>. That costs 393.5, as much as going straight down gives. You have your carbon back, plus 6.5 kJ from nothing. Impossible: energy is <b>conserved</b>, never made or destroyed (the <b>first law of thermodynamics</b>).",
+    "Each step changes the stored energy, and the difference goes out or comes in as heat. So the heat of the whole trip is the heat of all the steps added up. At constant pressure that heat is ΔH, so the ΔH values add up: <b>Hess’s law</b>. Here: −110.5 + (−283.0) = −393.5 kJ.",
+    "The equations add up too. First: C + ½ O<sub>2</sub> → CO. Then: CO + ½ O<sub>2</sub> → CO<sub>2</sub>. Put the left sides together, then the right sides. The first makes the CO and the second uses it all up, so cross it out. Two ½ O<sub>2</sub> make one O<sub>2</sub>. Left over: C + O<sub>2</sub> → CO<sub>2</sub>.",
+    "Why is this useful? Nobody can measure the −110.5 directly: when C burns to CO, some CO<sub>2</sub> always forms too. But you can measure the other two. So ? + (−283.0) = −393.5, and ? is −110.5 kJ.",
+    "In a problem you get a few equations and a <b>target</b>: the equation you want. Change the given ones with two moves until they add up to it.",
+    {
+     "say": "<b>Turn it around</b>: going up is as far as going down, so ΔH keeps its size and flips its sign. <b>Multiply it</b>: twice the amounts give twice the heat, so multiply ΔH by the same number (½ works too).",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Three versions of one equation. As given: H2 + ½ O2 → H2O(l), −285.8 kJ. Turned around: H2O(l) → H2 + ½ O2, +285.8 kJ. Doubled: 2 H2 + O2 → 2 H2O(l), −571.6 kJ.",
+       "headers": [
+        "Equation",
+        "ΔH (kJ)"
+       ],
+       "rows": [
+        [
+         "H<sub>2</sub> + ½ O<sub>2</sub> → H<sub>2</sub>O(l)",
+         "−285.8"
+        ],
+        [
+         "turned around:<br>H<sub>2</sub>O(l) → H<sub>2</sub> + ½ O<sub>2</sub>",
+         "+285.8"
+        ],
+        [
+         "doubled:<br>2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O(l)",
+         "2(−285.8) = −571.6"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Take a substance that is in the target and in only one given equation. If it is on the wrong side, turn the equation around. Multiply to match the amount in the target. Do this for each equation. Then add, cross out, and check: is it the target?",
+    "eqs": [
+     {
+      "eq": "ΔH<sub>target</sub> = ΔH<sub>1</sub> + ΔH<sub>2</sub> + ΔH<sub>3</sub> + …",
+      "means": "each ΔH after you turned or multiplied its equation; here kJ means kJ/mol<sub>rxn</sub>"
+     }
+    ],
+    "forms": [
+     "Turned around and doubled: ΔH × (−2)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Target: C(s) + 2 H<sub>2</sub>(g) → CH<sub>4</sub>(g).<br>(1) C(s) + O<sub>2</sub>(g) → CO<sub>2</sub>(g), −393.5 kJ<br>(2) H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l), −285.8 kJ<br>(3) CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l), −890.3 kJ",
+     "steps": [
+      "C is only in (1), on the left. Keep it: −393.5",
+      "H<sub>2</sub> is only in (2). You need 2, so double it: 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O(l), −571.6",
+      "CH<sub>4</sub> is only in (3), but on the wrong side. Turn it around: CO<sub>2</sub> + 2 H<sub>2</sub>O(l) → CH<sub>4</sub> + 2 O<sub>2</sub>, +890.3",
+      "Add. Left: C + O<sub>2</sub> + 2 H<sub>2</sub> + O<sub>2</sub> + CO<sub>2</sub> + 2 H<sub>2</sub>O(l). Right: CO<sub>2</sub> + 2 H<sub>2</sub>O(l) + CH<sub>4</sub> + 2 O<sub>2</sub>",
+      "Cross out CO<sub>2</sub>, 2 H<sub>2</sub>O(l) and 2 O<sub>2</sub> on each side. Left over: C + 2 H<sub>2</sub> → CH<sub>4</sub>, the target",
+      "ΔH = −393.5 − 571.6 + 890.3"
+     ],
+     "answer": "−74.8 kJ"
+    },
+    {
+     "q": "CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l) has ΔH = −890.3 kJ. For H<sub>2</sub>O(l) → H<sub>2</sub>O(g), ΔH = +44.0 kJ. Find ΔH when the product is 2 H<sub>2</sub>O(g).",
+     "steps": [
+      "The equation makes 2 moles of H<sub>2</sub>O, so evaporate 2 moles: 2 H<sub>2</sub>O(l) → 2 H<sub>2</sub>O(g), 2 × 44.0 = +88.0 kJ",
+      "Add. 2 H<sub>2</sub>O(l) is on both sides, so cross it out",
+      "ΔH = −890.3 + 88.0"
+     ],
+     "answer": "−802.3 kJ"
+    }
+   ],
+   "watch": [
+    "Turn or multiply an equation, and its ΔH must change with it.",
+    "Cross out only the same formula in the same state. H<sub>2</sub>O(l) and H<sub>2</sub>O(g) do not cancel.",
+    "If O<sub>2</sub> or H<sub>2</sub>O is in many equations, leave it for last. It sorts itself out."
+   ],
+   "little": [
+    "Why do the ΔH values add up? On the exam, write: energy is conserved, so the total heat is the sum of the heats of the steps.",
+    "The steps do not have to be the real mechanism. They only have to add up to the target.",
+    "3 O<sub>2</sub> on the left and 1 O<sub>2</sub> on the right: 2 O<sub>2</sub> stay on the left.",
+    "Solid → gas (<b>sublimation</b>) can be two steps at the same temperature: ΔH<sub>sub</sub> = ΔH<sub>fus</sub> (melting) + ΔH<sub>vap</sub> (evaporating).",
+    "Dissolving a salt is steps too: separate the ions, make room, let water surround the ions (topic 6.1)."
+   ],
+   "checks": [
+    0,
+    1,
+    3,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "6.9.A.1": [
+   "in two steps with a stop at CO",
+   "First: C + ½ O2 → CO. Then: CO + ½ O2 → CO2",
+   "−110.5 + (−283.0) = −393.5 kJ",
+   "Dissolving a salt is steps too"
+  ],
+  "6.9.B.1": [
+   "energy is conserved, never made or destroyed",
+   "Each step changes the stored energy, and the difference goes out or comes in as heat",
+   "the heat of the whole trip is the heat of all the steps added up"
+  ],
+  "6.9.B.2": [
+   "so the ΔH values add up",
+   "The equations add up too",
+   "ΔH keeps its size and flips its sign",
+   "twice the amounts give twice the heat, so multiply ΔH by the same number",
+   "each ΔH after you turned or multiplied its equation"
+  ]
+ }
+}

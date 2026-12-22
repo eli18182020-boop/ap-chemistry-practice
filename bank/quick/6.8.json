@@ -1,0 +1,304 @@
+{
+ "kind": "quick",
+ "topic": "6.8",
+ "big": "Give every compound a height above or below its elements, and ΔH is the end height minus the start height.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Heights of three compounds. A dashed line at 0 is the elements. NO is above it at +90.3. Below it are H2O(l) at −285.8 and CO2 at −393.5 kJ/mol.",
+      "xLabel": "Three compounds",
+      "yLabel": "Height (kJ/mol)",
+      "x": {
+       "min": 0,
+       "max": 3.4,
+       "ticks": "none"
+      },
+      "y": {
+       "min": -500,
+       "max": 200,
+       "ticks": [
+        -400,
+        -300,
+        -200,
+        -100,
+        0,
+        100
+       ]
+      },
+      "series": [
+       {
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          3.4,
+          0
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       },
+       {
+        "pts": [
+         [
+          0.2,
+          90.3
+         ],
+         [
+          1.0,
+          90.3
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "pts": [
+         [
+          1.3,
+          -285.8
+         ],
+         [
+          2.1,
+          -285.8
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "pts": [
+         [
+          2.4,
+          -393.5
+         ],
+         [
+          3.2,
+          -393.5
+         ]
+        ],
+        "mode": "line"
+       }
+      ],
+      "marks": [
+       {
+        "x": 2.8,
+        "y": 0,
+        "text": "elements"
+       },
+       {
+        "x": 0.6,
+        "y": 90.3,
+        "text": "NO(g)"
+       },
+       {
+        "x": 1.7,
+        "y": -285.8,
+        "text": "H<sub>2</sub>O(l)"
+       },
+       {
+        "x": 2.8,
+        "y": -393.5,
+        "text": "CO<sub>2</sub>(g)"
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "Read this like a map of heights, but height means stored energy. The dashed line is sea level: the pure elements, at 0. CO<sub>2</sub> lies 393.5 below it, so it stores less energy than C and O<sub>2</sub> do. Making 1 mole releases 393.5 kJ. NO lies above the line, so making NO absorbs energy."
+   },
+   "steps": [
+    "<b>Enthalpy</b> (H) tells you how much energy a substance stores. You can only measure how much that changes: ΔH. So you need a level to count from, as maps count height from the sea. Below 0 just means less energy than the elements.",
+    {
+     "say": "The zero: each element in its <b>standard state</b>. That is its most stable form at 25°C and 1 atm. H<sub>2</sub>, N<sub>2</sub>, O<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub> and the noble gases are gases. Br<sub>2</sub> is a liquid and I<sub>2</sub> is a solid. Carbon is graphite, the form in pencils. Metals are solids, except mercury (Hg), a liquid. Any other form is not 0: see the last column of the table.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Which forms of an element have height 0. Oxygen: O2(g) is 0, O3(g) is +142.7. Bromine: Br2(l) is 0, Br2(g) is +30.9. Iodine: I2(s) is 0, I2(g) is +62.4. Carbon: graphite is 0, diamond is +1.9 kJ/mol.",
+       "headers": [
+        "Element",
+        "Height 0",
+        "Not 0 (kJ/mol)"
+       ],
+       "rows": [
+        [
+         "oxygen",
+         "O<sub>2</sub>(g)",
+         "O<sub>3</sub>(g): +142.7"
+        ],
+        [
+         "bromine",
+         "Br<sub>2</sub>(l)",
+         "Br<sub>2</sub>(g): +30.9"
+        ],
+        [
+         "iodine",
+         "I<sub>2</sub>(s)",
+         "I<sub>2</sub>(g): +62.4"
+        ],
+        [
+         "carbon",
+         "graphite",
+         "diamond: +1.9"
+        ]
+       ]
+      }
+     ]
+    },
+    "The height of a compound is its <b>standard enthalpy of formation</b>, ΔH°<sub>f</sub>. It is the ΔH when exactly 1 mole forms from its elements in their standard states. Example: H<sub>2</sub>(g) + ½ O<sub>2</sub>(g) → H<sub>2</sub>O(l), ΔH°<sub>f</sub> = −285.8 kJ/mol. The ½ is there so that only 1 mole of H<sub>2</sub>O forms.",
+    "Now find ΔH for CH<sub>4</sub>(g) + 2 O<sub>2</sub>(g) → CO<sub>2</sub>(g) + 2 H<sub>2</sub>O(l). Go by way of the elements: take the reactants apart, then build the products from the same atoms. The route does not matter: only the start and the end count (topic 6.9).",
+    "Take CH<sub>4</sub> apart. Its ΔH°<sub>f</sub> is −74.8, so making 1 mole gives off 74.8 kJ. Taking it apart must put the same energy back: +74.8 kJ. O<sub>2</sub> is already an element: 0.",
+    "Build the products. CO<sub>2</sub> is −393.5, and 2 H<sub>2</sub>O(l) is 2 × (−285.8) = −571.6. Together: −965.1 kJ.",
+    {
+     "say": "In the graph, you go up 74.8 to the elements, then down 965.1. In all: 74.8 − 965.1 = −890.3 kJ. That is the end height minus the start height: −965.1 − (−74.8).",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Heights along the route. CH4 + 2 O2 start at −74.8 kJ. A small step up of 74.8 leads to the elements at 0. A long step down of 965.1 leads to CO2 + 2 H2O(l) at −965.1 kJ.",
+       "xLabel": "Start → elements → end",
+       "yLabel": "Height (kJ)",
+       "x": {
+        "min": 0,
+        "max": 3.2,
+        "ticks": "none"
+       },
+       "y": {
+        "min": -1100,
+        "max": 150,
+        "ticks": [
+         -1000,
+         -800,
+         -600,
+         -400,
+         -200,
+         0
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           -74.8
+          ],
+          [
+           1,
+           -74.8
+          ],
+          [
+           1,
+           0
+          ],
+          [
+           2,
+           0
+          ],
+          [
+           2,
+           -965.1
+          ],
+          [
+           3.2,
+           -965.1
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 0.5,
+         "y": -74.8,
+         "text": "CH<sub>4</sub> + 2 O<sub>2</sub>"
+        },
+        {
+         "x": 1.5,
+         "y": 0,
+         "text": "elements"
+        },
+        {
+         "x": 2.63,
+         "y": -965.1,
+         "text": "CO<sub>2</sub> + 2 H<sub>2</sub>O(l)"
+        },
+        {
+         "x": 2,
+         "y": -420,
+         "text": "−965.1"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "You never have to draw the route. Take the height of the products and subtract the height of the reactants. The reactants get the minus sign because you take them apart, the reverse of making them.",
+    "eqs": [
+     {
+      "eq": "ΔH°<sub>rxn</sub> = ΣΔH°<sub>f</sub>(products) − ΣΔH°<sub>f</sub>(reactants)",
+      "means": "Σ = add them all up, each one times its coefficient. Elements in standard states are 0. The answer is in kJ/mol<sub>rxn</sub>"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "4 NH<sub>3</sub>(g) + 5 O<sub>2</sub>(g) → 4 NO(g) + 6 H<sub>2</sub>O(g). ΔH°<sub>f</sub> in kJ/mol: NH<sub>3</sub> −45.9, NO +90.3, H<sub>2</sub>O(g) −241.8. Find ΔH°.",
+     "steps": [
+      "Products: 4(+90.3) + 6(−241.8) = 361.2 − 1450.8 = −1089.6",
+      "Reactants: 4(−45.9) + 5(0) = −183.6",
+      "ΔH° = −1089.6 − (−183.6) = −1089.6 + 183.6"
+     ],
+     "answer": "−906.0 kJ/mol<sub>rxn</sub>"
+    },
+    {
+     "q": "C<sub>3</sub>H<sub>8</sub>(g) + 5 O<sub>2</sub>(g) → 3 CO<sub>2</sub>(g) + 4 H<sub>2</sub>O(l) has ΔH° = −2219.9 kJ/mol<sub>rxn</sub>. ΔH°<sub>f</sub> in kJ/mol: CO<sub>2</sub> −393.5, H<sub>2</sub>O(l) −285.8. Find ΔH°<sub>f</sub> of C<sub>3</sub>H<sub>8</sub>, x.",
+     "steps": [
+      "Products: 3(−393.5) + 4(−285.8) = −2323.7",
+      "Reactants: x + 5(0) = x",
+      "−2219.9 = −2323.7 − x",
+      "Add x and 2219.9 on both sides: x = −2323.7 + 2219.9"
+     ],
+     "answer": "x = −103.8 kJ/mol"
+    },
+    {
+     "q": "How much heat does it take to evaporate 1 mole of water at 25°C? ΔH°<sub>f</sub> in kJ/mol: H<sub>2</sub>O(l) −285.8, H<sub>2</sub>O(g) −241.8.",
+     "steps": [
+      "H<sub>2</sub>O(l) → H<sub>2</sub>O(g): a change of state works the same way",
+      "ΔH° = −241.8 − (−285.8)"
+     ],
+     "answer": "+44.0 kJ/mol: water vapor lies higher than liquid water"
+    }
+   ],
+   "watch": [
+    "Here it is products − reactants. For bonds (topic 6.7) it was reactants first. A bond enthalpy is for taking apart, and you take the reactants apart. Formation is building, and you build the products.",
+    "Read the state. H<sub>2</sub>O(g) lies 44.0 higher than H<sub>2</sub>O(l). So if a reaction makes vapor, the drop is shorter: less heat comes out, and ΔH is less negative.",
+    "Minus a negative is a plus: −(−183.6) = +183.6."
+   ],
+   "little": [
+    "A <b>formation equation</b> starts from elements only. CO + ½ O<sub>2</sub> → CO<sub>2</sub> is not one: CO is a compound.",
+    "2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O(l) makes 2 moles, so its ΔH is 2 × ΔH°<sub>f</sub>.",
+    "ΔH°<sub>rxn</sub> is for the amounts in the equation. In the first problem, 4 moles of NH<sub>3</sub> release 906.0 kJ, so 1 mole releases 226.5 kJ.",
+    "The ° means standard states: gases at 1 atm, solutions at 1 M. It does not mean 0°C. The tables are for 25°C.",
+    "Dissolved ions have values too. For NaCl(s) → Na<sup>+</sup>(aq) + Cl<sup>−</sup>(aq), add the two ions and subtract NaCl(s).",
+    "The question gives you the values. The equation is on the exam’s formula sheet."
+   ],
+   "checks": [
+    0,
+    1,
+    2,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "6.8.A.1": [
+   "Take the height of the products and subtract the height of the reactants",
+   "each one times its coefficient. Elements in standard states are 0",
+   "a change of state works the same way"
+  ]
+ }
+}

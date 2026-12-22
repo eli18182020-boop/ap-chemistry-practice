@@ -15,6 +15,7 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
   const radio = (p, group, name) => p.getByRole('radiogroup', { name: group }).getByRole('radio', { name, exact: true })
   const savedText = p => p.waitForFunction(() => /^Saved/.test((document.querySelector('.frq-save') || {}).textContent || ''), null, { timeout: 5000 })
   async function stroke (p, pad, pts) {
+    await pad.scrollIntoViewIfNeeded() // after a reload the restored scroll position can leave the pad just below the window
     const b = await pad.boundingBox()
     await p.mouse.move(b.x + b.width * pts[0][0], b.y + b.height * pts[0][1])
     await p.mouse.down()

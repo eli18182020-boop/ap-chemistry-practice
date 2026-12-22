@@ -1,0 +1,330 @@
+{
+ "kind": "quick",
+ "topic": "6.5",
+ "big": "Melting and boiling use energy to pull particles apart, not to speed them up, so the temperature stands still.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Heating curve of 1 mole of water. Temperature against energy added. Ice warms from −20°C to 0°C. The line is flat at 0°C from 0.75 to 6.76 kJ while the ice melts. The liquid warms to 100°C at 14.3 kJ. The line is flat at 100°C until 55.0 kJ while the water boils. Then the steam warms to 120°C.",
+      "xLabel": "Energy added (kJ)",
+      "yLabel": "Temperature (°C)",
+      "x": {
+       "min": 0,
+       "max": 60,
+       "ticks": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+       ]
+      },
+      "y": {
+       "min": -20,
+       "max": 120,
+       "ticks": [
+        -20,
+        0,
+        20,
+        40,
+        60,
+        80,
+        100,
+        120
+       ]
+      },
+      "series": [
+       {
+        "pts": [
+         [
+          0,
+          -20
+         ],
+         [
+          0.75,
+          0
+         ],
+         [
+          6.76,
+          0
+         ],
+         [
+          14.3,
+          100
+         ],
+         [
+          55.0,
+          100
+         ],
+         [
+          55.72,
+          120
+         ]
+        ],
+        "mode": "line"
+       }
+      ],
+      "marks": [
+       {
+        "x": 3.8,
+        "y": 0,
+        "text": "melting"
+       },
+       {
+        "x": 34.6,
+        "y": 100,
+        "text": "boiling"
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "This is a <b>heating curve</b>: 1 mole (18.02 g) of ice, heated until it is steam. Energy added runs along the bottom. The height is the temperature. On the slopes it gets hotter. On the flat parts, energy still goes in, but the temperature stands still. Where does that energy go?"
+   },
+   "steps": [
+    "Temperature shows the average <b>kinetic energy</b> of the particles: their energy of motion (topic 6.3). On a slope, the energy makes them faster. So the temperature rises, and q = mcΔT works (topic 6.4).",
+    "The slopes of ice and steam are steeper. They have a smaller c than liquid water, so each joule warms them more.",
+    {
+     "say": "At 0°C the ice molecules shake hard enough to break out of their places. But they attract each other, so getting loose costs energy. That energy becomes <b>potential energy</b>: energy stored by pulling attracting things apart.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Three boxes with the same 6 water molecules. Ice: close together in neat rows. Liquid: still close together, but in no order. Gas: far apart, all over the box.",
+       "atoms": {
+        "O": {
+         "label": "",
+         "size": 0.62,
+         "tone": 2
+        },
+        "H": {
+         "label": "",
+         "size": 0.4,
+         "tone": 1
+        }
+       },
+       "boxes": [
+        {
+         "title": "Ice",
+         "layout": "solid",
+         "items": [
+          {
+           "mol": [
+            "O",
+            "H",
+            "H"
+           ],
+           "n": 6,
+           "shape": "bent"
+          }
+         ],
+         "size": 0.5
+        },
+        {
+         "title": "Liquid",
+         "layout": "liquid",
+         "items": [
+          {
+           "mol": [
+            "O",
+            "H",
+            "H"
+           ],
+           "n": 6,
+           "shape": "bent"
+          }
+         ],
+         "size": 0.5
+        },
+        {
+         "title": "Gas",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "O",
+            "H",
+            "H"
+           ],
+           "n": 6,
+           "shape": "bent"
+          }
+         ],
+         "size": 0.5
+        }
+       ]
+      }
+     ]
+    },
+    "Getting loose uses up the energy as fast as you add it. None is left to make the molecules faster. Same average kinetic energy, so same temperature. Ice and liquid are there together, at 0°C, until the last bit of ice is gone.",
+    "At 100°C it happens again: the water boils. In the liquid box, the molecules are still close. To become a gas, they must overcome nearly all of their attractions. That takes much more energy, so the second flat part is much longer.",
+    "Each molecule costs the same to free, so twice the moles need twice the energy. For 1 mole of water, melting takes 6.01 kJ. This is the <b>molar enthalpy of fusion</b>, ΔH<sub>fus</sub> (fusion = melting). Boiling takes 40.7 kJ: the <b>molar enthalpy of vaporization</b>, ΔH<sub>vap</sub>. (ΔH is heat at constant pressure, topic 6.1.)",
+    {
+     "say": "Now take energy out instead. The graph starts high and steps down: a <b>cooling curve</b>. The flat parts are at the same temperatures. At 100°C the steam <b>condenses</b> (turns liquid). At 0°C the water freezes.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Cooling curve of 1 mole of water. Temperature against energy taken out. Steam cools from 120°C to 100°C. The line is flat at 100°C from 0.72 to 41.42 kJ while the steam condenses. The liquid cools to 0°C at 49.0 kJ. The line is flat at 0°C until 55.0 kJ while the water freezes. Then the ice cools to −20°C.",
+       "xLabel": "Energy taken out (kJ)",
+       "yLabel": "Temperature (°C)",
+       "x": {
+        "min": 0,
+        "max": 60,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50,
+         60
+        ]
+       },
+       "y": {
+        "min": -20,
+        "max": 120,
+        "ticks": [
+         -20,
+         0,
+         20,
+         40,
+         60,
+         80,
+         100,
+         120
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           120
+          ],
+          [
+           0.72,
+           100
+          ],
+          [
+           41.42,
+           100
+          ],
+          [
+           48.96,
+           0
+          ],
+          [
+           54.97,
+           0
+          ],
+          [
+           55.72,
+           -20
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 21.1,
+         "y": 100,
+         "text": "condensing"
+        },
+        {
+         "x": 53.2,
+         "y": 0,
+         "text": "freezing"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "The molecules come together again, so their potential energy comes back out: exactly as much as went in. If it were more, melting and freezing would make energy from nothing. So freezing is −6.01 kJ/mol, and condensing is −40.7 kJ/mol."
+   ],
+   "together": {
+    "say": "Each part of the curve has its own rule. On a flat part there is no ΔT, so mcΔT cannot work: count moles. For a longer trip, find q for each part and add.",
+    "eqs": [
+     {
+      "eq": "q = nΔH<sub>fus</sub> or q = nΔH<sub>vap</sub>",
+      "means": "flat parts: n = moles that melt or boil, ΔH in kJ/mol, q in kJ"
+     },
+     {
+      "eq": "q = mcΔT",
+      "means": "slopes: m in g, c of that phase in J/(g·°C), q in J"
+     }
+    ],
+    "forms": [
+     "Freezing or condensing: same size, minus sign",
+     "Find how much melts: n = q/ΔH<sub>fus</sub>",
+     "From the graph: ΔH = kJ from start to end of the flat part ÷ moles. Melting: (6.76 − 0.75) ÷ 1 = 6.01 kJ/mol"
+    ]
+   },
+   "setups": [
+    {
+     "q": "45.0 g of steam condenses at 100°C. What is q?",
+     "steps": [
+      "Moles: 45.0/18.02 = 2.50 mol",
+      "Condensing is boiling backward: −40.7 kJ/mol",
+      "q = 2.50 × (−40.7)"
+     ],
+     "answer": "−102 kJ. This heat is why steam at 100°C burns worse than water at 100°C."
+    },
+    {
+     "q": "How much heat turns 50.0 g of ice at −10.0°C into water at 20.0°C? (c of ice = 2.09, c of liquid = 4.18 J/(g·°C))",
+     "steps": [
+      "Three parts: slope, flat, slope",
+      "Warm the ice: ΔT = 0 − (−10.0) = 10.0°C, and 50.0 × 2.09 × 10.0 = 1045 J = 1.045 kJ",
+      "Melt it: 50.0/18.02 = 2.775 mol, and 2.775 × 6.01 = 16.68 kJ",
+      "Warm the liquid: 50.0 × 4.18 × 20.0 = 4180 J = 4.18 kJ",
+      "Add: 1.045 + 16.68 + 4.18"
+     ],
+     "answer": "21.9 kJ. Most of it is the melting."
+    },
+    {
+     "q": "A freezer keeps taking energy out, but freezing water stays at 0°C. Explain.",
+     "steps": [
+      "The molecules settle into their places, held by their attractions",
+      "So their potential energy goes down. That is the energy that leaves"
+     ],
+     "answer": "Their average kinetic energy does not change, so the temperature does not change."
+    }
+   ],
+   "watch": [
+    "Boiling does not break the O–H bonds inside the molecules. It pulls whole molecules apart.",
+    "mcΔT gives J, and nΔH gives kJ. Change J to kJ before you add."
+   ],
+   "little": [
+    "<b>Sublimation</b> is solid straight to gas: melting and boiling in one jump. So ΔH<sub>sub</sub> = ΔH<sub>fus</sub> + ΔH<sub>vap</sub> (all at one temperature). <b>Deposition</b>, gas to solid, gives that energy off.",
+    "With a steady heater, time along the bottom gives the same shape as energy.",
+    "Water’s ΔH<sub>vap</sub> is 40.7 kJ/mol at 100°C, but about 44 at 25°C. Use the value you are given.",
+    "Stronger attractions mean a larger ΔH<sub>vap</sub> and a higher boiling point.",
+    "A value in J/g goes with grams, not moles. Melting ice: 334 J/g.",
+    "Only a pure substance has truly flat parts. A mixture melts over a range of temperatures."
+   ],
+   "checks": [
+    0,
+    1,
+    6,
+    7
+   ]
+  }
+ ],
+ "covers": {
+  "6.5.A.1": [
+   "they attract each other, so getting loose costs energy",
+   "Ice and liquid are there together, at 0°C, until the last bit of ice is gone",
+   "To become a gas, they must overcome nearly all of their attractions",
+   "Only a pure substance has truly flat parts"
+  ],
+  "6.5.A.2": [
+   "so their potential energy comes back out: exactly as much as went in",
+   "So freezing is −6.01 kJ/mol, and condensing is −40.7 kJ/mol"
+  ]
+ }
+}

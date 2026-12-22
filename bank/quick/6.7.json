@@ -1,0 +1,578 @@
+{
+ "kind": "quick",
+ "topic": "6.7",
+ "big": "Breaking bonds costs energy and forming bonds pays energy back, and ΔH is the difference.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes. Start: one H–H molecule and one Cl–Cl molecule. All apart: two single H atoms and two single Cl atoms. End: two H–Cl molecules.",
+      "atoms": {
+       "H": {
+        "label": "H",
+        "size": 0.7,
+        "tone": 1
+       },
+       "Cl": {
+        "label": "Cl",
+        "size": 1.1,
+        "tone": 3
+       }
+      },
+      "boxes": [
+       {
+        "title": "Start",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "Cl",
+           "Cl"
+          ],
+          "n": 1
+         }
+        ]
+       },
+       {
+        "title": "All apart",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H"
+          ],
+          "n": 2
+         },
+         {
+          "mol": [
+           "Cl"
+          ],
+          "n": 2
+         }
+        ]
+       },
+       {
+        "title": "End",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "Cl",
+           "H"
+          ],
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "This is H<sub>2</sub> + Cl<sub>2</sub> → 2 HCl. The atoms are the same in every box. Only the bonds change: H–H and Cl–Cl break, then two H–Cl bonds form."
+   },
+   "steps": [
+    "Two bonded atoms sit in an energy valley (topic 2.2). To pull them apart, you must lift them out. Their potential energy goes up. So breaking a bond always <b>absorbs</b> energy (takes it in).",
+    "When two atoms join, they fall into the valley. Their potential energy goes down, and the energy they lose comes out. So forming a bond always <b>releases</b> energy (gives it off).",
+    "The <b>bond enthalpy</b> (or bond energy) is the energy that breaks 1 mole of a bond in a gas. H–H is 436, Cl–Cl is 242 and H–Cl is 431 kJ/mol. A bigger number means a stronger bond. Forming the bond gives off that same number.",
+    "Pay first. Break one mole of H–H and one mole of Cl–Cl: 436 + 242 = 678 kJ goes in.",
+    "Then get paid. Form two moles of H–Cl: 2 × 431 = 862 kJ comes out.",
+    {
+     "say": "In the graph, higher means more energy. The step up is 678 kJ. The step down is longer, 862 kJ. So the end is 184 kJ below the start. That energy leaves as heat, so the reaction is exothermic: ΔH = 678 − 862 = −184 kJ.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Energy levels. H2 + Cl2 start at 0 kJ. A step up of 678 kJ leads to the separate atoms, 2 H + 2 Cl. A longer step down of 862 kJ leads to 2 HCl at −184 kJ, below the start.",
+       "xLabel": "Start → all apart → end",
+       "yLabel": "Energy (kJ)",
+       "x": {
+        "min": 0,
+        "max": 3.2,
+        "ticks": "none"
+       },
+       "y": {
+        "min": -300,
+        "max": 800,
+        "ticks": [
+         -200,
+         0,
+         200,
+         400,
+         600,
+         800
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           0
+          ],
+          [
+           1,
+           678
+          ],
+          [
+           2,
+           678
+          ],
+          [
+           2,
+           -184
+          ],
+          [
+           3.2,
+           -184
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 0.5,
+         "y": 0,
+         "text": "H<sub>2</sub> + Cl<sub>2</sub>"
+        },
+        {
+         "x": 1.5,
+         "y": 678,
+         "text": "2 H + 2 Cl"
+        },
+        {
+         "x": 2.6,
+         "y": -184,
+         "text": "2 HCl"
+        },
+        {
+         "x": 1,
+         "y": 339,
+         "text": "+678"
+        },
+        {
+         "x": 2,
+         "y": 420,
+         "text": "−862"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "Real molecules do not come fully apart first. New bonds form while old ones break, so the real energy hill (the <b>activation energy</b>, topic 5.6) is much lower than 678 kJ. But start and end are the same, so ΔH is the same too (topic 6.9)."
+   ],
+   "together": {
+    "say": "Energy in is plus, energy out is minus. If more comes out, ΔH is negative (exothermic). If more goes in, ΔH is positive (endothermic). It is only an estimate: a C–H bond is a little different in each molecule, so tables give an <b>average</b>.",
+    "eqs": [
+     {
+      "eq": "ΔH ≈ Σ(bonds broken) − Σ(bonds formed)",
+      "means": "≈ = about. Σ = add up, for each kind of bond: coefficient × bonds in one molecule × bond enthalpy. ΔH is in kJ/mol<sub>rxn</sub>"
+     }
+    ],
+    "forms": [
+     "Broken bonds: in the reactants. Formed bonds: in the products"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Find ΔH for CH<sub>4</sub> + 2 O<sub>2</sub> → CO<sub>2</sub> + 2 H<sub>2</sub>O (all gases). In kJ/mol: C–H 413, O=O 495, C=O 799, O–H 463.",
+     "figures": [
+      {
+       "type": "lewis",
+       "alt": "Lewis diagrams. CH4: C with four single bonds to H. O2, needed twice: a double bond between two O atoms. CO2: C in the middle with a double bond to each O. H2O, made twice: O with two single bonds to H.",
+       "structures": [
+        {
+         "label": "CH<sub>4</sub>",
+         "atoms": [
+          {
+           "el": "C",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": 1,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": -1,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": 0,
+           "y": 1
+          },
+          {
+           "el": "H",
+           "x": 0,
+           "y": -1
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           2,
+           1
+          ],
+          [
+           0,
+           3,
+           1
+          ],
+          [
+           0,
+           4,
+           1
+          ]
+         ]
+        },
+        {
+         "label": "O<sub>2</sub> (× 2)",
+         "atoms": [
+          {
+           "el": "O",
+           "x": 0,
+           "y": 0,
+           "lp": 2
+          },
+          {
+           "el": "O",
+           "x": 1,
+           "y": 0,
+           "lp": 2
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           2
+          ]
+         ]
+        },
+        {
+         "label": "CO<sub>2</sub>",
+         "atoms": [
+          {
+           "el": "C",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "O",
+           "x": -1,
+           "y": 0,
+           "lp": 2
+          },
+          {
+           "el": "O",
+           "x": 1,
+           "y": 0,
+           "lp": 2
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           2
+          ],
+          [
+           0,
+           2,
+           2
+          ]
+         ]
+        },
+        {
+         "label": "H<sub>2</sub>O (× 2)",
+         "atoms": [
+          {
+           "el": "O",
+           "x": 0,
+           "y": 0,
+           "lp": 2
+          },
+          {
+           "el": "H",
+           "x": -0.79,
+           "y": -0.61
+          },
+          {
+           "el": "H",
+           "x": 0.79,
+           "y": -0.61
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           2,
+           1
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Broken: 4 C–H in CH<sub>4</sub>, and 2 O=O (1 in each O<sub>2</sub>)",
+      "Energy in: 4(413) + 2(495) = 2642 kJ",
+      "Formed: 2 C=O in CO<sub>2</sub>, and 4 O–H (2 in each H<sub>2</sub>O)",
+      "Energy out: 2(799) + 4(463) = 3450 kJ",
+      "ΔH = 2642 − 3450"
+     ],
+     "answer": "−808 kJ/mol<sub>rxn</sub>"
+    },
+    {
+     "q": "Is C<sub>2</sub>H<sub>6</sub> → C<sub>2</sub>H<sub>4</sub> + H<sub>2</sub> (all gases) exothermic or endothermic? Explain. In kJ/mol: C–C 347, C=C 614, C–H 413, H–H 436.",
+     "figures": [
+      {
+       "type": "lewis",
+       "alt": "Lewis diagrams. C2H6: two C atoms with a single bond, three H on each. C2H4: two C atoms with a double bond, two H on each. H2: two H atoms with a single bond.",
+       "structures": [
+        {
+         "label": "C<sub>2</sub>H<sub>6</sub>",
+         "atoms": [
+          {
+           "el": "C",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "C",
+           "x": 1,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": -1,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": 0,
+           "y": 1
+          },
+          {
+           "el": "H",
+           "x": 0,
+           "y": -1
+          },
+          {
+           "el": "H",
+           "x": 2,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": 1,
+           "y": 1
+          },
+          {
+           "el": "H",
+           "x": 1,
+           "y": -1
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           2,
+           1
+          ],
+          [
+           0,
+           3,
+           1
+          ],
+          [
+           0,
+           4,
+           1
+          ],
+          [
+           1,
+           5,
+           1
+          ],
+          [
+           1,
+           6,
+           1
+          ],
+          [
+           1,
+           7,
+           1
+          ]
+         ]
+        },
+        {
+         "label": "C<sub>2</sub>H<sub>4</sub>",
+         "atoms": [
+          {
+           "el": "C",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "C",
+           "x": 1,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": -0.5,
+           "y": 0.87
+          },
+          {
+           "el": "H",
+           "x": -0.5,
+           "y": -0.87
+          },
+          {
+           "el": "H",
+           "x": 1.5,
+           "y": 0.87
+          },
+          {
+           "el": "H",
+           "x": 1.5,
+           "y": -0.87
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           2
+          ],
+          [
+           0,
+           2,
+           1
+          ],
+          [
+           0,
+           3,
+           1
+          ],
+          [
+           1,
+           4,
+           1
+          ],
+          [
+           1,
+           5,
+           1
+          ]
+         ]
+        },
+        {
+         "label": "H<sub>2</sub>",
+         "atoms": [
+          {
+           "el": "H",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": 1,
+           "y": 0
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "C<sub>2</sub>H<sub>6</sub> has 6 C–H and C<sub>2</sub>H<sub>4</sub> has 4. So 2 break. Leave out the 4 that stay: you would add and subtract the same energy",
+      "C–C turns into C=C. Each has its own value: count C–C as broken, C=C as formed",
+      "Broken: C–C and 2 C–H = 347 + 2(413) = 1173 kJ",
+      "Formed: C=C and H–H = 614 + 436 = 1050 kJ",
+      "ΔH = 1173 − 1050 = +123 kJ/mol<sub>rxn</sub>"
+     ],
+     "answer": "Endothermic: breaking the bonds takes in more energy than forming the new bonds gives off."
+    },
+    {
+     "q": "For H<sub>2</sub> + F<sub>2</sub> → 2 HF, ΔH = −543 kJ/mol<sub>rxn</sub>. H–H is 436 and F–F is 155 kJ/mol. Find the H–F bond enthalpy, x.",
+     "steps": [
+      "Two H–F bonds form: −543 = (436 + 155) − 2x",
+      "−543 = 591 − 2x, so 2x = 591 + 543 = 1134"
+     ],
+     "answer": "x = 567 kJ/mol"
+    }
+   ],
+   "watch": [
+    "“Breaking the bonds in a fuel gives off energy.” No. Breaking costs energy. A flame is hot because forming the bonds in CO<sub>2</sub> and H<sub>2</sub>O gives off more than breaking the old ones took.",
+    "Compare energies, not numbers of bonds. When CH<sub>4</sub> burns, 6 bonds break and 6 form, but about 808 kJ still comes out.",
+    "A double bond is one bond with its own value: C=C is 614, not 2 × 347. Lone pairs (the dots) do not count."
+   ],
+   "little": [
+    "Enthalpies of formation (topic 6.8) give a more exact ΔH.",
+    "The values are for gases. If water forms as a liquid, extra energy comes out, because its molecules attract each other. This method misses that.",
+    "This is not for ionic solids like NaCl: they have no separate bonds to count.",
+    "C=O is 799 in CO<sub>2</sub> but about 745 in other molecules. Use the value you are given.",
+    "A bond enthalpy is always positive. The equation has the minus sign for the formed bonds."
+   ],
+   "checks": [
+    1,
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "6.7.A.1": [
+   "Only the bonds change",
+   "Their potential energy goes up. So breaking a bond always absorbs energy (takes it in)",
+   "Their potential energy goes down, and the energy they lose comes out"
+  ],
+  "6.7.A.2": [
+   "so tables give an average",
+   "Energy in: 4(413) + 2(495) = 2642 kJ",
+   "Energy out: 2(799) + 4(463) = 3450 kJ",
+   "If more comes out, ΔH is negative (exothermic). If more goes in, ΔH is positive (endothermic)"
+  ]
+ }
+}

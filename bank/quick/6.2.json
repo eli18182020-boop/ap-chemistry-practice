@@ -1,0 +1,296 @@
+{
+ "kind": "quick",
+ "topic": "6.2",
+ "big": "An energy diagram shows stored energy as height: ending lower means energy went out, ending higher means energy came in.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "profile",
+      "alt": "Energy diagram for burning methane. The reactants, CH4 + 2 O2, are on a flat level at the left. The line climbs over a hill and falls to the products, CO2 + 2 H2O, on a much lower level. An arrow labeled ΔH goes from the reactant level down to the product level.",
+      "yLabel": "Stored energy",
+      "path": [
+       {
+        "e": 100,
+        "label": "CH<sub>4</sub> + 2 O<sub>2</sub>"
+       },
+       {
+        "ts": 150
+       },
+       {
+        "e": 20,
+        "label": "CO<sub>2</sub> + 2 H<sub>2</sub>O"
+       }
+      ],
+      "arrows": [
+       {
+        "label": "ΔH",
+        "from": 100,
+        "to": 20,
+        "at": 0.93
+       }
+      ]
+     },
+     {
+      "type": "profile",
+      "alt": "Energy diagram for making NO. The reactants, N2 + O2, are on a flat level at the left. The line climbs over a hill and comes down to the product, 2 NO, on a higher level than the reactants. An arrow labeled ΔH goes from the reactant level up to the product level.",
+      "yLabel": "Stored energy",
+      "path": [
+       {
+        "e": 20,
+        "label": "N<sub>2</sub> + O<sub>2</sub>"
+       },
+       {
+        "ts": 150
+       },
+       {
+        "e": 90,
+        "label": "2 NO"
+       }
+      ],
+      "arrows": [
+       {
+        "label": "ΔH",
+        "from": 20,
+        "to": 90,
+        "at": 0.93
+       }
+      ]
+     }
+    ],
+    "say": "Two reactions: burning methane, and making NO in the heat of a car engine. The height of the line is the energy stored in the particles. Compare the two flat parts. Burning ends lower than it started. Making NO ends higher. The arrow (ΔH) is that change."
+   },
+   "steps": [
+    "Stored energy is <b>potential energy</b>. It depends on how the particles are held, like the magnets in topic 6.1. Pulled apart or weakly held: high. Held by strong bonds: low, because forming a strong bond has already given a lot of energy out.",
+    "An <b>energy diagram</b> is a graph of this energy during a change. You met one in topic 5.6. The side axis says potential energy or <b>enthalpy</b> (H). Read both the same way. The bottom axis, reaction progress, goes from reactants to products. It is not time.",
+    "Burning methane goes down. The stored energy cannot vanish, so it goes to the surroundings as heat, and they warm up. That is exothermic: <b>products below reactants</b>.",
+    "Making NO goes up. The extra stored energy must come from somewhere: the surroundings. They lose it and cool down. That is endothermic: <b>products above reactants</b>.",
+    {
+     "say": "How much energy? This graph is another reaction, with numbers. The gap between the flat levels is <b>ΔH</b>, end minus start: 25 − 60 = −35 kJ/mol. The minus says down. This is the heat from topic 6.1. The “/mol” means: for the moles in the equation.",
+     "figures": [
+      {
+       "type": "profile",
+       "alt": "Energy diagram with numbers. Reactants at 60 kJ/mol, top of the hill at 130 kJ/mol, products at 25 kJ/mol. An arrow labeled Ea goes from 60 up to 130. An arrow labeled ΔH goes from 60 down to 25.",
+       "yLabel": "Potential energy (kJ/mol)",
+       "showValues": true,
+       "path": [
+        {
+         "e": 60,
+         "label": "Reactants: 60"
+        },
+        {
+         "ts": 130,
+         "label": "Top: 130"
+        },
+        {
+         "e": 25,
+         "label": "Products: 25"
+        }
+       ],
+       "arrows": [
+        {
+         "label": "Ea",
+         "from": 60,
+         "to": 130,
+         "at": 0.3
+        },
+        {
+         "label": "ΔH",
+         "from": 60,
+         "to": 25,
+         "at": 0.92
+        }
+       ]
+      }
+     ]
+    },
+    "The hill is another question. Old bonds must stretch before new ones form, so the line goes up first. That climb is the activation energy, E<sub>a</sub>: 130 − 60 = 70 kJ/mol. It controls how fast the reaction goes. ΔH tells how much energy goes in or out.",
+    "Read the diagram from right to left and you have the reverse reaction. The gap is the same, but now you go up: ΔH = 60 − 25 = +35 kJ/mol, endothermic. The climb to the top is now 130 − 25 = 105 kJ/mol.",
+    {
+     "say": "It is not only for reactions. This graph shows 1 mole of water. The liquid is set at 0, like sea level on a map: only the gaps matter. Molecules pulled apart store more energy, so vapor is at the top. Vapor → liquid goes down about 44 kJ: exothermic. Ice → liquid goes up about 6 kJ: endothermic.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Energy levels of 1 mole of water. Water vapor is highest, at +44 kJ. Liquid water is at 0. Ice is a little lower, at −6 kJ.",
+       "xLabel": "Same H<sub>2</sub>O, three states",
+       "yLabel": "Energy (kJ/mol)",
+       "x": {
+        "min": 0,
+        "max": 6,
+        "ticks": "none"
+       },
+       "y": {
+        "min": -15,
+        "max": 60,
+        "ticks": [
+         -15,
+         0,
+         15,
+         30,
+         45,
+         60
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0.3,
+           44.0
+          ],
+          [
+           5.7,
+           44.0
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "pts": [
+          [
+           0.3,
+           0
+          ],
+          [
+           5.7,
+           0
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "pts": [
+          [
+           0.3,
+           -6.0
+          ],
+          [
+           5.7,
+           -6.0
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 3,
+         "y": 44.0,
+         "text": "Vapor: 44"
+        },
+        {
+         "x": 1.5,
+         "y": 0,
+         "text": "Liquid: 0"
+        },
+        {
+         "x": 4.5,
+         "y": -6.0,
+         "text": "Ice: −6"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Walk over a hill. Your change in height is where you end minus where you start. The hill in between does not count. ΔH works the same way.",
+    "eqs": [
+     {
+      "eq": "ΔH = H<sub>products</sub> − H<sub>reactants</sub>",
+      "means": "both H are flat levels on the diagram, in kJ/mol"
+     }
+    ],
+    "forms": [
+     "Products lower: ΔH is −, exothermic, surroundings warm up",
+     "Products higher: ΔH is +, endothermic, surroundings cool down",
+     "Find the product level: H<sub>products</sub> = H<sub>reactants</sub> + ΔH",
+     "Reverse reaction: same size, other sign"
+    ]
+   },
+   "setups": [
+    {
+     "q": "The reactants are at 50 kJ/mol. ΔH = +30 kJ/mol and E<sub>a</sub> = 75 kJ/mol. Draw the diagram on paper, then compare it with this one.",
+     "figures": [
+      {
+       "type": "profile",
+       "alt": "The finished drawing. Reactants at 50 kJ/mol, one smooth hill with its top at 125 kJ/mol, products at 80 kJ/mol. An arrow labeled Ea goes from 50 up to 125. An arrow labeled ΔH goes from 50 up to 80.",
+       "yLabel": "Potential energy (kJ/mol)",
+       "showValues": true,
+       "path": [
+        {
+         "e": 50,
+         "label": "Reactants"
+        },
+        {
+         "ts": 125
+        },
+        {
+         "e": 80,
+         "label": "Products"
+        }
+       ],
+       "arrows": [
+        {
+         "label": "Ea",
+         "from": 50,
+         "to": 125,
+         "at": 0.3
+        },
+        {
+         "label": "ΔH",
+         "from": 50,
+         "to": 80,
+         "at": 0.93
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Label the axes: potential energy (kJ/mol) up the side, reaction progress along the bottom",
+      "Products: 50 + 30 = 80, a flat line above the reactants. Label both levels",
+      "Top of the hill: 50 + 75 = 125",
+      "Join them with one smooth hill. Draw the arrows: ΔH from 50 to 80, E<sub>a</sub> from 50 to 125"
+     ],
+     "answer": "Levels at 50 and 80, top at 125"
+    },
+    {
+     "q": "A reaction runs in water. Its reactants are at 90 kJ/mol and its products at 40 kJ/mol. What happens to the temperature of the water? Explain.",
+     "steps": [
+      "ΔH = 40 − 90 = −50 kJ/mol: the system loses energy",
+      "The water is the surroundings, so it gains that energy"
+     ],
+     "answer": "It rises. The products are lower than the reactants, so energy goes out into the water."
+    }
+   ],
+   "watch": [
+    "ΔH is not the height of the hill, and not the number at the products. It is flat level to flat level.",
+    "Do not draw endothermic products lower “because energy was used up”. The energy is stored in them, so they are higher.",
+    "A big drop does not mean fast. Methane and air can sit together for years at room temperature. Almost no collisions have enough energy to get over the hill. A spark starts it."
+   ],
+   "little": [
+    "No numbers on the axis? You can still see the sign of ΔH.",
+    "Several hills: ΔH is still last level minus first level.",
+    "A catalyst lowers the hill. Both flat levels stay, so ΔH stays (topic 5.11).",
+    "Double the equation and twice the moles react, so ΔH doubles.",
+    "States matter. Burning H<sub>2</sub> can end as water vapor or as liquid water. The liquid is 44 kJ/mol lower, so ending there gives out more."
+   ],
+   "checks": [
+    0,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "6.2.A.1": [
+   "An energy diagram is a graph of this energy during a change",
+   "That is exothermic: products below reactants",
+   "That is endothermic: products above reactants",
+   "It is not only for reactions. This graph shows 1 mole of water",
+   "Label the axes: potential energy (kJ/mol) up the side"
+  ]
+ }
+}

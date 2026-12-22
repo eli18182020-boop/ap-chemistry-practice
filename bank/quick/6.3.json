@@ -1,0 +1,514 @@
+{
+ "kind": "quick",
+ "topic": "6.3",
+ "big": "When hot touches cold, particles collide and pass energy to the colder side until both have the same temperature.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Before: two boxes of gas that touch, 6 particles each. The hot gas, at 600 K, has long arrows: fast particles. The cold gas, at 200 K, has short arrows: slow particles.",
+      "atoms": {
+       "A": {
+        "label": "",
+        "size": 0.7,
+        "tone": 1
+       },
+       "B": {
+        "label": "",
+        "size": 0.7,
+        "tone": 1
+       }
+      },
+      "boxes": [
+       {
+        "title": "Hot: 600 K",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 6
+         }
+        ],
+        "speed": 3
+       },
+       {
+        "title": "Cold: 200 K",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 6
+         }
+        ],
+        "speed": 1
+       }
+      ]
+     },
+     {
+      "type": "particles",
+      "alt": "Later: the same two boxes. Now all the particles have arrows of the same medium length. Both gases are at 400 K.",
+      "atoms": {
+       "A": {
+        "label": "",
+        "size": 0.7,
+        "tone": 1
+       },
+       "B": {
+        "label": "",
+        "size": 0.7,
+        "tone": 1
+       }
+      },
+      "boxes": [
+       {
+        "title": "Later: 400 K",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 6
+         }
+        ],
+        "speed": 2
+       },
+       {
+        "title": "Later: 400 K",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 6
+         }
+        ],
+        "speed": 2
+       }
+      ]
+     }
+    ],
+    "say": "Two boxes of the same gas touch, with only a thin metal wall between them. A long arrow means fast, on average. (Real particles have a mix of speeds.) At first one side is hot and fast, the other cold and slow. Later both are at 400 K. Nothing went through the wall except energy."
+   },
+   "steps": [
+    "Temperature measures the average energy of motion (<b>kinetic energy</b>, KE) of the particles (topic 3.5). So particles in a warmer thing have more KE, on average. That holds in liquids and solids too. In a solid, the atoms shake in place.",
+    "Drop hot copper into cool water. Where they touch, copper atoms and water molecules hit each other. The copper atoms have more KE, on average. Think of a fast pool ball hitting a slow one. The fast one loses energy and the slow one gains it.",
+    "Energy that moves this way is <b>heat</b> (q). The exam also says <b>heat transfer</b> or <b>heat exchange</b>. A single hit can go the other way. But overall, energy goes from the warmer side to the cooler side.",
+    {
+     "say": "Copper atoms slow down, so the copper cools. Water molecules speed up, so the water warms. The graph shows both temperatures. Near the end the two average KEs are almost equal. Then almost as much energy goes back as goes across, so the lines get flat.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Temperature against time for 100 g of hot copper in 50 g of cool water. The copper falls from 65°C, fast at first, then slower. The water rises from 20°C. Both level off at 27°C.",
+       "xLabel": "Time (s)",
+       "yLabel": "Temperature (°C)",
+       "x": {
+        "min": 0,
+        "max": 60,
+        "ticks": [
+         0,
+         15,
+         30,
+         45,
+         60
+        ]
+       },
+       "y": {
+        "min": 10,
+        "max": 70,
+        "ticks": [
+         10,
+         20,
+         30,
+         40,
+         50,
+         60,
+         70
+        ]
+       },
+       "series": [
+        {
+         "name": "Water",
+         "pts": [
+          [
+           0,
+           20.0
+          ],
+          [
+           2,
+           21.16
+          ],
+          [
+           4,
+           22.13
+          ],
+          [
+           6,
+           22.94
+          ],
+          [
+           8,
+           23.62
+          ],
+          [
+           10,
+           24.18
+          ],
+          [
+           12,
+           24.65
+          ],
+          [
+           14,
+           25.04
+          ],
+          [
+           16,
+           25.37
+          ],
+          [
+           18,
+           25.64
+          ],
+          [
+           20,
+           25.86
+          ],
+          [
+           22,
+           26.05
+          ],
+          [
+           24,
+           26.21
+          ],
+          [
+           26,
+           26.34
+          ],
+          [
+           28,
+           26.45
+          ],
+          [
+           30,
+           26.54
+          ],
+          [
+           32,
+           26.62
+          ],
+          [
+           34,
+           26.68
+          ],
+          [
+           36,
+           26.73
+          ],
+          [
+           38,
+           26.78
+          ],
+          [
+           40,
+           26.82
+          ],
+          [
+           42,
+           26.85
+          ],
+          [
+           44,
+           26.87
+          ],
+          [
+           46,
+           26.89
+          ],
+          [
+           48,
+           26.91
+          ],
+          [
+           50,
+           26.93
+          ],
+          [
+           52,
+           26.94
+          ],
+          [
+           54,
+           26.95
+          ],
+          [
+           56,
+           26.96
+          ],
+          [
+           58,
+           26.96
+          ],
+          [
+           60,
+           26.97
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "Copper",
+         "pts": [
+          [
+           0,
+           65.0
+          ],
+          [
+           2,
+           58.68
+          ],
+          [
+           4,
+           53.42
+          ],
+          [
+           6,
+           49.02
+          ],
+          [
+           8,
+           45.36
+          ],
+          [
+           10,
+           42.31
+          ],
+          [
+           12,
+           39.76
+          ],
+          [
+           14,
+           37.64
+          ],
+          [
+           16,
+           35.87
+          ],
+          [
+           18,
+           34.4
+          ],
+          [
+           20,
+           33.17
+          ],
+          [
+           22,
+           32.14
+          ],
+          [
+           24,
+           31.29
+          ],
+          [
+           26,
+           30.57
+          ],
+          [
+           28,
+           29.98
+          ],
+          [
+           30,
+           29.49
+          ],
+          [
+           32,
+           29.07
+          ],
+          [
+           34,
+           28.73
+          ],
+          [
+           36,
+           28.44
+          ],
+          [
+           38,
+           28.2
+          ],
+          [
+           40,
+           28.0
+          ],
+          [
+           42,
+           27.83
+          ],
+          [
+           44,
+           27.7
+          ],
+          [
+           46,
+           27.58
+          ],
+          [
+           48,
+           27.48
+          ],
+          [
+           50,
+           27.4
+          ],
+          [
+           52,
+           27.34
+          ],
+          [
+           54,
+           27.28
+          ],
+          [
+           56,
+           27.23
+          ],
+          [
+           58,
+           27.19
+          ],
+          [
+           60,
+           27.16
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "grid": true,
+       "marks": [
+        {
+         "x": 58,
+         "y": 27,
+         "text": "27°C"
+        }
+       ]
+      }
+     ]
+    },
+    "At 27°C the average KE is the same on both sides. That is <b>thermal equilibrium</b>: one temperature for both. The particles still hit each other, but now as much energy goes one way as the other. So nothing changes any more.",
+    "The copper fell 38°C (65 to 27), but the water rose only 7°C (20 to 27). Is energy missing? No. In an insulated cup (no heat gets out), all the heat the copper loses goes into the water.",
+    "Some things need more heat than others. The <b>specific heat capacity</b> (c) is the heat that warms 1 gram by 1°C. Water needs 4.18 J. Copper needs only 0.385 J.",
+    {
+     "say": "Our cup has 100 g of copper and 50 g of water. Multiply c by the grams, then by the degrees. Both sides give 1,463 J. Same heat, different degrees.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Copper: 100 g times 0.385 is 38.5 J for each degree. It falls 38°C and loses 1,463 J. Water: 50 g times 4.18 is 209 J for each degree. It rises 7°C and gains 1,463 J.",
+       "headers": [
+        "Value",
+        "Copper",
+        "Water"
+       ],
+       "rows": [
+        [
+         "Heat for 1°C, m × c",
+         "100 × 0.385 = 38.5 J",
+         "50 × 4.18 = 209 J"
+        ],
+        [
+         "Change",
+         "down 38°C",
+         "up 7°C"
+        ],
+        [
+         "Heat",
+         "1,463 J lost",
+         "1,463 J gained"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "In an insulated cup, heat lost = heat gained. Each side is mass × c × degrees. The bigger m × c is, the fewer degrees that side changes. T<sub>f</sub> is the final temperature, and it is the same for both.",
+    "eqs": [
+     {
+      "eq": "m<sub>hot</sub> c<sub>hot</sub> (T<sub>hot</sub> − T<sub>f</sub>) = m<sub>cold</sub> c<sub>cold</sub> (T<sub>f</sub> − T<sub>cold</sub>)",
+      "means": "m in g, c in J/(g·°C), T in °C. Our copper cup: 100(0.385)(65 − 27) = 50(4.18)(27 − 20)"
+     }
+    ],
+    "forms": [
+     "With signs (topic 6.1): q<sub>hot</sub> = −q<sub>cold</sub>",
+     "T<sub>f</sub> is always between the two starting temperatures",
+     "T<sub>f</sub> is closer to where the side with the bigger m × c started"
+    ]
+   },
+   "setups": [
+    {
+     "q": "150 g of water at 70.0°C is mixed with 50 g of water at 10.0°C in an insulated cup. What is T<sub>f</sub>?",
+     "steps": [
+      "Both are water, so c cancels: 150(70.0 − T<sub>f</sub>) = 50(T<sub>f</sub> − 10.0)",
+      "Divide by 50: 3(70.0 − T<sub>f</sub>) = T<sub>f</sub> − 10.0",
+      "Multiply out: 210 − 3T<sub>f</sub> = T<sub>f</sub> − 10.0",
+      "Add 3T<sub>f</sub> and 10.0 to both sides: 220 = 4T<sub>f</sub>"
+     ],
+     "answer": "T<sub>f</sub> = 55.0°C. The bigger, hot part fell 15°C. The small part rose 45°C."
+    },
+    {
+     "q": "A hot nail is dropped into cool water. Explain with particles why the water warms up, and why it stops.",
+     "steps": [
+      "Compare: the iron atoms have a higher average KE than the water molecules",
+      "Transfer: when they collide, energy goes, on average, from the iron atoms to the water molecules",
+      "End: this goes on until both have the same average KE"
+     ],
+     "answer": "The water’s average KE rises, so its temperature rises. At equal average KE the temperatures are equal, and no more energy moves overall."
+    }
+   ],
+   "watch": [
+    "Equal heat does not mean equal degrees. The degrees are equal, and T<sub>f</sub> is the plain average, only when m × c is the same on both sides.",
+    "Equilibrium means the same temperature, not the same <b>thermal energy</b> (the KE of all the particles added up). A big tub still has far more than a small block.",
+    "The particles never stop moving or colliding at equilibrium."
+   ],
+   "little": [
+    "Pour coffee at 80°C into a bath at 40°C. The bath has more thermal energy, but heat still flows from the coffee. Temperature sets the direction.",
+    "Heat is energy on the move, so a thing does not “contain” heat. Cold never flows.",
+    "A temperature change is the same number in °C and K: up 15°C is up 15 K. Never add 273 to a change.",
+    "A thermometer works this way: it reaches the same temperature as the sample, then shows its own.",
+    "Same temperature, same average KE, whatever the particles are. Light ones are just faster."
+   ],
+   "checks": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "covers": {
+  "6.3.A.1": [
+   "particles in a warmer thing have more KE, on average"
+  ],
+  "6.3.A.2": [
+   "copper atoms and water molecules hit each other",
+   "the fast one loses energy and the slow one gains it",
+   "Energy that moves this way is heat (q). The exam also says heat transfer or heat exchange"
+  ],
+  "6.3.A.3": [
+   "At 27°C the average KE is the same on both sides. That is thermal equilibrium: one temperature for both",
+   "The particles still hit each other, but now as much energy goes one way as the other"
+  ]
+ }
+}

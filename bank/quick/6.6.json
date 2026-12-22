@@ -1,0 +1,261 @@
+{
+ "kind": "quick",
+ "topic": "6.6",
+ "big": "Some reactions turn stored energy into heat, others do the reverse, and twice the reaction moves twice the heat.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Before: 2 H2 molecules and 1 O2 molecule with short arrows, so they move slowly. After: 2 H2O molecules with long arrows, so they move fast. Each box holds 4 H atoms and 2 O atoms.",
+      "atoms": {
+       "H": {
+        "label": "H",
+        "size": 0.55,
+        "tone": 1
+       },
+       "O": {
+        "label": "O",
+        "size": 0.9,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "Before: slow",
+        "layout": "gas",
+        "speed": 1,
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 2
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 1
+         }
+        ]
+       },
+       {
+        "title": "After: fast, so hot",
+        "layout": "gas",
+        "speed": 3,
+        "items": [
+         {
+          "mol": [
+           "O",
+           "H",
+           "H"
+          ],
+          "n": 2,
+          "shape": "bent"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Hydrogen burns: 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O. The atoms are the same, but the bonds are new. The new molecules fly much faster (longer arrows), so the gas is very hot. Only a tiny spark went in. Where did all that energy come from?"
+   },
+   "steps": [
+    "It was stored as <b>chemical potential energy</b>. But breaking bonds does not let it out. Bonded atoms attract each other, so pulling them apart takes energy in. Energy comes out when new bonds form, and a stronger bond gives out more.",
+    "Here the new bonds are stronger in total. More energy comes out than went in, so H<sub>2</sub>O has less stored energy than H<sub>2</sub> and O<sub>2</sub> had. The difference becomes kinetic energy: the new molecules move faster. Faster means hotter (topic 6.3).",
+    "The hot products touch something cooler, like air or the water in a cup. Collisions pass energy on until both have the same temperature. So heat flows out to the surroundings: <b>exothermic</b>.",
+    "An <b>endothermic</b> reaction is the other way around. Breaking the old bonds takes more energy than the new bonds give back. The rest comes from the motion of the particles, and it gets stored. They slow down, so the mixture gets cold. Then heat flows in from the surroundings until the temperatures match.",
+    "An open container stays at the pressure of the air. Heat at constant pressure has its own name: the <b>enthalpy change</b>, ΔH. It is minus if heat flows out, plus if heat flows in.",
+    "How much heat? The picture shows one <b>run</b> of the equation: 2 H<sub>2</sub> with 1 O<sub>2</sub> (topic 4.3). One mole of runs uses 2 mol of H<sub>2</sub> and 1 mol of O<sub>2</sub>. It is called one <b>mole of reaction</b> (mol<sub>rxn</sub>).",
+    {
+     "say": "For 2 H<sub>2</sub>(g) + O<sub>2</sub>(g) → 2 H<sub>2</sub>O(g), ΔH = −483.6 kJ/mol<sub>rxn</sub>. The graph shows heat given off (up) against moles of H<sub>2</sub> burned (across). 2 mol of H<sub>2</sub> is one mole of runs: 483.6 kJ. 1 mol is half a mole of runs, so half the heat.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Heat given off against moles of H2 burned: a straight line from zero through 241.8 kJ at 1 mol and 483.6 kJ at 2 mol, up to 967.2 kJ at 4 mol.",
+       "xLabel": "H<sub>2</sub> burned (mol)",
+       "yLabel": "Heat given off (kJ)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1000,
+        "ticks": [
+         0,
+         200,
+         400,
+         600,
+         800,
+         1000
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           1,
+           241.8
+          ],
+          [
+           2,
+           483.6
+          ],
+          [
+           4,
+           967.2
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 1,
+         "y": 241.8,
+         "text": "241.8 kJ"
+        },
+        {
+         "x": 2,
+         "y": 483.6,
+         "text": "483.6 kJ"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    {
+     "say": "ΔH belongs to the equation as written. Double the equation, and ΔH doubles. Reverse it, and the sign flips: going back takes in exactly what came out. Reverse and halve it, and you do both: +241.8.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Changing the equation changes ΔH, in kJ/mol of reaction. As written, 2 H2 + O2 → 2 H2O: −483.6. Doubled, 4 H2 + 2 O2 → 4 H2O: −967.2. Halved, H2 + ½ O2 → H2O: −241.8. Reversed, 2 H2O → 2 H2 + O2: +483.6.",
+       "headers": [
+        "Change",
+        "Equation (gases)",
+        "ΔH (kJ/mol<sub>rxn</sub>)"
+       ],
+       "rows": [
+        [
+         "as written",
+         "2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O",
+         "−483.6"
+        ],
+        [
+         "× 2",
+         "4 H<sub>2</sub> + 2 O<sub>2</sub> → 4 H<sub>2</sub>O",
+         "−967.2"
+        ],
+        [
+         "× ½",
+         "H<sub>2</sub> + ½ O<sub>2</sub> → H<sub>2</sub>O",
+         "−241.8"
+        ],
+        [
+         "reversed",
+         "2 H<sub>2</sub>O → 2 H<sub>2</sub> + O<sub>2</sub>",
+         "+483.6"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "ΔH is the heat for one mole of runs. So count your moles of runs and multiply. Or measure the heat in a cup (topic 6.4) and divide.",
+    "eqs": [
+     {
+      "eq": "q = n<sub>rxn</sub> × ΔH",
+      "means": "q in kJ; n<sub>rxn</sub> = moles of reaction (runs) = moles of a substance ÷ its coefficient; use the limiting reactant (it runs out first)"
+     },
+     {
+      "eq": "ΔH = q<sub>rxn</sub>/n<sub>rxn</sub>",
+      "means": "q<sub>rxn</sub> = −mcΔT of the solution, changed to kJ"
+     }
+    ],
+    "forms": [
+     "How much must react? n<sub>rxn</sub> = q/ΔH. Then multiply by the coefficient"
+    ]
+   },
+   "setups": [
+    {
+     "q": "A hand warmer holds 10.0 g of iron (55.85 g/mol). It rusts: 4 Fe + 3 O<sub>2</sub> → 2 Fe<sub>2</sub>O<sub>3</sub>, ΔH = −1648 kJ/mol<sub>rxn</sub>. How much heat comes out?",
+     "steps": [
+      "Moles of Fe: 10.0/55.85 = 0.179 mol",
+      "Runs: 0.179/4 = 0.0448 mol",
+      "q = 0.0448 × (−1648)"
+     ],
+     "answer": "q = −73.8 kJ, so 73.8 kJ is released"
+    },
+    {
+     "q": "In a foam cup, 50.0 mL of 0.500 M HCl and 50.0 mL of 0.500 M NaOH react 1 to 1. The 100.0 g of solution (c = 4.18 J/(g·°C)) warms by 3.4°C. Find ΔH.",
+     "steps": [
+      "q<sub>solution</sub> = 100.0 × 4.18 × 3.4 = 1421 J = 1.42 kJ",
+      "It got warmer, so flip: q<sub>rxn</sub> = −1.42 kJ",
+      "Runs: 0.500 × 0.0500 L = 0.0250 mol, coefficient 1",
+      "ΔH = −1.42/0.0250"
+     ],
+     "answer": "−57 kJ/mol<sub>rxn</sub>"
+    },
+    {
+     "q": "You repeat it with 100.0 mL of each. What happens to ΔT and ΔH?",
+     "steps": [
+      "Twice the runs, so twice the heat q",
+      "Twice the mass m to warm. In ΔT = q/(mc), the 2s cancel"
+     ],
+     "answer": "ΔT is still 3.4°C. ΔH is the same too: it is for one mole of runs."
+    }
+   ],
+   "watch": [
+    "Divide by the coefficient. The 483.6 kJ belongs to 2 mol of H<sub>2</sub>, not to 1 mol.",
+    "Change J to kJ before you divide by moles.",
+    "Twice the chemicals: q doubles, but ΔH stays, because it is for one mole of runs. Twice the coefficients: now one run is twice as big, so ΔH doubles."
+   ],
+   "little": [
+    "Many questions write kJ/mol. It means kJ/mol<sub>rxn</sub>.",
+    "The states count. If the H<sub>2</sub>O ends as a liquid, ΔH is −571.6 kJ/mol<sub>rxn</sub>, because condensing gives off more heat.",
+    "Same volumes, but both concentrations doubled? Twice the heat goes into the same mass, so ΔT doubles.",
+    "More of the reactant in excess (left over anyway) gives no extra heat.",
+    "If heat leaks out of the cup, ΔT is too small. Then the ΔH you find is too small in size.",
+    "A catalyst makes a reaction faster, but ΔH does not change."
+   ],
+   "checks": [
+    0,
+    1,
+    4,
+    7
+   ]
+  }
+ ],
+ "covers": {
+  "6.6.A.1": [
+   "Heat at constant pressure has its own name: the enthalpy change, ΔH. It is minus if heat flows out, plus if heat flows in",
+   "So count your moles of runs and multiply"
+  ],
+  "6.6.A.2": [
+   "Collisions pass energy on until both have the same temperature. So heat flows out to the surroundings",
+   "Then heat flows in from the surroundings until the temperatures match"
+  ],
+  "6.6.A.3": [
+   "pulling them apart takes energy in. Energy comes out when new bonds form",
+   "The difference becomes kinetic energy: the new molecules move faster. Faster means hotter"
+  ]
+ }
+}

@@ -1,0 +1,532 @@
+{
+ "kind": "quick",
+ "topic": "6.4",
+ "big": "Each substance has an energy price per gram and degree, so a temperature change tells you how much heat moved.",
+ "parts": [
+  {
+   "title": "Heating one thing: q = mcΔT",
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Temperature rise against energy added for 50.0 g of water and 50.0 g of copper. Both are straight lines from zero. At 1000 J the copper is 51.9°C hotter and the water only 4.8°C.",
+      "xLabel": "Energy added (J)",
+      "yLabel": "Temperature rise (°C)",
+      "x": {
+       "min": 0,
+       "max": 1200,
+       "ticks": [
+        0,
+        200,
+        400,
+        600,
+        800,
+        1000,
+        1200
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 70,
+       "ticks": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60,
+        70
+       ]
+      },
+      "series": [
+       {
+        "name": "50.0 g water",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          1000,
+          4.8
+         ],
+         [
+          1200,
+          5.74
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "50.0 g copper",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          1000,
+          51.9
+         ],
+         [
+          1200,
+          62.3
+         ]
+        ],
+        "mode": "line"
+       }
+      ],
+      "marks": [
+       {
+        "x": 1000,
+        "y": 51.9,
+        "text": "51.9°C"
+       },
+       {
+        "x": 1000,
+        "y": 4.8,
+        "text": "4.8°C"
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "Water and copper, 50.0 g each. Energy added runs along the bottom, in joules (J). The height shows how much hotter each one gets. After 1000 J, the copper is 51.9°C hotter, but the water only 4.8°C. Why?"
+   },
+   "steps": [
+    "To make something hotter, you must make its particles move faster (topic 6.3). That takes energy. Energy that flows from hotter to cooler is called <b>heat</b> (q).",
+    "How much? To warm 1 g of water by 1°C takes 4.18 J. That number is water’s <b>specific heat capacity</b>, c (topic 6.3). Its unit is J/(g·°C): joules for each gram and each degree.",
+    "Each gram needs its own 4.18 J. So 50.0 g of water needs 50.0 × 4.18 = 209 J for one degree.",
+    "Each degree costs that much again. So 10 degrees need 10 × 209 = 2090 J.",
+    "Copper’s c is only 0.385, about 11 times smaller. So the same 1000 J pays for about 11 times as many degrees. Same mass, same heat: the smaller c gives the bigger rise.",
+    {
+     "say": "Why does c differ so much? Lead atoms are heavy, so 1 g holds few of them. Fewer atoms to speed up means less energy. Water is the opposite: 1 g holds over 10 times as many atoms as 1 g of copper. That is one reason its c is so big.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Three metals. Iron: 55.85 g/mol, 0.449 J for 1 g and 1°C, 25.1 J for 1 mol and 1°C. Copper: 63.55 g/mol, 0.385 J for 1 g and 1°C, 24.5 J for 1 mol and 1°C. Lead: 207.2 g/mol, 0.129 J for 1 g and 1°C, 26.7 J for 1 mol and 1°C.",
+       "headers": [
+        "Metal",
+        "Molar mass (g/mol)",
+        "J for 1 g, 1°C",
+        "J for 1 mol, 1°C"
+       ],
+       "rows": [
+        [
+         "Iron",
+         "55.85",
+         "0.449",
+         "25.1"
+        ],
+        [
+         "Copper",
+         "63.55",
+         "0.385",
+         "24.5"
+        ],
+        [
+         "Lead",
+         "207.2",
+         "0.129",
+         "26.7"
+        ]
+       ]
+      }
+     ]
+    },
+    "But one mole of any metal has the same number of atoms. So each mole needs about the same energy, near 25 J (last column). This is the <b>molar heat capacity</b>: joules for each mole and each degree.",
+    "Cooling is the same thing backward: energy leaves. The end is colder than the start, so ΔT is negative, and so is q."
+   ],
+   "together": {
+    "say": "Take the joules for one gram and one degree. Multiply by the grams, then by the degrees.",
+    "eqs": [
+     {
+      "eq": "q = mcΔT",
+      "means": "q = heat in J (+ taken in, − given off), m = mass in g, c in J/(g·°C), ΔT = final − starting temperature"
+     },
+     {
+      "eq": "q = n × molar heat capacity × ΔT",
+      "means": "n = moles; molar heat capacity = c × molar mass, in J/(mol·°C)"
+     }
+    ],
+    "forms": [
+     "Find the temperature change: ΔT = q/(mc)",
+     "Find c, to name a substance: c = q/(mΔT)",
+     "Find the mass: m = q/(cΔT)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "50.0 g of copper at 20.0°C takes in 1.00 kJ. How hot does it get?",
+     "steps": [
+      "c is in joules, so change first: 1.00 kJ = 1000 J",
+      "Divide q = mcΔT by mc: ΔT = q/(mc)",
+      "ΔT = 1000/(50.0 × 0.385) = 51.9°C",
+      "That is only the change. Add the start: 20.0 + 51.9"
+     ],
+     "answer": "71.9°C"
+    },
+    {
+     "q": "Iron has c = 0.449 J/(g·°C) and a molar mass of 55.85 g/mol. How much heat warms 2.00 mol of iron by 10.0°C?",
+     "steps": [
+      "1 mol is 55.85 g, and each gram needs 0.449 J: 0.449 × 55.85 = 25.1 J/(mol·°C)",
+      "q = 2.00 × 25.1 × 10.0"
+     ],
+     "answer": "502 J"
+    }
+   ],
+   "watch": [
+    "A big c does not mean “gets hot”. It means hard to heat: the temperature changes less.",
+    "ΔT is the change, not the final temperature. From 20°C to 25°C is 5°C, and also 5 K: the 273 cancels when you subtract. So never add it to a change."
+   ],
+   "little": [
+    "q = mcΔT is on the exam’s equation sheet. The question gives you c, per gram. So change kg to g.",
+    "Ice, liquid water and steam each have their own c. mcΔT fails while something melts or boils (topic 6.5).",
+    "Heat going in leaves a system with more energy. Heat going out leaves it with less.",
+    "A system gains or loses energy when it gets hotter or colder, changes phase (topic 6.5) or reacts (topic 6.6)."
+   ],
+   "checks": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "title": "Measuring heat in a cup",
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Sketch of temperature against time in two cups. Both start at 22.0°C, and the same amount of CaCl2 goes in after 1 minute. In the perfect cup the line climbs to 29.0°C and stays there. In the real cup it peaks at 28.2°C and then drifts back down.",
+      "xLabel": "Time (min)",
+      "yLabel": "Temperature (°C)",
+      "x": {
+       "min": 0,
+       "max": 5,
+       "ticks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+       ]
+      },
+      "y": {
+       "min": 21,
+       "max": 30,
+       "ticks": [
+        21,
+        24,
+        27,
+        30
+       ]
+      },
+      "series": [
+       {
+        "name": "perfect cup",
+        "pts": [
+         [
+          0.0,
+          22
+         ],
+         [
+          0.25,
+          22
+         ],
+         [
+          0.5,
+          22
+         ],
+         [
+          0.75,
+          22
+         ],
+         [
+          1.0,
+          22.0
+         ],
+         [
+          1.25,
+          25.57
+         ],
+         [
+          1.5,
+          27.32
+         ],
+         [
+          1.75,
+          28.18
+         ],
+         [
+          2.0,
+          28.6
+         ],
+         [
+          2.25,
+          28.8
+         ],
+         [
+          2.5,
+          28.9
+         ],
+         [
+          2.75,
+          28.95
+         ],
+         [
+          3.0,
+          28.98
+         ],
+         [
+          3.25,
+          28.99
+         ],
+         [
+          3.5,
+          28.99
+         ],
+         [
+          3.75,
+          29.0
+         ],
+         [
+          4.0,
+          29.0
+         ],
+         [
+          4.25,
+          29.0
+         ],
+         [
+          4.5,
+          29.0
+         ],
+         [
+          4.75,
+          29.0
+         ],
+         [
+          5.0,
+          29.0
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "real cup",
+        "pts": [
+         [
+          0,
+          22.0
+         ],
+         [
+          0.25,
+          22.0
+         ],
+         [
+          0.5,
+          22.0
+         ],
+         [
+          0.75,
+          22.0
+         ],
+         [
+          1.0,
+          22.0
+         ],
+         [
+          1.25,
+          25.53
+         ],
+         [
+          1.5,
+          27.17
+         ],
+         [
+          1.75,
+          27.88
+         ],
+         [
+          2.0,
+          28.15
+         ],
+         [
+          2.25,
+          28.2
+         ],
+         [
+          2.5,
+          28.14
+         ],
+         [
+          2.75,
+          28.04
+         ],
+         [
+          3.0,
+          27.91
+         ],
+         [
+          3.25,
+          27.77
+         ],
+         [
+          3.5,
+          27.64
+         ],
+         [
+          3.75,
+          27.5
+         ],
+         [
+          4.0,
+          27.36
+         ],
+         [
+          4.25,
+          27.23
+         ],
+         [
+          4.5,
+          27.1
+         ],
+         [
+          4.75,
+          26.97
+         ],
+         [
+          5.0,
+          26.84
+         ]
+        ],
+        "mode": "curve",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 4.5,
+        "y": 29.0,
+        "text": "29.0°C"
+       },
+       {
+        "x": 2.25,
+        "y": 28.2,
+        "text": "28.2°C"
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "You dissolve 4.00 g of CaCl<sub>2</sub> in 96.0 g of water. The sketch shows temperature (up) against time (across). A perfect cup climbs from 22.0°C to 29.0°C and stays there. A real cup leaks heat, so it peaks lower and drifts back down. How do you turn this into joules?"
+   },
+   "steps": [
+    "The cup is a <b>calorimeter</b>, a tool for measuring heat: a foam coffee cup with a lid and a thermometer. It is <b>insulated</b>: very little heat gets in or out.",
+    "Why does the water get warm? It attracts the salt’s ions. These new attractions give out more energy than it took to pull the ions apart (topic 6.1).",
+    "Energy is never made or destroyed. This is the <b>first law of thermodynamics</b>. So what the dissolving gives off, the solution gains. And that is where your thermometer is.",
+    "The ions are now part of the solution, so they get warmer too: m = 96.0 + 4.00 = 100.0 g. All of it warms by 7.0°C. So q<sub>solution</sub> = 100.0 × 4.18 × 7.0 = 2926, about 2900 J.",
+    {
+     "say": "The solution gained 2900 J, so the dissolving gave off 2900 J: q = −2900 J. Always flip the sign. A cup that gets colder works the same way.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "If the solution gets warmer, it gained energy: q of the solution is plus, q of the process is minus, and the process is exothermic. If the solution gets colder, it lost energy: q of the solution is minus, q of the process is plus, and the process is endothermic.",
+       "headers": [
+        "Solution gets",
+        "q<sub>solution</sub>",
+        "q<sub>process</sub>",
+        "Process is"
+       ],
+       "rows": [
+        [
+         "warmer",
+         "+ (gains)",
+         "− (gives off)",
+         "exothermic"
+        ],
+        [
+         "colder",
+         "− (loses)",
+         "+ (takes in)",
+         "endothermic"
+        ]
+       ]
+      }
+     ]
+    },
+    "Now the real cup. Heat that escapes never warms the solution. You read 28.2°C, so ΔT is only 6.2°C, and q comes out near 2600 J: too small in size (<b>magnitude</b>).",
+    "If the solution gets colder, heat leaks in from the room. So the temperature falls less than it should, and q is too small in size again."
+   ],
+   "together": {
+    "say": "Gains and losses inside the cup add up to zero. So find mcΔT for the water or solution and flip the sign: that is q for the other side. A hot metal dropped into water works the same way (topic 6.3).",
+    "eqs": [
+     {
+      "eq": "q<sub>metal</sub> = −q<sub>water</sub>",
+      "means": "each q is mcΔT with its own mass, c and ΔT; only the final temperature is shared"
+     },
+     {
+      "eq": "q<sub>process</sub> = −q<sub>solution</sub> = −mcΔT",
+      "means": "process = the dissolving or the reaction (for a reaction we write q<sub>rxn</sub>); m = the whole solution in g; c is about 4.18 J/(g·°C)"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "80.0 g of a metal at 100.00°C goes into 100.0 g of water at 20.00°C. Both end at 25.49°C. What is the metal’s c?",
+     "steps": [
+      "Water: ΔT = 25.49 − 20.00 = 5.49°C",
+      "q<sub>water</sub> = 100.0 × 4.18 × 5.49 = 2295 J, so q<sub>metal</sub> = −2295 J",
+      "Metal: ΔT = 25.49 − 100.00 = −74.51°C",
+      "c = q/(mΔT) = −2295/(80.0 × −74.51)"
+     ],
+     "answer": "0.385 J/(g·°C). It is copper."
+    },
+    {
+     "q": "4.00 g of KCl dissolves in 46.0 g of water. The temperature falls from 22.0°C to 17.6°C. What is q for the <b>dissolution</b> (the dissolving)?",
+     "steps": [
+      "The whole solution cools: m = 46.0 + 4.00 = 50.0 g",
+      "ΔT = 17.6 − 22.0 = −4.4°C",
+      "q<sub>solution</sub> = 50.0 × 4.18 × (−4.4) = −920 J",
+      "Flip the sign"
+     ],
+     "answer": "q = +920 J: endothermic"
+    }
+   ],
+   "watch": [
+    "Use all the mass that changes temperature. 50 mL of acid plus 50 mL of base (a <b>neutralization</b>) is 100 mL. Each mL is about 1 g, so m is about 100 g, not 50 g.",
+    "The thermometer reads the solution, which is part of the surroundings. If the solution gained heat, the reaction lost it: q<sub>rxn</sub> is negative."
+   ],
+   "little": [
+    "Read the highest (or lowest) temperature, before the cup drifts back.",
+    "The cup can take up heat too. Its heat capacity (J/°C) is for the whole cup, so no mass: q<sub>cup</sub> = heat capacity × ΔT. Add it to q<sub>solution</sub>.",
+    "If the hot metal cools on its way to the cup, its real ΔT is smaller than the one you use. So your c comes out too small."
+   ],
+   "checks": [
+    1,
+    6,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "6.4.A.1": [
+   "Take the joules for one gram and one degree. Multiply by the grams, then by the degrees",
+   "The cup is a calorimeter, a tool for measuring heat"
+  ],
+  "6.4.A.2": "Energy is never made or destroyed. This is the first law of thermodynamics",
+  "6.4.A.3": "Same mass, same heat: the smaller c gives the bigger rise",
+  "6.4.A.4": "Heat going in leaves a system with more energy. Heat going out leaves it with less",
+  "6.4.A.5": [
+   "This is the molar heat capacity: joules for each mole and each degree",
+   "That number is water’s specific heat capacity"
+  ],
+  "6.4.A.6": "A system gains or loses energy when it gets hotter or colder, changes phase (topic 6.5) or reacts (topic 6.6)",
+  "6.4.A.7": [
+   "The solution gained 2900 J, so the dissolving gave off 2900 J",
+   "A cup that gets colder works the same way"
+  ]
+ }
+}
