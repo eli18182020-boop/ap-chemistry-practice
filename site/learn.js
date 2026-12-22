@@ -1,26 +1,41 @@
-/* Learn tab (#learn): a full lesson for every topic of the course (Units 1–9), written to docs/LESSON_GUIDE.md.
-   Three pages:
-   - #learn            the course map: the nine units with their exam weight, their course-tracker status and how many topics are learned, and a
-                       "Continue where you left off" button (the last lesson opened while it is unfinished, else the next unfinished one);
-   - #learn-u<unit>    a unit page: the unit overview (overview, big ideas, path), then every topic with its minutes, hook and goals;
-   - #learn-<topicId>  a lesson: hook, goals, the teaching sections with figures and callouts, "Equations, explained" (each equation with
-                       its symbols, why it works, when it applies, its rearranged forms and setups to try first), key terms, worked
-                       examples revealed one step at a time, common mistakes, the little things, the exam, quick checks with instant
-                       feedback, the summary, then "Mark lesson as done", practice, the review card, the study guide and the previous / next lesson.
-   The student learns best from why an equation works and from many setups of it, so the equation cards put "Why it works" first
-   and every setup is hidden until asked for (try it first, then check).
+/* Learn tab (#learn): a lesson for every topic of the course (Units 1–9). A topic opens with its quick lesson (docs/QUICK_GUIDE.md: about
+   ten minutes, what the student asked for), and the full lesson (docs/LESSON_GUIDE.md) is one tap away behind "Go deeper". A topic
+   whose quick lesson is not written yet opens its full lesson.
+   Pages:
+   - #learn                  the course map: the nine units with their exam weight, their course-tracker status and how many topics are learned,
+                             and a "Continue where you left off" button (the last lesson opened while it is unfinished, at the part it was left
+                             at or the next one with checks to answer, else the next unfinished lesson);
+   - #learn-u<unit>          a unit page: the unit overview (overview, big ideas, path), then every topic with its minutes, hook and goals;
+   - #learn-<topicId>        the quick lesson: the big idea, a picture, the idea built up in numbered steps, the pieces put together (each equation
+                             with what its symbols mean), worked problems, what to watch out for, the little things, and 3 or so quick checks.
+                             A big topic has 2–3 parts, one per page: #learn-<topicId>-p<n> (part 1 is the topic's own address);
+   - #learn-<topicId>-full   the full lesson: hook, goals, the teaching sections with figures and callouts, "Equations, explained" (each equation with
+                             its symbols, why it works, when it applies, its rearranged forms and setups to try first), key terms, worked
+                             examples revealed one step at a time, common mistakes, the little things, the exam, quick checks with instant
+                             feedback, the summary. Links that then scroll to a place in it (the study guide's "Why it works") use this address.
+   Both lessons end with "Mark lesson as done", practice, the review card, the study guide and the previous / next lesson.
+   In the full lesson the equation cards put "Why it works" first and every setup is hidden until asked for (try it first, then check);
+   the quick lesson shows everything at once.
+   A part the lesson does not have, or any other text after the topic, opens the topic normally; when the quick lessons of a unit cannot
+   be read, the full lesson opens and says so.
    An id the bank does not have arrives as arg.unknown (the course map opens and says so).
    Data: data/lessons.json (an index: unit overviews and one outline per lesson, written by tools/build.mjs) is read the first time the
    tab opens; data/lessons-u<unit>.json (the full lessons of one unit) when a lesson of that unit opens, through App.lessonUnit (app.js),
    the one cache every tab shares, so a unit file is fetched and parsed at most once per page load. Lessons arrive topic by topic,
    so every page copes with a unit that has few or none: such a topic shows "Lesson coming soon" with its review card and practice.
+   data/quick-u<unit>.json (the quick lessons of one unit, through App.quickUnit) is read when one of them opens; the index says which
+   topics have one (lessons[].quick: its minutes and, per part, its title and the positions of its checks in the full lesson).
    Progress is its own document, "learn", saved through Store like every other document (the person's database record, else this
-   browser): { v: 1, opened: { topicId: ms of the latest visit }, done: { topicId: ms }, last: { topic, at } | null,
+   browser): { v: 1, opened: { topicId: ms of the latest visit }, done: { topicId: ms }, last: { topic, at, part (only when a later part of
+   a quick lesson was open) } | null,
    checks: { topicId: { a: [chosen choice or null per quick check], r: [true / false / null: was it right], at } }, updated }.
-   A lesson counts as done (finished) when the student presses "Mark lesson as done" or has answered every quick check. Whether the
+   The checks are the full lesson's, in its order. A quick lesson asks some of them, so an answer given on either page shows on both.
+   A lesson counts as done (finished) when the student presses "Mark lesson as done", has answered every check of the quick lesson (all
+   its parts) or, in the full lesson, every check there. Whether the
    topic is learned is the course tracker's call (track.js: the lesson, its quick checks and practice together); the Learn tab shows
    the tracker's status of each unit and topic, and says "Lesson done" for the lesson itself so the two are never confused.
-   Reset progress (App.emit('reset')) deletes it. Every change emits App.emit('learn', { topic }).
+   Reset progress (App.emit('reset')) deletes it. Every change emits App.emit('learn', { topic }). A page that comes back to the front takes
+   in what another browser tab or device saved meanwhile (lookAgain).
    For other tabs (the course tracker): App.Learn.load() resolves once the index and progress are read; then
    App.Learn.lessonState(topicId) → { opened, done, openedAt, doneAt, hasLesson, checks: { right, total, answered } } and
    App.Learn.allLessonStates() → { topicId: that state } for every topic. Topic rows on the map and unit pages have one status slot
@@ -43,6 +58,7 @@
 
   // ---------- saved progress (no DOM) ----------
   function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x) }
+  function isInt(x) { return typeof x === 'number' && x % 1 === 0 }
   function empty() { return { v: 1, opened: {}, done: {}, last: null, checks: {}, updated: 0 } }
   function times(m) { if (!isObj(m)) return {}; Object.keys(m).forEach(function (t) { var v = +m[t]; if (v > 0) m[t] = v; else delete m[t] }); return m }
   /** Repairs a stored progress record (anything missing or damaged becomes empty). Returns the same object when it was usable. */
@@ -51,7 +67,9 @@
     d.v = 1
     d.opened = times(d.opened)
     d.done = times(d.done)
-    d.last = isObj(d.last) && typeof d.last.topic === 'string' && d.last.topic ? { topic: d.last.topic, at: +d.last.at || 0 } : null
+    var last = isObj(d.last) && typeof d.last.topic === 'string' && d.last.topic ? d.last : null
+    d.last = last ? { topic: last.topic, at: +last.at || 0 } : null
+    if (last && isInt(last.part) && last.part >= 1 && last.part <= 9) d.last.part = last.part
     if (!isObj(d.checks)) d.checks = {}
     Object.keys(d.checks).forEach(function (t) {
       var c = d.checks[t]
@@ -85,21 +103,46 @@
       if (!Array.isArray(l.goals)) l.goals = []
       if (!Array.isArray(l.sections)) l.sections = []
       l.unit = +l.unit || +String(l.topic).split('.')[0]
+      if (l.quick !== undefined) { l.quick = normQuick(l.quick, +l.checks || 0); if (!l.quick) delete l.quick }
     })
     units.forEach(function (u) { if (!Array.isArray(u.bigIdeas)) u.bigIdeas = [] })
     return { units: units, lessons: lessons }
   }
+  /** The outline of a quick lesson, safe to read ({ minutes, parts: [{ title, minutes, checks: [position in the full lesson's checks] }] }),
+      or null when it has no part with a check. total: how many checks the full lesson has. */
+  function normQuick(q, total) {
+    if (!isObj(q) || !Array.isArray(q.parts)) return null
+    var parts = q.parts.filter(isObj).map(function (p) {
+      p.checks = (Array.isArray(p.checks) ? p.checks : []).filter(function (c, i, a) { return isInt(c) && c >= 0 && c < total && a.indexOf(c) === i })
+      return p
+    })
+    return parts.some(function (p) { return p.checks.length }) ? { minutes: +q.minutes || 0, parts: parts } : null
+  }
+  /** The positions (in the full lesson's checks) of every check of a topic's quick lesson, in order; [] without a quick lesson. */
+  function quickPositions(outline) {
+    var out = []
+    if (outline && outline.quick) outline.quick.parts.forEach(function (p) { p.checks.forEach(function (c) { if (out.indexOf(c) < 0) out.push(c) }) })
+    return out.sort(function (a, b) { return a - b })
+  }
+  /** Minutes and number of quick checks of the lesson a topic opens with: the quick lesson, else the full one. */
+  function minutesOf(outline) { return outline ? (outline.quick && outline.quick.minutes) || +outline.minutes || 0 : 0 }
+  function checksOf(outline) { return outline ? quickPositions(outline).length || +outline.checks || 0 : 0 }
+  /** The part n of a topic's quick lesson when it has one, else 1. */
+  function partOf(outline, n) { return outline && outline.quick && isInt(n) && n >= 1 && n <= outline.quick.parts.length ? n : 1 }
+  /** The address of a topic's lesson: at is a part number (part 1 is the topic's own address) or 'full'. */
+  function path(topicId, at) { return '#learn-' + topicId + (at === 'full' ? '-full' : at > 1 ? '-p' + at : '') }
   /** { topicId: outline } for the lessons in the index. */
   function lessonMap(idx) { var m = {}; ((idx && idx.lessons) || []).forEach(function (l) { m[l.topic] = l }); return m }
   /** The overview of a unit from the index, or null. */
   function overviewOf(idx, unit) { return ((idx && idx.units) || []).filter(function (u) { return u.unit === unit })[0] || null }
-  /** Counts for one unit: { topics, lessons (written so far), done (topics marked learned), minutes (of the written lessons) }. */
+  /** Counts for one unit: { topics, lessons (written so far), done (topics marked learned), minutes (of the lessons as they open: quick
+      where there is one) }. */
   function unitProgress(topics, idx, prog, unit) {
     var have = lessonMap(idx), r = { topics: 0, lessons: 0, done: 0, minutes: 0 }
     topics.forEach(function (t) {
       if (t.unit !== unit) return
       r.topics++
-      if (have[t.id]) { r.lessons++; r.minutes += +have[t.id].minutes || 0 }
+      if (have[t.id]) { r.lessons++; r.minutes += minutesOf(have[t.id]) }
       if (prog && prog.done[t.id]) r.done++
     })
     return r
@@ -123,6 +166,15 @@
     for (var k = 0; k < order.length; k++) { var id = order[(start + k) % order.length]; if (!done[id]) return id }
     return null
   }
+  /** Where "Continue where you left off" goes: { topic, part }, or null. The part is the one last opened, or, when its checks are all
+      answered, the next one that has checks left (a student who stops after part 1 goes on with part 2). */
+  function continueAt(topics, idx, prog) {
+    var id = nextLesson(topics, idx, prog), last = prog && prog.last
+    if (!id || !last || last.topic !== id) return id ? { topic: id, part: 1 } : null
+    var l = lessonMap(idx)[id], saved = prog.checks[id], n = partOf(l, last.part)
+    if (l.quick && saved && saved.a.length === +l.checks) for (var k = n; k <= l.quick.parts.length; k++) if (!allAnswered(l.quick.parts[k - 1].checks, saved.a)) return { topic: id, part: k }
+    return { topic: id, part: n }
+  }
   /** The written lessons just before and after a topic in course order (the topic itself need not have a lesson): { prev, next } ids or null. */
   function neighbours(topics, idx, topicId) {
     var have = lessonMap(idx), i = -1, r = { prev: null, next: null }
@@ -141,6 +193,34 @@
     if (saved.a.some(function (x, i) { return x !== null && !(x < checks[i].choices.length) })) return out
     return saved.a.slice()
   }
+  // A quick lesson asks some of the full lesson's own checks, and its answers are kept in the same list (indexed by the full lesson's
+  // checks), so an answer given on either page shows on both.
+  /** The saved answers of a topic, one per check of the full lesson, as the quick lesson reads them. outline: the topic's index entry;
+      quick: its quick lesson. A list that does not fit (see answersFor) is ignored. */
+  function quickAnswers(outline, quick, prog) {
+    var total = (outline && +outline.checks) || 0, saved = prog && prog.checks[quick.topic], out = []
+    for (var i = 0; i < total; i++) out.push(null)
+    if (!saved || saved.a.length !== total) return out
+    var bad = quick.parts.some(function (p) { return p.checks.some(function (c) { var x = saved.a[c.i]; return x !== null && !(x < c.choices.length) }) })
+    return bad ? out : saved.a.slice()
+  }
+  /** Records an answer given in the quick lesson: the check at position i of the full lesson. Every other answer stays as it is. */
+  function saveCheck(prog, outline, quick, i, choice, right, now) {
+    var a = quickAnswers(outline, quick, prog), had = prog.checks[quick.topic]
+    var r = a.map(function (x, k) { return x === null || !had ? null : had.r[k] })
+    a[i] = choice; r[i] = right
+    prog.checks[quick.topic] = { a: a, r: r, at: now || Date.now() }
+  }
+  /** Clears the answers at some positions (the checks shown on a quick page); the record goes when nothing is left in it. */
+  function clearChecks(prog, topicId, positions, now) {
+    var c = prog.checks[topicId]
+    if (!c) return
+    positions.forEach(function (i) { if (i < c.a.length) { c.a[i] = null; c.r[i] = null } })
+    if (c.a.some(function (x) { return x !== null })) c.at = now || Date.now()
+    else delete prog.checks[topicId]
+  }
+  /** True when every check at these positions is answered (never for none): a part, or the whole quick lesson, is then finished. */
+  function allAnswered(positions, answers) { return positions.length > 0 && positions.every(function (i) { return answers[i] !== null && answers[i] !== undefined }) }
   /** { total, answered, correct } for a lesson's quick checks and a list of chosen choices. */
   function checkScore(lesson, answers) {
     var checks = (lesson && lesson.checks) || [], r = { total: checks.length, answered: 0, correct: 0 }
@@ -153,17 +233,25 @@
     if (!s.answered) return 'Answer the ' + (s.total === 1 ? 'quick check' : s.total + ' quick checks') + ' to finish the lesson.'
     return s.correct + ' of ' + s.total + ' correct' + (s.answered < s.total ? ' · ' + (s.total - s.answered) + ' still to answer' : '')
   }
+  /** The score line under the checks of a quick lesson, or of one of its parts (parts: how many it has). */
+  function quickScoreText(s, parts) { var t = scoreText(s); return parts > 1 && !s.answered ? t.replace('finish the lesson', 'finish this part') : t }
   /** The progress of one lesson for other tabs: { opened, done, openedAt, doneAt, hasLesson, checks: { right, total, answered } }.
       outline: the lesson's entry in the index (or null); lesson: the full lesson when it is loaded (its answer key makes "right"
-      exact; without it the right / wrong flags saved with each answer are used). Saved answers that no longer fit the lesson count as none. */
+      exact; without it the right / wrong flags saved with each answer are used). Saved answers that no longer fit the lesson count as none.
+      checks.total: every check of the full lesson; for a topic with a quick lesson, the quick lesson's checks and every other check
+      the student has answered (so 3 of 3 right on the quick lesson is all of them, and no answer given in the full lesson is lost). */
   function stateOf(prog, topicId, outline, lesson) {
     var p = prog || empty(), c = p.checks && p.checks[topicId]
     var total = lesson && Array.isArray(lesson.checks) ? lesson.checks.length : outline ? +outline.checks || 0 : c ? c.a.length : 0
     var r = { opened: !!(p.opened && p.opened[topicId]), done: !!p.done[topicId], openedAt: (p.opened && p.opened[topicId]) || 0, doneAt: p.done[topicId] || 0,
       hasLesson: !!(outline || lesson), checks: { right: 0, total: total, answered: 0 } }
-    if (!c || c.a.length !== total) return r
-    if (lesson) { var s = checkScore(lesson, answersFor(lesson, p)); r.checks.right = s.correct; r.checks.answered = s.answered; return r }
-    c.a.forEach(function (x, i) { if (x === null) return; r.checks.answered++; if (c.r[i] === true) r.checks.right++ })
+    var fits = !!c && c.a.length === total, a = !fits ? [] : lesson ? answersFor(lesson, p) : c.a, quick = quickPositions(outline)
+    a.forEach(function (x, i) {
+      if (x === null) return
+      r.checks.answered++
+      if (lesson ? x === lesson.checks[i].answer : c.r[i] === true) r.checks.right++
+    })
+    if (quick.length) r.checks.total = r.checks.answered + quick.filter(function (i) { return a[i] === null || a[i] === undefined }).length
     return r
   }
   var SYM_WORDS = { the: 1, a: 1, an: 1, and: 1, or: 1, of: 1, 'in': 1, is: 1, per: 1, 'with': 1, 'for': 1, to: 1, at: 1, its: 1, which: 1, where: 1, when: 1, it: 1 }
@@ -225,13 +313,21 @@
   }
   App.Learn = { empty: empty, normalize: normalize, merge: merge, normIndex: normIndex, lessonMap: lessonMap, overviewOf: overviewOf, unitProgress: unitProgress,
     nextLesson: nextLesson, neighbours: neighbours, answersFor: answersFor, checkScore: checkScore, scoreText: scoreText, stateOf: stateOf, symbolList: symbolList, DOC: DOC,
-    extraStatus: null }
+    quickPositions: quickPositions, minutesOf: minutesOf, checksOf: checksOf, partOf: partOf, path: path, continueAt: continueAt, quickAnswers: quickAnswers,
+    saveCheck: saveCheck, clearChecks: clearChecks, allAnswered: allAnswered, quickScoreText: quickScoreText, extraStatus: null }
 
   // ---------- loading ----------
   var cache = { idx: null, idxP: null, units: {}, unitP: {}, prog: null, progP: null }
   function getJson(name) { return fetch('data/' + name + '.json').then(function (r) { if (!r.ok) throw new Error(name + ' ' + r.status); return r.json() }) }
   /** A unit's full lesson file through the app's shared cache (App.lessonUnit: read once per page load for every tab), else directly. */
   function lessonFile(unit) { return typeof App.lessonUnit === 'function' ? App.lessonUnit(unit) : getJson('lessons-u' + unit) }
+  function quickFile(unit) { return typeof App.quickUnit === 'function' ? App.quickUnit(unit) : getJson('quick-u' + unit) }
+  /** Resolves a topic's quick lesson, or null when its unit's file cannot be read (tried again next time) or does not have it. */
+  function loadQuick(topicId) {
+    return quickFile(+topicId.split('.')[0]).then(function (list) {
+      return (Array.isArray(list) ? list : []).filter(function (q) { return isObj(q) && q.topic === topicId && Array.isArray(q.parts) && q.parts.length })[0] || null
+    }).catch(function (e) { if (g.console) console.warn('Quick lesson not loaded: ' + e.message); return null })
+  }
   /** Resolves the lesson index ({ units, lessons }, empty when it cannot be read; a failed read is tried again next time). */
   function loadIndex() {
     if (cache.idx) return Promise.resolve(cache.idx)
@@ -272,6 +368,28 @@
     cache.prog.updated = Date.now()
     Store.save(DOC, cache.prog, delay === undefined ? 600 : delay)
     App.emit('learn', { topic: topicId || null })
+  }
+  // The student can have the app open twice: the full lesson in another browser tab, or a phone and a laptop. Each keeps its own copy of the
+  // record and saves all of it, so a page that comes back to the front first takes in what was saved meanwhile (merge: nothing is lost);
+  // else its next save would put its older copy over a lesson finished in the other one. live: paints the lesson on the page again.
+  var live = null, looking = false
+  function lookAgain() {
+    var p = cache.prog
+    if (!p || looking) return
+    var at = p.updated
+    looking = true
+    Store.fresh(DOC).then(function (r) {
+      looking = false
+      if (cache.prog !== p || !r.sure || !isObj(r.value) || !(r.value.updated > at)) return
+      var changed = p.updated !== at
+      merge(DOC, p, r.value) // into the same object: the page on screen holds it
+      if (changed) Store.save(DOC, p, 600) // answered here while that was being read
+      if (live) live()
+    })
+  }
+  if (g.document && typeof g.addEventListener === 'function') {
+    g.addEventListener('focus', lookAgain)
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) lookAgain() })
   }
   App.Learn.loadIndex = loadIndex
   App.Learn.progress = function () { return cache.prog }
@@ -351,7 +469,7 @@
 
   // ---------- the course map ----------
   function drawMap(page, body, idx, prog, arg) {
-    var topics = B().topics, have = lessonMap(idx), next = nextLesson(topics, idx, prog)
+    var topics = B().topics, have = lessonMap(idx), go = continueAt(topics, idx, prog), next = go && go.topic
     if (arg.unknown) body.appendChild(h('p', { class: 'note ln-unknown', text: 'There is no unit or topic called “' + arg.unknown + '”, so the course map opens.' }))
     if (idx.failed) body.appendChild(h('p', { class: 'note note-warn', text: 'The lessons could not be loaded. Check your connection and open this page again.' }))
 
@@ -362,8 +480,9 @@
       cont.appendChild(h('div', { class: 'ln-cont-text' },
         h('h2', { id: 'ln-cont-h', text: prog.last ? 'Continue where you left off' : 'Start with the first lesson' }),
         h('p', null, h('b', { text: t.id + ' ' + t.name })),
-        h('p', { class: 'fine', text: 'Unit ' + t.unit + ' · about ' + l.minutes + ' min' + (l.checks ? ' · ' + plural(l.checks, 'quick check') : '') })))
-      cont.appendChild(link('#learn-' + next, prog.last ? 'Continue' : 'Start', 'btn btn-primary ln-cont-btn', 'play'))
+        go.part > 1 ? h('p', { class: 'ln-cont-part' }, 'Part ' + go.part + ' of ' + l.quick.parts.length + (l.quick.parts[go.part - 1].title ? ': ' : ''), h('span', { rich: l.quick.parts[go.part - 1].title || '' })) : null,
+        h('p', { class: 'fine', text: 'Unit ' + t.unit + ' · about ' + minutesOf(l) + ' min' + (checksOf(l) ? ' · ' + plural(checksOf(l), 'quick check') : '') })))
+      cont.appendChild(link(path(next, go.part), prog.last ? 'Continue' : 'Start', 'btn btn-primary ln-cont-btn', 'play'))
     } else {
       cont.appendChild(h('div', { class: 'ln-cont-text' },
         h('h2', { id: 'ln-cont-h', text: idx.lessons.length ? 'Every lesson so far is done' : 'Lessons are on their way' }),
@@ -397,7 +516,7 @@
         var l = have[t.id]
         return h('li', { 'data-topic': t.id }, statusSlot(t.id, !!prog.done[t.id]),
           h('a', { href: '#learn-' + t.id }, h('span', { class: 'ln-tid', text: t.id }), ' ', h('span', { text: t.name })),
-          l ? h('span', { class: 'fine num ln-mins', text: l.minutes + ' min' }) : h('span', { class: 'chip ln-soon-chip', text: 'coming soon' }))
+          l ? h('span', { class: 'fine num ln-mins', text: minutesOf(l) + ' min' }) : h('span', { class: 'chip ln-soon-chip', text: 'coming soon' }))
       }))
       list.appendChild(h('li', { class: 'card ln-unit', 'data-unit': u.unit, 'aria-labelledby': id },
         h('div', { class: 'ln-unit-head' },
@@ -447,7 +566,7 @@
       ol.appendChild(h('li', { class: 'card ln-tcard' + (done ? ' is-done' : '') + (l ? '' : ' is-soon'), 'data-topic': t.id, 'aria-labelledby': hid },
         h('div', { class: 'ln-tcard-head' }, statusSlot(t.id, done),
           h('h3', { id: hid }, h('a', { href: '#learn-' + t.id }, h('span', { class: 'ln-tid', text: t.id }), ' ', h('span', { text: t.name }))),
-          l ? h('span', { class: 'chip', text: l.minutes + ' min' }) : h('span', { class: 'chip ln-soon-chip', text: 'Lesson coming soon' }),
+          l ? h('span', { class: 'chip', text: minutesOf(l) + ' min' }) : h('span', { class: 'chip ln-soon-chip', text: 'Lesson coming soon' }),
           done ? h('span', { class: 'chip chip-good', text: 'Lesson done' }) : null),
         byId[t.id] ? h('p', { class: 'fine ln-track-why', text: 'Course tracker: ' + byId[t.id].why }) : null,
         App.Recall ? h('p', { class: 'ln-rv-line' }, App.Recall.memSlot(t.id)) : null,
@@ -535,13 +654,13 @@
         h('ol', { class: 'ln-setups' }, setups.map(function (su, j) { return setupItem(su, id + '-s' + (j + 1)) }))]) : null)
   }
   /** The "Equations, explained" part: a compact list of every equation of the lesson, then one card per equation. */
-  function equationsPart(eqs, topicId) {
+  function equationsPart(eqs, here) {
     var list = eqs.filter(function (e) { return isObj(e) && e.eq })
     return [
       h('p', { class: 'ln-eq-intro', text: 'Every equation of this lesson: where it comes from, what each symbol means, when it applies, and the ways it is set up on tests.' }),
       h('div', { class: 'card ln-eqlist-card' }, h('h3', { class: 'ln-label', text: list.length === 1 ? 'The equation in this lesson' : 'All ' + list.length + ' equations in this lesson' }),
         h('ol', { class: 'ln-eqlist' }, list.map(function (e, i) {
-          return h('li', null, h('a', { href: '#learn-' + topicId, 'data-target': 'ln-eq-' + (i + 1), onclick: function (ev) { ev.preventDefault(); jumpTo('ln-eq-' + (i + 1)) } },
+          return h('li', null, h('a', { href: here, 'data-target': 'ln-eq-' + (i + 1), onclick: function (ev) { ev.preventDefault(); jumpTo('ln-eq-' + (i + 1)) } },
             h('span', { class: 'ln-eqlist-name', rich: e.name }), h('span', { class: 'ln-eqlist-eq', rich: e.eq })))
         }))),
       list.map(function (e, i) { return equationCard(e, i + 1) })]
@@ -577,8 +696,10 @@
       h('div', { class: 'ln-ex-acts' }, nextBtn, allBtn, count, hideBtn))
   }
 
-  /** One quick check: the question, the choices as buttons, feedback for the chosen choice, then every rationale on request. */
-  function quickCheck(c, i, n, answers, onAnswer) {
+  /** One quick check: the question, the choices as buttons, feedback for the chosen choice, then every rationale on request.
+      i: its place on the page (from 0) of n; chosen: the saved answer or null; onAnswer(choice) is called once, when it is answered.
+      The element's show(choice or null) paints another saved answer. */
+  function quickCheck(c, i, n, chosen, onAnswer) {
     var id = 'ln-q-' + (i + 1), btns = [], picked = null
     var fb = h('div', { class: 'ln-fb', hidden: true, tabindex: '-1' })
     var why = h('ul', { class: 'ln-why', id: id + '-why', hidden: true }, c.choices.map(function (ch, j) {
@@ -597,54 +718,258 @@
     whyBtn.hidden = true
     var group = h('div', { class: 'choices ln-choices', role: 'group', 'aria-labelledby': id + '-h' }, c.choices.map(function (ch, j) {
       var tag = h('span', { class: 'choice-tag' })
-      var b = h('button', { type: 'button', class: 'choice', onclick: function () { if (picked === null) { pick(j); onAnswer(i, j); App.focusHead(fb) } } },
+      var b = h('button', { type: 'button', class: 'choice', onclick: function () { if (picked === null) { pick(j); onAnswer(j); App.focusHead(fb) } } },
         h('span', { class: 'letter', 'aria-hidden': 'true', text: LETTERS[j] }),
         h('span', { class: 'choice-body' }, h('span', { class: 'sr-only', text: LETTERS[j] + '. ' }), h('span', { class: 'choice-text', rich: ch }), tag))
       btns.push({ b: b, tag: tag })
       return b
     }))
+    /** Shows choice j as the answer given; null: not answered (any more). */
     function pick(j) {
       picked = j
-      var ok = j === c.answer
+      var ok = j === c.answer, open = j === null
       btns.forEach(function (x, k) {
-        x.b.disabled = true
-        x.b.classList.toggle('is-right', k === c.answer)
+        x.b.disabled = !open
+        x.b.classList.toggle('is-right', !open && k === c.answer)
         x.b.classList.toggle('is-wrong', k === j && !ok)
         UI.clear(x.tag)
+        if (open) return
         if (k === c.answer) UI.add(x.tag, [UI.icon('check', 14), h('span', { text: k === j ? 'Your answer, correct' : 'Correct answer' })])
         else if (k === j) UI.add(x.tag, [UI.icon('x', 14), h('span', { text: 'Your answer' })])
       })
       UI.clear(fb)
+      fb.hidden = open
+      whyBtn.hidden = open
+      if (open) { if (!why.hidden) whyBtn.click(); return }
       fb.className = 'ln-fb ' + (ok ? 'is-right' : 'is-wrong')
       fb.appendChild(h('p', { class: 'ln-fb-h' }, UI.icon(ok ? 'check' : 'x', 16), h('span', { text: ok ? 'Right.' : 'Not quite. You chose ' + LETTERS[j] + '.' })))
       fb.appendChild(h('p', { rich: c.rationales[j] }))
       if (!ok) fb.appendChild(h('p', null, h('b', { text: 'The answer is ' + LETTERS[c.answer] + '. ' }), h('span', { rich: c.rationales[c.answer] })))
-      fb.hidden = false
-      whyBtn.hidden = false
     }
-    if (answers[i] !== null && answers[i] !== undefined) pick(answers[i])
-    return h('div', { class: 'ln-check', id: id, 'data-check': i },
+    if (chosen !== null && chosen !== undefined) pick(chosen)
+    var box = h('div', { class: 'ln-check', id: id, 'data-check': c.i === undefined ? i : c.i }, // its place in the full lesson, where the answer is saved
       h('h3', { id: id + '-h', class: 'ln-qhead' }, h('span', { class: 'ln-qn', text: 'Question ' + (i + 1) + ' of ' + n }), h('span', { class: 'ln-body ln-q', rich: c.q })),
       figs(c.figures), group, fb,
       h('div', { class: 'ln-check-acts' }, whyBtn), why)
+    box.show = function (j) { if (j === undefined) j = null; if (j !== picked) pick(j) } // an answer given in another tab (see lookAgain)
+    return box
   }
 
-  function drawLesson(page, body, idx, prog, L, topicId, hero) {
-    var t = B().topic[topicId], u = unitOf(t.unit), nb = neighbours(B().topics, idx, topicId)
+  // ---------- what the quick and the full lesson share ----------
+  /** The chips under a lesson's title (minutes, quick checks, "Lesson done", the course tracker's status, the memory in the Daily
+      review) and "Builds on". o: { minutes, checks, builds, full (true on a full lesson that has a quick one) }. Returns { done: the
+      "Lesson done" chip, track: paints the tracker's status again, memory: paints the review's memory again }. */
+  function lessonHero(hero, topicId, prog, o) {
+    var done = h('span', { class: 'chip chip-good ln-learned-chip', hidden: !prog.done[topicId] }, UI.icon('check', 14), h('span', { text: 'Lesson done' }))
+    if (o.full) hero.meta.appendChild(h('span', { class: 'chip chip-accent ln-full-chip', text: 'Full lesson' }))
+    hero.meta.appendChild(h('span', { class: 'chip', text: 'about ' + o.minutes + ' min' }))
+    if (o.checks) hero.meta.appendChild(h('span', { class: 'chip', text: plural(o.checks, 'quick check') }))
+    hero.meta.appendChild(done)
+    var track = trackHero(hero, topicId), slot = App.Recall ? App.Recall.memSlot(topicId) : null
+    function memory() { if (slot) App.Recall.fillMemory(hero.meta) }
+    if (slot) hero.meta.appendChild(slot)
+    memory()
+    var bl = (o.builds || []).filter(function (x) { return B().topic[x] })
+    if (bl.length) hero.el.appendChild(h('p', { class: 'ln-builds' }, h('span', { class: 'ln-label-inline', text: 'Builds on' }),
+      bl.map(function (x, i) { return [i ? h('span', { class: 'ln-sep', 'aria-hidden': 'true', text: '·' }) : null, h('a', { href: '#learn-' + x, text: topicName(x) })] })))
+    return { done: done, track: track, memory: memory }
+  }
+  /** Finishing a lesson: the "Mark lesson as done" button with its note, and the end card's line about the Daily review. top: what
+      lessonHero returned; todo(): the note while the lesson is not done. Returns { mark, note, rv: the elements; set(on); paint(); start():
+      paints everything once the elements are on the page }. */
+  function finisher(topicId, prog, top, todo) {
+    var mark = UI.btn('Mark lesson as done', { kind: 'primary', icon: 'check', onclick: function () { set(!prog.done[topicId]); UI.toast(prog.done[topicId] ? 'Lesson marked as done.' : 'Lesson no longer marked as done.') } })
+    var note = h('p', { class: 'fine ln-end-note' })
+    var rv = h('div', { class: 'ln-rv-end', role: 'status', 'aria-live': 'polite', hidden: true })
+    function set(on) {
+      if (on) prog.done[topicId] = Date.now(); else delete prog.done[topicId]
+      saveProg(0, topicId)
+      paint()
+      top.track()
+      if (on) addToReview()
+    }
+    // A finished lesson joins the Daily review (when its automatic adding is on), so its ideas come back before they fade.
+    function addToReview() {
+      if (!App.Recall) return
+      App.Recall.autoAdd([topicId]).then(function (added) {
+        if (!added || !added.length) return paintRv()
+        UI.toast('Added to your Daily review.')
+        top.memory()
+        paintRv(true)
+      })
+    }
+    // The line about the Daily review: in it (with its memory), just added, or not yet (with an Add button).
+    function paintRv(justAdded) {
+      if (!App.Recall) return
+      App.Recall.ready().then(function (r) {
+        if (!r.ok || !rv.isConnected) return
+        var i = App.Recall.topicInfo(topicId)
+        UI.clear(rv)
+        rv.hidden = false
+        if (i.added) {
+          rv.appendChild(h('p', { class: 'fine' }, h('b', { text: justAdded ? 'Added to your Daily review. ' : 'In your Daily review. ' }),
+            justAdded ? 'Its ideas come back a few at a time, just before you would forget them. ' : '', App.Recall.memSlot(topicId), ' ', h('a', { href: '#review', text: 'Open Daily review' })))
+          App.Recall.fillMemory(rv)
+          top.memory()
+        } else {
+          rv.appendChild(h('p', { class: 'fine' }, 'Not in your Daily review yet. ',
+            srName(UI.btn('Add to Daily review', { cls: 'btn-sm', icon: 'check', onclick: function () { if (App.Recall.addTopic(topicId, 'manual')) { UI.toast('Added to your Daily review.'); paintRv(true) } } }), topicName(topicId))))
+        }
+      })
+    }
+    function paint() {
+      var on = !!prog.done[topicId]
+      mark.setAttribute('aria-pressed', on ? 'true' : 'false')
+      mark.classList.toggle('btn-primary', !on)
+      mark.classList.toggle('btn-on', on)
+      top.done.hidden = !on
+      note.textContent = on ? 'You marked this lesson as done. It shows with a check mark on the course map; the course tracker counts the topic as learned once your quick checks and practice show it too.' : todo()
+    }
+    return { mark: mark, note: note, rv: rv, set: set, paint: paint, start: function () { paint(); paintRv() } }
+  }
+  /** The score line under the quick checks with "Try the checks again". clear() removes the answers given on this page; the page is then
+      drawn again with those checks open (the lesson-done mark stays). Returns { row, paint(score, text) }. */
+  function scoreRow(topicId, clear) {
+    var score = h('p', { class: 'ln-score', role: 'status', 'aria-live': 'polite' })
+    var again = UI.btn('Try the checks again', { cls: 'btn-sm', kind: 'ghost', icon: 'refresh', onclick: function () {
+      clear()
+      saveProg(0, topicId)
+      App.rerender(true)
+      setTimeout(function () { var q = document.getElementById('ln-checks'); if (q) { q.scrollIntoView({ block: 'start' }); var first = q.querySelector('.choice'); if (first) first.focus() } }, 0)
+    } })
+    return { row: h('div', { class: 'ln-score-row' }, score, again), paint: function (s, text) { score.textContent = text; again.hidden = !s.answered } }
+  }
+
+  // ---------- the quick lesson ----------
+  /** One part of a topic's quick lesson. Q: the quick lesson; n: the part (from 1). */
+  function drawQuick(page, body, idx, prog, Q, topicId, hero, n) {
+    var t = B().topic[topicId], outline = lessonMap(idx)[topicId], count = Q.parts.length, P = Q.parts[n - 1], last = n === count
+    function places(p) { return p.checks.map(function (c) { return c.i }) }
+    var all = [], mine = places(P)
+    Q.parts.forEach(function (p) { all = all.concat(places(p)) })
+    var answers = quickAnswers(outline, Q, prog)
+    var top = lessonHero(hero, topicId, prog, { minutes: Q.minutes, checks: all.length, builds: Q.builds })
+    var full = path(topicId, 'full'), hasEqs = Q.parts.some(function (p) { return p.together.eqs && p.together.eqs.length })
+    hero.el.appendChild(h('p', { class: 'ln-switch' }, link(full, 'Go deeper: full lesson', null, null), h('span', { class: 'fine', text: ' about ' + outline.minutes + ' min' })))
+    page.classList.add('ln-quick-page')
+    // every part starts with the same title and big idea: say in the title (read out, as it has the focus) which part this is
+    if (n > 1) hero.h1.appendChild(h('span', { class: 'ln-h1-part' }, h('span', { class: 'sr-only', text: ', ' }), 'Part ' + n + (P.title ? ': ' : ''), h('span', { rich: P.title || '' })))
+    var main = h('div', { class: 'ln-main ln-quick' })
+    function part(id, title, children, cls) {
+      main.appendChild(h('section', { class: 'ln-part ' + (cls || ''), id: id, 'aria-labelledby': id + '-h' }, h('h2', { id: id + '-h', text: title }), children))
+    }
+    function list(items, cls) { return h('ul', { class: 'ln-list ln-qk-list' + (cls ? ' ' + cls : '') }, items.map(function (x) { return h('li', { rich: x }) })) }
+    function finishedPart(p) { return !!prog.done[topicId] || allAnswered(places(p), answers) }
+
+    part('ln-big', 'The big idea', h('p', { class: 'ln-big-text', rich: Q.big }), 'card ln-big')
+
+    // the parts of a big topic: which one this is, and the way to the others
+    var marks = []
+    if (count > 1) {
+      main.appendChild(h('nav', { class: 'ln-parts', 'aria-label': 'Parts of this lesson' }, h('p', { class: 'ln-parts-now', text: 'Part ' + n + ' of ' + count }),
+        h('ol', null, Q.parts.map(function (p, k) {
+          var mark = h('span', { class: 'ln-parts-n' }), word = h('span', { class: 'sr-only' })
+          marks.push(function () {
+            var f = finishedPart(p)
+            UI.clear(mark)
+            mark.classList.toggle('is-done', f)
+            mark.appendChild(f ? UI.icon('check', 14) : document.createTextNode(String(k + 1)))
+            word.textContent = f ? ', finished' : ''
+          })
+          return h('li', null, h('a', { href: path(topicId, k + 1), 'aria-current': k + 1 === n ? 'step' : null }, mark,
+            h('span', { class: 'ln-parts-t' }, h('span', { rich: p.title || 'Part ' + (k + 1) }), word), h('span', { class: 'fine num', text: p.minutes + ' min' })))
+        }))))
+    }
+    function paintParts() { marks.forEach(function (f) { f() }) }
+
+    part('ln-look', 'Picture it', h('div', { class: 'ln-qk-look' }, figs(P.look.figures), h('p', { class: 'ln-body', rich: P.look.say })))
+    part('ln-build', 'Build it up', h('ol', { class: 'ln-qk-steps', role: 'list' }, P.steps.map(function (x) {
+      var f = isObj(x) ? figs(x.figures) : null
+      return h('li', null, h('p', { class: 'ln-body', rich: isObj(x) ? x.say : x }), f)
+    })))
+    var T = P.together, eqs = T.eqs || [], forms = T.forms || []
+    part('ln-together', 'Put it together', [h('p', { class: 'ln-body', rich: T.say }),
+      eqs.map(function (e) {
+        return h('div', { class: 'ln-qk-eq' }, h('p', { class: 'ln-eq-big', rich: e.eq }), e.means ? h('p', { class: 'ln-qk-means', rich: e.means }) : null)
+      }),
+      forms.length ? list(forms, 'ln-qk-forms') : null])
+    part('ln-setups', eqs.length ? 'Set it up' : 'Work one together', P.setups.map(function (x, k) {
+      var id = 'ln-setup-' + (k + 1)
+      return h('article', { class: 'ln-qk-setup', 'aria-labelledby': id }, h('h3', { id: id, class: 'ln-body', rich: x.q }), figs(x.figures),
+        h('ol', { class: 'ln-qk-work', role: 'list' }, x.steps.map(function (y) { return h('li', { rich: y }) })),
+        h('p', { class: 'ln-answer' }, h('b', { text: 'Answer: ' }), h('span', { rich: x.answer })))
+    }))
+    part('ln-watch', 'Watch out', list(P.watch), 'ln-watch')
+    part('ln-little', 'Little things to know', list(P.little))
+
+    // quick checks: this part's own; their answers go to their places in the full lesson's list
+    var end = finisher(topicId, prog, top, function () {
+      var open = []
+      Q.parts.forEach(function (p, k) { if (k + 1 !== n && !allAnswered(places(p), answers)) open.push(k + 1) })
+      return open.length ? 'Part ' + open.join(' and part ') + ' still ' + (open.length === 1 ? 'has' : 'have') + ' quick checks to answer. Answering them all marks the lesson as done, or you can mark it yourself.'
+        : allAnswered(all, answers) ? 'You have answered every quick check. Mark the lesson as done when you are ready to move on.' : 'Answering every quick check marks the lesson as done, or you can mark it yourself.'
+    })
+    var score = scoreRow(topicId, function () { clearChecks(prog, topicId, mine) })
+    function paintScore() {
+      var s = { total: mine.length, answered: 0, correct: 0 }
+      P.checks.forEach(function (c) { var a = answers[c.i]; if (a === null) return; s.answered++; if (a === c.answer) s.correct++ })
+      score.paint(s, quickScoreText(s, count))
+    }
+    function onAnswer(c, j) {
+      saveCheck(prog, outline, Q, c.i, j, j === c.answer)
+      answers = prog.checks[topicId].a
+      paintScore()
+      if (allAnswered(all, answers) && !prog.done[topicId]) { end.set(true); UI.toast('Every quick check answered: lesson marked as done.') } else { saveProg(undefined, topicId); end.paint() }
+      paintParts()
+      top.track()
+    }
+    var boxes = P.checks.map(function (c, k) { return quickCheck(c, k, P.checks.length, answers[c.i], function (j) { onAnswer(c, j) }) })
+    part('ln-checks', 'Quick checks', [h('p', { class: 'fine ln-checks-note', text: 'Choose an answer to see at once whether it is right and why. Answering them all ' + (count > 1 ? 'finishes this part.' : 'marks the lesson as done.') }),
+      boxes, score.row])
+    paintScore()
+    paintParts()
+
+    // the end of the page: the next part, or finishing the lesson and where to go from here
+    var card = h('section', { class: 'card ln-end', id: 'ln-end', 'aria-labelledby': 'ln-end-h' }, h('h2', { id: 'ln-end-h', text: 'Next steps' }))
+    main.appendChild(card)
+    body.appendChild(main)
+    if (!last) {
+      var np = Q.parts[n]
+      card.appendChild(h('div', { class: 'ln-acts' }, h('a', { class: 'btn btn-primary ln-next-part', href: path(topicId, n + 1) }, h('span', { rich: 'Next part: ' + (np.title || 'part ' + (n + 1)) }), UI.icon('right'))))
+      card.appendChild(h('p', { class: 'fine ln-end-note', text: 'Part ' + (n + 1) + ' of ' + count + ' · about ' + np.minutes + ' min' }))
+    } else {
+      card.appendChild(h('div', { class: 'ln-acts' }, end.mark))
+      card.appendChild(end.note)
+      card.appendChild(h('div', { class: 'ln-deeper' }, link(full, 'Go deeper: full lesson', 'btn', 'bulb'),
+        h('p', { class: 'fine', text: (hasEqs ? 'More equation setups, worked examples' : 'More detail, worked examples') + ', key terms and common mistakes. About ' + outline.minutes + ' min.' })))
+      card.appendChild(h('div', { class: 'ln-acts' }, practiseLink(topicId), recapLink(topicId), reviewLink(topicId), noteBtn(topicId), guideLink(topicId)))
+      card.appendChild(end.rv)
+      main.appendChild(pager(neighbours(B().topics, idx, topicId), unitOf(t.unit)))
+    }
+    live = function () {
+      if (!main.isConnected) return
+      answers = quickAnswers(outline, Q, prog)
+      boxes.forEach(function (b, k) { b.show(answers[P.checks[k].i]) })
+      paintScore(); paintParts(); end.paint(); top.track()
+    }
+    end.start()
+  }
+
+  // ---------- the full lesson ----------
+  /** o: { quick: true when the topic has a quick lesson, part: the part of it to go back to, failed: true when it was asked for and could
+      not be read }. */
+  function drawLesson(page, body, idx, prog, L, topicId, hero, o) {
+    var t = B().topic[topicId], u = unitOf(t.unit), nb = neighbours(B().topics, idx, topicId), outline = lessonMap(idx)[topicId]
+    var here = path(topicId, o.quick ? 'full' : 1)
     var parts = [] // [id, label] for "On this page"
     var main = h('div', { class: 'ln-main' })
-    var learnedChip = h('span', { class: 'chip chip-good ln-learned-chip', hidden: !prog.done[topicId] }, UI.icon('check', 14), h('span', { text: 'Lesson done' }))
-
-    hero.meta.appendChild(h('span', { class: 'chip', text: 'about ' + L.minutes + ' min' }))
-    if (L.checks && L.checks.length) hero.meta.appendChild(h('span', { class: 'chip', text: plural(L.checks.length, 'quick check') }))
-    hero.meta.appendChild(learnedChip)
-    var paintTrack = trackHero(hero, topicId)
-    var rvSlot = App.Recall ? App.Recall.memSlot(topicId) : null
-    if (rvSlot) { hero.meta.appendChild(rvSlot); App.Recall.fillMemory(hero.meta) }
-    if (L.builds && L.builds.length) {
-      var bl = L.builds.filter(function (x) { return B().topic[x] })
-      if (bl.length) hero.el.appendChild(h('p', { class: 'ln-builds' }, h('span', { class: 'ln-label-inline', text: 'Builds on' }),
-        bl.map(function (x, i) { return [i ? h('span', { class: 'ln-sep', 'aria-hidden': 'true', text: '·' }) : null, h('a', { href: '#learn-' + x, text: topicName(x) })] })))
+    var top = lessonHero(hero, topicId, prog, { minutes: L.minutes, checks: L.checks && L.checks.length, builds: L.builds, full: o.quick })
+    if (o.quick) {
+      // the way back; from the address of the quick lesson itself (it could not be read just now) the link tries again
+      var backTo = path(topicId, o.part), back = link(backTo, o.part > 1 ? 'Quick lesson, part ' + o.part + ' (about ' + outline.quick.parts[o.part - 1].minutes + ' min)' : 'Quick lesson (about ' + minutesOf(outline) + ' min)', null, 'left')
+      back.addEventListener('click', function (ev) { if (location.hash === backTo) { ev.preventDefault(); App.go(backTo.slice(1)) } })
+      hero.el.appendChild(h('p', { class: 'ln-switch' }, back))
+      if (o.failed) body.appendChild(h('p', { class: 'note note-warn ln-fallback', text: 'The quick lesson could not be loaded, so this is the full lesson. Use the link above to try the quick one again.' }))
     }
     hero.el.appendChild(h('p', { class: 'lede ln-hook', rich: L.hook }))
 
@@ -658,7 +983,7 @@
     ;(L.sections || []).forEach(function (s, i) {
       main.appendChild(part('ln-s-' + (i + 1), s.heading, [h('div', { class: 'ln-body', rich: s.body }), figs(s.figures), s.callout ? callout(s.callout) : null], 'ln-sec'))
     })
-    if (L.equations && L.equations.length) main.appendChild(part('ln-equations', 'Equations, explained', equationsPart(L.equations, topicId), 'ln-eqpart'))
+    if (L.equations && L.equations.length) main.appendChild(part('ln-equations', 'Equations, explained', equationsPart(L.equations, here), 'ln-eqpart'))
     if (L.terms && L.terms.length) {
       main.appendChild(part('ln-terms', 'Key terms', h('dl', { class: 'ln-terms' }, L.terms.map(function (x, i) {
         return h('div', { class: 'ln-term', id: 'ln-term-' + (i + 1) }, h('dt', { rich: x.term }), h('dd', { rich: x.def }))
@@ -676,100 +1001,50 @@
     if (L.exam) main.appendChild(part('ln-exam', 'On the AP exam', h('div', { class: 'ln-body', rich: L.exam }), 'ln-exam'))
 
     // quick checks
-    var checks = L.checks || [], answers = answersFor(L, prog)
-    var score = h('p', { class: 'ln-score', role: 'status', 'aria-live': 'polite' })
-    var again = UI.btn('Try the checks again', { cls: 'btn-sm', kind: 'ghost', icon: 'refresh', onclick: function () {
-      delete prog.checks[topicId]
-      saveProg(0, topicId)
-      App.rerender(true) // draws the lesson again with every check open; the lesson-done mark stays
-      setTimeout(function () { var q = document.getElementById('ln-checks'); if (q) { q.scrollIntoView({ block: 'start' }); var first = q.querySelector('.choice'); if (first) first.focus() } }, 0)
-    } })
-    function paintScore() {
-      var s = checkScore(L, answers)
-      score.textContent = scoreText(s)
-      again.hidden = !s.answered
-    }
+    var checks = L.checks || [], answers = answersFor(L, prog), boxes = []
+    var end = finisher(topicId, prog, top, function () { return 'When you can do everything in “By the end you can”, mark the lesson as done.' })
+    var score = scoreRow(topicId, function () { delete prog.checks[topicId] })
+    function paintScore() { var s = checkScore(L, answers); score.paint(s, scoreText(s)) }
     function onAnswer(i, j) {
       answers[i] = j
       prog.checks[topicId] = { a: answers.slice(), r: answers.map(function (x, k) { return x === null || x === undefined ? null : x === checks[k].answer }), at: Date.now() }
       var s = checkScore(L, answers)
       paintScore()
-      if (s.answered === s.total && !prog.done[topicId]) { setDone(true); UI.toast('Every quick check answered: lesson marked as done.') } else saveProg(undefined, topicId)
-      paintTrack()
+      if (s.answered === s.total && !prog.done[topicId]) { end.set(true); UI.toast('Every quick check answered: lesson marked as done.') } else saveProg(undefined, topicId)
+      top.track()
     }
     if (checks.length) {
-      main.appendChild(part('ln-checks', 'Quick checks', [h('p', { class: 'fine ln-checks-note', text: 'Choose an answer to see at once whether it is right and why. Answering them all marks the lesson as done.' }),
-        checks.map(function (c, i) { return quickCheck(c, i, checks.length, answers, onAnswer) }), h('div', { class: 'ln-score-row' }, score, again)]))
+      boxes = checks.map(function (c, i) { return quickCheck(c, i, checks.length, answers[i], function (j) { onAnswer(i, j) }) })
+      main.appendChild(part('ln-checks', 'Quick checks', [h('p', { class: 'fine ln-checks-note', text: 'Choose an answer to see at once whether it is right and why. Answering them all marks the lesson as done.' }), boxes, score.row]))
       paintScore()
     }
     if (L.summary && L.summary.length) main.appendChild(part('ln-summary', 'Summary', h('ul', { class: 'ln-list ln-summary' }, L.summary.map(function (x) { return h('li', { rich: x }) })), 'card ln-summary-card'))
 
     // the end of the lesson: done, practice, review card, guide, previous and next
-    var markBtn = UI.btn('Mark lesson as done', { kind: 'primary', icon: 'check', onclick: function () { setDone(!prog.done[topicId]); UI.toast(prog.done[topicId] ? 'Lesson marked as done.' : 'Lesson no longer marked as done.') } })
-    function setDone(on) {
-      if (on) prog.done[topicId] = Date.now(); else delete prog.done[topicId]
-      saveProg(0, topicId)
-      paintDone()
-      paintTrack()
-      if (on) addToReview()
-    }
-    // A finished lesson joins the Daily review (when its automatic adding is on), so its ideas come back before they fade.
-    function addToReview() {
-      if (!App.Recall) return
-      App.Recall.autoAdd([topicId]).then(function (added) {
-        if (!added || !added.length) return paintRv()
-        UI.toast('Added to your Daily review.')
-        paintRv(true)
-      })
-    }
-    // The end card's line about the Daily review: in it (with its memory), just added, or not yet (with an Add button).
-    var rvLine = h('div', { class: 'ln-rv-end', role: 'status', 'aria-live': 'polite', hidden: true })
-    function paintRv(justAdded) {
-      if (!App.Recall) return
-      App.Recall.ready().then(function (r) {
-        if (!r.ok || !rvLine.isConnected) return
-        var i = App.Recall.topicInfo(topicId)
-        UI.clear(rvLine)
-        rvLine.hidden = false
-        if (i.added) {
-          rvLine.appendChild(h('p', { class: 'fine' }, h('b', { text: justAdded ? 'Added to your Daily review. ' : 'In your Daily review. ' }),
-            justAdded ? 'Its ideas come back a few at a time, just before you would forget them. ' : '', App.Recall.memSlot(topicId), ' ', h('a', { href: '#review', text: 'Open Daily review' })))
-          App.Recall.fillMemory(rvLine)
-          if (rvSlot) App.Recall.fillMemory(hero.meta)
-        } else {
-          rvLine.appendChild(h('p', { class: 'fine' }, 'Not in your Daily review yet. ',
-            srName(UI.btn('Add to Daily review', { cls: 'btn-sm', icon: 'check', onclick: function () { if (App.Recall.addTopic(topicId, 'manual')) { UI.toast('Added to your Daily review.'); paintRv(true) } } }), topicName(topicId))))
-        }
-      })
-    }
-    function paintDone() {
-      var on = !!prog.done[topicId]
-      markBtn.setAttribute('aria-pressed', on ? 'true' : 'false')
-      markBtn.classList.toggle('btn-primary', !on)
-      markBtn.classList.toggle('btn-on', on)
-      learnedChip.hidden = !on
-      endNote.textContent = on ? 'You marked this lesson as done. It shows with a check mark on the course map; the course tracker counts the topic as learned once your quick checks and practice show it too.' : 'When you can do everything in “By the end you can”, mark the lesson as done.'
-    }
-    var endNote = h('p', { class: 'fine ln-end-note' })
     parts.push(['ln-end', 'Next steps'])
     main.appendChild(h('section', { class: 'card ln-end', id: 'ln-end', 'aria-labelledby': 'ln-end-h' },
       h('h2', { id: 'ln-end-h', text: 'Next steps' }),
-      h('div', { class: 'ln-acts' }, markBtn, practiseLink(topicId), recapLink(topicId), reviewLink(topicId), noteBtn(topicId), guideLink(topicId)),
-      endNote, rvLine))
-    paintDone()
-    paintRv()
+      h('div', { class: 'ln-acts' }, end.mark, practiseLink(topicId), recapLink(topicId), reviewLink(topicId), noteBtn(topicId), guideLink(topicId)),
+      end.note, end.rv))
     main.appendChild(pager(nb, u))
 
     // "On this page": a sticky column on wide screens, a fold-out list above the lesson on narrow ones
     var toc = h('details', { class: 'ln-toc' }, h('summary', { text: 'On this page' }),
       h('ol', null, parts.map(function (p) {
-        return h('li', null, h('a', { href: '#learn-' + topicId, 'data-target': p[0], rich: p[1], onclick: function (ev) { ev.preventDefault(); if (wide && !wide.matches) toc.open = false; jumpTo(p[0]) } }))
+        return h('li', null, h('a', { href: here, 'data-target': p[0], rich: p[1], onclick: function (ev) { ev.preventDefault(); if (wide && !wide.matches) toc.open = false; jumpTo(p[0]) } }))
       })))
     var wide = g.matchMedia ? g.matchMedia('(min-width: 1180px)') : null
     function syncToc() { toc.open = !!(wide && wide.matches) }
     syncToc()
     if (wide && wide.addEventListener) { wide.addEventListener('change', syncToc); App.S.cleanup = chain(App.S.cleanup, function () { wide.removeEventListener('change', syncToc) }) }
     body.appendChild(h('div', { class: 'ln-layout' }, h('nav', { class: 'ln-toc-wrap', 'aria-label': 'On this page' }, toc), main))
+    live = function () {
+      if (!main.isConnected) return
+      answers = answersFor(L, prog)
+      boxes.forEach(function (b, i) { b.show(answers[i]) })
+      paintScore(); end.paint(); top.track()
+    }
+    end.start()
   }
   function chain(a, b) { return a ? function () { try { a() } catch (e) {} b() } : b }
   /** The previous and next written lessons (with their names), and the unit page in between. */
@@ -810,7 +1085,7 @@
     body.appendChild(h('section', { class: 'card ln-soon', 'aria-labelledby': 'ln-soon-h' },
       h('h2', { id: 'ln-soon-h', text: failed ? 'This lesson could not be loaded' : 'Lesson coming soon' }),
       h('p', { text: failed ? 'Check your connection and try again. Meanwhile, the review card and practice questions for this topic are ready.'
-        : 'The full lesson for ' + t.id + ' ' + t.name + ' is being written. Until it arrives, its review card has what you must know, and practice questions are ready.' }),
+        : 'The lesson for ' + t.id + ' ' + t.name + ' is being written. Until it arrives, its review card has what you must know, and practice questions are ready.' }),
       h('div', { class: 'ln-acts' }, failed ? UI.btn('Try again', { kind: 'primary', cls: 'btn-sm', icon: 'refresh', onclick: function () { App.rerender() } }) : null,
         noteBtn(topicId), practiseLink(topicId), reviewLink(topicId), guideLink(topicId)),
       B().notes[topicId] ? null : h('p', { class: 'fine', text: 'The review card for this topic is on its way too.' })))
@@ -834,7 +1109,7 @@
       var u = unitOf(unit), h1u = h('h1', { text: 'Unit ' + unit + ': ' + u.name })
       hero = { el: h('header', { class: 'hero ln-hero' }, crumbs([['Learn', '#learn'], ['Unit ' + unit]]), h1u), h1: h1u, meta: meta }
     } else {
-      hero = App.hero('Learn', 'Learn the course, topic by topic', 'A full lesson for every topic in all nine units: the ideas in plain words, what the particles are doing, worked examples, the little details the exam relies on, and quick checks with instant feedback.')
+      hero = App.hero('Learn', 'Learn the course, topic by topic', 'Every topic in all nine units, built up from the basics: a picture, the idea step by step, how to set up the equations, and quick checks with instant feedback.')
       hero.el.classList.add('ln-hero')
     }
     page.appendChild(hero.el)
@@ -844,19 +1119,30 @@
     App.focusHead(hero.h1)
     body.appendChild(loadingBox(topicId ? 'Loading the lesson…' : 'Loading the lessons…'))
 
+    // The quick lesson first (unless the full one is asked for, or the topic has none); the full lesson when the quick one cannot be read.
+    var quick = false, failed = false
     loadIndex().then(function (idx) {
-      return Promise.all([idx, loadProg(), topicId ? loadUnit(bank.topic[topicId].unit, idx) : null])
+      quick = !!topicId && !!(lessonMap(idx)[topicId] || {}).quick
+      return Promise.all([idx, loadProg(), quick && !arg.full ? loadQuick(topicId) : null])
+    }).then(function (r) {
+      failed = quick && !arg.full && !r[2]
+      return topicId && !r[2] ? loadUnit(bank.topic[topicId].unit, r[0]).then(function (lessons) { return r.concat([lessons]) }) : r
     }).then(function (r) {
       if (!page.isConnected) return // the student already moved on
-      var idx = r[0], prog = r[1], lessons = r[2]
+      var idx = r[0], prog = r[1], Q = r[2], lessons = r[3]
       UI.clear(body)
       if (topicId) {
-        var L = lessons && !lessons.failed ? lessons[topicId] : null
+        var L = lessons && !lessons.failed ? lessons[topicId] : null, was = prog.last, outline = lessonMap(idx)[topicId]
+        // the part of the quick lesson: the one asked for; looking something up in the full lesson keeps the place in the quick one
+        var n = Q ? partOf({ quick: Q }, arg.part) : partOf(outline, failed ? arg.part : was && was.topic === topicId ? was.part : 1)
         prog.last = { topic: topicId, at: Date.now() }
-        if (L) prog.opened[topicId] = Date.now()
+        if (n > 1) prog.last.part = n
+        if (L || Q) prog.opened[topicId] = Date.now()
         saveProg(undefined, topicId)
-        if (L) drawLesson(page, body, idx, prog, L, topicId, hero)
-        else { trackHero(hero, topicId); drawSoon(page, body, idx, topicId, !!(lessons && lessons.failed) || (!!lessonMap(idx)[topicId] && !L)) }
+        if (failed && L) arg.full = true // drawing this page again (Try the checks again) stays on the lesson being read; opening it again tries the quick one
+        if (Q) drawQuick(page, body, idx, prog, Q, topicId, hero, n)
+        else if (L) drawLesson(page, body, idx, prog, L, topicId, hero, { quick: quick, part: n, failed: failed })
+        else { trackHero(hero, topicId); drawSoon(page, body, idx, topicId, !!(lessons && lessons.failed) || (!!outline && !L)) }
       } else if (unit) drawUnit(page, body, idx, prog, unit)
       else drawMap(page, body, idx, prog, arg)
     }).catch(function (e) {

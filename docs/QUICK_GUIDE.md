@@ -99,3 +99,18 @@ word AP uses.
 5. `node tools/render-figs.mjs bank/quick/<topic>.json` and look at every picture it lists.
 6. Read it once more as the student: after each step, could you say why? Is any word used before it is explained? Is there a
    sentence you can delete without losing anything? Delete it.
+
+## 5. What tripped the student reader in earlier units (check for these before you finish)
+
+- **A word or symbol used before it is explained.** Also in picture labels, equations and the quick checks you picked (a check that says
+  "chloride" needs "chloride" in the lesson). A symbol that meant something else in an earlier topic needs a word too.
+- **The one missing link.** The reader can follow A and C but the step says "so C" without B. Say the line that connects them.
+- **Printed arithmetic that does not work on a calculator.** If you print 0.160 ÷ 16.00, the next number is 0.0100. Round once,
+  early, and carry the printed number, or show the extra digits. A graph's numbers must match the text's numbers.
+- **Skipped algebra.** Show the line where the unknown is isolated.
+- **A graph nobody introduces.** Say what is on each axis and what the line does before saying what it proves.
+- **A rule for the easy case only.** If the rule fails on one of the quick checks, it is not the rule.
+- **"Which number?"** When you say "read it off the table", say which number and where.
+- **An exception with no reason.** Give the short reason, or at least say it is an exception to remember.
+- **A name with no picture of what it is** (crucible, hydrate, orbital): four words in brackets are enough.
+- **Two ideas in one step.** Split them; the numbers are free.

@@ -1,9 +1,13 @@
-# Lesson guide — the Learn tab
+# Lesson guide — the full lessons of the Learn tab
 
 The Learn tab teaches every topic of AP Chemistry (Units 1–9, 91 topics) from the ground up. A student who has never seen a
 topic should be able to read its lesson, work its examples, answer its quick checks and then do AP questions on it. A student
 reviewing before the exam should find every detail the exam uses, including the small ones (sigma and pi bonds, why a catalyst
 does not change K, which way electrons flow in the wire, …).
+
+A topic that has a quick lesson (`docs/QUICK_GUIDE.md`, `bank/quick/<topic>.json`) opens with that one, about 10 minutes long. The lesson
+described here is then the *full lesson*, one tap away under "Go deeper" (`#learn-<topic>-full`), and it is where the quick lesson
+gets its checks. Without a quick lesson, the topic opens with the full lesson (`#learn-<topic>`).
 
 All paths are relative to the project root `/home/user/apchem-final`.
 
@@ -79,6 +83,9 @@ picture* (what the atoms, ions, molecules or electrons are doing) → the *math 
 - `checks`: 3–6 quick multiple-choice questions that test understanding (not trivia), with instant feedback. Every choice has
   a rationale: the correct one starts with `Correct.`; each wrong one names the misconception behind it and why it fails. Use
   2–4 choices (3 is fine for "increases / decreases / stays the same").
+  A quick lesson names these checks by position (0 is the first), and a student's saved answers are kept by position too. So once a
+  lesson is published, do not reorder or remove its checks, and add new ones at the end; after changing one, read the quick lesson
+  again, because it must teach what the check asks.
 - `summary`: the 4–8 sentences a student should be able to say from memory after the lesson.
 
 Length: the sections, equations and examples together should teach in about 1,200–3,000 words (the validator requires at least 700).

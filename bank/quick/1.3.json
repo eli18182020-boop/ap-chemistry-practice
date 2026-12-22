@@ -1,0 +1,494 @@
+{
+ "kind": "quick",
+ "topic": "1.3",
+ "big": "Every bit of a pure compound has the same atom recipe, so weighing its elements can tell you its formula.",
+ "parts": [
+  {
+   "title": "From grams to a formula",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes of carbon dioxide. The small sample has 2 molecules, the larger sample has 6. Every molecule has 1 C and 2 O, and both samples are 27.3 percent carbon by mass.",
+      "atoms": {
+       "C": {
+        "label": "C",
+        "size": 0.9,
+        "tone": 2
+       },
+       "O": {
+        "label": "O",
+        "size": 0.85,
+        "tone": 4
+       }
+      },
+      "boxes": [
+       {
+        "title": "Small sample: 27.3% C",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "C",
+           "O",
+           "O"
+          ],
+          "n": 2,
+          "shape": "linear"
+         }
+        ]
+       },
+       {
+        "title": "Larger sample: 27.3% C",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "C",
+           "O",
+           "O"
+          ],
+          "n": 6,
+          "shape": "linear"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Every molecule has the same recipe: 1 C and 2 O. So both samples are the same percent carbon by mass."
+   },
+   "steps": [
+    {
+     "say": "A <b>pure substance</b> has only one kind of particle. Water is all H<sub>2</sub>O molecules. Table salt has no molecules, just ions (charged atoms) in a fixed 1-to-1 pattern. We count one Na<sup>+</sup> with one Cl<sup>−</sup> as its particle, a <b>formula unit</b>.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "Table salt: small sodium ions and larger chloride ions take turns in every row. There are equal numbers of each and no separate molecules.",
+       "atoms": {
+        "Na": {
+         "label": "Na<sup>+</sup>",
+         "size": 0.75,
+         "tone": 3
+        },
+        "Cl": {
+         "label": "Cl<sup>−</sup>",
+         "size": 1.15,
+         "tone": 5
+        }
+       },
+       "rows": [
+        "Na Cl Na Cl Na",
+        "Cl Na Cl Na Cl",
+        "Na Cl Na Cl Na",
+        "Cl Na Cl Na Cl"
+       ]
+      }
+     ]
+    },
+    "Either way, the atom ratio never changes. Atoms of each element have a set average mass. So the mass ratio never changes either. That is the <b>law of definite proportions</b>.",
+    {
+     "say": "On a graph, samples of one compound fall on one line. CO<sub>2</sub> has twice as much O for each C as CO does, so its line is twice as steep.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Mass of oxygen against mass of carbon. All CO samples fall on one straight line from zero, reaching 4.0 g O at 3 g C. All CO2 samples fall on a second line, twice as steep, reaching 8.0 g O at 3 g C.",
+       "xLabel": "Mass of C (g)",
+       "yLabel": "Mass of O (g)",
+       "x": {
+        "min": 0,
+        "max": 3,
+        "ticks": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 8,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "series": [
+        {
+         "name": "CO",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           0.5,
+           0.666
+          ],
+          [
+           1.2,
+           1.599
+          ],
+          [
+           2,
+           2.664
+          ],
+          [
+           3,
+           3.997
+          ]
+         ],
+         "mode": "line+points"
+        },
+        {
+         "name": "CO<sub>2</sub>",
+         "pts": [
+          [
+           0,
+           0.0
+          ],
+          [
+           0.5,
+           1.332
+          ],
+          [
+           1.2,
+           3.197
+          ],
+          [
+           2,
+           5.329
+          ],
+          [
+           3,
+           7.993
+          ]
+         ],
+         "mode": "line+points",
+         "dash": true
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "So each element is a fixed percent of the mass. In 1 mole of CO<sub>2</sub>, 12.01 g of the 44.01 g is carbon: 27.3%.",
+    "Now go backward, from grams to formula. Grams do not count atoms. Water is 89% oxygen by mass, yet it has two light H atoms for every O.",
+    "Moles do count atoms. So change each element’s grams to moles. Then divide them all by the smallest. It becomes 1, and the others show how many atoms go with it.",
+    {
+     "say": "In the smallest whole numbers, that ratio is the <b>empirical formula</b>. The <b>molecular formula</b> is the real count in one molecule. It can be the same or a multiple.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Molecular formula, then empirical formula. Glucose: C6H12O6, CH2O. Hydrogen peroxide: H2O2, HO. Water: H2O, H2O.",
+       "headers": [
+        "Molecular formula",
+        "Empirical formula"
+       ],
+       "rows": [
+        [
+         "C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>",
+         "CH<sub>2</sub>O"
+        ],
+        [
+         "H<sub>2</sub>O<sub>2</sub>",
+         "HO"
+        ],
+        [
+         "H<sub>2</sub>O",
+         "H<sub>2</sub>O"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "A formula counts atoms, and so do moles. So the mole ratio is the formula.",
+    "eqs": [
+     {
+      "eq": "mass % of an element = (its mass in 1 mole ÷ molar mass) × 100",
+      "means": "the same for every sample"
+     },
+     {
+      "eq": "multiple = molar mass ÷ empirical formula mass",
+      "means": "multiply every subscript by it"
+     }
+    ],
+    "forms": [
+     "Moles of each element = its grams ÷ its molar mass",
+     "Ratio ends in .5: multiply all by 2",
+     "Ends in .33 or .67: multiply all by 3",
+     "Ends in .25 or .75: multiply all by 4"
+    ]
+   },
+   "setups": [
+    {
+     "q": "A compound is 68.42% Cr and 31.58% O by mass. Find its empirical formula.",
+     "steps": [
+      "Any sample size works, so pick 100 g: 68.42 g Cr and 31.58 g O",
+      "Moles: 68.42/52.00 = 1.316 Cr and 31.58/16.00 = 1.974 O",
+      "Divide by the smaller one: 1 Cr and 1.50 O",
+      "Multiply both by 2: 2 Cr and 3 O"
+     ],
+     "answer": "Cr<sub>2</sub>O<sub>3</sub>"
+    },
+    {
+     "q": "A gas has the empirical formula C<sub>2</sub>H<sub>5</sub> and a molar mass of 58.1 g/mol. Find its molecular formula.",
+     "steps": [
+      "Mass of C<sub>2</sub>H<sub>5</sub>: 2(12.01) + 5(1.008) = 29.06",
+      "58.1/29.06 = 2.00, so double it"
+     ],
+     "answer": "C<sub>4</sub>H<sub>10</sub>"
+    },
+    {
+     "q": "How much nitrogen is in 40.0 g of NH<sub>4</sub>NO<sub>3</sub> (80.05 g/mol)?",
+     "steps": [
+      "It has 2 N: 2(14.01)/80.05 = 0.3500, or 35.00%",
+      "40.0 g × 0.3500"
+     ],
+     "answer": "14.0 g of N"
+    }
+   ],
+   "watch": [
+    "Never use grams or percents as subscripts. Go to moles first.",
+    "Inside a compound you count O atoms, so divide by 16.00. Use 32.00 only for O<sub>2</sub> gas.",
+    "Do not round 1.5 to 2 or 1.33 to 1. Multiply. Round only when close, like 1.98."
+   ],
+   "little": [
+    "If mass percents differ, two samples are not the same pure compound. A match is not proof: C<sub>2</sub>H<sub>2</sub> and C<sub>6</sub>H<sub>6</sub> are both 1 C to 1 H.",
+    "Percents give only the ratio. The molecular formula also needs the molar mass.",
+    "The percents add up to 100. If one is missing, subtract.",
+    "Compounds made of ions normally use the smallest ratio: MgO, not Mg<sub>2</sub>O<sub>2</sub>. So does SiO<sub>2</sub>, which has no molecules."
+   ],
+   "checks": [
+    3,
+    0,
+    1,
+    2
+   ]
+  },
+  {
+   "title": "Finding a formula in the lab",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Methane burning. Before: 2 CH4 molecules and 4 O2 molecules. After: 2 CO2 molecules and 4 H2O molecules. The 2 carbon atoms end up in CO2 and the 8 hydrogen atoms end up in H2O.",
+      "atoms": {
+       "C": {
+        "label": "C",
+        "size": 0.9,
+        "tone": 2
+       },
+       "H": {
+        "label": "H",
+        "size": 0.55,
+        "tone": 1
+       },
+       "O": {
+        "label": "O",
+        "size": 0.85,
+        "tone": 4
+       }
+      },
+      "boxes": [
+       {
+        "title": "Before: 2 CH<sub>4</sub> + 4 O<sub>2</sub>",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "C",
+           "H",
+           "H",
+           "H",
+           "H"
+          ],
+          "n": 2,
+          "shape": "tetra"
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 4
+         }
+        ]
+       },
+       {
+        "title": "After: 2 CO<sub>2</sub> + 4 H<sub>2</sub>O",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "C",
+           "O",
+           "O"
+          ],
+          "n": 2,
+          "shape": "linear"
+         },
+         {
+          "mol": [
+           "O",
+           "H",
+           "H"
+          ],
+          "n": 4,
+          "shape": "bent"
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Burning only rearranges atoms. The 2 C end up in 2 CO<sub>2</sub>, and the 8 H in 4 H<sub>2</sub>O. Weigh the products and you can work back to what burned."
+   },
+   "steps": [
+    "Burn a weighed sample in more than enough O<sub>2</sub> (an <b>excess</b>). Then weigh what comes out. This is <b>combustion analysis</b>.",
+    "No atoms are lost, so all the carbon leaves as CO<sub>2</sub>, one C in each. So moles of C = moles of CO<sub>2</sub>.",
+    "All the hydrogen leaves as H<sub>2</sub>O, two H in each. So moles of H = 2 × moles of H<sub>2</sub>O.",
+    "Did the sample have oxygen too? The products cannot tell you, because some of their oxygen came from the O<sub>2</sub> gas. So turn the moles of C and H into grams and subtract both from the sample. The rest is O.",
+    "Now a second lab. A <b>hydrate</b> is a salt (a compound made of ions) with water in its crystals. CuSO<sub>4</sub>·5H<sub>2</sub>O has 5 waters for each CuSO<sub>4</sub>.",
+    "Heat a hydrate in a <b>crucible</b>, a small heatproof cup, and the water leaves. The mass lost is the water. The dry salt left behind is called <b>anhydrous</b>.",
+    {
+     "say": "Is all the water gone? Keep heating and weighing until the mass stops changing.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Mass of a hydrate after each heating: 2.38 g at the start, 1.62 g after one heating, 1.35 g after two, 1.30 g after three and 1.30 g after four. The mass stops changing at 1.30 g.",
+       "xLabel": "Times heated",
+       "yLabel": "Mass of solid (g)",
+       "x": {
+        "min": 0,
+        "max": 4,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 2.5,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2,
+         2.5
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           2.38
+          ],
+          [
+           1,
+           1.62
+          ],
+          [
+           2,
+           1.35
+          ],
+          [
+           3,
+           1.3
+          ],
+          [
+           4,
+           1.3
+          ]
+         ],
+         "mode": "line+points"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Both labs use one trick. Weigh the parts, turn each mass into moles, and find the ratio.",
+    "eqs": [
+     {
+      "eq": "mol C = mol CO<sub>2</sub> and mol H = 2 × mol H<sub>2</sub>O",
+      "means": "CO<sub>2</sub> is 44.01 g/mol and H<sub>2</sub>O is 18.02 g/mol"
+     },
+     {
+      "eq": "mass of O = sample − mass of C − mass of H",
+      "means": "in grams, for a compound of C, H and O"
+     },
+     {
+      "eq": "x = mol H<sub>2</sub>O lost ÷ mol dry salt",
+      "means": "x = waters for each formula unit of salt"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "0.460 g of a compound of C, H and O burns to give 0.880 g of CO<sub>2</sub> and 0.540 g of H<sub>2</sub>O. Find its empirical formula.",
+     "steps": [
+      "CO<sub>2</sub>: 0.880/44.01 = 0.0200 mol, so 0.0200 mol of C. That is 0.0200 × 12.01 = 0.240 g.",
+      "H<sub>2</sub>O: 0.540/18.02 = 0.02997 mol, and × 2 = 0.0599 mol of H. That is 0.0599 × 1.008 = 0.0604 g.",
+      "O: 0.460 − 0.240 − 0.0604 = 0.160 g, and 0.160/16.00 = 0.0100 mol",
+      "Divide by 0.0100: 2.00 C, 5.99 H, 1 O"
+     ],
+     "answer": "C<sub>2</sub>H<sub>6</sub>O"
+    },
+    {
+     "q": "2.38 g of CoCl<sub>2</sub>·xH<sub>2</sub>O is heated until 1.30 g of dry CoCl<sub>2</sub> (129.83 g/mol) is left. Find x.",
+     "steps": [
+      "Water lost: 2.38 − 1.30 = 1.08 g, and 1.08/18.02 = 0.0599 mol",
+      "Dry salt: 1.30/129.83 = 0.0100 mol",
+      "x = 0.0599/0.0100 = 5.99"
+     ],
+     "answer": "x = 6, so CoCl<sub>2</sub>·6H<sub>2</sub>O"
+    },
+    {
+     "q": "A student stops heating too soon. Is x too high or too low?",
+     "steps": [
+      "Some water is still there, so the final mass is too high.",
+      "The water lost looks too small, and the dry salt looks too big.",
+      "x = water ÷ salt, so both errors make x smaller."
+     ],
+     "answer": "x is too low"
+    }
+   ],
+   "watch": [
+    "Each H<sub>2</sub>O has two H, so do not forget the × 2.",
+    "In an error question, first say which mass is too high or too low. Then trace what it changes."
+   ],
+   "little": [
+    "If C and H add up to the whole sample, it has no oxygen.",
+    "If some solid spills or splashes out, the final mass is too low. The water lost looks too big, so x is too high.",
+    "If the dry salt soaks up water from the air, x is too low.",
+    "A third lab finds a metal oxide’s formula: heat the metal in air. The mass it gains is oxygen. Unreacted metal makes the oxygen look too low."
+   ],
+   "checks": [
+    5,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "1.3.A.1": [
+   "Water is all H<sub>2</sub>O molecules",
+   "We count one Na<sup>+</sup> with one Cl<sup>−</sup> as its particle, a formula unit",
+   "So does SiO<sub>2</sub>, which has no molecules"
+  ],
+  "1.3.A.2": "So the mass ratio never changes either. That is the law of definite proportions",
+  "1.3.A.3": "In the smallest whole numbers, that ratio is the empirical formula"
+ }
+}

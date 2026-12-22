@@ -1218,7 +1218,7 @@
         i.added && !i.paused ? link('#review-go-' + t, 'Review this topic now', 'btn btn-primary', 'play') : null,
         !i.added ? UI.btn('Add to my reviews', { kind: 'primary', icon: 'check', onclick: function () { addTopic(t, 'manual'); UI.toast(t + ' added to your reviews.'); rerender() } }) : null,
         link('#recap-' + t, 'Recap', 'btn', 'book'),
-        link('#learn-' + t, 'Full lesson', 'btn', 'book'),
+        link('#learn-' + t, 'Lesson', 'btn', 'book'),
         link('#adaptive-' + t, 'Practise', 'btn', 'target'),
         i.added ? UI.btn(i.paused ? 'Resume' : 'Pause', { icon: i.paused ? 'play' : 'pause', onclick: function () { pauseTopic(t, !i.paused); UI.toast(i.paused ? t + ' is back in your reviews.' : t + ' is paused.'); rerender() } }) : null,
         i.added ? UI.btn('Remove from reviews', { kind: 'ghost', icon: 'trash', onclick: function () {
@@ -1280,7 +1280,7 @@
   function recapLinks(t, inDialog) {
     var b = B()
     return h('div', { class: 'rv-acts rv-recap-acts' },
-      link('#learn-' + t, 'Full lesson', 'btn btn-sm', 'book'),
+      link('#learn-' + t, 'Lesson', 'btn btn-sm', 'book'),
       inDialog ? null : link(R.main && R.main.topics[t] && !R.main.topics[t].p ? '#review-go-' + t : '#review-' + t, 'Review this topic', 'btn btn-sm', 'refresh'),
       inDialog ? null : link('#adaptive-' + t, 'Practise', 'btn btn-sm', 'target'),
       !inDialog && b.notes && b.notes[t] && App.openNote ? UI.btn('Review card', { cls: 'btn-sm', icon: 'list', onclick: function () { App.openNote(t) } }) : null,

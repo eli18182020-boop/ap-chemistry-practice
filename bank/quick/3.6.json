@@ -1,0 +1,539 @@
+{
+ "kind": "quick",
+ "topic": "3.6",
+ "big": "PV = nRT pretends that gas particles have no size and no attraction, and that fails when they are slow and crowded.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes of the same size with the same gas. Left, hot and at low pressure: 4 particles far apart with long arrows. Right, cold and at high pressure: 15 particles close together with short arrows.",
+      "atoms": {
+       "A": {
+        "label": "",
+        "size": 0.85,
+        "tone": 1
+       }
+      },
+      "boxes": [
+       {
+        "title": "Hot, low pressure",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 4
+         }
+        ],
+        "speed": 3
+       },
+       {
+        "title": "Cold, high pressure",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 15
+         }
+        ],
+        "speed": 1
+       }
+      ]
+     }
+    ],
+    "say": "Both boxes hold the same gas. On the left, the particles are fast and far apart. They hardly notice each other, so PV = nRT works. On the right, they are slow and crowded. Now two things go wrong."
+   },
+   "steps": [
+    "PV = nRT is exact only for an <b>ideal gas</b>. That is a pretend gas: its particles have no size and do not attract each other. Real particles break both rules.",
+    "At everyday pressure (1 atm) this hardly matters. The particles fill less than 0.1% of the space, so their volume is <b>negligible</b> (too small to matter). They are also too far apart to pull on each other much.",
+    {
+     "say": "<b>Problem 1: attraction.</b> Particle Y has neighbors on every side, so their pulls cancel. Particle X is about to hit the wall. All its neighbors are behind it, and they pull it back. So it hits more softly, and some particles never reach the wall. The real pressure is <b>lower</b> than PV = nRT says.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "Gas particles next to the wall of the tank, a column of wall atoms on the right. Particle Y, in the middle of the gas, has neighbors on every side. Particle X touches the wall: all its neighbors are on its left, behind it.",
+       "atoms": {
+        "G": {
+         "label": "",
+         "size": 0.8,
+         "tone": 1
+        },
+        "X": {
+         "label": "X",
+         "size": 0.8,
+         "tone": 2
+        },
+        "Y": {
+         "label": "Y",
+         "size": 0.8,
+         "tone": 3
+        },
+        "W": {
+         "label": "wall",
+         "size": 1.0,
+         "tone": 4
+        }
+       },
+       "rows": [
+        ". . . . . . W",
+        ". . . . . . W",
+        ". . . . . . W",
+        ". . . . . . W",
+        ". . . . . . W"
+       ],
+       "interstitial": [
+        {
+         "r": 0.0,
+         "c": 0.3,
+         "a": "G"
+        },
+        {
+         "r": 0.2,
+         "c": 2.1,
+         "a": "G"
+        },
+        {
+         "r": 0.1,
+         "c": 4.0,
+         "a": "G"
+        },
+        {
+         "r": 1.55,
+         "c": 0.0,
+         "a": "G"
+        },
+        {
+         "r": 1.0,
+         "c": 3.35,
+         "a": "G"
+        },
+        {
+         "r": 3.0,
+         "c": 0.75,
+         "a": "G"
+        },
+        {
+         "r": 2.75,
+         "c": 3.3,
+         "a": "G"
+        },
+        {
+         "r": 4.0,
+         "c": 2.2,
+         "a": "G"
+        },
+        {
+         "r": 4.0,
+         "c": 0.0,
+         "a": "G"
+        },
+        {
+         "r": 3.9,
+         "c": 4.2,
+         "a": "G"
+        },
+        {
+         "r": 2.05,
+         "c": 1.75,
+         "a": "Y"
+        },
+        {
+         "r": 2,
+         "c": 5.05,
+         "a": "X"
+        }
+       ]
+      }
+     ]
+    },
+    "This pull matters when particles are close (high pressure) and slow (low temperature). A fast particle flies past before the pull can do much. A slow one gets caught. Cool the gas enough, and they all stick together: it becomes a liquid.",
+    "<b>Problem 2: size.</b> PV = nRT acts as if the whole tank were empty space. But the particles take up room too: at 500 atm and 0°C, N<sub>2</sub> molecules fill about a third of the tank. You can only squeeze the empty part. So the real volume is <b>bigger</b> than PV = nRT says.",
+    {
+     "say": "Now put both on one graph. Pressure goes along the bottom. The height is the measured PV divided by nRT. An ideal gas is always at 1 (dashed line). Attraction makes P too low, so PV is too small: <b>below 1</b>. Size makes V too big, so PV is too big: <b>above 1</b>.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "PV/(nRT) against pressure from 0 to 600 atm at 350 K. The ideal gas is a flat dashed line at 1. Helium climbs steadily from 1 to 1.48. Carbon dioxide first dips to 0.50 near 140 atm, then climbs, crosses 1 near 440 atm and reaches 1.28.",
+       "xLabel": "Pressure (atm)",
+       "yLabel": "PV/(nRT)",
+       "x": {
+        "min": 0,
+        "max": 600,
+        "ticks": [
+         0,
+         200,
+         400,
+         600
+        ]
+       },
+       "y": {
+        "min": 0.4,
+        "max": 1.6,
+        "ticks": [
+         0.4,
+         0.6,
+         0.8,
+         1.0,
+         1.2,
+         1.4,
+         1.6
+        ]
+       },
+       "series": [
+        {
+         "name": "Ideal gas",
+         "pts": [
+          [
+           0,
+           1.0
+          ],
+          [
+           600,
+           1.0
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        },
+        {
+         "name": "He",
+         "pts": [
+          [
+           0,
+           1.0
+          ],
+          [
+           25,
+           1.02
+          ],
+          [
+           50,
+           1.039
+          ],
+          [
+           75,
+           1.059
+          ],
+          [
+           100,
+           1.079
+          ],
+          [
+           125,
+           1.099
+          ],
+          [
+           150,
+           1.119
+          ],
+          [
+           175,
+           1.139
+          ],
+          [
+           200,
+           1.159
+          ],
+          [
+           225,
+           1.179
+          ],
+          [
+           250,
+           1.199
+          ],
+          [
+           275,
+           1.219
+          ],
+          [
+           300,
+           1.24
+          ],
+          [
+           325,
+           1.26
+          ],
+          [
+           350,
+           1.28
+          ],
+          [
+           375,
+           1.3
+          ],
+          [
+           400,
+           1.321
+          ],
+          [
+           425,
+           1.341
+          ],
+          [
+           450,
+           1.361
+          ],
+          [
+           475,
+           1.382
+          ],
+          [
+           500,
+           1.402
+          ],
+          [
+           525,
+           1.423
+          ],
+          [
+           550,
+           1.443
+          ],
+          [
+           575,
+           1.464
+          ],
+          [
+           600,
+           1.484
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "CO<sub>2</sub>",
+         "pts": [
+          [
+           0,
+           1.0
+          ],
+          [
+           10,
+           0.971
+          ],
+          [
+           20,
+           0.94
+          ],
+          [
+           30,
+           0.908
+          ],
+          [
+           40,
+           0.874
+          ],
+          [
+           50,
+           0.838
+          ],
+          [
+           60,
+           0.799
+          ],
+          [
+           70,
+           0.757
+          ],
+          [
+           80,
+           0.711
+          ],
+          [
+           90,
+           0.661
+          ],
+          [
+           100,
+           0.608
+          ],
+          [
+           110,
+           0.555
+          ],
+          [
+           120,
+           0.517
+          ],
+          [
+           130,
+           0.498
+          ],
+          [
+           140,
+           0.495
+          ],
+          [
+           150,
+           0.5
+          ],
+          [
+           160,
+           0.509
+          ],
+          [
+           170,
+           0.522
+          ],
+          [
+           180,
+           0.536
+          ],
+          [
+           190,
+           0.551
+          ],
+          [
+           200,
+           0.567
+          ],
+          [
+           210,
+           0.584
+          ],
+          [
+           220,
+           0.601
+          ],
+          [
+           230,
+           0.618
+          ],
+          [
+           240,
+           0.636
+          ],
+          [
+           250,
+           0.654
+          ],
+          [
+           275,
+           0.698
+          ],
+          [
+           300,
+           0.743
+          ],
+          [
+           325,
+           0.789
+          ],
+          [
+           350,
+           0.834
+          ],
+          [
+           375,
+           0.879
+          ],
+          [
+           400,
+           0.924
+          ],
+          [
+           425,
+           0.968
+          ],
+          [
+           450,
+           1.013
+          ],
+          [
+           475,
+           1.057
+          ],
+          [
+           500,
+           1.101
+          ],
+          [
+           525,
+           1.145
+          ],
+          [
+           550,
+           1.189
+          ],
+          [
+           575,
+           1.233
+          ],
+          [
+           600,
+           1.276
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "Follow CO<sub>2</sub>. As you squeeze it, the particles get close enough to pull. Attraction wins, and the curve dips. Squeeze much more and there is little empty space left, so size wins and it climbs. Helium barely attracts, so it only climbs.",
+    "Which gases are farthest from ideal (deviate most)? The ones that pull hardest on each other. NH<sub>3</sub> has hydrogen bonds. SO<sub>2</sub> is polar. Cl<sub>2</sub> has 34 electrons, so strong London dispersion forces. Helium is tiny and has 2 electrons, so it is nearly ideal."
+   ],
+   "together": {
+    "say": "So a real gas is closest to ideal when its particles are far apart and fast. That means low pressure and high temperature. How close is it? The ideal P is nRT/V. Divide the measured P by that and you get PV/(nRT):",
+    "eqs": [
+     {
+      "eq": "PV/(nRT) = measured P ÷ ideal P",
+      "means": "same n, V and T; 2.40 atm ÷ 2.46 atm = 0.98, a little below 1"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "1.00 mol of NH<sub>3</sub> in a 10.0 L tank at 300 K has a measured pressure of 2.40 atm. Compare this with PV = nRT and explain the difference.",
+     "steps": [
+      "Ideal: P = nRT/V = (1.00)(0.08206)(300)/10.0 = 2.46 atm",
+      "2.40 is lower than 2.46, so attraction is winning",
+      "PV = nRT assumes no attraction, but NH<sub>3</sub> molecules form hydrogen bonds with each other"
+     ],
+     "answer": "Lower than ideal, because hydrogen bonds pull the molecules back. They hit the walls less often and more softly."
+    },
+    {
+     "q": "Two equal tanks at the same temperature hold 1 mol of HCl and 1 mol of H<sub>2</sub>. Which gas is farther from ideal? Explain.",
+     "steps": [
+      "HCl: polar, 18 electrons. It has dipole–dipole forces and London dispersion forces",
+      "H<sub>2</sub>: nonpolar, 2 electrons. It has only very weak London dispersion forces"
+     ],
+     "answer": "HCl. Its molecules attract each other more, so they hit the walls less often and more softly than ideal."
+    }
+   ],
+   "watch": [
+    "Attraction makes a gas less than ideal: lower P in a fixed tank, or smaller V at a fixed pressure. Size makes it more than ideal: higher P or bigger V.",
+    "Do not write that the gas loses energy. A particle slows only while its neighbors pull it back from the wall. At the same temperature, the average kinetic energy is the same.",
+    "“Stronger forces” alone earns no point. Name the force, then say what it does to the hits. “It is heavier” is not a reason: weight does not make molecules attract."
+   ],
+   "little": [
+    "Attraction matters most just before a gas <b>condenses</b> (turns into a liquid).",
+    "Bigger particles take up more space, so the size problem starts sooner.",
+    "Attraction makes the measured P too low. So n = PV/(RT) comes out too low, and a molar mass (grams ÷ moles) comes out too high.",
+    "The van der Waals equation corrects for both problems. You will not calculate with it."
+   ],
+   "checks": [
+    0,
+    1,
+    3,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "3.6.A.1": [
+   "PV = nRT is exact only for an ideal gas",
+   "The real pressure is lower than PV = nRT says",
+   "This pull matters when particles are close (high pressure) and slow (low temperature)",
+   "Attraction matters most just before a gas condenses",
+   "So the real volume is bigger than PV = nRT says"
+  ]
+ }
+}

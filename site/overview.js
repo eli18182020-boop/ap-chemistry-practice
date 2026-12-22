@@ -545,8 +545,8 @@
     var name = r.id + ' ' + r.name, pr = link('#adaptive-' + r.id, 'Practise in adaptive', 'btn btn-sm', 'target'), gd = link('#guide-' + r.id, 'Read in the study guide', 'btn btn-sm', 'book')
     pr.setAttribute('aria-label', 'Practise in adaptive: ' + name)
     gd.setAttribute('aria-label', 'Read in the study guide: ' + name)
-    var ln = link('#learn-' + r.id, 'Learn it', 'btn btn-sm', 'bulb') // the full lesson in the Learn tab
-    ln.setAttribute('aria-label', 'Learn it, the full lesson: ' + name)
+    var ln = link('#learn-' + r.id, 'Learn it', 'btn btn-sm', 'bulb') // the topic's lesson in the Learn tab
+    ln.setAttribute('aria-label', 'Learn it: ' + name)
     li.appendChild(h('div', { class: 'row ov-acts' }, ln, pr, gd,
       note ? UI.btn('Review card', { cls: 'btn-sm', icon: 'list', aria: 'Review card: ' + name, onclick: function () { App.openNote(r.id) } }) : null))
     return li

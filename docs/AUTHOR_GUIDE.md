@@ -126,6 +126,11 @@ A figure is a JSON object; the app draws it. Every figure needs `"type"` and `"a
 the figure shows, including the key values — it is read by students who cannot see the figure). Use only the keys listed.
 Label strings accept `<sub> <sup> <i> <b>`.
 
+Phones: on screens up to 480 px wide the app lays out every figure again for the width of its card (fewer tick labels, wrapped legends
+and titles, panels on more rows), so you write one figure for all screens. Keep labels, legend names and box titles to a few words
+and tables to six columns; long ones wrap. Look at both versions: `node tools/render-figs.mjs <bank-file.json>` and the same with
+`--phone` (images end in `-phone.png`; add `--dark` for dark mode). `tests/browser/e2e-figs-phone.mjs` checks every figure at 390 px.
+
 ### table
 ```
 { "type": "table", "alt": "…", "headers": ["Trial", "[NO] (M)", "Initial rate (M/s)"],

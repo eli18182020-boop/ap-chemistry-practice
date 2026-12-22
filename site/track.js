@@ -14,7 +14,8 @@
      stuck, and because only the latest 8 answers decide, old misses fade out as the student keeps getting the topic right.
      "Show me the answer" counts as a miss, as everywhere else in the app.
    - The lessons (App.Learn.lessonState): opened, finished ("Mark lesson as done", or every quick check answered) and the quick
-     checks right out of the lesson's total.
+     checks right out of the lesson's total. For a topic with a quick lesson that total is the quick lesson's checks and any other
+     check of the full lesson the student has answered, so 3 of 3 right on the quick lesson is 100%.
    - The Daily review (recall.js): its practice questions are recorded by App.recordOne like any practice answer (above); the lesson
      quick checks answered there are kept by the review (App.Recall.answers(): the latest 8 per topic, with their times) and count
      here as practice answers: added to the answered and right counts, and placed among the latest 8 by time (before or after the

@@ -1,8 +1,10 @@
-// Browser checks for the Learn tab (site/learn.js, learn.css): the course map, a unit page, a lesson with every part
+// Browser checks for the Learn tab (site/learn.js, learn.css): the course map, a unit page, a full lesson with every part
 // (Equations, explained included), step reveal, quick checks, progress that survives a reload, "Continue where you left off",
 // links into and out of the tab, a topic whose lesson is not written yet, phone widths and dark mode.
 // The checks never depend on how many lessons the writers have finished: tests/browser/learn-fixture.mjs serves two complete fixture
 // lessons for topics 3.4 and 3.5 (adjacent, so previous / next is known) and hides any lesson of 3.6 ("Lesson coming soon").
+// The fixture lessons have no quick lesson, so #learn-<topic> opens them as full lessons; a real topic is opened at #learn-<topic>-full.
+// Quick lessons have their own suite: tests/browser/e2e-quick.mjs.
 // Usage: serve site/ (node tests/browser/serve.mjs site <port>), then E2E_URL=http://127.0.0.1:<port>/ node tests/browser/e2e-learn.mjs
 import { createRequire } from 'module'
 import fs from 'node:fs'
@@ -233,7 +235,7 @@ await step('links out of a lesson', async () => {
     await page.waitForSelector('.dlg')
     ok((await page.locator('.dlg h2').innerText()).indexOf(F1) === 0, '“Review card” opens the topic’s review card')
     const full = page.locator('.dlg a[href="#learn-' + F1 + '"]')
-    ok(await full.count() === 1 && /Full lesson/.test(await full.innerText()), 'the review card links to the full lesson')
+    ok(await full.count() === 1 && (await full.locator('span').first().innerText()) === 'Lesson', 'the review card links to the lesson')
     await page.keyboard.press('Escape')
   } else ok(true, 'no review card for ' + F1 + ' (skipped)')
   const next = page.locator('.ln-pager-lesson a[rel="next"]')
@@ -266,7 +268,7 @@ await step('links into the tab', async () => {
   ok(await page.locator('main a[href="#learn-u3"]').count() === 1, 'Topics: each unit links to its Learn page')
   const d = page.locator('details.topic#topic-' + F1.replace('.', '-'))
   await d.locator('summary').click(); await page.waitForTimeout(100)
-  ok(await d.locator('a[href="#learn-' + F1 + '"]').count() === 1, 'Topics: an open topic links to its full lesson')
+  ok(await d.locator('a[href="#learn-' + F1 + '"]').count() === 1, 'Topics: an open topic links to its lesson')
   await page.evaluate(() => {
     for (let i = 0; i < 4; i++) { const it = Engine.pickOne(App.S.state, { topic: '1.1' }); if (it) App.recordOne(it, (Engine.keyPos(it) + 1) % 4, 20) }
   })
@@ -296,13 +298,13 @@ await step('390 px and 320 px', async () => {
 })
 
 await step('real lessons render', async () => {
-  // whatever lessons the writers have finished: each opens, draws one section per heading in the index, and has no sideways scroll at 390 px
+  // whatever lessons the writers have finished: each opens at its full address (with or without a quick lesson), draws one section per heading in the index, and has no sideways scroll at 390 px
   const p = await fresh({ width: 390, height: 800, tag: 'real' })
   await p.goto(URL + '#learn'); await ready(p); await p.waitForSelector('.ln-units')
   const idx = await p.evaluate(() => App.Learn.loadIndex().then(i => i.lessons.map(l => ({ t: l.topic, n: l.sections.length }))))
   const real = idx.filter(l => l.t !== F1 && l.t !== F2).slice(0, 6)
   for (const l of real) {
-    await open(p, 'learn-' + l.t, '.ln-main, .ln-soon')
+    await open(p, 'learn-' + l.t + '-full', '.ln-main, .ln-soon')
     const n = await p.locator('.ln-sec').count(), o = await overflow(p)
     ok(n === l.n && o <= 0, 'lesson ' + l.t + ': ' + n + ' sections as in the index, no sideways scroll at 390 px (' + o + ')')
   }

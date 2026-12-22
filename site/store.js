@@ -179,6 +179,14 @@
       return { value: snap.exists ? parse(snap) : lsGet(name), sure: true }
     }, function () { return { value: name in mem && mem[name] !== null ? mem[name] : lsGet(name), sure: false } })
   }
+  /** What is saved now, past this page's own copy: another browser tab or device may have saved since it was read. Resolves
+      { value (or null), sure }; sure is false when this place has nothing to look at or the read did not answer. Changes nothing, never rejects. */
+  function fresh(name) {
+    if (mode === 'local') return Promise.resolve({ value: lsGet(name), sure: true })
+    if (mode !== 'db' || !col || unsure[name]) return Promise.resolve({ value: null, sure: false })
+    return withTimeout(getSure(col.doc(name), 0), 10000).then(function (snap) { return { value: snap.exists ? parse(snap) : null, sure: true } })
+      .catch(function () { return { value: null, sure: false } })
+  }
   /** Opens one more document on demand that the page will keep saving (free-response work), with the same rules as open():
       a database read is trusted only when it answers for certain; a copy left in this browser by a failed write or an earlier
       uncertain read is merged in with opts.merge(name, stored, local) and synced. When the read is not certain, later saves of
@@ -221,6 +229,6 @@
   /** mode(): 'loading' | 'db' | 'local' | 'memory'. readOnly(): true when this visit saves in the browser because the viewer may
       not write to the database. canWrite(): what the platform said about writing (true | false | null = not told; false after a refusal).
       onChange(fn): fn(mode, lastError) after the mode changes or a save fails. */
-  g.Store = { open: open, save: save, read: read, readSure: readSure, load: load, flushAll: flushAll, idle: idle, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) },
+  g.Store = { open: open, save: save, read: read, readSure: readSure, fresh: fresh, load: load, flushAll: flushAll, idle: idle, mode: function () { return mode }, error: function () { return lastError }, onChange: function (f) { listeners.push(f) },
     readOnly: function () { return readOnly }, canWrite: function () { return canWrite } }
 })(typeof window !== 'undefined' ? window : globalThis)

@@ -1,0 +1,579 @@
+{
+ "kind": "quick",
+ "topic": "3.13",
+ "big": "The more colored particles light meets in a solution, the less gets through, so measuring light tells you the concentration.",
+ "parts": [
+  {
+   "title": "Why A = εbc",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes of dye solution; light goes through from left to right. Box 1: 4 dye particles. Box 2: same width, 8 particles, so twice the concentration. Box 3: twice as wide, 8 particles, so the same concentration as box 1.",
+      "atoms": {
+       "D": {
+        "label": "",
+        "size": 0.8,
+        "tone": 4
+       }
+      },
+      "boxes": [
+       {
+        "title": "Start: 4",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "D"
+          ],
+          "n": 4
+         }
+        ],
+        "size": 0.5
+       },
+       {
+        "title": "Crowded: 8",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "D"
+          ],
+          "n": 8
+         }
+        ],
+        "size": 0.5
+       },
+       {
+        "title": "Wide: 8",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "D"
+          ],
+          "n": 8
+         }
+        ],
+        "size": 1
+       }
+      ]
+     }
+    ],
+    "say": "Light goes through each box from left to right. In the first box it meets 4 dye particles. Make it twice as crowded, and it meets 8. Make it twice as wide, and it also meets 8. More particles catch more light."
+   },
+   "steps": [
+    "A colored particle <b>absorbs</b> (catches) photons that fit its electron gap (topic 3.11). Send that light through a solution. Some photons are caught, and the rest come out on the other side.",
+    "A <b>spectrophotometer</b> measures this. It sends light of one wavelength through a small clear box of solution, the <b>cuvette</b>. A detector measures the light that comes out.",
+    "The result is the <b>absorbance</b> (A), a number for how much light is missing. If all the light gets through, A = 0. If only one tenth gets through, A = 1.",
+    "Say A = 1. Now double the concentration (c, not the speed of light here). The light meets twice as many particles. The light is cut to one tenth, then to one tenth again, so 1% gets through. That is A = 2, so A doubles.",
+    "Double the width of the cuvette. This is the <b>path length</b> (b), the distance the light travels in the solution. Again the light meets twice as many particles, so A doubles.",
+    "Some particles catch light better than others. How well they do it is the <b>molar absorptivity</b>, ε (“epsilon”). It depends on the substance and the wavelength, not on c or b.",
+    {
+     "say": "This graph shows the absorbance of a red dye at each wavelength. The peak is at 504 nm, which is blue-green light. The dye absorbs it best, so this wavelength is called λ<sub>max</sub> (“lambda max”). Red light gets through, so the dye looks red.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Absorbance of a red dye against wavelength, 380 to 700 nm: near zero at both ends, with one peak of 0.500 at 504 nm.",
+       "xLabel": "Wavelength (nm)",
+       "yLabel": "Absorbance",
+       "x": {
+        "min": 380,
+        "max": 700,
+        "ticks": [
+         400,
+         450,
+         500,
+         550,
+         600,
+         650,
+         700
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 0.6,
+        "ticks": [
+         0,
+         0.1,
+         0.2,
+         0.3,
+         0.4,
+         0.5,
+         0.6
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           380,
+           0.004
+          ],
+          [
+           390,
+           0.009
+          ],
+          [
+           400,
+           0.017
+          ],
+          [
+           410,
+           0.032
+          ],
+          [
+           420,
+           0.055
+          ],
+          [
+           430,
+           0.09
+          ],
+          [
+           440,
+           0.139
+          ],
+          [
+           450,
+           0.201
+          ],
+          [
+           460,
+           0.273
+          ],
+          [
+           470,
+           0.348
+          ],
+          [
+           480,
+           0.418
+          ],
+          [
+           490,
+           0.47
+          ],
+          [
+           500,
+           0.498
+          ],
+          [
+           504,
+           0.5
+          ],
+          [
+           510,
+           0.494
+          ],
+          [
+           520,
+           0.462
+          ],
+          [
+           530,
+           0.405
+          ],
+          [
+           540,
+           0.333
+          ],
+          [
+           550,
+           0.258
+          ],
+          [
+           560,
+           0.188
+          ],
+          [
+           570,
+           0.128
+          ],
+          [
+           580,
+           0.082
+          ],
+          [
+           590,
+           0.05
+          ],
+          [
+           600,
+           0.028
+          ],
+          [
+           610,
+           0.015
+          ],
+          [
+           620,
+           0.007
+          ],
+          [
+           630,
+           0.004
+          ],
+          [
+           640,
+           0.002
+          ],
+          [
+           650,
+           0.001
+          ],
+          [
+           660,
+           0.0
+          ],
+          [
+           670,
+           0.0
+          ],
+          [
+           680,
+           0.0
+          ],
+          [
+           690,
+           0.0
+          ],
+          [
+           700,
+           0.0
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 504,
+         "y": 0.5,
+         "text": "λ<sub>max</sub> = 504 nm"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "So set the machine to λ<sub>max</sub>. There ε is biggest, so even a small change in c changes A a lot. We say the measurement is most <b>sensitive</b>."
+   ],
+   "together": {
+    "say": "Double c, double b or double ε, and A doubles each time. So A is the three multiplied. This is the <b>Beer–Lambert law</b>.",
+    "eqs": [
+     {
+      "eq": "A = εbc",
+      "means": "ε in M<sup>−1</sup>·cm<sup>−1</sup>, b in cm, c in M. The units cancel, so A has none."
+     }
+    ],
+    "forms": [
+     "Find concentration: c = A/(εb)",
+     "Find ε: ε = A/(bc)",
+     "Same substance, wavelength and cuvette: A<sub>1</sub>/c<sub>1</sub> = A<sub>2</sub>/c<sub>2</sub> (both equal εb)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "A solution of Cu<sup>2+</sup> has A = 0.420 in a 1.00 cm cuvette. At this wavelength ε = 12.0 M<sup>−1</sup>·cm<sup>−1</sup>. What is the concentration?",
+     "steps": [
+      "Divide both sides by εb: c = A/(εb)",
+      "c = 0.420/(12.0 × 1.00)"
+     ],
+     "answer": "c = 0.0350 M"
+    },
+    {
+     "q": "A 0.0200 M solution has A = 0.380. Another solution of the same substance has A = 0.285 in the same cuvette. What is its concentration?",
+     "steps": [
+      "ε and b do not change, so A<sub>1</sub>/c<sub>1</sub> = A<sub>2</sub>/c<sub>2</sub>",
+      "Solve for the unknown: c<sub>2</sub> = c<sub>1</sub> × A<sub>2</sub>/A<sub>1</sub>",
+      "c<sub>2</sub> = 0.0200 M × 0.285/0.380"
+     ],
+     "answer": "c<sub>2</sub> = 0.0150 M"
+    }
+   ],
+   "watch": [
+    "Do not measure a blue solution with blue light. Blue light goes right through. Use the orange light it absorbs.",
+    "Changing the wavelength changes ε and A. It does not change the concentration."
+   ],
+   "little": [
+    "b is usually 1.00 cm.",
+    "The peak is wide because dye particles also vibrate. That gives many slightly different gaps, so nearby wavelengths fit too.",
+    "Only the particles that absorb count. In CuSO<sub>4</sub>(aq), that is Cu<sup>2+</sup>.",
+    "A colorless solution absorbs no visible light, so you cannot measure it with visible light."
+   ],
+   "checks": [
+    0,
+    1
+   ]
+  },
+  {
+   "title": "Finding an unknown",
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "Absorbance against concentration of the dye. Five standards, 0.5 to 2.5 × 10^−5 M, lie on a straight line through zero from 0.125 to 0.625. A dashed line goes from absorbance 0.450 across to the line and down to 1.80 × 10^−5 M.",
+      "xLabel": "Concentration (× 10<sup>−5</sup> M)",
+      "yLabel": "Absorbance",
+      "x": {
+       "min": 0,
+       "max": 3,
+       "ticks": [
+        0,
+        0.5,
+        1,
+        1.5,
+        2,
+        2.5,
+        3
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 0.8,
+       "ticks": [
+        0,
+        0.2,
+        0.4,
+        0.6,
+        0.8
+       ]
+      },
+      "series": [
+       {
+        "name": "Best line",
+        "pts": [
+         [
+          0,
+          0
+         ],
+         [
+          3,
+          0.75
+         ]
+        ],
+        "mode": "line"
+       },
+       {
+        "name": "Known solutions",
+        "pts": [
+         [
+          0.5,
+          0.125
+         ],
+         [
+          1.0,
+          0.25
+         ],
+         [
+          1.5,
+          0.375
+         ],
+         [
+          2.0,
+          0.5
+         ],
+         [
+          2.5,
+          0.625
+         ]
+        ],
+        "mode": "points"
+       },
+       {
+        "name": "Unknown",
+        "pts": [
+         [
+          0,
+          0.45
+         ],
+         [
+          1.8,
+          0.45
+         ],
+         [
+          1.8,
+          0
+         ]
+        ],
+        "mode": "line",
+        "dash": true
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "The concentration is along the bottom, the absorbance up the side. The squares are solutions of known concentration. They make a straight line through zero. The unknown has A = 0.450. Go across to the line, then down: 1.80 × 10<sup>−5</sup> M."
+   },
+   "steps": [
+    "Often you do not know ε. So you measure some solutions with known concentrations. These are the <b>standards</b>. You make them by dilution (topic 3.7).",
+    "The water and the cuvette stop a little light too. So first fill the cuvette with only the solvent (the <b>blank</b>) and set A to 0. Now only the dye counts.",
+    "Keep the same wavelength and the same cuvette. Then ε and b never change. Only the concentration can change A.",
+    "Plot A against c. This is the <b>calibration curve</b>. Compare A = (εb) × c with y = slope × x: the slope is εb.",
+    {
+     "say": "At λ<sub>max</sub>, ε is biggest, so the line is steepest. The same step in c gives a bigger step in A. That is what “most sensitive” means.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Absorbance against concentration for the same dye at two wavelengths. At 504 nm the line is steep, reaching 0.500 at 2.0 × 10^−5 M. At 440 nm it is much flatter, reaching only 0.139.",
+       "xLabel": "Concentration (× 10<sup>−5</sup> M)",
+       "yLabel": "Absorbance",
+       "x": {
+        "min": 0,
+        "max": 2,
+        "ticks": [
+         0,
+         0.5,
+         1,
+         1.5,
+         2
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 0.6,
+        "ticks": [
+         0,
+         0.2,
+         0.4,
+         0.6
+        ]
+       },
+       "series": [
+        {
+         "name": "504 nm (λ<sub>max</sub>)",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           0.5
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "440 nm",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           2,
+           0.139
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "Now measure the unknown in the same way. Read c from the line, or divide: c = A/slope.",
+    {
+     "say": "What if something goes wrong with the unknown? Ask three questions. Does the light meet more or fewer particles? Does something else block it? (The machine counts all missing light as absorbed.) Is ε still the same? The slope is still right. So c = A/slope is off in the same direction as A, and by the same factor.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Four mistakes with the unknown. Water drops in the cuvette: the sample is diluted, A and c too low. Fingerprint, scratch or air bubble: less light reaches the detector, too high. Wider cuvette: light meets more particles, too high. Wrong wavelength: smaller ε, too low.",
+       "headers": [
+        "Mistake with the unknown",
+        "What happens",
+        "A and c"
+       ],
+       "rows": [
+        [
+         "Water drops left in the cuvette",
+         "Sample is diluted",
+         "Too low"
+        ],
+        [
+         "Fingerprint, scratch or air bubble",
+         "Less light reaches the detector",
+         "Too high"
+        ],
+        [
+         "Wider cuvette",
+         "Light meets more particles",
+         "Too high"
+        ],
+        [
+         "Wrong wavelength",
+         "ε is smaller",
+         "Too low"
+        ]
+       ],
+       "caption": "The standards were measured correctly, at λ<sub>max</sub>."
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "The standards give you the slope. The slope turns any absorbance into a concentration.",
+    "eqs": [
+     {
+      "eq": "c = A/slope",
+      "means": "slope = εb, in M<sup>−1</sup>, from the graph of A against c"
+     }
+    ],
+    "forms": [
+     "Find ε: ε = slope/b",
+     "Diluted first? Original c = c in the cuvette × (final volume/starting volume)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "A calibration line has a slope of 2.50 × 10<sup>4</sup> M<sup>−1</sup>. You dilute 5.00 mL of a drink to 25.00 mL. The diluted drink has A = 0.450. What is the dye concentration in the drink?",
+     "steps": [
+      "In the cuvette: c = A/slope = 0.450/(2.50 × 10<sup>4</sup>) = 1.80 × 10<sup>−5</sup> M",
+      "It was diluted 25.00/5.00 = 5 times",
+      "Original: 5 × 1.80 × 10<sup>−5</sup> M"
+     ],
+     "answer": "9.00 × 10<sup>−5</sup> M"
+    },
+    {
+     "q": "The unknown stands open, and some of its water evaporates before you measure it. Is the concentration you find too high or too low for the original solution? Explain.",
+     "steps": [
+      "Particles: the same dye is in less water, so the light meets more of it",
+      "A: too high",
+      "c = A/slope, so c is too high too"
+     ],
+     "answer": "Too high. On the exam, give all three: what happens to the particles, to A and to c."
+    }
+   ],
+   "watch": [
+    "The line gives the concentration in the cuvette. If you diluted the sample, multiply back.",
+    "Use the line only in the range of your standards. Above about A = 1, very little light gets through and the line may bend. Then dilute the unknown and measure again.",
+    "Rinse the cuvette with the solution you will measure, not with water."
+   ],
+   "little": [
+    "If you use one wrong wavelength for the standards and the unknown, c is still right. It is only less precise, because the line is flatter.",
+    "A mistake with the standards makes the slope wrong. If the slope is too big, c = A/slope is too low.",
+    "If another substance in the unknown absorbs at this wavelength, A and c are too high.",
+    "If the line misses zero a little, A = slope × c + intercept. Then c = (A − intercept)/slope."
+   ],
+   "checks": [
+    2,
+    3,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "3.13.A.1": [
+   "Double c, double b or double ε, and A doubles each time",
+   "It depends on the substance and the wavelength, not on c or b",
+   "The light meets twice as many particles",
+   "Again the light meets twice as many particles, so A doubles"
+  ],
+  "3.13.A.2": [
+   "Then ε and b never change. Only the concentration can change A",
+   "There ε is biggest, so even a small change in c changes A a lot"
+  ]
+ }
+}

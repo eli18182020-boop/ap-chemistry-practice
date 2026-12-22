@@ -6,7 +6,7 @@
      mapped to units by SHEET_UNITS), so the student knows which equations are given and which must be known by heart;
    - per topic, from the verified review cards in data/notes.json: the first sentence of the summary, every must-know point and the
      equations (worked examples stay in the review card). Each equation the topic's lesson explains carries that lesson equation's
-     name (its one-line meaning) and a "Why it works" link that opens the lesson at that equation (the student learns from why an
+     name (its one-line meaning) and a "Why it works" link that opens the full lesson at that equation (the student learns from why an
      equation works); then the lesson's first three "little things" (fold-out), and "Learn this topic" (#learn-<topic>, only when
      the lesson exists), "Practise this topic" (#adaptive-<topic>), "Review card" (App.openNote), and with the Daily review (recall.js)
      "Recap" (#recap-<topic>, the two-minute recap) and "Review" (#review-<topic>); each unit also has "Review this unit" (#review-go-u<unit>);
@@ -221,7 +221,7 @@
 
   function howToCard() {
     return [
-      li(lead('Learn a topic before you test it.'), ' Each topic below has a “Learn this topic” link once its lesson is written: the ideas from the ground up, every equation with why it works, worked examples and quick checks. ', link('#learn', 'Learn'), ' shows the whole course.'),
+      li(lead('Learn a topic before you test it.'), ' Each topic below has a “Learn this topic” link once its lesson is written: the ideas from the ground up, where each equation comes from, worked examples and quick checks. ', link('#learn', 'Learn'), ' shows the whole course.'),
       li(lead('Start with one full test.'), ' In ', link('#home', 'Practice'), ', take the Full practice final (Units 1–6) or the Full AP exam (all nine units) in exam mode, or the Half-length exam if you are short of time. Its results mark your weak topics on this page.'),
       li(lead('Practise a little every day.'), ' Open ', link('#adaptive', 'Adaptive'), ' and choose “My weak topics”. It keeps asking about a topic until you get three in a row right, and it brings back the questions you miss.'),
       li(lead('Read the topics you are weak on.'), ' Turn on “Show only my weak topics” below, read those topics, then press “Practise this topic”, or open the review card for the exam tip and the common mistakes. “Show only topics I have not learned yet” works the same way for what is still new.'),
@@ -361,15 +361,16 @@
     btn.setAttribute('aria-expanded', open ? 'true' : 'false')
     box.hidden = !open
   }
-  /** A link into a lesson. target (an element id on the lesson page, e.g. "ln-equations" or "ln-eq-2"): after the lesson has drawn,
-      it is scrolled into view and its heading focused, like the lesson's own "On this page" links. A modified click (new tab) opens
-      the lesson at the top. */
+  /** A link to a topic's lesson. target (an element id on the full lesson's page, e.g. "ln-equations" or "ln-eq-2") makes it a link to
+      that place in the full lesson (#learn-<topic>-full): after the lesson has drawn, the place is scrolled into view and its heading
+      focused, like the lesson's own "On this page" links. A modified click (new tab) opens the full lesson at the top. */
   function lessonLink(topicId, target, children, cls, srName) {
-    var a = h('a', { href: '#learn-' + topicId, class: cls || null }, children, srName ? h('span', { class: 'sr-only', text: ': ' + srName }) : null)
+    var want = '#learn-' + topicId + (target ? '-full' : '')
+    var a = h('a', { href: want, class: cls || null }, children, srName ? h('span', { class: 'sr-only', text: ': ' + srName }) : null)
     if (target) a.addEventListener('click', function (ev) {
       if (ev.button || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return
       ev.preventDefault()
-      var want = '#learn-' + topicId, until = Date.now() + 6000
+      var until = Date.now() + 6000
       location.hash = want
       ;(function wait() {
         if (location.hash !== want || Date.now() > until) return

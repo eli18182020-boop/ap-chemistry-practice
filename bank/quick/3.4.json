@@ -51,9 +51,9 @@
     "say": "Both boxes hold the same 8 particles at the same temperature. In the small box the walls are closer. They get hit twice as often, so the pressure is double."
    },
    "steps": [
-    "Gas particles never stop moving. Each time one hits a wall, it gives a tiny push. All those pushes add up to the <b>pressure</b> (P).",
+    "Gas particles never stop moving. Each time one hits a wall, it gives a tiny push. All those pushes make the <b>pressure</b> (P).",
     {
-     "say": "Squeeze the gas into a smaller <b>volume</b> (V) and the walls get hit more often. Half the volume gives twice the pressure.",
+     "say": "Keep the temperature the same. Then half the <b>volume</b> (V) means twice the hits, so twice the pressure. In the graph, 4 L gives 2 atm and 2 L gives 4 atm.",
      "figures": [
       {
        "type": "xy",
@@ -167,33 +167,35 @@
      ]
     },
     {
-     "say": "Cool the gas and the pressure drops in a straight line. The line reaches zero at −273°C. The <b>kelvin</b> scale (K) starts counting right there, so K = °C + 273.",
+     "say": "How much? Cool a gas in a <b>rigid</b> tank (its size cannot change). In the graph, the pressure falls in a straight line. The line reaches zero at −273°C. The <b>kelvin</b> scale (K) starts there, so K = °C + 273. Twice the kelvins gives twice the pressure.",
      "figures": [
       {
        "type": "xy",
-       "alt": "Pressure against temperature in kelvins for a gas in a rigid tank: a straight line from zero at 0 K through 1 atm at 300 K to 2 atm at 600 K.",
-       "xLabel": "Temperature (K)",
+       "alt": "Pressure against temperature in kelvins for a gas in a rigid tank: a straight line from zero at 0 K, which is −273°C, through 1 atm at 300 K to 2 atm at 600 K.",
+       "xLabel": "Temperature (K); 0 K = −273°C",
        "yLabel": "Pressure (atm)",
        "x": {
         "min": 0,
-        "max": 600,
+        "max": 750,
         "ticks": [
          0,
          150,
          300,
          450,
-         600
+         600,
+         750
         ]
        },
        "y": {
         "min": 0,
-        "max": 2,
+        "max": 2.5,
         "ticks": [
          0,
          0.5,
          1,
          1.5,
-         2
+         2,
+         2.5
         ]
        },
        "series": [
@@ -210,18 +212,35 @@
           [
            600,
            2
+          ],
+          [
+           750,
+           2.5
           ]
          ],
          "mode": "line"
         }
        ],
-       "grid": true
+       "grid": true,
+       "marks": [
+        {
+         "x": 300,
+         "y": 1,
+         "text": "300 K, 1 atm"
+        },
+        {
+         "x": 600,
+         "y": 2,
+         "text": "600 K, 2 atm"
+        }
+       ]
       }
      ]
-    }
+    },
+    "In a balloon the walls can move. Hotter gas pushes them out until the pressure is back where it was. So at a fixed pressure, twice the kelvins gives twice the volume."
    ],
    "together": {
-    "say": "So P goes up with n and with T, and goes down with V. Written as math, P is n × T ÷ V, times a number that never changes. We call that number R. Move V to the other side and you have the <b>ideal gas law</b>.",
+    "say": "Double n or T and P doubles, so they multiply. Double V and P halves, so it divides. So P = nRT/V, where R is a number that never changes. Multiply both sides by V and you have the <b>ideal gas law</b>. (Ideal: we pretend the particles have no size and no attraction. Near 1 atm that is almost true for most gases.)",
     "eqs": [
      {
       "eq": "PV = nRT",
@@ -229,7 +248,7 @@
      },
      {
       "eq": "P<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>/T<sub>2</sub>",
-      "means": "the same gas before and after a change (n and R cancel out)"
+      "means": "1 = before, 2 = after. If no gas goes in or out, PV/T = nR stays the same"
      }
     ],
     "forms": [
@@ -258,23 +277,23 @@
     {
      "q": "1.25 g of a gas fills 1.00 L at 273 K and 1.00 atm. What is its molar mass?",
      "steps": [
-      "Moles from the gas law: n = PV/(RT) = (1.00)(1.00)/(0.08206 × 273) = 0.0446 mol",
+      "Moles: n = PV/(RT) = (1.00)(1.00)/(0.08206 × 273) = 0.0446 mol",
       "Molar mass is grams per mole: 1.25 g ÷ 0.0446 mol"
      ],
      "answer": "28.0 g/mol"
     }
    ],
    "watch": [
-    "Always change °C to kelvins. Going from 20°C to 40°C is only 293 K to 313 K, so the pressure does not double.",
+    "Always change °C to kelvins. From 20°C to 40°C is only 293 K to 313 K. In a rigid tank, P goes up 313/293 = 1.07 times, not 2 times.",
     "Match your units to R. With 0.08206 you need atm and liters: torr ÷ 760 = atm, and mL ÷ 1000 = L."
    ],
    "little": [
     "1 atm = 760 torr = 760 mm Hg = 101.3 kPa.",
-    "STP means 273 K and 1 atm. There, 1 mole of any ideal gas fills 22.4 L.",
-    "The kind of gas does not matter in PV = nRT. Only the number of moles counts.",
-    "At the same T and P, equal volumes of gas hold equal moles. So gas volumes react in the ratio of the coefficients.",
-    "At the same T and P, the gas with the bigger molar mass (M) is denser: d = PM/(RT).",
-    "Graph shapes: P against V is a falling curve. P against 1/V is a straight line through zero. So are P against T and V against T, if T is in kelvins."
+    "At <b>STP</b> (standard temperature and pressure: 273 K, 1 atm), 1 mole of any ideal gas fills 22.4 L. Warmer gas at 1 atm fills more.",
+    "The kind of gas does not matter in PV = nRT. Only the moles count.",
+    "At the same T and P, heavier particles make a denser gas: d = PM/(RT). Here d is in g/L and M is the molar mass.",
+    "At a fixed T, P against V is a falling curve. P against 1/V is a straight line through zero: half the V is twice the 1/V and twice the P.",
+    "P against T, V against T and P against n are also straight lines through zero (T in kelvins, the rest fixed)."
    ],
    "checks": [
     0,
@@ -283,7 +302,7 @@
    ]
   },
   {
-   "title": "Mixtures: partial pressure",
+   "title": "Mixtures and reactions",
    "look": {
     "figures": [
      {
@@ -351,17 +370,16 @@
    },
    "steps": [
     "Gas particles are far apart, so they barely notice each other. Each gas hits the walls as if it were alone in the box.",
-    "So each gas in a mixture makes its own pressure. That is its <b>partial pressure</b>.",
-    "Add up the partial pressures and you get the total pressure.",
-    "How big is each gas’s share? Count particles. In the picture, 4 of the 6 particles are A, so A makes 4/6 of the pressure.",
+    "So each gas in a mixture makes its own pressure. That is its <b>partial pressure</b>. Add up the partial pressures and you get the total pressure.",
+    "How big is each gas’s share? Count particles. In the picture, 4 of the 6 particles are A. So A makes 4/6 of the pressure: 4/6 × 1.20 = 0.80 atm.",
     "That share has a name: the <b>mole fraction</b> (X). It is the moles of one gas divided by the total moles of gas."
    ],
    "together": {
-    "say": "All the gases share the same box and the same temperature. The only thing that can differ is how many moles each one has. So the pressure splits up exactly the way the moles do.",
+    "say": "All the gases share one box and one temperature. Only their moles can differ. So the pressure splits up exactly the way the moles do.",
     "eqs": [
      {
       "eq": "P<sub>total</sub> = P<sub>A</sub> + P<sub>B</sub> + …",
-      "means": "the total pressure is the sum of the partial pressures"
+      "means": "P<sub>total</sub> = everything in the box; add one term for each gas"
      },
      {
       "eq": "P<sub>A</sub> = X<sub>A</sub> × P<sub>total</sub>",
@@ -376,39 +394,44 @@
    },
    "setups": [
     {
-     "q": "A tank holds 2.0 mol of N<sub>2</sub> and 3.0 mol of O<sub>2</sub>. The total pressure is 1.50 atm. What is the partial pressure of N<sub>2</sub>?",
-     "steps": [
-      "Share of N<sub>2</sub>: X = 2.0/(2.0 + 3.0) = 0.40",
-      "P = 0.40 × 1.50 atm"
-     ],
-     "answer": "0.60 atm"
-    },
-    {
-     "q": "A tank holds 4.0 g of He and 4.0 g of CH<sub>4</sub> at 2.00 atm. What is the partial pressure of He?",
+     "q": "A tank holds 4.0 g of He and 4.0 g of CH<sub>4</sub> at a total of 2.0 atm. What is the partial pressure of He?",
      "steps": [
       "Grams to moles: He is 4.0/4.00 = 1.0 mol, and CH<sub>4</sub> is 4.0/16.0 = 0.25 mol",
-      "X = 1.0/1.25 = 0.80",
-      "P = 0.80 × 2.00 atm"
+      "Share of He: X = 1.0/(1.0 + 0.25) = 0.80",
+      "P = 0.80 × 2.0 atm"
      ],
-     "answer": "1.60 atm (equal grams, but far more He particles)"
+     "answer": "1.6 atm (equal grams, but far more He particles)"
     },
     {
-     "q": "O<sub>2</sub> is collected over water. The total pressure is 755 torr, and water vapor makes 24 torr of it. What is the pressure of O<sub>2</sub>?",
+     "q": "O<sub>2</sub> is <b>collected over water</b>: it bubbles up through water into an upside-down jar. The total pressure is 755 torr. The <b>vapor pressure</b> of water is 24 torr. What is the pressure of O<sub>2</sub>?",
      "steps": [
-      "Some water evaporates into the jar, so take its part away: 755 − 24"
+      "Some water evaporates into the jar and makes 24 torr of the total",
+      "Take it away: 755 − 24"
      ],
-     "answer": "731 torr"
+     "answer": "731 torr. Use this, not 755, to find the moles of O<sub>2</sub>."
+    },
+    {
+     "q": "A rigid tank at 500 K holds H<sub>2</sub> at 0.80 atm and O<sub>2</sub> at 0.50 atm. The reaction 2 H<sub>2</sub> + O<sub>2</sub> → 2 H<sub>2</sub>O(g) <b>goes to completion</b> (runs until one gas is used up). What is the total pressure at the end?",
+     "steps": [
+      "Same tank, same T: use the pressures like moles",
+      "All the H<sub>2</sub> reacts. It needs half as much O<sub>2</sub>: 0.40 atm",
+      "O<sub>2</sub> left over: 0.50 − 0.40 = 0.10 atm",
+      "H<sub>2</sub>O made: as much as the H<sub>2</sub>, 0.80 atm",
+      "Total: 0.10 + 0.80"
+     ],
+     "answer": "0.90 atm. It started at 1.30 atm: fewer particles, less pressure."
     }
    ],
    "watch": [
     "Shares come from moles, not grams. Change grams to moles first.",
-    "Adding a new gas to a rigid tank does not change the partial pressure of the gas already there. Only the total goes up."
+    "Adding a new gas to a rigid tank does not change the partial pressure of the first gas. Its moles, V and T are the same as before. The total goes up, and its mole fraction goes down."
    ],
    "little": [
     "The mole fractions in a mixture always add up to 1.",
     "Every gas in a mixture fills the whole container, so each one has the full volume.",
-    "The pressure of water vapor depends only on the temperature. The question will give it to you.",
-    "In a rigid tank at a steady temperature, you can use partial pressures like moles in a reaction. If a reaction leaves fewer moles of gas, the total pressure drops."
+    "The vapor pressure of water depends only on the temperature. The question will give it to you.",
+    "At the same T and P, equal volumes of gas hold equal moles. So 2 L of H<sub>2</sub> uses up 1 L of O<sub>2</sub>.",
+    "A reaction makes a gas? Find its moles with n = PV/(RT), then use the balanced equation."
    ],
    "checks": [
     2,
@@ -419,7 +442,7 @@
  ],
  "covers": {
   "3.4.A.1": [
-   "P goes up with n and with T, and goes down with V",
+   "Double n or T and P doubles, so they multiply. Double V and P halves",
    "P in atm, V in liters, n in moles, T in kelvins"
   ],
   "3.4.A.2": [
@@ -428,7 +451,8 @@
    "the pressure splits up exactly the way the moles do"
   ],
   "3.4.A.3": [
-   "P against V is a falling curve. P against 1/V is a straight line through zero"
+   "At a fixed T, P against V is a falling curve. P against 1/V is a straight line through zero",
+   "P against T, V against T and P against n are also straight lines through zero"
   ]
  }
 }

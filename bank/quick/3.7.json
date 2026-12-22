@@ -1,0 +1,245 @@
+{
+ "kind": "quick",
+ "topic": "3.7",
+ "big": "Concentration is how crowded the dissolved particles are: the moles packed into each liter.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes of sugar solution, 1 L each, water not drawn. Each dot is 0.050 mol of sugar. Left: 10 dots, 0.50 M. Right: 20 dots, 1.0 M.",
+      "atoms": {
+       "S": {
+        "label": "",
+        "size": 0.6,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "1 L: 0.50 M",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "S"
+          ],
+          "n": 10
+         }
+        ]
+       },
+       {
+        "title": "1 L: 1.0 M",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "S"
+          ],
+          "n": 20
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Each box is 1 L of sugar water (water not drawn). Each dot is 0.050 mol of sugar. The right box is twice as crowded, so it is twice as concentrated."
+   },
+   "steps": [
+    "Stir sugar into water. It breaks up into single molecules that spread out evenly, so every drop looks and tastes the same. That is a <b>solution</b>, also called a <b>homogeneous</b> mixture. The sugar is the <b>solute</b> (what dissolves). The water is the <b>solvent</b> (what it dissolves in).",
+    "Sand stays in grains. The bottom is mostly sand and the top mostly water, so it matters where you take a sample. That is a <b>heterogeneous</b> mixture.",
+    "To put a number on the <b>concentration</b>, divide the moles of solute by the liters of solution. That is the <b>molarity</b>. The left box has 10 × 0.050 = 0.50 mol in 1 L, so it is 0.50 M (say “molar”).",
+    "How do you make exactly 1 L of solution? The solute takes up room too, so do not add it to 1 L of water. Use a <b>volumetric flask</b>: a bottle with a thin neck and one exact line, the <b>mark</b>. Dissolve the solute in less water first. Then add distilled (pure) water up to the mark and mix.",
+    {
+     "say": "Now add water to a solution: <b>dilute</b> it. No solute goes in or out, so the moles stay the same. But they share more space. Twice the volume means half the molarity.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Before: 10 solute particles in 100 mL. After adding water: the same 10 particles in 200 mL, a box twice as wide.",
+       "atoms": {
+        "S": {
+         "label": "",
+         "size": 0.6,
+         "tone": 2
+        }
+       },
+       "boxes": [
+        {
+         "title": "Before: 100 mL",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "S"
+           ],
+           "n": 10
+          }
+         ],
+         "size": 0.5
+        },
+        {
+         "title": "After: 200 mL",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "S"
+           ],
+           "n": 10
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "A salt that dissolves splits into its ions. Each CaCl<sub>2</sub> gives one Ca<sup>2+</sup> and two Cl<sup>−</sup>. So in 0.10 M CaCl<sub>2</sub>, the Ca<sup>2+</sup> is 0.10 M but the Cl<sup>−</sup> is 0.20 M.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Calcium chloride in water, water not drawn: 4 Ca2+ ions and 8 Cl− ions spread through the liquid, twice as many Cl− as Ca2+.",
+       "atoms": {
+        "C": {
+         "label": "Ca<sup>2+</sup>",
+         "size": 0.85,
+         "tone": 1
+        },
+        "L": {
+         "label": "Cl<sup>−</sup>",
+         "size": 0.95,
+         "tone": 3
+        }
+       },
+       "boxes": [
+        {
+         "title": "CaCl<sub>2</sub> in water",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "L"
+           ],
+           "n": 3
+          },
+          {
+           "mol": [
+            "C"
+           ],
+           "n": 2
+          },
+          {
+           "mol": [
+            "L"
+           ],
+           "n": 3
+          },
+          {
+           "mol": [
+            "C"
+           ],
+           "n": 2
+          },
+          {
+           "mol": [
+            "L"
+           ],
+           "n": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "Sugar has no ions, so its molecules stay whole. The ion SO<sub>4</sub><sup>2−</sup> stays whole too, because covalent bonds hold it together. So Na<sub>2</sub>SO<sub>4</sub> gives 2 Na<sup>+</sup> and 1 SO<sub>4</sub><sup>2−</sup>."
+   ],
+   "together": {
+    "say": "Turn molarity around: moles = M × V. Adding water does not change the moles. So M × V before equals M × V after. That is the dilution equation.",
+    "eqs": [
+     {
+      "eq": "M = n/V",
+      "means": "M = molarity here (not molar mass), n = moles of solute, V = liters of solution"
+     },
+     {
+      "eq": "M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>",
+      "means": "1 = before adding water, 2 = after; V<sub>2</sub> is the total volume at the end"
+     },
+     {
+      "eq": "[ion] = subscript × M of the salt",
+      "means": "[ ] means “molarity of”; the subscript counts that ion in the formula"
+     }
+    ],
+    "forms": [
+     "Find moles: n = MV",
+     "Find volume: V = n/M",
+     "Find how much concentrated solution to take: V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>/M<sub>1</sub>",
+     "Find particles: moles × 6.022 × 10<sup>23</sup>"
+    ]
+   },
+   "setups": [
+    {
+     "q": "How many grams of KBr (119.00 g/mol) do you need to make 250.0 mL of 0.200 M KBr?",
+     "steps": [
+      "mL to L: 250.0 ÷ 1000 = 0.2500 L",
+      "n = MV = 0.200 × 0.2500 = 0.0500 mol",
+      "Moles to grams: 0.0500 × 119.00"
+     ],
+     "answer": "5.95 g. Dissolve it in a 250.0 mL volumetric flask, as in step 4."
+    },
+    {
+     "q": "You have 6.00 M HCl. You need 500.0 mL of 0.300 M HCl. How do you make it?",
+     "steps": [
+      "M<sub>1</sub> = 6.00 M, M<sub>2</sub> = 0.300 M, V<sub>2</sub> = 500.0 mL",
+      "V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>/M<sub>1</sub> = (0.300)(500.0)/6.00 = 25.0 mL"
+     ],
+     "answer": "Fill a 500.0 mL volumetric flask about half full of water. Add 25.0 mL of the 6.00 M acid with a pipet (an exact measuring tube). Then add water up to the mark and mix."
+    },
+    {
+     "q": "How many Cl<sup>−</sup> ions are in 50.0 mL of 0.200 M MgCl<sub>2</sub>?",
+     "steps": [
+      "n = MV = 0.200 × 0.0500 L = 0.0100 mol of MgCl<sub>2</sub>",
+      "2 Cl<sup>−</sup> in each: 0.0100 × 2 = 0.0200 mol of Cl<sup>−</sup>",
+      "0.0200 × 6.022 × 10<sup>23</sup>"
+     ],
+     "answer": "1.20 × 10<sup>22</sup> Cl<sup>−</sup> ions"
+    }
+   ],
+   "watch": [
+    "In n = MV, the volume must be in liters. In M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub>, mL is fine if both are in mL.",
+    "V<sub>2</sub> is the total, not the water you add. Add 30 mL of water to 20 mL and V<sub>2</sub> is 50 mL.",
+    "Use M<sub>1</sub>V<sub>1</sub> = M<sub>2</sub>V<sub>2</sub> only when you add water. If two solutions react, use moles and the balanced equation."
+   ],
+   "little": [
+    "Solutions can be gases (air), liquids (salt water) or solids (brass: zinc atoms spread evenly through copper).",
+    "Pour out half of a solution. The rest has the same molarity: half the moles in half the volume.",
+    "Dissolved particles never settle, and they pass through filter paper.",
+    "A solution can have a color, but it is never cloudy or in layers.",
+    "Mixing two solutions that do not react? Add their moles, then divide by the total volume.",
+    "Concentrated acid gives off heat when it meets water. So pour the acid into plenty of water, never water into the acid.",
+    "A beaker (a wide glass cup) is not exact enough to measure a volume.",
+    "There are other ways to give a concentration, but labs mostly use molarity. (aq) means dissolved in water."
+   ],
+   "checks": [
+    0,
+    3,
+    2,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "3.7.A.1": [
+   "every drop looks and tastes the same. That is a solution, also called a homogeneous mixture",
+   "it matters where you take a sample. That is a heterogeneous mixture",
+   "Solutions can be gases (air), liquids (salt water) or solids",
+   "Find particles: moles × 6.022"
+  ],
+  "3.7.A.2": [
+   "divide the moles of solute by the liters of solution. That is the molarity",
+   "n = moles of solute, V = liters of solution",
+   "There are other ways to give a concentration, but labs mostly use molarity"
+  ]
+ }
+}

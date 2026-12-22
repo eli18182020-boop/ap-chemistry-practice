@@ -117,6 +117,9 @@
 .rv-prompt { display: grid; gap: 10px; }
 .rv-prompt .q { display: grid; gap: 12px; }
 .rv-prompt .q-head { margin: 0; }
+/* Boxes that can hold a figure, in a review item and in a recap: their column is never wider than the box. Without this a wide table
+   pushes the whole page past the edge of a phone, and fig.js cannot fit the table, because its card grows with it. */
+.rv-card, .rv-prompt, .rv-block, .rv-why, .rv-recap-body, .rv-recap-dlg, .rv-rsec, .rv-eqs, .rv-eq { grid-template-columns: minmax(0, 1fr); }
 .rv-eqref b { color: var(--ink); }
 .rv-wrong-q { margin: 0; padding: 12px 14px; border-left: 3px solid var(--bad); background: var(--bad-soft); border-radius: 0 8px 8px 0; font-family: var(--font-read); font-size: 1.05rem; }
 .rv-block { border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 10px; }

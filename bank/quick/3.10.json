@@ -1,0 +1,322 @@
+{
+ "kind": "quick",
+ "topic": "3.10",
+ "big": "Dissolving is a trade: it works when the new pulls are about as strong as the pulls that are lost.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "lattice",
+      "alt": "Salt in water (W). 3 Na+ and 3 Cl− are spread out, each one with water molecules all around it.",
+      "atoms": {
+       "Na": {
+        "label": "Na<sup>+</sup>",
+        "size": 0.9,
+        "tone": 2
+       },
+       "Cl": {
+        "label": "Cl<sup>−</sup>",
+        "size": 1.0,
+        "tone": 3
+       },
+       "W": {
+        "label": "W",
+        "size": 0.85,
+        "tone": 4
+       }
+      },
+      "rows": [
+       "W W W W W W W",
+       "W Na W Cl W Na W",
+       "W W W W W W W",
+       "W Cl W Cl W Na W",
+       "W W W W W W W"
+      ]
+     },
+     {
+      "type": "lattice",
+      "alt": "Salt in hexane (hex). The same 3 Na+ and 3 Cl− are still packed together in a block at the bottom, with hexane molecules around the block.",
+      "atoms": {
+       "Na": {
+        "label": "Na<sup>+</sup>",
+        "size": 0.9,
+        "tone": 2
+       },
+       "Cl": {
+        "label": "Cl<sup>−</sup>",
+        "size": 1.0,
+        "tone": 3
+       },
+       "hex": {
+        "label": "hex",
+        "size": 1.0,
+        "tone": 1
+       }
+      },
+      "rows": [
+       "hex hex hex hex hex hex hex",
+       "hex hex hex hex hex hex hex",
+       "hex hex hex hex hex hex hex",
+       "hex hex Na Cl Na hex hex",
+       "hex hex Cl Na Cl hex hex"
+      ]
+     }
+    ],
+    "say": "The same salt is stirred into two liquids. In water (W), the ions leave the solid and spread out. In hexane (hex), a nonpolar liquid a bit like gasoline, they stay packed together. Why?"
+   },
+   "steps": [
+    "Dissolving is a trade of pulls. The particles of the <b>solute</b> (what dissolves) let go of each other. The <b>solvent</b> (the liquid) makes room, so it loses some pulls too. In return, solute and solvent now pull on each other.",
+    "Say the new pulls are about as strong as the lost ones. Then nothing holds the solute back. Moving particles spread out by themselves, so it mixes in: it is <b>soluble</b>. If the new pulls are much weaker, each kind stays with its own.",
+    "Salt in water: the ions give up strong pulls on each other, and water gives up some hydrogen bonds. But several water molecules surround each ion with <b>ion–dipole attractions</b>. Added up, these are strong too: a fair trade. Hexane is nonpolar, so it pulls on an ion only weakly. Bad trade: the salt stays solid.",
+    "A hydrogen bond needs an H on N, O or F, and a lone pair on the N, O or F of another molecule. The O–H group in methanol, CH<sub>3</sub>OH, has both. So does water. Mix them, and each swaps old hydrogen bonds for new ones. They mix in any amount: they are <b>miscible</b>.",
+    {
+     "say": "Acetone’s O has lone pairs (:) but no H, so acetone cannot hydrogen bond with itself. But water brings the H (dots). Acetone gives up dipole–dipole attractions. In return it gets hydrogen bonds and dipole–dipole attractions with water. Fair trade: miscible.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "An acetone molecule on the left: C joined to two CH3 groups and to an O atom (δ−) with a lone pair. A water molecule on the right points one H (δ+) at that lone pair. A dotted line between them is the hydrogen bond.",
+       "atoms": {
+        "C": {
+         "label": "C<sup>δ+</sup>",
+         "size": 0.95,
+         "tone": 2
+        },
+        "M": {
+         "label": "CH<sub>3</sub>",
+         "size": 1.15,
+         "tone": 1
+        },
+        "O": {
+         "label": "O<sup>δ−</sup>",
+         "size": 1.05,
+         "tone": 4
+        },
+        "H": {
+         "label": "H<sup>δ+</sup>",
+         "size": 0.8,
+         "tone": 5
+        },
+        "d": {
+         "label": "",
+         "size": 0.4,
+         "tone": 6
+        },
+        "L": {
+         "label": ":",
+         "size": 0.6,
+         "tone": 3
+        }
+       },
+       "rows": [
+        ". . . . . .",
+        ". C O . . .",
+        ". . . . . ."
+       ],
+       "interstitial": [
+        {
+         "r": 0.134,
+         "c": 0.5,
+         "a": "M"
+        },
+        {
+         "r": 1.866,
+         "c": 0.5,
+         "a": "M"
+        },
+        {
+         "r": 1.0,
+         "c": 4.45,
+         "a": "H"
+        },
+        {
+         "r": 0.129,
+         "c": 5.575,
+         "a": "H"
+        },
+        {
+         "r": 1,
+         "c": 5.35,
+         "a": "O"
+        },
+        {
+         "r": 1,
+         "c": 2.79,
+         "a": "L"
+        },
+        {
+         "r": 1,
+         "c": 3.27,
+         "a": "d"
+        },
+        {
+         "r": 1,
+         "c": 3.67,
+         "a": "d"
+        }
+       ]
+      }
+     ]
+    },
+    "Oil is nonpolar. To let it in, water must give up hydrogen bonds. It gets back only weak pulls: dispersion, and <b>dipole–induced dipole</b> (water’s charged ends shift the oil’s electrons a little). Bad trade. So the water stays together, and the oil floats on it in its own layer: they are <b>immiscible</b>.",
+    {
+     "say": "Nonpolar with nonpolar is fair again. I<sub>2</sub> and hexane both give up dispersion forces, and they get back dispersion forces about as strong. Hexane and water form two layers, like oil and water. Shake I<sub>2</sub> with both, and almost all of it goes into the hexane (9 of 10 here).",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Iodine shaken with hexane and water; the liquids are not drawn. The hexane layer holds 9 I2 molecules. The water layer holds 1.",
+       "atoms": {
+        "I": {
+         "label": "I",
+         "size": 0.8,
+         "tone": 6
+        }
+       },
+       "boxes": [
+        {
+         "title": "Hexane layer",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "I",
+            "I"
+           ],
+           "n": 9
+          }
+         ]
+        },
+        {
+         "title": "Water layer",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "I",
+            "I"
+           ],
+           "n": 1
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "An alcohol has two different ends. Its O–H end makes hydrogen bonds with water. Its carbon chain is nonpolar: it breaks water’s hydrogen bonds and gives back only weak pulls. So the longer the chain, the less dissolves. In the graph, 100 mL of water dissolves 7.3 g with 4 carbons, but only 0.05 g with 8. (With 1 to 3 carbons they are miscible, so there are no points.)",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Solubility of alcohols in water at 25 °C against the number of carbon atoms: 7.3 g per 100 mL for 4 carbons, 2.2 for 5, 0.59 for 6, 0.17 for 7 and 0.05 for 8. The curve falls steeply.",
+       "xLabel": "Carbon atoms in the alcohol",
+       "yLabel": "Solubility (g per 100 mL)",
+       "x": {
+        "min": 3,
+        "max": 9,
+        "ticks": [
+         3,
+         4,
+         5,
+         6,
+         7,
+         8,
+         9
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 8,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           4,
+           7.3
+          ],
+          [
+           5,
+           2.2
+          ],
+          [
+           6,
+           0.59
+          ],
+          [
+           7,
+           0.17
+          ],
+          [
+           8,
+           0.05
+          ]
+         ],
+         "mode": "curve+points"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "The short rule is “like dissolves like”. Two substances that hold themselves together in similar ways usually mix. Ions and polar molecules go with polar solvents, nonpolar molecules with nonpolar ones. On the exam, write out the trade. Name the pulls in the solute, in the solvent, and between the two. Then compare."
+   },
+   "setups": [
+    {
+     "q": "Glucose (C<sub>6</sub>H<sub>12</sub>O<sub>6</sub>) has five O–H groups and dissolves in water. Hexane (C<sub>6</sub>H<sub>14</sub>) does not. Explain.",
+     "steps": [
+      "Glucose molecules hold each other with hydrogen bonds. So do water molecules",
+      "Glucose + water: new hydrogen bonds form, about as strong as the lost ones",
+      "Hexane + water: only dispersion and dipole–induced dipole pulls form, far weaker than water’s hydrogen bonds"
+     ],
+     "answer": "Glucose replaces the hydrogen bonds that water gives up. Hexane cannot."
+    },
+    {
+     "q": "Which dissolves better in hexane: methanol or 1-hexanol, CH<sub>3</sub>(CH<sub>2</sub>)<sub>5</sub>OH? Explain.",
+     "steps": [
+      "Each has one O–H group, so both give up hydrogen bonds. Hexane has none to give back",
+      "1-Hexanol’s long chain gets strong dispersion forces with hexane instead",
+      "Methanol has almost no chain, so it gets very little back"
+     ],
+     "answer": "1-Hexanol. The chain that hurts in water helps in hexane."
+    }
+   ],
+   "watch": [
+    "“Like dissolves like” alone earns no point. Name the pulls and compare them.",
+    "Water does not push oil away. It pulls on oil weakly, and on other water molecules much harder.",
+    "Polar bonds are not enough. CCl<sub>4</sub> has four, but its shape cancels them (topic 2.7). It is nonpolar, so it does not mix with water."
+   ],
+   "little": [
+    "Always soluble in water: compounds of Na<sup>+</sup>, K<sup>+</sup> and NH<sub>4</sub><sup>+</sup>, and all nitrates (NO<sub>3</sub><sup>−</sup>).",
+    "Some salts, like AgCl, barely dissolve. Their ions hold each other too tightly, even for water.",
+    "An H on a carbon does not count, so a CH<sub>3</sub> group makes no hydrogen bonds.",
+    "Cl does not count either. CH<sub>2</sub>Cl<sub>2</sub> is polar but makes no hydrogen bonds, so only a little dissolves in water. Nonpolar gases like O<sub>2</sub> dissolve even less.",
+    "Most molecules, like sugar, stay whole when they dissolve. Strong acids like HCl do not: they give H<sup>+</sup> to water (topic 3.8).",
+    "Soap has two ends. Its ionic end holds on to water, and its long chain holds on to grease."
+   ],
+   "checks": [
+    0,
+    1,
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "3.10.A.1": [
+   "Two substances that hold themselves together in similar ways usually mix",
+   "Ions and polar molecules go with polar solvents, nonpolar molecules with nonpolar ones",
+   "several water molecules surround each ion with <b>ion–dipole attractions</b>",
+   "I<sub>2</sub> and hexane both give up dispersion forces"
+  ]
+ }
+}

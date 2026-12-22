@@ -206,7 +206,7 @@ await step('topic page', async () => {
   await open(page, 'review-' + F1); await page.waitForSelector('.rv-tstatus')
   ok((await text(page, 'main h1')).startsWith(F1), 'the topic page (#review-' + F1 + ') opens')
   ok(await page.locator('.rv-group').count() >= 5 && /started/.test(await text(page, '.rv-tstatus')), 'items are grouped by kind with their state')
-  ok(await page.locator(`.rv-tstatus a[href="#review-go-${F1}"]`).count() === 1 && await page.locator(`.rv-tstatus a[href="#recap-${F1}"]`).count() === 1 && await page.locator(`.rv-tstatus a[href="#learn-${F1}"]`).count() === 1 && await page.locator(`.rv-tstatus a[href="#adaptive-${F1}"]`).count() === 1, 'Review now, Recap, Full lesson and Practise links')
+  ok(await page.locator(`.rv-tstatus a[href="#review-go-${F1}"]`).count() === 1 && await page.locator(`.rv-tstatus a[href="#recap-${F1}"]`).count() === 1 && await page.locator(`.rv-tstatus a[href="#learn-${F1}"]`).count() === 1 && await page.locator(`.rv-tstatus a[href="#adaptive-${F1}"]`).count() === 1, 'Review now, Recap, Lesson and Practise links')
   await page.getByRole('button', { name: 'Pause' }).click(); await page.waitForTimeout(100)
   ok(/Paused/.test(await text(page, '.rv-tstatus')), 'Pause')
   await page.getByRole('button', { name: 'Resume' }).click(); await page.waitForTimeout(100)
@@ -236,7 +236,7 @@ await step('recap page', async () => {
   const why = page.locator('.rv-why-btn').first()
   await why.click()
   ok(await why.getAttribute('aria-expanded') === 'true' && await page.locator('.rv-recap-body .rv-why').first().isVisible(), '"Why it works" opens the derivation')
-  ok(await page.locator(`a[href="#learn-${F1}"]`).count() >= 1 && await page.locator(`a[href="#adaptive-${F1}"]`).count() >= 1, 'links: Full lesson, Practise')
+  ok(await page.locator(`a[href="#learn-${F1}"]`).count() >= 1 && await page.locator(`a[href="#adaptive-${F1}"]`).count() >= 1, 'links: Lesson, Practise')
   await page.locator('.rv-allwhy').click()
   const whyOpen = await page.evaluate(() => [...document.querySelectorAll('.recap .rv-why')].every(x => !x.hidden))
   ok(whyOpen && await page.locator('.rv-allwhy').getAttribute('aria-pressed') === 'true', '"Show every why it works" opens all the derivations at once')
@@ -584,8 +584,8 @@ await step('loading: counting needs no lesson or card file', async () => {
 
   // Learn, then the Study guide (its extract made unreadable, so it reads the unit's lessons too), then the recap: one read of the unit's lessons
   const q = await seeded({ noGuideExtract: true })
-  await q.goto(URL + '#learn-8.3'); await ready(q); await q.waitForSelector('main h1'); await q.idle()
-  ok(q.unitFiles().filter(f => f === 'lessons-u8.json').length === 1, 'Learn reads lessons-u8.json for #learn-8.3')
+  await q.goto(URL + '#learn-8.3-full'); await ready(q); await q.waitForSelector('main h1'); await q.idle()
+  ok(q.unitFiles().filter(f => f === 'lessons-u8.json').length === 1, 'Learn reads lessons-u8.json for the full lesson, #learn-8.3-full')
   await open(q, '#guide-u8'); await q.waitForSelector('#gd-u8', { timeout: 10000 }); await q.idle()
   const beforeRecap = q.reqs.length
   await open(q, '#recap-8.3'); await q.waitForSelector('.rv-recap-body', { timeout: 10000 }); await q.idle()

@@ -99,18 +99,25 @@
   }
 
   // ---------- one lesson-file cache for every tab ----------
-  /** The parsed data/lessons-u<unit>.json (an array of full lessons), fetched and parsed at most once per page load whichever tab
-      asks first (Learn, the Study guide, Daily review). A failed read rejects and is forgotten, so the next call tries again.
-      Callers must not change the lessons they get: every tab shares the same objects. */
-  var lessonFiles = {}
-  App.lessonUnit = function (unit) {
-    unit = +unit
-    if (!lessonFiles[unit]) {
-      lessonFiles[unit] = fetch('data/lessons-u' + unit + '.json').then(function (r) { if (!r.ok) throw new Error('lessons-u' + unit + ' ' + r.status); return r.json() })
-      lessonFiles[unit].catch(function () { delete lessonFiles[unit] })
+  /** A reader of the unit files data/<name><unit>.json: each is fetched and parsed at most once per page load. A failed read rejects
+      and is forgotten, so the next call tries again. */
+  function unitFile(name) {
+    var files = {}
+    return function (unit) {
+      unit = +unit
+      if (!files[unit]) {
+        files[unit] = fetch('data/' + name + unit + '.json').then(function (r) { if (!r.ok) throw new Error(name + unit + ' ' + r.status); return r.json() })
+        files[unit].catch(function () { delete files[unit] })
+      }
+      return files[unit]
     }
-    return lessonFiles[unit]
   }
+  /** The parsed data/lessons-u<unit>.json (an array of full lessons), read once whichever tab asks first (Learn, the Study guide,
+      Daily review). Callers must not change the lessons they get: every tab shares the same objects. */
+  App.lessonUnit = unitFile('lessons-u')
+  /** The parsed data/quick-u<unit>.json (an array of quick lessons; docs/QUICK_GUIDE.md), the same way. Ask only for a unit with a quick
+      lesson in the lesson index: the other units have no such file. */
+  App.quickUnit = unitFile('quick-u')
 
   // ---------- events the tabs can listen to ----------
   var handlers = {}
@@ -251,7 +258,8 @@
   // ---------- routing ----------
   /** Turns a hash (without '#') into { name, arg }. Sub-routes: unit-<n> → topics {unit}; frq-<id> → frq {id};
       adaptive-<topic> → adaptive {topic}; adaptive-u<n> → adaptive {unit}; guide-u<n> → guide {unit}; guide-<topic> → guide {topic};
-      learn-u<n> → learn {unit}; learn-<topic> → learn {topic} (the Learn tab, learn.js);
+      learn-u<n> → learn {unit}; learn-<topic> → learn {topic}, learn-<topic>-p<n> → learn {topic, part} and learn-<topic>-full →
+      learn {topic, full} (the Learn tab, learn.js; any other text after a topic is ignored, so an old or mistyped link opens the topic);
       ask-<item> → ask {id} or {uid, id}; teacher-<item> → teacher {id} or {uid, id} (see App.Cloud.parseItem for the item forms);
       review, review-go, review-go-u<n>, review-go-<topic>, review-u<n>, review-<topic> → review {…} and recap-<topic> → recap {topic}
       (the Daily review, recall.js: App.Recall.parseRoute).
@@ -274,7 +282,11 @@
       if (v === 'frq' && B.frq[rest]) arg.id = rest
       else if (v !== 'frq' && u && unitOk(+u[1])) arg.unit = +u[1]
       else if (v !== 'frq' && B.topic[rest]) { arg.topic = rest; if (v === 'guide') arg.unit = B.topic[rest].unit }
-      else arg.unknown = rest
+      else if (v === 'learn' && (m = /^(\d+\.\d+)-(.*)$/.exec(rest)) && B.topic[m[1]]) {
+        arg.topic = m[1]
+        if (m[2] === 'full') arg.full = true
+        else if (/^p\d{1,2}$/.test(m[2])) arg.part = +m[2].slice(1)
+      } else arg.unknown = rest
     }
     return { name: name, arg: arg }
   }
@@ -418,8 +430,8 @@
       list('Mistakes that cost points', n.traps, 'traps'),
       n.tip ? h('div', { class: 'note' }, h('b', { text: 'Exam tip. ' }), h('span', { rich: n.tip })) : null,
       h('div', { class: 'row' }, UI.btn('Practice ' + t.id, { kind: 'primary', cls: 'btn-sm', icon: 'target', onclick: function () { closeLayers(); App.start(App.topicConfig(topicId)) } }),
-        // the full lesson in the Learn tab (following the link closes this panel: route() closes open layers)
-        h('a', { class: 'btn btn-sm note-lesson', href: '#learn-' + topicId }, UI.icon('book'), h('span', { text: App.Learn && App.Learn.hasLesson(topicId) === false ? 'Lesson (coming soon)' : 'Full lesson' }), h('span', { class: 'sr-only', text: ': ' + t.id + ' ' + t.name }))))
+        // the lesson in the Learn tab (following the link closes this panel: route() closes open layers)
+        h('a', { class: 'btn btn-sm note-lesson', href: '#learn-' + topicId }, UI.icon('book'), h('span', { text: App.Learn && App.Learn.hasLesson(topicId) === false ? 'Lesson (coming soon)' : 'Lesson' }), h('span', { class: 'sr-only', text: ': ' + t.id + ' ' + t.name }))))
   }
   var noteHandle = null
   function closeLayers() { if (noteHandle && noteHandle.close) noteHandle.close() }

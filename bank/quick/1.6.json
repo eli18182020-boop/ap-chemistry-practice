@@ -1,0 +1,286 @@
+{
+ "kind": "quick",
+ "topic": "1.6",
+ "big": "Knock electrons out with light, and you see how tightly each subshell is held and how many electrons it has.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "lattice",
+      "alt": "A neon atom, not to scale. The nucleus is labeled 10+. Two electrons are close to it and eight are farther out in the next shell.",
+      "atoms": {
+       "N0": {
+        "label": "10+",
+        "size": 1.3,
+        "tone": 2
+       },
+       "e1": {
+        "label": "−",
+        "size": 0.42,
+        "tone": 1
+       },
+       "e3": {
+        "label": "−",
+        "size": 0.42,
+        "tone": 3
+       }
+      },
+      "rows": [
+       ". . . . .",
+       ". . . . .",
+       ". . N0 . .",
+       ". . . . .",
+       ". . . . ."
+      ],
+      "interstitial": [
+       {
+        "r": 1.14,
+        "c": 2.0,
+        "a": "e1"
+       },
+       {
+        "r": 2.86,
+        "c": 2.0,
+        "a": "e1"
+       },
+       {
+        "r": 0.476,
+        "c": 2.631,
+        "a": "e3"
+       },
+       {
+        "r": 1.369,
+        "c": 3.524,
+        "a": "e3"
+       },
+       {
+        "r": 2.631,
+        "c": 3.524,
+        "a": "e3"
+       },
+       {
+        "r": 3.524,
+        "c": 2.631,
+        "a": "e3"
+       },
+       {
+        "r": 3.524,
+        "c": 1.369,
+        "a": "e3"
+       },
+       {
+        "r": 2.631,
+        "c": 0.476,
+        "a": "e3"
+       },
+       {
+        "r": 1.369,
+        "c": 0.476,
+        "a": "e3"
+       },
+       {
+        "r": 0.476,
+        "c": 1.369,
+        "a": "e3"
+       }
+      ]
+     },
+     {
+      "type": "pes",
+      "alt": "Photoelectron spectrum of neon. Energy increases to the left. Three peaks: 1s at 84.0 MJ/mol with height 2, 2s at 4.68 with height 2, and 2p at 2.08 with height 6.",
+      "peaks": [
+       {
+        "be": 84.0,
+        "n": 2,
+        "label": "84.0"
+       },
+       {
+        "be": 4.68,
+        "n": 2
+       },
+       {
+        "be": 2.08,
+        "n": 6
+       }
+      ],
+      "peakLabels": [
+       "1s",
+       "2s",
+       "2p"
+      ]
+     }
+    ],
+    "say": "The atom is neon: 2 electrons close to the nucleus and 8 farther out. The graph is its <b>photoelectron spectrum</b>. Farther left means held tighter. Taller means more electrons. The close pair (1s) is far to the left. The outer 8 make two peaks, 2s and 2p. The unit is MJ/mol (1 MJ = 1000 kJ). Each mark is 10 times the next one, so read the numbers, not the spacing."
+   },
+   "steps": [
+    "<b>Photoelectron spectroscopy</b> (PES) shines high-energy light on a gas. The light comes in packets called <b>photons</b>, all with the same known energy. One photon hits one electron and gives it all of that energy.",
+    "Part of that energy pulls the electron free. This part is the <b>binding energy</b>. The rest is left over as motion, called <b>kinetic energy</b>.",
+    "So a tightly held electron comes out slowly, and a loosely held one comes out fast. Measure the kinetic energy, subtract, and you know how tightly it was held.",
+    "All the electrons in one subshell are held equally tightly. They all land at the same spot on the graph. So one peak is one subshell.",
+    "<b>Where</b> a peak sits tells you how tightly its electrons are held. The 1s electrons are closest to the nucleus and have nothing shielding them, so 1s is far left. The valence electrons are far right.",
+    "The machine counts the electrons that come out at each energy. So the height of a peak tells you how many electrons are in that subshell. A full s peak is 2 electrons. A full p peak is 6, so it is three times as tall.",
+    {
+     "say": "Now add a proton: sodium (first) has 11 and magnesium (second) has 12. The bigger charge pulls harder on every electron, so each magnesium peak is farther left. Magnesium also has one more 3s electron, so that peak is twice as tall.",
+     "figures": [
+      {
+       "type": "pes",
+       "alt": "Spectrum of sodium: 1s at 104 MJ/mol (height 2), 2s at 6.84 (2), 2p at 3.67 (6) and 3s at 0.50 (1).",
+       "peaks": [
+        {
+         "be": 104,
+         "n": 2
+        },
+        {
+         "be": 6.84,
+         "n": 2
+        },
+        {
+         "be": 3.67,
+         "n": 6
+        },
+        {
+         "be": 0.5,
+         "n": 1,
+         "label": "0.50"
+        }
+       ],
+       "peakLabels": [
+        "1s",
+        "2s",
+        "2p",
+        "3s"
+       ],
+       "range": [
+        0.1,
+        1000
+       ]
+      },
+      {
+       "type": "pes",
+       "alt": "Spectrum of magnesium on the same axis: 1s at 126 MJ/mol (height 2), 2s at 9.07 (2), 2p at 5.31 (6) and 3s at 0.74 (2). Every peak is farther left than in sodium.",
+       "peaks": [
+        {
+         "be": 126,
+         "n": 2
+        },
+        {
+         "be": 9.07,
+         "n": 2
+        },
+        {
+         "be": 5.31,
+         "n": 6
+        },
+        {
+         "be": 0.74,
+         "n": 2
+        }
+       ],
+       "peakLabels": [
+        "1s",
+        "2s",
+        "2p",
+        "3s"
+       ],
+       "range": [
+        0.1,
+        1000
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "To read a spectrum, start at the left. Name the peaks in order: 1s, 2s, 2p, 3s, 3p. The 1s peak is 2 electrons. A peak half as tall is 1, and a peak three times as tall is 6. Add them all up. For a neutral atom, the total is the atomic number.",
+    "eqs": [
+     {
+      "eq": "binding energy = photon energy − kinetic energy",
+      "means": "all three in the same unit, MJ/mol"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "Which neutral element gives this spectrum?",
+     "figures": [
+      {
+       "type": "pes",
+       "alt": "Spectrum with five peaks from left to right: 273 MJ/mol (height 2), 26.8 (height 2), 20.2 (height 6), 2.44 (height 2) and 1.25 (height 5).",
+       "peaks": [
+        {
+         "be": 273,
+         "n": 2
+        },
+        {
+         "be": 26.8,
+         "n": 2
+        },
+        {
+         "be": 20.2,
+         "n": 6
+        },
+        {
+         "be": 2.44,
+         "n": 2
+        },
+        {
+         "be": 1.25,
+         "n": 5
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Name the peaks from the left: 1s, 2s, 2p, 3s, 3p",
+      "Heights: 2, 2, 6, 2, 5",
+      "Add: 2 + 2 + 6 + 2 + 5 = 17"
+     ],
+     "answer": "Chlorine, 1s<sup>2</sup>2s<sup>2</sup>2p<sup>6</sup>3s<sup>2</sup>3p<sup>5</sup>"
+    },
+    {
+     "q": "Photons of 20.00 MJ/mol hit magnesium. Some electrons leave with 14.69 MJ/mol of kinetic energy. Which subshell are they from?",
+     "steps": [
+      "Binding energy = 20.00 − 14.69 = 5.31 MJ/mol",
+      "Match it to a magnesium peak in step 7"
+     ],
+     "answer": "2p"
+    },
+    {
+     "q": "Sodium has more protons than lithium. But its last peak (3s, 0.50 MJ/mol) is at a lower energy than lithium’s last peak (2s, 0.52 MJ/mol). Explain why.",
+     "steps": [
+      "Distance: Na’s 3s electron is in shell 3 (n = 3). Li’s 2s electron is in shell 2 (n = 2), which is closer",
+      "Charge: sodium’s 8 extra protons are canceled by 8 extra core electrons, so both feel about +1"
+     ],
+     "answer": "Same charge felt, but farther away, so the pull is weaker."
+    }
+   ],
+   "watch": [
+    "The tallest peak is not the tightest one. Height is how many. Position is how tight.",
+    "To explain why the same peak moves left, say “more protons pull harder”. More electrons is not the reason.",
+    "The axis usually runs backward, with high energy on the left. Check the numbers before you name a peak."
+   ],
+   "little": [
+    "The far-right peak gives the first ionization energy. For sodium, 0.50 MJ/mol is 500 kJ/mol.",
+    "A big gap between peaks means a new shell. A small gap means s and p of the same shell, with s a little farther left.",
+    "A photon with less energy than the binding energy cannot free that electron.",
+    "Ions work the same way, but the heights add up to the ion’s electrons. Na<sup>+</sup> has 10, so its 3s peak is gone.",
+    "From scandium to zinc, 4s is the far-right peak. It filled first, but once 3d has electrons, the 3d ones are held tighter. That is why 4s electrons leave first."
+   ],
+   "checks": [
+    0,
+    2,
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "1.6.A.1": [
+   "Part of that energy pulls the electron free. This part is the binding energy",
+   "one peak is one subshell",
+   "Where a peak sits tells you how tightly its electrons are held",
+   "the height of a peak tells you how many electrons are in that subshell"
+  ]
+ }
+}

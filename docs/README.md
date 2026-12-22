@@ -7,13 +7,34 @@ should be built to these files, so that it looks and behaves the same way.
 |---|---|
 | `TOPICS.md`, `topics.json` | The 91 topics of Units 1–9, what is assessed in each, what is out of scope, and which topics depend on which (used to "branch out" from a weak topic). |
 | `AUTHOR_GUIDE.md` | How a question is written: AP style, four choices, one named mistake behind every wrong choice, a worked solution, a one-line takeaway, figures, free-response parts with point-by-point scoring guidelines, review cards. |
-| `LESSON_GUIDE.md`, `ced-codes.json` | How a Learn-tab lesson is written: one detailed lesson per topic (explanation sections, figures, worked examples step by step, common mistakes, the little details, quick checks with every choice explained) and one overview per unit; every College Board Essential Knowledge code of the topic must be taught (`ced-codes.json` lists the codes, not the text). |
+| `QUICK_GUIDE.md` | How a quick lesson is written: the 10-minute lesson a topic opens with in the Learn tab (one big idea, a picture, numbered steps, the equation set up, what to watch out for, quick checks taken from the full lesson); one file per topic in `bank/quick/`. |
+| `LESSON_GUIDE.md`, `ced-codes.json` | How the full lesson behind “Go deeper” is written: one detailed lesson per topic (explanation sections, figures, worked examples step by step, common mistakes, the little details, quick checks with every choice explained) and one overview per unit; every College Board Essential Knowledge code of the topic must be taught (`ced-codes.json` lists the codes, not the text). |
 | `RECALL_GUIDE.md` | How a Daily-review recall card is written: 6–10 short prompts per topic that make the student produce an idea from memory (why, apply with an equation setup, picture, connect, recall), each with a model answer and a self-check list of key points; one file per unit in `bank/recall/`. |
-
 | `GEN_GUIDE.md` | How "fresh numbers" questions are written: a generator makes a new version of a calculation question every time. |
 | `CLASS_STYLE.md` | The student's teacher's format (from a class test and worksheets): question forms, packet mix, the class-style test in the app, and the rule not to target the supplied questions. |
 | `examples/` | One complete multiple-choice packet and one free-response question in the exact file format, plus format-only summaries of the class examples (`class-test-unit5.md`, `class-worksheets-unit6.md`, `class-frq-final.md`, `class-mcq-final.md`). |
 | `INTAKE.md` | How Claude applies the photos and notes friends send in the app's Teacher format tab, once the student has approved them and asks: format notes only, then new questions through the normal checks. |
+
+## The Learn tab: a quick lesson first, the full lesson behind it
+
+| Address | Opens |
+|---|---|
+| `#learn-<topic>` | the topic's quick lesson, part 1; its full lesson when it has no quick one yet (or the quick one cannot be read) |
+| `#learn-<topic>-p<n>` | part n of the quick lesson (a big topic has two or three) |
+| `#learn-<topic>-full` | the full lesson |
+
+- Links that offer a topic's lesson ("Learn it", "Lesson") use the short address. Links to a place *inside* the full lesson (the study
+  guide's "Why it works") use `-full`.
+- **Progress is shared.** A quick lesson's checks are checks of the full lesson, saved by their position there, so an answer given on
+  one page shows on the other. Answering every check of the quick lesson (all parts) marks the lesson as done; so does answering
+  every check of the full lesson.
+- **What the course tracker counts** for a topic with a quick lesson: the quick lesson's checks, plus any other check the student has
+  answered. So 3 of 3 right on the quick lesson is all of them.
+- Minutes shown on the course map, a unit page and the "Continue" card are those of the lesson that opens.
+- "Continue" goes to the part last opened, or to the next part once that one's checks are all answered. "Quick lesson" on the full
+  lesson's page goes back to the part it was opened from.
+- With the app open twice (two browser tabs, or a phone and a laptop), a page that comes back to the front first takes in the lesson
+  progress saved in the other one, so neither overwrites it.
 
 ## Remembering it long term
 

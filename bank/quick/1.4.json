@@ -1,0 +1,316 @@
+{
+ "kind": "quick",
+ "topic": "1.4",
+ "big": "A pure compound always has the same percent of each element, so a different percent means something is mixed in.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes. Pure water: 6 identical H2O molecules. A mixture with more H2: 6 H2 molecules and 2 O2 molecules. A mixture with more O2: 2 H2 molecules and 6 O2 molecules.",
+      "atoms": {
+       "O": {
+        "label": "O",
+        "size": 0.85,
+        "tone": 4
+       },
+       "H": {
+        "label": "H",
+        "size": 0.55,
+        "tone": 1
+       }
+      },
+      "boxes": [
+       {
+        "title": "Pure: all H<sub>2</sub>O",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "O",
+           "H",
+           "H"
+          ],
+          "n": 6,
+          "shape": "bent"
+         }
+        ]
+       },
+       {
+        "title": "Mixture: more H<sub>2</sub>",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 2
+         }
+        ]
+       },
+       {
+        "title": "Mixture: more O<sub>2</sub>",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "H",
+           "H"
+          ],
+          "n": 2
+         },
+         {
+          "mol": [
+           "O",
+           "O"
+          ],
+          "n": 6
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "The first box has two elements but is pure: every particle is the same H<sub>2</sub>O. The others hold two kinds of particle, H<sub>2</sub> and O<sub>2</sub>. Any amounts will do: 6 to 2, or 2 to 6."
+   },
+   "steps": [
+    "Ask one question: how many kinds of particle (atom, molecule or formula unit) are there? One kind is a <b>pure substance</b>. Two or more kinds, not bonded to each other, make a <b>mixture</b>.",
+    "A pure compound has a fixed recipe. Every bit of NaCl has one Na<sup>+</sup> for each Cl<sup>−</sup>. So pure NaCl is always 60.66% chlorine by mass.",
+    {
+     "say": "A mixture has no fixed recipe. Stir a little salt into sand, or a lot. Sand has no chlorine, so the more salt, the higher the percent of chlorine.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Percent chlorine against percent NaCl in salt and sand. A straight line from 0 percent chlorine in pure sand to 60.66 percent chlorine in pure salt.",
+       "xLabel": "Percent NaCl (rest is sand)",
+       "yLabel": "Percent Cl",
+       "x": {
+        "min": 0,
+        "max": 100,
+        "ticks": [
+         0,
+         25,
+         50,
+         75,
+         100
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 70,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50,
+         60,
+         70
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           100,
+           60.66
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "How much salt is in salty sand? You cannot pick out the grains. But all the Cl is in the salt, so it works like a tag. Measure the Cl to find the salt.",
+    "Each NaCl has one Cl, so moles of NaCl = moles of Cl. Then NaCl’s molar mass turns moles into grams.",
+    "Measuring the elements in a sample is called <b>elemental analysis</b>. It also tests <b>purity</b>. Compare the percent you measure with the percent from the formula. If they do not match, an <b>impurity</b> is mixed in. (A tiny gap can be measuring error.)",
+    {
+     "say": "Which way is it off? KCl is 47.55% Cl and NaCl is 60.66% Cl. Mix them and you always land in between. So if a percent is too high, the impurity is richer in Cl. If it is too low, the impurity has less Cl, or none.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Percent chlorine against percent NaCl in a mix of NaCl and KCl. A straight line from 47.55 percent chlorine in pure KCl to 60.66 percent in pure NaCl.",
+       "xLabel": "Percent NaCl (rest is KCl)",
+       "yLabel": "Percent Cl",
+       "x": {
+        "min": 0,
+        "max": 100,
+        "ticks": [
+         0,
+         25,
+         50,
+         75,
+         100
+        ]
+       },
+       "y": {
+        "min": 40,
+        "max": 70,
+        "ticks": [
+         40,
+         45,
+         50,
+         55,
+         60,
+         65,
+         70
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           47.55
+          ],
+          [
+           100,
+           60.66
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    {
+     "say": "You can also compare atom ratios, which come from moles. The gas in the picture has 4 C and 7 O: 1 to 1.75. Pure CO is 1 to 1 and pure CO<sub>2</sub> is 1 to 2. It fits neither, so it is a mixture.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "A box with 1 CO molecule and 3 CO2 molecules: 4 carbon atoms and 7 oxygen atoms.",
+       "atoms": {
+        "C": {
+         "label": "C",
+         "size": 0.9,
+         "tone": 2
+        },
+        "O": {
+         "label": "O",
+         "size": 0.85,
+         "tone": 4
+        }
+       },
+       "boxes": [
+        {
+         "title": "4 C and 7 O",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "C",
+            "O"
+           ],
+           "n": 1
+          },
+          {
+           "mol": [
+            "C",
+            "O",
+            "O"
+           ],
+           "n": 3,
+           "shape": "linear"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Start with the element you measured. Use the formula to turn it into the compound. Then divide by the whole sample. In a mix, an element’s percent is a weighted average, just like atomic mass.",
+    "eqs": [
+     {
+      "eq": "mass % of a part = (mass of the part ÷ mass of the whole sample) × 100",
+      "means": "all the parts add up to 100%"
+     },
+     {
+      "eq": "% Cl in the mix = (fraction NaCl × 60.66) + (fraction KCl × 47.55)",
+      "means": "use fractions of the mass; half and half gives 0.50 × 60.66 + 0.50 × 47.55 = 54.1% Cl"
+     }
+    ],
+    "forms": [
+     "Find moles of the compound: moles of the element ÷ its subscript (0.10 mol of Cl ÷ 2 = 0.050 mol of CaCl<sub>2</sub>)",
+     "Find the other part <b>by difference</b>: total − first part"
+    ]
+   },
+   "setups": [
+    {
+     "q": "A 2.50 g mix of NaCl (58.44 g/mol) and sand has 0.910 g of Cl. The sand has no Cl. What is the mass percent of NaCl?",
+     "steps": [
+      "Moles of Cl: 0.910/35.45 = 0.0257 mol, so also 0.0257 mol of NaCl",
+      "Grams of NaCl: 0.0257 × 58.44 = 1.50 g",
+      "1.50/2.50 × 100"
+     ],
+     "answer": "60.0% NaCl"
+    },
+    {
+     "q": "A jar labeled “pure NaCl” is 57.9% Cl. Is it pure? Could the impurity be KCl (47.55% Cl) or LiCl (83.63% Cl)?",
+     "steps": [
+      "Pure NaCl is 60.66% Cl. This is 57.9%, so it is not pure.",
+      "Too low means the impurity has less Cl than NaCl does.",
+      "57.9 is between 47.55 and 60.66, so KCl fits. LiCl would push it up."
+     ],
+     "answer": "Not pure; KCl fits, LiCl does not"
+    },
+    {
+     "q": "You dissolve the salt out of salty sand, filter, and weigh the sand while it is wet. You find the salt by difference. Is the percent salt too high or too low?",
+     "steps": [
+      "Water makes the sand look too heavy.",
+      "You subtract too much, so the salt looks too light."
+     ],
+     "answer": "Too low"
+    }
+   ],
+   "watch": [
+    "Percent Cl is not percent NaCl. Change grams of Cl to grams of NaCl first.",
+    "Divide by the whole sample, not the other part.",
+    "Looking the same all over does not make it pure. Salt water is a mixture."
+   ],
+   "little": [
+    "A mixture that is the same all through, like air, is <b>homogeneous</b>. If parts differ, like salt and sand, it is <b>heterogeneous</b>.",
+    "You can split a mixture without a chemical reaction: filter it, or boil off the water. A compound needs a reaction.",
+    "A matching percent does not prove a sample is pure. The right mix of KCl and LiCl is 60.66% Cl too.",
+    "The tag element must be in only one part of the mixture.",
+    "When you find one part by difference, its error goes the other way. Lose some sand and the salt looks too heavy."
+   ],
+   "checks": [
+    3,
+    2,
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "1.4.A.1": [
+   "One kind is a pure substance",
+   "Two or more kinds, not bonded to each other, make a mixture",
+   "A mixture has no fixed recipe"
+  ],
+  "1.4.A.2": [
+   "You can also compare atom ratios, which come from moles. The gas in the picture has 4 C and 7 O: 1 to 1.75",
+   "Compare the percent you measure with the percent from the formula. If they do not match, an impurity is mixed in"
+  ]
+ }
+}

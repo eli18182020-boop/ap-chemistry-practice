@@ -1,0 +1,1099 @@
+{
+ "kind": "quick",
+ "topic": "2.6",
+ "big": "Several Lewis diagrams can fit one molecule: blend them if they are equally good, or else pick the best.",
+ "parts": [
+  {
+   "title": "Resonance: blend the drawings",
+   "look": {
+    "figures": [
+     {
+      "type": "lewis",
+      "alt": "The two resonance structures of ozone, O3, joined by a double-headed arrow. Structure 1: the central O has one lone pair and a +1 formal charge; it has a double bond to the left O (two lone pairs, formal charge 0) and a single bond to the right O (three lone pairs, formal charge −1). Structure 2 is the mirror image: the double bond goes to the right O and the −1 is on the left O. Both structures have 18 valence electrons and an octet on every atom.",
+      "resonance": true,
+      "structures": [
+       {
+        "label": "Drawing 1",
+        "atoms": [
+         {
+          "el": "O",
+          "x": 0,
+          "y": 0,
+          "lp": 1,
+          "charge": "+"
+         },
+         {
+          "el": "O",
+          "x": -0.87,
+          "y": -0.5,
+          "lp": 2
+         },
+         {
+          "el": "O",
+          "x": 0.87,
+          "y": -0.5,
+          "lp": 3,
+          "charge": "−"
+         }
+        ],
+        "bonds": [
+         [
+          0,
+          1,
+          2
+         ],
+         [
+          0,
+          2,
+          1
+         ]
+        ]
+       },
+       {
+        "label": "Drawing 2",
+        "atoms": [
+         {
+          "el": "O",
+          "x": 0,
+          "y": 0,
+          "lp": 1,
+          "charge": "+"
+         },
+         {
+          "el": "O",
+          "x": -0.87,
+          "y": -0.5,
+          "lp": 3,
+          "charge": "−"
+         },
+         {
+          "el": "O",
+          "x": 0.87,
+          "y": -0.5,
+          "lp": 2
+         }
+        ],
+        "bonds": [
+         [
+          0,
+          1,
+          1
+         ],
+         [
+          0,
+          2,
+          2
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Here are two Lewis diagrams of ozone, O<sub>3</sub>. The double bond can go left or right. A double bond is shorter than a single bond, so each drawing says one is short and one is long. But in real ozone, both have the same length. (Part 2 explains the small + and −.)"
+   },
+   "steps": [
+    "Each line in a Lewis diagram is one shared pair. The number of pairs in a bond is its <b>bond order</b>: single 1, double 2, triple 3. More shared pairs pull the two nuclei closer. So between the same two elements, a higher bond order means a shorter, stronger bond.",
+    "Now draw ozone. To reach 8 electrons, the middle O needs a double bond to one neighbor. Both neighbors are the same, so nothing tells you which one. You draw both, with a double arrow (↔) between them. These are <b>resonance structures</b>.",
+    "Look at the dots too. The O that loses the double bond gains a lone pair, and the other O gives one up. So every atom still has 8.",
+    {
+     "say": "In the real molecule, the second pair of the double bond spreads over both bonds. Count the bonding electrons. Top, one drawing: 4 and 2. Bottom, the real molecule: 3 and 3. Electrons spread out like this are <b>delocalized</b>.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "Bonding electrons in ozone. Top, one drawing: three O atoms in a row with 4 electrons in the left bond and 2 in the right bond. Bottom, the real molecule: 3 electrons in each bond.",
+       "atoms": {
+        "O": {
+         "label": "O",
+         "size": 1.0,
+         "tone": 2
+        },
+        "e": {
+         "label": "−",
+         "size": 0.4,
+         "tone": 1
+        }
+       },
+       "rows": [
+        "O . . O . . O",
+        ". . . . . . .",
+        "O . . O . . O"
+       ],
+       "interstitial": [
+        {
+         "r": 0,
+         "c": 0.87,
+         "a": "e"
+        },
+        {
+         "r": 0,
+         "c": 1.29,
+         "a": "e"
+        },
+        {
+         "r": 0,
+         "c": 1.71,
+         "a": "e"
+        },
+        {
+         "r": 0,
+         "c": 2.13,
+         "a": "e"
+        },
+        {
+         "r": 0,
+         "c": 4.29,
+         "a": "e"
+        },
+        {
+         "r": 0,
+         "c": 4.71,
+         "a": "e"
+        },
+        {
+         "r": 2,
+         "c": 1.08,
+         "a": "e"
+        },
+        {
+         "r": 2,
+         "c": 1.5,
+         "a": "e"
+        },
+        {
+         "r": 2,
+         "c": 1.92,
+         "a": "e"
+        },
+        {
+         "r": 2,
+         "c": 4.08,
+         "a": "e"
+        },
+        {
+         "r": 2,
+         "c": 4.5,
+         "a": "e"
+        },
+        {
+         "r": 2,
+         "c": 4.92,
+         "a": "e"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Three electrons are 1.5 pairs, so each bond has bond order 1.5. The graph shows bond length against bond order for two O atoms. Ozone (128 pm) sits between a single bond (148 pm) and a double bond (121 pm).",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Bond length against bond order for bonds between two O atoms. Bond order 1: 148 pm. Bond order 1.5, ozone: 128 pm. Bond order 2: 121 pm. The length falls as the bond order goes up.",
+       "xLabel": "Bond order",
+       "yLabel": "Bond length (pm)",
+       "x": {
+        "min": 0.5,
+        "max": 2.5,
+        "ticks": [
+         0.5,
+         1,
+         1.5,
+         2,
+         2.5
+        ]
+       },
+       "y": {
+        "min": 110,
+        "max": 160,
+        "ticks": [
+         110,
+         120,
+         130,
+         140,
+         150,
+         160
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           1,
+           148
+          ],
+          [
+           1.5,
+           128
+          ],
+          [
+           2,
+           121
+          ]
+         ],
+         "mode": "curve+points"
+        }
+       ],
+       "grid": true,
+       "marks": [
+        {
+         "x": 1,
+         "y": 148,
+         "text": "O–O"
+        },
+        {
+         "x": 1.5,
+         "y": 128,
+         "text": "O<sub>3</sub>"
+        },
+        {
+         "x": 2,
+         "y": 121,
+         "text": "O=O"
+        }
+       ]
+      }
+     ]
+    },
+    "Every ozone molecule is the same blend, all the time. We call it the <b>resonance hybrid</b>. Mix red and blue paint and you get purple. Purple does not flip between red and blue.",
+    {
+     "say": "How many drawings do you need? Count the equal places for the double bond. In the nitrate ion, NO<sub>3</sub><sup>−</sup>, it can go to any of the three O atoms, so you draw three.",
+     "figures": [
+      {
+       "type": "lewis",
+       "alt": "The three resonance structures of the nitrate ion, NO3−, each in brackets with a 1− charge and joined by double-headed arrows. In every structure nitrogen is in the center with no lone pair and a +1 formal charge, bonded to three oxygen atoms. One oxygen has a double bond to N and two lone pairs (formal charge 0); the other two have single bonds and three lone pairs each (formal charge −1). The double bond points up in structure 1, lower left in structure 2 and lower right in structure 3.",
+       "resonance": true,
+       "structures": [
+        {
+         "label": "Drawing 1",
+         "atoms": [
+          {
+           "el": "N",
+           "x": 0,
+           "y": 0,
+           "charge": "+"
+          },
+          {
+           "el": "O",
+           "x": 0,
+           "y": 1,
+           "lp": 2
+          },
+          {
+           "el": "O",
+           "x": -0.87,
+           "y": -0.5,
+           "lp": 3,
+           "charge": "−"
+          },
+          {
+           "el": "O",
+           "x": 0.87,
+           "y": -0.5,
+           "lp": 3,
+           "charge": "−"
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           2
+          ],
+          [
+           0,
+           2,
+           1
+          ],
+          [
+           0,
+           3,
+           1
+          ]
+         ],
+         "bracket": "−"
+        },
+        {
+         "label": "Drawing 2",
+         "atoms": [
+          {
+           "el": "N",
+           "x": 0,
+           "y": 0,
+           "charge": "+"
+          },
+          {
+           "el": "O",
+           "x": 0,
+           "y": 1,
+           "lp": 3,
+           "charge": "−"
+          },
+          {
+           "el": "O",
+           "x": -0.87,
+           "y": -0.5,
+           "lp": 2
+          },
+          {
+           "el": "O",
+           "x": 0.87,
+           "y": -0.5,
+           "lp": 3,
+           "charge": "−"
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           2,
+           2
+          ],
+          [
+           0,
+           3,
+           1
+          ]
+         ],
+         "bracket": "−"
+        },
+        {
+         "label": "Drawing 3",
+         "atoms": [
+          {
+           "el": "N",
+           "x": 0,
+           "y": 0,
+           "charge": "+"
+          },
+          {
+           "el": "O",
+           "x": 0,
+           "y": 1,
+           "lp": 3,
+           "charge": "−"
+          },
+          {
+           "el": "O",
+           "x": -0.87,
+           "y": -0.5,
+           "lp": 3,
+           "charge": "−"
+          },
+          {
+           "el": "O",
+           "x": 0.87,
+           "y": -0.5,
+           "lp": 2
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           2,
+           1
+          ],
+          [
+           0,
+           3,
+           2
+          ]
+         ],
+         "bracket": "−"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "The equal bonds share their pairs evenly. So take one drawing, count the pairs in those bonds, and divide.",
+    "eqs": [
+     {
+      "eq": "average bond order = shared pairs in the equal bonds ÷ number of equal bonds",
+      "means": "equal bonds trade places from drawing to drawing; leave out all others"
+     }
+    ],
+    "forms": [
+     "Nitrate: (2 + 1 + 1) ÷ 3 = 1.33"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Benzene, C<sub>6</sub>H<sub>6</sub>, is a ring of six C atoms with two equal drawings. What is the bond order of each C–C bond?",
+     "figures": [
+      {
+       "type": "lewis",
+       "alt": "One of the two resonance structures of benzene, C6H6: a ring of six C atoms with double and single bonds taking turns, 3 of each, and one H on every C.",
+       "resonance": false,
+       "structures": [
+        {
+         "label": "one of the two drawings",
+         "atoms": [
+          {
+           "el": "C",
+           "x": 0.0,
+           "y": 1.0
+          },
+          {
+           "el": "C",
+           "x": 0.87,
+           "y": 0.5
+          },
+          {
+           "el": "C",
+           "x": 0.87,
+           "y": -0.5
+          },
+          {
+           "el": "C",
+           "x": 0.0,
+           "y": -1.0
+          },
+          {
+           "el": "C",
+           "x": -0.87,
+           "y": -0.5
+          },
+          {
+           "el": "C",
+           "x": -0.87,
+           "y": 0.5
+          },
+          {
+           "el": "H",
+           "x": 0.0,
+           "y": 1.9
+          },
+          {
+           "el": "H",
+           "x": 1.65,
+           "y": 0.95
+          },
+          {
+           "el": "H",
+           "x": 1.65,
+           "y": -0.95
+          },
+          {
+           "el": "H",
+           "x": 0.0,
+           "y": -1.9
+          },
+          {
+           "el": "H",
+           "x": -1.65,
+           "y": -0.95
+          },
+          {
+           "el": "H",
+           "x": -1.65,
+           "y": 0.95
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           2
+          ],
+          [
+           0,
+           6,
+           1
+          ],
+          [
+           1,
+           2,
+           1
+          ],
+          [
+           1,
+           7,
+           1
+          ],
+          [
+           2,
+           3,
+           2
+          ],
+          [
+           2,
+           8,
+           1
+          ],
+          [
+           3,
+           4,
+           1
+          ],
+          [
+           3,
+           9,
+           1
+          ],
+          [
+           4,
+           5,
+           2
+          ],
+          [
+           4,
+           10,
+           1
+          ],
+          [
+           5,
+           0,
+           1
+          ],
+          [
+           5,
+           11,
+           1
+          ]
+         ]
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Pairs in the ring: 3 double and 3 single bonds make 6 + 3 = 9",
+      "Equal bonds: 6, so 9 ÷ 6"
+     ],
+     "answer": "1.5, so all six bonds have the same length"
+    },
+    {
+     "q": "In HCOOH, the C=O bond is 120 pm and the C–O bond is 134 pm. In the ion HCOO<sup>−</sup>, both C–O bonds are 125 pm. Explain why.",
+     "figures": [
+      {
+       "type": "lewis",
+       "alt": "The two resonance structures of the formate ion, HCOO−, each in brackets with a 1− charge and joined by a double-headed arrow: carbon bonded to H, with a double bond to one O (two lone pairs) and a single bond to the other O (three lone pairs, formal charge −1). The structures differ only in which O has the double bond.",
+       "resonance": true,
+       "structures": [
+        {
+         "label": "Drawing 1",
+         "atoms": [
+          {
+           "el": "C",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": 0,
+           "y": -1
+          },
+          {
+           "el": "O",
+           "x": -0.87,
+           "y": 0.5,
+           "lp": 2
+          },
+          {
+           "el": "O",
+           "x": 0.87,
+           "y": 0.5,
+           "lp": 3,
+           "charge": "−"
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           2,
+           2
+          ],
+          [
+           0,
+           3,
+           1
+          ]
+         ],
+         "bracket": "−"
+        },
+        {
+         "label": "Drawing 2",
+         "atoms": [
+          {
+           "el": "C",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "H",
+           "x": 0,
+           "y": -1
+          },
+          {
+           "el": "O",
+           "x": -0.87,
+           "y": 0.5,
+           "lp": 3,
+           "charge": "−"
+          },
+          {
+           "el": "O",
+           "x": 0.87,
+           "y": 0.5,
+           "lp": 2
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           2,
+           1
+          ],
+          [
+           0,
+           3,
+           2
+          ]
+         ],
+         "bracket": "−"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "In the ion, the double bond can go to either O: two equal resonance structures",
+      "The extra pair is delocalized. Leave out C–H: each C–O bond has order (2 + 1) ÷ 2 = 1.5"
+     ],
+     "answer": "The ion’s two C–O bonds are identical. Their order is between 1 and 2, so their length is between 120 and 134 pm."
+    }
+   ],
+   "watch": [
+    "Never write that a molecule “switches between” its resonance structures. The only real molecule is the blend.",
+    "Move only electrons, and never change how many there are. If you move an atom, you have drawn a different molecule.",
+    "Draw every resonance structure, each with all its dots."
+   ],
+   "little": [
+    "Two drawings, bond order 1.5: O<sub>3</sub>, SO<sub>2</sub>, NO<sub>2</sub><sup>−</sup>, HCOO<sup>−</sup>, benzene. Three drawings, bond order 1.33: NO<sub>3</sub><sup>−</sup>, CO<sub>3</sub><sup>2−</sup>.",
+    "The places must be equal. In HCOOH, only one O holds an H, so one bond stays short and the other long.",
+    "A delocalized electron is pulled by three or more nuclei, not just two. That makes the molecule more stable (lower in energy).",
+    "On the exam, “species” means any atom, molecule or ion."
+   ],
+   "checks": [
+    0,
+    2,
+    4
+   ]
+  },
+  {
+   "title": "Formal charge: pick the best one",
+   "look": {
+    "figures": [
+     {
+      "type": "lewis",
+      "alt": "Two valid Lewis diagrams of carbon dioxide with 16 electrons and octets on every atom. Diagram A: O=C=O, two lone pairs on each O, every formal charge 0. Diagram B: a triple bond from C to the left O, which has one lone pair and a +1 formal charge, and a single bond to the right O, which has three lone pairs and a −1 formal charge.",
+      "resonance": false,
+      "structures": [
+       {
+        "label": "no formal charges",
+        "atoms": [
+         {
+          "el": "C",
+          "x": 0,
+          "y": 0
+         },
+         {
+          "el": "O",
+          "x": -1,
+          "y": 0,
+          "lp": 2
+         },
+         {
+          "el": "O",
+          "x": 1,
+          "y": 0,
+          "lp": 2
+         }
+        ],
+        "bonds": [
+         [
+          0,
+          1,
+          2
+         ],
+         [
+          0,
+          2,
+          2
+         ]
+        ]
+       },
+       {
+        "label": "+1 and −1",
+        "atoms": [
+         {
+          "el": "C",
+          "x": 0,
+          "y": 0
+         },
+         {
+          "el": "O",
+          "x": -1,
+          "y": 0,
+          "lp": 1,
+          "charge": "+"
+         },
+         {
+          "el": "O",
+          "x": 1,
+          "y": 0,
+          "lp": 3,
+          "charge": "−"
+         }
+        ],
+        "bonds": [
+         [
+          0,
+          1,
+          3
+         ],
+         [
+          0,
+          2,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Both drawings of CO<sub>2</sub> have 16 electrons, with 8 around every atom. Which one is closer to the real molecule? The small + and − are <b>formal charges</b>. The left drawing has none, so it is better. Here is why."
+   },
+   "steps": [
+    "Each atom brings its valence electrons: C brings 4, N 5 and O 6. Now count how many it owns in the drawing.",
+    "We say an atom owns all of its dots (lone-pair electrons) and half of each shared pair. So each line counts as 1 electron.",
+    {
+     "say": "Compare the two numbers. An atom that owns one more than it brought has formal charge −1, because electrons are negative. One fewer gives +1. The table does this for the right drawing.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Formal charges in the right drawing of CO2. Left O: brings 6, owns 2 + 3 = 5, formal charge +1. C: brings 4, owns 0 + 4 = 4, formal charge 0. Right O: brings 6, owns 6 + 1 = 7, formal charge −1.",
+       "headers": [
+        "Atom",
+        "Brings",
+        "Owns (dots + lines)",
+        "Formal charge"
+       ],
+       "rows": [
+        [
+         "O (left)",
+         "6",
+         "2 + 3 = 5",
+         "+1"
+        ],
+        [
+         "C",
+         "4",
+         "0 + 4 = 4",
+         "0"
+        ],
+        [
+         "O (right)",
+         "6",
+         "6 + 1 = 7",
+         "−1"
+        ]
+       ]
+      }
+     ]
+    },
+    "Every electron has one owner. So the formal charges add up to the charge of the whole molecule or ion. Here, +1 + 0 − 1 = 0. If your sum is off, recount.",
+    "Why are small charges better? Opposite charges attract, so pulling a + and a − apart costs energy. Real molecules settle where the energy is low. So the best drawing has the least charge pulled apart.",
+    "In a negative ion, a minus cannot be avoided. Put it on the atom with the higher electronegativity, which pulls electrons harder. Electronegativity rises toward F, so O beats N, and N beats C.",
+    {
+     "say": "Sometimes no drawing is perfect. NO<sub>2</sub> has 5 + 6 + 6 = 17 electrons. That is an odd number, so one electron has no partner. N and O can never have more than 8, so one atom has only 7. It is N, because O pulls electrons harder. (Experiments agree. Formal charge alone would not tell you.) This is a limit of Lewis diagrams.",
+     "figures": [
+      {
+       "type": "lewis",
+       "alt": "The two resonance structures of nitrogen dioxide, NO2, joined by a double-headed arrow. In each, nitrogen carries a single unpaired electron (one dot) and a +1 formal charge and has only 7 electrons; it has a double bond to one oxygen (two lone pairs, formal charge 0) and a single bond to the other (three lone pairs, formal charge −1). The two structures differ only in which oxygen has the double bond.",
+       "resonance": true,
+       "structures": [
+        {
+         "label": "N has 7 electrons",
+         "atoms": [
+          {
+           "el": "N",
+           "x": 0,
+           "y": 0,
+           "dots": 1,
+           "charge": "+"
+          },
+          {
+           "el": "O",
+           "x": -0.87,
+           "y": -0.5,
+           "lp": 2
+          },
+          {
+           "el": "O",
+           "x": 0.87,
+           "y": -0.5,
+           "lp": 3,
+           "charge": "−"
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           2
+          ],
+          [
+           0,
+           2,
+           1
+          ]
+         ]
+        },
+        {
+         "label": "N has 7 electrons",
+         "atoms": [
+          {
+           "el": "N",
+           "x": 0,
+           "y": 0,
+           "dots": 1,
+           "charge": "+"
+          },
+          {
+           "el": "O",
+           "x": -0.87,
+           "y": -0.5,
+           "lp": 3,
+           "charge": "−"
+          },
+          {
+           "el": "O",
+           "x": 0.87,
+           "y": -0.5,
+           "lp": 2
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           0,
+           2,
+           2
+          ]
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Are the drawings equally good, like the two for ozone? Blend them. If not, pick the best one in this order. First, 8 electrons (an octet) around every C, N, O and F, never more. Second, formal charges close to zero. Third, any minus on the atom with the higher electronegativity.",
+    "eqs": [
+     {
+      "eq": "formal charge = valence electrons − dots − lines",
+      "means": "count on that atom only; a double bond is 2 lines"
+     },
+     {
+      "eq": "sum of formal charges = total charge",
+      "means": "0 for a molecule, the ion’s charge for an ion"
+     }
+    ],
+    "forms": [
+     "In exam words: valence electrons − nonbonding electrons − ½(bonding electrons)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Find the formal charges in one drawing of NO<sub>3</sub><sup>−</sup>. N has 4 lines and no dots. One O has 2 lines and 4 dots. The other two each have 1 line and 6 dots.",
+     "steps": [
+      "N: 5 − 0 − 4 = +1",
+      "O with 2 lines: 6 − 4 − 2 = 0",
+      "O with 1 line: 6 − 6 − 1 = −1",
+      "Check the sum: +1 + 0 − 1 − 1 = −1, the ion’s charge"
+     ],
+     "answer": "+1 on N; 0, −1 and −1 on the O atoms"
+    },
+    {
+     "q": "All three drawings of the ion OCN<sup>−</sup> have full octets. Which one is best?",
+     "figures": [
+      {
+       "type": "lewis",
+       "alt": "Three Lewis diagrams of the cyanate ion, OCN−, atom order O–C–N, each in brackets with a 1− charge. X: O=C=N with two lone pairs on O (formal charge 0), C with formal charge 0 and two lone pairs on N (formal charge −1). Y: O≡C–N with one lone pair on O (formal charge +1) and three lone pairs on N (formal charge −2). Z: O–C≡N with three lone pairs on O (formal charge −1) and one lone pair on N (formal charge 0). Carbon has no lone pairs and formal charge 0 in all three.",
+       "resonance": false,
+       "structures": [
+        {
+         "label": "X",
+         "atoms": [
+          {
+           "el": "O",
+           "x": -1,
+           "y": 0,
+           "lp": 2
+          },
+          {
+           "el": "C",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "N",
+           "x": 1,
+           "y": 0,
+           "lp": 2,
+           "charge": "−"
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           2
+          ],
+          [
+           1,
+           2,
+           2
+          ]
+         ],
+         "bracket": "−"
+        },
+        {
+         "label": "Y",
+         "atoms": [
+          {
+           "el": "O",
+           "x": -1,
+           "y": 0,
+           "lp": 1,
+           "charge": "+"
+          },
+          {
+           "el": "C",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "N",
+           "x": 1,
+           "y": 0,
+           "lp": 3,
+           "charge": "2−"
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           3
+          ],
+          [
+           1,
+           2,
+           1
+          ]
+         ],
+         "bracket": "−"
+        },
+        {
+         "label": "Z",
+         "atoms": [
+          {
+           "el": "O",
+           "x": -1,
+           "y": 0,
+           "lp": 3,
+           "charge": "−"
+          },
+          {
+           "el": "C",
+           "x": 0,
+           "y": 0
+          },
+          {
+           "el": "N",
+           "x": 1,
+           "y": 0,
+           "lp": 1
+          }
+         ],
+         "bonds": [
+          [
+           0,
+           1,
+           1
+          ],
+          [
+           1,
+           2,
+           3
+          ]
+         ],
+         "bracket": "−"
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Y has +1 and −2, the biggest charges, so it is out",
+      "X has one −1, on N. Z has one −1, on O",
+      "O has the higher electronegativity, so O should have the minus"
+     ],
+     "answer": "Z"
+    }
+   ],
+   "watch": [
+    "Subtract the lines, not the electrons in them. N in NH<sub>4</sub><sup>+</sup> has 4 lines: 5 − 4 = +1, not 5 − 8.",
+    "Formal charge is not the real charge on an atom. It is a score for one drawing, as if every pair were shared evenly."
+   ],
+   "little": [
+    "With 8 around every atom: N with 4 lines is +1. O with 1 line is −1. O with 3 lines is +1.",
+    "Formal charge can also pick the middle atom. N<sub>2</sub>O is N–N–O. In N=O=N, the O would be 6 − 4 = +2.",
+    "Another limit: the drawing O=O shows only pairs. But a magnet pulls on liquid oxygen, and that takes unpaired electrons."
+   ],
+   "checks": [
+    1,
+    3,
+    6
+   ]
+  }
+ ],
+ "covers": {
+  "2.6.A.1": [
+   "You draw both, with a double arrow (↔) between them. These are <b>resonance structures</b>",
+   "Every ozone molecule is the same blend, all the time",
+   "Their order is between 1 and 2, so their length is between 120 and 134 pm"
+  ],
+  "2.6.A.2": [
+   "pick the best one in this order. First, 8 electrons (an octet) around every C, N, O and F, never more. Second, formal charges close to zero. Third, any minus on the atom with the higher electronegativity"
+  ],
+  "2.6.A.3": [
+   "That is an odd number, so one electron has no partner",
+   "This is a limit of Lewis diagrams"
+  ]
+ }
+}

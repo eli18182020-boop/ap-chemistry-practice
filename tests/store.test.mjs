@@ -275,6 +275,24 @@ for (const who of [{ isOwner: true, canEdit: true }, { isOwner: false, canEdit: 
   r = await S2.readSure('learn')
   ok(r.sure && r.value.v === 1, 'readSure in local mode reads this browser, for certain')
 }
+// 13. fresh(): what is saved now, past this page's own copy (another tab or device may have saved since)
+{
+  const key = 'data/users/u1/learn', data = { [key]: { json: JSON.stringify({ n: 1 }), at: 1 } }, beh = {}, f = fakeDb(data, beh), S = load(fakeLs(), f.claude)
+  ok(!(await S.fresh('learn')).sure, 'fresh: not sure before the store is open')
+  await S.open(['state']); await S.load('learn')
+  data[key] = { json: JSON.stringify({ n: 2 }), at: 2 }
+  let r = await S.fresh('learn')
+  ok(r.sure && r.value.n === 2 && (await S.load('learn')).value.n === 1, 'fresh: reads the database again; this page\'s own copy is left as it was')
+  r = await S.fresh('recall')
+  ok(r.sure && r.value === null, 'fresh: a document that does not exist is null and sure')
+  beh.failGets = true
+  r = await S.fresh('learn')
+  ok(!r.sure && r.value === null && f.log.sets.length === 0, 'fresh: a failed read is not sure, and nothing is ever written')
+  const ls = fakeLs({ 'apchem-final.learn': JSON.stringify({ n: 1 }) }), S2 = load(ls)
+  await S2.open(['state']); await S2.load('learn')
+  ls.setItem('apchem-final.learn', JSON.stringify({ n: 3 }))
+  ok((await S2.fresh('learn')).value.n === 3, 'fresh in local mode reads what another tab saved in this browser')
+}
 // 8. a database that never answers falls back after the timeout (slow test)
 if (process.argv.includes('--slow')) {
   const ls = fakeLs({ 'apchem-final.state': JSON.stringify({ keep: 1 }) }), f = fakeDb({}, { hang: true }), S = load(ls, f.claude)

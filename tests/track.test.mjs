@@ -273,5 +273,20 @@ ok(J(T.LABELS) === J({ new: 'Not started', studied: 'Lesson read', practising: '
   ok(per < 15, 'course() for 91 topics and 150 tests takes ' + per.toFixed(2) + ' ms')
 }
 
+// a topic with a quick lesson (App.Learn.stateOf decides what counts): 3 of 3 right there is enough, and earlier answers in the full
+// lesson keep what they earned
+{
+  const LE = App.Learn, idx = LE.normIndex({ lessons: [{ topic: '4.1', minutes: 35, checks: 7, quick: { minutes: 10, parts: [{ minutes: 10, checks: [0, 2, 5] }] } }] }), o = LE.lessonMap(idx)['4.1'], N = null
+  const run = (a, r, done, practice) => { const st = fresh(); for (let i = 0; i < practice; i++) answer(st, '4.1', true); const p = LE.normalize({ done: done ? { '4.1': 1 } : {}, opened: { '4.1': 1 }, checks: { '4.1': { a, r, at: 1 } } }); return track(st, { '4.1': LE.stateOf(p, '4.1', o, null) }).byTopic['4.1'] }
+  let t = run([1, N, 0, N, N, 2, N], [true, N, true, N, N, true, N], true, 2)
+  ok(t.status === 'learned' && t.why === 'Lesson done, quick checks 3 of 3 · 2 of 2 right', 'quick lesson done, 3 of 3 right and 2 of 2 in practice: learned (' + t.why + ')')
+  t = run([1, N, 0, N, N, 2, N], [true, N, true, N, N, true, N], false, 0)
+  ok(t.status === 'studied' && t.why === 'Quick checks 3 of 3 · no practice yet', 'its checks alone: lesson read (' + t.why + ')')
+  t = run([1, 1, 0, 1, 1, 2, N], [true, true, true, true, true, true, N], true, 2)
+  ok(t.status === 'learned' && J(t.checks) === J({ right: 6, total: 6, answered: 6 }), 'learned from 6 of the full lesson\'s 7 checks before quick lessons: still learned')
+  t = run([N, 1, N, 1, N, N, N], [N, true, N, false, N, N, N], false, 0)
+  ok(t.status === 'new' && J(t.checks) === J({ right: 1, total: 5, answered: 2 }), 'other checks answered count beside the quick lesson\'s own: ' + J(t.checks))
+}
+
 console.log(fails ? fails + ' of ' + checks + ' track checks FAILED' : 'All ' + checks + ' track checks passed.')
 process.exit(fails ? 1 : 0)

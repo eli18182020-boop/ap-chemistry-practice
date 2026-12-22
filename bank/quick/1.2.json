@@ -1,0 +1,258 @@
+{
+ "kind": "quick",
+ "topic": "1.2",
+ "big": "A mass spectrum counts how many atoms of an element have each mass, and the periodic table gives their average.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "A box of 20 chlorine atoms, all the same size. 15 are marked 35 and 5 are marked 37.",
+      "atoms": {
+       "A": {
+        "label": "35",
+        "size": 0.85,
+        "tone": 1
+       },
+       "B": {
+        "label": "37",
+        "size": 0.85,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "20 chlorine atoms",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 15
+         },
+         {
+          "mol": [
+           "B"
+          ],
+          "n": 5
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "massspec",
+      "alt": "Mass spectrum of chlorine. A tall peak at 35 amu, 75.8 percent, and a short peak at 37 amu, 24.2 percent.",
+      "peaks": [
+       {
+        "mz": 35,
+        "pct": 75.8
+       },
+       {
+        "mz": 37,
+        "pct": 24.2
+       }
+      ],
+      "showPct": true,
+      "decimals": 1,
+      "yLabel": "Relative abundance (%)"
+     }
+    ],
+    "say": "The box holds 20 chlorine atoms. 15 of them weigh about 35 amu and 5 weigh about 37 amu. The graph, a <b>mass spectrum</b>, says the same thing with bars: about 3 out of 4 chlorine atoms are the lighter kind."
+   },
+   "steps": [
+    "Every chlorine atom has 17 <b>protons</b> in its center, the <b>nucleus</b>. That count is the <b>atomic number</b>, and it is what makes the atom chlorine.",
+    "The nucleus also holds <b>neutrons</b>, and their number can differ. Atoms of one element with different numbers of neutrons are called <b>isotopes</b>.",
+    {
+     "say": "A proton and a neutron each weigh about 1 amu. Electrons weigh almost nothing. So protons + neutrons tells you roughly what the atom weighs. That whole number is the <b>mass number</b>. It goes after the name: Cl-35, or chlorine-35.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Two kinds of chlorine. Cl-35: 17 protons, 18 neutrons, mass number 35. Cl-37: 17 protons, 20 neutrons, mass number 37.",
+       "headers": [
+        "Isotope",
+        "Protons",
+        "Neutrons",
+        "Mass number"
+       ],
+       "rows": [
+        [
+         "Cl-35",
+         "17",
+         "18",
+         "35"
+        ],
+        [
+         "Cl-37",
+         "17",
+         "20",
+         "37"
+        ]
+       ]
+      }
+     ]
+    },
+    "A <b>mass spectrometer</b> sorts the atoms. First it knocks one electron off each. Electrons are negative, so what is left is a 1+ <b>ion</b>. Now a magnet can bend its path.",
+    "Light ions are easier to turn, so they bend more. That sorts the ions by mass. Then the machine counts how many there are of each mass.",
+    "So each peak on the graph is one isotope. Where it stands on the x-axis is its mass. How tall it is shows how common it is, its <b>relative abundance</b>.",
+    "Now find the average atom. Out of 1000 chlorine atoms, 758 are Cl-35 (75.8%) and 242 are Cl-37 (24.2%). Measured closely, they are 34.97 and 36.97 amu each. All 1000 weigh 35,454 amu. Divide by 1000 and you get 35.45 amu, the number on the periodic table.",
+    {
+     "say": "Why not 36, halfway between? Most of the atoms are the light kind, and they pull the average toward 35. The graph shows the average for any mix. More Cl-37 moves you up the line. Natural chlorine is point P.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Average mass of chlorine against the percent that is Cl-37: a straight line from 34.97 amu at 0 percent to 36.97 amu at 100 percent. Point P marks natural chlorine at 24.2 percent and 35.45 amu.",
+       "xLabel": "Percent Cl-37",
+       "yLabel": "Average mass (amu)",
+       "x": {
+        "min": 0,
+        "max": 100,
+        "ticks": [
+         0,
+         25,
+         50,
+         75,
+         100
+        ]
+       },
+       "y": {
+        "min": 34.5,
+        "max": 37.5,
+        "ticks": [
+         34.5,
+         35,
+         35.5,
+         36,
+         36.5,
+         37,
+         37.5
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           34.97
+          ],
+          [
+           100,
+           36.97
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 24.2,
+         "y": 35.45,
+         "text": "P"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Dividing by 1000 turned the counts 758 and 242 into the fractions 0.758 and 0.242. So you can skip the 1000 atoms. Multiply each mass by its fraction, then add. This is a <b>weighted average</b>: common isotopes count more.",
+    "eqs": [
+     {
+      "eq": "average atomic mass = m<sub>1</sub>f<sub>1</sub> + m<sub>2</sub>f<sub>2</sub> + …",
+      "means": "m = mass of an isotope in amu, f = the fraction of atoms that are that isotope; 1 and 2 just label the isotopes. Chlorine: 34.97(0.758) + 36.97(0.242) = 35.45 amu"
+     }
+    ],
+    "forms": [
+     "Fraction from a percent: f = percent ÷ 100",
+     "Fraction from peak heights: f = height ÷ sum of all the heights",
+     "Two isotopes, unknown fraction x: m<sub>1</sub>x + m<sub>2</sub>(1 − x) = average",
+     "Neutrons = mass number − protons"
+    ]
+   },
+   "setups": [
+    {
+     "q": "This is the mass spectrum of a pure element. Which element is it?",
+     "figures": [
+      {
+       "type": "massspec",
+       "alt": "Mass spectrum with three peaks: 24 amu at 79.0 percent, 25 amu at 10.0 percent and 26 amu at 11.0 percent.",
+       "peaks": [
+        {
+         "mz": 24,
+         "pct": 79.0
+        },
+        {
+         "mz": 25,
+         "pct": 10.0
+        },
+        {
+         "mz": 26,
+         "pct": 11.0
+        }
+       ],
+       "showPct": true,
+       "decimals": 1,
+       "yLabel": "Relative abundance (%)"
+      }
+     ],
+     "steps": [
+      "Each mass × its fraction: (0.790)(24) + (0.100)(25) + (0.110)(26) = 24.3 amu",
+      "Find that atomic mass on the periodic table."
+     ],
+     "answer": "Magnesium, Mg (24.30 amu)"
+    },
+    {
+     "q": "Gallium has two isotopes, 68.93 amu and 70.92 amu. Its average is 69.72 amu. What percent is the lighter one?",
+     "steps": [
+      "Let x = fraction of the lighter one. Fractions add up to 1, so the other is 1 − x.",
+      "68.93x + 70.92(1 − x) = 69.72",
+      "Open the parentheses: 68.93x + 70.92 − 70.92x = 69.72",
+      "Collect the x terms: 1.99x = 70.92 − 69.72 = 1.20",
+      "x = 1.20/1.99 = 0.603"
+     ],
+     "answer": "60.3% (makes sense: the average is closer to 68.93)"
+    },
+    {
+     "q": "Some graphs set the tallest peak to 100. Bromine then has 100 at 79 amu and 97.3 at 81 amu. What percent is Br-79?",
+     "steps": [
+      "Add the heights: 100 + 97.3 = 197.3",
+      "Its share is 100/197.3"
+     ],
+     "answer": "50.7%"
+    }
+   ],
+   "watch": [
+    "The x-axis is mass, not atomic number. A peak at 28 amu is not element 28. It is silicon, element 14.",
+    "The tallest peak is not the atomic mass. Every peak goes into the average.",
+    "Check that your fractions add up to 1 before you multiply. Use 0.758, not 75.8."
+   ],
+   "little": [
+    "The average always lies between the lightest and heaviest isotope. With two isotopes, it sits closer to the more common one.",
+    "No chlorine atom weighs 35.45 amu. That is only the average.",
+    "Change the mix of isotopes and the peaks stay put, but their heights change. More of the light isotope makes the average drop.",
+    "Isotopes of an element react in nearly the same way. Reactions depend on electrons, and isotopes have the same number of those.",
+    "Count the peaks to count the isotopes. Fluorine and sodium have one natural isotope, so one peak.",
+    "The x-axis may say m/z, which is mass ÷ charge. The ions are 1+, so m/z is just the mass."
+   ],
+   "checks": [
+    2,
+    4,
+    5,
+    0
+   ]
+  }
+ ],
+ "covers": {
+  "1.2.A.1": [
+   "each peak on the graph is one isotope",
+   "Where it stands on the x-axis is its mass. How tall it is shows how common it is, its relative abundance"
+  ],
+  "1.2.A.2": [
+   "Multiply each mass by its fraction, then add. This is a weighted average",
+   "f = height ÷ sum of all the heights"
+  ]
+ }
+}

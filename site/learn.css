@@ -1,5 +1,6 @@
 /* learn.css: styles for the Learn tab only (learn.js). Use the variables and components in styles.css (.card, .btn, .chip, .choice, .disclose).
    Every rule is scoped under the tab's page class (.learn) or its own ln- class names, so tabs never affect each other.
+   A quick lesson (#learn-<topic>) is .ln-quick, its own pieces are .ln-qk-*; the full lesson (#learn-<topic>-full) is the rest.
    This file uses only the existing colour tokens (light and both dark-mode blocks are in styles.css), so it needs no dark-mode values
    of its own. No sideways scroll at 390 px or 320 px: long equations, figures and tables scroll inside their own box.
    The print block at the end prints one lesson cleanly in light colours, with every step, setup, result and rationale shown. */
@@ -234,8 +235,77 @@
 .learn .ln-end-note { margin-top: 10px; }
 .learn .ln-soon { display: grid; gap: 8px; border-left: 4px solid var(--warn); }
 
+/* the link between the two lessons of a topic, under the title: "Go deeper: full lesson" and "Quick lesson (about 10 min)" */
+.learn .ln-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; margin-top: 4px; font-size: .94rem; }
+.learn .ln-switch a { display: inline-flex; align-items: center; gap: 5px; padding: 3px 0; font-weight: 500; }
+.learn .ln-fallback { margin-bottom: 18px; }
+
+/* ---------- a quick lesson: one calm column, the big idea first, no box inside a box ---------- */
+.learn.ln-quick-page { max-width: 860px; }
+.learn .ln-h1-part { display: block; margin-top: 4px; font-size: 1.12rem; line-height: 1.35; font-weight: 600; letter-spacing: 0; color: var(--ink-2); }
+.learn .ln-quick .ln-part { margin-top: 40px; }
+.learn .ln-quick .ln-part > h2 { font-size: 1.3rem; margin-bottom: 14px; }
+.learn .ln-quick .ln-body { font-size: 1.08rem; line-height: 1.6; max-width: 66ch; }
+.learn .ln-quick .figs { margin: 0; }
+.learn .ln-quick .ln-part.ln-big { margin-top: 0; padding: 18px clamp(16px, 3vw, 26px) 20px; border-left: 5px solid var(--accent); }
+.learn .ln-quick .ln-big > h2 { font-size: 1rem; color: var(--accent); margin-bottom: 6px; }
+.learn .ln-big-text { font-family: var(--font-read); font-size: clamp(1.2rem, 1.1rem + .6vw, 1.42rem); line-height: 1.45; text-wrap: pretty; }
+
+/* the parts of a big topic */
+.learn .ln-parts { margin-top: 22px; }
+.learn .ln-parts-now { font-size: .88rem; font-weight: 600; color: var(--ink-2); margin-bottom: 6px; }
+.learn .ln-parts ol { list-style: none; padding: 0; display: flex; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.learn .ln-parts li { flex: 1 1 0; min-width: 0; display: grid; }
+.learn .ln-parts li + li { border-left: 1px solid var(--line); }
+.learn .ln-parts a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 10px; padding: 10px 14px; color: var(--ink); text-decoration: none; line-height: 1.3; }
+.learn .ln-parts a:hover { background: var(--surface-2); }
+.learn .ln-parts a:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.learn .ln-parts a[aria-current] { background: var(--accent-soft); font-weight: 600; box-shadow: inset 0 -3px 0 var(--accent); }
+.learn .ln-parts a[aria-current]:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+.learn .ln-parts-n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--ink-2); font-size: .84rem; font-weight: 600; color: var(--ink-2); }
+.learn .ln-parts a[aria-current] .ln-parts-n { border-color: var(--accent); color: var(--accent); }
+.learn .ln-parts .ln-parts-n.is-done { border-color: var(--good); color: var(--good); background: var(--good-soft); }
+.learn .ln-parts .fine { font-weight: 400; }
+
+/* the steps: a number, the text, and its picture under it at its full size (squeezed beside the text, a graph's numbers were under 8 px) */
+.learn .ln-qk-look { display: grid; gap: 14px; }
+.learn .ln-qk-steps { list-style: none; padding: 0; counter-reset: qk; display: grid; gap: 22px; }
+.learn .ln-qk-steps > li { counter-increment: qk; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 12px 14px; align-items: start; }
+.learn .ln-qk-steps > li::before { content: counter(qk); display: grid; place-items: center; width: 32px; height: 32px; margin-top: -2px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+.learn .ln-qk-steps .figs { grid-column: 2; }
+
+/* the equations, their other forms, and the worked problems */
+.learn .ln-qk-eq { margin-top: 14px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-align: center; overflow-x: auto; }
+.learn .ln-qk-eq .ln-eq-big { padding: 0; font-size: clamp(1.35rem, 1.2rem + 1vw, 1.75rem); }
+.learn .ln-qk-means { margin: 6px auto 0; max-width: 62ch; color: var(--ink-2); line-height: 1.5; text-wrap: balance; }
+.learn .ln-qk-list { font-family: var(--font-read); font-size: 1.04rem; line-height: 1.55; gap: 9px; max-width: 68ch; }
+.learn .ln-qk-list li::marker { color: var(--accent); }
+.learn .ln-qk-forms { margin-top: 14px; }
+.learn .ln-qk-setup + .ln-qk-setup { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--line); }
+.learn .ln-qk-setup > h3 { font-weight: 600; }
+.learn .ln-qk-setup .figs { margin-top: 12px; }
+.learn .ln-qk-work { list-style: none; padding: 0; margin-top: 10px; display: grid; gap: 6px; font-family: var(--font-read); font-size: 1.06rem; line-height: 1.55; }
+.learn .ln-qk-setup .ln-answer { margin-top: 10px; font-size: 1.08rem; font-weight: 600; width: fit-content; max-width: 100%; }
+.learn .ln-qk-setup .ln-answer b { color: var(--good); }
+.learn .ln-watch .ln-qk-list { border-left: 4px solid var(--warn); background: var(--warn-soft); border-radius: 0 9px 9px 0; padding: 12px 16px 12px 2.2em; max-width: none; }
+.learn .ln-watch .ln-qk-list li::marker { color: var(--warn); }
+.learn .ln-deeper { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.learn .ln-deeper .fine { flex: 1 1 240px; }
+.learn .ln-next-part { white-space: normal; text-align: left; max-width: 100%; }
+.learn .ln-cont-part { font-size: .94rem; }
+
 /* ---------- phones ---------- */
 @media (max-width: 640px) {
+  /* the big idea belongs on the first screen: the unit is in the line above the title, the tracker's status is a chip */
+  .learn.ln-quick-page .ln-meta > .chip-accent:first-child, .learn.ln-quick-page .ln-hero .ln-track-why { display: none; }
+  .learn .ln-parts ol { display: grid; }
+  .learn .ln-parts li + li { border-left: 0; border-top: 1px solid var(--line); }
+  .learn .ln-parts a[aria-current] { box-shadow: inset 4px 0 0 var(--accent); }
+  .learn .ln-quick .ln-part { margin-top: 34px; }
+  .learn .ln-quick .ln-body { font-size: 1.04rem; }
+  .learn .ln-qk-steps > li { grid-template-columns: 28px minmax(0, 1fr); gap: 10px 12px; }
+  .learn .ln-qk-steps > li::before { width: 28px; height: 28px; font-size: .92rem; margin-top: -1px; }
+  .learn .ln-qk-steps .figs { grid-column: 1 / -1; } /* a picture gets the whole width of the phone */
   .learn .ln-body { font-size: 1rem; }
   .learn .ln-unit-head .unit-sym { width: 40px; height: 40px; font-size: 1rem; }
   .learn .ln-term { grid-template-columns: minmax(0, 1fr); gap: 2px; }
@@ -269,7 +339,7 @@
   body[data-view="learn"] #layers, body[data-view="learn"] #toasts { display: none !important; }
   .learn.page { max-width: none; padding: 0; }
   .learn .ln-toc-wrap, .learn .ln-pager, .learn .ln-acts, .learn .ln-ex-acts, .learn .ln-su-acts, .learn .ln-check-acts, .learn .ln-score-row .btn,
-  .learn .ln-try, .learn .ln-su-note, .learn .ln-checks-note, .learn .ln-end-note, .learn .ln-continue .btn, .learn .ln-unit-acts .btn { display: none !important; }
+  .learn .ln-switch, .learn .ln-parts, .learn .ln-deeper, .learn .ln-fallback, .learn .ln-try, .learn .ln-su-note, .learn .ln-checks-note, .learn .ln-end-note, .learn .ln-continue .btn, .learn .ln-unit-acts .btn { display: none !important; }
   .learn .ln-layout { display: block; }
   /* every step, answer, setup, result and rationale is printed */
   .learn .ln-steps, .learn .ln-step[hidden], .learn .ln-answer[hidden], .learn .ln-su-setup[hidden], .learn .ln-why[hidden] { display: block !important; }
@@ -281,9 +351,9 @@
   .learn .card, .learn .ln-ex, .learn .ln-eqc, .learn .ln-check { box-shadow: none; }
   .learn .ln-body, .learn .ln-list, .learn .ln-hook, .learn .ln-eq-sub, .learn .ln-eqwhy, .learn .ln-terms, .learn .ln-mistakes, .learn .ln-callout, .learn .ln-steps, .learn .ln-answer { max-width: none; }
   .learn h2, .learn h3, .learn h4, .learn .ln-qhead, .learn .ln-callout-h { break-after: avoid; }
-  .learn .ln-callout, .learn .ln-mistakes li, .learn .ln-setup, .learn .ln-term, .learn .ln-why li, .learn .fig, .learn .ln-eq-big-wrap { break-inside: avoid; }
+  .learn .ln-callout, .learn .ln-mistakes li, .learn .ln-setup, .learn .ln-term, .learn .ln-why li, .learn .fig, .learn .ln-eq-big-wrap, .learn .ln-qk-eq, .learn .ln-qk-setup, .learn .ln-qk-steps > li { break-inside: avoid; }
   .learn .ln-callout, .learn .ln-eqwhy, .learn .ln-wrong, .learn .ln-su-result, .learn .ln-answer, .learn .ln-fb, .learn .chip, .learn .choice, .learn .ln-mark,
-  .learn .ln-bar, .learn .ln-eq-big-wrap, .learn .ln-forms li, .learn .ln-su-math { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .learn .ln-bar, .learn .ln-eq-big-wrap, .learn .ln-forms li, .learn .ln-su-math, .learn .ln-qk-steps > li::before, .learn .ln-watch .ln-qk-list { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .learn a { color: inherit; text-decoration: none; }
   .learn .site-foot { margin-top: 24px; }
   .learn .site-foot .fine + .fine { display: none; }

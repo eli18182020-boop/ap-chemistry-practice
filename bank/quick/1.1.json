@@ -1,0 +1,298 @@
+{
+ "kind": "quick",
+ "topic": "1.1",
+ "big": "You can count atoms by weighing them, once you know what one big group of them weighs.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes with 6 atoms each, standing for 1 mole of atoms. Helium, small atoms: 4.00 g. Carbon, medium atoms: 12.01 g. Iron, large atoms: 55.85 g.",
+      "atoms": {
+       "He": {
+        "label": "He",
+        "size": 0.6,
+        "tone": 1
+       },
+       "C": {
+        "label": "C",
+        "size": 0.85,
+        "tone": 2
+       },
+       "Fe": {
+        "label": "Fe",
+        "size": 1.25,
+        "tone": 3
+       }
+      },
+      "boxes": [
+       {
+        "title": "Helium: 4.00 g",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "He"
+          ],
+          "n": 6
+         }
+        ]
+       },
+       {
+        "title": "Carbon: 12.01 g",
+        "layout": "solid",
+        "items": [
+         {
+          "mol": [
+           "C"
+          ],
+          "n": 6
+         }
+        ]
+       },
+       {
+        "title": "Iron: 55.85 g",
+        "layout": "solid",
+        "items": [
+         {
+          "mol": [
+           "Fe"
+          ],
+          "n": 6
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Each box holds the same huge number of atoms, called a <b>mole</b> (only 6 are drawn). The atoms are not equally heavy, so the boxes are not either. Know what a full box weighs, and a scale can count for you."
+   },
+   "steps": [
+    "Particles react by number: 2 H<sub>2</sub> molecules react with 1 O<sub>2</sub> molecule. But nobody can count atoms in a lab. They are far too small. You can only weigh them.",
+    "Banks do not count pennies. They weigh the bag. One penny is 2.50 g. A 1000 g bag holds 1000 ÷ 2.50 = 400 pennies. We count atoms the same way.",
+    "One atom is too light for any lab scale, so we count in huge groups. A dozen is 12 things. A mole (mol) is 6.022 × 10<sup>23</sup> things. That number is <b>Avogadro’s number</b> (N<sub>A</sub>).",
+    "The mass of one atom gets its own tiny unit, the <b>amu</b> (atomic mass unit). The mole was picked to match it: 6.022 × 10<sup>23</sup> amu makes 1 gram.",
+    {
+     "say": "So the numbers match. One average carbon atom is 12.01 amu. A mole of them is 12.01 × 6.022 × 10<sup>23</sup> amu, and that is 12.01 grams.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "One particle in amu and one mole in grams. Carbon atom: 12.01 amu and 12.01 g. Iron atom: 55.85 amu and 55.85 g. Water molecule: 18.02 amu and 18.02 g. The numbers match.",
+       "headers": [
+        "Particle",
+        "One of them",
+        "One mole"
+       ],
+       "rows": [
+        [
+         "C atom",
+         "12.01 amu",
+         "12.01 g"
+        ],
+        [
+         "Fe atom",
+         "55.85 amu",
+         "55.85 g"
+        ],
+        [
+         "H<sub>2</sub>O molecule",
+         "18.02 amu",
+         "18.02 g"
+        ]
+       ]
+      }
+     ]
+    },
+    "The mass of one mole is the <b>molar mass</b> (M). Carbon’s is 12.01 g/mol: 12.01 grams in each mole. Find it in carbon’s box on the periodic table. It is the decimal number, not the 6.",
+    {
+     "say": "The small numbers in a formula are <b>subscripts</b>. They count atoms. One CO<sub>2</sub> has 1 C and 2 O. So 1 mole of CO<sub>2</sub> has 1 mole of C atoms and 2 moles of O atoms.",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "Four carbon dioxide molecules. Each has one carbon atom and two oxygen atoms, so there are 4 carbon atoms and 8 oxygen atoms.",
+       "atoms": {
+        "C": {
+         "label": "C",
+         "size": 0.9,
+         "tone": 2
+        },
+        "O": {
+         "label": "O",
+         "size": 0.85,
+         "tone": 4
+        }
+       },
+       "boxes": [
+        {
+         "title": "4 CO<sub>2</sub>: 4 C and 8 O",
+         "layout": "gas",
+         "items": [
+          {
+           "mol": [
+            "C",
+            "O",
+            "O"
+           ],
+           "n": 4,
+           "shape": "linear"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "For a compound, add up its atoms. H<sub>2</sub>O is 2(1.008) + 16.00 = 18.02 g/mol. Plot mass against moles and M is the slope. CO<sub>2</sub> is heavier (44.01 g/mol), so its line is steeper.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Mass against moles. Water is a straight line from zero to 54.1 g at 3 mol. Carbon dioxide is a steeper straight line from zero to 132.0 g at 3 mol.",
+       "xLabel": "Moles",
+       "yLabel": "Mass (g)",
+       "x": {
+        "min": 0,
+        "max": 3,
+        "ticks": [
+         0,
+         1,
+         2,
+         3
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 150,
+        "ticks": [
+         0,
+         50,
+         100,
+         150
+        ]
+       },
+       "series": [
+        {
+         "name": "H<sub>2</sub>O",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           3,
+           54.06
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "CO<sub>2</sub>",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           3,
+           132.03
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "grid": true
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Think of the pennies again: total mass ÷ mass of one penny = number of pennies. Now each “penny” is a whole mole, and it weighs M grams. To go from moles to particles, multiply by N<sub>A</sub>.",
+    "eqs": [
+     {
+      "eq": "n = m/M",
+      "means": "n = moles, m = mass in grams, M = molar mass in g/mol"
+     },
+     {
+      "eq": "N = n × N<sub>A</sub>",
+      "means": "N = number of particles, N<sub>A</sub> = 6.022 × 10<sup>23</sup> per mole"
+     }
+    ],
+    "forms": [
+     "Find mass: m = nM",
+     "Find molar mass: M = m/n",
+     "Find moles from a count: n = N/N<sub>A</sub>",
+     "Find one particle’s mass in grams: M/N<sub>A</sub>",
+     "Find moles of one kind of atom: n × its subscript"
+    ]
+   },
+   "setups": [
+    {
+     "q": "How many molecules are in 9.01 g of water?",
+     "steps": [
+      "Grams to moles: 9.01 g × (1 mol / 18.02 g) = 0.500 mol. The grams cancel.",
+      "Moles to molecules: 0.500 mol × (6.022 × 10<sup>23</sup> / 1 mol). The moles cancel."
+     ],
+     "answer": "3.01 × 10<sup>23</sup> molecules"
+    },
+    {
+     "q": "How many oxygen atoms are in 3.90 g of Al(OH)<sub>3</sub>?",
+     "steps": [
+      "The 3 multiplies everything in the parentheses: M = 26.98 + 3(16.00) + 3(1.008) = 78.00 g/mol",
+      "n = 3.90/78.00 = 0.0500 mol of Al(OH)<sub>3</sub>",
+      "3 O in each: 0.0500 × 3 = 0.150 mol of O atoms",
+      "0.150 × 6.022 × 10<sup>23</sup>"
+     ],
+     "answer": "9.03 × 10<sup>22</sup> O atoms"
+    },
+    {
+     "q": "Which has more atoms: 10.0 g of Ne or 10.0 g of C<sub>2</sub>H<sub>6</sub>?",
+     "steps": [
+      "Ne: 10.0/20.18 = 0.496 mol of single atoms",
+      "C<sub>2</sub>H<sub>6</sub>: 10.0/30.07 = 0.333 mol of molecules, with 2 + 6 = 8 atoms each",
+      "0.333 × 8 = 2.66 mol of atoms"
+     ],
+     "answer": "C<sub>2</sub>H<sub>6</sub> (fewer particles, but more atoms)"
+    }
+   ],
+   "watch": [
+    "Never jump from grams to particles. Go grams → moles → particles.",
+    "Are you counting molecules, or the atoms in them? For one kind of atom, multiply by its subscript. For all the atoms, add them up first: H<sub>2</sub>O has 2 + 1 = 3.",
+    "Oxygen gas is O<sub>2</sub>: 32.00 g/mol, not 16.00. The same goes for H<sub>2</sub>, N<sub>2</sub>, F<sub>2</sub>, Cl<sub>2</sub>, Br<sub>2</sub> and I<sub>2</sub>."
+   ],
+   "little": [
+    "Equal moles means equal numbers of particles, even when the masses differ.",
+    "With equal grams, the lighter particle wins: a smaller M gives more moles.",
+    "An <b>ion</b> has a charge because it lost or gained electrons. Na<sup>+</sup> lost one. Cl<sup>−</sup>, called chloride, gained one.",
+    "Electrons weigh almost nothing, so an ion has about the same molar mass as its atom.",
+    "NaCl is made of ions, not molecules. We count its <b>formula units</b>: one Na<sup>+</sup> with one Cl<sup>−</sup>.",
+    "You can count ions too. Each MgF<sub>2</sub> has 1 Mg<sup>2+</sup> and 2 F<sup>−</sup>, so 1 mol of MgF<sub>2</sub> has 2 mol of F<sup>−</sup>.",
+    "The dot in CuSO<sub>4</sub>·5H<sub>2</sub>O means 5 waters come with each CuSO<sub>4</sub>. Add their mass too.",
+    "Your measured numbers set the significant figures. Subscripts are exact counts."
+   ],
+   "checks": [
+    1,
+    3,
+    4,
+    0
+   ]
+  }
+ ],
+ "covers": {
+  "1.1.A.1": [
+   "nobody can count atoms in a lab",
+   "You can only weigh them",
+   "We count atoms the same way"
+  ],
+  "1.1.A.2": [
+   "A mole (mol) is 6.022 × 10<sup>23</sup> things",
+   "To go from moles to particles, multiply by N<sub>A</sub>",
+   "We count its formula units"
+  ],
+  "1.1.A.3": [
+   "6.022 × 10<sup>23</sup> amu makes 1 gram",
+   "One average carbon atom is 12.01 amu. A mole of them is 12.01 × 6.022 × 10<sup>23</sup> amu, and that is 12.01 grams"
+  ]
+ }
+}

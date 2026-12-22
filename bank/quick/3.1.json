@@ -1,0 +1,1226 @@
+{
+ "kind": "quick",
+ "topic": "3.1",
+ "big": "Molecules hold on to each other because + parts attract − parts. The harder they hold, the higher the boiling point.",
+ "parts": [
+  {
+   "title": "Dispersion: every particle has it",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes with 8 Br2 molecules each. Liquid: the molecules are close together at the bottom. Gas: the same 8 molecules, far apart. Each one is still two Br atoms joined together.",
+      "atoms": {
+       "B": {
+        "label": "Br",
+        "size": 0.85,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "Liquid bromine",
+        "layout": "liquid",
+        "items": [
+         {
+          "mol": [
+           "B",
+           "B"
+          ],
+          "n": 8
+         }
+        ]
+       },
+       {
+        "title": "Bromine gas",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "B",
+           "B"
+          ],
+          "n": 8
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Liquid bromine boils. The Br<sub>2</sub> molecules fly apart, but each one is still two joined Br atoms. Boiling breaks no covalent bonds. It only pulls molecules away from each other."
+   },
+   "steps": [
+    "The pull between molecules is an <b>intermolecular force</b> (IMF). To boil, molecules must move fast enough to overcome it. A stronger pull needs faster molecules, so a hotter liquid. The boiling point is higher.",
+    {
+     "say": "But Br<sub>2</sub> is nonpolar: no + end, no − end. So what pulls? Take two helium atoms, each a nucleus (orange) in an electron cloud (blue). Top: the clouds are centered, so no side is + or −.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "Two helium atoms side by side, drawn twice. Each blue circle is an electron cloud and each orange circle is a nucleus. Top: both nuclei are in the middle of their clouds. Bottom: both clouds have shifted to the right. The right side of each atom is δ− and the left side, with the nucleus, is δ+. So the δ− side of the first atom is next to the δ+ side of the second.",
+       "atoms": {
+        "A": {
+         "label": "",
+         "size": 1.6,
+         "tone": 1
+        },
+        "n": {
+         "label": "+",
+         "size": 0.75,
+         "tone": 2
+        },
+        "p": {
+         "label": "δ+",
+         "size": 0.8,
+         "tone": 2
+        },
+        "m": {
+         "label": "δ−",
+         "size": 0.8,
+         "tone": 3
+        }
+       },
+       "rows": [
+        "A .",
+        ". ."
+       ],
+       "interstitial": [
+        {
+         "r": 0,
+         "c": 1.16,
+         "a": "A"
+        },
+        {
+         "r": 0,
+         "c": 0,
+         "a": "n"
+        },
+        {
+         "r": 0,
+         "c": 1.16,
+         "a": "n"
+        },
+        {
+         "r": 1.15,
+         "c": 0.06,
+         "a": "A"
+        },
+        {
+         "r": 1.15,
+         "c": -0.26,
+         "a": "p"
+        },
+        {
+         "r": 1.15,
+         "c": 0.31,
+         "a": "m"
+        },
+        {
+         "r": 1.15,
+         "c": 1.22,
+         "a": "A"
+        },
+        {
+         "r": 1.15,
+         "c": 0.9,
+         "a": "p"
+        },
+        {
+         "r": 1.15,
+         "c": 1.47,
+         "a": "m"
+        }
+       ]
+      }
+     ]
+    },
+    "Electrons never stop moving. For an instant, more of them are on the right of the first atom (bottom). That side is slightly negative (δ−). The other side is slightly positive (δ+). Two such sides make a <b>dipole</b>. This one lasts only an instant, so it is a <b>temporary dipole</b>.",
+    "Its δ− side pushes the next atom’s electrons away. So that atom gets a δ+ side facing it. This is an <b>induced dipole</b>: a neighbor caused it. δ− faces δ+, so they attract. When the electrons shift again, the neighbor’s shift to match. The pull stays.",
+    {
+     "say": "This is the <b>London dispersion force</b>. Every particle has electrons, so every particle has it. More electrons make a bigger cloud. Its edge is far from the nucleus, so it shifts easily. It is more <b>polarizable</b>, and the pull is stronger. In the graph, more electrons means a higher boiling point.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Boiling point against number of electrons for the halogens: F2 has 18 electrons and boils at −188 °C, Cl2 34 and −34 °C, Br2 70 and 59 °C, I2 106 and 184 °C. The line climbs.",
+       "xLabel": "Electrons in one molecule",
+       "yLabel": "Boiling point (°C)",
+       "x": {
+        "min": 0,
+        "max": 120,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80,
+         100,
+         120
+        ]
+       },
+       "y": {
+        "min": -200,
+        "max": 200,
+        "ticks": [
+         -200,
+         -100,
+         0,
+         100,
+         200
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           18,
+           -188
+          ],
+          [
+           34,
+           -34
+          ],
+          [
+           70,
+           59
+          ],
+          [
+           106,
+           184
+          ]
+         ],
+         "mode": "line+points"
+        }
+       ],
+       "marks": [
+        {
+         "x": 18,
+         "y": -188,
+         "text": "F<sub>2</sub>"
+        },
+        {
+         "x": 34,
+         "y": -34,
+         "text": "Cl<sub>2</sub>"
+        },
+        {
+         "x": 70,
+         "y": 59,
+         "text": "Br<sub>2</sub>"
+        },
+        {
+         "x": 106,
+         "y": 184,
+         "text": "I<sub>2</sub>"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    {
+     "say": "Shape counts too, because this force only works up close. These two different molecules are both C<sub>4</sub>H<sub>10</sub> (H not drawn), so their electrons are equal. The long, unbranched one (left) touches its neighbor along its whole length. It has more <b>contact area</b> and boils at −0.5°C. The compact, branched one (right) touches at one spot and boils at −12°C.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "Only the carbon atoms of C4H10 molecules are drawn. Left: two zigzag chains of four C atoms lie side by side and touch along their whole length. Right: two compact molecules, each with one C atom in the middle and three around it, touch at only one spot.",
+       "atoms": {
+        "a": {
+         "label": "C",
+         "size": 1,
+         "tone": 1
+        },
+        "b": {
+         "label": "C",
+         "size": 1,
+         "tone": 2
+        }
+       },
+       "rows": [
+        "a . . . . . .",
+        ". . . . . . ."
+       ],
+       "interstitial": [
+        {
+         "r": 0.42,
+         "c": 0.74,
+         "a": "a"
+        },
+        {
+         "r": 0.0,
+         "c": 1.48,
+         "a": "a"
+        },
+        {
+         "r": 0.42,
+         "c": 2.22,
+         "a": "a"
+        },
+        {
+         "r": 1.0,
+         "c": 0,
+         "a": "b"
+        },
+        {
+         "r": 1.42,
+         "c": 0.74,
+         "a": "b"
+        },
+        {
+         "r": 1.0,
+         "c": 1.48,
+         "a": "b"
+        },
+        {
+         "r": 1.42,
+         "c": 2.22,
+         "a": "b"
+        },
+        {
+         "r": 0.04,
+         "c": 4.3,
+         "a": "a"
+        },
+        {
+         "r": 1.06,
+         "c": 3.711,
+         "a": "a"
+        },
+        {
+         "r": 1.06,
+         "c": 4.889,
+         "a": "a"
+        },
+        {
+         "r": 0.72,
+         "c": 4.3,
+         "a": "a"
+        },
+        {
+         "r": 0.04,
+         "c": 6.478,
+         "a": "b"
+        },
+        {
+         "r": 1.06,
+         "c": 5.889,
+         "a": "b"
+        },
+        {
+         "r": 1.06,
+         "c": 7.067,
+         "a": "b"
+        },
+        {
+         "r": 0.72,
+         "c": 6.478,
+         "a": "b"
+        }
+       ]
+      }
+     ]
+    },
+    "Below the boiling point, the fastest molecules still escape. In a closed jar, they also fall back in. Soon both happen equally fast, so the amount of gas stays steady. Its pressure is the <b>vapor pressure</b>. At the same temperature, a stronger pull lets fewer escape, so the vapor pressure is lower.",
+    "Heat the liquid, and its vapor pressure rises. (More liquid does not change it.) When it reaches the pressure outside, the liquid boils. With stronger forces it starts lower, so you must heat it more. The boiling point at 1 atm (760 torr) is the <b>normal boiling point</b>."
+   ],
+   "together": {
+    "say": "To compare two nonpolar substances, ask two questions. Which has more electrons? If about equal, which touches its neighbors more? That one has the stronger dispersion forces."
+   },
+   "setups": [
+    {
+     "q": "CF<sub>4</sub> boils at −128°C and CCl<sub>4</sub> at 77°C. Explain why.",
+     "steps": [
+      "Both are nonpolar, so both have only dispersion forces",
+      "Electrons: CF<sub>4</sub> has 6 + 4 × 9 = 42. CCl<sub>4</sub> has 6 + 4 × 17 = 74",
+      "More electrons: a more polarizable cloud, so stronger dispersion forces"
+     ],
+     "answer": "CCl<sub>4</sub> molecules pull harder on each other, so it takes more energy to separate them."
+    }
+   ],
+   "watch": [
+    "Never explain a molecule’s boiling point with the bonds inside it. They do not break.",
+    "“It is heavier” earns no point. Say it has more electrons, so its cloud is more polarizable."
+   ],
+   "little": [
+    "In names, <i>n</i>- means a long, unbranched chain. <i>Neo</i>- means compact and branched.",
+    "π bonds hold electrons loosely, so they make a molecule more polarizable.",
+    "In big molecules, dispersion is often the strongest force. Nonpolar octane, C<sub>8</sub>H<sub>18</sub>, boils at 126°C, higher than water.",
+    "Stronger forces also mean slower flow (higher <b>viscosity</b>) and a surface that is harder to stretch (higher <b>surface tension</b>).",
+    "“Van der Waals forces” means several IMFs together, not dispersion alone."
+   ],
+   "checks": [
+    2,
+    6
+   ]
+  },
+  {
+   "title": "Polar molecules, hydrogen bonds, ions",
+   "look": {
+    "figures": [
+     {
+      "type": "lewis",
+      "alt": "Lewis diagrams of three molecules with 18 electrons each, with their boiling points. Ethane, C2H6: every H is on a C atom; −89 °C. CH3F: a C atom with three H atoms and an F atom; −78 °C. Methanol, CH3OH: a C atom with three H atoms and an O atom, and the last H is on the O; 65 °C.",
+      "resonance": false,
+      "structures": [
+       {
+        "label": "C<sub>2</sub>H<sub>6</sub>: −89°C",
+        "atoms": [
+         {
+          "el": "C",
+          "x": 0,
+          "y": 0
+         },
+         {
+          "el": "H",
+          "x": -1,
+          "y": 0
+         },
+         {
+          "el": "H",
+          "x": 0,
+          "y": 1
+         },
+         {
+          "el": "H",
+          "x": 0,
+          "y": -1
+         },
+         {
+          "el": "C",
+          "x": 1,
+          "y": 0
+         },
+         {
+          "el": "H",
+          "x": 1,
+          "y": 1
+         },
+         {
+          "el": "H",
+          "x": 1,
+          "y": -1
+         },
+         {
+          "el": "H",
+          "x": 2,
+          "y": 0
+         }
+        ],
+        "bonds": [
+         [
+          0,
+          1,
+          1
+         ],
+         [
+          0,
+          2,
+          1
+         ],
+         [
+          0,
+          3,
+          1
+         ],
+         [
+          0,
+          4,
+          1
+         ],
+         [
+          4,
+          5,
+          1
+         ],
+         [
+          4,
+          6,
+          1
+         ],
+         [
+          4,
+          7,
+          1
+         ]
+        ]
+       },
+       {
+        "label": "CH<sub>3</sub>F: −78°C",
+        "atoms": [
+         {
+          "el": "C",
+          "x": 0,
+          "y": 0
+         },
+         {
+          "el": "H",
+          "x": -1,
+          "y": 0
+         },
+         {
+          "el": "H",
+          "x": 0,
+          "y": 1
+         },
+         {
+          "el": "H",
+          "x": 0,
+          "y": -1
+         },
+         {
+          "el": "F",
+          "x": 1,
+          "y": 0,
+          "lp": 3
+         }
+        ],
+        "bonds": [
+         [
+          0,
+          1,
+          1
+         ],
+         [
+          0,
+          2,
+          1
+         ],
+         [
+          0,
+          3,
+          1
+         ],
+         [
+          0,
+          4,
+          1
+         ]
+        ]
+       },
+       {
+        "label": "CH<sub>3</sub>OH: 65°C",
+        "atoms": [
+         {
+          "el": "C",
+          "x": 0,
+          "y": 0
+         },
+         {
+          "el": "H",
+          "x": -1,
+          "y": 0
+         },
+         {
+          "el": "H",
+          "x": 0,
+          "y": 1
+         },
+         {
+          "el": "H",
+          "x": 0,
+          "y": -1
+         },
+         {
+          "el": "O",
+          "x": 1,
+          "y": 0,
+          "lp": 2
+         },
+         {
+          "el": "H",
+          "x": 1.3,
+          "y": -0.95
+         }
+        ],
+        "bonds": [
+         [
+          0,
+          1,
+          1
+         ],
+         [
+          0,
+          2,
+          1
+         ],
+         [
+          0,
+          3,
+          1
+         ],
+         [
+          0,
+          4,
+          1
+         ],
+         [
+          4,
+          5,
+          1
+         ]
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Each molecule has 18 electrons, so the dispersion forces are about the same. Yet CH<sub>3</sub>OH boils 154 degrees higher than C<sub>2</sub>H<sub>6</sub>. Why? One of its H atoms is on O, not on C."
+   },
+   "steps": [
+    {
+     "say": "A <b>polar</b> molecule is a dipole all the time. Top: the δ− end of one HCl attracts the δ+ end of the next. This is a <b>dipole–dipole force</b>. Bottom: turn one around, and δ− faces δ−. They push apart.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "Pairs of HCl molecules. H is δ+ and Cl is δ−. Top: the δ− Cl of one molecule faces the δ+ H of the next, and arrows show them pulling together. Bottom: the second molecule is turned around, so δ− Cl faces δ− Cl, and arrows show them pushing apart.",
+       "atoms": {
+        "C": {
+         "label": "Cl<sup>δ−</sup>",
+         "size": 1.3,
+         "tone": 4
+        },
+        "H": {
+         "label": "H<sup>δ+</sup>",
+         "size": 1.0,
+         "tone": 5
+        },
+        "l": {
+         "label": "←",
+         "size": 0.55,
+         "tone": 1
+        },
+        "r": {
+         "label": "→",
+         "size": 0.55,
+         "tone": 1
+        }
+       },
+       "rows": [
+        ". C . .",
+        ". . . ."
+       ],
+       "interstitial": [
+        {
+         "r": 0,
+         "c": 0.177,
+         "a": "H"
+        },
+        {
+         "r": 0,
+         "c": 1.72,
+         "a": "r"
+        },
+        {
+         "r": 0,
+         "c": 2.16,
+         "a": "l"
+        },
+        {
+         "r": 0,
+         "c": 2.78,
+         "a": "H"
+        },
+        {
+         "r": 0,
+         "c": 3.603,
+         "a": "C"
+        },
+        {
+         "r": 1.2,
+         "c": 0.177,
+         "a": "H"
+        },
+        {
+         "r": 1.2,
+         "c": 1,
+         "a": "C"
+        },
+        {
+         "r": 1.2,
+         "c": 1.72,
+         "a": "l"
+        },
+        {
+         "r": 1.2,
+         "c": 2.16,
+         "a": "r"
+        },
+        {
+         "r": 1.2,
+         "c": 2.88,
+         "a": "C"
+        },
+        {
+         "r": 1.2,
+         "c": 3.703,
+         "a": "H"
+        }
+       ]
+      }
+     ]
+    },
+    "Molecules in a liquid keep turning. But they are pulled toward the position where δ+ faces δ−. They spend more time that way, so overall they attract. More polar ones attract more. This pull is added to dispersion. So with equal electrons, the polar one boils higher: CH<sub>3</sub>F above C<sub>2</sub>H<sub>6</sub>.",
+    "Now put an H on O. The O pulls the shared pair hard, and H has no other electrons. So H is left with a large δ+. It is tiny too, so a lone pair on the next O gets very close. A big charge up close pulls hard.",
+    {
+     "say": "This is a <b>hydrogen bond</b> (dots). An H bonded to N, O or F is attracted to a lone pair (:) on the N, O or F of another molecule. H on C does not count. Despite its name, it is a pull between molecules, far weaker than a covalent bond.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "Two water molecules. In each one, two δ+ H atoms touch a δ− O atom: those are covalent bonds. An H of the left molecule points at a lone pair on the O of the right molecule, with a dotted line between them: that is the hydrogen bond.",
+       "atoms": {
+        "O": {
+         "label": "O<sup>δ−</sup>",
+         "size": 1.6,
+         "tone": 4
+        },
+        "H": {
+         "label": "H<sup>δ+</sup>",
+         "size": 1.0,
+         "tone": 5
+        },
+        "L": {
+         "label": ":",
+         "size": 0.6,
+         "tone": 3
+        },
+        "d": {
+         "label": "",
+         "size": 0.4,
+         "tone": 6
+        },
+        "Z": {
+         "label": "",
+         "size": 1.6,
+         "tone": 4
+        }
+       },
+       "rows": [
+        ". . .",
+        "O . ."
+       ],
+       "interstitial": [
+        {
+         "r": 1,
+         "c": 0,
+         "a": "O"
+        },
+        {
+         "r": 1.0,
+         "c": 0.699,
+         "a": "H"
+        },
+        {
+         "r": 0.324,
+         "c": -0.175,
+         "a": "H"
+        },
+        {
+         "r": 1,
+         "c": 1.191,
+         "a": "d"
+        },
+        {
+         "r": 1,
+         "c": 1.451,
+         "a": "d"
+        },
+        {
+         "r": 0.449,
+         "c": 2.741,
+         "a": "H"
+        },
+        {
+         "r": 1.551,
+         "c": 2.741,
+         "a": "H"
+        },
+        {
+         "r": 1,
+         "c": 2.311,
+         "a": "O"
+        },
+        {
+         "r": 1,
+         "c": 1.791,
+         "a": "L"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Each dot is H with one other element. More electrons should mean a higher boiling point. Group 14 does just that: CH<sub>4</sub> has the fewest, and it boils lowest. H<sub>2</sub>O has the fewest in group 16, yet it boils highest. Only water has hydrogen bonds here.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Boiling points in °C against the row of the periodic table, 2 to 5. Group 16: H2O 100, H2S −60, H2Se −41, H2Te −2. Group 14: CH4 −162, SiH4 −112, GeH4 −89, SnH4 −52. From row 3 to row 5 both lines climb. In group 14, CH4 in row 2 is the lowest. In group 16, H2O in row 2 is far above all the others.",
+       "xLabel": "Row of the periodic table",
+       "yLabel": "Boiling point (°C)",
+       "x": {
+        "min": 1.6,
+        "max": 5.6,
+        "ticks": [
+         2,
+         3,
+         4,
+         5
+        ]
+       },
+       "y": {
+        "min": -200,
+        "max": 150,
+        "ticks": [
+         -200,
+         -150,
+         -100,
+         -50,
+         0,
+         50,
+         100,
+         150
+        ]
+       },
+       "series": [
+        {
+         "name": "Group 16",
+         "pts": [
+          [
+           2,
+           100
+          ],
+          [
+           3,
+           -60
+          ],
+          [
+           4,
+           -41
+          ],
+          [
+           5,
+           -2
+          ]
+         ],
+         "mode": "line+points"
+        },
+        {
+         "name": "Group 14",
+         "pts": [
+          [
+           2,
+           -162
+          ],
+          [
+           3,
+           -112
+          ],
+          [
+           4,
+           -89
+          ],
+          [
+           5,
+           -52
+          ]
+         ],
+         "mode": "line+points",
+         "dash": true
+        }
+       ],
+       "marks": [
+        {
+         "x": 2,
+         "y": 100,
+         "text": "H<sub>2</sub>O"
+        },
+        {
+         "x": 3,
+         "y": -60,
+         "text": "H<sub>2</sub>S"
+        },
+        {
+         "x": 4,
+         "y": -41,
+         "text": "H<sub>2</sub>Se"
+        },
+        {
+         "x": 5,
+         "y": -2,
+         "text": "H<sub>2</sub>Te"
+        },
+        {
+         "x": 2,
+         "y": -162,
+         "text": "CH<sub>4</sub>"
+        },
+        {
+         "x": 3,
+         "y": -112,
+         "text": "SiH<sub>4</sub>"
+        },
+        {
+         "x": 4,
+         "y": -89,
+         "text": "GeH<sub>4</sub>"
+        },
+        {
+         "x": 5,
+         "y": -52,
+         "text": "SnH<sub>4</sub>"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    {
+     "say": "Now put ions in water. An ion has a whole charge, not a partial one. So an <b>ion–dipole force</b> is usually stronger than a dipole–dipole force. Left: Na<sup>+</sup> attracts the δ− O. Right: Cl<sup>−</sup> attracts the δ+ H.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "Left: a Na+ ion with four water molecules around it. Every O atom touches the ion and the H atoms point away. Right: a Cl− ion with four water molecules around it. In each one an H atom touches the ion.",
+       "atoms": {
+        "C": {
+         "label": "Cl<sup>−</sup>",
+         "size": 1.6,
+         "tone": 3
+        },
+        "N": {
+         "label": "Na<sup>+</sup>",
+         "size": 1.05,
+         "tone": 1
+        },
+        "O": {
+         "label": "O",
+         "size": 1.0,
+         "tone": 4
+        },
+        "H": {
+         "label": "H",
+         "size": 0.62,
+         "tone": 5
+        }
+       },
+       "rows": [
+        ". . . . . .",
+        ". N . . C .",
+        ". . . . . ."
+       ],
+       "interstitial": [
+        {
+         "r": -0.074,
+         "c": 0.586,
+         "a": "H"
+        },
+        {
+         "r": -0.074,
+         "c": 1.414,
+         "a": "H"
+        },
+        {
+         "r": 0.25,
+         "c": 1.0,
+         "a": "O"
+        },
+        {
+         "r": 1.414,
+         "c": -0.074,
+         "a": "H"
+        },
+        {
+         "r": 0.586,
+         "c": -0.074,
+         "a": "H"
+        },
+        {
+         "r": 1.0,
+         "c": 0.25,
+         "a": "O"
+        },
+        {
+         "r": 2.074,
+         "c": 1.414,
+         "a": "H"
+        },
+        {
+         "r": 2.074,
+         "c": 0.586,
+         "a": "H"
+        },
+        {
+         "r": 1.75,
+         "c": 1.0,
+         "a": "O"
+        },
+        {
+         "r": 0.586,
+         "c": 2.074,
+         "a": "H"
+        },
+        {
+         "r": 1.414,
+         "c": 2.074,
+         "a": "H"
+        },
+        {
+         "r": 1.0,
+         "c": 1.75,
+         "a": "O"
+        },
+        {
+         "r": -0.399,
+         "c": 4.68,
+         "a": "H"
+        },
+        {
+         "r": 0.425,
+         "c": 4.575,
+         "a": "H"
+        },
+        {
+         "r": 0.054,
+         "c": 4.946,
+         "a": "O"
+        },
+        {
+         "r": -0.399,
+         "c": 3.32,
+         "a": "H"
+        },
+        {
+         "r": 0.425,
+         "c": 3.425,
+         "a": "H"
+        },
+        {
+         "r": 0.054,
+         "c": 3.054,
+         "a": "O"
+        },
+        {
+         "r": 2.399,
+         "c": 3.32,
+         "a": "H"
+        },
+        {
+         "r": 1.575,
+         "c": 3.425,
+         "a": "H"
+        },
+        {
+         "r": 1.946,
+         "c": 3.054,
+         "a": "O"
+        },
+        {
+         "r": 2.399,
+         "c": 4.68,
+         "a": "H"
+        },
+        {
+         "r": 1.575,
+         "c": 4.575,
+         "a": "H"
+        },
+        {
+         "r": 1.946,
+         "c": 4.946,
+         "a": "O"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Water can also shift the cloud of a nonpolar molecule, like O<sub>2</sub>. Next to the δ+ H, that side of O<sub>2</sub> turns δ−. Next to the δ− O, it turns δ+. So this <b>dipole–induced dipole force</b> always attracts. It is stronger when the polar one has a bigger dipole or the other one is more polarizable.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "A water molecule next to an O2 molecule, drawn twice. Top: a δ+ H of water faces O2. The near side of O2 is δ− and its far side is δ+. Bottom: the δ− O of water faces O2. Now the near side of O2 is δ+ and its far side is δ−. In both rows, arrows show the two molecules pulling together.",
+       "atoms": {
+        "O": {
+         "label": "O<sup>δ−</sup>",
+         "size": 1.6,
+         "tone": 4
+        },
+        "H": {
+         "label": "H<sup>δ+</sup>",
+         "size": 1.0,
+         "tone": 5
+        },
+        "o": {
+         "label": "O",
+         "size": 1.5,
+         "tone": 4
+        },
+        "m": {
+         "label": "δ−",
+         "size": 0.8,
+         "tone": 3
+        },
+        "q": {
+         "label": "δ+",
+         "size": 0.8,
+         "tone": 2
+        },
+        "x": {
+         "label": "→←",
+         "size": 0.95,
+         "tone": 1
+        }
+       },
+       "rows": [
+        "O . . .",
+        ". . . .",
+        ". . . .",
+        ". . . ."
+       ],
+       "interstitial": [
+        {
+         "r": 0.0,
+         "c": 0.699,
+         "a": "H"
+        },
+        {
+         "r": 0.675,
+         "c": -0.175,
+         "a": "H"
+        },
+        {
+         "r": 1.449,
+         "c": 0.082,
+         "a": "H"
+        },
+        {
+         "r": 2.55,
+         "c": 0.082,
+         "a": "H"
+        },
+        {
+         "r": 1.999,
+         "c": 0.512,
+         "a": "O"
+        },
+        {
+         "r": 0.0,
+         "c": 1.387,
+         "a": "x"
+        },
+        {
+         "r": 0.0,
+         "c": 2.355,
+         "a": "o"
+        },
+        {
+         "r": 0.0,
+         "c": 3.074,
+         "a": "o"
+        },
+        {
+         "r": 0.0,
+         "c": 1.996,
+         "a": "m"
+        },
+        {
+         "r": 0.0,
+         "c": 3.433,
+         "a": "q"
+        },
+        {
+         "r": 1.999,
+         "c": 1.387,
+         "a": "x"
+        },
+        {
+         "r": 1.999,
+         "c": 2.355,
+         "a": "o"
+        },
+        {
+         "r": 1.999,
+         "c": 3.074,
+         "a": "o"
+        },
+        {
+         "r": 1.999,
+         "c": 1.996,
+         "a": "q"
+        },
+        {
+         "r": 1.999,
+         "c": 3.433,
+         "a": "m"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "It is all Coulomb’s law again. To compare two substances, list the forces in each one. Then count electrons.",
+    "eqs": [
+     {
+      "eq": "F ∝ q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>",
+      "means": "∝: “proportional to”. Bigger charges (q, whole or partial) and a shorter distance (r, smaller ions) pull harder"
+     }
+    ],
+    "forms": [
+     "About equal electrons: dispersion only &lt; with dipole–dipole &lt; with hydrogen bonds",
+     "Far more electrons in one: its dispersion can win. At room temperature, I<sub>2</sub> (106 electrons) is a solid, but polar HCl (18) is a gas",
+     "Mixtures: ion with polar (ion–dipole), polar with nonpolar (dipole–induced dipole)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "C<sub>2</sub>H<sub>5</sub>OH (CH<sub>3</sub>–CH<sub>2</sub>–O–H) boils at 78°C, but CH<sub>3</sub>OCH<sub>3</sub> (CH<sub>3</sub>–O–CH<sub>3</sub>) at −24°C. Each has 26 electrons. Explain why.",
+     "steps": [
+      "Both: equal electrons, so about the same dispersion",
+      "CH<sub>3</sub>OCH<sub>3</sub>: bent at O, so polar: adds dipole–dipole forces. Every H is on C: no hydrogen bonds",
+      "C<sub>2</sub>H<sub>5</sub>OH: polar too, with an H on O: adds hydrogen bonds"
+     ],
+     "answer": "Hydrogen bonds are the stronger force, so C<sub>2</sub>H<sub>5</sub>OH molecules take more energy to separate."
+    }
+   ],
+   "watch": [
+    "CH<sub>3</sub>F has H and F but makes no hydrogen bonds with itself. Its H atoms are on C.",
+    "“It has stronger IMFs” earns no point. Name the forces in both substances."
+   ],
+   "little": [
+    "These forces also act between parts of one big molecule: they fold a protein into its shape. Hydrogen bonds hold the two strands of DNA together.",
+    "CH<sub>3</sub>OCH<sub>3</sub> cannot hydrogen bond with itself, but its O can attract an H of water.",
+    "A water molecule can make up to four hydrogen bonds, with two H atoms and two lone pairs.",
+    "An <b>interparticle force</b> acts between any two particles: molecules, atoms or ions."
+   ],
+   "checks": [
+    0,
+    3,
+    4,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "3.1.A.1": [
+   "lasts only an instant, so it is a <b>temporary dipole</b>",
+   "Every particle has electrons, so every particle has it",
+   "More electrons make a bigger cloud",
+   "It has more <b>contact area</b> and boils",
+   "π bonds hold electrons loosely, so they make a molecule more polarizable",
+   "In big molecules, dispersion is often the strongest force",
+   "means several IMFs together, not dispersion alone"
+  ],
+  "3.1.A.2": [
+   "the δ− end of one HCl attracts the δ+ end of the next",
+   "More polar ones attract more. This pull is added to dispersion",
+   "is usually stronger than a dipole–dipole force",
+   "always attracts. It is stronger when the polar one has a bigger dipole or the other one is more polarizable"
+  ],
+  "3.1.A.3": [
+   "turn one around, and δ− faces δ−. They push apart",
+   "attracts the δ− O. Right: Cl<sup>−</sup> attracts the δ+ H"
+  ],
+  "3.1.A.4": [
+   "An H bonded to N, O or F is attracted to a lone pair (:) on the N, O or F of another molecule"
+  ],
+  "3.1.A.5": [
+   "These forces also act between parts of one big molecule"
+  ]
+ }
+}

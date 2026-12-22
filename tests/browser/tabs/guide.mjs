@@ -116,7 +116,7 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
       const e83 = document.getElementById('gd-8-3')
       return { withLesson: withLesson.length, linksOk: withLesson.every(id => learnOf(id).length === 1 && learnOf(id)[0].getAttribute('href') === '#learn-' + id),
         noBroken: without.every(id => learnOf(id).length === 0), without, idx: withLesson.every(id => App.Learn.hasLesson(id) !== false), units,
-        order: acts(withLesson[0]), why: e83.querySelectorAll('.gd-eq-why a[href="#learn-8.3"]').length, whyAll: !!e83.querySelector('a.gd-eqs-why[href="#learn-8.3"]'),
+        order: acts(withLesson[0]), why: e83.querySelectorAll('.gd-eq-why a[href="#learn-8.3-full"]').length, whyAll: !!e83.querySelector('a.gd-eqs-why[href="#learn-8.3-full"]'),
         named: [...e83.querySelectorAll('.gd-eqs li.gd-eq-has')].every(li => li.querySelector('.gd-eq-label') && li.querySelector('.gd-eq-why')),
         details: e83.querySelectorAll('.gd-fold-details .gd-details li').length, want83: lx['8.3'].details.length, hidden83: e83.querySelector('.gd-fold-details .gd-fold-body').hidden,
         match: App.Guide.matchEq('PV = nRT (P = pressure)', [['Combined gas law', 'P<sub>1</sub>V<sub>1</sub>/T<sub>1</sub> = P<sub>2</sub>V<sub>2</sub>/T<sub>2</sub>'], ['Ideal gas law', 'PV = nRT']]),
@@ -140,11 +140,11 @@ export async function run ({ page, URL, SHOTS, ok, step, fresh }) {
     ok(await p.evaluate(() => [...document.querySelectorAll('.gd-fold-body')].every(b => !b.hidden) && document.querySelector('.gd-fold-all').getAttribute('aria-pressed') === 'true'), '“Open every fold-out” opens them all')
     await p.getByRole('button', { name: 'Close every fold-out' }).click(); await p.waitForTimeout(100)
     ok(await p.evaluate(() => [...document.querySelectorAll('.gd-fold-body')].every(b => b.hidden)), 'and closes them again')
-    // "Why it works" opens the lesson at that equation
+    // "Why it works" opens the full lesson at that equation
     await p.locator('#gd-3-4 .gd-eq-why a').first().click()
     await p.waitForFunction(() => document.activeElement && /^ln-eq-\d+-h$/.test(document.activeElement.id || ''), null, { timeout: 10000 }).catch(() => {})
     const d = await p.evaluate(() => ({ hash: location.hash, focus: document.activeElement && document.activeElement.id, top: document.activeElement && document.activeElement.getBoundingClientRect().top }))
-    ok(d.hash === '#learn-3.4' && /^ln-eq-\d+-h$/.test(d.focus || '') && d.top >= 0 && d.top < 300, '“Why it works” opens the 3.4 lesson at that equation and focuses its heading (' + d.focus + ')')
+    ok(d.hash === '#learn-3.4-full' && /^ln-eq-\d+-h$/.test(d.focus || '') && d.top >= 0 && d.top < 300, '“Why it works” opens the full 3.4 lesson at that equation and focuses its heading (' + d.focus + ')')
     await p.goBack(); await p.waitForSelector('main .page.guide')
   })
 

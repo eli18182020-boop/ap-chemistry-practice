@@ -1,0 +1,356 @@
+{
+ "kind": "quick",
+ "topic": "3.5",
+ "big": "Temperature tells you how much energy of motion the particles have, on average.",
+ "parts": [
+  {
+   "title": "Temperature is motion",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes of the same size at 300 K with 6 atoms each. The helium atoms are small and have long arrows: they are light and fast. The xenon atoms are large and have short arrows: they are heavy and slow.",
+      "atoms": {
+       "He": {
+        "label": "He",
+        "size": 0.6,
+        "tone": 1
+       },
+       "Xe": {
+        "label": "Xe",
+        "size": 1.05,
+        "tone": 3
+       }
+      },
+      "boxes": [
+       {
+        "title": "He, 300 K: fast",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "He"
+          ],
+          "n": 6
+         }
+        ],
+        "speed": 3
+       },
+       {
+        "title": "Xe, 300 K: slow",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "Xe"
+          ],
+          "n": 6
+         }
+        ],
+        "speed": 1
+       }
+      ]
+     }
+    ],
+    "say": "Both gases are at 300 K. The light helium atoms are fast (long arrows). The heavy xenon atoms are slow. Yet both boxes have the same average energy of motion."
+   },
+   "steps": [
+    "All particles move all the time, in random directions. They shake in a solid, slide in a liquid and fly in a gas. Explaining a gas by this motion is called <b>kinetic molecular theory</b> (KMT).",
+    "A moving particle has <b>kinetic energy</b> (KE), the energy of motion. At the same speed, twice the mass means twice the energy.",
+    "Speed counts more: twice the speed means 4 times the energy. Think of braking a bike, squeezing equally hard. Each meter takes away the same energy. From double speed you brake twice as long and move twice as fast on the way. That is 2 × 2 = 4 times the meters, so 4 times the energy.",
+    "Now mix a hot gas with a cold gas. The particles hit each other and trade energy until both gases have the same average KE. That is what “the same temperature” means.",
+    {
+     "say": "So temperature measures average KE. In the graph, average KE climbs in a straight line with the kelvins. From 300 K to 600 K it doubles. Every gas, heavy or light, is on this line. (One particle has very little energy, so the graph adds up a whole mole.)",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Average kinetic energy of one mole of gas against temperature in kelvins: one straight line for every gas, from zero at 0 K through 3.74 kJ at 300 K to 7.48 kJ at 600 K.",
+       "xLabel": "Temperature (K)",
+       "yLabel": "Average KE (kJ/mol)",
+       "x": {
+        "min": 0,
+        "max": 600,
+        "ticks": [
+         0,
+         150,
+         300,
+         450,
+         600
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 8,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           300,
+           3.74
+          ],
+          [
+           600,
+           7.48
+          ]
+         ],
+         "mode": "line"
+        }
+       ],
+       "marks": [
+        {
+         "x": 300,
+         "y": 3.74,
+         "text": "3.74"
+        },
+        {
+         "x": 600,
+         "y": 7.48,
+         "text": "7.48"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "Back to helium and xenon. Same temperature, so the same average KE. Xenon has a lot of mass, so it needs little speed. Helium has little mass, so it must be fast."
+   ],
+   "together": {
+    "say": "So KE grows with the mass, and with the speed times itself. The exact math adds a ½ in front.",
+    "eqs": [
+     {
+      "eq": "KE = ½mv<sup>2</sup>",
+      "means": "KE in joules (J), m = mass of one particle in kg, v = its speed in m/s"
+     },
+     {
+      "eq": "average KE ∝ T",
+      "means": "T in kelvins (°C + 273); ∝ means “is proportional to”; the same for every gas"
+     }
+    ],
+    "forms": [
+     "Find speed: v = √(2KE/m)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "An N<sub>2</sub> molecule moves at 515 m/s. What is its kinetic energy? (N<sub>2</sub>: 28.02 g/mol)",
+     "steps": [
+      "One mole is 28.02 g = 0.02802 kg. One molecule: 0.02802 ÷ (6.022 × 10<sup>23</sup>) = 4.65 × 10<sup>−26</sup> kg",
+      "KE = ½(4.65 × 10<sup>−26</sup>)(515)<sup>2</sup>"
+     ],
+     "answer": "6.17 × 10<sup>−21</sup> J"
+    },
+    {
+     "q": "A gas goes from 100 K to 900 K. What happens to the average KE and the average speed?",
+     "steps": [
+      "Average KE goes with the kelvins: 900/100 = 9",
+      "KE goes with v<sup>2</sup>, so v<sup>2</sup> is also 9 times as big",
+      "Take the square root: √9 = 3"
+     ],
+     "answer": "Average KE × 9, speed × 3"
+    },
+    {
+     "q": "Explain why the pressure rises when you heat a gas in a rigid tank.",
+     "steps": [
+      "Higher temperature means a higher average KE",
+      "The mass is the same, so the particles are faster",
+      "Faster particles hit the walls more often and harder"
+     ],
+     "answer": "More hits and harder hits make more pressure."
+    }
+   ],
+   "watch": [
+    "Use kelvins. 25°C to 50°C is only 298 K to 323 K, so the average KE rises 8%, not 100%.",
+    "Pressure comes from hits on the walls. “They hit each other more” earns no point: those hits do not push on a wall."
+   ],
+   "little": [
+    "KMT also says gas particles are tiny, far apart and do not attract each other (topic 3.6 tests this).",
+    "Collisions are <b>elastic</b>: KE is passed on, never lost.",
+    "Heated particles do not get bigger. They get faster.",
+    "At one temperature, heavy particles hit the wall harder but less often. That evens out, so PV = nRT works for every gas.",
+    "At one temperature, a lighter gas spreads and leaks out faster."
+   ],
+   "checks": [
+    0,
+    5,
+    2
+   ]
+  },
+  {
+   "title": "The spread of speeds",
+   "look": {
+    "figures": [
+     {
+      "type": "mb",
+      "alt": "Number of nitrogen molecules against their speed at 300 K. The curve starts at zero, climbs to one peak and falls slowly in a long tail toward high speeds.",
+      "xLabel": "Molecular speed",
+      "yLabel": "Number of molecules",
+      "curves": [
+       {
+        "label": "N<sub>2</sub>, 300 K",
+        "peak": 1.0
+       }
+      ]
+     }
+    ],
+    "say": "Not every particle has the average speed. This graph, the <b>Maxwell–Boltzmann distribution</b>, shows how the speeds are spread out. Speed runs along the bottom. The height shows how many molecules have that speed."
+   },
+   "steps": [
+    "Particles hit each other all the time. One comes out slower, the other faster. So at any moment a few are almost still, most are in the middle and a few are very fast.",
+    "The highest point is the peak. Look straight down from it to find the most common speed (the “most probable” speed).",
+    "Each height counts the molecules at one speed. Add them all up, from slow to fast, and you get the whole <b>area</b> under the curve. So the area is the number of molecules.",
+    {
+     "say": "Heat the gas from 300 K to 600 K. Average KE doubles, so speed goes up √2 = 1.4 times. At that rate 100 m/s becomes 140, but 1000 m/s becomes 1400. So the peak moves right, the fast end moves much farther, and the curve gets wider.",
+     "figures": [
+      {
+       "type": "mb",
+       "alt": "The same nitrogen at 300 K and at 600 K. The 600 K curve has its peak farther right. It is lower and wider, and it has the same area.",
+       "xLabel": "Molecular speed",
+       "yLabel": "Number of molecules",
+       "curves": [
+        {
+         "label": "300 K",
+         "peak": 1.0
+        },
+        {
+         "label": "600 K",
+         "peak": 1.414
+        }
+       ]
+      }
+     ]
+    },
+    "Why is the hot curve lower? Nobody added molecules, so the area must stay the same. Spread the same area wider, and it has to be lower.",
+    {
+     "say": "Now take 1 mole each of xenon, argon and neon at one temperature. Neon is the lightest, so it is the fastest (part 1). Its curve is farthest right and widest. The number of atoms is the same, so the area is the same. Wider means lower again.",
+     "figures": [
+      {
+       "type": "mb",
+       "alt": "Speed curves of 1 mole each of xenon, argon and neon at the same temperature. Xenon, the heaviest, is the tallest and narrowest and is farthest left. Neon, the lightest, is the lowest and widest and is farthest right.",
+       "xLabel": "Atomic speed",
+       "yLabel": "Number of atoms",
+       "curves": [
+        {
+         "label": "Xe, 131 g/mol",
+         "peak": 0.552
+        },
+        {
+         "label": "Ar, 40 g/mol",
+         "peak": 1.0
+        },
+        {
+         "label": "Ne, 20 g/mol",
+         "peak": 1.407
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "say": "Always read the bottom axis. If it says <b>kinetic energy</b>, not speed, the same three curves lie exactly on top of each other. Xenon is slower but heavier, so its energies come out the same as neon’s. Only a new temperature moves a KE curve.",
+     "figures": [
+      {
+       "type": "mb",
+       "alt": "Number of atoms against kinetic energy for 1 mole each of xenon, argon and neon at the same temperature. There is only one curve, because the three curves lie exactly on top of each other.",
+       "xLabel": "Kinetic energy",
+       "yLabel": "Number of atoms",
+       "curves": [
+        {
+         "label": "Xe, Ar and Ne",
+         "peak": 1.0
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Read the graph with three questions. What is on the bottom axis? How far right is the peak? What moved it: a higher temperature or lighter particles?"
+   },
+   "setups": [
+    {
+     "q": "A and B are two samples of the same gas. Which one is hotter?",
+     "figures": [
+      {
+       "type": "mb",
+       "alt": "Speed curves of two samples of the same gas. Curve A is tall and narrow with its peak on the left. Curve B is lower and wider with its peak farther right.",
+       "xLabel": "Molecular speed",
+       "yLabel": "Number of molecules",
+       "curves": [
+        {
+         "label": "A",
+         "peak": 1.0
+        },
+        {
+         "label": "B",
+         "peak": 1.6
+        }
+       ]
+      }
+     ],
+     "steps": [
+      "Do not compare heights. Compare how far right the peaks are",
+      "B’s peak is farther right, so its particles are faster",
+      "Same gas, so same mass: faster means more KE, and more KE means hotter"
+     ],
+     "answer": "B, even though A is taller"
+    },
+    {
+     "q": "CH<sub>4</sub> (16.04 g/mol) and SO<sub>2</sub> (64.07 g/mol) are at the same temperature, 1 mole of each. How do their speed curves compare?",
+     "steps": [
+      "Same temperature, so the same average KE",
+      "SO<sub>2</sub> has 64.07/16.04 = 3.99, about 4 times the mass",
+      "½mv<sup>2</sup> must match: 4 times the mass goes with ¼ of the v<sup>2</sup>, so half the speed"
+     ],
+     "answer": "CH<sub>4</sub> peaks at about twice the speed. Its curve is lower and wider."
+    }
+   ],
+   "watch": [
+    "A tall peak does not mean hot or fast. It means many particles have nearly the same speed.",
+    "To draw a hotter curve, start at zero again, move the peak right and make it lower. Keep the area the same."
+   ],
+   "little": [
+    "A peak farther right can mean hotter or lighter. The question tells you which of the two stays the same.",
+    "The curve has a long tail on the right. So the average speed is a bit higher than the peak speed.",
+    "Heating makes many more very fast particles. That is why warm water evaporates faster and hot chemicals react faster.",
+    "More of the same gas at the same temperature: more area, same peak speed."
+   ],
+   "checks": [
+    1,
+    4,
+    6
+   ]
+  }
+ ],
+ "covers": {
+  "3.5.A.1": [
+   "Explaining a gas by this motion is called kinetic molecular theory",
+   "Faster particles hit the walls more often and harder",
+   "shows how the speeds are spread out",
+   "Only a new temperature moves a KE curve"
+  ],
+  "3.5.A.2": [
+   "All particles move all the time, in random directions",
+   "m = mass of one particle in kg, v = its speed in m/s"
+  ],
+  "3.5.A.3": [
+   "So temperature measures average KE",
+   "average KE climbs in a straight line with the kelvins"
+  ],
+  "3.5.A.4": [
+   "Speed runs along the bottom. The height shows how many molecules have that speed",
+   "So the area is the number of molecules"
+  ]
+ }
+}

@@ -1,6 +1,7 @@
 // Logic tests for the Learn tab's DOM-free helpers (site/learn.js, App.Learn): node tests/learn.test.mjs
 // Progress records (repair and merging), the lesson index, unit counts, "Continue where you left off", previous / next lessons,
-// quick-check scores, the state other tabs read (lessonState), and the symbol list of an equation card.
+// quick-check scores, the state other tabs read (lessonState), the symbol list of an equation card, and quick lessons (routes, parts,
+// shared answers, the done rule, minutes and what the tracker counts).
 // learn.js is loaded after app.js with a minimal document stand-in, like tests/app.test.mjs.
 import fs from 'node:fs'
 import path from 'node:path'
@@ -126,6 +127,103 @@ ok(J(L.neighbours(topics, idx, '9.99')) === J({ prev: null, next: null }), 'an u
   const g2 = L.symbolList('d density (g/L); P pressure (atm, with R = 0.08206 L·atm/(mol·K)); for one substance, KE = ½mv<sup>2</sup>')
   ok(g2 && g2[1].sym === 'P' && /with R = 0\.08206/.test(g2[1].text) && g2[2].sym === '', 'an "=" inside brackets or after an ordinary word is not a term: ' + J(g2))
   ok(L.symbolList('mass of component (g); mass of the whole sample (g); the percents add up to 100%') === null, 'a meaning without symbols is shown as written')
+}
+
+// 9. quick lessons: the short lesson a topic opens with, whose checks are some of the full lesson's own
+{
+  // 1.1 has a quick lesson in two parts (checks 0, 2 and 5 of 7), 1.3 none, 2.1 one part (checks 1, 2, 3 of 4); 3.1 has a damaged one
+  const q = L.normIndex({ units: [], lessons: [
+    { topic: '1.1', unit: 1, minutes: 35, checks: 7, quick: { minutes: 14, parts: [{ title: 'First', minutes: 8, checks: [0, 2] }, { title: 'Second', minutes: 6, checks: [5] }] } },
+    { topic: '1.3', unit: 1, minutes: 15, checks: 2 },
+    { topic: '2.1', unit: 2, minutes: 30, checks: 4, quick: { minutes: 9, parts: [{ minutes: 9, checks: [1, 2, 3] }] } },
+    { topic: '3.1', unit: 3, minutes: 40, checks: 3, quick: { minutes: 9, parts: [] } },
+    { topic: '3.2', unit: 3, minutes: 41, checks: 3, quick: { minutes: 9, parts: [{ checks: [0, 0, 7, -1, 1.5, 'x', 2] }, 5] } }] })
+  const by = L.lessonMap(q)
+  ok(by['1.1'].quick && !by['1.3'].quick && !by['3.1'].quick, 'normIndex keeps a quick lesson, and drops one without parts')
+  ok(J(by['3.2'].quick.parts.map(p => p.checks)) === J([[0, 2]]), 'check positions the full lesson does not have, and repeats, are dropped: ' + J(by['3.2'].quick))
+  ok(J(L.quickPositions(by['1.1'])) === '[0,2,5]' && J(L.quickPositions(by['1.3'])) === '[]' && J(L.quickPositions(null)) === '[]', 'quickPositions lists the checks of every part')
+  ok(L.minutesOf(by['1.1']) === 14 && L.minutesOf(by['1.3']) === 15 && L.minutesOf(null) === 0, 'minutesOf is the quick lesson\'s minutes when there is one')
+  ok(L.checksOf(by['1.1']) === 3 && L.checksOf(by['1.3']) === 2, 'checksOf counts the checks of the lesson that opens first')
+  ok(L.unitProgress(topics, q, null, 1).minutes === 29, 'unit minutes use the quick lessons: ' + L.unitProgress(topics, q, null, 1).minutes)
+
+  // routes
+  const R = h => App.parseHash(h)
+  ok(J(R('learn-1.1')) === J({ name: 'learn', arg: { topic: '1.1' } }), '#learn-<topic>')
+  ok(J(R('learn-1.1-p2')) === J({ name: 'learn', arg: { topic: '1.1', part: 2 } }), '#learn-<topic>-p<n>')
+  ok(J(R('learn-1.1-full')) === J({ name: 'learn', arg: { topic: '1.1', full: true } }), '#learn-<topic>-full')
+  ok(['learn-1.1-zzz', 'learn-1.1-', 'learn-1.1-p', 'learn-1.1-p2x', 'learn-1.1-full-p2'].every(x => J(R(x)) === J({ name: 'learn', arg: { topic: '1.1' } })), 'an unknown suffix opens the topic')
+  ok(J(R('learn-9.99-full')) === J({ name: 'learn', arg: { unknown: '9.99-full' } }) && J(R('learn-u3-p2')) === J({ name: 'learn', arg: { unknown: 'u3-p2' } }), 'an unknown topic stays unknown, whatever its suffix')
+  ok(J(R('guide-1.1-full')) === J({ name: 'guide', arg: { unknown: '1.1-full' } }) && J(R('adaptive-1.1-p2')) === J({ name: 'adaptive', arg: { unknown: '1.1-p2' } }), 'the suffixes belong to the Learn tab only')
+  ok(L.partOf(by['1.1'], 2) === 2 && [undefined, 0, 1, 3, 99].every(n => L.partOf(by['1.1'], n) === 1) && L.partOf(by['1.3'], 2) === 1, 'a part the lesson does not have is part 1')
+  ok(L.path('1.1') === '#learn-1.1' && L.path('1.1', 1) === '#learn-1.1' && L.path('1.1', 2) === '#learn-1.1-p2' && L.path('1.1', 'full') === '#learn-1.1-full', 'path writes the same addresses')
+
+  // the saved record: an optional part of the last lesson opened
+  const lastOf = x => J(L.normalize({ last: Object.assign({ topic: '1.1', at: 5 }, x) }).last)
+  ok(lastOf({ part: 2 }) === J({ topic: '1.1', at: 5, part: 2 }) && lastOf({}) === J({ topic: '1.1', at: 5 }), 'normalize keeps the part of the last lesson opened; older records have none')
+  ok([0, -1, 1.5, '2', 100, null, {}].every(p => lastOf({ part: p }) === J({ topic: '1.1', at: 5 })), 'and drops a damaged one')
+  const m = L.merge('learn', { last: { topic: '1.1', at: 1, part: 2 } }, { last: { topic: '1.1', at: 9, part: 3 } }), m2 = L.merge('learn', { last: { topic: '1.1', at: 9 } }, { last: { topic: '2.1', at: 1, part: 2 } })
+  ok(m.last.part === 3 && m2.last.topic === '1.1' && !('part' in m2.last), 'merge keeps the later last lesson with its own part')
+
+  // continue where you left off
+  const P = o => L.normalize(o), at = o => J(L.continueAt(topics, q, P(o)))
+  ok(at({ last: { topic: '1.1', at: 1, part: 2 } }) === J({ topic: '1.1', part: 2 }), 'continue returns to the part last opened')
+  ok(at({}) === J({ topic: '1.1', part: 1 }) && at({ last: { topic: '1.1', at: 1 } }) === J({ topic: '1.1', part: 1 }), 'part 1 when none is saved')
+  ok(at({ last: { topic: '1.1', at: 1, part: 9 } }) === J({ topic: '1.1', part: 1 }) && at({ last: { topic: '1.3', at: 1, part: 2 } }) === J({ topic: '1.3', part: 1 }), 'and when the lesson has no such part')
+  ok(at({ last: { topic: '1.1', at: 1, part: 2 }, done: { '1.1': 1 } }) === J({ topic: '1.3', part: 1 }), 'the part belongs to its own lesson, not to the next one')
+  const got = (a, x) => ({ checks: { '1.1': { a, r: a.map(v => v === null ? null : true), at: 1 } }, ...x }), one = { last: { topic: '1.1', at: 1 } }, C = [1, null, 0, null, null, null, null]
+  ok(at(got(C, one)) === J({ topic: '1.1', part: 2 }), 'when every check of that part is answered, continue goes on to the next part')
+  ok(at(got([1, null, null, null, null, 0, null], one)) === J({ topic: '1.1', part: 1 }) && at(got([1, 0], one)) === J({ topic: '1.1', part: 1 }), 'not while one is open, nor for a saved list that does not fit the lesson')
+  ok(at(got([1, null, 0, null, null, 0, null], one)) === J({ topic: '1.1', part: 1 }) && at(got([null, null, null, null, null, 0, null], { last: { topic: '1.1', at: 1, part: 2 } })) === J({ topic: '1.1', part: 2 }), 'and it stays when no later part has checks left')
+  ok(at(got(C, {})) === J({ topic: '1.1', part: 1 }), 'a lesson that is only next in line opens at part 1')
+  ok(L.continueAt(topics, L.normIndex({}), P({})) === null, 'null when there is nothing to continue')
+
+  // answers are shared with the full lesson: the same list, indexed by the full lesson's checks
+  const quick = { topic: '1.1', parts: [{ checks: [{ i: 0, choices: ['a', 'b'], answer: 1 }, { i: 2, choices: ['a', 'b', 'c'], answer: 0 }] }, { checks: [{ i: 5, choices: ['a', 'b'], answer: 0 }] }] }
+  const N = null, o = by['1.1']
+  ok(J(L.quickAnswers(o, quick, P({}))) === J([N, N, N, N, N, N, N]), 'with nothing saved every check is open')
+  ok(J(L.quickAnswers(o, quick, P({ checks: { '1.1': { a: [1, 3, N, N, N, 0, N], r: [true, false, N, N, N, true, N], at: 1 } } }))) === J([1, 3, N, N, N, 0, N]), 'answers given in the full lesson are read, the others kept')
+  ok(J(L.quickAnswers(o, quick, P({ checks: { '1.1': { a: [1, 0], at: 1 } } }))) === J([N, N, N, N, N, N, N]) && J(L.quickAnswers(o, quick, P({ checks: { '1.1': { a: [4, N, N, N, N, N, N], at: 1 } } }))) === J([N, N, N, N, N, N, N]), 'a list that no longer fits the lesson is ignored')
+  const pr = P({ checks: { '1.1': { a: [N, 3, N, N, 1, N, N], r: [N, false, N, N, true, N, N], at: 1 } } })
+  L.saveCheck(pr, o, quick, 0, 1, true, 77)
+  ok(J(pr.checks['1.1']) === J({ a: [1, 3, N, N, 1, N, N], r: [true, false, N, N, true, N, N], at: 77 }), 'an answer on the quick page goes to its own position and leaves the rest alone: ' + J(pr.checks['1.1']))
+  const fresh = P({}), short = P({ checks: { '1.1': { a: [1, 0], r: [true, false], at: 1 } } })
+  L.saveCheck(fresh, o, quick, 5, 1, false, 9); L.saveCheck(short, o, quick, 5, 1, false, 9)
+  const want = J({ a: [N, N, N, N, N, 1, N], r: [N, N, N, N, N, false, N], at: 9 })
+  ok(J(fresh.checks['1.1']) === want && J(short.checks['1.1']) === want, 'the first answer makes a list as long as the full lesson\'s checks (an old list that no longer fits is replaced)')
+  L.clearChecks(pr, '1.1', [0, 2], 80)
+  ok(J(pr.checks['1.1']) === J({ a: [N, 3, N, N, 1, N, N], r: [N, false, N, N, true, N, N], at: 80 }), '"Try the checks again" clears only the checks shown')
+  L.clearChecks(fresh, '1.1', [5], 80); L.clearChecks(fresh, '2.1', [1], 80)
+  ok(J(fresh.checks) === '{}', 'and removes the record when nothing is left in it')
+
+  // the done rule: every check of every part
+  const A = (...i) => { const a = [N, N, N, N, N, N, N]; i.forEach(k => { a[k] = 0 }); return a }
+  ok(!L.allAnswered([0, 2, 5], A(0, 2)) && L.allAnswered([0, 2, 5], A(0, 2, 5)) && !L.allAnswered([0, 2, 5], A(1, 3, 4, 6)) && !L.allAnswered([], A(0)), 'a lesson or part is answered when all of its own checks are')
+
+  // what the tracker sees: the quick lesson's checks together with every other check answered
+  const st = (a, r, extra) => L.stateOf(P(Object.assign({ checks: a ? { '1.1': { a, r, at: 1 } } : {} }, extra)), '1.1', o, null).checks
+  ok(J(st(null)) === J({ right: 0, total: 3, answered: 0 }), 'nothing answered: 0 of the quick lesson\'s 3 checks')
+  ok(J(st([1, N, 0, N, N, 0, N], [true, N, true, N, N, true, N])) === J({ right: 3, total: 3, answered: 3 }), '3 of 3 right on the quick lesson is all of them')
+  ok(J(st([N, 1, N, 1, N, N, N], [N, true, N, false, N, N, N])) === J({ right: 1, total: 5, answered: 2 }), 'answers to other checks still count, and the quick ones not answered yet are still asked')
+  ok(J(st([1, 1, 1, 1, 1, 1, 1], [true, true, true, true, true, true, false])) === J({ right: 6, total: 7, answered: 7 }), 'every check of the full lesson answered: as before')
+  ok(J(st([1, 1], [true, true])) === J({ right: 0, total: 3, answered: 0 }), 'answers that no longer fit count as none')
+  const fullL = { topic: '1.1', checks: [1, 1, 0, 1, 1, 0, 1].map(k => ({ choices: ['a', 'b'], answer: k })) }
+  const key = L.stateOf(P({ checks: { '1.1': { a: [1, 0, 0, N, N, 0, N], r: [N, N, N, N, N, N, N], at: 1 } } }), '1.1', o, fullL).checks
+  ok(J(key) === J({ right: 3, total: 4, answered: 4 }), 'with the full lesson loaded its answer key decides: ' + J(key))
+  // nobody is worse off: over every pattern of answers the share right is never lower than it was with the full lesson's total
+  let worse = 0
+  for (let k = 0; k < 3 ** 7; k++) {
+    const a = [], r = []
+    for (let i = 0, x = k; i < 7; i++, x = Math.floor(x / 3)) { a.push(x % 3 ? 0 : N); r.push(x % 3 ? x % 3 === 1 : N) }
+    const c = st(a, r), right = r.filter(x => x === true).length
+    if (c.right !== right || c.right / c.total < right / 7 || c.total < c.answered) worse++
+  }
+  ok(worse === 0, 'the share right is never lower than before quick lessons, whatever was answered (' + worse + ' worse)')
+  const plain = L.stateOf(P({ checks: { '1.3': { a: [1, N], r: [true, N], at: 1 } } }), '1.3', by['1.3'], null).checks
+  ok(J(plain) === J({ right: 1, total: 2, answered: 1 }), 'a topic without a quick lesson counts as before')
+
+  // the score line
+  ok(L.quickScoreText({ total: 3, answered: 0, correct: 0 }, 1) === 'Answer the 3 quick checks to finish the lesson.' && L.quickScoreText({ total: 3, answered: 0, correct: 0 }, 2) === 'Answer the 3 quick checks to finish this part.' && L.quickScoreText({ total: 1, answered: 0, correct: 0 }, 2) === 'Answer the quick check to finish this part.', 'before any answer the score line invites the checks of the lesson, or of the part')
+  ok(L.quickScoreText({ total: 3, answered: 2, correct: 1 }, 2) === '1 of 3 correct · 1 still to answer', 'then it counts like the full lesson\'s')
 }
 
 console.log(fails ? fails + ' of ' + checks + ' learn checks FAILED' : 'All ' + checks + ' learn checks passed.')

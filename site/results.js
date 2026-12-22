@@ -216,7 +216,7 @@
           return h('li', { class: 'weak' },
             h('div', null, h('span', { class: 'tid', text: t.id }), h('b', { text: t.name }), ' ', App.levelChip(t.level)),
             h('div', { class: 'why', text: why.join('; ') + '.' }),
-            h('div', { class: 'acts' }, h('a', { class: 'btn btn-sm', href: '#learn-' + t.id, 'aria-label': 'Learn it, the full lesson: ' + t.id + ' ' + t.name }, UI.icon('bulb'), h('span', { text: 'Learn it' })),
+            h('div', { class: 'acts' }, h('a', { class: 'btn btn-sm', href: '#learn-' + t.id, 'aria-label': 'Learn it: ' + t.id + ' ' + t.name }, UI.icon('bulb'), h('span', { text: 'Learn it' })),
               B.notes[t.id] ? UI.btn('Review card', { cls: 'btn-sm', icon: 'book', onclick: function () { App.openNote(t.id) } }) : null,
               UI.btn('Practice', { cls: 'btn-sm', icon: 'target', onclick: function () { App.start(App.topicConfig(t.id)) } })))
         }))))

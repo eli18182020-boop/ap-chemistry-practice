@@ -1,0 +1,789 @@
+{
+ "kind": "quick",
+ "topic": "2.2",
+ "big": "Two atoms settle where the pull and the push between them balance, and a stronger pull makes a stronger bond.",
+ "parts": [
+  {
+   "title": "The energy curve of a bond",
+   "look": {
+    "figures": [
+     {
+      "type": "lattice",
+      "alt": "Two hydrogen atoms, each a + nucleus and a − electron, at three distances. A, top: far apart. B, middle: closer, with both electrons between the two nuclei. C, bottom: the nuclei are about half as far apart as in B, with the two electrons above and below the gap.",
+      "atoms": {
+       "p": {
+        "label": "+",
+        "size": 0.8,
+        "tone": 2
+       },
+       "e": {
+        "label": "−",
+        "size": 0.5,
+        "tone": 3
+       }
+      },
+      "rows": [
+       "p . . . p",
+       ". . . . .",
+       ". . . . .",
+       ". . . . ."
+      ],
+      "interstitial": [
+       {
+        "r": 0,
+        "c": 0.66,
+        "a": "e"
+       },
+       {
+        "r": 0,
+        "c": 3.34,
+        "a": "e"
+       },
+       {
+        "r": 1.35,
+        "c": 1.0,
+        "a": "p"
+       },
+       {
+        "r": 1.35,
+        "c": 3.0,
+        "a": "p"
+       },
+       {
+        "r": 1.23,
+        "c": 1.75,
+        "a": "e"
+       },
+       {
+        "r": 1.47,
+        "c": 2.25,
+        "a": "e"
+       },
+       {
+        "r": 2.85,
+        "c": 1.46,
+        "a": "p"
+       },
+       {
+        "r": 2.85,
+        "c": 2.54,
+        "a": "p"
+       },
+       {
+        "r": 2.32,
+        "c": 2.0,
+        "a": "e"
+       },
+       {
+        "r": 3.38,
+        "c": 2.0,
+        "a": "e"
+       }
+      ]
+     }
+    ],
+    "say": "Two H atoms (not to scale), each with a nucleus (+) and an electron (−). A, top: too far apart to feel each other. B, middle: both nuclei pull on both electrons. C, bottom: too close, so the two nuclei push each other away."
+   },
+   "steps": [
+    "<b>Potential energy</b> is stored energy that depends on position. A ball on a hill has more than a ball in a valley. For two atoms far apart, we call it zero. A negative value just means lower than that.",
+    {
+     "say": "This graph shows the potential energy against the distance between the nuclei (the <b>internuclear distance</b>). Read it from right to left, starting at A.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Potential energy against the distance between two hydrogen nuclei. Point A, 320 pm: about 0. Moving left, the curve falls to its lowest point B, −436 kJ/mol at 74 pm. Then it shoots up steeply, through zero near 38 pm to +122 kJ/mol at point C, 35 pm.",
+       "xLabel": "Distance between nuclei (pm)",
+       "yLabel": "Potential energy (kJ/mol)",
+       "x": {
+        "min": 0,
+        "max": 320,
+        "ticks": [
+         0,
+         100,
+         200,
+         300
+        ]
+       },
+       "y": {
+        "min": -500,
+        "max": 300,
+        "ticks": [
+         -400,
+         -200,
+         0,
+         200
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           31,
+           304
+          ],
+          [
+           33,
+           208
+          ],
+          [
+           35,
+           122
+          ],
+          [
+           38,
+           9
+          ],
+          [
+           42,
+           -113
+          ],
+          [
+           46,
+           -209
+          ],
+          [
+           50,
+           -283
+          ],
+          [
+           55,
+           -349
+          ],
+          [
+           60,
+           -394
+          ],
+          [
+           66,
+           -424
+          ],
+          [
+           74,
+           -436
+          ],
+          [
+           82,
+           -427
+          ],
+          [
+           90,
+           -405
+          ],
+          [
+           100,
+           -368
+          ],
+          [
+           115,
+           -305
+          ],
+          [
+           130,
+           -245
+          ],
+          [
+           150,
+           -177
+          ],
+          [
+           175,
+           -114
+          ],
+          [
+           200,
+           -72
+          ],
+          [
+           240,
+           -34
+          ],
+          [
+           280,
+           -16
+          ],
+          [
+           320,
+           -7
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 320,
+         "y": -7,
+         "text": "A"
+        },
+        {
+         "x": 74,
+         "y": -436,
+         "text": "B"
+        },
+        {
+         "x": 35,
+         "y": 122,
+         "text": "C"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "As the atoms move closer, each nucleus pulls on the other atom’s electron. The energy drops, like a ball rolling into a valley.",
+    "The nuclei also repel each other, and so do the electrons. This push grows very fast when the atoms get too close, so the energy shoots up (C).",
+    "B is the lowest point (the <b>minimum</b>). There, the pull and the push balance, so the atoms stay at this distance. It is the <b>bond length</b>: 74 pm for H<sub>2</sub>. Farther apart, the pull wins. Closer in, the push wins.",
+    "At B the energy is −436 kJ/mol. To separate the atoms, you must lift them back up to 0. That takes 436 kJ for 1 mole of bonds: the <b>bond energy</b>. It is the depth of the valley (or well). Forming the bond releases the same energy.",
+    {
+     "say": "Compare Cl–Cl. Its valley is farther right and less deep. A Cl atom has 3 shells, not 1. Its 10 inner electrons (the core) repel the other atom’s core, so the bond is longer. The shared pair is farther from each nucleus and is pulled less, so the bond is weaker.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Two energy curves. H–H: lowest point at 74 pm and −436 kJ/mol. Cl–Cl: lowest point farther right, at 199 pm, and only −242 kJ/mol deep.",
+       "xLabel": "Distance between nuclei (pm)",
+       "yLabel": "Potential energy (kJ/mol)",
+       "x": {
+        "min": 0,
+        "max": 400,
+        "ticks": [
+         0,
+         100,
+         200,
+         300,
+         400
+        ]
+       },
+       "y": {
+        "min": -500,
+        "max": 300,
+        "ticks": [
+         -400,
+         -200,
+         0,
+         200
+        ]
+       },
+       "series": [
+        {
+         "name": "H–H",
+         "pts": [
+          [
+           31,
+           304
+          ],
+          [
+           33,
+           208
+          ],
+          [
+           35,
+           122
+          ],
+          [
+           38,
+           9
+          ],
+          [
+           42,
+           -113
+          ],
+          [
+           46,
+           -209
+          ],
+          [
+           50,
+           -283
+          ],
+          [
+           55,
+           -349
+          ],
+          [
+           60,
+           -394
+          ],
+          [
+           66,
+           -424
+          ],
+          [
+           74,
+           -436
+          ],
+          [
+           82,
+           -427
+          ],
+          [
+           90,
+           -405
+          ],
+          [
+           100,
+           -368
+          ],
+          [
+           115,
+           -305
+          ],
+          [
+           130,
+           -245
+          ],
+          [
+           150,
+           -177
+          ],
+          [
+           175,
+           -114
+          ],
+          [
+           200,
+           -72
+          ],
+          [
+           240,
+           -34
+          ],
+          [
+           280,
+           -16
+          ],
+          [
+           320,
+           -7
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "Cl–Cl",
+         "pts": [
+          [
+           157,
+           177
+          ],
+          [
+           160,
+           96
+          ],
+          [
+           164,
+           7
+          ],
+          [
+           168,
+           -63
+          ],
+          [
+           173,
+           -129
+          ],
+          [
+           178,
+           -176
+          ],
+          [
+           184,
+           -212
+          ],
+          [
+           191,
+           -235
+          ],
+          [
+           199,
+           -242
+          ],
+          [
+           208,
+           -235
+          ],
+          [
+           218,
+           -218
+          ],
+          [
+           230,
+           -190
+          ],
+          [
+           245,
+           -154
+          ],
+          [
+           262,
+           -118
+          ],
+          [
+           280,
+           -86
+          ],
+          [
+           300,
+           -60
+          ],
+          [
+           325,
+           -37
+          ],
+          [
+           355,
+           -21
+          ],
+          [
+           400,
+           -9
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 74,
+         "y": -436,
+         "text": "74 pm"
+        },
+        {
+         "x": 199,
+         "y": -242,
+         "text": "199 pm"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    {
+     "say": "Two atoms can share more than one pair. The number of pairs is the <b>bond order</b>: 1 is a single bond, 2 a double (=), 3 a triple (≡). More shared electrons pull the nuclei in harder, so the bond is shorter and stronger.",
+     "figures": [
+      {
+       "type": "pewell",
+       "alt": "Three energy curves. N–N: lowest point at 145 pm, 163 kJ/mol deep. N=N: 125 pm, 418 kJ/mol deep. N≡N: 110 pm, 945 kJ/mol deep. More shared pairs: farther left and deeper.",
+       "showValues": true,
+       "xLabel": "Distance between nuclei (pm)",
+       "curves": [
+        {
+         "label": "N–N",
+         "r0": 145,
+         "depth": 163
+        },
+        {
+         "label": "N=N",
+         "r0": 125,
+         "depth": 418
+        },
+        {
+         "label": "N≡N",
+         "r0": 110,
+         "depth": 945
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "The lowest point gives you both numbers. Its x-value is the bond length. Its depth below 0 is the bond energy. To compare two bonds, ask what is different: atom size or the number of shared pairs.",
+    "eqs": [
+     {
+      "eq": "bond energy = 0 − lowest energy",
+      "means": "both in kJ/mol. For H<sub>2</sub>: 0 − (−436) = 436 kJ/mol. It is always positive."
+     }
+    ],
+    "forms": [
+     "Lowest point farther left: shorter bond",
+     "Lowest point deeper: stronger bond"
+    ]
+   },
+   "setups": [
+    {
+     "q": "For the diatomic (two-atom) molecule HBr, the lowest point is at 141 pm and −366 kJ/mol. Find the bond length and the bond energy.",
+     "steps": [
+      "Bond length: the x-value of the lowest point, 141 pm",
+      "Bond energy: 0 − (−366) = 366 kJ/mol"
+     ],
+     "answer": "141 pm and 366 kJ/mol"
+    },
+    {
+     "q": "C–C has its lowest point at 154 pm and −347 kJ/mol. Where is the lowest point for C=C? Explain.",
+     "steps": [
+      "Size: the same, because both bonds join two C atoms",
+      "Bond order: 2 instead of 1, so more shared electrons pull on both nuclei",
+      "So the bond is shorter and stronger"
+     ],
+     "answer": "Farther left and deeper (measured: 134 pm and −614 kJ/mol)"
+    }
+   ],
+   "watch": [
+    "The bond length is at the lowest point, not where the curve crosses zero.",
+    "Breaking a bond always takes energy. Forming a bond always releases energy."
+   ],
+   "little": [
+    "Down a group, bonds get longer and usually weaker: H–F is 92 pm and 567 kJ/mol, H–Cl is 127 pm and 431 kJ/mol.",
+    "“Shorter means stronger” is only safe for the same two elements. F–F is shorter than Cl–Cl but weaker, because the unshared electrons on small F atoms push each other.",
+    "Two He atoms have almost no valley, so they do not bond.",
+    "<b>Intramolecular</b> means inside a molecule, between its bonded atoms."
+   ],
+   "checks": [
+    0,
+    1,
+    3,
+    2
+   ]
+  },
+  {
+   "title": "Ions: charge first, then size",
+   "look": {
+    "figures": [
+     {
+      "type": "lattice",
+      "alt": "Three pairs of touching ions drawn to scale. Top: Na+ and F−, centers 235 pm apart. Middle: Ca2+ and O2−, centers 240 pm apart. Bottom: Na+ and the bigger Cl−, centers 283 pm apart.",
+      "atoms": {
+       "Na": {
+        "label": "Na<sup>+</sup>",
+        "size": 0.902,
+        "tone": 2
+       },
+       "F": {
+        "label": "F<sup>−</sup>",
+        "size": 1.176,
+        "tone": 4
+       },
+       "Cl": {
+        "label": "Cl<sup>−</sup>",
+        "size": 1.6,
+        "tone": 4
+       },
+       "Ca": {
+        "label": "Ca<sup>2+</sup>",
+        "size": 0.884,
+        "tone": 3
+       },
+       "O": {
+        "label": "O<sup>2−</sup>",
+        "size": 1.238,
+        "tone": 5
+       }
+      },
+      "rows": [
+       ". .",
+       ". .",
+       ". Cl"
+      ],
+      "interstitial": [
+       {
+        "r": 0.05,
+        "c": 0.218,
+        "a": "Na"
+       },
+       {
+        "r": 0.05,
+        "c": 0.867,
+        "a": "F"
+       },
+       {
+        "r": 0.93,
+        "c": 0.213,
+        "a": "Ca"
+       },
+       {
+        "r": 0.93,
+        "c": 0.876,
+        "a": "O"
+       },
+       {
+        "r": 2,
+        "c": 0.218,
+        "a": "Na"
+       }
+      ]
+     }
+    ],
+    "say": "Pairs of ions, drawn to scale. Top: NaF. Middle: CaO has almost the same distance between centers, but both charges are double. Bottom: NaCl has the same charges as NaF, but Cl<sup>−</sup> is bigger, so the centers are farther apart."
+   },
+   "steps": [
+    "Opposite charges attract. Coulomb’s law says how hard. Bigger charges pull harder, and so do charges that are closer together.",
+    "Measure the distance from center to center. It is the two radii added together. For NaF: 102 (Na<sup>+</sup>) + 133 (F<sup>−</sup>) = 235 pm.",
+    "Charge: compare CaO with NaF. The distance is almost the same. The pull depends on the two charges multiplied: 1 × 1 = 1 for NaF, but 2 × 2 = 4 for CaO. So the ions in CaO pull about 4 times as hard.",
+    "Size: compare NaCl with NaF. Cl<sup>−</sup> has one more shell than F<sup>−</sup>, so Na<sup>+</sup> cannot get as close to its center. The pull is weaker. With the same charges, smaller ions pull harder.",
+    "In a solid, every ion is pulled by the opposite ions around it. The energy to take 1 mole of the solid apart into separate ions (as a gas) is the <b>lattice energy</b>. A stronger pull means a higher lattice energy.",
+    {
+     "say": "Each point in this graph is one solid. Along a line, the charges stay the same, and the energy falls a little as the distance grows. On the upper line both charges are double, and the energy is nearly 4 times as high.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Lattice energy against the distance between ion centers. Lower line, 1+ and 1− ions: NaF 235 pm and 923, NaCl 283 pm and 787, NaI 322 pm and 704 kJ/mol. Upper line, 2+ and 2− ions: MgO 212 pm and 3795, CaO 240 pm and 3414, MgS 256 pm and 3240 kJ/mol. Both lines fall slowly to the right. The upper line is nearly four times as high.",
+       "xLabel": "Center to center (pm)",
+       "yLabel": "Lattice energy (kJ/mol)",
+       "x": {
+        "min": 200,
+        "max": 340,
+        "ticks": [
+         200,
+         240,
+         280,
+         320
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 4000,
+        "ticks": [
+         0,
+         1000,
+         2000,
+         3000,
+         4000
+        ]
+       },
+       "series": [
+        {
+         "name": "2+ with 2−",
+         "pts": [
+          [
+           212,
+           3795
+          ],
+          [
+           240,
+           3414
+          ],
+          [
+           256,
+           3240
+          ]
+         ],
+         "mode": "line+points"
+        },
+        {
+         "name": "1+ with 1−",
+         "pts": [
+          [
+           235,
+           923
+          ],
+          [
+           283,
+           787
+          ],
+          [
+           322,
+           704
+          ]
+         ],
+         "mode": "line+points"
+        }
+       ],
+       "marks": [
+        {
+         "x": 212,
+         "y": 3795,
+         "text": "MgO"
+        },
+        {
+         "x": 240,
+         "y": 3414,
+         "text": "CaO"
+        },
+        {
+         "x": 256,
+         "y": 3240,
+         "text": "MgS"
+        },
+        {
+         "x": 235,
+         "y": 923,
+         "text": "NaF"
+        },
+        {
+         "x": 283,
+         "y": 787,
+         "text": "NaCl"
+        },
+        {
+         "x": 322,
+         "y": 704,
+         "text": "NaI"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "To melt a solid, the ions must break out of their places. So a stronger pull usually means a higher melting point: NaF melts at 993°C, CaO at 2613°C."
+   ],
+   "together": {
+    "say": "Doubling one charge doubles the pull. Doubling both makes it 4 times as strong. Real distances change much less: in the graph, only from 212 to 322 pm. So compare the charges first, then the sizes.",
+    "eqs": [
+     {
+      "eq": "F ∝ q<sub>1</sub>q<sub>2</sub>/r<sup>2</sup>",
+      "means": "∝ means “is proportional to”. F = force (not fluorine), q = charge of each ion, r = distance between centers (the two radii added)"
+     }
+    ],
+    "forms": [
+     "Distance doubles: force ÷ 4"
+    ]
+   },
+   "setups": [
+    {
+     "q": "Which has the higher lattice energy, KCl or MgS? (Radii: K<sup>+</sup> 138, Cl<sup>−</sup> 181, Mg<sup>2+</sup> 72, S<sup>2−</sup> 184 pm)",
+     "steps": [
+      "Charges: KCl is 1 × 1 = 1, and MgS is 2 × 2 = 4",
+      "Distances: KCl is 138 + 181 = 319 pm, and MgS is 72 + 184 = 256 pm"
+     ],
+     "answer": "MgS. Its charges are bigger and its ions are closer, so the pull is much stronger."
+    },
+    {
+     "q": "Explain why NaCl melts at a higher temperature (801°C) than KCl (770°C).",
+     "steps": [
+      "Charges: 1+ and 1− in both, so look at size",
+      "K<sup>+</sup> has one more shell than Na<sup>+</sup>, so it is bigger",
+      "So the centers in NaCl are closer, and Na<sup>+</sup> and Cl<sup>−</sup> pull harder on each other"
+     ],
+     "answer": "The stronger pull in NaCl takes more energy to overcome, so NaCl melts higher."
+    },
+    {
+     "q": "Two ions both double their charge. The distance between them doubles too. What happens to the force?",
+     "steps": [
+      "Charges: 2 × 2 = 4, so × 4",
+      "Distance: 2<sup>2</sup> = 4, so ÷ 4"
+     ],
+     "answer": "It stays the same."
+    }
+   ],
+   "watch": [
+    "Do not use electronegativity to compare ionic solids. Use charge and distance.",
+    "More protons do not mean a stronger pull between ions. K<sup>+</sup> has more than Na<sup>+</sup>, but both are 1+ and K<sup>+</sup> is bigger.",
+    "To earn the point, name the charges, the distance and the stronger pull."
+   ],
+   "little": [
+    "Ion sizes, from Unit 1: more shells means bigger. With the same number of electrons, more protons means smaller.",
+    "The energy of two ions follows q<sub>1</sub>q<sub>2</sub>/r, without the square. Compare it the same way: charge, then distance.",
+    "Some books give lattice energy a minus sign. They mean the energy released when the solid forms."
+   ],
+   "checks": [
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "2.2.A.1": [
+   "This graph shows the potential energy against the distance between the nuclei (the internuclear distance)",
+   "B is the lowest point (the minimum). There, the pull and the push balance, so the atoms stay at this distance. It is the bond length",
+   "To separate the atoms, you must lift them back up to 0. That takes 436 kJ for 1 mole of bonds: the bond energy. It is the depth of the valley"
+  ],
+  "2.2.A.2": [
+   "Its 10 inner electrons (the core) repel the other atom’s core, so the bond is longer",
+   "More shared electrons pull the nuclei in harder, so the bond is shorter and stronger"
+  ],
+  "2.2.A.3": [
+   "Bigger charges pull harder, and so do charges that are closer together",
+   "The pull depends on the two charges multiplied",
+   "With the same charges, smaller ions pull harder"
+  ]
+ }
+}

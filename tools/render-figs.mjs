@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Renders every figure of a bank file to PNG so that authors and reviewers can look at what students will see.
-// Usage: node tools/render-figs.mjs <bank-file.json> [--dark]
+// Usage: node tools/render-figs.mjs <bank-file.json> [--dark] [--phone]
+// --phone draws the same images as a phone shows them: a 390 px screen, cards as wide as the app's (names end in -phone.png).
 // Output: bank/figs/<question-or-frq-id>.png (one image per question that has figures) and a list of the files written.
 // Lesson files (bank/lessons/<topic>.json) give one image per section, worked example or quick check with figures,
 // named L<unit>_<topic>-s<n>.png, -ex<n>.png, -check<n>.png and -eq<n>.png (e.g. bank/figs/L2_7-s3.png).
@@ -15,9 +16,9 @@ const { chromium } = require('playwright')
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const file = process.argv[2]
-if (!file) { console.error('usage: node tools/render-figs.mjs <bank-file.json> [--dark]'); process.exit(2) }
+if (!file || file.startsWith('--')) { console.error('usage: node tools/render-figs.mjs <bank-file.json> [--dark] [--phone]'); process.exit(2) }
 const data = JSON.parse(fs.readFileSync(file, 'utf8'))
-const dark = process.argv.includes('--dark')
+const dark = process.argv.includes('--dark'), phone = process.argv.includes('--phone')
 
 // Collect cards: { id, groups: [{ title, figures, compact }] }
 const cards = []
@@ -55,7 +56,8 @@ const html = `<!doctype html><html${dark ? ' data-theme="dark"' : ''}><head><met
 <style>body{margin:0;padding:16px;background:var(--bg);font-family:system-ui,sans-serif;color:var(--ink)}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 14px;width:720px;box-sizing:border-box}
 .card h2{font-size:13px;margin:0 0 6px;font-weight:700}.card h3{font-size:11px;margin:10px 0 4px;color:var(--ink-2);font-weight:600;text-transform:none}
-.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.choice{width:330px}</style>
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.choice{width:330px}
+${phone ? 'body{padding:14px 18px}.card{width:354px;padding:12px 14px}.choice{width:218px}' : ''}</style>
 <script src="${pathToFileURL(path.join(ROOT, 'site/rich.js'))}"></script><script src="${pathToFileURL(path.join(ROOT, 'site/fig.js'))}"></script></head><body><script>
 const cards = ${JSON.stringify(cards).replace(/</g, '\\u003c')};
 for (const c of cards) {
@@ -73,18 +75,19 @@ for (const c of cards) {
 
 const outDir = path.join(ROOT, 'bank/figs')
 fs.mkdirSync(outDir, { recursive: true })
-const tmp = path.join(outDir, `.render-${path.basename(file)}.html`)
+const tmp = path.join(outDir, `.render-${path.basename(file)}${dark ? '-dark' : ''}${phone ? '-phone' : ''}.html`)
 fs.writeFileSync(tmp, html)
 const browser = await chromium.launch()
-const page = await browser.newPage({ viewport: { width: 760, height: 900 }, deviceScaleFactor: 1.5 })
+const page = await browser.newPage({ viewport: phone ? { width: 390, height: 844 } : { width: 760, height: 900 }, deviceScaleFactor: phone ? 2 : 1.5 })
 const problems = []
 page.on('pageerror', e => problems.push(String(e)))
 page.on('console', m => { if (m.type() === 'error') problems.push(m.text()) })
 await page.goto(pathToFileURL(tmp).href)
+await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))) // phone figures are fitted to their cards on the first frame
 const written = []
 for (const c of cards) {
   const loc = page.locator(`[id="card-${c.id}"]`)
-  const out = path.join(outDir, `${c.id}${dark ? '-dark' : ''}.png`)
+  const out = path.join(outDir, `${c.id}${dark ? '-dark' : ''}${phone ? '-phone' : ''}.png`)
   await loc.screenshot({ path: out })
   const fallback = await loc.locator('.fig-fallback').count()
   if (fallback) problems.push(`${c.id}: ${fallback} figure(s) could not be drawn`)

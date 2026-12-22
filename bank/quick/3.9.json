@@ -1,0 +1,525 @@
+{
+ "kind": "quick",
+ "topic": "3.9",
+ "big": "Dissolved particles slip through a filter, so we sort them by attraction: to paper, a liquid or each other.",
+ "parts": [
+  {
+   "title": "Chromatography: hold on or let go",
+   "look": {
+    "figures": [
+     {
+      "type": "chromatogram",
+      "alt": "Paper with the solvent front 10.0 cm above the origin line. Mixture: spots at 2.5 cm and 7.5 cm. Dye A alone: 7.5 cm. Dye B alone: 2.5 cm.",
+      "frontCm": 10.0,
+      "ruler": true,
+      "lanes": [
+       {
+        "label": "Mixture",
+        "spotsCm": [
+         2.5,
+         7.5
+        ]
+       },
+       {
+        "label": "Dye A",
+        "spotsCm": [
+         7.5
+        ]
+       },
+       {
+        "label": "Dye B",
+        "spotsCm": [
+         2.5
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "A spot of ink sat on the bottom line, the <b>origin</b>. A liquid crept up and carried the ink along. The highest point it reached is the <b>solvent front</b>. Now there are two spots, so the ink was a mixture: dye A on top, dye B below. Why did A go farther?"
+   },
+   "steps": [
+    "Two things pull on each dye. The paper stays still: the <b>stationary phase</b>. The liquid moves up: the <b>mobile phase</b>, or solvent.",
+    {
+     "say": "A dye molecule sticks to the paper, lets go, rides with the liquid, and sticks again. It moves only while it rides. Here 6 of 8 A molecules are riding, but only 2 of 8 B. They keep trading places, so each A rides about 6/8 of the time.",
+     "figures": [
+      {
+       "type": "lattice",
+       "alt": "Close-up of the paper. The bottom row is the paper, covered with O–H groups. Right on it sit 6 B molecules and 2 A molecules. Up in the liquid ride 6 A molecules and 2 B molecules.",
+       "atoms": {
+        "A": {
+         "label": "A",
+         "size": 0.9,
+         "tone": 1
+        },
+        "B": {
+         "label": "B",
+         "size": 0.9,
+         "tone": 5
+        },
+        "p": {
+         "label": "OH",
+         "size": 1.0,
+         "tone": 4
+        }
+       },
+       "rows": [
+        ". . . . . . . .",
+        ". . . . . . . .",
+        ". . . . . . . .",
+        "B B A B B B A B",
+        "p p p p p p p p"
+       ],
+       "interstitial": [
+        {
+         "r": 0.3,
+         "c": 0.3,
+         "a": "A"
+        },
+        {
+         "r": 0.0,
+         "c": 1.6,
+         "a": "B"
+        },
+        {
+         "r": 0.9,
+         "c": 2.6,
+         "a": "A"
+        },
+        {
+         "r": 0.1,
+         "c": 3.7,
+         "a": "A"
+        },
+        {
+         "r": 1.2,
+         "c": 4.6,
+         "a": "A"
+        },
+        {
+         "r": 0.2,
+         "c": 5.4,
+         "a": "B"
+        },
+        {
+         "r": 0.9,
+         "c": 6.7,
+         "a": "A"
+        },
+        {
+         "r": 1.4,
+         "c": 1.1,
+         "a": "A"
+        }
+       ]
+      }
+     ]
+    },
+    "Why does B stick? The paper is covered with O–H groups (yellow), so it is polar. B has O–H groups too, so it makes hydrogen bonds with the paper. A is nonpolar, so the paper pulls it only weakly, mostly with dispersion forces.",
+    "The liquid pulls too. Here it is hexane, which is nonpolar. It pulls on A about as hard as A molecules pull on each other, so A dissolves in it. It makes no hydrogen bonds with B, so B mostly stays on the paper.",
+    {
+     "say": "Now use water, which is very polar. It makes hydrogen bonds with B, and with the paper too, so it takes B’s place there. B rides most of the time. But water molecules hold on to each other and let little A in, so A mostly stays on the paper. The order flips.",
+     "figures": [
+      {
+       "type": "chromatogram",
+       "alt": "The same dyes on the same paper with water as the liquid. Solvent front at 10.0 cm. Mixture: spots at 3.0 cm and 8.0 cm. Dye A alone: 3.0 cm. Dye B alone: 8.0 cm.",
+       "frontCm": 10.0,
+       "ruler": true,
+       "lanes": [
+        {
+         "label": "Mixture",
+         "spotsCm": [
+          3.0,
+          8.0
+         ]
+        },
+        {
+         "label": "Dye A",
+         "spotsCm": [
+          3.0
+         ]
+        },
+        {
+         "label": "Dye B",
+         "spotsCm": [
+          8.0
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "So always ask which pulls harder, the paper or the liquid. A rode 6/8 of the time, so it went 6/8 as far as the liquid: 7.5 of 10.0 cm. That share is the <b>retention factor</b>, R<sub>f</sub>.",
+    "eqs": [
+     {
+      "eq": "R<sub>f</sub> = distance of spot ÷ distance of solvent front",
+      "means": "both from the origin, to the center of the spot; no units, never above 1"
+     }
+    ],
+    "forms": [
+     "Find where a spot will be: distance of spot = R<sub>f</sub> × distance of front"
+    ]
+   },
+   "setups": [
+    {
+     "q": "The front is at 8.0 cm. An unknown gives spots at 1.6 cm and 5.2 cm. In the same run, red has R<sub>f</sub> = 0.20, yellow 0.45 and blue 0.65. What is in the unknown?",
+     "steps": [
+      "Lower spot: 1.6 ÷ 8.0 = 0.20, the same as red",
+      "Upper spot: 5.2 ÷ 8.0 = 0.65, the same as blue"
+     ],
+     "answer": "Red and blue, no yellow"
+    },
+    {
+     "q": "Limonene (C<sub>10</sub>H<sub>16</sub>) has only C and H. Menthol (C<sub>10</sub>H<sub>20</sub>O) has an O–H group. They run on silica, a powder covered with O–H groups, in hexane. Which goes farther? Explain.",
+     "steps": [
+      "Silica: hydrogen bonds with menthol, only weak dispersion forces with limonene",
+      "Hexane: dissolves limonene well, but makes no hydrogen bonds with menthol"
+     ],
+     "answer": "Limonene goes farther. Hydrogen bonds to the silica hold menthol back."
+    }
+   ],
+   "watch": [
+    "When the paper is more polar than the liquid, the spot that moved least is the most polar. With a very polar liquid like water, that can flip.",
+    "“It is lighter, so it goes farther” is wrong. Compare the pulls, not the masses."
+   ],
+   "little": [
+    "Thin-layer chromatography (TLC) is the same, on a plate coated with silica.",
+    "In column chromatography, silica fills a tube and a liquid washes the mixture down. What silica holds least comes out first.",
+    "The same R<sub>f</sub> is not proof. Two substances can match by chance. Test again with another liquid.",
+    "Compare R<sub>f</sub> values only for the same paper and liquid.",
+    "Draw the origin in pencil, because ink runs. Start with the spots above the liquid, or they wash off.",
+    "The finished paper is a chromatogram. A pure substance makes one spot on it."
+   ],
+   "checks": [
+    0,
+    1,
+    4,
+    5
+   ]
+  },
+  {
+   "title": "Filter, evaporate or distill?",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes. In the flask: a liquid with 6 acetone (A) and 6 water (W) molecules. Vapor above it: 5 A and 1 W. Cooled and collected: a liquid with 5 A and 1 W.",
+      "atoms": {
+       "A": {
+        "label": "A",
+        "size": 1.0,
+        "tone": 1
+       },
+       "W": {
+        "label": "W",
+        "size": 0.8,
+        "tone": 4
+       }
+      },
+      "boxes": [
+       {
+        "title": "Liquid in the flask",
+        "layout": "liquid",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "W"
+          ],
+          "n": 6
+         }
+        ]
+       },
+       {
+        "title": "Vapor above it",
+        "layout": "gas",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 5
+         },
+         {
+          "mol": [
+           "W"
+          ],
+          "n": 1
+         }
+        ]
+       },
+       {
+        "title": "Vapor cooled again",
+        "layout": "liquid",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 5
+         },
+         {
+          "mol": [
+           "W"
+          ],
+          "n": 1
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "The flask holds water (W) and acetone (A, the liquid in nail polish remover), half and half. Heat it, and both evaporate. But 5 of the 6 molecules in the vapor are acetone. Cool that vapor, and you collect mostly acetone."
+   },
+   "steps": [
+    "A filter is a sieve with tiny holes. Grains of sand are too big, so they stay on it. Dissolved ions and molecules are far smaller than the holes, so they pass through with the water. A filter catches only solid that did not dissolve.",
+    "To split a solution, use a difference in pulls. In salt water, strong pulls hold the ions, so they do not evaporate. Water molecules can escape. Let them go (<b>evaporation</b>) and the salt stays behind. But you lose the water.",
+    "To keep the water, lead the vapor through a cold tube. It turns back into liquid, and you collect it. This is <b>distillation</b>.",
+    "It can separate two liquids too. Water molecules hold each other with hydrogen bonds. Acetone molecules cannot: in CH<sub>3</sub>COCH<sub>3</sub>, the O is double-bonded to C and has no H on it. Their dipole–dipole and dispersion forces are weaker than water’s pulls. So acetone escapes more easily.",
+    {
+     "say": "In a closed jar, the push of the gas above a liquid is its <b>vapor pressure</b>. More acetone escapes, so its vapor pressure is higher. In the graph it climbs as each liquid gets hotter.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Vapor pressure against temperature. Acetone rises from 70 torr at 0 °C to 185 at 20 °C and 424 at 40 °C, and reaches the dashed 760 torr line at 56 °C. Water rises from 5 torr at 0 °C to 149 at 60 °C and reaches 760 torr only at 100 °C.",
+       "xLabel": "Temperature (°C)",
+       "yLabel": "Vapor pressure (torr)",
+       "x": {
+        "min": 0,
+        "max": 100,
+        "ticks": [
+         0,
+         20,
+         40,
+         60,
+         80,
+         100
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 1000,
+        "ticks": [
+         0,
+         200,
+         400,
+         600,
+         800,
+         1000
+        ]
+       },
+       "series": [
+        {
+         "name": "Acetone",
+         "pts": [
+          [
+           0,
+           70
+          ],
+          [
+           10,
+           116
+          ],
+          [
+           20,
+           185
+          ],
+          [
+           30,
+           285
+          ],
+          [
+           40,
+           424
+          ],
+          [
+           50,
+           614
+          ],
+          [
+           56,
+           757
+          ],
+          [
+           60,
+           867
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "Water",
+         "pts": [
+          [
+           0,
+           4.5
+          ],
+          [
+           10,
+           9.2
+          ],
+          [
+           20,
+           17.5
+          ],
+          [
+           30,
+           31.7
+          ],
+          [
+           40,
+           55.2
+          ],
+          [
+           50,
+           92.3
+          ],
+          [
+           60,
+           149
+          ],
+          [
+           70,
+           233
+          ],
+          [
+           80,
+           355
+          ],
+          [
+           90,
+           525
+          ],
+          [
+           100,
+           760
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "Air pressure, 760 torr",
+         "pts": [
+          [
+           0,
+           760
+          ],
+          [
+           100,
+           760
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "marks": [
+        {
+         "x": 56,
+         "y": 760,
+         "text": "56 °C"
+        },
+        {
+         "x": 100,
+         "y": 760,
+         "text": "100 °C"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "A liquid boils when its vapor pressure reaches the air pressure (dashed line, 760 torr). Then bubbles of vapor can push back the air and grow. Acetone gets there at 56°C, water only at 100°C.",
+    {
+     "say": "So to choose a tool, ask what is different about the parts.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "How to choose. Solid that did not dissolve, like sand in water: filter; the size differs. Dissolved solid, like salt water: evaporate, or distill to keep the water; only the water evaporates. Two mixed liquids, like acetone and water: distill; the vapor pressure differs. Several dissolved substances, like dyes: chromatography; the paper and the liquid pull each one differently.",
+       "headers": [
+        "You have",
+        "Use",
+        "What differs"
+       ],
+       "rows": [
+        [
+         "Undissolved solid (sand in water)",
+         "Filter",
+         "Size"
+        ],
+        [
+         "Dissolved solid (salt water)",
+         "Evaporate, or distill to keep the water",
+         "Only the water evaporates"
+        ],
+        [
+         "Two mixed liquids (acetone, water)",
+         "Distill",
+         "Vapor pressure"
+        ],
+        [
+         "Several dissolved substances (dyes)",
+         "Chromatography",
+         "How hard paper and liquid pull on each"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "In distillation, the reason is always the same chain. Weaker pulls between the molecules mean a higher vapor pressure. That means a lower boiling point, and a bigger share of the vapor. So the liquid with the weaker pulls comes out first."
+   },
+   "setups": [
+    {
+     "q": "You have sand, salt and water, all mixed. How do you get all three back?",
+     "steps": [
+      "Filter: the sand stays on the paper, and the salt water passes through",
+      "Distill the salt water: water evaporates and is collected, and the salt stays in the flask"
+     ],
+     "answer": "Filter first, then distill."
+    },
+    {
+     "q": "Pentane (C<sub>5</sub>H<sub>12</sub>) and 1-butanol (CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>CH<sub>2</sub>OH) are distilled. Which comes out first? Explain.",
+     "steps": [
+      "Both have 42 electrons, so their dispersion forces are about equal",
+      "1-Butanol has an O–H group, so its molecules also make hydrogen bonds. Pentane’s cannot",
+      "Weaker pulls give pentane the higher vapor pressure"
+     ],
+     "answer": "Pentane comes out first (it boils at 36°C, 1-butanol at 118°C)."
+    }
+   ],
+   "watch": [
+    "Never filter a solution to get the solute out. It goes right through.",
+    "When you distill two liquids, the first drops are not pure. They are only <b>enriched</b>: they hold a bigger share of the liquid that escapes more easily."
+   ],
+   "little": [
+    "Two nonpolar liquids also differ. The one with fewer electrons has weaker dispersion forces, so it comes out first.",
+    "Evaporating breaks no bonds inside the molecules. It only overcomes the pulls between them.",
+    "The liquid you collect by distilling is the <b>distillate</b>. The liquid that passes a filter is the <b>filtrate</b>.",
+    "Close boiling points need <b>fractional distillation</b>. In a tall column, the vapor condenses and boils again many times. Each time it gets richer in the liquid that escapes easily.",
+    "Oil and water do not mix. Let the layers settle and drain one off."
+   ],
+   "checks": [
+    2,
+    3
+   ]
+  }
+ ],
+ "covers": {
+  "3.9.A.1": [
+   "Dissolved ions and molecules are far smaller than the holes, so they pass through with the water",
+   "always ask which pulls harder, the paper or the liquid",
+   "B has O–H groups too, so it makes hydrogen bonds with the paper",
+   "the spot that moved least is the most polar",
+   "In column chromatography, silica fills a tube",
+   "Weaker pulls between the molecules mean a higher vapor pressure"
+  ]
+ }
+}
