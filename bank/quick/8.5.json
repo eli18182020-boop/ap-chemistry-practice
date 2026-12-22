@@ -1,0 +1,943 @@
+{
+ "kind": "quick",
+ "topic": "8.5",
+ "big": "A titration curve is a map: each spot on it tells you what is in the flask.",
+ "parts": [
+  {
+   "title": "One H<sup>+</sup> to give",
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "pH (up) against mL of 0.100 M NaOH added (across) to 25.0 mL of 0.100 M acid, worked out from Ka. Acetic acid, solid: starts at pH 2.9, rises fast for a moment, then climbs slowly past ½E (12.5 mL, pH 4.74), then jumps at 25.0 mL through E (pH 8.72). HCl, dashed: starts at pH 1.0, stays low, jumps at 25.0 mL through pH 7. After that the two curves are one, near pH 12.",
+      "xLabel": "NaOH added (mL)",
+      "yLabel": "pH",
+      "x": {
+       "min": 0,
+       "max": 40,
+       "ticks": [
+        0,
+        10,
+        20,
+        30,
+        40
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 14,
+       "ticks": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ]
+      },
+      "series": [
+       {
+        "name": "acetic acid (weak)",
+        "pts": [
+         [
+          0,
+          2.88
+         ],
+         [
+          1,
+          3.41
+         ],
+         [
+          2.5,
+          3.8
+         ],
+         [
+          5,
+          4.14
+         ],
+         [
+          7.5,
+          4.38
+         ],
+         [
+          10,
+          4.57
+         ],
+         [
+          12.5,
+          4.75
+         ],
+         [
+          15,
+          4.92
+         ],
+         [
+          17.5,
+          5.11
+         ],
+         [
+          20,
+          5.35
+         ],
+         [
+          22,
+          5.61
+         ],
+         [
+          23,
+          5.81
+         ],
+         [
+          24,
+          6.13
+         ],
+         [
+          24.5,
+          6.44
+         ],
+         [
+          24.9,
+          7.14
+         ],
+         [
+          25,
+          8.72
+         ],
+         [
+          25.1,
+          10.3
+         ],
+         [
+          25.5,
+          11.0
+         ],
+         [
+          26,
+          11.29
+         ],
+         [
+          27,
+          11.59
+         ],
+         [
+          28,
+          11.75
+         ],
+         [
+          30,
+          11.96
+         ],
+         [
+          35,
+          12.22
+         ],
+         [
+          40,
+          12.36
+         ]
+        ],
+        "mode": "curve"
+       },
+       {
+        "name": "HCl (strong)",
+        "pts": [
+         [
+          0,
+          1.0
+         ],
+         [
+          1,
+          1.03
+         ],
+         [
+          2.5,
+          1.09
+         ],
+         [
+          5,
+          1.18
+         ],
+         [
+          7.5,
+          1.27
+         ],
+         [
+          10,
+          1.37
+         ],
+         [
+          12.5,
+          1.48
+         ],
+         [
+          15,
+          1.6
+         ],
+         [
+          17.5,
+          1.75
+         ],
+         [
+          20,
+          1.95
+         ],
+         [
+          22,
+          2.19
+         ],
+         [
+          23,
+          2.38
+         ],
+         [
+          24,
+          2.69
+         ],
+         [
+          24.5,
+          3.0
+         ],
+         [
+          24.9,
+          3.7
+         ],
+         [
+          25,
+          7.0
+         ],
+         [
+          25.1,
+          10.3
+         ],
+         [
+          25.5,
+          11.0
+         ],
+         [
+          26,
+          11.29
+         ],
+         [
+          27,
+          11.59
+         ],
+         [
+          28,
+          11.75
+         ],
+         [
+          30,
+          11.96
+         ],
+         [
+          35,
+          12.22
+         ],
+         [
+          40,
+          12.36
+         ]
+        ],
+        "mode": "curve",
+        "dash": true
+       }
+      ],
+      "marks": [
+       {
+        "x": 12.5,
+        "y": 4.74,
+        "text": "½E"
+       },
+       {
+        "x": 25,
+        "y": 8.72,
+        "text": "E"
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "In a <b>titration</b>, you add a solution of known molarity (the <b>titrant</b>) bit by bit and follow the pH. Here 0.100 M NaOH goes into 25.0 mL of 0.100 M acid, one weak, one strong. Across: the NaOH. Up: the pH (worked out from K<sub>a</sub>). The weak acid starts higher. Only about 1 in 100 of its molecules has given its H<sup>+</sup> to water."
+   },
+   "steps": [
+    "Both curves jump at 25 mL. Why the same volume? Both flasks hold equal moles of acid, and OH<sup>−</sup> takes every H<sup>+</sup>, even from a weak acid. E is the <b>equivalence point</b>: moles of OH<sup>−</sup> added = moles of acid at the start.",
+    {
+     "say": "Each OH<sup>−</sup> turns one HA into A<sup>−</sup>. At ½E, halfway to E, half of the acid is A<sup>−</sup>. This is the <b>half-equivalence point</b>: [HA] = [A<sup>−</sup>].",
+     "figures": [
+      {
+       "type": "particles",
+       "alt": "The acetic acid flask, drawn with 6 acid molecules; water and Na+ are not drawn. At ½E: 3 HA and 3 A−. At E: 6 A−. Past E: 6 A− and 2 OH−.",
+       "atoms": {
+        "HA": {
+         "label": "HA",
+         "size": 1.0,
+         "tone": 1
+        },
+        "A": {
+         "label": "A<sup>−</sup>",
+         "size": 1.0,
+         "tone": 2
+        },
+        "OH": {
+         "label": "OH<sup>−</sup>",
+         "size": 1.0,
+         "tone": 3
+        }
+       },
+       "boxes": [
+        {
+         "title": "at ½E",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "HA"
+           ],
+           "n": 3
+          },
+          {
+           "mol": [
+            "A"
+           ],
+           "n": 3
+          }
+         ]
+        },
+        {
+         "title": "at E",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "A"
+           ],
+           "n": 6
+          }
+         ]
+        },
+        {
+         "title": "past E",
+         "layout": "solution",
+         "items": [
+          {
+           "mol": [
+            "A"
+           ],
+           "n": 6
+          },
+          {
+           "mol": [
+            "OH"
+           ],
+           "n": 2
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "So in K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA], those two cancel. That leaves K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>], and pH = pK<sub>a</sub>. The pH at ½E is 4.74: that is acetic acid’s pK<sub>a</sub>.",
+    "Around ½E, the pH climbs slowly. HA and A<sup>−</sup> are a buffer: HA turns each new OH<sup>−</sup> into water.",
+    "Why a jump at E? Before E, the acid uses up each new OH<sup>−</sup>. At E the acid is gone, so new OH<sup>−</sup> just stays. With acetic acid, there is over 100,000 times more OH<sup>−</sup> at 26 mL than at 24 mL. Each factor of 10 is one pH unit, so the pH shoots up by 5.",
+    "Past E, spare OH<sup>−</sup> sets the pH. Both flasks have the same, so the curves become one. The weak acid’s jump starts near pH 6, not near 3, so it is shorter.",
+    "At E, only A<sup>−</sup> is left. It is a weak base: A<sup>−</sup> + H<sub>2</sub>O ⇌ HA + OH<sup>−</sup>. So the pH is above 7, here 8.72. The HCl flask has only Na<sup>+</sup> and Cl<sup>−</sup>. They do nothing: pH 7.00.",
+    {
+     "say": "A weak base with HCl gives the curve upside down. (Here NH<sub>3</sub>. CH<sub>3</sub>NH<sub>2</sub> does the same.) At ½E, [NH<sub>3</sub>] = [NH<sub>4</sub><sup>+</sup>], so the pH, 9.26, is the pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup>. So pK<sub>b</sub> of NH<sub>3</sub> = 14.00 − 9.26 = 4.74. At E, only NH<sub>4</sub><sup>+</sup> is left. That is a weak acid: pH below 7.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "pH (up) against mL of 0.100 M HCl added (across) to 25.0 mL of 0.100 M NH3, worked out from Kb. It starts at pH 11.1, falls slowly past ½E (12.5 mL, pH 9.26), then drops at 25.0 mL through E (pH 5.28) and levels off near pH 2.",
+       "xLabel": "HCl added (mL)",
+       "yLabel": "pH",
+       "x": {
+        "min": 0,
+        "max": 40,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 14,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10,
+         12,
+         14
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           11.12
+          ],
+          [
+           1,
+           10.59
+          ],
+          [
+           2.5,
+           10.2
+          ],
+          [
+           5,
+           9.86
+          ],
+          [
+           7.5,
+           9.62
+          ],
+          [
+           10,
+           9.43
+          ],
+          [
+           12.5,
+           9.25
+          ],
+          [
+           15,
+           9.08
+          ],
+          [
+           17.5,
+           8.89
+          ],
+          [
+           20,
+           8.65
+          ],
+          [
+           22,
+           8.39
+          ],
+          [
+           23,
+           8.19
+          ],
+          [
+           24,
+           7.87
+          ],
+          [
+           24.5,
+           7.56
+          ],
+          [
+           24.9,
+           6.86
+          ],
+          [
+           25,
+           5.28
+          ],
+          [
+           25.1,
+           3.7
+          ],
+          [
+           25.5,
+           3.0
+          ],
+          [
+           26,
+           2.71
+          ],
+          [
+           27,
+           2.41
+          ],
+          [
+           28,
+           2.25
+          ],
+          [
+           30,
+           2.04
+          ],
+          [
+           35,
+           1.78
+          ],
+          [
+           40,
+           1.64
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 12.5,
+         "y": 9.26,
+         "text": "½E"
+        },
+        {
+         "x": 25,
+         "y": 5.28,
+         "text": "E"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Two spots give you numbers. E counts the moles. ½E gives pK<sub>a</sub>.",
+    "eqs": [
+     {
+      "eq": "M<sub>a</sub>V<sub>a</sub> = M<sub>b</sub>V<sub>b</sub>",
+      "means": "moles of acid = moles of base at E, one H<sup>+</sup> per OH<sup>−</sup>. M = molarity, V = volume (mL is fine on both sides)"
+     },
+     {
+      "eq": "pH = pK<sub>a</sub> at ½E",
+      "means": "½E = half the volume at E. Not for HCl. K<sub>a</sub> = 10<sup>−pKa</sup>"
+     }
+    ],
+    "forms": [
+     "Weak base: pK<sub>b</sub> = 14.00 − pH at ½E (25°C)",
+     "Molar mass of a solid acid: grams ÷ moles, with moles = M<sub>b</sub> × liters at E"
+    ]
+   },
+   "setups": [
+    {
+     "q": "25.0 mL of a weak acid HA is titrated with 0.150 M NaOH. E is at 20.0 mL. At 10.0 mL, the pH is 3.90. Find [HA] at the start and K<sub>a</sub>.",
+     "steps": [
+      "At E: M<sub>a</sub> × 25.0 = 0.150 × 20.0. So M<sub>a</sub> = 3.00/25.0",
+      "10.0 mL is half of 20.0 mL, so pK<sub>a</sub> = 3.90",
+      "K<sub>a</sub> = 10<sup>−3.90</sup>"
+     ],
+     "answer": "[HA] = 0.120 M and K<sub>a</sub> = 1.3 × 10<sup>−4</sup>"
+    }
+   ],
+   "watch": [
+    "pK<sub>a</sub> is not the pH at E, and not half of that pH. Halve the <b>volume</b> at E, then read the pH at that volume."
+   ],
+   "little": [
+    "Weaker acid: higher pH at the start, at ½E and at E, and a smaller jump. Same volume at E.",
+    "Extra water adds no acid: same volume at E. It thins out HA and A<sup>−</sup> equally: same pH at ½E.",
+    "Go past E by mistake, and you count too much NaOH. Your acid molarity comes out too high.",
+    "Need the pH at another volume? React first, then look at what is left (topic 8.4)."
+   ],
+   "checks": [
+    2,
+    1,
+    0,
+    5
+   ]
+  },
+  {
+   "title": "More than one H<sup>+</sup> to give",
+   "look": {
+    "figures": [
+     {
+      "type": "xy",
+      "alt": "pH (up) against mL of 0.100 M NaOH added (across) to 25.0 mL of 0.100 M H2A, worked out from pKa1 = 3.0 and pKa2 = 8.0. Two jumps: X at 25 mL (pH 5.5) and Z at 50 mL (pH 10.3). W is halfway to the first jump, 12.5 mL and pH 3.0. Y is halfway between the jumps, 37.5 mL and pH 8.0.",
+      "xLabel": "NaOH added (mL)",
+      "yLabel": "pH",
+      "x": {
+       "min": 0,
+       "max": 60,
+       "ticks": [
+        0,
+        10,
+        20,
+        30,
+        40,
+        50,
+        60
+       ]
+      },
+      "y": {
+       "min": 0,
+       "max": 14,
+       "ticks": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+       ]
+      },
+      "series": [
+       {
+        "pts": [
+         [
+          0,
+          2.02
+         ],
+         [
+          2.5,
+          2.27
+         ],
+         [
+          5,
+          2.5
+         ],
+         [
+          7.5,
+          2.69
+         ],
+         [
+          10,
+          2.86
+         ],
+         [
+          12.5,
+          3.02
+         ],
+         [
+          15,
+          3.19
+         ],
+         [
+          17.5,
+          3.38
+         ],
+         [
+          20,
+          3.61
+         ],
+         [
+          22,
+          3.88
+         ],
+         [
+          23,
+          4.07
+         ],
+         [
+          24,
+          4.39
+         ],
+         [
+          24.5,
+          4.69
+         ],
+         [
+          25,
+          5.5
+         ],
+         [
+          25.5,
+          6.32
+         ],
+         [
+          26,
+          6.62
+         ],
+         [
+          27,
+          6.94
+         ],
+         [
+          28,
+          7.13
+         ],
+         [
+          30,
+          7.4
+         ],
+         [
+          32.5,
+          7.63
+         ],
+         [
+          35,
+          7.82
+         ],
+         [
+          37.5,
+          8.0
+         ],
+         [
+          40,
+          8.18
+         ],
+         [
+          42.5,
+          8.37
+         ],
+         [
+          45,
+          8.6
+         ],
+         [
+          47,
+          8.86
+         ],
+         [
+          48,
+          9.06
+         ],
+         [
+          49,
+          9.37
+         ],
+         [
+          49.5,
+          9.66
+         ],
+         [
+          50,
+          10.26
+         ],
+         [
+          50.5,
+          10.85
+         ],
+         [
+          51,
+          11.13
+         ],
+         [
+          52,
+          11.42
+         ],
+         [
+          53,
+          11.59
+         ],
+         [
+          55,
+          11.8
+         ],
+         [
+          57.5,
+          11.96
+         ],
+         [
+          60,
+          12.07
+         ]
+        ],
+        "mode": "curve"
+       }
+      ],
+      "marks": [
+       {
+        "x": 12.5,
+        "y": 3.02,
+        "text": "W"
+       },
+       {
+        "x": 25,
+        "y": 5.5,
+        "text": "X"
+       },
+       {
+        "x": 37.5,
+        "y": 8.0,
+        "text": "Y"
+       },
+       {
+        "x": 50,
+        "y": 10.26,
+        "text": "Z"
+       }
+      ],
+      "grid": true
+     }
+    ],
+    "say": "H<sub>2</sub>A is a <b>diprotic</b> acid: it has two H<sup>+</sup> to give. (This curve is worked out for pK<sub>a</sub> 3.0 and 8.0.) It looks like two titrations, one after the other. Two jumps mean two equivalence points: X is the first, Z the second. W and Y are the halfway points."
+   },
+   "steps": [
+    "OH<sup>−</sup> takes the easy H<sup>+</sup> first: H<sub>2</sub>A + OH<sup>−</sup> → HA<sup>−</sup> + H<sub>2</sub>O. The second is harder to take. It has to leave a particle that is already −, and − holds on to +. So K<sub>a1</sub> is bigger than K<sub>a2</sub>, here 100,000 times.",
+    "So up to X, almost only the first H<sup>+</sup> comes off. After X, the second one does: HA<sup>−</sup> + OH<sup>−</sup> → A<sup>2−</sup> + H<sub>2</sub>O. That is why each H<sup>+</sup> gets its own jump. <b>Count the clear jumps, and you know how many acidic H<sup>+</sup> there are.</b> (One that is held too tightly can hide: see H<sub>3</sub>PO<sub>4</sub> below.)",
+    "Each H<sup>+</sup> needs one OH<sup>−</sup>. So the second jump takes just as much NaOH again: X at 25 mL, Z at 50 mL.",
+    {
+     "say": "What is in the flask? Across: the NaOH added. Up: the percent of the acid in each form. First H<sub>2</sub>A turns into HA<sup>−</sup>. At X, it is nearly all HA<sup>−</sup>. Then HA<sup>−</sup> turns into A<sup>2−</sup>. At Z, it is nearly all A<sup>2−</sup>. (The graph shows exactly 100%, because it leaves out the few H<sup>+</sup> that move without OH<sup>−</sup>.)",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Percent of all the acid that is in each form (up) against mL of NaOH added (across). H2A falls from 100 to 0 at 25 mL. HA− rises to 100 at 25 mL, then falls to 0 at 50 mL. A2− starts at 25 mL and rises to 100 at 50 mL. Lines cross at W (12.5 mL) and Y (37.5 mL), both at 50.",
+       "xLabel": "NaOH added (mL)",
+       "yLabel": "% in each form",
+       "x": {
+        "min": 0,
+        "max": 60,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50,
+         60
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 100,
+        "ticks": [
+         0,
+         25,
+         50,
+         75,
+         100
+        ]
+       },
+       "series": [
+        {
+         "name": "H<sub>2</sub>A",
+         "pts": [
+          [
+           0,
+           100
+          ],
+          [
+           25,
+           0
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "HA<sup>−</sup>",
+         "pts": [
+          [
+           0,
+           0
+          ],
+          [
+           25,
+           100
+          ],
+          [
+           50,
+           0
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        },
+        {
+         "name": "A<sup>2−</sup>",
+         "pts": [
+          [
+           25,
+           0
+          ],
+          [
+           50,
+           100
+          ],
+          [
+           60,
+           100
+          ]
+         ],
+         "mode": "line+points"
+        }
+       ],
+       "marks": [
+        {
+         "x": 12.5,
+         "y": 50,
+         "text": "W"
+        },
+        {
+         "x": 37.5,
+         "y": 50,
+         "text": "Y"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "Where two lines cross, two forms are equal. So pH = pK<sub>a</sub>, as in Part 1. At W, [H<sub>2</sub>A] = [HA<sup>−</sup>], and the pH is pK<sub>a1</sub>. At Y, [HA<sup>−</sup>] = [A<sup>2−</sup>], and the pH is pK<sub>a2</sub>."
+   ],
+   "together": {
+    "say": "Read it as two titrations in a row. Call the volume at the first jump V<sub>1</sub>.",
+    "eqs": [
+     {
+      "eq": "jumps at V<sub>1</sub> and 2V<sub>1</sub>",
+      "means": "first HA<sup>−</sup> is the main form, then A<sup>2−</sup>"
+     },
+     {
+      "eq": "pH = pK<sub>a1</sub> at ½V<sub>1</sub>, and pK<sub>a2</sub> at 1½V<sub>1</sub>",
+      "means": "halfway to the first jump, and halfway between the two"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "20.0 mL of an acid is titrated with 0.100 M NaOH. The curve jumps at 16.0 mL and 32.0 mL. The pH is 3.4 at 8.0 mL and 7.8 at 24.0 mL. What do you know about the acid?",
+     "steps": [
+      "Two jumps: two acidic H<sup>+</sup>",
+      "First jump, one OH<sup>−</sup> each: M = 0.100 × 16.0/20.0 = 0.0800 M",
+      "8.0 mL is ½V<sub>1</sub>, and 24.0 mL is 1½V<sub>1</sub>"
+     ],
+     "answer": "It is an H<sub>2</sub>A, 0.0800 M, with pK<sub>a1</sub> = 3.4 and pK<sub>a2</sub> = 7.8."
+    },
+    {
+     "q": "Same acid. Which form is there the most of at 4.0 mL, at 16.0 mL and at 30.0 mL?",
+     "steps": [
+      "4.0 mL is before ½V<sub>1</sub>: less than half has changed",
+      "16.0 mL is V<sub>1</sub>: the first H<sup>+</sup> is gone from nearly all",
+      "30.0 mL is past 1½V<sub>1</sub>: over half of the HA<sup>−</sup> has changed"
+     ],
+     "answer": "H<sub>2</sub>A, then HA<sup>−</sup>, then A<sup>2−</sup>"
+    }
+   ],
+   "watch": [
+    "The second jump is at 2V<sub>1</sub>, not at 1½V<sub>1</sub>. At 1½V<sub>1</sub> you read pK<sub>a2</sub>."
+   ],
+   "little": [
+    "At X, HA<sup>−</sup> gives H<sup>+</sup> and takes H<sup>+</sup> about equally. So the pH there is about midway between pK<sub>a1</sub> and pK<sub>a2</sub>.",
+    "At Z, only A<sup>2−</sup> is left. It is a weak base, so the pH is above 7.",
+    "H<sub>3</sub>PO<sub>4</sub> has three H<sup>+</sup>. The third is held so tightly that it gives no clear jump.",
+    "For H<sub>2</sub>A, the exam asks only which form there is a lot of or little of, not how much.",
+    "A base that takes two H<sup>+</sup>, such as CO<sub>3</sub><sup>2−</sup>, gives two drops with HCl."
+   ],
+   "checks": [
+    3,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "8.5.A.1": [
+   "In a titration, you add a solution of known molarity (the titrant) bit by bit and follow the pH",
+   "Two spots give you numbers. E counts the moles. ½E gives pKa"
+  ],
+  "8.5.A.2": [
+   "E is the equivalence point: moles of OH− added = moles of acid at the start",
+   "OH− takes every H+, even from a weak acid",
+   "moles of acid = moles of base at E"
+  ],
+  "8.5.A.3": [
+   "This is the half-equivalence point: [HA] = [A−]",
+   "That leaves Ka = [H3O+], and pH = pKa. The pH at ½E is 4.74"
+  ],
+  "8.5.A.4": [
+   "At E, only A− is left. It is a weak base",
+   "They do nothing: pH 7.00",
+   "At E, only NH4+ is left. That is a weak acid: pH below 7"
+  ],
+  "8.5.A.5": [
+   "Count the clear jumps, and you know how many acidic H+ there are",
+   "At X, it is nearly all HA−",
+   "At W, [H2A] = [HA−], and the pH is pKa1. At Y, [HA−] = [A2−], and the pH is pKa2"
+  ]
+ }
+}

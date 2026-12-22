@@ -1,0 +1,288 @@
+{
+ "kind": "quick",
+ "topic": "8.1",
+ "big": "In water, H<sub>3</sub>O<sup>+</sup> and OH<sup>−</sup> are on a seesaw: one goes up, the other goes down, and pH tells you where it stands.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three solutions of the same size; only H3O+ and OH− are drawn. Neutral: 4 H3O+ and 4 OH−. Acidic: 8 H3O+ and 2 OH−. Basic: 2 H3O+ and 8 OH−. The product is 16 in each box.",
+      "atoms": {
+       "H": {
+        "label": "H<sub>3</sub>O<sup>+</sup>",
+        "size": 1.15,
+        "tone": 3
+       },
+       "OH": {
+        "label": "OH<sup>−</sup>",
+        "size": 1.05,
+        "tone": 1
+       }
+      },
+      "boxes": [
+       {
+        "title": "Neutral: 4 × 4 = 16",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "H"
+          ],
+          "n": 4
+         },
+         {
+          "mol": [
+           "OH"
+          ],
+          "n": 4
+         }
+        ]
+       },
+       {
+        "title": "Acidic: 8 × 2 = 16",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "H"
+          ],
+          "n": 8
+         },
+         {
+          "mol": [
+           "OH"
+          ],
+          "n": 2
+         }
+        ]
+       },
+       {
+        "title": "Basic: 2 × 8 = 16",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "H"
+          ],
+          "n": 2
+         },
+         {
+          "mol": [
+           "OH"
+          ],
+          "n": 8
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Three solutions of the same size. Only H<sub>3</sub>O<sup>+</sup> and OH<sup>−</sup> are drawn. Multiply the two numbers in each box: you always get 16. If one ion goes up, the other must go down. (Step 3 gives the real number.)"
+   },
+   "steps": [
+    "These ions come from water itself. One H<sub>2</sub>O gives an H<sup>+</sup> to another: H<sub>2</sub>O + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>. This is <b>autoionization</b> (auto = self). Very few molecules do it.",
+    "Each time, one H<sub>3</sub>O<sup>+</sup> and one OH<sup>−</sup> form. So in pure water there are equally many. That is what <b>neutral</b> means: [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>]. At 25°C each one is 1.0 × 10<sup>−7</sup> M. More H<sub>3</sub>O<sup>+</sup> than OH<sup>−</sup> is <b>acidic</b>. More OH<sup>−</sup> is <b>basic</b>.",
+    "This is an equilibrium, so it has a K, called <b>K<sub>w</sub></b>. Water is a pure liquid, so it is left out (topic 7.3): K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>]. At 25°C that is (1.0 × 10<sup>−7</sup>)<sup>2</sup> = 1.0 × 10<sup>−14</sup>.",
+    "Now add an acid. There is more H<sub>3</sub>O<sup>+</sup>, so it meets OH<sup>−</sup> more often, and they turn back into water. OH<sup>−</sup> falls until the product is 1.0 × 10<sup>−14</sup> again. So K<sub>w</sub> works in every solution in water, and even an acidic one has a little OH<sup>−</sup>.",
+    {
+     "say": "Such tiny numbers are hard to read. So keep only the power. The <b>log</b> of a number is the power of 10 that makes it: log 10<sup>−3</sup> = −3. Drop the minus sign and you have the <b>pH</b>: pH = −log[H<sub>3</sub>O<sup>+</sup>]. And 4.0 × 10<sup>−4</sup>? It is between 10<sup>−4</sup> and 10<sup>−3</sup>, so its pH is between 4 and 3. The calculator gives 3.40.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Four solutions at 25°C. H3O+ 10^−3 M: pH 3, OH− 10^−11 M, pOH 11. H3O+ 10^−5 M: pH 5, OH− 10^−9 M, pOH 9. H3O+ 10^−7 M: pH 7, OH− 10^−7 M, pOH 7. H3O+ 10^−11 M: pH 11, OH− 10^−3 M, pOH 3.",
+       "headers": [
+        "[H<sub>3</sub>O<sup>+</sup>] (M)",
+        "pH",
+        "[OH<sup>−</sup>] (M)",
+        "pOH"
+       ],
+       "rows": [
+        [
+         "10<sup>−3</sup>",
+         "3",
+         "10<sup>−11</sup>",
+         "11"
+        ],
+        [
+         "10<sup>−5</sup>",
+         "5",
+         "10<sup>−9</sup>",
+         "9"
+        ],
+        [
+         "10<sup>−7</sup>",
+         "7",
+         "10<sup>−7</sup>",
+         "7"
+        ],
+        [
+         "10<sup>−11</sup>",
+         "11",
+         "10<sup>−3</sup>",
+         "3"
+        ]
+       ]
+      }
+     ]
+    },
+    "The p means “−log of”, so <b>pOH</b> = −log[OH<sup>−</sup>]. Read the table across. At 25°C the two powers add up to −14 in every row, because the product is 10<sup>−14</sup>. So at 25°C, pH + pOH = 14.",
+    "Read it down. When H<sub>3</sub>O<sup>+</sup> goes down, the pH goes up. At 25°C neutral water has 10<sup>−7</sup> M H<sub>3</sub>O<sup>+</sup>, so its pH is 7. Below 7 is acidic, above 7 is basic. One step in pH is a factor of 10. From pH 3 to pH 5, H<sub>3</sub>O<sup>+</sup> gets 10 × 10 = 100 times smaller.",
+    {
+     "say": "Why “at 25°C”? Making ions out of water takes in heat: it is endothermic. So heating makes more of both ions, and K<sub>w</sub> goes up (topic 7.9). They stay equal, so the water is still neutral. But more H<sub>3</sub>O<sup>+</sup> means a pH below 7. Cooling does the opposite: a pH above 7, still neutral. In the graph (measured values), temperature is across and pH is up.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Measured pH of pure water (up) against temperature (across). It falls from 7.47 at 0°C through 7.00 at 25°C to 6.51 at 60°C.",
+       "xLabel": "Temperature (°C)",
+       "yLabel": "pH of pure water",
+       "x": {
+        "min": 0,
+        "max": 60,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50,
+         60
+        ]
+       },
+       "y": {
+        "min": 6.4,
+        "max": 7.6,
+        "ticks": [
+         6.4,
+         6.8,
+         7.2,
+         7.6
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           0,
+           7.47
+          ],
+          [
+           10,
+           7.27
+          ],
+          [
+           25,
+           7.0
+          ],
+          [
+           37,
+           6.81
+          ],
+          [
+           50,
+           6.63
+          ],
+          [
+           60,
+           6.51
+          ]
+         ],
+         "mode": "curve+points"
+        }
+       ],
+       "marks": [
+        {
+         "x": 25,
+         "y": 7,
+         "text": "25°C: pH 7.00"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Multiply powers of 10 and the powers add: 10<sup>−3</sup> × 10<sup>−11</sup> = 10<sup>−14</sup>. So the product becomes a sum: pH + pOH. From any one of [H<sub>3</sub>O<sup>+</sup>], [OH<sup>−</sup>], pH and pOH you can find the other three.",
+    "eqs": [
+     {
+      "eq": "K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 1.0 × 10<sup>−14</sup>",
+      "means": "at 25°C, in any solution in water; concentrations in M"
+     },
+     {
+      "eq": "pH = −log[H<sub>3</sub>O<sup>+</sup>]<br>pOH = −log[OH<sup>−</sup>]",
+      "means": "these work at any temperature"
+     },
+     {
+      "eq": "pH + pOH = pK<sub>w</sub> = 14.00",
+      "means": "at 25°C. pK<sub>w</sub> = −log K<sub>w</sub>, so another temperature has another sum"
+     }
+    ],
+    "forms": [
+     "Undo the log: [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−pH</sup> and [OH<sup>−</sup>] = 10<sup>−pOH</sup>",
+     "From one ion to the other: [OH<sup>−</sup>] = K<sub>w</sub>/[H<sub>3</sub>O<sup>+</sup>]",
+     "Pure water: both are equal, so [H<sub>3</sub>O<sup>+</sup>]<sup>2</sup> = K<sub>w</sub> and [H<sub>3</sub>O<sup>+</sup>] = √K<sub>w</sub>"
+    ]
+   },
+   "setups": [
+    {
+     "q": "A soap solution at 25°C has [OH<sup>−</sup>] = 4.0 × 10<sup>−4</sup> M. Find its pH and [H<sub>3</sub>O<sup>+</sup>].",
+     "steps": [
+      "You have OH<sup>−</sup>, so find pOH first: −log(4.0 × 10<sup>−4</sup>) = 3.40",
+      "pH = 14.00 − 3.40 = 10.60",
+      "[H<sub>3</sub>O<sup>+</sup>] = 10<sup>−10.60</sup> = 2.5 × 10<sup>−11</sup> M"
+     ],
+     "answer": "pH 10.60 (basic) and [H<sub>3</sub>O<sup>+</sup>] = 2.5 × 10<sup>−11</sup> M"
+    },
+    {
+     "q": "Pure water at 60°C has K<sub>w</sub> = 9.6 × 10<sup>−14</sup>. Find its pH. Is it acidic? Explain.",
+     "steps": [
+      "In pure water both ions are equal. Call each one x: x<sup>2</sup> = 9.6 × 10<sup>−14</sup>",
+      "x = √(9.6 × 10<sup>−14</sup>) = 3.1 × 10<sup>−7</sup> M",
+      "pH = −log(3.1 × 10<sup>−7</sup>) = 6.51"
+     ],
+     "answer": "pH 6.51, but it is not acidic. It is neutral, because [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>]."
+    }
+   ],
+   "watch": [
+    "“pH 7 is neutral” is true only at 25°C. At 60°C neutral is 6.51, so pH 7.00 is basic. Always true: neutral means [H<sub>3</sub>O<sup>+</sup>] = [OH<sup>−</sup>].",
+    "−log[OH<sup>−</sup>] is the pOH, not the pH. Subtract it from 14.00. A high pOH means little OH<sup>−</sup>, so the solution is acidic."
+   ],
+   "little": [
+    "H<sup>+</sup>(aq) is a short way to write H<sub>3</sub>O<sup>+</sup>(aq). In water, an H<sup>+</sup> always sits on an H<sub>2</sub>O. The exam accepts both.",
+    "Significant figures: only the digits after the point count in a pH. So 4.0 × 10<sup>−4</sup> (two) gives 3.40 (two decimals).",
+    "Twice the H<sub>3</sub>O<sup>+</sup> lowers the pH by only 0.30, because log 2 = 0.30.",
+    "pH can be below 0 (2.0 M H<sub>3</sub>O<sup>+</sup>: −0.30) or above 14.",
+    "An acid gives an H<sup>+</sup>, a base takes it. A <b>conjugate pair</b> differs by one H<sup>+</sup>, like H<sub>2</sub>O and OH<sup>−</sup> (topic 4.8).",
+    "Water can do both: it is <b>amphoteric</b>. So are HCO<sub>3</sub><sup>−</sup> and HPO<sub>4</sub><sup>2−</sup>."
+   ],
+   "checks": [
+    1,
+    4,
+    2,
+    5
+   ]
+  }
+ ],
+ "covers": {
+  "8.1.A.1": [
+   "Drop the minus sign and you have the <b>pH</b>: pH = −log[H<sub>3</sub>O<sup>+</sup>]",
+   "The p means “−log of”, so <b>pOH</b> = −log[OH<sup>−</sup>]",
+   "H<sup>+</sup>(aq) is a short way to write H<sub>3</sub>O<sup>+</sup>(aq). In water, an H<sup>+</sup> always sits on an H<sub>2</sub>O. The exam accepts both"
+  ],
+  "8.1.A.2": [
+   "One H<sub>2</sub>O gives an H<sup>+</sup> to another: H<sub>2</sub>O + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup>. This is <b>autoionization</b>",
+   "K<sub>w</sub> = [H<sub>3</sub>O<sup>+</sup>][OH<sup>−</sup>] = 1.0 × 10<sup>−14</sup>"
+  ],
+  "8.1.A.3": [
+   "So in pure water there are equally many. That is what <b>neutral</b> means",
+   "At 25°C neutral water has 10<sup>−7</sup> M H<sub>3</sub>O<sup>+</sup>, so its pH is 7",
+   "pH + pOH = pK<sub>w</sub> = 14.00"
+  ],
+  "8.1.A.4": [
+   "heating makes more of both ions, and K<sub>w</sub> goes up (topic 7.9). They stay equal, so the water is still neutral. But more H<sub>3</sub>O<sup>+</sup> means a pH below 7",
+   "“pH 7 is neutral” is true only at 25°C"
+  ]
+ }
+}

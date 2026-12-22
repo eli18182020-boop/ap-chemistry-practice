@@ -1,0 +1,342 @@
+{
+ "kind": "quick",
+ "topic": "8.11",
+ "big": "When acid or base uses up one of a salt’s ions, the water is no longer full, so more dissolves.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Two boxes of saturated CaF2 solution; water, the solid and the acid’s own ions are not drawn. In pure water: 1 Ca2+ and 2 F−. With acid: 4 Ca2+, 1 F− and 7 HF.",
+      "atoms": {
+       "Ca": {
+        "label": "Ca<sup>2+</sup>",
+        "size": 1.1,
+        "tone": 4
+       },
+       "F": {
+        "label": "F<sup>−</sup>",
+        "size": 0.9,
+        "tone": 3
+       },
+       "Fh": {
+        "label": "F",
+        "size": 0.9,
+        "tone": 2
+       },
+       "H": {
+        "label": "H",
+        "size": 0.5,
+        "tone": 1
+       }
+      },
+      "boxes": [
+       {
+        "title": "Pure water",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "Ca"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "F"
+          ],
+          "n": 2
+         }
+        ]
+       },
+       {
+        "title": "With acid",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "Ca"
+          ],
+          "n": 4
+         },
+         {
+          "mol": [
+           "F"
+          ],
+          "n": 1
+         },
+         {
+          "mol": [
+           "Fh",
+           "H"
+          ],
+          "n": 7
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Both solutions are saturated (full) with CaF<sub>2</sub>. (Not drawn: water, the solid and the acid’s own ions.) Each CaF<sub>2</sub> that dissolves gives one Ca<sup>2+</sup>. So count the Ca<sup>2+</sup>: 1 on the left, 4 on the right. The acid turned most of the F<sup>−</sup> into HF, so more dissolved. Yet the limit is the same: Ca<sup>2+</sup> × (F<sup>−</sup>)<sup>2</sup> is 1 × 2<sup>2</sup> = 4 on the left and 4 × 1<sup>2</sup> = 4 on the right."
+   },
+   "steps": [
+    "Start with pure water: CaF<sub>2</sub>(s) ⇌ Ca<sup>2+</sup> + 2 F<sup>−</sup>. When the water is full, ions come back to the solid as fast as they leave. Then [Ca<sup>2+</sup>][F<sup>−</sup>]<sup>2</sup> equals K<sub>sp</sub>, the limit (topic 7.11).",
+    "Add plenty of acid. F<sup>−</sup> takes an H<sup>+</sup> from H<sub>3</sub>O<sup>+</sup>: F<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HF + H<sub>2</sub>O. HF is a weak acid, so most of it keeps its H<sup>+</sup>. Most of the F<sup>−</sup> ends up locked in HF.",
+    "Now fewer F<sup>−</sup> are free to come back to the solid. But ions still leave as fast as before. So more CaF<sub>2</sub> dissolves: it is more <b>soluble</b> in acid.",
+    "In numbers: Q is [Ca<sup>2+</sup>][F<sup>−</sup>]<sup>2</sup> with the ions you have now. [F<sup>−</sup>] drops, so Q &lt; K<sub>sp</sub>. The solid dissolves until Q = K<sub>sp</sub> again. Le Châtelier’s principle (topic 7.9) agrees: take away a product, and the reaction shifts forward.",
+    "AgCl is different. HCl is a strong acid: it gives away all its H<sup>+</sup>, so Cl<sup>−</sup> does not take one back. An acid such as HNO<sub>3</sub> removes no ion here, so nothing changes.",
+    {
+     "say": "Here are both salts in HNO<sub>3</sub>, worked out from K<sub>sp</sub> and K<sub>a</sub>. Across: the pH. Up: how much dissolves (1 = the same as in pure water). AgCl stays at 1. CaF<sub>2</sub> climbs fast below pH 3.17, the pK<sub>a</sub> of HF, because most of the F<sup>−</sup> is HF there (topic 8.7). At pH 2, about 6 times as much dissolves.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "How much salt dissolves, compared with pure water (up), against pH (across), worked out from Ksp and Ka. CaF2 is flat at 1 from pH 7 to 5, then climbs to 1.1 at pH 4, 1.8 at pH 3 and 6.3 at pH 2. AgCl stays flat at 1.",
+       "xLabel": "pH (more acid to the left)",
+       "yLabel": "Dissolved (pure water = 1)",
+       "x": {
+        "min": 2,
+        "max": 7,
+        "ticks": [
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 7,
+        "ticks": [
+         0,
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7
+        ]
+       },
+       "series": [
+        {
+         "name": "CaF<sub>2</sub>",
+         "pts": [
+          [
+           2.0,
+           6.27
+          ],
+          [
+           2.25,
+           4.41
+          ],
+          [
+           2.5,
+           3.17
+          ],
+          [
+           2.75,
+           2.36
+          ],
+          [
+           3.0,
+           1.83
+          ],
+          [
+           3.25,
+           1.49
+          ],
+          [
+           3.5,
+           1.29
+          ],
+          [
+           3.75,
+           1.17
+          ],
+          [
+           4.0,
+           1.1
+          ],
+          [
+           4.25,
+           1.05
+          ],
+          [
+           4.5,
+           1.03
+          ],
+          [
+           4.75,
+           1.02
+          ],
+          [
+           5.0,
+           1.01
+          ],
+          [
+           5.25,
+           1.01
+          ],
+          [
+           5.5,
+           1.0
+          ],
+          [
+           5.75,
+           1.0
+          ],
+          [
+           6.0,
+           1.0
+          ],
+          [
+           6.25,
+           1.0
+          ],
+          [
+           6.5,
+           1.0
+          ],
+          [
+           6.75,
+           1.0
+          ],
+          [
+           7.0,
+           1.0
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "AgCl",
+         "pts": [
+          [
+           2,
+           1
+          ],
+          [
+           7,
+           1
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    {
+     "say": "So ask one question about each ion of a salt: does H<sub>3</sub>O<sup>+</sup> react with it? Yes for OH<sup>−</sup>, and for the conjugate base of any weak acid, such as F<sup>−</sup>. No for Cl<sup>−</sup>, Br<sup>−</sup>, I<sup>−</sup> and NO<sub>3</sub><sup>−</sup>: their acids are strong.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "What acid does to each ion, and whether more of its salt dissolves. F− becomes HF: yes. CH3COO− becomes CH3COOH: yes. PO4 3− becomes HPO4 2− and H2PO4 −: yes. CO3 2− becomes CO2 gas and water: yes, it fizzes. OH− becomes water: yes. Cl−, Br−, I− and NO3− do not react: no change.",
+       "headers": [
+        "Ion",
+        "In acid it becomes",
+        "More dissolves?"
+       ],
+       "rows": [
+        [
+         "F<sup>−</sup>",
+         "HF",
+         "Yes"
+        ],
+        [
+         "CH<sub>3</sub>COO<sup>−</sup>",
+         "CH<sub>3</sub>COOH",
+         "Yes"
+        ],
+        [
+         "PO<sub>4</sub><sup>3−</sup>",
+         "HPO<sub>4</sub><sup>2−</sup>, H<sub>2</sub>PO<sub>4</sub><sup>−</sup>",
+         "Yes"
+        ],
+        [
+         "CO<sub>3</sub><sup>2−</sup>",
+         "CO<sub>2</sub> gas + H<sub>2</sub>O",
+         "Yes, it fizzes"
+        ],
+        [
+         "OH<sup>−</sup>",
+         "H<sub>2</sub>O",
+         "Yes"
+        ],
+        [
+         "Cl<sup>−</sup>, Br<sup>−</sup>, I<sup>−</sup>, NO<sub>3</sub><sup>−</sup>",
+         "no reaction",
+         "No change"
+        ]
+       ]
+      }
+     ]
+    },
+    "In a hydroxide such as Mg(OH)<sub>2</sub>, both acid and base matter. Acid removes its OH<sup>−</sup> (OH<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → 2 H<sub>2</sub>O), so more dissolves. Base adds OH<sup>−</sup>, an ion the salt already has (a common ion, topic 7.12). Then Q &gt; K<sub>sp</sub>, so less dissolves and more solid forms."
+   ],
+   "together": {
+    "say": "The pH matters only if an ion of the salt reacts with H<sub>3</sub>O<sup>+</sup> or OH<sup>−</sup>. K<sub>sp</sub> itself does not change. On the exam, write these links in order (here for a fluoride, a salt with F<sup>−</sup>):",
+    "eqs": [
+     {
+      "eq": "F<sup>−</sup> + H<sub>3</sub>O<sup>+</sup> → HF + H<sub>2</sub>O",
+      "means": "the reaction that removes the ion"
+     },
+     {
+      "eq": "[F<sup>−</sup>] falls → Q &lt; K<sub>sp</sub> → more solid dissolves",
+      "means": "what that does to the solid"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "Chalk, CaCO<sub>3</sub>, hardly dissolves in water. In HNO<sub>3</sub> it dissolves and fizzes. Explain why.",
+     "steps": [
+      "The solid: CaCO<sub>3</sub>(s) ⇌ Ca<sup>2+</sup> + CO<sub>3</sub><sup>2−</sup>",
+      "CO<sub>3</sub><sup>2−</sup> is a weak base. It takes two H<sup>+</sup> and becomes H<sub>2</sub>CO<sub>3</sub>, which breaks up into CO<sub>2</sub> gas and water:",
+      "CO<sub>3</sub><sup>2−</sup> + 2 H<sub>3</sub>O<sup>+</sup> → CO<sub>2</sub>(g) + 3 H<sub>2</sub>O",
+      "[CO<sub>3</sub><sup>2−</sup>] falls, so Q &lt; K<sub>sp</sub>"
+     ],
+     "answer": "More CaCO<sub>3</sub> dissolves. The CO<sub>2</sub> bubbles away, so with enough acid all the chalk dissolves."
+    },
+    {
+     "q": "AgCl dissolves less in 0.10 M HCl than in water. A student says: “That is because HCl is an acid.” Is the student right?",
+     "steps": [
+      "H<sub>3</sub>O<sup>+</sup> does not react with Cl<sup>−</sup>, so the acid part does nothing",
+      "HCl also brings Cl<sup>−</sup>, a common ion: Q &gt; K<sub>sp</sub>, so less AgCl dissolves",
+      "Test: 0.10 M HNO<sub>3</sub> is as acidic but has no Cl<sup>−</sup>. About as much AgCl dissolves in it as in water"
+     ],
+     "answer": "No. It is a common-ion effect, not a pH effect."
+    }
+   ],
+   "watch": [
+    "“Acid raises K<sub>sp</sub>.” No. Only temperature changes K<sub>sp</sub>. Acid lowers Q, so more solid dissolves (the molar solubility goes up).",
+    "“Le Châtelier” alone does not earn the point. Name the reaction that removes the ion, then compare Q with K<sub>sp</sub>.",
+    "H<sub>3</sub>O<sup>+</sup> reacts with the negative ion. The metal ion is positive, just like H<sub>3</sub>O<sup>+</sup>, so it does not take H<sup>+</sup>."
+   ],
+   "little": [
+    "Some ions are weak acids, such as NH<sub>4</sub><sup>+</sup>. Base removes them: NH<sub>4</sub><sup>+</sup> + OH<sup>−</sup> → NH<sub>3</sub> + H<sub>2</sub>O. So a higher pH helps that salt dissolve. (Rare: most NH<sub>4</sub><sup>+</sup> salts dissolve easily.)",
+    "The weaker the acid, the more tightly its conjugate base holds H<sup>+</sup>. HCO<sub>3</sub><sup>−</sup> and H<sub>2</sub>O are much weaker acids than HF. So acid helps carbonates (CO<sub>3</sub><sup>2−</sup>) and hydroxides more than fluorides.",
+    "In a net ionic equation, write the solid whole: CaCO<sub>3</sub>(s) + 2 H<sub>3</sub>O<sup>+</sup> → Ca<sup>2+</sup> + CO<sub>2</sub>(g) + 3 H<sub>2</sub>O.",
+    "You will not have to calculate how much dissolves at a given pH. Say which way, and why."
+   ],
+   "checks": [
+    0,
+    1,
+    2,
+    3
+   ]
+  }
+ ],
+ "covers": {
+  "8.11.A.1": [
+   "does H<sub>3</sub>O<sup>+</sup> react with it? Yes for OH<sup>−</sup>, and for the conjugate base of any weak acid",
+   "Some ions are weak acids, such as NH<sub>4</sub><sup>+</sup>. Base removes them",
+   "take away a product, and the reaction shifts forward"
+  ]
+ }
+}

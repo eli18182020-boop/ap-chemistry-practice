@@ -1,0 +1,351 @@
+{
+ "kind": "quick",
+ "topic": "8.4",
+ "big": "Let the acid and the base react first. What is left over decides the pH.",
+ "parts": [
+  {
+   "title": "React first, then look",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three flasks that each started with 6 HA; water and Na+ are not drawn. After adding 2 OH−: 4 HA and 2 A−. After adding 6 OH−: 6 A− and nothing else. After adding 8 OH−: 6 A− and 2 OH−.",
+      "atoms": {
+       "HA": {
+        "label": "HA",
+        "size": 1.0,
+        "tone": 1
+       },
+       "A": {
+        "label": "A<sup>−</sup>",
+        "size": 1.0,
+        "tone": 2
+       },
+       "OH": {
+        "label": "OH<sup>−</sup>",
+        "size": 1.0,
+        "tone": 3
+       }
+      },
+      "boxes": [
+       {
+        "title": "2 OH<sup>−</sup> added",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "HA"
+          ],
+          "n": 4
+         },
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 2
+         }
+        ]
+       },
+       {
+        "title": "6 OH<sup>−</sup> added",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 6
+         }
+        ]
+       },
+       {
+        "title": "8 OH<sup>−</sup> added",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "OH"
+          ],
+          "n": 2
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "HA is any weak acid. Each flask started with 6 HA, and each OH<sup>−</sup> turned one HA into A<sup>−</sup>. (Water and Na<sup>+</sup> are not drawn.) Look at what is left each time."
+   },
+   "steps": [
+    "Start with HCl and NaOH, both strong. In water they are all ions: H<sub>3</sub>O<sup>+</sup> and Cl<sup>−</sup>, Na<sup>+</sup> and OH<sup>−</sup>. Each OH<sup>−</sup> takes an H<sup>+</sup>: H<sub>3</sub>O<sup>+</sup> + OH<sup>−</sup> → 2 H<sub>2</sub>O. In short (H<sup>+</sup> means H<sub>3</sub>O<sup>+</sup>): H<sup>+</sup> + OH<sup>−</sup> → H<sub>2</sub>O. This is the <b>net ionic equation</b>: it leaves out the <b>spectators</b>, Na<sup>+</sup> and Cl<sup>−</sup>.",
+    "This runs until one of the two is used up. What is left sets the pH. Spare H<sub>3</sub>O<sup>+</sup>: acidic. Spare OH<sup>−</sup>: basic. Equal moles: just salt water, pH 7.00 at 25°C.",
+    "Now a weak acid with NaOH. Nearly all of it is still whole HA molecules (topic 8.3). So write HA, not H<sup>+</sup>: HA + OH<sup>−</sup> → A<sup>−</sup> + H<sub>2</sub>O.",
+    "Does this run to the end too? Yes. “Weak” means that water takes few H<sup>+</sup>. But OH<sup>−</sup> is a far stronger base than water. It takes every H<sup>+</sup>, until HA or OH<sup>−</sup> runs out.",
+    "So there are three endings, one per flask. <b>Too little OH<sup>−</sup>:</b> HA and A<sup>−</sup> are both there. A weak acid with its conjugate base is a <b>buffer</b>. Add a little acid or base, and its pH barely changes: A<sup>−</sup> uses up H<sub>3</sub>O<sup>+</sup>, and HA uses up OH<sup>−</sup>.",
+    "<b>Equal moles:</b> only A<sup>−</sup> is left. It is a weak base: A<sup>−</sup> + H<sub>2</sub>O ⇌ HA + OH<sup>−</sup>. For acetic acid, only about 1 A<sup>−</sup> in 10,000 does this: too few to draw, but enough to put the pH above 7.",
+    "<b>Too much OH<sup>−</sup>:</b> the spare OH<sup>−</sup> sets the pH. The little OH<sup>−</sup> from A<sup>−</sup> does not matter.",
+    {
+     "say": "A weak base with a strong acid is the mirror image: NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O. This is complete too. NH<sub>4</sub><sup>+</sup> is a weak acid, so equal moles end below 7.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "What is left, for a weak acid HA with OH− and for NH3 with H3O+. Too little of the strong one: HA and A−, or NH3 and NH4+, a buffer. Equal moles: only A−, pH above 7, or only NH4+, pH below 7. Too much: spare OH−, very basic, or spare H3O+, very acidic.",
+       "headers": [
+        "Strong one is…",
+        "HA + OH<sup>−</sup>",
+        "NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup>"
+       ],
+       "rows": [
+        [
+         "too little",
+         "HA and A<sup>−</sup>: buffer",
+         "NH<sub>3</sub> and NH<sub>4</sub><sup>+</sup>: buffer"
+        ],
+        [
+         "equal moles",
+         "only A<sup>−</sup>: pH above 7",
+         "only NH<sub>4</sub><sup>+</sup>: pH below 7"
+        ],
+        [
+         "too much",
+         "spare OH<sup>−</sup>: very basic",
+         "spare H<sub>3</sub>O<sup>+</sup>: very acidic"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "Two moves. First react, in moles. Then look at what is left (the <b>major species</b>). If it is strong, it spreads through all the liquid: divide by the total volume. If only weak ones are left, use Part 2.",
+    "eqs": [
+     {
+      "eq": "[H<sub>3</sub>O<sup>+</sup>] or [OH<sup>−</sup>] = moles left ÷ total liters",
+      "means": "moles = M × liters. Total = both volumes added"
+     }
+    ],
+    "forms": [
+     "Spare H<sub>3</sub>O<sup>+</sup>: pH = −log[H<sub>3</sub>O<sup>+</sup>]",
+     "Spare OH<sup>−</sup>: pOH = −log[OH<sup>−</sup>], then pH = 14.00 − pOH (25°C)"
+    ]
+   },
+   "setups": [
+    {
+     "q": "30.0 mL of 0.200 M HCl is mixed with 20.0 mL of 0.100 M NaOH. What is the pH?",
+     "steps": [
+      "H<sub>3</sub>O<sup>+</sup>: 0.200 × 0.0300 = 0.00600 mol",
+      "OH<sup>−</sup>: 0.100 × 0.0200 = 0.00200 mol. Used up",
+      "H<sub>3</sub>O<sup>+</sup> left: 0.00600 − 0.00200 = 0.00400 mol",
+      "Total: 50.0 mL = 0.0500 L, so [H<sub>3</sub>O<sup>+</sup>] = 0.00400/0.0500 = 0.0800 M"
+     ],
+     "answer": "pH = −log(0.0800) = 1.10"
+    },
+    {
+     "q": "20.0 mL of 0.100 M acetic acid, CH<sub>3</sub>COOH, is mixed with 30.0 mL of 0.100 M NaOH. Write the net ionic equation. Find the pH (25°C).",
+     "steps": [
+      "CH<sub>3</sub>COOH + OH<sup>−</sup> → CH<sub>3</sub>COO<sup>−</sup> + H<sub>2</sub>O",
+      "Acid: 0.100 × 0.0200 = 0.00200 mol. Used up",
+      "OH<sup>−</sup>: 0.100 × 0.0300 = 0.00300 mol",
+      "OH<sup>−</sup> left: 0.00100 mol in 0.0500 L = 0.0200 M",
+      "pOH = −log(0.0200) = 1.70"
+     ],
+     "answer": "pH = 14.00 − 1.70 = 12.30"
+    }
+   ],
+   "watch": [
+    "Never subtract molarities. Subtract moles, then divide by the total volume.",
+    "Equal moles does not mean pH 7. Only strong with strong ends at 7."
+   ],
+   "little": [
+    "In a net ionic equation, write strong acids and bases as ions and weak ones as molecules. (K<sup>+</sup> is a spectator too.)",
+    "One Ba(OH)<sub>2</sub> gives 2 OH<sup>−</sup>.",
+    "H<sup>+</sup> + OH<sup>−</sup> ⇌ H<sub>2</sub>O is the K<sub>w</sub> reaction backward: K = 1/K<sub>w</sub>. Add HA ⇌ H<sup>+</sup> + A<sup>−</sup> (K<sub>a</sub>), and you multiply: K<sub>a</sub>/K<sub>w</sub>. For CH<sub>3</sub>COOH that is 1.8 × 10<sup>9</sup>: huge."
+   ],
+   "checks": [
+    1,
+    4,
+    2
+   ]
+  },
+  {
+   "title": "When nothing strong is left",
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Water and Na+ are not drawn. Just mixed: 6 HF and 6 HCOO−. At equilibrium: 2 HF, 2 HCOO−, 4 F− and 4 HCOOH.",
+      "atoms": {
+       "HF": {
+        "label": "HF",
+        "size": 1.05,
+        "tone": 1
+       },
+       "F": {
+        "label": "F<sup>−</sup>",
+        "size": 0.95,
+        "tone": 2
+       },
+       "FO": {
+        "label": "HCOO<sup>−</sup>",
+        "size": 1.35,
+        "tone": 3
+       },
+       "FA": {
+        "label": "HCOOH",
+        "size": 1.4,
+        "tone": 4
+       }
+      },
+      "boxes": [
+       {
+        "title": "Just mixed",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "HF"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "FO"
+          ],
+          "n": 6
+         }
+        ]
+       },
+       {
+        "title": "At equilibrium",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "HF"
+          ],
+          "n": 2
+         },
+         {
+          "mol": [
+           "FO"
+          ],
+          "n": 2
+         },
+         {
+          "mol": [
+           "F"
+          ],
+          "n": 4
+         },
+         {
+          "mol": [
+           "FA"
+          ],
+          "n": 4
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "HCOO<sup>−</sup> (formate) is formic acid, HCOOH, without its H<sup>+</sup>. Mix it with HF: HF + HCOO<sup>−</sup> ⇌ F<sup>−</sup> + HCOOH. At the end, 4 of the 6 HF have given their H<sup>+</sup>. So all four kinds are there. (Water and Na<sup>+</sup> are not drawn.)"
+   },
+   "steps": [
+    "Two bases want the same H<sup>+</sup>: F<sup>−</sup> and HCOO<sup>−</sup>. Which one holds it tighter? Compare their acids. K<sub>a</sub> is 6.8 × 10<sup>−4</sup> for HF and 1.8 × 10<sup>−4</sup> for HCOOH. HCOOH lets go of less, so HCOO<sup>−</sup> holds tighter. It gets most of the H<sup>+</sup>.",
+    "Nothing strong is here to force it to the end. So a weak acid with a weak base stops at an equilibrium: HA + B ⇌ A<sup>−</sup> + HB<sup>+</sup>. (If the base B is already −, like HCOO<sup>−</sup>, HB has no charge.) Each side has one acid. The mix ends mostly on the side of the <b>weaker</b> acid.",
+    "How far does it go? Split it. HF gives its H<sup>+</sup>: that is K<sub>a</sub> of HF. HCOO<sup>−</sup> takes it: that is HCOOH’s own reaction backward, so 1/K<sub>a</sub> of HCOOH. Add two reactions, and you multiply their K: K = (6.8 × 10<sup>−4</sup>)/(1.8 × 10<sup>−4</sup>) = 3.8. The picture is close: (4 × 4)/(2 × 2) = 4.",
+    "Now flask 2 of Part 1: only A<sup>−</sup> is left. How basic is it? The weaker the acid, the tighter A<sup>−</sup> holds H<sup>+</sup>. So it takes more H<sup>+</sup> from water and leaves more OH<sup>−</sup>: a higher pH. In numbers, K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub> (topic 8.3).",
+    "And flask 1, the buffer. Look at K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]. With equal amounts, [A<sup>−</sup>] and [HA] cancel. So [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub>, and pH = pK<sub>a</sub>. More A<sup>−</sup>: higher. More HA: lower."
+   ],
+   "together": {
+    "say": "Nothing strong is left, so K<sub>a</sub> decides. Pick the equation that fits the flask.",
+    "eqs": [
+     {
+      "eq": "K = K<sub>a</sub>(acid on the left)/K<sub>a</sub>(acid on the right)",
+      "means": "weak acid + weak base. K above 1: mostly products"
+     },
+     {
+      "eq": "[OH<sup>−</sup>] = √(K<sub>b</sub> × [A<sup>−</sup>])",
+      "means": "only A<sup>−</sup> is left. K<sub>b</sub> = K<sub>w</sub>/K<sub>a</sub>. The small-x shortcut of topic 8.3"
+     },
+     {
+      "eq": "pH = pK<sub>a</sub> + log(moles of base/moles of acid)",
+      "means": "a buffer (topic 8.9). Use the pK<sub>a</sub> of the acid, HA or NH<sub>4</sub><sup>+</sup>. The base is A<sup>−</sup> or NH<sub>3</sub>. Moles work, because both share one volume"
+     }
+    ]
+   },
+   "setups": [
+    {
+     "q": "CH<sub>3</sub>COOH (K<sub>a</sub> = 1.8 × 10<sup>−5</sup>) is mixed with NH<sub>3</sub>. K<sub>a</sub> of NH<sub>4</sub><sup>+</sup> is 5.6 × 10<sup>−10</sup>. Find K.",
+     "steps": [
+      "CH<sub>3</sub>COOH + NH<sub>3</sub> ⇌ CH<sub>3</sub>COO<sup>−</sup> + NH<sub>4</sub><sup>+</sup>",
+      "K = (1.8 × 10<sup>−5</sup>)/(5.6 × 10<sup>−10</sup>)"
+     ],
+     "answer": "K = 3.2 × 10<sup>4</sup>: mostly products"
+    },
+    {
+     "q": "0.0060 mol of CH<sub>3</sub>COOH (pK<sub>a</sub> = 4.74) is mixed with 0.0040 mol of NaOH. What is the pH?",
+     "steps": [
+      "React first: 0.0040 mol of OH<sup>−</sup> makes 0.0040 mol of CH<sub>3</sub>COO<sup>−</sup>",
+      "Acid left: 0.0060 − 0.0040 = 0.0020 mol. Both are there: a buffer",
+      "pH = 4.74 + log(0.0040/0.0020) = 4.74 + 0.30"
+     ],
+     "answer": "pH = 5.04"
+    },
+    {
+     "q": "0.0050 mol of CH<sub>3</sub>COOH (K<sub>a</sub> = 1.8 × 10<sup>−5</sup>) is mixed with 0.0050 mol of NaOH. The total is 0.100 L. What is the pH at 25°C?",
+     "steps": [
+      "Equal moles: only CH<sub>3</sub>COO<sup>−</sup> is left, 0.0050/0.100 = 0.050 M",
+      "K<sub>b</sub> = (1.0 × 10<sup>−14</sup>)/(1.8 × 10<sup>−5</sup>) = 5.6 × 10<sup>−10</sup>",
+      "[OH<sup>−</sup>] = √(5.6 × 10<sup>−10</sup> × 0.050) = 5.3 × 10<sup>−6</sup> M",
+      "pOH = 5.28, so pH = 14.00 − 5.28"
+     ],
+     "answer": "pH = 8.72 (above 7, as expected)"
+    }
+   ],
+   "watch": [
+    "In the buffer equation, use the moles after the reaction, not the moles you started with.",
+    "Use → when one of the two is strong. Use ⇌ when both are weak."
+   ],
+   "little": [
+    "Only NH<sub>4</sub><sup>+</sup> left? Do the same with K<sub>a</sub> = K<sub>w</sub>/K<sub>b</sub>. Then [H<sub>3</sub>O<sup>+</sup>] = √(K<sub>a</sub> × [NH<sub>4</sub><sup>+</sup>]).",
+    "K near 1: plenty of all four kinds. K far below 1: almost nothing happens."
+   ],
+   "checks": [
+    5,
+    6,
+    3
+   ]
+  }
+ ],
+ "covers": {
+  "8.4.A.1": [
+   "H3O+ + OH− → 2 H2O",
+   "This runs until one of the two is used up. What is left sets the pH",
+   "moles left ÷ total liters"
+  ],
+  "8.4.A.2": [
+   "HA + OH− → A− + H2O",
+   "A weak acid with its conjugate base is a buffer",
+   "the spare OH− sets the pH",
+   "A− + H2O ⇌ HA + OH−",
+   "pH = pKa + log(moles of base/moles of acid)"
+  ],
+  "8.4.A.3": [
+   "NH3 + H3O+ → NH4+ + H2O",
+   "NH4+ is a weak acid, so equal moles end below 7",
+   "Only NH4+ left? Do the same with Ka = Kw/Kb",
+   "Use the pKa of the acid, HA or NH4+. The base is A− or NH3",
+   "If it is strong, it spreads through all the liquid"
+  ],
+  "8.4.A.4": [
+   "a weak acid with a weak base stops at an equilibrium: HA + B ⇌ A− + HB+",
+   "The mix ends mostly on the side of the weaker acid"
+  ]
+ }
+}

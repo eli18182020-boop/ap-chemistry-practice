@@ -1,0 +1,747 @@
+{
+ "kind": "quick",
+ "topic": "8.7",
+ "big": "A weak acid mostly keeps its H<sup>+</sup> at a pH below its pK<sub>a</sub>, and mostly loses it above.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three boxes with 22 particles each; water and H3O+ are not drawn. pH 4.0: 20 HA and 2 A−. pH 5.0, equal to the pKa: 11 HA and 11 A−. pH 6.0: 2 HA and 20 A−.",
+      "atoms": {
+       "H": {
+        "label": "HA",
+        "size": 0.95,
+        "tone": 1
+       },
+       "A": {
+        "label": "A<sup>−</sup>",
+        "size": 0.95,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "pH 4.0",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "H"
+          ],
+          "n": 20
+         },
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 2
+         }
+        ]
+       },
+       {
+        "title": "pH 5.0 = pK<sub>a</sub>",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "H"
+          ],
+          "n": 11
+         },
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 11
+         }
+        ]
+       },
+       {
+        "title": "pH 6.0",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "H"
+          ],
+          "n": 2
+         },
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 20
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "One weak acid, HA, in three solutions. Its pK<sub>a</sub> (−log K<sub>a</sub>, topic 8.3) is 5.0. Water and H<sub>3</sub>O<sup>+</sup> are not drawn. At pH 4.0, HA wins 20 to 2. The exam says HA <b>predominates</b>. At pH 5.0 it is a tie. At pH 6.0, A<sup>−</sup> predominates, 20 to 2."
+   },
+   "steps": [
+    "A weak acid has two forms. HA, with its H<sup>+</sup> on, is the <b>acid form</b>. A<sup>−</sup>, with the H<sup>+</sup> gone, is the <b>base form</b>. They keep turning into each other: HA + H<sub>2</sub>O ⇌ H<sub>3</sub>O<sup>+</sup> + A<sup>−</sup>.",
+    "In these solutions something else sets the pH (they are <b>buffered</b>, topic 8.8). Low pH means a lot of H<sub>3</sub>O<sup>+</sup>, a product. So the reaction shifts left (topic 7.9): the H<sup>+</sup> stays on. High pH means little H<sub>3</sub>O<sup>+</sup>, so it shifts right: the H<sup>+</sup> comes off.",
+    "Where is the tie? Take K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]. In a tie, [A<sup>−</sup>] = [HA], so they cancel: K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>]. Take −log of both sides: pK<sub>a</sub> = pH. So the tie is at pH = pK<sub>a</sub>.",
+    "How fast does it flip? Divide K<sub>a</sub> by [H<sub>3</sub>O<sup>+</sup>] to get the ratio of the two forms: [A<sup>−</sup>]/[HA] = K<sub>a</sub>/[H<sub>3</sub>O<sup>+</sup>]. One pH unit up means 10 times less H<sub>3</sub>O<sup>+</sup>, so the ratio is 10 times bigger. One unit from the pK<sub>a</sub>, one form wins 10 to 1 (20 to 2 in the picture).",
+    {
+     "say": "The graph shows acetic acid, CH<sub>3</sub>COOH (pK<sub>a</sub> 4.74). Across: the pH. Up: the percent in each form. The lines cross at 50%, at pH 4.74. One unit lower, 10 of every 11 still have their H<sup>+</sup>: 91%.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "Percent of acetic acid in each form (up) against pH (across). CH3COOH starts near 100% and falls. CH3COO− starts near 0% and rises. They cross at 50% at pH 4.74. At pH 3.74, 91% is CH3COOH. At pH 5.74, 9% is.",
+       "xLabel": "pH of the solution",
+       "yLabel": "Percent in this form",
+       "x": {
+        "min": 1,
+        "max": 8,
+        "ticks": [
+         1,
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 100,
+        "ticks": [
+         0,
+         25,
+         50,
+         75,
+         100
+        ]
+       },
+       "series": [
+        {
+         "name": "CH<sub>3</sub>COOH (H<sup>+</sup> on)",
+         "pts": [
+          [
+           1.0,
+           100.0
+          ],
+          [
+           1.25,
+           100.0
+          ],
+          [
+           1.5,
+           99.9
+          ],
+          [
+           1.75,
+           99.9
+          ],
+          [
+           2.0,
+           99.8
+          ],
+          [
+           2.25,
+           99.7
+          ],
+          [
+           2.5,
+           99.4
+          ],
+          [
+           2.75,
+           99.0
+          ],
+          [
+           3.0,
+           98.2
+          ],
+          [
+           3.25,
+           96.9
+          ],
+          [
+           3.5,
+           94.6
+          ],
+          [
+           3.74,
+           90.9
+          ],
+          [
+           3.75,
+           90.7
+          ],
+          [
+           4.0,
+           84.6
+          ],
+          [
+           4.25,
+           75.6
+          ],
+          [
+           4.5,
+           63.5
+          ],
+          [
+           4.74,
+           50.0
+          ],
+          [
+           4.75,
+           49.4
+          ],
+          [
+           5.0,
+           35.5
+          ],
+          [
+           5.25,
+           23.6
+          ],
+          [
+           5.5,
+           14.8
+          ],
+          [
+           5.74,
+           9.1
+          ],
+          [
+           5.75,
+           8.9
+          ],
+          [
+           6.0,
+           5.2
+          ],
+          [
+           6.25,
+           3.0
+          ],
+          [
+           6.5,
+           1.7
+          ],
+          [
+           6.75,
+           1.0
+          ],
+          [
+           7.0,
+           0.5
+          ],
+          [
+           7.25,
+           0.3
+          ],
+          [
+           7.5,
+           0.2
+          ],
+          [
+           7.75,
+           0.1
+          ],
+          [
+           8.0,
+           0.1
+          ]
+         ],
+         "mode": "curve"
+        },
+        {
+         "name": "CH<sub>3</sub>COO<sup>−</sup> (H<sup>+</sup> off)",
+         "pts": [
+          [
+           1.0,
+           0.0
+          ],
+          [
+           1.25,
+           0.0
+          ],
+          [
+           1.5,
+           0.1
+          ],
+          [
+           1.75,
+           0.1
+          ],
+          [
+           2.0,
+           0.2
+          ],
+          [
+           2.25,
+           0.3
+          ],
+          [
+           2.5,
+           0.6
+          ],
+          [
+           2.75,
+           1.0
+          ],
+          [
+           3.0,
+           1.8
+          ],
+          [
+           3.25,
+           3.1
+          ],
+          [
+           3.5,
+           5.4
+          ],
+          [
+           3.74,
+           9.1
+          ],
+          [
+           3.75,
+           9.3
+          ],
+          [
+           4.0,
+           15.4
+          ],
+          [
+           4.25,
+           24.4
+          ],
+          [
+           4.5,
+           36.5
+          ],
+          [
+           4.74,
+           50.0
+          ],
+          [
+           4.75,
+           50.6
+          ],
+          [
+           5.0,
+           64.5
+          ],
+          [
+           5.25,
+           76.4
+          ],
+          [
+           5.5,
+           85.2
+          ],
+          [
+           5.74,
+           90.9
+          ],
+          [
+           5.75,
+           91.1
+          ],
+          [
+           6.0,
+           94.8
+          ],
+          [
+           6.25,
+           97.0
+          ],
+          [
+           6.5,
+           98.3
+          ],
+          [
+           6.75,
+           99.0
+          ],
+          [
+           7.0,
+           99.5
+          ],
+          [
+           7.25,
+           99.7
+          ],
+          [
+           7.5,
+           99.8
+          ],
+          [
+           7.75,
+           99.9
+          ],
+          [
+           8.0,
+           99.9
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 4.74,
+         "y": 50,
+         "text": "pH = pK<sub>a</sub>"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    {
+     "say": "An <b>indicator</b> is a weak acid too, called HIn. Its two forms, HIn and In<sup>−</sup>, have different colors, so you can see which one predominates.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Indicators. Methyl orange: pKa 3.7, red below, yellow above. Methyl red: pKa about 5.0, red below, yellow above. Bromothymol blue: pKa 7.1, yellow below, blue above. Phenolphthalein: pKa 9.4, colorless below, pink above.",
+       "headers": [
+        "Indicator",
+        "pK<sub>a</sub>",
+        "Below pK<sub>a</sub>",
+        "Above pK<sub>a</sub>"
+       ],
+       "rows": [
+        [
+         "Methyl orange",
+         "3.7",
+         "red",
+         "yellow"
+        ],
+        [
+         "Methyl red",
+         "5.0",
+         "red",
+         "yellow"
+        ],
+        [
+         "Bromothymol blue",
+         "7.1",
+         "yellow",
+         "blue"
+        ],
+        [
+         "Phenolphthalein",
+         "9.4",
+         "colorless",
+         "pink"
+        ]
+       ]
+      }
+     ]
+    },
+    "Near its pK<sub>a</sub> the colors mix: bromothymol blue looks green at pH 7.1. One unit away, you see one clear color. So an indicator changes near its own pK<sub>a</sub>, not always at 7.",
+    "In a titration, you want the color to change at the <b>equivalence point</b>. There the acid (or base) in the flask is just used up, and the pH jumps. So pick an indicator with a pK<sub>a</sub> close to the pH at the equivalence point."
+   ],
+   "together": {
+    "say": "Now write step 4 with pH. Undo the logs: K<sub>a</sub> = 10<sup>−pK<sub>a</sub></sup> and [H<sub>3</sub>O<sup>+</sup>] = 10<sup>−pH</sup>. Divide, and the exponents subtract: −pK<sub>a</sub> − (−pH) = pH − pK<sub>a</sub>.",
+    "eqs": [
+     {
+      "eq": "[A<sup>−</sup>]/[HA] = 10<sup>(pH − pK<sub>a</sub>)</sup>",
+      "means": "base form over acid form"
+     }
+    ],
+    "forms": [
+     "pH &lt; pK<sub>a</sub>: more HA",
+     "pH = pK<sub>a</sub>: equal amounts",
+     "pH &gt; pK<sub>a</sub>: more A<sup>−</sup>"
+    ]
+   },
+   "setups": [
+    {
+     "q": "In a pool, HOCl (pK<sub>a</sub> 7.52) kills germs better than OCl<sup>−</sup>. At pH 7.20, what is [OCl<sup>−</sup>]/[HOCl]?",
+     "steps": [
+      "7.20 is below 7.52: more HOCl, so a ratio below 1",
+      "Ratio = 10<sup>(7.20 − 7.52)</sup> = 10<sup>−0.32</sup>"
+     ],
+     "answer": "0.48, about 1 OCl<sup>−</sup> for every 2 HOCl"
+    },
+    {
+     "q": "CH<sub>3</sub>NH<sub>2</sub> is a weak base with pK<sub>b</sub> = 3.36. At pH 7.4 (25°C), is it mostly CH<sub>3</sub>NH<sub>2</sub> or CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>?",
+     "steps": [
+      "pK<sub>b</sub> belongs to the base. The rule needs the pK<sub>a</sub> of the form with the H<sup>+</sup> on, CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>",
+      "For a conjugate pair, pK<sub>a</sub> + pK<sub>b</sub> = 14.00 (K<sub>a</sub> × K<sub>b</sub> = K<sub>w</sub>, topic 8.3). So pK<sub>a</sub> = 14.00 − 3.36 = 10.64",
+      "7.4 is below 10.64, so the H<sup>+</sup> stays on"
+     ],
+     "answer": "Mostly CH<sub>3</sub>NH<sub>3</sub><sup>+</sup>"
+    },
+    {
+     "q": "NaOH goes into acetic acid. The dashed lines are the pK<sub>a</sub> of phenolphthalein (9.4) and methyl orange (3.7). Which indicator is better? Explain.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "pH against mL of NaOH added to acetic acid. The pH starts at 2.9, rises slowly to about 6, then jumps at 25.0 mL. The equivalence point E is at pH 8.7. A dashed line at pH 9.4 crosses the jump at 25.0 mL. A dashed line at pH 3.7 crosses the curve at only 2 mL.",
+       "xLabel": "NaOH added (mL)",
+       "yLabel": "pH",
+       "x": {
+        "min": 0,
+        "max": 50,
+        "ticks": [
+         0,
+         10,
+         20,
+         30,
+         40,
+         50
+        ]
+       },
+       "y": {
+        "min": 0,
+        "max": 14,
+        "ticks": [
+         0,
+         2,
+         4,
+         6,
+         8,
+         10,
+         12,
+         14
+        ]
+       },
+       "series": [
+        {
+         "name": "titration",
+         "pts": [
+          [
+           0,
+           2.88
+          ],
+          [
+           0.25,
+           3.04
+          ],
+          [
+           0.5,
+           3.18
+          ],
+          [
+           1,
+           3.41
+          ],
+          [
+           1.5,
+           3.57
+          ],
+          [
+           2,
+           3.7
+          ],
+          [
+           3,
+           3.89
+          ],
+          [
+           4,
+           4.03
+          ],
+          [
+           6,
+           4.25
+          ],
+          [
+           8,
+           4.42
+          ],
+          [
+           10,
+           4.57
+          ],
+          [
+           12.5,
+           4.75
+          ],
+          [
+           15,
+           4.92
+          ],
+          [
+           17.5,
+           5.11
+          ],
+          [
+           20,
+           5.35
+          ],
+          [
+           22,
+           5.61
+          ],
+          [
+           23,
+           5.81
+          ],
+          [
+           24,
+           6.13
+          ],
+          [
+           24.5,
+           6.44
+          ],
+          [
+           24.8,
+           6.84
+          ],
+          [
+           24.9,
+           7.14
+          ],
+          [
+           24.95,
+           7.44
+          ],
+          [
+           25,
+           8.72
+          ],
+          [
+           25.05,
+           10.0
+          ],
+          [
+           25.1,
+           10.3
+          ],
+          [
+           25.2,
+           10.6
+          ],
+          [
+           25.5,
+           11.0
+          ],
+          [
+           26,
+           11.29
+          ],
+          [
+           27,
+           11.59
+          ],
+          [
+           28,
+           11.75
+          ],
+          [
+           30,
+           11.96
+          ],
+          [
+           33,
+           12.14
+          ],
+          [
+           36,
+           12.26
+          ],
+          [
+           40,
+           12.36
+          ],
+          [
+           45,
+           12.46
+          ],
+          [
+           50,
+           12.52
+          ]
+         ],
+         "mode": "line"
+        },
+        {
+         "name": "phenolphthalein, 9.4",
+         "pts": [
+          [
+           0,
+           9.4
+          ],
+          [
+           50,
+           9.4
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        },
+        {
+         "name": "methyl orange, 3.7",
+         "pts": [
+          [
+           0,
+           3.7
+          ],
+          [
+           50,
+           3.7
+          ]
+         ],
+         "mode": "line",
+         "dash": true
+        }
+       ],
+       "marks": [
+        {
+         "x": 25,
+         "y": 8.72,
+         "text": "E (pH 8.7)"
+        }
+       ],
+       "grid": true
+      }
+     ],
+     "steps": [
+      "At the equivalence point E, all the acid is now CH<sub>3</sub>COO<sup>−</sup>, a weak base. So the pH is above 7: 8.7",
+      "The 9.4 line is close to E and crosses the jump, at 25.0 mL",
+      "The 3.7 line crosses the curve at 2 mL: far too early"
+     ],
+     "answer": "Phenolphthalein: its pK<sub>a</sub> is close to the pH at the equivalence point."
+    }
+   ],
+   "watch": [
+    "Never compare the pH with a pK<sub>b</sub>. Change it first: pK<sub>a</sub> = 14.00 − pK<sub>b</sub>.",
+    "Do not match the indicator to the pK<sub>a</sub> of the acid in the flask. Match it to the pH at the equivalence point."
+   ],
+   "little": [
+    "Each H<sup>+</sup> of an acid has its own pK<sub>a</sub>. H<sub>3</sub>PO<sub>4</sub>: pK<sub>a1</sub> = 2.12 (first to leave), pK<sub>a2</sub> = 7.21 (second).",
+    "So at pH 5 the first H<sup>+</sup> is off (5 is above 2.12) and the second is on (5 is below 7.21): mostly H<sub>2</sub>PO<sub>4</sub><sup>−</sup>.",
+    "In a weak acid titration, pH = pK<sub>a</sub> halfway to the equivalence point (topic 8.5). Before that, more HA. After it, more A<sup>−</sup>.",
+    "The color change you see is the <b>end point</b>. Too early means too little base added, so your acid concentration comes out too low.",
+    "Strong acid with strong base: a long jump, so bromothymol blue and phenolphthalein both work.",
+    "Two indicators can trap a pH. One solution turns methyl orange yellow (above 3.7) and bromothymol blue yellow (below 7.1): pH 3.7 to 7.1."
+   ],
+   "checks": [
+    2,
+    3,
+    5,
+    4
+   ]
+  }
+ ],
+ "covers": {
+  "8.7.A.1": [
+   "A weak acid mostly keeps its H+ at a pH below its pKa, and mostly loses it above",
+   "So the tie is at pH = pKa",
+   "7.4 is below 10.64, so the H+ stays on"
+  ],
+  "8.7.A.2": [
+   "Its two forms, HIn and In−, have different colors",
+   "an indicator changes near its own pKa"
+  ],
+  "8.7.A.3": [
+   "pick an indicator with a pKa close to the pH at the equivalence point"
+  ]
+ }
+}

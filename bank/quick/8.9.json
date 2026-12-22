@@ -1,0 +1,401 @@
+{
+ "kind": "quick",
+ "topic": "8.9",
+ "big": "A buffer with equal acid and base has pH = pK<sub>a</sub>; more base lifts the pH, more acid lowers it.",
+ "parts": [
+  {
+   "look": {
+    "figures": [
+     {
+      "type": "particles",
+      "alt": "Three acetic acid buffers with 12 particles each; water is not drawn. First, pH 4.44: 8 HA and 4 A−. Second, pH 4.74, equal to the pKa: 6 HA and 6 A−. Third, pH 5.04: 4 HA and 8 A−.",
+      "atoms": {
+       "H": {
+        "label": "HA",
+        "size": 1,
+        "tone": 1
+       },
+       "A": {
+        "label": "A<sup>−</sup>",
+        "size": 1,
+        "tone": 2
+       }
+      },
+      "boxes": [
+       {
+        "title": "pH 4.44",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "H"
+          ],
+          "n": 8
+         },
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 4
+         }
+        ]
+       },
+       {
+        "title": "pH 4.74 = pK<sub>a</sub>",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "H"
+          ],
+          "n": 6
+         },
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 6
+         }
+        ]
+       },
+       {
+        "title": "pH 5.04",
+        "layout": "solution",
+        "items": [
+         {
+          "mol": [
+           "H"
+          ],
+          "n": 4
+         },
+         {
+          "mol": [
+           "A"
+          ],
+          "n": 8
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "say": "Three buffers of acetic acid (HA, pK<sub>a</sub> 4.74) and acetate (A<sup>−</sup>). Water is not drawn. First box: twice as much acid, pH 4.44. Second: equal amounts, pH = pK<sub>a</sub>. Third: twice as much base, pH 5.04. So the ratio decides. But why 0.30 each time?"
+   },
+   "steps": [
+    "HA and A<sup>−</sup> are in one solution, so K<sub>a</sub> ties them together: K<sub>a</sub> = [H<sub>3</sub>O<sup>+</sup>][A<sup>−</sup>]/[HA]. Solve for H<sub>3</sub>O<sup>+</sup>: [H<sub>3</sub>O<sup>+</sup>] = K<sub>a</sub> × [HA]/[A<sup>−</sup>]. More HA means more H<sub>3</sub>O<sup>+</sup>, and more A<sup>−</sup> means less.",
+    "We want the pH, so take −log of both sides. The log of a product is a sum: −log [H<sub>3</sub>O<sup>+</sup>] = −log K<sub>a</sub> − log([HA]/[A<sup>−</sup>]). Turn that fraction over, and its log changes sign: pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA]). This is the <b>Henderson–Hasselbalch equation</b>. It is on the exam’s equation sheet.",
+    "Try it on the three boxes. Equal amounts: log 1 = 0, so pH = pK<sub>a</sub>. Twice as much base: log 2 = 0.30. Twice as much acid: log 0.5 = −0.30. Even a ratio of 10 adds only 1, because log 10 = 1.",
+    {
+     "say": "Now add a little HCl. It turns some A<sup>−</sup> into HA. The graph shows the pH (up) against the percent of the pair that is A<sup>−</sup> (across). The dots give the ratio of A<sup>−</sup> to HA. HCl moves you a bit to the left. Near 1:1 the curve is flattest, so the pH hardly changes.",
+     "figures": [
+      {
+       "type": "xy",
+       "alt": "pH of an acetic acid buffer (up) against the percent of the pair that is A− (across). The curve is steep at both ends and flattest in the middle. It passes through pH 3.74 at 9% (ratio 1 to 10), 4.74 at 50% (ratio 1 to 1) and 5.74 at 91% (ratio 10 to 1).",
+       "xLabel": "A<sup>−</sup> as % of the pair",
+       "yLabel": "pH",
+       "x": {
+        "min": 0,
+        "max": 100,
+        "ticks": [
+         0,
+         25,
+         50,
+         75,
+         100
+        ]
+       },
+       "y": {
+        "min": 2,
+        "max": 8,
+        "ticks": [
+         2,
+         3,
+         4,
+         5,
+         6,
+         7,
+         8
+        ]
+       },
+       "series": [
+        {
+         "pts": [
+          [
+           1,
+           2.744
+          ],
+          [
+           1.5,
+           2.923
+          ],
+          [
+           2,
+           3.05
+          ],
+          [
+           3,
+           3.23
+          ],
+          [
+           4,
+           3.36
+          ],
+          [
+           5,
+           3.461
+          ],
+          [
+           6.5,
+           3.582
+          ],
+          [
+           8,
+           3.679
+          ],
+          [
+           10,
+           3.786
+          ],
+          [
+           13,
+           3.914
+          ],
+          [
+           16,
+           4.02
+          ],
+          [
+           20,
+           4.138
+          ],
+          [
+           25,
+           4.263
+          ],
+          [
+           30,
+           4.372
+          ],
+          [
+           35,
+           4.471
+          ],
+          [
+           40,
+           4.564
+          ],
+          [
+           45,
+           4.653
+          ],
+          [
+           50,
+           4.74
+          ],
+          [
+           55,
+           4.827
+          ],
+          [
+           60,
+           4.916
+          ],
+          [
+           65,
+           5.009
+          ],
+          [
+           70,
+           5.108
+          ],
+          [
+           75,
+           5.217
+          ],
+          [
+           80,
+           5.342
+          ],
+          [
+           84,
+           5.46
+          ],
+          [
+           87,
+           5.566
+          ],
+          [
+           90,
+           5.694
+          ],
+          [
+           92,
+           5.801
+          ],
+          [
+           93.5,
+           5.898
+          ],
+          [
+           95,
+           6.019
+          ],
+          [
+           96,
+           6.12
+          ],
+          [
+           97,
+           6.25
+          ],
+          [
+           98,
+           6.43
+          ],
+          [
+           98.5,
+           6.557
+          ],
+          [
+           99,
+           6.736
+          ]
+         ],
+         "mode": "curve"
+        }
+       ],
+       "marks": [
+        {
+         "x": 9.1,
+         "y": 3.74,
+         "text": "1:10"
+        },
+        {
+         "x": 50,
+         "y": 4.74,
+         "text": "1:1"
+        },
+        {
+         "x": 90.9,
+         "y": 5.74,
+         "text": "10:1"
+        }
+       ],
+       "grid": true
+      }
+     ]
+    },
+    "In numbers: 1 L holds 0.50 mol of each. Add 0.01 mol of HCl. The ratio goes from 1.00 to 0.49/0.51 = 0.96. log 0.96 = −0.02, so the pH drops by only 0.02. In 1 L of water the same HCl takes it from 7 to 2.",
+    "To choose a buffer, take the acid whose pK<sub>a</sub> is closest to the pH you want. Then the ratio is near 1, with plenty of both members. More than 1 unit away, the ratio passes 10:1 (or 1:10), and one member soon runs out.",
+    "Which numbers go in? The amounts you mixed. With so much A<sup>−</sup> there, almost no HA splits (common-ion effect, topic 7.12). You need no ICE table. Moles work too: both members share one volume, so it cancels. That is why adding water hardly changes the pH.",
+    {
+     "say": "But a strong acid or base reacts first, and completely. Here NaOH went into acetic acid. Only the last row goes into the equation: pH = 4.74 + log(0.0040/0.0060) = 4.74 − 0.18 = 4.56.",
+     "figures": [
+      {
+       "type": "table",
+       "alt": "Moles before, change and after. HA: 0.0100, minus 0.0040, 0.0060 left. OH−: 0.0040, minus 0.0040, 0 left. A−: 0, plus 0.0040, 0.0040 at the end.",
+       "headers": [
+        "in mol",
+        "HA",
+        "OH<sup>−</sup>",
+        "A<sup>−</sup>"
+       ],
+       "rows": [
+        [
+         "Before",
+         "0.0100",
+         "0.0040",
+         "0"
+        ],
+        [
+         "Change",
+         "−0.0040",
+         "−0.0040",
+         "+0.0040"
+        ],
+        [
+         "After",
+         "0.0060",
+         "0",
+         "0.0040"
+        ]
+       ]
+      }
+     ]
+    }
+   ],
+   "together": {
+    "say": "The acid you choose gives the pK<sub>a</sub>. The ratio moves the pH up or down from there.",
+    "eqs": [
+     {
+      "eq": "pH = pK<sub>a</sub> + log([A<sup>−</sup>]/[HA])",
+      "means": "A<sup>−</sup> = base member, on top. HA = acid member. Both in moles, or both in M after mixing"
+     },
+     {
+      "eq": "[A<sup>−</sup>]/[HA] = 10<sup>(pH − pK<sub>a</sub>)</sup>",
+      "means": "the ratio for the pH you want"
+     }
+    ],
+    "forms": [
+     "Turned around: pK<sub>a</sub> = pH − log([A<sup>−</sup>]/[HA])",
+     "Weak base buffer, such as NH<sub>3</sub>/NH<sub>4</sub><sup>+</sup>: NH<sub>3</sub> goes on top. Use the pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup>, 14.00 − pK<sub>b</sub>"
+    ]
+   },
+   "setups": [
+    {
+     "q": "You mix 30.0 mL of 0.200 M HCOOH (pK<sub>a</sub> 3.74) with 60.0 mL of 0.200 M HCOONa (it gives HCOO<sup>−</sup>). What is the pH?",
+     "steps": [
+      "No strong acid or base: no reaction first",
+      "Moles: HCOOH is 0.0300 × 0.200 = 0.00600. HCOO<sup>−</sup> is 0.0600 × 0.200 = 0.0120",
+      "pH = 3.74 + log(0.0120/0.00600) = 3.74 + 0.30"
+     ],
+     "answer": "pH = 4.04. More base, so above the pK<sub>a</sub>."
+    },
+    {
+     "q": "0.0300 mol of NH<sub>3</sub> (pK<sub>b</sub> 4.74) and 0.0100 mol of HCl go into water at 25°C. What is the pH?",
+     "steps": [
+      "HCl reacts first: NH<sub>3</sub> + H<sub>3</sub>O<sup>+</sup> → NH<sub>4</sub><sup>+</sup> + H<sub>2</sub>O",
+      "Left: 0.0300 − 0.0100 = 0.0200 mol of NH<sub>3</sub>. Made: 0.0100 mol of NH<sub>4</sub><sup>+</sup>",
+      "pK<sub>a</sub> of NH<sub>4</sub><sup>+</sup> = 14.00 − 4.74 = 9.26",
+      "pH = 9.26 + log(0.0200/0.0100) = 9.26 + 0.30"
+     ],
+     "answer": "pH = 9.56"
+    },
+    {
+     "q": "You need a buffer of pH 4.00. You have HF (pK<sub>a</sub> 3.17), HCOOH (3.74), CH<sub>3</sub>COOH (4.74) and their salts. Which pair, and what ratio?",
+     "steps": [
+      "Closest pK<sub>a</sub> to 4.00: HCOOH",
+      "[HCOO<sup>−</sup>]/[HCOOH] = 10<sup>(4.00 − 3.74)</sup> = 10<sup>0.26</sup>"
+     ],
+     "answer": "HCOOH and HCOO<sup>−</sup>, with 1.8 mol of HCOO<sup>−</sup> for each mole of HCOOH"
+    }
+   ],
+   "watch": [
+    "Fraction upside down? Check: more A<sup>−</sup> must give a pH above the pK<sub>a</sub>.",
+    "Mixing two bottles? The M on each label changes when you mix. In the first example both say 0.200 M, but the ratio is 2. Use moles.",
+    "Not a buffer? Then do not use this equation: HA alone, HCl with NaCl, or equal moles of HA and NaOH (only A<sup>−</sup> is left)."
+   ],
+   "little": [
+    "Half as many moles of NaOH as of HA makes the members equal. So pH = pK<sub>a</sub>, as halfway in a titration.",
+    "A salt NaA gives A<sup>−</sup> (Na<sup>+</sup> does nothing). Add fewer moles of HCl than of A<sup>−</sup>, and part of it becomes HA: also a buffer.",
+    "HA and A<sup>−</sup> are jobs, not charges. In H<sub>2</sub>PO<sub>4</sub><sup>−</sup>/HPO<sub>4</sub><sup>2−</sup>, the acid member is H<sub>2</sub>PO<sub>4</sub><sup>−</sup>: it has one more H<sup>+</sup>.",
+    "Given K<sub>a</sub> or K<sub>b</sub>? Change it first: pK<sub>a</sub> = −log K<sub>a</sub> and pK<sub>b</sub> = −log K<sub>b</sub>."
+   ],
+   "checks": [
+    0,
+    2,
+    1,
+    3
+   ]
+  }
+ ],
+ "covers": {
+  "8.9.A.1": [
+   "A buffer with equal acid and base has pH = pKa; more base lifts the pH, more acid lowers it",
+   "HA and A− are in one solution, so Ka ties them together",
+   "This is the Henderson–Hasselbalch equation",
+   "The ratio goes from 1.00 to 0.49/0.51 = 0.96",
+   "so the pH drops by only 0.02. In 1 L of water the same HCl takes it from 7 to 2"
+  ]
+ }
+}
