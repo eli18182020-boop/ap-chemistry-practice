@@ -13,3 +13,7 @@ Release from a copy of the project that leaves out units that are not checked ye
 
 `main` was left at the release before this one, because this branch also holds the unchecked Unit 5 drafts. Move `main` up once Units 4 and 5 are checked.
 The student has not said yet whether the length of the quick lessons feels right: ask before writing Units 6–9.
+
+## Update, 22 Dec (later)
+- Unit 4: read through, tested, PUBLISHED as version 1797922877-fc5e (90 files). A reworded check question gets a new review id (review cards are identified by question text), so leave question texts alone once published; answer choices may be fixed.
+- Units 5, 6 and 7: being written and checked (workflow quick-write.js, one run per unit). Not published until read through and tested from a release copy.
